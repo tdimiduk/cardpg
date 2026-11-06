@@ -10,7 +10,7 @@ When an attack or obstacle targets you, resolve in four steps:
 
 1. **Determine Impact:** Meet incoming [[Strength]] with [[Defend]] cards from hand and/or deck flips into a **flipped stack**. The count of cards in your flipped stack is the attack's [[Impact]].
 2. **Draw Consequences:** Draw 1 [[Consequence]] card per point of Impact. Fill each [[Severity]] up to the defender's [[Resilience]] (baseline 2, modified by armor or traits) before drawing from the next, starting at Severity 1. If total Impact is less than Resilience ($I < \text{Resilience}$), the blow glances off armor or guard with no effect (0 cards drawn).
-   - _Vulnerability Escalation:_ If the defender has active conditions with `[[Vulnerable]]` tags on their tableau, the attacker may exploit them to draw higher-severity cards (see [Keywords and Timing](#keywords-and-timing)).
+   - _Active Conditions:_ Check the defender's active conditions for `[[Vulnerable]]` tags or other rules that modify consequence draws (such as redrawing duplicates; see [Keywords and Timing](#keywords-and-timing)).
 3. **Curate:** The attacker chooses cards equal to the defender's Resilience from the drawn cards to present to the defender, returning any unchosen cards to their decks.
 4. **Suffer:** The defender chooses and suffers **1 consequence** from the cards presented.
 

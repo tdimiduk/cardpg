@@ -292,3 +292,6 @@ When assigning [[Strength]] values to obstacles, labor tasks, and environmental 
    - When authoring [[General Actions]] and labor obstacles, success is default; meeting the challenge [[Strength]] extracts the realistic physical and stamina price ([[Impact]] and elapsed time). Avoid binary pass/fail gates. For sudden, reactive perils (springing a trap, falling masonry, toxic bursts), author them as **Hazard Attacks** that test player defenses directly rather than using binary saving throws.
 3. **Casual Realism:**
    - Ground all card text in cause-and-effect plausibility. Cross-reference injury timelines, armor weights, and physical exertion rates against the synthesis papers in `design/research/synthesis/`.
+4. **Terminology & Prose Economy:**
+   - **Avoid Redundant Parallel Synonyms:** When a game component or mechanic already has a canonical named identity (e.g., `Severity 1`), don't introduce a second parallel term (e.g., `"Tier 1"`) that means the exact same thing.
+   - **Favor Natural Table Verbs Over Invented Container Nouns:** Describe physical card handling, presentation, and selection using everyday table verbs (e.g., _"draw cards"_, _"choose cards equal to Resilience to present"_) rather than inventing capitalized container nouns (_"Consequence Pool"_, _"Spread"_, _"Slate"_) that require their own glossary entries.
