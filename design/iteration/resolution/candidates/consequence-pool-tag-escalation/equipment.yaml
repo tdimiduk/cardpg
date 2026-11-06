@@ -8,7 +8,7 @@
     - armored
     - plate harness
   rules:
-    - passive: Your consequence pool size against physical harm is 5.
+    - passive: Your Resilience against physical harm is 5.
 
 - name: Maille Hauberk and Brigandine
   burden: 2
@@ -18,7 +18,7 @@
     - war armor
     - maille harness
   rules:
-    - passive: Your consequence pool size against physical harm is 4.
+    - passive: Your Resilience against physical harm is 4.
 
 - name: Padded Gambeson
   burden: 1
@@ -28,10 +28,10 @@
     - light armor
     - textile
   rules:
-    - passive: Your consequence pool size against physical harm is 3.
+    - passive: Your Resilience against physical harm is 3.
 
 # ==============================================================================
-# NON-COMBAT & DOMAIN TABLE CARDS (EXAMPLE DOMAIN POOL EXPANSIONS)
+# NON-COMBAT & DOMAIN TABLE CARDS (EXAMPLE DOMAIN RESILIENCE EXPANSIONS)
 # ==============================================================================
 
 - name: Silver Tongue
@@ -40,9 +40,9 @@
     - social
     - rhetoric
   rules:
-    - passive: Your consequence pool size against social friction and composure attacks is 3.
+    - passive: Your Resilience against social friction and composure attacks is 3.
     - action: Deflect Faux Pas (Spend {Yellow} 15) -> Suppress an active social condition until the end of the scene.
   notes: >
     Example domain table card. In social encounters, characters without relevant skills/standing
-    fall back to base Pool Size 2. 'Silver Tongue' provides an expanded drafting pool (N = 3)
-    allowing the character to soak social missteps or filter out scandal.
+    fall back to base Resilience 2. 'Silver Tongue' provides Resilience 3, allowing the character
+    to soak minor social missteps or choose among 3 presented consequences.
