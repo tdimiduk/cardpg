@@ -231,9 +231,9 @@ active_design_exploration:
     - core-concept:action-resolution
     - core-concept:consequences
     - core-concept:hand-management
-  - path: iteration/resolution/candidates/consequence-pool-tag-escalation/index.yaml
+  - path: iteration/resolution/candidates/resilience-and-tag-escalation/index.yaml
     purpose: Comprehensive proposal suite replacing legacy Defense/Resilience with
-      a Consequence Pool and Tag Escalation drafting engine.
+      the Resilience & Tag Escalation drafting engine.
     tags:
     - doc-type:iteration
     - audience:designer-facing

@@ -112,7 +112,7 @@ When reviewing brainstormed primitives with the human designer, ask three questi
 
 Once a primitive combination is selected for deeper development, compare it against our established benchmark:
 
-- **Leading Candidate — [Consequence Pool & Tag Escalation Engine](candidates/consequence-pool-tag-escalation/README.md):** Uses `1 Impact = 1 Card` layered into tiers of width $N$ (Pool Size), paired with _"I Cut, You Choose"_ drafting and tag-based bonus draws.
-  - _Strengths to Match:_ `1 Impact = 1 Card` acts as an analog state computer that simultaneously handles soak ($I < N$), multiplicative top-end scaling, intra-tier curation, and swarm pool merging.
-  - _Awkwardnesses to Beat:_ Requires a 5-step procedural ceremony in the core rules (specifically Step 3 pool merging and Step 4 _"Place to Draw, Scoop to Curate"_), causes isolated sub-$N$ attacks against heavy armor to bounce with zero native progress, and draws large hands of cards on heavy hits.
+- **Leading Candidate — [Resilience & Tag Escalation Engine](candidates/resilience-and-tag-escalation/README.md):** Uses `1 Impact = 1 Card` layered into severities of width Resilience, paired with _"I Cut, You Choose"_ consequence presentation and tag-based bonus draws.
+  - _Strengths to Match:_ `1 Impact = 1 Card` acts as an analog state computer that simultaneously handles soak ($I < \text{Resilience}$), multiplicative top-end scaling, intra-severity curation, and multi-attacker presentation merging.
+  - _Awkwardnesses to Beat:_ Requires a 4-step procedural ceremony in the core rules (specifically Step 2 vulnerability checks and Step 3 curation), causes isolated sub-Resilience attacks against heavy armor to bounce with zero native progress, and draws large hands of cards on heavy hits.
 - **Stage 3 Audit References:** When stress-testing a mature candidate, consult [discarded-ideas.md](discarded-ideas.md), [pitfalls.md](pitfalls.md), [constraints.md](constraints.md), and [history.md](history.md).

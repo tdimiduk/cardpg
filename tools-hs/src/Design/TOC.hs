@@ -123,7 +123,7 @@ getItemTitle designRoot item = do
             "design-sketchbook" -> Just "Design Sketchbook"
             "resolution-design-constraints" -> Just "Resolution System Design Constraints"
             "resolution-pitfalls" -> Just "Resolution System Pitfalls & Anti-Patterns"
-            "consequence-pool-tag-escalation" -> Just "Consequence Pool & Tag Escalation Engine"
+            "resilience-and-tag-escalation" -> Just "Resilience & Tag Escalation Engine"
             "exploration-is-logistics" -> Just "Literature Note: How OSR Teaches Us That Exploration Is Logistics"
             "calibrating-your-expectations" -> Just "Literature Note: Calibrating Your Expectations"
             _ -> Nothing

@@ -20,7 +20,7 @@ Because _caRdPG_ models characters with stateful physical, mental, and logistica
 
 1. **Benchmark Scenarios vs. Mechanical Traces:**
    - **Rules-Agnostic Benchmark Scenarios:** Canonical scenario definitions (e.g., the five benchmark scenarios below) establish rich narrative testing arcs across all four pillars (**Combat**, **Exploration**, **Social**, **Downtime**) and all three colors of approach (**[[Red]]**, **[[Yellow]]**, **[[Blue]]**) without baking in specific numerical mechanics or proposal-specific rules. They serve as comparative testbeds for candidate resolution engines.
-   - **Proposal-Specific Traces:** Mechanical play traces authored to test exploratory proposals (e.g., Consequence Pool & Tag Escalation) reside within their respective proposal directories until evaluated.
+   - **Proposal-Specific Traces:** Mechanical play traces authored to test exploratory proposals (e.g., Resilience & Tag Escalation) reside within their respective proposal directories until evaluated.
 2. **Core Evaluative Focus: Crisis ↔ General Action Coupling & Cross-Domain Bleed:**
    - **Universal Effort & Fatigue:** Exerting effort mentally, socially, or physically draws upon a shared well of human stamina. Working hard all morning leaves an adventurer weary by afternoon.
    - **Asymmetric, Domain-Sensitive Consequence Bleed:** Conditions and consequences suffered in one domain must bleed into others in an honest, biologically and socially plausible manner:

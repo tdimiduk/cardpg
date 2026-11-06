@@ -1,5 +1,5 @@
 # caRdPG Consequence Card Database (Exploration & Prototype)
-# Structured under the 4-Tier Severity Scale and Tag Vulnerability Exploitation Engine.
+# Structured under the Severity Scale (Severity 1–4) and Tag Vulnerability Exploitation Engine.
 # Calibrated against General Action Difficulty (design/rules/gamemaster-guide.md)
 # and clinical/biomechanical research (design/research/synthesis/consequence-database.md).
 #
@@ -13,23 +13,23 @@
 #   5. Lingering Attrition: Field removals often include 'When removed → Place status card in deck/expended pile'.
 #   6. Tag Vulnerability Exploitation:
 #      - Cards expose 2 to 4 Leaf Tags under 'vulnerable:' matching anatomical, positional, or psychological openings.
-#      - During Step 3, matching unplaced candidates (Tier K <= S) placed onto this condition draw +1 candidate from Tier K+1.
+#      - During Step 2, matching unplaced drawn cards (Severity K <= S) placed onto this condition draw +1 card from Severity K+1.
 #      - Root tags ('physical', 'injury', 'combat') are banned from 'vulnerable:' lists.
 #   7. State Superseding, Redraws, & Setbacks:
 #      - 'supersedes:' specifies weaker conditions on the same binary track automatically discarded when this card enters play.
-#      - 'redraw:' specifies same-tier redraw rules for non-stackable binary conditions.
+#      - 'redraw:' specifies same-severity redraw rules for non-stackable binary conditions.
 #      - 'setback:' attached to mitigation/recovery actions defines progress resets when interrupted by subsequent trauma.
-#   8. Intra-Tier Dynamic Range in Tier 1:
+#   8. Intra-Severity Dynamic Range in Severity 1:
 #      - Softer / Clearable Band (Priority 1-3): Clearable within 1-2 actions or card-tucking; kindling for tag escalation.
 #      - Sharp / Punishing Band (Priority 4-5): Stiff tactical locks that severely constrain actions/defense.
-#   9. Priority Ratings: Every card includes an integer 'priority: 1-5' representing aggregate threat/badness within its tier for fast default curation and VTT automation.
+#   9. Priority Ratings: Every card includes an integer 'priority: 1-5' representing aggregate threat/badness within its severity for fast default curation and VTT automation.
 
 # ==============================================================================
-# TIER 1: TACTICAL IMPAIRMENTS & SETBACKS
+# SEVERITY 1: TACTICAL IMPAIRMENTS & SETBACKS
 # Dynamic range from clearable friction (Priority 1-3) to stiff tactical locks (Priority 4-5)
 # ==============================================================================
 
-# --- TIER 1: SOFTER / CLEARABLE BAND (Priority 1-3) ---
+# --- SEVERITY 1: SOFTER / CLEARABLE BAND (Priority 1-3) ---
 
 - name: Poor Footing
   severity: 1
@@ -40,7 +40,7 @@
   vulnerable:
     - positioning
     - limbs
-  redraw: If you already have this condition (or a higher positioning state) in play, the attacker may redraw this candidate at the same tier.
+  redraw: If you already have this condition (or a higher positioning state) in play, the attacker may redraw this candidate at the same severity.
   rules:
     - passive: The Impact of your defenses is increased by 1.
     - action: Regain Footing (Place a card from your hand on top of this. When 2 cards are on top of this, expend them and remove this).
@@ -49,7 +49,7 @@
     Physiological / Biomechanical Basis: Center-of-mass displacement and base-of-support disruption.
     Unstable footing increases reaction latency and forces compensatory muscular effort, inflating defensive Impact.
     In combat, clearing requires spending 2 cards of deliberate footwork; out of combat, simple balance recovery is trivial.
-    Vulnerability: Compromised stance exposes positioning and limbs, allowing matching candidate cards to escalate into Tier 2 draws.
+    Vulnerability: Compromised stance exposes positioning and limbs, allowing matching candidate cards to escalate into Severity 2 draws.
 
 - name: Winded
   severity: 1
@@ -61,7 +61,7 @@
     - exertion
     - positioning
     - torso
-  redraw: If you already have this condition in play, the attacker may redraw this candidate at the same tier.
+  redraw: If you already have this condition in play, the attacker may redraw this candidate at the same severity.
   rules:
     - passive: Whenever you declare an Attack Action, suffer 1 Fatigue.
     - action: Catch Breath (Spend {Red} 10) -> Remove this.
@@ -70,7 +70,7 @@
     Physiological Basis: Acute anaerobic exertion and transient diaphragm compression/spasm. Rapid depletion of
     intracellular ATP-PCr stores forces short, shallow respiration, penalizing aggressive attacks until a brief
     pause to catch breath. Replaces transient 'Out of Breath' with active on-table presence.
-    Vulnerability: Laborious breathing and diaphragm recovery expose torso and exertion to rapid Tier 2 promotion.
+    Vulnerability: Laborious breathing and diaphragm recovery expose torso and exertion to rapid Severity 2 promotion.
 
 - name: Dust in Eyes
   severity: 1
@@ -82,7 +82,7 @@
     - sensory
     - head
     - positioning
-  redraw: If you already have this condition in play, the attacker may redraw this candidate at the same tier.
+  redraw: If you already have this condition in play, the attacker may redraw this candidate at the same severity.
   rules:
     - passive: You cannot play Defend cards from hand to meet incoming attack Strength.
     - action: Rub & Blink (Place a `Pain` status card on top of your deck) -> Remove this.
@@ -92,7 +92,7 @@
     Loss of visual acuity prevents anticipating incoming strikes with hand defense until flushed.
     In combat, aggressively rubbing your eyes clears vision immediately but scratches the cornea, inserting an immediate
     `Pain` status card onto your deck. Out of combat, a gentle 1-minute water rinse clears it safely with zero penalty.
-    Vulnerability: Impaired vision creates dangerous blind spots, exposing head and sensory zones to Tier 2 promotion.
+    Vulnerability: Impaired vision creates dangerous blind spots, exposing head and sensory zones to Severity 2 promotion.
 
 - name: Singed Sleeves
   severity: 1
@@ -104,7 +104,7 @@
     - fire
     - arcane
     - hands
-  redraw: If you already have this condition in play, the attacker may redraw this candidate at the same tier.
+  redraw: If you already have this condition in play, the attacker may redraw this candidate at the same severity.
   rules:
     - passive: Whenever you declare a {Blue} action, suffer 1 Fatigue.
     - action: Pat Out Smolder (Spend {Yellow} 15) -> Remove this.
@@ -112,7 +112,7 @@
   notes: >
     Physical Basis: Residual smoldering of garments/sleeves from magical sparks or heat bloom. Distracts the caster
     during somatic casting motions, imposing a fatigue cost until patted out.
-    Vulnerability: Smoldering fabric and heat stress expose hands and arcane actions to Tier 2 burn promotion.
+    Vulnerability: Smoldering fabric and heat stress expose hands and arcane actions to Severity 2 burn promotion.
 
 - name: Rattled Nerves
   severity: 1
@@ -124,7 +124,7 @@
     - fear
     - mental
     - positioning
-  redraw: If you already have this condition (or a higher fear state) in play, the attacker may redraw this candidate at the same tier.
+  redraw: If you already have this condition (or a higher fear state) in play, the attacker may redraw this candidate at the same severity.
   rules:
     - passive: Whenever you draw cards at the start of a round, expend 1 card from hand.
     - action: Steady Nerves (Spend {Blue} 15) -> Remove this.
@@ -133,7 +133,7 @@
   notes: >
     Psychological Basis: Sympathetic nervous surge and hand tremors after facing sudden lethality. Forces premature
     card expenditure during hand management.
-    Vulnerability: Tremors and hyper-arousal impair composure, exposing fear and mental tags to Tier 2 escalation.
+    Vulnerability: Tremors and hyper-arousal impair composure, exposing fear and mental tags to Severity 2 escalation.
 
 - name: Slightly Battered
   severity: 1
@@ -153,7 +153,7 @@
     reaction latency (+1 Impact). Easily shaken off with exertion or a few minutes of quiet rest.
     Vulnerability: General tissue soreness degrades kinetic efficiency, exposing positioning and exertion.
 
-# --- TIER 1: SHARP / PUNISHING BAND (Priority 3-5) ---
+# --- SEVERITY 1: SHARP / PUNISHING BAND (Priority 3-5) ---
 
 - name: Off Balance
   severity: 1
@@ -167,7 +167,7 @@
     - torso
   supersedes:
     - Poor Footing
-  redraw: If you already have this condition (or Knocked Prone) in play, the attacker may redraw this candidate at the same tier.
+  redraw: If you already have this condition (or Knocked Prone) in play, the attacker may redraw this candidate at the same severity.
   rules:
     - passive: The Impact of your defenses is increased by 1. You cannot take Move actions or play Defend cards from hand.
     - action: Regain Center (Spend {Yellow} 20) -> Remove this.
@@ -176,7 +176,7 @@
     Biomechanical Basis: Dynamic equilibrium loss. The vestibular system is intact, but the kinetic chain is completely
     broken, preventing directional evasion or braced weapon parries until posture is deliberately reset.
     Subsumes +1 Impact from Poor Footing.
-    Vulnerability: Severe posture breakdown exposes positioning, limbs, and torso, promoting matching attacks to Tier 2.
+    Vulnerability: Severe posture breakdown exposes positioning, limbs, and torso, promoting matching attacks to Severity 2.
 
 - name: Afraid
   severity: 1
@@ -190,7 +190,7 @@
     - positioning
   supersedes:
     - Rattled Nerves
-  redraw: If you already have this condition (or Terrified) in play, the attacker may redraw this candidate at the same tier.
+  redraw: If you already have this condition (or Terrified) in play, the attacker may redraw this candidate at the same severity.
   rules:
     - passive: You must expend 1 card from hand to make a melee attack or willingly move closer to a foe.
     - action: Martial Fury Surge (Spend {Red} 25) -> Remove this.
@@ -199,7 +199,7 @@
   notes: >
     Psychological Basis: Acute stress reaction. Amygdala activation suppresses offensive motor initiation, requiring
     a conscious expenditure of resolve (1 card from hand) to close the distance or strike.
-    Vulnerability: Overwhelming fight-or-flight inhibition leaves mental resolve and positioning vulnerable to Tier 2 promotion.
+    Vulnerability: Overwhelming fight-or-flight inhibition leaves mental resolve and positioning vulnerable to Severity 2 promotion.
 
 - name: Strained Offense
   severity: 1
@@ -240,7 +240,7 @@
   notes: >
     Clinical Basis: Class II Hemorrhage through a deep dermal/muscular laceration. High cardiac output from vigorous defense
     causes renewed arterial bleeding bursts, expending extra deck cards. Multiple cuts may exist in parallel.
-    Vulnerability: Open vascular compromise exposes bleeding and exertion tags, promoting further cutting trauma to higher tiers.
+    Vulnerability: Open vascular compromise exposes bleeding and exertion tags, promoting further cutting trauma to higher severities.
 
 - name: Dazed
   severity: 1
@@ -253,7 +253,7 @@
     - head
     - sensory
     - positioning
-  redraw: If you already have this condition (or a Concussion) in play, the attacker may redraw this candidate at the same tier.
+  redraw: If you already have this condition (or a Concussion) in play, the attacker may redraw this candidate at the same severity.
   rules:
     - passive: You cannot play cards with printed cost of 3 or higher.
     - action: Shake Head Clear (Spend {Red} 20) -> Remove this.
@@ -262,10 +262,10 @@
   notes: >
     Neurological Basis: Transient blunt force jar to the skull. Temporary disruption of vestibular and cognitive tracking
     prevents executing complex, multi-card combos until cleared. Can enter play in parallel alongside Mild Concussion.
-    Vulnerability: Disoriented tracking and compromised guard leave head and sensory zones vulnerable to Tier 2 concussion.
+    Vulnerability: Disoriented tracking and compromised guard leave head and sensory zones vulnerable to Severity 2 concussion.
 
 # ==============================================================================
-# TIER 2: MODERATE TRAUMA & POSTURE COLLAPSE
+# SEVERITY 2: MODERATE TRAUMA & POSTURE COLLAPSE
 # ==============================================================================
 
 - name: Knocked Prone
@@ -282,7 +282,7 @@
   supersedes:
     - Poor Footing
     - Off Balance
-  redraw: If you already have this condition in play, the attacker may redraw this candidate at the same tier.
+  redraw: If you already have this condition in play, the attacker may redraw this candidate at the same severity.
   rules:
     - passive: You are prone. You can only crawl; you must expend 1 card from hand to move or attack.
     - passive: The Impact of your defenses is increased by 1.
@@ -308,7 +308,7 @@
     - mental
   supersedes:
     - Dazed
-  redraw: If you already have this condition (or Severe Concussion) in play, the attacker may redraw this candidate at the same tier.
+  redraw: If you already have this condition (or Severe Concussion) in play, the attacker may redraw this candidate at the same severity.
   rules:
     - passive: While you have at least 5 cards in your hand, replace your upkeep draw with "Draw 1, expend 1 from top of deck".
     - task: Strict Cognitive Rest & Darkness (Check {Blue} 30; Time 1 day; Requires Darkened Shelter) -> Remove this.
@@ -317,7 +317,7 @@
     of the brain within the skull. Disrupts complex multi-tasking and cognitive synthesis, penalizing large hand holding.
     No in-combat action can reset brain contusions; recovery requires 1 day of cognitive rest (Blue 30).
     Vulnerability: Cranial trauma leaves the central nervous system profoundly vulnerable to compounding head trauma,
-    promoting matching Tier 2 blows directly into Tier 3 Severe Concussion.
+    promoting matching Severity 2 blows directly into Severity 3 Severe Concussion.
 
 - name: Cracked Ribs
   severity: 2
@@ -337,7 +337,7 @@
   notes: >
     Clinical Basis: Simple non-displaced fracture of 1-2 ribs without hemothorax/pneumothorax. Deep thoracic expansion
     and heavy muscular engagement cause sharp pleuritic pain, penalizing heavy defenses and multi-card actions.
-    Vulnerability: Fractured thoracic cage exposes the torso to Tier 3 penetrating chest trauma and respiratory collapse.
+    Vulnerability: Fractured thoracic cage exposes the torso to Severity 3 penetrating chest trauma and respiratory collapse.
 
 - name: Deep Laceration
   severity: 2
@@ -359,7 +359,7 @@
   notes: >
     Clinical Basis: Deep muscular laceration penetrating subcutaneous fascia without major trunk arterial transection.
     Constant venous and capillary oozing demands active physical compression to prevent steady deck depletion.
-    Vulnerability: Open deep vascular breach exposes bleeding and exertion to Tier 3 Arterial Hemorrhage.
+    Vulnerability: Open deep vascular breach exposes bleeding and exertion to Severity 3 Arterial Hemorrhage.
 
 - name: Terrified
   severity: 2
@@ -375,7 +375,7 @@
   supersedes:
     - Afraid
     - Rattled Nerves
-  redraw: If you already have this condition in play, the attacker may redraw this candidate at the same tier.
+  redraw: If you already have this condition in play, the attacker may redraw this candidate at the same severity.
   rules:
     - passive: You must expend 2 cards from hand to declare an Attack; you cannot willingly move closer to a foe.
     - action: Desperate Rally (Spend {Red} 35) -> Downgrade to `Afraid` (Severity 1).
@@ -386,7 +386,7 @@
     requiring massive conscious effort (2 cards expended) to initiate aggressive action.
     In combat, a desperate rally costs Red 35 and inflicts 2 Fatigue just to downgrade to Afraid; out of combat, 1 hour of
     calming pastoral counseling clears the panic.
-    Vulnerability: Acute panic reaction collapses mental defenses, exposing fear and mental tags to Tier 3/4 catatonic collapse.
+    Vulnerability: Acute panic reaction collapses mental defenses, exposing fear and mental tags to Severity 3/4 catatonic collapse.
 
 - name: Hamstrung
   severity: 2
@@ -406,7 +406,7 @@
     Anatomical Basis: Partial transection or severe longitudinal tearing of the biceps femoris/semitendinosus muscle
     belly. The knee joint cannot achieve active flexion or bear sudden eccentric loads without excruciating pain.
     Requires 2 hours of surgical suturing and splinting out of combat.
-    Vulnerability: Severely crippled lower limb kinetic chain leaves positioning and limbs vulnerable to Tier 3 collapse.
+    Vulnerability: Severely crippled lower limb kinetic chain leaves positioning and limbs vulnerable to Severity 3 collapse.
 
 - name: Pyric Backdraft (Second-Degree Burn)
   severity: 2
@@ -432,7 +432,7 @@
     Vulnerability: Thermal nerve damage exposes hands and arcane manipulation to further escalation.
 
 # ==============================================================================
-# TIER 3: SEVERE STRUCTURAL TRAUMA & CRITICAL EMERGENCIES
+# SEVERITY 3: SEVERE STRUCTURAL TRAUMA & CRITICAL EMERGENCIES
 # ==============================================================================
 
 - name: Broken Arm (Colles' Fracture)
@@ -457,8 +457,8 @@
     Orthopedic Basis: Complete transverse fracture of the distal radius/ulna. Total loss of structural skeletal integrity.
     Muscular contractions in the arm cause bone ends to grind against periosteal nerves, inducing systemic shock on heavy exertion.
     No in-combat action exists. Requires orthopedic bone setting and 6 weeks of immobilization out of combat.
-    Vulnerability: Compounding Tier 3 trauma to an already fractured limb causes acute neurogenic shock, promoting directly
-    to Tier 4 (Taken Out / Incapacitation).
+    Vulnerability: Compounding Severity 3 trauma to an already fractured limb causes acute neurogenic shock, promoting directly
+    to Severity 4 (Taken Out / Incapacitation).
 
 - name: Arterial Hemorrhage
   severity: 3
@@ -481,7 +481,7 @@
     Ongoing internal bleeding steadily dilutes the active hand with urgent physiological distress cards.
     In combat, placing 2 cards on top of this card covers the text and suppresses blood loss so long as you don't swing
     a weapon or run; jarring impacts break the hold.
-    Vulnerability: Compounding Tier 3 vascular trauma promotes directly to Tier 4 Mortal Bleedout (Exsanguination).
+    Vulnerability: Compounding Severity 3 vascular trauma promotes directly to Severity 4 Mortal Bleedout (Exsanguination).
 
 - name: Severe Concussion
   severity: 3
@@ -497,7 +497,7 @@
   supersedes:
     - Mild Concussion
     - Dazed
-  redraw: If you already have this condition in play, the attacker may redraw this candidate at the same tier.
+  redraw: If you already have this condition in play, the attacker may redraw this candidate at the same severity.
   rules:
     - passive: You cannot hold more than 3 cards in your hand. (Immediately expend excess cards from hand).
     - passive: You cannot declare {Blue} actions.
@@ -507,12 +507,12 @@
     Neurological Basis: Grade III cerebral concussion with profound axonal strain, vestibulo-ocular disruption,
     nausea, and severe retrograde amnesia. Hand capacity is severely degraded to 3 cards; complex intellectual/magical
     planning is blocked.
-    Vulnerability: Profound central nervous disruption means any subsequent Tier 3 cranial impact promotes directly to
-    Tier 4 Unconscious (Traumatic Coma).
+    Vulnerability: Profound central nervous disruption means any subsequent Severity 3 cranial impact promotes directly to
+    Severity 4 Unconscious (Traumatic Coma).
 
 # ==============================================================================
-# TIER 4: CLIMAX & DEFEAT 
-# The Tier 4 physical deck hosts definitive combat exit states, trauma comas,
+# SEVERITY 4: CLIMAX & DEFEAT 
+# The Severity 4 physical deck hosts definitive combat exit states, trauma comas,
 # and high-tension emergency crisis clocks (e.g. Mortal Bleedout) with ally
 # intervention actions and legendary clinical resuscitation tasks.
 # ==============================================================================

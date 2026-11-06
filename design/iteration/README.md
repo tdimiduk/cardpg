@@ -17,7 +17,7 @@ This directory serves as the active workshop and incubation space for **caRdPG**
 ## Operating Conventions
 
 1. **Working State:** Unlike `rules/` (canonical) and `research/` (evidence bedrock), files in `iteration/` are exploratory and iterative.
-2. **Encapsulated Suites:** Multi-file proposals (such as `consequence-pool-tag-escalation/`) should be packaged in self-contained subdirectories with their own local `index.yaml`.
+2. **Encapsulated Suites:** Multi-file proposals (such as `resilience-and-tag-escalation/`) should be packaged in self-contained subdirectories with their own local `index.yaml`.
 3. **Graduation:** Once a proposal is finalized and approved, its rules graduate to `rules/` (e.g. `core-rules.md` or `gamemaster-guide.md`) and the iteration draft is archived or tagged as superseded.
 
 <!-- BEGIN AUTO-TOC -->
@@ -39,7 +39,7 @@ This directory serves as the active workshop and incubation space for **caRdPG**
 | [Core Resolution Mechanics: Open Design Space](resolution/open-design-space.md)                                                  | Generative canvas mapping the 4 open post-Impact design axes for candidate brainstorming.                                                                        |
 | [Resolution Mechanics: Discarded Ideas Clearinghouse](resolution/discarded-ideas.md)                                             | Master clearinghouse of discarded resolution mechanics, candidate post-mortems, and napkin sketches with quick pitches and fatal flaws.                          |
 | [Core Resolution Mechanics: Historical Engine Generations](resolution/history.md)                                                | Historical post-mortems and chronicle of playtested engine generations (Defend from Hand, Allowed Severity Tables, Canon Defense+Resilience).                    |
-| [Consequence Pool & Tag Escalation Engine](resolution/candidates/consequence-pool-tag-escalation/README.md)                      | Comprehensive proposal suite replacing legacy Defense/Resilience with a Consequence Pool and Tag Escalation drafting engine.                                     |
+| [Resilience & Tag Escalation Engine](resolution/candidates/resilience-and-tag-escalation/README.md)                              | Comprehensive proposal suite replacing legacy Defense/Resilience with the Resilience & Tag Escalation drafting engine.                                           |
 | [Post-Mortem: Standalone Tag Escalation](resolution/candidates/retired/tag-escalation-resilience.md)                             | Post-mortem evaluating standalone tag escalation; retired due to extreme bimodal variance (spikes and drag).                                                     |
 | [Post-Mortem: Consolidated 3-Tier Cards & Pip Escalation](resolution/candidates/retired/consolidated-tiered-cards-and-triage.md) | Post-mortem evaluating consolidated 3-tier cards; retired due to card text density and ludonarrative mismatch.                                                   |
 | [Post-Mortem: Declared Defense Effort](resolution/candidates/retired/declared-defense-effort.md)                                 | Post-mortem exploration: upfront declaration of defense flips; retired due to card-counting AP and stagnation.                                                   |

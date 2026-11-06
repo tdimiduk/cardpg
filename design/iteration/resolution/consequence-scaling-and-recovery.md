@@ -24,7 +24,7 @@ However, once a consequence card enters play on the table, a critical design ten
 
 ### Tension 1: Fixed Numerical Costs vs. Card-Count Costs on Consequence Recovery
 
-Consequence cards currently use two different vocabularies for mitigation and recovery (see [guide-to-writing-consequences.md](consequence-pool-tag-escalation/guide-to-writing-consequences.md)):
+Consequence cards currently use two different vocabularies for mitigation and recovery (see [guide-to-writing-consequences.md](candidates/resilience-and-tag-escalation/guide-to-writing-consequences.md)):
 
 1. **Fixed Numerical Thresholds (`Spend {Red} 20`, `Check {Blue} 35`):**
    - **How it behaves across progression:** As a character upgrades the numbers on their cards (e.g., from an average of 2–3 per card to 6–8+ per card) or acquires better medical/tool gear, a fixed threshold like `Spend {Red} 20` or `Check {Blue} 35` requires fewer and fewer cards (and thus less `Impact` / stamina) to clear.
@@ -78,6 +78,6 @@ Per [constraints.md](constraints.md) (§1.8), we want the core engine to support
 
 - [constraints.md](constraints.md) (§1.8 Scale Invariance & §3.3 Consequence Removal Lifecycle)
 - [universal-consequence-authoring.md](universal-consequence-authoring.md) (§2 `action:` vs. `task:` Removal Duality)
-- [candidates/consequence-pool-tag-escalation/consequences.yaml](candidates/consequence-pool-tag-escalation/consequences.yaml) (Prototype consequence cards)
+- [candidates/resilience-and-tag-escalation/consequences.yaml](candidates/resilience-and-tag-escalation/consequences.yaml) (Prototype consequence cards)
 - [advancement-and-progression.md](../../authoring/advancement-and-progression.md) (Character progression & number scaling)
 - [gamemaster-guide.md](../../rules/gamemaster-guide.md) (General Action difficulty benchmarks)

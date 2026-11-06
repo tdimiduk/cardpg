@@ -1,0 +1,45 @@
+# Resilience & Tag Escalation Proposal Suite Index
+package:
+  purpose: "Comprehensive proposal suite replacing legacy Defense/Resilience with the Resilience & Tag Escalation drafting engine."
+  tags: ["doc-type:iteration", "audience:designer-facing", "core-concept:action-resolution", "core-concept:consequences", "core-concept:armor"]
+
+documents:
+  - path: "iteration/resolution/candidates/resilience-and-tag-escalation/README.md"
+    purpose: "Comprehensive proposal suite replacing legacy Defense/Resilience with the Resilience & Tag Escalation drafting engine."
+    tags: ["doc-type:iteration", "audience:designer-facing", "core-concept:action-resolution", "core-concept:consequences", "core-concept:armor"]
+
+  - path: "iteration/resolution/candidates/resilience-and-tag-escalation/core-rules-patch.md"
+    purpose: "The core rules patch replacing Action Resolution in core-rules.md."
+    tags: ["doc-type:iteration", "audience:designer-facing"]
+
+  - path: "iteration/resolution/candidates/resilience-and-tag-escalation/keyword-glossary-patch.md"
+    purpose: "Proposed patch to keyword-glossary.md updating terminology and evergreen keywords."
+    tags: ["doc-type:iteration", "audience:designer-facing"]
+
+  - path: "iteration/resolution/candidates/resilience-and-tag-escalation/guide-to-writing-consequences.md"
+    purpose: "Style and authoring guide for consequence cards under the escalation engine."
+    tags: ["doc-type:iteration", "audience:designer-facing"]
+
+  - path: "iteration/resolution/candidates/resilience-and-tag-escalation/consequences.yaml"
+    purpose: "Prototype card database for consequence cards across Severities 1-4."
+    tags: ["doc-type:content-library", "audience:designer-facing"]
+
+  - path: "iteration/resolution/candidates/resilience-and-tag-escalation/equipment.yaml"
+    purpose: "Prototype armor and domain table cards establishing Resilience values."
+    tags: ["doc-type:content-library", "audience:designer-facing"]
+
+  - path: "iteration/resolution/candidates/resilience-and-tag-escalation/gamemaster-guide-patch.md"
+    purpose: "Proposed patch to gamemaster-guide.md integrating consequence curation tactics."
+    tags: ["doc-type:iteration", "audience:designer-facing"]
+
+  - path: "iteration/resolution/candidates/resilience-and-tag-escalation/players-guide-patch.md"
+    purpose: "Proposed patch to players-guide.md integrating consequence strategy."
+    tags: ["doc-type:iteration", "audience:designer-facing"]
+
+  - path: "iteration/resolution/candidates/resilience-and-tag-escalation/evaluation.md"
+    purpose: "Evaluation scorecard of advantages, disadvantages, invariants, and open design questions."
+    tags: ["doc-type:iteration", "audience:designer-facing"]
+
+  - path: "iteration/resolution/candidates/resilience-and-tag-escalation/multi-deck-integration.md"
+    purpose: "Details integration between consequence drafting and the 10+ Multi-Deck Consequence Ecosystem."
+    tags: ["doc-type:iteration", "audience:designer-facing", "core-concept:consequences", "core-concept:action-resolution"]

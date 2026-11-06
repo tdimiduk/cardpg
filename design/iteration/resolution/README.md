@@ -61,7 +61,7 @@ Assume standard `Impact` generation (defender plays any reactive `Defend` stack,
 ### Step 2: Armor, Tiers, and Minion Math
 
 - How does heavy armor (e.g., Full Plate) differentiate from unarmored clothing against small vs. large `Impact` totals?
-- How are minions/mooks handled symmetrically via stats (e.g., `Resilience 0/1` or `Pool Size 1`) without ad-hoc monster rules?
+- How are minions/mooks handled symmetrically via stats (e.g., `Resilience 1`) without ad-hoc monster rules?
 - How many severity tiers are used, and what does the terminal exit state (`Taken Out` / crisis rescue clock) look like?
 
 ### Step 3: Decisive Downward Spiral & Domain Decoupling
@@ -88,5 +88,5 @@ Walk through three concrete post-Impact exchanges using real numbers:
 
 See **[candidates/README.md](candidates/README.md)** for candidate details and the retired catalog:
 
-- **Active Candidate:** **[candidates/consequence-pool-tag-escalation/](candidates/consequence-pool-tag-escalation/README.md)** _(Full Proposal Suite)_: Post-Impact layered pool fill (`1 Impact = 1 Card`) + _"I Cut, You Choose"_ consequence drafting market + localized leaf-tag escalation.
+- **Active Candidate:** **[candidates/resilience-and-tag-escalation/](candidates/resilience-and-tag-escalation/README.md)** _(Full Proposal Suite)_: Post-Impact card draws (`1 Impact = 1 Card`) + _"I Cut, You Choose"_ consequence curation + localized leaf-tag escalation.
 - **Retired Candidates & Post-Mortems:** Preserved in **[`candidates/retired/`](candidates/README.md#2-retired-candidates--post-mortems-retired)** (including _Standalone Tag Escalation_, _Consolidated 3-Tier Cards_, _Declared Defense Effort_, and _Push Your Luck_). For the 2-sentence summary clearinghouse, see **[discarded-ideas.md](discarded-ideas.md)**.
