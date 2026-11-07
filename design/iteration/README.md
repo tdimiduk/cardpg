@@ -57,6 +57,9 @@ This directory serves as the active workshop and incubation space for **caRdPG**
 | [Brief: Inline Card Art Rendering & Embedding Pipeline](card-art-rendering-pipeline-brief.md)                            | Pipeline to embed live card layouts into rules documentation from data/cards/ YAML definitions using native Reflex components.                                   |
 | [Universal Guide to Writing Consequence & Condition Cards](resolution/universal-consequence-authoring.md)                | Universal style and authoring guide for consequence and condition cards across all caRdPG resolution engines.                                                    |
 | [Design Brief: Consequence Scaling, Progression, and Recovery Economics](resolution/consequence-scaling-and-recovery.md) | Design brief exploring how consequence passive penalties, in-combat action recoveries, and out-of-combat task checks interact with character progression and ... |
+| [Candidate Seed: Decoupling or Inverting Defender Choice Width](resolution/candidates/inverted-choice-width-seed.md)     | In the **[Resilience & Tag Escalation Engine](resilience-and-tag-escalation/README.md)**, a single stat (`Resilience`, $R \in \{1 \dots 5\}$) performs three ... |
+| [Initial Thoughts](resolution/candidates/resolution-as-negotiation.md)                                                   | What could a resolution system look like that treated the resolution of an action or an attack as a structured negotiation.                                      |
+| [Zoom out](resolution/zoom-out.md)                                                                                       | Exploring all the stages of resolution, thinking about what we theoretically could do and trying to figure out what degrees of freedom we have that we might ... |
 
 ### Macro Structure & Gameplay Traces
 

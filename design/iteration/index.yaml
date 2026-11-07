@@ -35,6 +35,29 @@ active_design_exploration:
     - core-concept:consequences
     - core-concept:harm
     - core-concept:action-resolution
+  - path: iteration/resolution/candidates/inverted-choice-width-seed.md
+    purpose: 'In the **[Resilience & Tag Escalation Engine](resilience-and-tag-escalation/README.md)**,
+      a single stat (`Resilience`, $R \in \{1 \dots 5\}$) performs three distinct
+      jobs simultaneously:'
+    tags:
+    - doc-type:iteration
+    - audience:designer-facing
+  - path: iteration/resolution/candidates/resolution-as-negotiation.md
+    purpose: What could a resolution system look like that treated the resolution
+      of an action or an attack as a structured negotiation.
+    tags:
+    - doc-type:iteration
+    - audience:designer-facing
+    tags:
+    - doc-type:iteration
+    - audience:designer-facing
+  - path: iteration/resolution/zoom-out.md
+    purpose: Exploring all the stages of resolution, thinking about what we theoretically
+      could do and trying to figure out what degrees of freedom we have that we might
+      be overlooking
+    tags:
+    - doc-type:iteration
+    - audience:designer-facing
   macro_structure_and_traces:
   - name: 'Design Brief: Macro Structure, Session Cadence, and Campaign Roadmap'
     path: iteration/macro-structure-and-gameplay-loop-brief.md
@@ -278,7 +301,9 @@ active_design_exploration:
     - core-concept:action-resolution
     - core-concept:defense
   - path: iteration/resolution/candidates/retired/incremental-impact-mechanics.md
-    purpose: Post-mortem evaluating remainder math, stamina spillover, and fixed 2-card pools; retired due to the 2-card escalation catch-22, interval collapse at low Defense, and loss of swarm merging.
+    purpose: Post-mortem evaluating remainder math, stamina spillover, and fixed 2-card
+      pools; retired due to the 2-card escalation catch-22, interval collapse at low
+      Defense, and loss of swarm merging.
     tags:
     - doc-type:iteration
     - audience:designer-facing
