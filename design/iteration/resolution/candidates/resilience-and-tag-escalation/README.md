@@ -8,8 +8,8 @@ In this engine, resolution is reframed as an **"I Cut, You Choose" consequence d
 
 1. **Layered Draws**: $1\text{ Impact} = 1\text{ Card Drawn}$. Cards fill each severity up to the defender's [[Resilience]] from Severity 1 upward, procedurally building the drawn cards without integer partition math.
 2. **Resilience is the Soak Multiplier**: The defender's gear and nature determine their Resilience, establishing the threshold attackers must reach before they can inflict consequences.
-3. **Clean Soak Threshold ($I < \text{Resilience}$)**: To inflict consequences, an attack must reach the defender's Resilience ($I \ge \text{Resilience}$). If an attack generates fewer points of Impact than Resilience ($I < \text{Resilience}$) and is not combined, it glances off armor or guard with no effect (an isolated attacker generating $I < \text{Resilience}$ does not need to draw cards). Multiple attackers can combine their drawn candidate cards into a single shared set to reach Resilience without escalating card severity.
-4. **Active Condition Rules (`Vulnerable:` and `Redraw:`)**: Escalation hooks are consolidated into Step 2 (Draw Consequences). The prototypical hook is an evergreen **`Vulnerable: [Tags]`** rule (`positioning`, `limbs`, `torso`, `head`, `armor`, `exertion`, `fear`). Matching an unplaced drawn card (Severity $K \le S$) to an active condition (Severity $S$) lets the attacker place that card onto the condition to **draw +1 additional card from Severity $K+1$**, then return all placed cards before Step 3 curation—building an escalating **Consequence Pyramid** when $I \ge \text{Resilience}$.
+3. **Clean Soak Threshold ($\text{Drawn Cards} < \text{Resilience}$)**: To inflict consequences in Step 3 (Curate), total drawn cards must reach the defender's Resilience. If an attack's drawn cards (after checking active `Vulnerable:` conditions and any combined attacks) are fewer than Resilience, it glances off armor or guard with no effect. _(In practice, if an isolated attack generates $I < \text{Resilience}$ and there are not enough active `Vulnerable:` conditions on the defender to reach Resilience, players can skip drawing cards entirely)._ Multiple attackers can combine their drawn candidate cards into a single shared set to reach Resilience without escalating card severity.
+4. **Active Condition Rules (`Vulnerable:` and `Redraw:`)**: Escalation hooks are consolidated into Step 2 (Draw Consequences). The prototypical hook is an evergreen **`Vulnerable: [Tags]`** rule (`positioning`, `limbs`, `torso`, `head`, `armor`, `exertion`, `fear`). Matching an unplaced drawn card (Severity $K \le S$) to an active condition (Severity $S$) lets the attacker place that card onto the condition to **draw +1 additional card from Severity $K+1$**, then return all placed cards before Step 3 curation—both helping sub-threshold hits reach Resilience against compromised targets and building an escalating **Consequence Pyramid**.
 
 ---
 
@@ -34,8 +34,8 @@ In this engine, resolution is reframed as an **"I Cut, You Choose" consequence d
 
 ```mermaid
 flowchart TD
-    A["1. Determine Impact: Defender meets Strength; cards flipped = Impact (I)"] --> B["2. Draw Consequences: Check threshold (I >= Resilience); 1 Impact = 1 card across severities; check active conditions"]
-    B --> C["3. Curate: Attacker chooses cards equal to Resilience to present ('I Cut')"]
+    A["1. Determine Impact: Defender meets Strength; cards flipped = Impact (I)"] --> B["2. Draw Consequences: 1 Impact = 1 card across severities; check active conditions (Vulnerable:)"]
+    B --> C["3. Curate: If drawn cards < Resilience, blow glances off; otherwise attacker chooses Resilience cards to present ('I Cut')"]
     C --> D["4. Suffer Consequence: Defender selects 1 consequence to suffer ('You Choose')"]
 ```
 

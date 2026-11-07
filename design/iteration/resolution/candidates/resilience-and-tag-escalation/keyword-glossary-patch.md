@@ -14,7 +14,7 @@ The number of cards in your **flipped stack** when facing a challenge. In Action
 
 ### Resilience
 
-The soak threshold, per-severity capacity, and presentation count for an entity within a given domain. An isolated attack must generate [[Impact]] at least equal to your Resilience to inflict a [[Consequence]] ($I < \text{Resilience}$ glances off with 0 cards drawn). During Action Resolution, each [[Severity]] holds up to `Resilience` cards before drawing from the next Severity deck, and the attacker curates down to `Resilience` cards to present to the defender (from which the defender chooses and suffers 1). Defaults to **2** for unarmored characters, and **1** for minions.
+The soak threshold, per-severity capacity, and presentation count for an entity within a given domain. During Action Resolution, each [[Severity]] holds up to `Resilience` cards before drawing from the next Severity deck. In Step 3 (Curate), if total drawn cards (including bonus draws from active conditions or combined attacks) are fewer than your Resilience, the blow glances off with no effect; otherwise, the attacker curates down to `Resilience` cards to present to the defender (from which the defender chooses and suffers 1). Defaults to **2** for unarmored characters, and **1** for minions.
 
 ### Consequence
 

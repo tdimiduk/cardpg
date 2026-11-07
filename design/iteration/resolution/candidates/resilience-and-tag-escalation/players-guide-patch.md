@@ -19,17 +19,17 @@ The consequence system transforms action resolution from passive damage calculat
 
 Each card flipped by the defender gives the attacking side **1 Impact = 1 candidate card drawn**. Drawn cards fill each severity up to the defender's [[Resilience]] (baseline 2, modified by armor or traits) from Severity 1 upward:
 
-- The first cards up to Resilience draw from Severity 1. (If an isolated attack's Impact is less than Resilience, it glances off armor or guard with no effect—no cards are drawn unless combined with allies' drawn cards).
-- An attack only reaches higher severities if that _individual attack's Impact_ exceeds Resilience: once Severity 1 has cards equal to Resilience, the next cards up to Resilience draw from Severity 2.
+- The first cards up to Resilience draw from Severity 1.
+- An attack only reaches higher severities natively if that _individual attack's Impact_ exceeds Resilience: once Severity 1 has cards equal to Resilience, the next cards up to Resilience draw from Severity 2.
 - Once Severity 2 is full, the next cards up to Resilience draw from Severity 3.
 - Once Severity 3 is full, each additional point of Impact draws 1 card from the Severity 4 deck.
 - _Severity is determined strictly per attack, never by combining Impact across attacks._
 
-While drawing cards, attackers check active conditions on the defender for rules that modify consequence draws (such as `[[Vulnerable]]: [Tags]` or `redraw:`). Stacking [[Vulnerable]] conditions on a target gives you the option to draw additional higher-severity consequences. This kind of escalation is a key component of how you take down tougher foes.
+While drawing cards, attackers check active conditions on the defender for rules that modify consequence draws (such as `[[Vulnerable]]: [Tags]` or `redraw:`). Stacking [[Vulnerable]] conditions on a target gives you the option to draw additional higher-severity consequences—which both escalates severity and adds to your total drawn cards to help crack heavy armor. _(Table shortcut: If your attack's Impact plus the maximum possible bonus draws from active conditions and combined attacks is still less than the defender's Resilience, you can skip drawing cards since the blow will glance off in Step 3)._
 
 ### Step 3: Curating Presented Cards ("I Cut")
 
-Once consequence draws and active condition rules are resolved, curate cards equal to the defender's Resilience from the drawn cards to present to the defender (returning any unchosen cards to their decks):
+Once consequence draws and active condition rules are resolved, if total drawn cards are fewer than the defender's Resilience, the blow glances off armor or guard with no effect. Otherwise, curate cards equal to the defender's Resilience from the drawn cards to present to the defender (returning any unchosen cards to their decks):
 
 1. **The Higher-Severity Foundation:** Include your highest-severity cards (native and bonus draws) to occupy slots and force severe platform or structural trauma once cards equal to Resilience are saturated.
 2. **Curating the Bottleneck Slot:** If higher severities do not yet fill all slots presented, the remaining slot(s) must be filled from lower severities. Because the defender will naturally pick the lowest-severity option to survive, **use your surplus lower-severity draws to present the sharpest tactical lock or a key `Vulnerable`-enabler into that bottleneck slot**.
@@ -119,8 +119,8 @@ When multiple attackers strike the same target in the same round during Crisis T
 ```mermaid
 flowchart TD
     subgraph Attacker Decision ["Attacker ('I Cut')"]
-        A1["1. Attack Resolves -> Count Impact (I)"] --> A2["2. Draw Cards (I >= Resilience) & Check Active Conditions (Place Matching Severity K <= S Card -> Draw +1 Severity K+1 Card)"]
-        A2 --> A3["3. Return Placed Cards & Curate Resilience Cards: Include Highest Severities, Squeeze Bottlenecks"]
+        A1["1. Attack Resolves -> Count Impact (I)"] --> A2["2. Draw Cards (1 Impact = 1 Card) & Check Active Conditions (Place Matching Severity K <= S Card -> Draw +1 Severity K+1 Card)"]
+        A2 --> A3["3. Return Placed Cards & Curate Resilience Cards (Glances Off if < Resilience): Include Highest Severities, Squeeze Bottlenecks"]
     end
 
     subgraph Defender Decision ["Defender ('You Choose')"]

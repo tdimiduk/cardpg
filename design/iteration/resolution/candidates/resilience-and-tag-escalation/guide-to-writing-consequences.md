@@ -202,7 +202,7 @@ Every consequence card includes an integer `priority:` rating (**1 to 5**). This
    When a GM draws several candidate cards within a severity and has no strong narrative or tactical preference, the GM first performs any available **Vulnerability Exploitations** (placing matching Severity $K \le S$ cards onto active Severity $S$ conditions to draw $+1$ card from Severity $K+1$), returns placed cards to the drawn set, and then simply compares printed `severity` and `priority` numbers to select cards in seconds.
 2. **VTT, Digital Tools, and Solo AI Automation**:
    Automated curation scripts can execute deterministic, high-quality "I Cut" curation:
-   - _Step 1 (Vulnerability Exploitation)_: Check drawn cards against active conditions (highest severity first). For each matching condition, place a matching unplaced card (Severity $K \le S$) on the condition and draw 1 additional card from Severity $K+1$.
+   - _Step 1 (Vulnerability Exploitation)_: Check drawn cards against active conditions (lowest severity first, so newly drawn higher-severity cards can chain into higher-severity conditions). For each matching condition, place a matching unplaced card (Severity $K \le S$) on the condition and draw 1 additional card from Severity $K+1$.
    - _Step 2 (Return Placed Cards & Curation)_: Return all placed cards to the drawn set, and sort all cards by `severity` descending, then `priority` descending.
    - _Step 3_: Present cards equal to the defender's Resilience to the defender.
 

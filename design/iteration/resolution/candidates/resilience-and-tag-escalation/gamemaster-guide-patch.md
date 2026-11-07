@@ -50,7 +50,7 @@ Every consequence card features a printed **`Priority` rating (1 to 5)** represe
 
 When a GM is running combat without a strong tactical opinion, wants to keep the pace blistering, or is automating enemy turns via **Virtual Tabletop (VTT)** software, use the **Default Curation Algorithm**:
 
-1. **Vulnerability Exploitation First ("Place to Draw")**: Check drawn cards against the defender's start-of-round active conditions (highest severity first). For each active Severity $S$ condition, if an unplaced drawn card of Severity $K \le S$ matches one of its `Vulnerable` tags, place that card on the active condition and **draw +1 additional card from the Severity $K+1$ deck**.
+1. **Vulnerability Exploitation First ("Place to Draw")**: Check drawn cards against the defender's start-of-round active conditions (lowest severity first, so newly drawn higher-severity cards can chain into higher-severity conditions). For each active Severity $S$ condition, if an unplaced drawn card of Severity $K \le S$ matches one of its `Vulnerable` tags, place that card on the active condition and **draw +1 additional card from the Severity $K+1$ deck**.
 2. **Return Placed Cards & Sort by Severity and Priority**: Return all placed cards to the drawn set, sort all drawn cards by **Severity descending**, then **Priority descending**, and select cards equal to the defender's Resilience. Surplus cards return to their respective decks.
 3. **Drop the Lowest**: Return unselected cards to their respective decks.
 
