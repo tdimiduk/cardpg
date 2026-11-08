@@ -57,6 +57,12 @@ Before designing or prototyping a new resolution mechanic, scan this catalog to 
 - **The Fatal Flaw:** Triggers the 2-card escalation catch-22 (attacker curation + tag upgrades bypasses armor width into instant-kill spikes, while defender choice renders tag upgrades a solved false dilemma), mathematical interval collapse at low Defense ($D \le 3$), and breaks swarm merging.
 - **Deep Dive:** [candidates/retired/incremental-impact-mechanics.md](candidates/retired/incremental-impact-mechanics.md)
 
+### 1.6. Relative Stack Size vs. Defender Impact ($I$ vs. $A$)
+
+- **The Pitch:** Scale consequence severity with the exchange ratio between the defender's flipped `Impact` ($I$) and the attacker's committed `Stack Size` ($A$, cards played from hand) to dampen 5-card alpha-strike KOs and reward high-leverage Cost 0–2 jabs.
+- **The Fatal Flaw:** Category error: harm severity in grounded combat is governed by defender vulnerability and exposure, not attacker effort. Tying severity to $A$ forbids an economical Cost 0 dagger jab from finishing a prone/unhelmed foe (the compromised-opponent finisher paradox); subtracting $A$ from $I$ also makes average cards toxic liabilities (breaking Cards as Fuel) and fails on General Actions and hazards which have no hand stack.
+- **Deep Dive:** [candidates/retired/relative-stack-vs-impact.md](candidates/retired/relative-stack-vs-impact.md)
+
 ---
 
 ## 2. Defense Flip & Pre-Impact Agency

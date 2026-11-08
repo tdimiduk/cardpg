@@ -66,7 +66,7 @@ flowchart LR
 ### Stage 3: `Impact -> Consequences` (The Core Open Space)
 
 - **How it works:** Converting the result of Stage 2 (plus equipment and current table state) into concrete on-table Consequences or states.
-- **Deck flips are part of the cost:** Cards flipped to defend are spent as "effort". While that mechanic can tire out a character, it does in of itself not offer any mechanical way to model penetrating hits or complications from an attempted action.
+- **Input signals** Everything from Stage 2, the table cards on the defender's tableau. The main one of interest here being any previous consequences the defender has suffered.
 
 ### Stage 4: Consequence Severity & Deck Structure (Open Question)
 

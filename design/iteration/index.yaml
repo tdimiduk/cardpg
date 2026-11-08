@@ -48,15 +48,6 @@ active_design_exploration:
     tags:
     - doc-type:iteration
     - audience:designer-facing
-  - path: iteration/resolution/candidates/relative-stack-vs-impact.md
-    purpose: Explores comparing the defender's flipped Impact against the attacker's
-      committed card stack size (Cost) to dampen 5+ card alpha-strikes and keep
-      small attacks meaningful.
-    tags:
-    - doc-type:iteration
-    - audience:designer-facing
-    - core-concept:action-resolution
-    - core-concept:consequences
   - path: iteration/resolution/candidates/single-deck-severity-filtering.md
     purpose: Explores mixing mild and severe consequences in fewer decks per domain
       using filtering, gating, or dual-use cards instead of 4 separate severity decks.
@@ -311,6 +302,16 @@ active_design_exploration:
     purpose: Post-mortem evaluating remainder math, stamina spillover, and fixed 2-card
       pools; retired due to the 2-card escalation catch-22, interval collapse at low
       Defense, and loss of swarm merging.
+    tags:
+    - doc-type:iteration
+    - audience:designer-facing
+    - status:retired
+    - core-concept:action-resolution
+    - core-concept:consequences
+  - path: iteration/resolution/candidates/retired/relative-stack-vs-impact.md
+    purpose: 'Post-mortem evaluating relative stack size versus defender impact; retired
+      due to attacker effort versus defender vulnerability category error, compromised-opponent
+      finisher paradox, cards-as-fuel toxicity, and hazard asymmetry.'
     tags:
     - doc-type:iteration
     - audience:designer-facing
