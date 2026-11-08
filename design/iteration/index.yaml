@@ -48,16 +48,23 @@ active_design_exploration:
     tags:
     - doc-type:iteration
     - audience:designer-facing
+  - path: iteration/resolution/candidates/relative-stack-vs-impact.md
+    purpose: Explores comparing the defender's flipped Impact against the attacker's
+      committed card stack size (Cost) to dampen 5+ card alpha-strikes and keep
+      small attacks meaningful.
     tags:
     - doc-type:iteration
     - audience:designer-facing
-  - path: iteration/resolution/zoom-out.md
-    purpose: Exploring all the stages of resolution, thinking about what we theoretically
-      could do and trying to figure out what degrees of freedom we have that we might
-      be overlooking
+    - core-concept:action-resolution
+    - core-concept:consequences
+  - path: iteration/resolution/candidates/single-deck-severity-filtering.md
+    purpose: Explores mixing mild and severe consequences in fewer decks per domain
+      using filtering, gating, or dual-use cards instead of 4 separate severity decks.
     tags:
     - doc-type:iteration
     - audience:designer-facing
+    - core-concept:consequences
+    - core-concept:harm
   macro_structure_and_traces:
   - name: 'Design Brief: Macro Structure, Session Cadence, and Campaign Roadmap'
     path: iteration/macro-structure-and-gameplay-loop-brief.md

@@ -10,109 +10,107 @@ epistemic_status:
 
 # Core Resolution Mechanics: Open Design Space
 
-## Document Purpose
+## Document Purpose & AI Collaboration Rules
 
-Generative framework for foraging, mixing, and evaluating new **Core Resolution Primitives** in _caRdPG_.
+This document defines the open design space, pipeline stages, and competing tensions for **Resolution Mechanics** in _caRdPG_. It is intentionally kept **free of specific candidate proposals** so that new exploration sessions are not anchored on existing solutions.
 
 > [!IMPORTANT]
-> **How to Use This Document (Human-in-the-Loop Brainstorming):**
-> Do **not** attempt to invent a complete, fully patched end-to-end resolution engine in a single pass, and do **not** pre-load the exhaustive constraint/pitfall catalogs during initial ideation—doing so causes defensive "patchwork design" or minor reskins of existing proposals.
+> **How AI Assistants Should Use This Document:**
 >
-> Instead, follow a **Three-Stage Workflow**:
->
-> 1. **Stage 1 — Divergent Primitive Foraging (Use Only This Document):** Propose 4–6 distinct, atomic **mechanical primitives** (and optionally 1–2 lightweight pairings) that each do one or two jobs with high tactile elegance and grounded ludonarrative feel. Keep descriptions punchy (2–4 sentences per primitive).
-> 2. **Stage 2 — Human-in-the-Loop Mixing & Curation:** Pause and evaluate the raw primitives with the human designer. Select the most compelling primitives and explore how they combine so that individual pieces pull multiple bits of weight together.
-> 3. **Stage 3 — Convergent Stress-Testing (Post-Selection Only):** Once a combined concept shows genuine promise, audit it against `discarded-ideas.md`, `pitfalls.md`, and `constraints.md`.
+> - **Never draft full multi-step rulebook procedures unprompted.** Attempting to invent a complete resolution system in one pass produces high-noise patchwork with hidden fatal flaws.
+> - **When a Seed Document is Attached (`@candidates/...`):** Focus strictly on **pressure-testing and expanding that seed** against the pipeline stages and tensions below. Identify which tensions the seed naturally resolves, where the edge cases or friction points are, and 2–3 minimal options for bridging those gaps. Do not pitch unrelated mechanics.
+> - **When Exploring Without a Seed:** Help analyze the trade-off space, identify hidden coupling between tensions, or—when asked for inspiration on a specific tension—provide **concise 1–2 sentence mechanical sparks / analogies** from board games, card games, or mechanism design so the human designer can quickly scan for useful directions.
 
 ---
 
-## 1. The Self-Contained Input / Output Contract
+## 1. The _caRdPG_ Paradigm & Substrate
 
-Any resolution primitive operates within this core game loop:
+_caRdPG_ differs fundamentally from mainstream d20 and dice-pool RPGs (see [paradigm-shifts.md](../../methodology/paradigm-shifts.md) for full context):
 
-- **The 24-Card Substrate:** Each character has a 24-card deck representing stamina, focus, and training. Every card has numerical stats for all three Colors: `Red` (Force), `Yellow` (Finesse), and `Blue` (Discipline).
-- **Fixed Input (`Strength`, `Color`, `Impact`):** When facing an attack or challenge of `(Strength, Color)`, the defender may optionally play a reactive `Defend` card from hand, then flips cards from the top of their deck into a **flipped stack** until the cumulative Color value meets or exceeds `Strength`. The number of cards in the flipped stack is the **Impact ($I$)**.
-- **Why Deck Flips Alone Are Not Enough:** A single deck flip is only $\sim 1/24\text{th}$ of an endurance cycle, and `Fatigue` cards are not added until reshuffling on deck exhaustion. Fights cannot rely on deck depletion alone to conclude; penetrating hits must inflict on-table **Consequence Cards** (fleeting tactical impairments cleared by in-combat `Action:` recoveries, or lasting trauma requiring out-of-combat `Task:` care).
-- **What Consequence Cards Already Do (Settled Baseline):** Every Consequence Card has a continual `passive:` effect that tangibly hinders the character. However, these passives target _diverse tactical vectors_ depending on the nature of the harm: some directly degrade future defense (e.g., `+1 Impact` when defending, or your highest flipped card provides `0` value), while others tax offense or action economy (e.g., must expend an extra card from hand to declare an Attack, or injecting `0/0/0` status cards into the deck). Because not every consequence's passive directly increases future defense flips, the resolution engine still needs a reliable way for accumulated conditions to drive vertical escalation toward defeat.
-- **Fixed Output (Escalating Consequences, Never Instant Death):** Resolution determines which on-table Consequence(s) the target suffers and how they escalate toward an actionable incapacitation/crisis state (`Unconscious`, `Bleeding Out`, `Pinned`)—never sudden one-shot death against a fresh character.
-- **Grounded & Universal:** Combat rounds represent 2-3 seconds of real-time action (mechanics must make intuitive physical/narrative sense in a real fight) and resolve all characters simultaneosly, while the same core math resolves social and environmental challenges without a global "Unified Doom" track where social embarrassment advances physical lethality.
+- **The 24-Card Universal Deck:** Each character has a 24-card deck representing stamina, focus, and training. Every card has numerical stats for all three Colors: `Red` (Force), `Yellow` (Finesse), and `Blue` (Discipline). There are no hit point bars, spell slots, or separate stamina pools; every action and defense spends cards from hand or deck.
+- **Success at a Cost (Not Binary Pass/Fail):** Actions do not roll "to hit." The initiating actor sets a challenge, and the resolving actor succeeds or endures by paying the card cost—generating consequences when strained or overmatched.
+- **Simultaneous Rounds & Passing Cadence:** In Crisis Time, all participants plan and resolve actions simultaneously in 2–3 second rounds. Because players draw only 2 cards per round, choosing to **Pass** (rarely less than 1 in 3 rounds, can be much higher if saving up for big cards) to bank cards for actions or hold reactive `Defend` cards is a core tactical decision.
+- **Universal Across Domains & Scales:** The same core math resolves swordfights, courtroom debates, treacherous climbs, and macro-scale clashes (armies, factions).
+- **What Consequence Cards Already Do:** Harm is modeled via `Status` cards (like `Fatigue`, which clutter the deck on reshuffle) and on-table `Consequence` / `Condition` cards. Every on-table Consequence carries a continual `passive:` penalty (taxing offense, hand size, deck quality, or defense) and a concrete recovery `Task:` (out-of-combat) and sometimes `Action:` (in-crisis) .
 
 ---
 
-## 2. What Makes a Great Primitive: Multi-Duty Leverage & Low Ceremony
+## 2. Stages of Resolution & Degrees of Freedom
 
-The best resolution systems are built from **2–3 complementary primitives** where each mechanism pulls multiple pieces of weight at once, allowing the core rulebook procedure to stay at **2–3 crisp steps** (rather than a 4–5 step administrative flowchart).
-
-When foraging for primitives and testing how they mix, look for combinations that naturally cover these **five functional jobs**:
+Resolution flows through four conceptual stages. Most of our exploration focuses on **Stage 3** and **Stage 4**, while keeping track of all signals available from **Stage 1** and **Stage 2**:
 
 ```mermaid
-flowchart TD
-    I["Input: Flipped Stack / Impact (I)"] --> P["2–3 Interlocking Primitives (2–3 Core Rule Steps)"]
-    P --> J1["1. Armor & Shell Cracking"]
-    P --> J2["2. Incremental Impact Value"]
-    P --> J3["3. Contextual Escalation"]
-    P --> J4["4. Swarm Composition"]
-    P --> J5["5. Tactical Agency"]
+flowchart LR
+    S1["1. Initial Action\n(Color + Strength, Stack Size, Intent)"] --> S2["2. Impact Generation\n(Defend from Hand + Deck Flips = Impact)"]
+    S2 --> S3["3. Impact -> Consequences\n(Primary Exploration Space)"]
+    S3 --> S4["4. Consequence Severity\n(Deck & Tier Structure)"]
 ```
 
-1. **Armor Protection _and_ Native Ways Through the Shell:**
-   Good armor should genuinely protect against glancing blows and survive massive single-hit spikes (`Impact 12` from fresh), while a big hit (`Impact 8–12`) cleanly drops a fragile minion. Crucially, look for primitives that offer a **native mechanical pathway to work through or compromise heavy armor's initial shell** with normal attacks—so fighting a knight doesn't default to "all minor hits bounce for zero effect unless you hoard cards for a massive alpha-strike or bring a specialized weapon."
-2. **Incremental Impact Leverage ("Every Flip Matters"):**
-   Forcing a defender to flip 4 cards instead of 2 ($I=4$ vs. $I=2$) should natively grant the attacker tangible leverage, sharper options, or forward progress rather than disappearing as wasted division remainder.
-3. **Contextual Escalation (Without Unified Doom):**
-   Prior consequences on the table should create realistic openings that accelerate a fight toward a decisive finish, without merging unrelated domains into a single global HP/Resilience bar.
-4. **Simultaneous Multi-Attacker / Swarm Composition:**
-   Multiple weak attackers acting simultaneously should meaningfully pressure an armored target, without their combined hits morphing into an instant Tier 4 execution against an unarmored target.
-5. **Tactical Agency & Variance Governance:**
-   Both attacker and defender should feel agency over _how_ a blow lands (e.g., trading footing or guard to protect vital anatomy), while dampening wild deck-draw RNG and avoiding per-flip math or solved "false dilemma" choices.
+### Stage 1: Initial Action (Mostly Settled)
+
+- **How it works:** The attacker (playing an Base Action stack) or the GM (setting a task or hazard) establishes a **`Color` + `Strength`**.
+- **Assessment:** Clean and foundational; changing this would be a major divergence. Only modify Stage 1 if an idea is transformatively good.
+- **Signals available from Stage 1:**
+  - `Color` and `Strength`.
+  - For character and monster attacks: the **committed Stack Size** (number of cards played from hand) and card tags.
+  - Narrative **stated intent** (what the actor is actually trying to do to the target or environment).
+
+### Stage 2: Impact Generation (Settled Scale-Invariant Core)
+
+- **How it works:** After optionally playing a reactive `Defend` stack from hand (and applying passive `Defense` from gear), the resolving character flips cards from the top of their deck until the cumulative value in the challenge's `Color` meets or exceeds the remaining `Strength`. The number of flipped cards is the **`Impact` ($I$)**.
+- **Assessment:** This is the cleanest scale-invariant resolution mechanic we have found (whether `Strength` is 8 against 2–3 value cards or 80 against 20–30 value cards, the flip count scales proportionally).
+- **Signals available at the end of Stage 2:**
+  - The integer **`Impact` ($I$)**.
+  - The **physical flipped stack of $I$ cards** sitting face-up on the table (with their printed `Red`, `Yellow`, and `Blue` numbers, card types, and any flipped `Fatigue`/status cards).
+
+### Stage 3: `Impact -> Consequences` (The Core Open Space)
+
+- **How it works:** Converting the result of Stage 2 (plus equipment and current table state) into concrete on-table Consequences or states.
+- **Deck flips are part of the cost:** Cards flipped to defend are spent as "effort". While that mechanic can tire out a character, it does in of itself not offer any mechanical way to model penetrating hits or complications from an attempted action.
+
+### Stage 4: Consequence Severity & Deck Structure (Open Question)
+
+- **The tension:** We need distinct severity levels of consequences to manage **telegraphed danger** (escalating from minor setbacks to serious trauma and crisis states rather than sudden death).
+- **Open trade-off:** Having ~4 separate severity decks per domain creates a heavy authoring and physical-deck burden. Mixing mild and severe consequences in a single deck per domain could remove that separation layer if paired with clean filtering rules—provided it doesn't introduce wild variance spikes or burdensome filtering ceremony.
 
 ---
 
-## 3. Foraging Territories for New Primitives
+## 3. The Core Tensions in `Impact -> Consequences`
 
-Rather than tweaking numbers on existing formulas, explore fundamentally different **mechanical primitives** across these four questions:
+Any mechanism for converting `Impact` into consequences lives in a web of competing goals. Use these tensions to evaluate what a design primitive gives us and what it trades away:
 
-### Territory A: How Does Armor / Poise Interact with Incoming Impact?
+### A. Lethality, Pacing, and Buffer
 
-- _Beyond pure binary bounce ($I < N \implies \text{nothing}$) or flat division ($\lfloor I / D \rfloor$):_
-- Can armor act as an **active filter, interceptor, or directional guard** (e.g., blocking or downgrading specific consequence types/anatomical zones until compromised, while leaving positional or leverage openings exposed)?
-- Can sub-threshold hits against heavy armor create **native positional friction, guard strain, or opening tokens/states** that subsequent attacks exploit to crack the shell, without turning armor into a generic HP pool?
-- How does a single stat or property on Armor/Nature smoothly separate a fragile minion ($N=1$) from a knight in plate ($N=5$)?
+1. **Anti-One-Shot Protection for PCs:** It should be very hard to take out a fresh PC in a single blow (it should basically never happen unless the players badly blunder into something **way** over their heads).
+2. **Clean Minion Dispatch:** At the same time, the rules should cleanly allow dispatching a fragile "minion" in one solid blow without bespoke monster-only rules.
+3. **Decisive Fights (Neither 1 Hit Nor 20 Conditions):** Combats must drive toward a conclusion without dragging out until a target has accumulated 20 conditions—yet characters need enough headroom to pick up some consequences from adventuring (hiking, stealth, social complications) and then take a few consequences in a fight without automatically getting knocked out.
+4. **No Crushing Early Attrition:** The opening exchanges of a skirmish (generally) shouldn't immediately cripple a character's ability to play their hand/deck before the fight even gets going.
 
-### Territory B: How Does Impact ($I$) Translate into Consequence Selection?
+### B. Attack Economy & Armor Behavior
 
-- _Beyond drawing $I$ cards into a multi-step curation hand:_
-- **Selection & Division Primitives:** Beyond cake-cutting (_"I Cut, You Choose"_), what other low-ceremony selection primitives exist? (e.g., Attacker presents a constrained threat and Defender pays/pivots to deflect it; Veto/Ban-Pick; simultaneous reveal; or threshold-gated overrides).
-- **Flipped-Stack Indexing:** The defender just flipped $I$ cards from their deck onto the table, and those cards have printed `Red`, `Yellow`, and `Blue` numbers. Can the **properties of the flipped stack itself** (its card count, highest/lowest values, or color distribution) directly key into or constrain the consequence outcome, reducing secondary deck-drawing ceremony?
+5. **Every Point of Impact Matters:** Each point of `Impact` an attacker forces should ideally be worth something (rather than vanishing as wasted division remainder).
+6. **Heavy Harness Shrugs Off Minor Blows:** A knight in full harness should be able to mostly ignore routine blows—spending deck flips as physical effort, but suffering no real on-table consequences from minor hits. Heavy harness should also make it harder to get to serious consequences (you can't simply run someone covered in a sheet of steel through with a sword).
+7. **Little Attacks (`Cost 0–2`) Are Not Useless:** Despite armor protection, small/efficient attacks (`Cost 0–2`) must have a real tactical purpose rather than bouncing off for zero value.
+8. **Giant Attacks (`Cost 5+`) Are Not Overly Dominant:** Banking cards for a massive 5+ card swing shouldn't be the dominant, solved strategy to fish for a one-hit KO.
 
-### Territory C: How Do Active Conditions Drive Escalation in Minimal Steps?
+### C. Cross-Domain Coupling Without "Unified Doom"
 
-- _Our leading candidate uses a post-draw ceremony (place matching Tier $K$ card on active condition $\to$ draw Tier $K+1$ card $\to$ scoop and curate). And while Consequence cards already carry continual `passive:` effects, many of those passives penalize offense, hand size, or deck quality rather than defense. How could vertical escalation toward higher severity happen in **0 or 1 core-rules steps**?_
-- **Pre-Resolution Shifts:** What if matching active conditions modify the resolution inputs _before_ consequences are drawn (e.g., matching vulnerabilities directly lower effective armor/soak threshold or shift the starting draw tier upward)?
-- **Anatomical / Domain Slot Collisions:** What if consequences occupy distinct locus/posture slots on the character, and hitting an already-occupied locus natively forces an upgrade or spillover cascade without requiring random deck tag-matching?
-- **Universal Defensive Hook on Conditions:** What if, in addition to its unique tactical `passive:` (taxing attacks, hand size, etc.), _every_ active condition also carries a standardized defensive vulnerability or `Impact`/soak modifier when its domain/tag is targeted—pushing escalation entirely into the initial Impact or Tier calculation rather than a post-draw card-swapping phase?
+9. **Not Overly Combat-Focused:** The resolution loop must feel natural for exploration, stealth, and social challenges—not like a tactical wargame subsystem bolted onto non-combat scenes.
+10. **No "Unified Doom":** Suffering a bruised ego or social embarrassment in court must not directly deplete your "consequence absorption" toward getting knocked unconscious by a club in an alleyway.
+11. **Appropriate Cross-Domain Coupling:** Conversely, domains should not be hermetically sealed—if you twist your ankle hiking, it _should_ hurt you in combat; if you are caught sneaking into a manor at night, it _should_ make negotiating with the seneschal tomorrow morning harder.
 
-### Territory D: How Do Multiple Attackers Combine Pressure?
+### D. Agency Distribution
 
-- How can 3–4 attackers targeting one defender in a simultaneous round combine their pressure naturally (e.g., flanking/saturating defensive slots, exhausting guard capacity across attacks, or pooling candidate options) in a single clean rule?
-
----
-
-## 4. Quick Heuristics for Stage 1 & Stage 2 Evaluation
-
-When reviewing brainstormed primitives with the human designer, ask three questions:
-
-1. **The Multi-Duty Check:** Which of the 5 Functional Jobs does this primitive solve natively, and what partner primitive would it need to cover the rest?
-2. **The Ceremony / Step-Count Check:** Does this primitive let us express the core resolution loop in **2–3 intuitive steps** (pushing special cases onto equipment and condition card text), or does it require a multi-phase procedural ceremony on every hit?
-3. **The Isomorphism Filter ("Same Thing, Extra Steps"):** Strip away the vocabulary—is this genuinely a new mechanical dynamic, or is it just an existing divisor/drafting rule translated into intermediate tokens?
+12. **Meaningful Defender Agency:** We want more defender interactivity in how consequences land ("rolling with the blow", choosing trade-offs, or counter-offering) than a purely passive lookup or random draw.
+13. **Forward-Looking Attacker Agency:** We don't necessarily need heavy attacker micro-decisions inside the `Impact -> Consequences` step itself, though giving the attacker a clear way to think about _how they are driving a fight forward_ across the resolution process is valuable.
 
 ---
 
-## 5. Active & Historical Benchmarks (For Stage 3 Comparison)
+## 4. Reference Catalogs (For Later Stress-Testing)
 
-Once a primitive combination is selected for deeper development, compare it against our established benchmark:
+When an idea or seed matures enough to test as a full candidate, cross-check it against:
 
-- **Leading Candidate — [Resilience & Tag Escalation Engine](candidates/resilience-and-tag-escalation/README.md):** Uses `1 Impact = 1 Card` layered into severities of width Resilience, paired with _"I Cut, You Choose"_ consequence presentation and tag-based bonus draws.
-  - _Strengths to Match:_ `1 Impact = 1 Card` acts as an analog state computer that simultaneously handles soak ($I < \text{Resilience}$), multiplicative top-end scaling, intra-severity curation, and multi-attacker presentation merging.
-  - _Awkwardnesses to Beat:_ Requires a 4-step procedural ceremony in the core rules (specifically Step 2 vulnerability checks and Step 3 curation), causes isolated sub-Resilience attacks against heavy armor to bounce with zero native progress, and draws large hands of cards on heavy hits.
-- **Stage 3 Audit References:** When stress-testing a mature candidate, consult [discarded-ideas.md](discarded-ideas.md), [pitfalls.md](pitfalls.md), [constraints.md](constraints.md), and [history.md](history.md).
+- **[candidates/README.md](candidates/README.md)** — Active candidate proposals and standalone exploration seeds.
+- **[constraints.md](constraints.md)** — Detailed specification of settled engine invariants.
+- **[pitfalls.md](pitfalls.md)** — Catalog of recurring failure modes and the proposal audit checklist.
+- **[discarded-ideas.md](discarded-ideas.md)** & **[history.md](history.md)** — Prior mechanics and playtested generations that were retired and why.
