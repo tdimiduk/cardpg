@@ -66,7 +66,8 @@ flowchart LR
 ### Stage 3: `Impact -> Consequences` (The Core Open Space)
 
 - **How it works:** Converting the result of Stage 2 (plus equipment and current table state) into concrete on-table Consequences or states.
-- **Input signals** Everything from Stage 2, the table cards on the defender's tableau. The main one of interest here being any previous consequences the defender has suffered.
+- **Input signals:** Everything from Stage 2, the table cards on the defender's tableau. The main one of interest here being any previous consequences the defender has suffered.
+- **Core Ludological Role:** This stage governs how attack volume and intensity translate into fight momentum. It determines whether small/moderate Impact results create meaningful tactical control (hindering the defender's upcoming actions, stripping guard, or setting up follow-ups) or simply vanish, and how concentrated investments convert into decisive outcomes.
 
 ### Stage 4: Consequence Severity & Deck Structure (Open Question)
 
@@ -91,7 +92,12 @@ Any mechanism for converting `Impact` into consequences lives in a web of compet
 5. **Every Point of Impact Matters:** Each point of `Impact` an attacker forces should ideally be worth something (rather than vanishing as wasted division remainder).
 6. **Heavy Harness Shrugs Off Minor Blows:** A knight in full harness should be able to mostly ignore routine blows—spending deck flips as physical effort, but suffering no real on-table consequences from minor hits. Heavy harness should also make it harder to get to serious consequences (you can't simply run someone covered in a sheet of steel through with a sword).
 7. **Little Attacks (`Cost 0–2`) Are Not Useless:** Despite armor protection, small/efficient attacks (`Cost 0–2`) must have a real tactical purpose rather than bouncing off for zero value.
-8. **Giant Attacks (`Cost 5+`) Are Not Overly Dominant:** Banking cards for a massive 5+ card swing shouldn't be the dominant, solved strategy to fish for a one-hit KO.
+8. **Concentrated vs. Distributed Card Economy (Burst vs. Control & Certainty):**
+   - **One-Hit Takedowns on High Investment Are Legitimate:** It is not inherently a balance failure if saving up 8–9 cards to score 12 Impact can take an enemy out in a single blow. In _caRdPG_'s card economy (drawing only 2 cards per round), banking 8–9 cards requires passing or doing very little for 4+ rounds, risks severe defensive collapse (leaving an empty draw deck if attacked), forfeits tempo, and wagers an entire encounter's worth of resources on a single action that could be parried, dodged, or blunted by a reactive defense.
+   - **The True Pathology (Sub-Additive Futility):** The real breakdown occurs when spending those same 9 cards across three separate 3-card attacks is _strictly worse_: both substantially less likely to take the enemy out (e.g., because armor soak or condition thresholds reset between hits) _and_ devoid of meaningful intermediate value.
+   - **The Desired Equilibrium (Efficiency vs. Control & Variance):** Taking an enemy out in **1 blow with 9 cards** vs. in **4 blows with 12 cards** is a healthy, desirable dynamic if and only if the distributed approach compensates for its higher aggregate card cost:
+     - **Interim Control & Threat Reduction:** The smaller blows hindered the enemy along the way—forcing defensive card expenditures, imposing tactical conditions (`Off Balance`, stripped guard, loss of posture), or disrupting their planned actions, thereby protecting the attacker during the intervening rounds; and/or
+     - **Reliability & Variance Reduction:** The incremental path offers steady, predictable progress that cannot be wiped out in one turn by an unlucky flip or a single high-strength reactive `Defend` stack.
 
 ### C. Cross-Domain Coupling Without "Unified Doom"
 
