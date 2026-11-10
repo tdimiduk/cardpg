@@ -49,7 +49,7 @@ Crisis Time resolves combat, chases, and tense, second-by-second struggles. Play
 
 1. **Plan Step:** Each player draws 2 cards from their deck. Secretly choose your play for the round:
    - **Play an Action:** Commit an Action card from hand (such as an Attack or Stance) along with additional cards from hand equal to its printed [[Cost]] to form an [[Action Stack]].
-   - **Pass:** Take no action this round to conserve cards.
+   - **Pass:** Take no action this round to conserve cards (allowing you to build a larger hand for big attacks, defensive buffers, or opportunistic openings).
    - _Movement:_ Narrative positioning and maneuvering are integral parts of your declared action intent.
 2. **Resolve Step:** All participants reveal their actions simultaneously:
    - Attackers declare their targets and attack Color.

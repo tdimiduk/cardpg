@@ -72,9 +72,42 @@ flavor: "Drive the boss of the shield directly into their guard."
 
 #### Authoring Rules for Action Cards:
 
-1. **The 10x Rule:** Action text must fit within 2–3 lines of physical card text. Complexity belongs in tactical hand combinations, not wall-of-text card rules.
+1. **Keep it readable** Action text must fit within 2–3 lines of physical card text. Complexity belongs in tactical hand combinations, not wall-of-text card rules.
 2. **Strict Keyword & Parser Conformance:** Use recognized Mini-DSL rules keywords (`Action:`, `Task:`, `When`, `Passive:`, `Ongoing`) parsed by [`Core.Rules`](../../core/src/Core/Rules.hs).
 3. **Color Integrity:** Ensure the card's theme strictly adheres to [Colors of Action](../rules/colors-of-action.md) (Red = force/direct exertion, Yellow = agility/timing/precision, Blue = discipline/wit/perception).
+
+#### Action Costs, Multi-Round Pacing, and Ludonarrative Archetypes
+
+Because Crisis Time provides a draw of only 2 cards per round, a card's printed [[Cost]] dictates its operational tempo and tactical weight. Remember the "top card" is also part of the stack, so the actual number of cards consumed is one higher than the [[Cost]]:
+
+- **Cost 0–1 (Fast / Light Attacks):** Very fast little attacks, snap strikes, light jabs, off-hand dagger thrusts, or quick tricks. Inexpensive and agile, these can be played easily alongside defense or held as instant responses to battlefield openings.
+- **Cost 2 (Default / Baseline Attack):** The standard default cost across player and monster decks. Intentionally consumes 3 cards, so that combat naturally has some pauses and only specialized characters/monsters are attacking every round.
+- **Cost 3–4 (Standard / Committed Attacks):** More substantial "standard attacks" and focused maneuvers. They commit most or all of an active turn's cards, representing solid physical or tactical effort.
+- **Cost 5+ ("Big Attacks" / Extended Gambits):** Truly massive, high-commitment plays that require **passing for several turns** to save up enough cards (needing 6+ cards in hand).
+
+When authoring "Big Attack" cards (`Cost 5+`), designers and AI agents must understand that requiring passing for several turns to save up cards is **card-native multi-round pacing**. It does not represent dead turns; it maps directly to distinct ludonarrative realities:
+
+1. **Telegraphed Melee Windups (Red):**
+   - _Fiction:_ Bracing footing, hoisting a two-handed maul, or winding up a massive greatsword strike.
+2. **Arcane Channeling & Ritual Magic (Blue / Red):**
+   - _Fiction:_ Chanting incantations, weaving complex mana threads, or aligning ritual foci across multiple rounds.
+3. **Heavy Ranged Tension & Sighting (Yellow / Red):**
+   - _Fiction:_ Drawing a 150-lb English war bow or spanning a heavy siege crossbow, holding breath, aligning sights, and releasing at maximum extension.
+4. **Opportunistic Stalking & Manufactured Openings (Yellow / Blue):**
+   - _Fiction:_ A rogue studying an opponent's rhythm, slipping into their blind spot, or waiting for an over-extension.
+   - _Designing for Opportunists (The Dual-Toolkit Standard):_ Rogue decks must not consist solely of big finishers. They require a balanced mix of:
+     - _Very Fast Attacks (Cost 0–1):_ Actually less important than you'd think for an "opportunist" A character who tends to keep some cards in hand will have the cards to take advantage of an opening with a "standard" attack.
+     - _Standard Attacks (Cost 2–4):_ Solid, dependable combat maneuvers.
+     - _Big Attacks (Cost 5+):_ Representing the rogue finding or manufacturing their own devastating opening through multiple rounds of intent observation and positioning.
+
+#### The "Shields Down" Dilemma & Defensive Buffer Budgeting
+
+Card authors must account for the defensive disparity between heavy and light characters when budgeting card costs:
+
+- Heavily armored combatants can comfortably spend their entire hand on an attack because plate armor protects them if counterattacked.
+- Lightly armored combatants (rogues, unarmored mages) facing incoming attacks with an empty hand are at higher risk if they take a big attack without an ability to mitigate with [[Defend]] cards from their hand.
+- Therefore, lightly armored characters rarely attack at bare minimum hand size; for a Cost 5+ big attack, they typically pass an extra turn to build a **defensive buffer** (holding 7–8 cards total so they can keep back a reactive dodge or shield spell).
+- _Authoring Guideline:_ When designing Cost 5+ cards for light classes, ensure the payoff is sufficiently decisive to warrant the compound risk of passing for several turns plus the defensive vulnerability of going "shields down."
 
 ---
 
@@ -272,12 +305,12 @@ A knight in full plate (Burden 2) who endures 2 Fatigue Cycles suffers a deck th
 
 When assigning [[Strength]] values to obstacles, labor tasks, and environmental hazard attacks:
 
-| Tier            | Typical Strength | Narrative Scale                                                                                 | Flips & Impact (Casual Attempt) | Expected Consequences (at Def 2) |
-| :-------------- | :--------------: | :---------------------------------------------------------------------------------------------- | :-----------------------------: | :------------------------------: |
-| **Routine**     |    **6 – 8**     | Picking a simple lock, scaling a dry wall, intimidating a nervous guard.                        |    2 – 3 flips (2–3 Impact)     |          1 Consequence           |
-| **Challenging** |   **12 – 16**    | Forcing a jammed portcullis, leaping a chasm, holding ground against a torrent.                 |    4 – 6 flips (4–6 Impact)     |        2 – 3 Consequences        |
-| **Formidable**  |   **20 – 26**    | Swimming through a freezing current, disarming an ancient runic engine, resisting venom.        |    7 – 9 flips (7–9 Impact)     |        3 – 4 Consequences        |
-| **Extreme**     |     **30+**      | Surviving a collapsing cavern roof, withstanding dragon fear, lifting an iron portcullis alone. |     10+ flips (10+ Impact)      |         5+ Consequences          |
+| Tier            | Typical Strength | Narrative Scale                                                                                 | Typical Impact | Expected Consequences (at Def 2) |
+| :-------------- | :--------------: | :---------------------------------------------------------------------------------------------- | :------------: | :------------------------------: |
+| **Routine**     |    **6 – 8**     | Picking a simple lock, scaling a dry wall, intimidating a nervous guard.                        |     2 – 3      |          1 Consequence           |
+| **Challenging** |   **12 – 16**    | Forcing a jammed portcullis, leaping a chasm, holding ground against a torrent.                 |     4 – 6      |        2 – 3 Consequences        |
+| **Formidable**  |   **20 – 26**    | Swimming through a freezing current, disarming an ancient runic engine, resisting venom.        |     7 – 9      |        3 – 4 Consequences        |
+| **Extreme**     |     **30+**      | Surviving a collapsing cavern roof, withstanding dragon fear, lifting an iron portcullis alone. |      10+       |         5+ Consequences          |
 
 > [!NOTE]
 > Every card flipped into the flipped stack is exactly **1 [[Impact]]**. Impact is divided by active [[Defense]] to determine completed [[Consequences]]. Characters resolving challenges from hand (via [[Vigilance]] or prepared Defend actions) generate **0 Impact** for those hand cards.

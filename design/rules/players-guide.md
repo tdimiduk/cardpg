@@ -21,19 +21,39 @@ This guide explores some of the deeper strategies and mechanical interactions in
 
 ## The Art of Hand Management: The High-Risk, High-Reward Gamble
 
-The core rules warn of the "Risk of a Large Hand." This is not a bug, but a central, high-stakes tradeoff in the game's design. While hoarding cards leaves you vulnerable to a **Defensive Collapse**, it is also the primary way to set up the game's most powerful and decisive moments. A large hand represents a deep state of focus, preparation, or patience.
+There is no hard ceiling on your hand size during Crisis Time, but holding many cards is a central, high-stakes trade-off. While hoarding cards leaves you vulnerable to deck exhaustion and **Defensive Collapse**, it is also the primary way to set up the game's most powerful, decisive actions. Because you draw only 2 cards per round in Crisis Time, "big attacks" (Cost 5+) require declaring **Pass** for several turns to save up the necessary [[Action Stack]].
 
-Understanding _why_ you would take this risk is key to mastering the game. It can represent a variety of things:
+Passing to build a large hand is not empty downtime—in the fiction, it represents an intense state of focus, physical preparation, opportunistic patience, or tactical buffering:
 
-### 1. Powering Up
+### 1. Powering Up & Telegraphed Windups
 
-You are gathering your physical energy and mental focus for one overwhelming action. By holding many cards, you are preparing to unleash a "Mighty Blow" or a complex spell with such high [[Strength]] that it will dominate the round, forcing your opponent into a desperate position. This is the ultimate offensive gamble, sacrificing immediate flexibility for the chance to dictate the flow of the fight.
+You are gathering physical leverage or arcane energy for one overwhelming strike:
 
-### 2. Opportunistic Patience
+- **The Telegraphed Swing:** A warrior bracing their footing and hoisting a two-handed maul or greatsword overhead for a bone-crushing blow. Opponents see the danger building across the table, forcing them to scramble or brace.
+- **Channeling Raw Magic:** A spellcaster chanting, tracing glyphs, and weaving mana across consecutive rounds to unleash a cataclysmic spell like _Fireball_.
+- **Drawing a War Bow:** An archer planting their feet, hauling a 150-pound draw-weight war bow to the ear, settling their breathing, and sighting their mark.
 
-You are holding a hand full of versatile answers, waiting for the perfect moment to strike. Like a rogue waiting in the shadows, you aren't committed to a single plan but are prepared for multiple possibilities. This allows you to adapt to the flow of battle and unleash the perfect, high-impact action—like a "Sneak Attack"—at the moment it will be most effective.
+Playing a Cost 5 Action Stack channels all six cards into a single blowout [[Strength]] (often 18–25+), forcing massive consequences through even the heaviest armor.
 
-### 3. Defensive Readiness
+### 2. Opportunistic Patience (The Rogue's Dilemma)
+
+For a rogue or skirmisher, passing does not mean standing idle—it represents stalking the periphery, observing the enemy's guard, and awaiting the decisive moment:
+
+- **Pouncing on Ally Openings:** Saving cards ensures you hold a versatile spread of very fast, low-cost attacks (Cost 0–1) in hand. When an ally knocks a foe prone, shatters their shield, or pins their guard, you have the exact card ready to pounce on that immediate opening on the next round.
+- **Manufacturing Your Own Opening:** Big rogue attacks (Cost 5+) represent taking several rounds of intent observation and positioning to flank, wait out the enemy's rhythm, and line up a fatal assassination strike or precision backstab on your own terms.
+
+### 3. The "Shields Down" Dilemma & Defensive Buffers
+
+A major tactical divide exists between heavily armored warriors and lightly armored specialists (rogues, mages):
+
+- **Heavy Armor Resilience:** A knight in plate (`Defense 3`) who spends their entire hand on a mighty attack can afford to take incoming blows via deck flips. Their armor absorbs the Impact, suffering at most a minor scrape.
+- **Light Armor Fragility:** An unarmored or lightly geared character (`Defense 1`) who spends every card in hand goes completely **"shields down."** If targeted while empty-handed, every flipped card from their deck becomes a direct consequence, risking catastrophic injury or incapacitation.
+
+Because of this, smart rogues and spellcasters often save **more cards than the attack's printed Cost**. By building a larger hand, you retain a **defensive buffer**—keeping back a reaction card (like a lightning dodge, parry, or barrier ward) to protect yourself against disaster without aborting your buildup.
+
+This creates a tense, dramatic decision each round: _Do you go "shields down" to throw your fireball or backstab right now, or pass one more round to keep a defensive buffer?_
+
+### 4. Defensive Readiness
 
 If your large hand is full of [[Defend]] cards and other reactive abilities, you are not setting yourself up for a collapse—you are preparing to weather what comes. This is a calculated defensive posture. You are inviting your opponent's best shot, confident that you can absorb the blow. This leaves them overextended and vulnerable, creating an opening for you to counter-attack on the following round when their own hand is depleted.
 
