@@ -200,6 +200,23 @@ modeling_armor_weapons_combat:
             type: "empirical literature verification"
             author: "tdimiduk"
             summary: "Empirical literature benchmark for Time–Motion Analysis of the 2023 Women's World Boxing Championships Finals."
+      - type: journal_article
+        title: "warming-2016-shield-experimental-archaeology"
+        author: "Unknown"
+        year: n.d.
+        doi_or_url: "https://combatarchaeology.org/wp-content/uploads/2014/10/CA-article-Experimental-archaeology-1.pdf"
+        local_archive: "sources/verisimilitude/warming-2016-shield-experimental-archaeology"
+        epistemic_grade: "experimental_archaeology"
+        description: >
+          Experimental archaeology testing on historical Viking round shield
+          reconstructions, examining active edge deflection, passive impact failure,
+          wood splitting along grain, boss deformation, and leather rim binding
+          structural dissipation.
+        vetting:
+          - date: "2026-11-10"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for warming-2016-shield-experimental-archaeology."
 
 ---
 modeling_physical_costs_of_effort:
@@ -308,6 +325,23 @@ modeling_injury_damage_harm:
             type: "empirical literature verification"
             author: "tdimiduk"
             summary: "Empirical literature benchmark for A Systematic Review of Center of Mass as a Measure of Dynamic Postural Control Following Concussion."
+      - type: journal_article
+        title: "Tactical Combat Casualty Care in the Canadian Forces: lessons learned from the Afghan war"
+        author: "LCol Erin Savage, Maj Colleen Forestier, LCol Nicholas Withers, Col Homer Tien, Capt Dylan Pannell"
+        year: 2011
+        doi_or_url: "https://doi.org/10.1503/cjs.025011"
+        local_archive: "sources/verisimilitude/tien-2011-tccc-battlefield-casualty-care"
+        epistemic_grade: "primary_academic"
+        description: >
+          Military trauma and triage analysis detailing Tactical Combat Casualty Care
+          (TCCC) and Care Under Fire protocols, quantifying the survival priority of
+          fire superiority and heuristic trade-offs under high-threat crisis
+          conditions.
+        vetting:
+          - date: "2026-11-10"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Tactical Combat Casualty Care in the Canadian Forces: lessons learned from the Afghan war."
 
 ---
 weaponry_and_armaments:
@@ -1131,6 +1165,78 @@ foundational_scientific_medical:
           type: "empirical literature verification"
           author: "tdimiduk"
           summary: "Empirical literature benchmark for Preferential processing of tactile events under conditions of divided attention."
+    - type: report
+      title: "Stress, Cognition, and Human Performance: A Literature Review and Conceptual Framework"
+      author: "Mark A. Staal"
+      year: 2004
+      doi_or_url: "https://ntrs.nasa.gov/citations/20060017835"
+      local_archive: "sources/verisimilitude/staal-2004-stress-cognition-human-performance"
+      epistemic_grade: "governmental_standard"
+      publication: "NASA Ames Research Center (NASA/TM-2004-212824)"
+      description: >
+        Foundational NASA technical review of acute stress physiology, attentional
+        narrowing, Easterbrook hypothesis, Gary Klein Recognition-Primed Decision
+        (RPD) model, working memory capacity reduction, and cognitive tunneling
+        under time pressure.
+      vetting:
+        - date: "2026-11-10"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Authoritative NASA Ames Research Center technical monograph comprehensively synthesizing experimental literature on acute stress, cognitive tunnel vision, naturalistic decision making under time pressure, and attentional breakdown."
+    - type: report
+      title: "The Human Factors Analysis and Classification System--HFACS"
+      author: "Scott A. Shappell, Douglas A. Wiegmann"
+      year: 2000
+      doi_or_url: "https://rosap.ntl.bts.gov/view/dot/21482"
+      local_archive: "sources/verisimilitude/shappell-2000-hfacs-human-error"
+      epistemic_grade: "governmental_standard"
+      publication: "Federal Aviation Administration (DOT/FAA/AM-00/7)"
+      description: >
+        Foundational FAA/DOT technical monograph operationalizing James Reason's
+        taxonomy of slips, lapses, rule-based and knowledge-based mistakes,
+        perceptual errors, and latent organizational failures into the Human Factors
+        Analysis and Classification System (HFACS).
+      vetting:
+        - date: "2026-11-10"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Authoritative FAA Civil Aeromedical Institute report operationalizing James Reason's accident models, active vs. latent failures, skill-based slips, rule-based mistakes, and sensory/perceptual misjudgments into a rigorous empirical taxonomy."
+    - type: report
+      title: "Biomechanics of Human Reactions to Slip Events"
+      author: "Rakié Cham, Mark Redfern"
+      year: 2005
+      doi_or_url: "https://stacks.cdc.gov/view/cdc/218305"
+      local_archive: "sources/verisimilitude/cham-2005-biomechanics-reactions-slip-events"
+      epistemic_grade: "governmental_standard"
+      publication: "National Institute for Occupational Safety and Health (NIOSH Grant R03OH007533)"
+      description: >
+        Empirical biomechanical investigation into postural balance recovery, lower-
+        extremity EMG activation timing (medial hamstring and vastus lateralis),
+        joint kinetics, and slip severity thresholds following unexpected floor
+        slips.
+      vetting:
+        - date: "2026-11-10"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Authoritative CDC/NIOSH-funded laboratory study quantifying the neuromuscular, temporal, and kinematic boundaries separating successful balance recovery from fall outcomes during unexpected slip events."
+    - type: report
+      title: "The C-OODA: A Cognitive Version of the OODA Loop to Represent C2 Activities"
+      author: "Richard Breton, Robert Rousseau"
+      year: 2005
+      doi_or_url: "http://www.dodccrp.org/events/10th_ICCRTS/CD/papers/280.pdf"
+      local_archive: "sources/verisimilitude/breton-2005-c-ooda-cognitive-decision-loop"
+      epistemic_grade: "governmental_standard"
+      publication: "10th International Command and Control Research and Technology Symposium (DRDC Valcartier / DoD CCRP)"
+      description: >
+        Empirical cognitive engineering model integrating John Boyd's OODA loop with
+        Gary Klein's Recognition-Primed Decision (RPD) model and Endsley's situation
+        awareness framework, detailing cycle breakdown, mental simulation failure,
+        and cognitive friction under time pressure.
+      vetting:
+        - date: "2026-11-10"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Authoritative defense cognitive engineering paper formalizing how Gary Klein's RPD model and situational awareness interface with OODA cycle speed, tempo mismatches, and cognitive breakdown in high-threat, dynamic operating environments."
 
 ---
 modeling_logistics_transport_materials:
