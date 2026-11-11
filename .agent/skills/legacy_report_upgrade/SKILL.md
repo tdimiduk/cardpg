@@ -125,12 +125,12 @@ Execute strictly one batch at a time. Never launch multiple batches in parallel 
   ```
 - **Context Isolation:** The subagent verifies clean extraction internally via `view_file` on `extracted.txt` and replies with a concise status report. The parent agent does **not** read `extracted.txt` into the main conversation.
 
-### 2. Quantitative Extraction via `empirical_synthesizer`
+### 2. Quantitative Extraction via `empirical_synthesizer` (Vault-Bound Protocol)
 
 - **Subagent:** `empirical_synthesizer` (`Model: "flash"`, `enable_write_tools: false`).
-- **Input:** Path to vaulted bundle text (e.g. `design/research/sources/verisimilitude/<slug>/extracted.txt`).
-- **Prompt:** Instruct the subagent to extract specific quantitative metrics (timescales in seconds, forces, Joules, METs) and draft:
-  1. A structured reference table row or physical taxonomy.
+- **Single-Source Scope:** Pass **strictly one** vaulted bundle path per subagent invocation (e.g. `design/research/sources/verisimilitude/<slug>/extracted.txt`).
+- **Restricted Output (Zero-Unanchored-Prose):** Instruct the subagent to return **only**:
+  1. Structured reference table rows (`| Parameter / Phenomenon | Value / Threshold | Context | Citation |`) where every row ends with a `[^slug-concept]` footnote tag.
   2. Extended GFM footnotes with exact verbatim quotes and `status: unverified`:
      ```markdown
      [^slug-concept]:
@@ -139,23 +139,23 @@ Execute strictly one batch at a time. Never launch multiple batches in parallel 
          quote: "<exact verbatim text from extracted.\*>"
          status: unverified
      ```
-- **Context Isolation:** All raw text processing stays within the subagent's isolated context.
+- **Context Isolation:** All raw text processing stays within the subagent's isolated context. Never ask the subagent to write free-form narrative prose or unanchored summaries.
 
-### 3. Parent Ingestion & Target Synthesis Update
+### 3. Micro-Sliced Parent Ingestion & Target Synthesis Update
 
 - Inspect existing living synthesis in `design/research/synthesis/<topic>.md` (or create if new).
-- Integrate the subagent's structured table rows and GFM footnote blocks.
+- **Micro-Slicing (<20–30 lines per edit):** Integrate the subagent's structured table rows and GFM footnote blocks in small, surgical slices. Every factual claim, metric, or table row in the synthesis must carry a `[^slug-concept]` footnote.
 - **Epistemic Invariant:** Ensure `vetted_by_human: false` on substantial edits and keep all footnote statuses as `status: unverified`. Never claim human vetting.
 
-### 4. Machine Citation Verification
+### 4. Immediate Machine Citation Verification Gate
 
-Run the citation audit tool immediately:
+Run the citation audit tool with `-u` immediately after each micro-slice edit:
 
 ```bash
-./scripts/audit-citations
+./scripts/audit-citations design/research/synthesis/<topic>.md -u
 ```
 
-Fix any quote punctuation, ellipsis, or sequence mismatches until verification passes cleanly before concluding the chunk.
+The `-u` flag verifies that every quote matches the vault text verbatim and automatically writes clickable `#Lstart-Lend` line anchors into `locator:`. If any citation fails, fix or reject the claim before proceeding to the next source or concluding the chunk.
 
 ---
 

@@ -201,8 +201,18 @@ All quotes are mechanically verified against primary vault text via the citation
 
 ```bash
 ./scripts/audit-citations
-# Or via sources management tool:
-python3 design/research/sources/scripts/archive_source.py check --citations
+# Or target a single file and auto-populate #Lstart-Lend line anchors:
+./scripts/audit-citations design/research/synthesis/<topic>.md -u
 ```
 
 The tooling normalizes typographic differences (curly quotes, dashes, whitespace, line wraps) and verifies that every segment in a quote appears in proper sequence within the source text, providing instant assurance of quotation authenticity prior to human review.
+
+### E. The Vault-Bound Extraction Protocol (Zero-Unanchored-Prose)
+
+Because `audit-citations` only checks claims that have a `[^slug-claim]` footnote, un-footnoted prose or table rows can silently bypass verification. To prevent LLM hallucination and interpolation during synthesis authoring, all agents must follow the **Vault-Bound Extraction Protocol**:
+
+1. **Zero Unanchored Claims:** Every quantitative parameter, latency, threshold, biomechanical cascade, or empirical claim in a synthesis document—and **every row** in a reference table—must carry at least one structured `[^slug-claim]` footnote. Never write free-form explanatory prose from model pretraining memory. If a number or claim cannot be backed by an exact verbatim quote in the local vault, **do not write it**.
+2. **No Speculative Extrapolation Across Game Taxonomies:** Never extrapolate a general scientific model (e.g., human error taxonomies or stress curves) across a comprehensive matrix of game actions (such as `colors-of-action.md` or fantasy/arcane categories) by inventing plausible-sounding clinical failure modes. Syntheses document only what is empirically measured in the vaulted sources.
+3. **Single-Source Subagent Extraction First:** Dispatch `empirical_synthesizer` targeting **strictly one vaulted source bundle** (`extracted.md` or `extracted.txt`) per invocation. The subagent is restricted to returning a structured extraction table where every row is paired 1:1 with a verbatim `quote:` and `locator:` footnote.
+4. **Micro-Slicing & Immediate Verification Gate:** Integrate verified claims into `design/research/synthesis/<topic>.md` in small micro-slices ($\le 20\text{–}30$ lines at a time) rather than full-document rewrites. Run `./scripts/audit-citations design/research/synthesis/<topic>.md -u` immediately after each edit. If any quote fails verification, fix or reject the claim before proceeding.
+5. **Topic Granularity (One Physical Phenomenon per Synthesis):** Keep synthesis documents tightly scoped to a specific physical or physiological domain (e.g., slip/balance biomechanics, cold-water immersion, load carriage) rather than monolithic multi-pillar compendia.
