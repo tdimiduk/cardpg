@@ -151,6 +151,14 @@ design_process_and_research:
       purpose: "A quantitative clinical and neurobiological synthesis of stress-induced analgesia (SIA), dual opioid and non-opioid (endocannabinoid/serotonergic) pathways, static threshold blunting vs. wind-up slope invariance, temporal decay kinetics, and the 'walking wounded' tissue dissociation."
       tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:combat", "core-concept:harm", "core-concept:injury", "core-concept:consequences", "core-concept:fatigue", "core-concept:verisimilitude"]
 
+    - path: "research/synthesis/crisis-agency-and-sacrifice-tradeoffs.md"
+      purpose: "A multidisciplinary empirical synthesis of human agency and tactical triage during crisis failure, establishing the five realistic axes of sacrifice (Position/Space, Stamina/Effort, Gear/Shields, Anatomy/Trauma, Reputation/Composure) grounded in historical fechtbücher, experimental archaeology of shield degradation (Warming 2016), and naturalistic emergency triage (TCCC / Tien et al. 2011)."
+      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:combat", "core-concept:harm", "core-concept:injury", "core-concept:pacing", "core-concept:tempo", "core-concept:movement", "core-concept:consequences", "core-concept:verisimilitude"]
+
+    - path: "research/synthesis/action-failure-modes-and-error-mechanisms.md"
+      purpose: "An empirical taxonomy and comprehensive classification of human action breakdown across physical, sensory, and cognitive systems, classifying every action category in colors-of-action.md across all four pillars and three operational approaches into realistic failure modes, primary error vectors, and physiological recovery costs grounded in Reason (1990), Rasmussen (1983), Hof (2005), Cham & Redfern (2005), Staal (2004), and Breton & Rousseau (2005)."
+      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:combat", "pillar:exploration", "pillar:social", "pillar:downtime", "core-concept:action-resolution", "core-concept:movement", "core-concept:perception", "core-concept:fatigue", "core-concept:harm", "core-concept:consequences", "core-concept:verisimilitude"]
+
   design_theory_and_readings:
     - path: "research/theory/readings/exploration-is-logistics.md"
       purpose: "Analysis of OSR resource management and its application to CardPG's card economy and exploration pacing."

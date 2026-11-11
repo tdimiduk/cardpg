@@ -267,6 +267,24 @@ modeling_physical_costs_of_effort:
         concept: "Stress Hormones (Cortisol, Adrenaline)"
         description: >
           Used to analyze the physiological cost of hypervigilance and the "crash" that follows a prolonged period of stress.
+      - type: journal_article
+        title: "Running backwards: soft landing-hard takeoff, a less efficient rebound"
+        author: "Giovanni A. Cavagna, Marco A. Legramandi, Antonio La Torre"
+        year: 2011
+        doi_or_url: "https://doi.org/10.1098/rspb.2010.1212"
+        local_archive: "sources/verisimilitude/cavagna-2011-backward-running-rebound"
+        epistemic_grade: "primary_academic"
+        description: >
+          Empirical biomechanics of human backward locomotion, demonstrating reversed
+          landing-takeoff asymmetry (soft landing, hard takeoff), disruption of the
+          stretch-shortening cycle, ~30% greater metabolic energy expenditure, and
+          reduced mechanical efficiency relative to forward movement.
+        vetting:
+          - date: "2026-11-10"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Running backwards: soft landing-hard takeoff, a less efficient rebound."
+
 ---
 modeling_injury_damage_harm:
   description: >
