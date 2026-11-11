@@ -24,7 +24,7 @@ All AI agents must strictly respect the boundary between AI generation/auditing 
   - **Differentiate by Confidence:**
     - _High Confidence / Human-Vetted:_ Game design must adapt or explicitly justify a conscious stylization (Casual Realism).
     - _Low Confidence / Unvetted AI Draft:_ Do not ignore the research, but do not break game mechanics to conform to an unverified claim.
-  - **Trigger Investigation:** Propose or dispatch an `EmpiricalResearcher` task to trace primary sources and replace speculative drafts with verified facts.
+  - **Trigger Investigation:** Propose or dispatch a `source_harvester` or `empirical_synthesizer` task (per [.agent/skills/empirical_research/SKILL.md](file:///.agent/skills/empirical_research/SKILL.md)) to trace primary sources and replace speculative drafts with verified facts.
 - **Index vs. File:** If the files/filesystem conflict with the index, stop and ask for clarification.
 
 ## 4. Agent Transparency & Subagent Prompt Hygiene
@@ -62,6 +62,7 @@ When invoking subagents via `invoke_subagent`, explicitly configure the `Model` 
 - **Use `Model: "inherit"` for open-loop systems design and adversarial stress-testing:**
   - `game_systems_designer` (rules architecture, probability balancing, 10x Rule)
   - `rulebook_adversary` (loop/exploit hunting, cognitive load, table ergonomics)
+  - `consequence_designer` (biomechanically grounded consequence design and 1–100 severity/recovery calibration)
     _Rationale:_ Inherits the user's active session model without risking unexpected budget burn from unrequested escalations.
 
 ### Model-Aware Orchestration

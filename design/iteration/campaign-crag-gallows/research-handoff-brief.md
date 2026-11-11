@@ -111,9 +111,9 @@ Your research must adhere strictly to `.agent/standards/empirical_research_stand
 
 ## Subagent Execution Workflow
 
-Follow the procedure in `.agent/workflows/empirical_research.md`:
+Follow the procedure in `.agent/skills/empirical_research/SKILL.md`:
 
 1. **Lead Agent Orchestration:** Review existing repo assets (e.g., `design/research/reports/exertion-recovery-dynamics/report.md`, `design/research/synthesis/hardship-and-exertion.md`) to avoid re-researching documented physiology. Formulate targeted search queries for open-access repositories (PMC, NCBI Bookshelf, DTIC military research).
-2. **`source_harvester` Subagent (`enable_write_tools: true`):** Retrieve and ingest relevant open-access papers using `archive_source.py ingest --commit` per `.agent/skills/empirical_research_subagents/SKILL.md`.
+2. **`source_harvester` Subagent (`enable_write_tools: true`):** Retrieve and ingest relevant open-access papers using `archive_source.py ingest --commit` per `.agent/skills/empirical_research/SKILL.md`.
 3. **`empirical_synthesizer` Subagent (`enable_write_tools: false`):** Extract hard numerical parameters (minutes, METs, % decrements) from vaulted text files (`extracted.txt` / `extracted.md`).
 4. **Lead Agent Integration:** Synthesize extracted metrics into the final living document in `design/research/synthesis/vigilance-and-alertness.md`.

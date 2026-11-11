@@ -108,7 +108,7 @@ Execute strictly one batch at a time. Never launch multiple batches in parallel 
 
 ### 1. Literature Harvesting via `source_harvester`
 
-- **Subagent:** `source_harvester` (`Model: "flash"`, `enable_write_tools: true`) following [empirical_research_subagents/SKILL.md](file:///.agent/skills/empirical_research_subagents/SKILL.md).
+- **Subagent:** `source_harvester` (`Model: "flash"`, `enable_write_tools: true`) following [empirical_research/SKILL.md](file:///.agent/skills/empirical_research/SKILL.md).
 - **Prompt Hygiene (Domain Purity):** Never mention "CardPG", card mechanics, or tabletop rules in the subagent prompt. Frame the prompt purely around the physical phenomenon:
   > _"Retrieve and archive open-access studies on the kinematics and release velocity of historical throwing axes and javelins. Ingest via archive_source.py with --register-catalog --commit, verify clean extraction in extracted.txt, and return the slug, URL, and verification status."_
 - **Ingestion Execution (Subagent):**

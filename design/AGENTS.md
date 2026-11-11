@@ -29,7 +29,7 @@ Always uphold and cross-reference the project's foundational design documents:
    - **Differentiate by Confidence:**
      - _High Confidence / Human-Vetted:_ Game design must adapt or explicitly justify a conscious stylization (Casual Realism).
      - _Low Confidence / Unvetted AI Draft:_ Do not ignore the research, but do not break game mechanics to conform to an unverified claim.
-   - **Trigger Investigation:** Dispatch `SourceHarvester` or `EmpiricalSynthesizer` to trace primary sources and replace speculative drafts with verified facts.
+   - **Trigger Investigation:** Dispatch `source_harvester` or `empirical_synthesizer` to trace primary sources and replace speculative drafts with verified facts.
 6. **Fetch-to-Sources Archival Policy:**
    - Whenever an agent fetches or reads a remote document, web essay, academic paper, or dataset to inform research or design, the agent **must immediately archive a clean copy** into `design/research/sources/`.
    - **Local-First Verification:** Before fetching external sources, check `local_archive` entries in `design/research/verisimilitude-sources.yaml` and `design/research/ludology-sources.yaml` to reuse existing vault bundles.
@@ -46,21 +46,22 @@ Always uphold and cross-reference the project's foundational design documents:
 
 When a task involves deep exploration or high token volume, delegate to specialized subagents defined in our dedicated skills:
 
-- **Empirical Research Vault & Synthesis** ([`.agent/skills/empirical_research_subagents/SKILL.md`](file:///home/tdimiduk/cardpg/cardpg/.agent/skills/empirical_research_subagents/SKILL.md)):
-  - **`SourceHarvester`:** Literature retrieval and vault ingestion (`enable_write_tools: true`). Restricted solely to running `archive_source.py ingest --commit` and registering catalog manifests. Never edits files inside `design/research/sources/` directly.
-  - **`EmpiricalSynthesizer`:** Quantitative domain extraction (`enable_write_tools: false`). Reads local `extracted.txt`/`extracted.md` files to extract Joules, METs, timelines, and material thresholds for living syntheses.
-- **Tabletop Rules & Verification** ([`.agent/skills/tabletop_rules_subagents/SKILL.md`](file:///home/tdimiduk/cardpg/cardpg/.agent/skills/tabletop_rules_subagents/SKILL.md)):
-  - **`GameSystemsDesigner`:** Mathematical modeling of probability spreads, deck attrition rates, and card economy balances.
-  - **`RulebookAdversary`:** Adversarial stress-testing of rules to find degenerate combos, exploit loops, and table tracking friction.
-  - **`VerisimilitudeAuditor`:** Factual plausibility auditing (`enable_write_tools: false`). Cross-examines proposed mechanics against `design/research/synthesis/` using the Gross Violations vs. Casual Realism rubric.
+- **Empirical Research Vault & Synthesis** ([`.agent/skills/empirical_research/SKILL.md`](file:///home/tdimiduk/cardpg/cardpg/.agent/skills/empirical_research/SKILL.md)):
+  - **`source_harvester`:** Literature retrieval and vault ingestion (`EnableWriteTools: true`). Restricted solely to running `archive_source.py ingest --commit` and registering catalog manifests. Never edits files inside `design/research/sources/` directly.
+  - **`empirical_synthesizer`:** Quantitative domain extraction (`EnableWriteTools: false`). Reads local `extracted.txt`/`extracted.md` files to extract Joules, METs, timelines, and material thresholds for living syntheses.
+- **Tabletop Design, Verification & Consequences** ([`.agent/skills/tabletop_design/SKILL.md`](file:///home/tdimiduk/cardpg/cardpg/.agent/skills/tabletop_design/SKILL.md)):
+  - **`game_systems_designer`:** Mathematical modeling of probability spreads, deck attrition rates, and card economy balances.
+  - **`rulebook_adversary`:** Adversarial stress-testing of rules to find degenerate combos, exploit loops, and table tracking friction.
+  - **`verisimilitude_auditor`:** Factual plausibility auditing (`EnableWriteTools: false`). Cross-examines proposed mechanics against `design/research/synthesis/` using the Gross Violations vs. Casual Realism rubric.
+  - **`consequence_designer`:** High-volume consequence drafting grounded in biomechanics/verisimilitude, adhering to the 10-column schema, 1-100 severity/recovery scales, and `audit-consequences` validation.
 
 ### The Rules Verification Triangle
 
 Before finalizing any mechanics or rules module under `design/rules/` or `design/iteration/`, evaluate it through the three-part verification loop:
 
-1. **Systems & Math:** `GameSystemsDesigner` (probability curves, card economy, 10x Rule)
-2. **Ergonomics & Exploits:** `RulebookAdversary` (degenerate loops, tracking friction)
-3. **Physical Plausibility:** `VerisimilitudeAuditor` (cause-and-effect grounding, casual realism)
+1. **Systems & Math:** `game_systems_designer` (probability curves, card economy, 10x Rule)
+2. **Ergonomics & Exploits:** `rulebook_adversary` (degenerate loops, tracking friction)
+3. **Physical Plausibility:** `verisimilitude_auditor` (cause-and-effect grounding, casual realism)
 
 ## 4. Output Conventions
 

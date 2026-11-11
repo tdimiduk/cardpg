@@ -1,10 +1,11 @@
 ---
+name: bundle_topic
 description: Select relevant design/rules/data files via index.yaml, generate a self-contained bundle for web/external discussion, and apply the return proposal back to the repository.
 ---
 
-# Topic Context Bundler & Web Discussion Handoff (`/bundle-topic`)
+# Topic Context Bundler & Web Discussion Handoff (`/bundle_topic`)
 
-This workflow manages the round-trip between Antigravity (local codebase curation and edits) and an external web LLM session (high-level design debate, ludology exploration, and synthesis).
+This skill manages the round-trip between Antigravity (local codebase curation and edits) and an external web LLM session (high-level design debate, ludology exploration, and synthesis).
 
 ---
 
@@ -62,7 +63,7 @@ When the user returns from the web session and pastes the proposal into `design/
 
 1. **Read the Proposal File**: Inspect the decisions, mechanical changes, and target files listed in the proposal.
 2. **Apply Surgical Edits**:
-   - Use `replace_file_content` or `write_to_file` to update canonical files under `design/rules/`, `data/cards/`, or `design/iteration/`.
+   - Use edit tools to update canonical files under `design/rules/`, `data/cards/`, or `design/iteration/`.
    - Maintain documentation integrity and preserve unrelated existing text.
 3. **Index & Metadata Updates**:
    - If a new document or iteration folder was created, add its entry and tags to the nearest `index.yaml`.

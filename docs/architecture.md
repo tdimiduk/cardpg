@@ -169,5 +169,4 @@ Output goes to `./output/`. Useful for visual debugging without a browser.
 ## Related Documentation
 
 - [CODING_STANDARDS.md](./CODING_STANDARDS.md) — Coding conventions and safety rules
-- [.agent/workflows/](./.agent/workflows/) — Development workflows (context recovery, testing, etc.)
-- [.agent/skills/](./.agent/skills/) — Documented skills (testing, dev_server, atomic_css, debug_with_mocks)
+- [.agent/skills/](./.agent/skills/) — Documented skills and slash commands (tabletop_design, empirical_research, bundle_topic, testing, dev_server, etc.)
