@@ -350,6 +350,40 @@ modeling_physical_costs_of_effort:
             type: "empirical literature verification"
             author: "tdimiduk"
             summary: "Empirical literature benchmark for Frontal Plane Dynamic Margins of Stability in Individuals With and Without Transtibial Amputation Walking on a Loose Rock Surface."
+      - type: journal_article
+        title: "Mechanisms of Adaptation from a Multiple to a Single Step Recovery Strategy following Repeated Exposure to Forward Loss of Balance in Older Adults"
+        author: "Christopher P Carty, Neil J Cronin, Glen A Lichtwark, Peter M Mills, Rod S Barrett"
+        year: 2012
+        doi_or_url: "https://doi.org/10.1371/journal.pone.0033591"
+        local_archive: "sources/verisimilitude/carty-2012-compensatory-stepping-adaptation"
+        epistemic_grade: "primary_academic"
+        description: >
+          Quantifies anterior-posterior Margin of Stability (MoS) and compensatory
+          stepping kinematics (toe-off latency ~210-240 ms, foot-contact ~400-470 ms)
+          across single-step and multiple-step recovery trials following forward loss
+          of balance.
+        vetting:
+          - date: "2026-11-11"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Mechanisms of Adaptation from a Multiple to a Single Step Recovery Strategy following Repeated Exposure to Forward Loss of Balance in Older Adults."
+      - type: journal_article
+        title: "Adaptation of the Compensatory Stepping Response Following Predictable and Unpredictable Perturbation Training"
+        author: "Naoya Hasegawa, Shintaro Tanaka, Hiroki Mani, Takahiro Inoue, Yun Wang, Kazuhiko Watanabe, Tadayoshi Asaka"
+        year: 2021
+        doi_or_url: "https://doi.org/10.3389/fnhum.2021.674960"
+        local_archive: "sources/verisimilitude/hasegawa-2021-compensatory-stepping-adaptation"
+        epistemic_grade: "primary_academic"
+        description: >
+          Quantifies dynamic Margin of Stability (MoS) at touchdown and compensatory
+          stepping latencies (step onset ~180-250 ms, step contact ~450-500 ms, 50 ms
+          spinal reflex window) under unpredictable motorized platform slip
+          perturbations in young adults.
+        vetting:
+          - date: "2026-11-11"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Adaptation of the Compensatory Stepping Response Following Predictable and Unpredictable Perturbation Training."
 
 ---
 modeling_injury_damage_harm:

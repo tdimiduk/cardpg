@@ -110,6 +110,7 @@ related_files:
 | [Stress-Induced Analgesia and Acute Trauma Dissociation](synthesis/stress-induced-analgesia.md)                                  | A quantitative clinical and neurobiological synthesis of stress-induced analgesia (SIA), dual opioid and non-opioid (endocannabinoid/serotonergic) pathways, ... |
 | [Crisis Agency and Tactical Sacrifice Trade-Offs](synthesis/crisis-agency-and-sacrifice-tradeoffs.md)                            | A multidisciplinary empirical synthesis of human agency and tactical triage during crisis failure, establishing the five realistic axes of sacrifice (Positio... |
 | [Action Failure Modes, Human Error Vectors, and Biomechanical Breakdown](synthesis/action-failure-modes-and-error-mechanisms.md) | An empirical taxonomy and comprehensive classification of human action breakdown across physical, sensory, and cognitive systems, classifying every action ca... |
+| [Load Strain, Terrain Perturbation, and Locomotor Bailout Mechanics](synthesis/load-strain-and-terrain-bailout-mechanics.md)     | A quantitative biomechanical and orthopedic synthesis of human locomotion under carried loads and uneven/loose rock terrain, establishing metabolic cost esca... |
 
 ### Empirical Reports (`reports/`)
 
