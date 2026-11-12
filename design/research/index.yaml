@@ -528,9 +528,39 @@ design_process_and_research:
     - core-concept:consequences
     - core-concept:verisimilitude
   - path: research/synthesis/cognitive-overload-and-task-shedding-under-stress.md
-    purpose: This synthesis establishes the empirical boundaries governing human cognitive
-      capacity, intentional load-shedding concessions, and involuntary error breakdown
-      under acute time pressure, continuous ...
+    purpose: A quantitative cognitive neuroscience and human factors synthesis establishing
+      empirical boundaries for attentional narrowing, adaptive load-shedding concessions
+      (Sperandio variable reduction, Raby & Wickens hierarchical task triage, Breton
+      RPD satisficing), involuntary breakdown modes (Easterbrook cue constriction,
+      HFACS slips/mistakes/perceptual illusions), vigilance decrement kinetics (20-30 min
+      onset, d' sensitivity vs criterion drift), and sleep debt degradation (25% throughput
+      loss per 24h wakefulness, chronic restriction accumulating to acute deprivation).
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
+    - pillar:exploration
+    - pillar:combat
+    - core-concept:fatigue
+    - core-concept:hardship
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/postural-perturbation-and-balance-recovery.md
+    purpose: A quantitative biomechanics, perturbation, and neuro-motor recovery synthesis
+      establishing the 4 canonical tables of perturbation thresholds (Hof/Carty MoS,
+      platform translations, lean angles, 50 ms spinal reflex horizon), voluntary mitigation
+      concessions (compensatory stepping, BoS displacement, pre-liftoff impulse braking,
+      tactical clinching), unmitigated fall failure kinematics (overload fall arrest, late braking
+      impulse, slip synergy delays), and vulnerability cascades (fatigue reaction time lag,
+      acute BESS balance spikes, multi-planar dual-task sway, 3-10 day recovery curves).
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:combat
+    - pillar:exploration
+    - core-concept:movement
+    - core-concept:pacing
+    - core-concept:fatigue
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude

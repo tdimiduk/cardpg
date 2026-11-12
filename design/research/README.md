@@ -112,7 +112,8 @@ related_files:
 | [Action Failure Modes, Human Error Vectors, and Biomechanical Breakdown](synthesis/action-failure-modes-and-error-mechanisms.md)      | An empirical taxonomy and comprehensive classification of human action breakdown across physical, sensory, and cognitive systems, classifying every action ca... |
 | [Load Strain, Terrain Perturbation, and Locomotor Bailout Mechanics](synthesis/load-strain-and-terrain-bailout-mechanics.md)          | A quantitative biomechanical and orthopedic synthesis of human locomotion under carried loads and uneven/loose rock terrain, establishing metabolic cost esca... |
 | [Martial Defensive Yielding and Shield Triage](synthesis/martial-defensive-yielding-and-shield-triage.md)                             | A quantitative biomechanical, experimental archaeology, and historical martial arts synthesis of defensive yielding, establishing the 4 canonical tables of p... |
-| [Cognitive Overload, Task Shedding, and Error Breakdown Under Stress](synthesis/cognitive-overload-and-task-shedding-under-stress.md) | This synthesis establishes the empirical boundaries governing human cognitive capacity, intentional load-shedding concessions, and involuntary error breakdow... |
+| [Cognitive Overload, Task Shedding, and Error Breakdown Under Stress](synthesis/cognitive-overload-and-task-shedding-under-stress.md) | A quantitative cognitive neuroscience and human factors synthesis establishing empirical boundaries for attentional narrowing, adaptive load-shedding concess... |
+| [Postural Perturbation, Loss of Equilibrium & Dynamic Recovery Mechanics](synthesis/postural-perturbation-and-balance-recovery.md)    | A quantitative biomechanics, perturbation, and neuro-motor recovery synthesis establishing the 4 canonical tables of perturbation thresholds (Hof/Carty MoS, ... |
 
 ### Empirical Reports (`reports/`)
 

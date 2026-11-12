@@ -94,6 +94,32 @@ This synthesis establishes the empirical boundaries governing human cognitive ca
 
 ---
 
+## 4. Vigilance Decrement, Sleep Debt Kinetics & Recovery Windows
+
+| Parameter / Phenomenon                                            | Quantitative Value / Threshold                                                                                                                                                                                        | Experimental / Physical Context                                                                                  | Citation                                                       |
+| :---------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------- |
+| Vigilance decrement onset latency                                 | Robust performance decline manifests within 30 min (first half hour); eliminated by rest pauses, salient interruptions, or feedback                                                                                   | Prolonged visual search (Mackworth Clock) and auditory target monitoring vigils                                  | [^klein-2025-decrement-onset]                                  |
+| Attentional lapse threshold & detection window                    | Attentional lapses defined as RT $\ge 500\text{ ms}$; decrements detectable in sessions $\le 10\text{ min}$ (and as brief as 3 min under sleep loss)                                                                  | Psychomotor Vigilance Task (PVT) visual reaction time monitoring                                                 | [^klein-2025-pvt-lapse-threshold]                              |
+| Perceptual sensitivity decrement magnitude vs. criterion drift    | Statistically significant sensitivity ($d'$) declines average ~20%, but standard vigils are dominated by progressively stricter decision criteria ($\beta$)                                                           | Signal Detection Theory (SDT) analysis across sustained vigilance experiments                                    | [^klein-2025-sensitivity-magnitude-swets]                      |
+| Concurrent tripartite decrement mechanisms                        | Vigilance decrement comprises three concurrent mechanisms: perceptual sensitivity decline, conservative response bias drift, and increased lapse rate                                                                 | Psychometric curve fitting across variable signal strengths in early vs. late vigil periods                      | [^klein-2025-tripartite-mechanisms]                            |
+| Target detection decrement rate in monotonous tasks               | 15% decrease in target detection performance within 30 minutes; accompanied by increased reaction time and error rate                                                                                                 | Monotonous visual monitoring task                                                                                | [^esteban-2019-monotonous-decrement-rate]                      |
+| Vigilance decrement experimental confirmation threshold           | Minimum of 30 minutes continuous measurement required to induce and confirm vigilance decrement                                                                                                                       | Sustained attention experiment protocol duration guidelines                                                      | [^esteban-2019-vigilance-decrement-threshold]                  |
+| Working memory temporal degradation under heavy patrol load       | Main effect of time under 33.28 kg load: 1-back working memory accuracy decreased significantly during Hour 3 vs. Hour 1 ($p = 0.003, r = -0.7$) and Hour 2 ($p = 0.045, r = -0.5$)                                   | Continuous updating of 1-back working memory over a 3-hour loaded march                                          | [^drain-2023-nback-1back-temporal-degradation]                 |
+| Visual response inhibition accuracy degradation under load        | Main effect of load during Hour 1 ($p = 0.024$); accuracy highest under 20.94 kg; accuracy ranged 69%–89% in men, 65%–90% in women across loaded marching                                                             | Visual Go/No-Go task (80% Go / 20% No-Go) administered during loaded marching                                    | [^drain-2023-visual-gono-go-accuracy-load]                     |
+| Cumulative sleep debt dose-response (4h vs. 6h vs. 8h)            | Deficits accumulate across 14 consecutive nights of 4 h and 6 h time in bed (TIB) to levels equivalent to 1, 2, and 3 nights (24–72 h) of acute total sleep loss; 8 h maintains stable baseline                       | Inpatient laboratory study of healthy adults randomized to 4 h, 6 h, or 8 h nocturnal TIB for 14 nights          | [^banks-2007-dose-response-14d]                                |
+| Sleep duration threshold for neurobehavioral accumulation         | Critical threshold $\le 7.0\text{ h}$ sleep duration per night; daytime cognitive deficits and attentional lapses accumulate in direct proportion to sleep restriction dosage and consecutive days                    | Synthesis of large-scale inpatient dose-response trials measuring daily PVT lapses and working memory throughput | [^banks-2007-threshold-7h]                                     |
+| PVT behavioral lapses & microsleep progression                    | Behavioral lapses range from 0.5 s to > 10 s; continuous sleep debt causes lapses to progress to full-blown involuntary sleep attacks requiring external stimulation to awaken                                        | Sustained attention vigilance paradigms; lapses operationalized as microsleep events                             | [^banks-2007-pvt-lapses-microsleeps]                           |
+| Wake state instability and throughput degradation                 | Dynamic, moment-to-moment instability between wake-active and sleep-initiating circuits; simultaneous impairment of sustained attention and working memory throughput                                                 | Repeated-measures bi-hourly cognitive testing during partial sleep restriction protocols                         | [^banks-2007-wake-state-instability]                           |
+| Subjective sleepiness saturation vs. objective deficit divergence | Subjective sleepiness ratings plateau after the first few days (rated as only "moderately sleepy"), while objective PVT lapses continue linear accumulation across 14 days, creating severe miscalibration of fitness | Standardized psychometric sleepiness scales administered in parallel with bi-hourly objective PVT testing        | [^banks-2007-subjective-objective-divergence]                  |
+| Sleep fragmentation impact on recuperative efficacy               | Periodic arousals every 2–3 min (full awakening, postural adjustment, or EEG-only change) completely destroy recuperation despite near-normal total sleep time                                                        | Controlled auditory sleep fragmentation protocol with next-day alertness and performance evaluation              | [^cmnr-1994-sleep-fragmentation-arousal]                       |
+| Chronic partial sleep restriction and cognitive "droning"         | 3.2 to 3.6 h sleep per 24 h in fragmented naps over 58 days in Ranger School produces marginal cognition and "droning" (automatic motor stepping without comprehension or initiative)                                 | U.S. Army Ranger School continuous simulated light infantry operations across 58 days                            | [^cmnr-1994-chronic-sleep-restriction-droning]                 |
+| Partial sleep restriction unit productivity tipping point         | 4 h/night sleep gives higher daily output for only 2–3 days; by Day 3, 4 h sleep unit output falls below 7 h sleep unit despite 3 extra working hours per day, continuing progressive decline                         | Army Unit Resiliency Analysis (AURA) simulation of artillery company performance over 21 operational days        | [^cmnr-1994-partial-restriction-output-tipping-point]          |
+| Oesophageal cooling rate and executive processing decline         | Magnitude of oesophageal temperature decrement significantly correlated with lengthened Stroop completion time and decreased correct responses in digit symbol coding, backward digit span, and PASAT                 | Stirred cold water immersion at 10 °C up to 65 min across variable thermal protection                            | [^taylor-2021-cold-water-head-immersion-tes-correlation]       |
+| Acclimatization divergence: working memory vs. attention          | 7 consecutive daily cold water immersions produced insulative acclimation and recovered working memory, but sustained psychomotor vigilance attention remained impaired across all sessions                           | Repeated cold water immersion protocol evaluating cognitive adaptation                                           | [^taylor-2021-acclimation-wm-vs-attention]                     |
+| Passive rewarming deficit persistence                             | Cognitive deficits in attention and working memory persisted 60–300 min into the passive rewarming phase despite core and skin temperatures returning to baseline; hypothesized acute cerebral vasoconstriction       | Climate chamber cold air exposure (10 °C for 2 h) followed by passive rewarming at 25 °C                         | [^taylor-2021-rewarming-persistence-cerebral-vasoconstriction] |
+
+---
+
 ## Primary Evidence Anchors
 
 [^breton-2005-time-stress-ratio]:
@@ -165,7 +191,7 @@ This synthesis establishes the empirical boundaries governing human cognitive ca
 [^staal-2004-sperandio-atc-strategy-shift]:
     source: staal-2004-stress-cognition-human-performance
     locator: "p. 76 ([extracted.txt#L4022-L4035](../sources/verisimilitude/staal-2004-stress-cognition-human-performance/extracted.txt#L4022-L4035))"
-    quote: "Strategy-shifting and task-shedding often result in economical savings in cognitive resources as workload increases. Sperandio (1971) explored this strategy in ws examination of Air Traffic Controllers (ATC). He found that controllers tend to exercise a regulating effect on their workload through strategy shifting. Observing ATC operations, Sperandio found that controllers under increasing workload conditions (measured by traffic load) tended to shift \*froma direct approach strategy (data needed to verify and possibly achieve separation between aircraft) to a standard approach strategy (data concerning aircraft performance not needed for separation of aircraft). This shift from direct to standard approaches provided less precise but adequate information. In short, “when the traffic level increases, the controller reduces the number of variables that he must process.” (p. 574). For example, during periods of low traffic (low workload) controllers tended to take into account several data points (performance data, flight levels, geographical information, etc.), but when traffic conditions increased significantly, just flight levels were attended to and processed. Sperandio concluded that controllers are economizing their workload with a shift in strategy or method, reducing any redundant information or non-essential information from being processed."
+    quote: "Strategy-shifting and task-shedding often result in economical savings in cognitive resources as workload increases. Sperandio (1971) explored this strategy ... In short, “when the traffic level increases, the controller reduces the number of variables that he must process.” (p. 574). ... Sperandio concluded that controllers are economizing their workload with a shift in strategy or method, reducing any redundant information or non-essential information from being processed."
     status: unverified
 
 [^staal-2004-raby-wickens-load-shedding]:
@@ -302,7 +328,7 @@ This synthesis establishes the empirical boundaries governing human cognitive ca
 
 [^shappell-2000-spatial-disorientation]:
     source: shappell-2000-hfacs-human-error
-    locator: "p. 5 ([extracted.txt](../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt))"
+    locator: "p. 5 ([extracted.txt](../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt)) ([extracted.txt](../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt)) ([extracted.txt](../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt)) ([extracted.txt](../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt))"
     quote: "spatial ... disorientation occurs when the vestibular system ... cannot resolve one’s orientation in space and there- ... fore makes a “best guess” — typically when visual ... (horizon) cues are absent at night or when flying in ... adverse weather."
     status: unverified
 
@@ -340,4 +366,118 @@ This synthesis establishes the empirical boundaries governing human cognitive ca
     source: taylor-2021-cold-exposure-cognitive-performance
     locator: "3.2. Water Immersion Cold Exposure Studies ([extracted.md#L174](../sources/verisimilitude/taylor-2021-cold-exposure-cognitive-performance/extracted.md#L174))"
     quote: "In the study of Seo et al. [28] scores related to the Stroop color word test (word, color, word-color, and interference) measuring the selective attention and the ability to suppress preprogrammed responses (cognitive inhibition) did not change during immersion in cold (13 °C) water but were significantly impaired during the post-immersion recovery. Stroop performance impairments correlated with the increased metabolic rate."
+    status: unverified
+
+[^klein-2025-decrement-onset]:
+    source: klein-2025-vigilance-decrement-75-years
+    locator: "Section 1 Introduction ([extracted.md#L11](../sources/verisimilitude/klein-2025-vigilance-decrement-75-years/extracted.md#L11))"
+    quote: "wherein a decrement in performance with both visual and auditory targets was shown to be robust after the first half hour on the task. Importantly, in this monograph, Mackworth discovered that a salient interruption (telephone call or a half-hour break from the task) or the provision of performance feedback could reduce or eliminate the decrement while urging the subject to be especially attentive had no effect."
+    status: unverified
+
+[^klein-2025-pvt-lapse-threshold]:
+    source: klein-2025-vigilance-decrement-75-years
+    locator: "Section 6 ([extracted.md#L256](../sources/verisimilitude/klein-2025-vigilance-decrement-75-years/extracted.md#L256))"
+    quote: "allows for collecting upward of several hundred trials within a short testing session (typically 10 min or less). Researchers focus on various features of the RT distribution, with typical measures being the mean RT, the standard deviation of RT, the mean 10% slowest RT, and the proportion of “lapsed” responses, defined as RTs exceeding some threshold (conventionally, % of RTs ≥ 500 ms). ... even in PVT administrations as short as 3 min"
+    status: unverified
+
+[^klein-2025-sensitivity-magnitude-swets]:
+    source: klein-2025-vigilance-decrement-75-years
+    locator: "Section 4 ([extracted.md#L171](../sources/verisimilitude/klein-2025-vigilance-decrement-75-years/extracted.md#L171))"
+    quote: "A vigilance decrement attributable to a decline in sensitivity cannot be taken for granted, and indeed, is not very likely across a set of experiments with typical display parameters. The consistent result of passing time is a progressively stricter decision criterion; according to the SDT analysis, this process frequently accounts for all of the decrement in the proportion of true detections, and almost always accounts for at least a part of that decrement. When a statistically significant decrement in d′ did occur, it was on the order of 20%."
+    status: unverified
+
+[^klein-2025-tripartite-mechanisms]:
+    source: klein-2025-vigilance-decrement-75-years
+    locator: "Section 7 ([extracted.md#L306](../sources/verisimilitude/klein-2025-vigilance-decrement-75-years/extracted.md#L306))"
+    quote: "By comparing curves generated from early vs. late performance, highly credible (in the Bayesian sense) evidence was found in favor of a sensitivity decline, a conservative drift in bias, and an increase in lapse rate (failures to respond)."
+    status: unverified
+
+[^esteban-2019-monotonous-decrement-rate]:
+    source: esteban-2019-vigilance-decrement-review
+    locator: "Section 1 ([extracted.md#L9](../sources/verisimilitude/esteban-2019-vigilance-decrement-review/extracted.md#L9))"
+    quote: "A study has shown that target detection performance decreases by 15% in 30 minutes during a monotonous task [9]. This reduction in cognitive efficiency results in increased reaction time, error rate, and may even have fatal consequences."
+    status: unverified
+
+[^esteban-2019-vigilance-decrement-threshold]:
+    source: esteban-2019-vigilance-decrement-review
+    locator: "Section 7.2.1 ([extracted.md#L298](../sources/verisimilitude/esteban-2019-vigilance-decrement-review/extracted.md#L298))"
+    quote: "Vigilance decrement typically requires performance over an extended period of time and enhancement techniques should demonstrate improvements over the entire length of experiment. Thus, researchers in future studies should consider the duration of experiment. At least 30 minutes of measurement should be undertaken to confirm vigilance decrements, as per the prior studies."
+    status: unverified
+
+[^drain-2023-nback-1back-temporal-degradation]:
+    source: drain-2023-cognitive-performance-load-carriage
+    locator: "Results > N-back working memory test > Accuracy, lines 194–195 ([extracted.md#L194-L195](../sources/verisimilitude/drain-2023-cognitive-performance-load-carriage/extracted.md#L194-L195))"
+    quote: "During the 1-backs, there was a main effect of time in participants wearing HIGH (χ2 (2)=9.160, p=0.010). Accuracy decreased during hour 3 when compared with hour 1 (_p_=0.003, _r_=−0.7) and hour 2 (_p_=0.045, _r_=−0.5)."
+    status: unverified
+
+[^drain-2023-visual-gono-go-accuracy-load]:
+    source: drain-2023-cognitive-performance-load-carriage
+    locator: "Results > Visual Go/No Go test > Accuracy, lines 224–227 ([extracted.md#L224-L227](../sources/verisimilitude/drain-2023-cognitive-performance-load-carriage/extracted.md#L224-L227))"
+    quote: "During hour 1, there was a main effect of load (χ2 (3)=9.478, _p_=0.024). Accuracy was greatest in LOW when compared with MED (_p_=0.010, _r_=−0.5), HIGH (_p_=0.002, _r_=−0.6) and V-HIGH (_p_=0.017, _r_=−0.5)... Accuracy ranged from 89% to 69% in men and 90% to 65% in women"
+    status: unverified
+
+[^banks-2007-dose-response-14d]:
+    source: banks-2007-sleep-restriction-recovery
+    locator: "p. 521, Section: Effects of Sleep Reduction on Behavioral Alertness and Cognitive Performance ([extracted.md#L64](../sources/verisimilitude/banks-2007-sleep-restriction-recovery/extracted.md#L64))"
+    quote: "A similar experiment completed in our laboratory12 kept healthy adults (mean age 28 y) in the laboratory for 20 days, randomizing them to either 4, 6, or 8 h time in bed per night for 14 consecutive nights. Psychomotor vigilance test performance and working memory performance were tested every 2 hours throughout each day. Cumulative daytime deficits in both PVT and cognitive throughput were observed for the 4- and 6-h sleep restriction conditions, but not the 8-h condition. In order to quantify the magnitude of cognitive deficits experienced during 14 days of restricted sleep, the effects of sleep restriction were compared to 1, 2, and 3 nights of total sleep deprivation.12 This comparison revealed that both 4- and 6-h sleep periods resulted in the development of impairments of behavioral alertness that increased to levels found after 1, 2, and even 3 nights of total sleep deprivation.12"
+    status: unverified
+
+[^banks-2007-threshold-7h]:
+    source: banks-2007-sleep-restriction-recovery
+    locator: "pp. 521-522, Section: Effects of Sleep Reduction on Behavioral Alertness and Cognitive Performance ([extracted.md#L66](../sources/verisimilitude/banks-2007-sleep-restriction-recovery/extracted.md#L66))"
+    quote: "The remarkable similarity and internal consistency of the dependence of severity of PVT lapsing on the chronic sleep dose suggests that when the nightly sleep period is restricted to ≤7 h, healthy adults have increasing numbers of lapses of attention in proportion to the dose of sleep allowed (between subjects) and the number of days of sleep restriction (within subjects). A similar finding was observed for cognitive throughput performance on a working memory task,12 which is shown in Figure 3."
+    status: unverified
+
+[^banks-2007-pvt-lapses-microsleeps]:
+    source: banks-2007-sleep-restriction-recovery
+    locator: "p. 521, Section: Effects of Sleep Reduction on Behavioral Alertness and Cognitive Performance ([extracted.md#L62](../sources/verisimilitude/banks-2007-sleep-restriction-recovery/extracted.md#L62))"
+    quote: "Performance on psychomotor vigilance tasks requiring vigilant attention is very sensitive to sleep loss in general and sleep restriction in particular.33,34 Many experiments have demonstrated that sleep deprivation increases behavioral lapses during performance,33,34 which are assumed to reflect microsleeps.35,36 As sleep loss continues, lapses can range in duration from 0.5 seconds to well over 10 sec, and they can progress to full blown sleep attacks (i.e., lapses from which subjects will not spontaneously arise without additional stimulation).35,36"
+    status: unverified
+
+[^banks-2007-wake-state-instability]:
+    source: banks-2007-sleep-restriction-recovery
+    locator: "p. 521, Section: Effects of Sleep Reduction on Behavioral Alertness and Cognitive Performance ([extracted.md#L62](../sources/verisimilitude/banks-2007-sleep-restriction-recovery/extracted.md#L62))"
+    quote: "It has been hypothesized37,38 that the lapses produced by sleep loss may originate in sleep-initiating subcortical systems (e.g., hypothalamus, thalamus, and brainstem).39 This has been conceptualized as “wake state instability,”33,34,37 which refers to moment-to-moment shifts in the relationship between neurobiological systems mediating wake maintenance and those mediating sleep initiation.39,40 Behavioral alertness as measured by psychomotor vigilance tasks—or other sustained attention tasks—has proven to be very sensitive to sleep restriction.35,37,38"
+    status: unverified
+
+[^banks-2007-subjective-objective-divergence]:
+    source: banks-2007-sleep-restriction-recovery
+    locator: "pp. 522-523, Section: Sleep Restriction Effect on Subjective Reports of Sleepiness and Mood ([extracted.md#L74](../sources/verisimilitude/banks-2007-sleep-restriction-recovery/extracted.md#L74))"
+    quote: "Like NREM SWA, subjective sleepiness responses during chronic sleep restriction show a different dynamic profile than those found for total sleep deprivation. While the latter results in immediate increases in feelings of sleepiness, fatigue and cognitive confusion, with concomitant decreases in vigor and alertness21,35,36,38,46,47 chronic sleep restriction yields much smaller changes in these psychometric ratings of internal state.10,12 Thus, in contrast to the continuing accumulation of cognitive performance deficits associated with nightly restriction of sleep <8 h, ratings of sleepiness repeatedly made by subjects on standardized sleepiness scales did not parallel performance deficits.12 As a consequence, after a week or two of sleep restriction, subjects were markedly impaired and less alert, but rated themselves subjectively as only moderately sleepy (see Figure 4). This suggests that people frequently underestimate the cognitive impact of sleep restriction and overestimate their performance readiness when sleep restricted."
+    status: unverified
+
+[^cmnr-1994-sleep-fragmentation-arousal]:
+    source: cmnr-1994-food-components-performance
+    locator: "p. 129 ([extracted.txt#L7064-L7068](../sources/verisimilitude/cmnr-1994-food-components-performance/extracted.txt#L7064-L7068))"
+    quote: "All three arousal criteria destroyed the recuperative value of sleep as measured by the subjects’ alertness and performance on the next day. Bonnet’s results were not the result of sleep restriction, as subjects in all groups had near normal total sleep times, but rather they were the result of sleep fragmentation."
+    status: unverified
+
+[^cmnr-1994-chronic-sleep-restriction-droning]:
+    source: cmnr-1994-food-components-performance
+    locator: "p. 130 ([extracted.txt#L7107-L7115](../sources/verisimilitude/cmnr-1994-food-components-performance/extracted.txt#L7107-L7115))"
+    quote: "In one study of one class, Ranger candidates averaged 3.2 h of sleep each night over the 58 days of the school (Pleban et al., 1990). In a second study of two classes, Ranger candidates averaged 3.6 h of sleep each night (Popp and Redmond, in preparation). This sleep was not accrued in a single sleep period but in a several naps over each 24-h period. Anecdotally, cognitive performance in Ranger candidates was marginal, with frequent episodes of what the Rangers call “droning,” in which candidates can put one foot in front of another and respond if challenged but have difficulty grasping their situation or acting on their own initiative."
+    status: unverified
+
+[^cmnr-1994-partial-restriction-output-tipping-point]:
+    source: cmnr-1994-food-components-performance
+    locator: "pp. 130-131 ([extracted.txt#L7144-L7172](../sources/verisimilitude/cmnr-1994-food-components-performance/extracted.txt#L7144-L7172))"
+    quote: "For 2–3 days, the unit that slept less was able, by virtue of having more time in which to work, to put more... Even though the unit that slept for 4 h each night had 3 h more in each 24-h period in which to work, their overall output for the 24-h period fell below that for the unit that slept for 7 h each night by the third day of operations. In addition, according to the model, the unit’s aggregate output continued to fall as the days passed."
+    status: unverified
+
+[^taylor-2021-cold-water-head-immersion-tes-correlation]:
+    source: taylor-2021-cold-exposure-cognitive-performance
+    locator: "Table 3 ([extracted.md#L150-L153](../sources/verisimilitude/taylor-2021-cold-exposure-cognitive-performance/extracted.md#L150-L153))"
+    quote: "Tes at 65 min (drysuit: −0.4 ± 0.2 °C; PDF1: −1.5 ± 0.7 °C; PDF2: −2.8 ± 1.6 °C) ... Increased time to complete SCWT and decreased number of correct responses for digit symbol coding, backward digit span, and the third set of the PASAT with Tes decrease"
+    status: unverified
+
+[^taylor-2021-acclimation-wm-vs-attention]:
+    source: taylor-2021-cold-exposure-cognitive-performance
+    locator: "4.1.2. Water Immersion Cold Exposure Studies ([extracted.md#L198](../sources/verisimilitude/taylor-2021-cold-exposure-cognitive-performance/extracted.md#L198))"
+    quote: "Participants were repeatedly immersed in cold water for 7 days and showed that insulative cold acclimation occurred. Attention (evaluated with the psychomotor vigilance task) worsened during all immersions suggesting no effects of cold acclimation, while WM improved after repeated immersions."
+    status: unverified
+
+[^taylor-2021-rewarming-persistence-cerebral-vasoconstriction]:
+    source: taylor-2021-cold-exposure-cognitive-performance
+    locator: "4.1.1. Climate Chamber Cold Air Exposure Studies ([extracted.md#L192](../sources/verisimilitude/taylor-2021-cold-exposure-cognitive-performance/extracted.md#L192))"
+    quote: "Muller et al. [20] found that CP was reduced both during cold exposure and during the rewarming phase despite the physiological values (e.g., temperature) returning to baseline levels during the rewarming phase; both the distraction theory and the arousal hypothesis could not explain these findings, but authors hypothesized that possible acute brain vascular changes (e.g., vasoconstriction) could provoke the cognitive dysfunctions [31]."
     status: unverified
