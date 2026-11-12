@@ -4,174 +4,533 @@
 # and research syntheses across the Two-Track model.
 
 design_process_and_research:
-  orientation:
-    - path: "research/README.md"
-      purpose: "Orientation and context for the empirical research directory and Two-Track model."
-      tags: ["doc-type:meta", "audience:designer-facing"]
-
-  inspiration_library:
-    - path: "research/inspiration-sources.yaml"
-      purpose: "A curated library of media (books, games, films) and their key design lessons."
-      tags: ["doc-type:content-library", "audience:designer-facing", "core-concept:inspiration"]
-
-  ludology_library:
-    - path: "research/ludology-sources.yaml"
-      purpose: "Catalog of secondary game design theory, essays, and ludological frameworks."
-      tags: ["doc-type:content-library", "audience:designer-facing", "core-concept:ludology", "core-concept:design-theory"]
-
-  factual_bedrock:
-    - path: "research/verisimilitude-sources.yaml"
-      purpose: "A list of historical and scientific sources used to ground the game in casual realism."
-      tags: ["doc-type:content-library", "audience:designer-facing", "core-concept:verisimilitude", "core-concept:research"]
-
-  research_reports:
-    - purpose: "A detailed analysis of pre-modern battlefield trauma, its functional impacts, and progression. Used for designing injury, death, and healing mechanics."
-      tags: ["doc-type:research-report", "audience:designer-facing", "core-concept:harm", "core-concept:injury", "core-concept:healing", "core-concept:lethality", "core-concept:verisimilitude"]
-      components: { report_file: "research/reports/pre-modern_battlefield_injury/report.md", meta_file: "research/reports/pre-modern_battlefield_injury/meta.yaml", prompt_file: "research/reports/pre-modern_battlefield_injury/prompt.md" }
-
-    - purpose: "A scientific analysis of how real-world injuries and hardship affect the human body, providing a factual basis for the game's consequence and harm mechanics."
-      tags: ["doc-type:research-report", "audience:designer-facing", "core-concept:hardship", "core-concept:attrition", "core-concept:injury", "core-concept:fatigue", "core-concept:verisimilitude"]
-      components: { report_file: "research/reports/functional-decline-under-physical-hardship/report.md", meta_file: "research/reports/functional-decline-under-physical-hardship/meta.yaml", prompt_file: "research/reports/functional-decline-under-physical-hardship/prompt.md" }
-
-    - purpose: "A quantitative analysis of the physiological timelines of death following catastrophic trauma. Provides a factual basis for designing high-severity consequences and 'dying' states with specific, evidence-based timers."
-      tags: ["doc-type:research-report", "audience:designer-facing", "core-concept:harm", "core-concept:lethality", "core-concept:consequences", "core-concept:verisimilitude"]
-      components: { report_file: "research/reports/catastrophic-trauma-timelines/report.md", meta_file: "research/reports/catastrophic-trauma-timelines/meta.yaml", prompt_file: "research/reports/catastrophic-trauma-timelines/prompt.md" }
-
-    - purpose: "A detailed tactical and mechanical analysis of pre-modern combat. Note: Its data on armor's metabolic cost and mobility penalties has been superseded by the more detailed 'report-combat-locomotion'."
-      tags: ["doc-type:research-report", "audience:designer-facing", "pillar:combat", "core-concept:pacing", "core-concept:tempo", "core-concept:reach", "core-concept:spacing", "core-concept:armor", "core-concept:verisimilitude"]
-      components: { report_file: "research/reports/combat-dynamics-analysis/report.md", meta_file: "research/reports/combat-dynamics-analysis/meta.yaml", prompt_file: "research/reports/combat-dynamics-analysis/prompt.md" }
-
-    - purpose: "A detailed biomechanical analysis of pre-modern combat locomotion. Its findings on movement speeds and metabolic costs are the current authority and supersede data in 'report-combat-dynamics'."
-      tags: ["doc-type:research-report", "audience:designer-facing", "pillar:combat", "core-concept:movement", "core-concept:fatigue", "core-concept:encumbrance", "core-concept:verisimilitude"]
-      components: { report_file: "research/reports/combat-locomotion/report.md", meta_file: "research/reports/combat-locomotion/meta.yaml", prompt_file: "research/reports/combat-locomotion/prompt.md" }
-
-    - purpose: "A deep-dive research report on the metabolic and biomechanical costs of wearing replica medieval armor, providing quantitative multipliers for plate and maille."
-      tags: ["doc-type:research-report", "audience:designer-facing", "pillar:combat", "core-concept:armor", "core-concept:encumbrance", "core-concept:fatigue", "core-concept:verisimilitude"]
-      components: { report_file: "research/reports/metabolic-cost-of-armor/report.md", meta_file: "research/reports/metabolic-cost-of-armor/meta.yaml", prompt_file: "research/reports/metabolic-cost-of-armor/prompt.yaml" }
-
-    - purpose: "A quantitative analysis of the physiological dynamics of exertion, stress, and multi-stage recovery. Provides a factual basis for designing mechanics related to fatigue, attrition, and the cumulative cost of hardship."
-      tags: ["doc-type:research-report", "audience:designer-facing", "core-concept:fatigue", "core-concept:hardship", "core-concept:attrition", "core-concept:consequences", "core-concept:verisimilitude"]
-      components: { report_file: "research/reports/exertion-recovery-dynamics/report.md", meta_file: "research/reports/exertion-recovery-dynamics/meta.yaml", prompt_file: "research/reports/exertion-recovery-dynamics/prompt.md" }
-
-    - purpose: "A biomechanical, perceptual, and cognitive analysis of positional advantage in pre-modern melee. Used for designing mechanics related to facing, angular attacks, and multi-combatant engagements."
-      tags: ["doc-type:research-report", "audience:designer-facing", "pillar:combat", "core-concept:movement", "core-concept:spacing", "core-concept:perception", "core-concept:verisimilitude"]
-      components: { report_file: "research/reports/positional-advantage/report.md", meta_file: "research/reports/positional-advantage/meta.yaml", prompt_file: "research/reports/positional-advantage/prompt.md" }
-
-    - purpose: "Research on armor effectiveness against different damage types."
-      tags: ["doc-type:research-report", "audience:designer-facing", "core-concept:armor", "core-concept:verisimilitude"]
-      components: { report_file: "research/reports/armor_effectiveness/report.md", meta_file: "research/reports/armor_effectiveness/meta.yaml", prompt_file: "research/reports/armor_effectiveness/prompt.md" }
-
-
-  research_synthesis:
-    - path: "research/synthesis/armor.md"
-      purpose: "A synthesis of research on historical armor, analyzing the fundamental tradeoff between protection and the physiological costs of exertion (metabolic energy, mobility, and fatigue). It provides a factual basis for designing armor mechanics."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "core-concept:armor", "core-concept:encumbrance", "core-concept:fatigue", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/load-carriage-and-pack-biomechanics.md"
-      purpose: "A quantitative synthesis of human and quadrupedal load carriage energetics (LCDA model), pack frame and hip-belt pelvic force transfer, hand/shoulder awkwardness lever arms, Roman sarcina/furca mechanics, and equid/donkey carrying thresholds."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:exploration", "core-concept:encumbrance", "core-concept:fatigue", "core-concept:hardship", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/tactical-movement.md"
-      purpose: "A synthesis of research on historical combat locomotion, providing a factual basis for designing mechanics related to tactical movement, positioning, disengagement, and retreats. It also establishes the canonical vocabulary for tactical footwork (e.g., Passing Step, Traverse Step) that should be used in all related designs."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:combat", "core-concept:movement", "core-concept:spacing", "core-concept:disengagement", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/physical-harm-and-trauma.md"
-      purpose: "A synthesis of research reports on battlefield injuries and physical hardship, providing a factual basis for designing consequences related to physical harm. It maps real-world conditions to the game's severity levels."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "core-concept:harm", "core-concept:injury", "core-concept:consequences", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/consequence-database.md"
-      purpose: "A central hub and calibration guide for the structured, rules-independent databases of physical, cognitive, environmental, and social stress states."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "core-concept:harm", "core-concept:injury", "core-concept:consequences", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/consequences-combat.md"
-      purpose: "A structured, rules-independent database of physical injuries, tactical disruptions, and combat-related trauma."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:combat", "core-concept:harm", "core-concept:injury", "core-concept:consequences", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/consequences-exploration.md"
-      purpose: "A structured, rules-independent database of environmental hazards, travel-related hardship, and wilderness trauma."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:exploration", "core-concept:hardship", "core-concept:consequences", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/consequences-social.md"
-      purpose: "A structured, rules-independent database of social fallout, reputational damage, and psychological stress."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:social", "core-concept:consequences", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/consequences-crafting.md"
-      purpose: "A structured, rules-independent database of workplace accidents, industrial hazards, downtime exhaustion, and material strain."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:downtime", "core-concept:consequences", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/consequences-arcane.md"
-      purpose: "A structured, rules-independent database of magical backdrafts, alchemical toxicity, elemental exposure, and runic failures."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:magic", "core-concept:consequences", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/consequences-logistics.md"
-      purpose: "A structured, rules-independent database of equipment wear, transport breakdowns, supply contamination, and pack animal injuries."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:exploration", "core-concept:consequences", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/hardship-and-exertion.md"
-      purpose: "A synthesis of research on the functional impact of physical hardship, providing a factual basis for designing consequences related to athletics, survival, and exploration. It maps real-world conditions to the game's severity levels."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:exploration", "core-concept:hardship", "core-concept:attrition", "core-concept:consequences", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/catastrophic-trauma-and-lethality.md"
-      purpose: "Translates quantitative research on physiological timelines of death following catastrophic trauma into an evidence-based framework for high-severity consequences and dying states."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "core-concept:harm", "core-concept:lethality", "core-concept:consequences", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/dynamics-of-duel.md"
-      purpose: "Synthesizes the key findings from 'The Dynamics of the Duel' report into a concise summary of actionable design principles for combat pacing."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:combat", "core-concept:pacing", "core-concept:tempo", "core-concept:fatigue", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/combat-spacing-and-reach.md"
-      purpose: "A synthesis of research on historical weapon lengths, armor, and fighting styles, providing a factual basis and reference table for modeling a combatant's tactical 'threat bubble' or area of control."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:combat", "core-concept:reach", "core-concept:spacing", "core-concept:movement", "core-concept:tempo", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/combat-timelines-and-tempos.md"
-      purpose: "A consolidated synthesis of research on the timescales of combat, providing reference tables for physiological phases, performance degradation, and the duration of discrete tactical actions (e.g., firing a bow, standing from prone)."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:combat", "core-concept:pacing", "core-concept:tempo", "core-concept:action-resolution", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/cold-water-immersion-and-hypothermia.md"
-      purpose: "A synthesis of cold-water immersion physiology and hypothermia kinetics, establishing the 1-10-1 principle and distinguishing acute cold shock and neuromuscular incapacitation from slow systemic core cooling."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:exploration", "core-concept:hardship", "core-concept:consequences", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/subterranean-gases-and-blackdamp-toxicity.md"
-      purpose: "A synthesis of subterranean gas behavior, mine damps, flame extinction thresholds, and hypoxic syncope timelines grounded in Haldane (1895)."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:exploration", "core-concept:hardship", "core-concept:consequences", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/action-duration-and-perceptual-present.md"
-      purpose: "An empirical cognitive neuroscience and motor control analysis of human action duration, the 2-3 second 'perceptual present', feed-forward vs. feedback motor programs, and simultaneous action limits under acute combat stress."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:combat", "core-concept:pacing", "core-concept:tempo", "core-concept:perception", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/movement-interception-and-kinematics.md"
-      purpose: "A quantitative biomechanical and kinematic investigation into movement interception, reaction latencies, turning radiuses, weapon reach chords, historical counter-rush techniques, and collision mechanics within close proximity (1-4m)."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:combat", "core-concept:movement", "core-concept:reach", "core-concept:spacing", "core-concept:tempo", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/hydration-and-fluid-deficit-kinetics.md"
-      purpose: "A quantitative clinical and physiological synthesis of adult dehydration grading (% total body water deficit), fluid loss etiology, plasma and urinary osmolar thresholds, multi-system functional degradation curves, and oral vs IV rehydration kinetics grounded in StatPearls (Singh & Tripathi 2023)."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:exploration", "core-concept:hardship", "core-concept:attrition", "core-concept:consequences", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/stress-induced-analgesia.md"
-      purpose: "A quantitative clinical and neurobiological synthesis of stress-induced analgesia (SIA), dual opioid and non-opioid (endocannabinoid/serotonergic) pathways, static threshold blunting vs. wind-up slope invariance, temporal decay kinetics, and the 'walking wounded' tissue dissociation."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:combat", "core-concept:harm", "core-concept:injury", "core-concept:consequences", "core-concept:fatigue", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/crisis-agency-and-sacrifice-tradeoffs.md"
-      purpose: "A multidisciplinary empirical synthesis of human agency and tactical triage during crisis failure, establishing the five realistic axes of sacrifice (Position/Space, Stamina/Effort, Gear/Shields, Anatomy/Trauma, Reputation/Composure) grounded in historical fechtbücher, experimental archaeology of shield degradation (Warming 2016), and naturalistic emergency triage (TCCC / Tien et al. 2011)."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:combat", "core-concept:harm", "core-concept:injury", "core-concept:pacing", "core-concept:tempo", "core-concept:movement", "core-concept:consequences", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/action-failure-modes-and-error-mechanisms.md"
-      purpose: "An empirical taxonomy and comprehensive classification of human action breakdown across physical, sensory, and cognitive systems, classifying every action category in colors-of-action.md across all four pillars and three operational approaches into realistic failure modes, primary error vectors, and physiological recovery costs grounded in Reason (1990), Rasmussen (1983), Hof (2005), Cham & Redfern (2005), Staal (2004), and Breton & Rousseau (2005)."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:combat", "pillar:exploration", "pillar:social", "pillar:downtime", "core-concept:action-resolution", "core-concept:movement", "core-concept:perception", "core-concept:fatigue", "core-concept:harm", "core-concept:consequences", "core-concept:verisimilitude"]
-
-    - path: "research/synthesis/load-strain-and-terrain-bailout-mechanics.md"
-      purpose: "A quantitative biomechanical and orthopedic synthesis of human locomotion under carried loads and uneven/loose rock terrain, establishing metabolic cost escalation (+28%), joint work/power surges (knee +28%, hip +62%), lateral stability margins, voluntary unburdening/bailout concessions, and the acute failure thresholds of lumbar shear, ankle sprains, and tibial fatigue fractures."
-      tags: ["doc-type:research-synthesis", "audience:designer-facing", "pillar:exploration", "core-concept:movement", "core-concept:encumbrance", "core-concept:fatigue", "core-concept:hardship", "core-concept:consequences", "core-concept:injury", "core-concept:verisimilitude"]
-
   design_theory_and_readings:
-    - path: "research/theory/readings/exploration-is-logistics.md"
-      purpose: "Analysis of OSR resource management and its application to CardPG's card economy and exploration pacing."
-      tags: ["doc-type:literature-note", "audience:designer-facing", "pillar:exploration", "core-concept:attrition", "core-concept:fatigue", "core-concept:consequences", "core-concept:clocks"]
-
-    - path: "research/theory/readings/calibrating-your-expectations.md"
-      purpose: "Analysis of Justin Alexander's Casual Realism, mortal power thresholds, and their application to CardPG's grounded heroism."
-      tags: ["doc-type:literature-note", "audience:designer-facing", "core-concept:casual-realism", "core-concept:verisimilitude", "core-concept:progression", "core-concept:card-economy"]
-
-    - path: "research/theory/readings/temporal-spatial-card-mechanisms.md"
-      purpose: "A comparative ludological analysis of tabletop RPGs, wargames, and card systems modeling short round durations (1-3s), non-interrupt spatial engagement, and zero-token multi-round card tracking."
-      tags: ["doc-type:literature-note", "audience:designer-facing", "pillar:combat", "core-concept:pacing", "core-concept:tempo", "core-concept:movement", "core-concept:reach", "core-concept:ludology"]
+  - path: research/theory/readings/exploration-is-logistics.md
+    purpose: Analysis of OSR resource management and its application to CardPG's card
+      economy and exploration pacing.
+    tags:
+    - doc-type:literature-note
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:attrition
+    - core-concept:fatigue
+    - core-concept:consequences
+    - core-concept:clocks
+  - path: research/theory/readings/calibrating-your-expectations.md
+    purpose: Analysis of Justin Alexander's Casual Realism, mortal power thresholds,
+      and their application to CardPG's grounded heroism.
+    tags:
+    - doc-type:literature-note
+    - audience:designer-facing
+    - core-concept:casual-realism
+    - core-concept:verisimilitude
+    - core-concept:progression
+    - core-concept:card-economy
+  - path: research/theory/readings/temporal-spatial-card-mechanisms.md
+    purpose: A comparative ludological analysis of tabletop RPGs, wargames, and card
+      systems modeling short round durations (1-3s), non-interrupt spatial engagement,
+      and zero-token multi-round card tracking.
+    tags:
+    - doc-type:literature-note
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:movement
+    - core-concept:reach
+    - core-concept:ludology
+  factual_bedrock:
+  - path: research/verisimilitude-sources.yaml
+    purpose: A list of historical and scientific sources used to ground the game in
+      casual realism.
+    tags:
+    - doc-type:content-library
+    - audience:designer-facing
+    - core-concept:verisimilitude
+    - core-concept:research
+  inspiration_library:
+  - path: research/inspiration-sources.yaml
+    purpose: A curated library of media (books, games, films) and their key design
+      lessons.
+    tags:
+    - doc-type:content-library
+    - audience:designer-facing
+    - core-concept:inspiration
+  ludology_library:
+  - path: research/ludology-sources.yaml
+    purpose: Catalog of secondary game design theory, essays, and ludological frameworks.
+    tags:
+    - doc-type:content-library
+    - audience:designer-facing
+    - core-concept:ludology
+    - core-concept:design-theory
+  orientation:
+  - path: research/README.md
+    purpose: Orientation and context for the empirical research directory and Two-Track
+      model.
+    tags:
+    - doc-type:meta
+    - audience:designer-facing
+  research_reports:
+  - components:
+      meta_file: research/reports/pre-modern_battlefield_injury/meta.yaml
+      prompt_file: research/reports/pre-modern_battlefield_injury/prompt.md
+      report_file: research/reports/pre-modern_battlefield_injury/report.md
+    purpose: A detailed analysis of pre-modern battlefield trauma, its functional
+      impacts, and progression. Used for designing injury, death, and healing mechanics.
+    tags:
+    - doc-type:research-report
+    - audience:designer-facing
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:healing
+    - core-concept:lethality
+    - core-concept:verisimilitude
+  - components:
+      meta_file: research/reports/functional-decline-under-physical-hardship/meta.yaml
+      prompt_file: research/reports/functional-decline-under-physical-hardship/prompt.md
+      report_file: research/reports/functional-decline-under-physical-hardship/report.md
+    purpose: A scientific analysis of how real-world injuries and hardship affect
+      the human body, providing a factual basis for the game's consequence and harm
+      mechanics.
+    tags:
+    - doc-type:research-report
+    - audience:designer-facing
+    - core-concept:hardship
+    - core-concept:attrition
+    - core-concept:injury
+    - core-concept:fatigue
+    - core-concept:verisimilitude
+  - components:
+      meta_file: research/reports/catastrophic-trauma-timelines/meta.yaml
+      prompt_file: research/reports/catastrophic-trauma-timelines/prompt.md
+      report_file: research/reports/catastrophic-trauma-timelines/report.md
+    purpose: A quantitative analysis of the physiological timelines of death following
+      catastrophic trauma. Provides a factual basis for designing high-severity consequences
+      and 'dying' states with specific, evidence-based timers.
+    tags:
+    - doc-type:research-report
+    - audience:designer-facing
+    - core-concept:harm
+    - core-concept:lethality
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - components:
+      meta_file: research/reports/combat-dynamics-analysis/meta.yaml
+      prompt_file: research/reports/combat-dynamics-analysis/prompt.md
+      report_file: research/reports/combat-dynamics-analysis/report.md
+    purpose: 'A detailed tactical and mechanical analysis of pre-modern combat. Note:
+      Its data on armor''s metabolic cost and mobility penalties has been superseded
+      by the more detailed ''report-combat-locomotion''.'
+    tags:
+    - doc-type:research-report
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:reach
+    - core-concept:spacing
+    - core-concept:armor
+    - core-concept:verisimilitude
+  - components:
+      meta_file: research/reports/combat-locomotion/meta.yaml
+      prompt_file: research/reports/combat-locomotion/prompt.md
+      report_file: research/reports/combat-locomotion/report.md
+    purpose: A detailed biomechanical analysis of pre-modern combat locomotion. Its
+      findings on movement speeds and metabolic costs are the current authority and
+      supersede data in 'report-combat-dynamics'.
+    tags:
+    - doc-type:research-report
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:movement
+    - core-concept:fatigue
+    - core-concept:encumbrance
+    - core-concept:verisimilitude
+  - components:
+      meta_file: research/reports/metabolic-cost-of-armor/meta.yaml
+      prompt_file: research/reports/metabolic-cost-of-armor/prompt.yaml
+      report_file: research/reports/metabolic-cost-of-armor/report.md
+    purpose: A deep-dive research report on the metabolic and biomechanical costs
+      of wearing replica medieval armor, providing quantitative multipliers for plate
+      and maille.
+    tags:
+    - doc-type:research-report
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:armor
+    - core-concept:encumbrance
+    - core-concept:fatigue
+    - core-concept:verisimilitude
+  - components:
+      meta_file: research/reports/exertion-recovery-dynamics/meta.yaml
+      prompt_file: research/reports/exertion-recovery-dynamics/prompt.md
+      report_file: research/reports/exertion-recovery-dynamics/report.md
+    purpose: A quantitative analysis of the physiological dynamics of exertion, stress,
+      and multi-stage recovery. Provides a factual basis for designing mechanics related
+      to fatigue, attrition, and the cumulative cost of hardship.
+    tags:
+    - doc-type:research-report
+    - audience:designer-facing
+    - core-concept:fatigue
+    - core-concept:hardship
+    - core-concept:attrition
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - components:
+      meta_file: research/reports/positional-advantage/meta.yaml
+      prompt_file: research/reports/positional-advantage/prompt.md
+      report_file: research/reports/positional-advantage/report.md
+    purpose: A biomechanical, perceptual, and cognitive analysis of positional advantage
+      in pre-modern melee. Used for designing mechanics related to facing, angular
+      attacks, and multi-combatant engagements.
+    tags:
+    - doc-type:research-report
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:movement
+    - core-concept:spacing
+    - core-concept:perception
+    - core-concept:verisimilitude
+  - components:
+      meta_file: research/reports/armor_effectiveness/meta.yaml
+      prompt_file: research/reports/armor_effectiveness/prompt.md
+      report_file: research/reports/armor_effectiveness/report.md
+    purpose: Research on armor effectiveness against different damage types.
+    tags:
+    - doc-type:research-report
+    - audience:designer-facing
+    - core-concept:armor
+    - core-concept:verisimilitude
+  research_synthesis:
+  - path: research/synthesis/armor.md
+    purpose: A synthesis of research on historical armor, analyzing the fundamental
+      tradeoff between protection and the physiological costs of exertion (metabolic
+      energy, mobility, and fatigue). It provides a factual basis for designing armor
+      mechanics.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - core-concept:armor
+    - core-concept:encumbrance
+    - core-concept:fatigue
+    - core-concept:verisimilitude
+  - path: research/synthesis/load-carriage-and-pack-biomechanics.md
+    purpose: A quantitative synthesis of human and quadrupedal load carriage energetics
+      (LCDA model), pack frame and hip-belt pelvic force transfer, hand/shoulder awkwardness
+      lever arms, Roman sarcina/furca mechanics, and equid/donkey carrying thresholds.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:encumbrance
+    - core-concept:fatigue
+    - core-concept:hardship
+    - core-concept:verisimilitude
+  - path: research/synthesis/tactical-movement.md
+    purpose: A synthesis of research on historical combat locomotion, providing a
+      factual basis for designing mechanics related to tactical movement, positioning,
+      disengagement, and retreats. It also establishes the canonical vocabulary for
+      tactical footwork (e.g., Passing Step, Traverse Step) that should be used in
+      all related designs.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:movement
+    - core-concept:spacing
+    - core-concept:disengagement
+    - core-concept:verisimilitude
+  - path: research/synthesis/physical-harm-and-trauma.md
+    purpose: A synthesis of research reports on battlefield injuries and physical
+      hardship, providing a factual basis for designing consequences related to physical
+      harm. It maps real-world conditions to the game's severity levels.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/consequence-database.md
+    purpose: A central hub and calibration guide for the structured, rules-independent
+      databases of physical, cognitive, environmental, and social stress states.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/consequences-combat.md
+    purpose: A structured, rules-independent database of physical injuries, tactical
+      disruptions, and combat-related trauma.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/consequences-exploration.md
+    purpose: A structured, rules-independent database of environmental hazards, travel-related
+      hardship, and wilderness trauma.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:hardship
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/consequences-social.md
+    purpose: A structured, rules-independent database of social fallout, reputational
+      damage, and psychological stress.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:social
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/consequences-crafting.md
+    purpose: A structured, rules-independent database of workplace accidents, industrial
+      hazards, downtime exhaustion, and material strain.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:downtime
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/consequences-arcane.md
+    purpose: A structured, rules-independent database of magical backdrafts, alchemical
+      toxicity, elemental exposure, and runic failures.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:magic
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/consequences-logistics.md
+    purpose: A structured, rules-independent database of equipment wear, transport
+      breakdowns, supply contamination, and pack animal injuries.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/hardship-and-exertion.md
+    purpose: A synthesis of research on the functional impact of physical hardship,
+      providing a factual basis for designing consequences related to athletics, survival,
+      and exploration. It maps real-world conditions to the game's severity levels.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:hardship
+    - core-concept:attrition
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/catastrophic-trauma-and-lethality.md
+    purpose: Translates quantitative research on physiological timelines of death
+      following catastrophic trauma into an evidence-based framework for high-severity
+      consequences and dying states.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - core-concept:harm
+    - core-concept:lethality
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/dynamics-of-duel.md
+    purpose: Synthesizes the key findings from 'The Dynamics of the Duel' report into
+      a concise summary of actionable design principles for combat pacing.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:fatigue
+    - core-concept:verisimilitude
+  - path: research/synthesis/combat-spacing-and-reach.md
+    purpose: A synthesis of research on historical weapon lengths, armor, and fighting
+      styles, providing a factual basis and reference table for modeling a combatant's
+      tactical 'threat bubble' or area of control.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:reach
+    - core-concept:spacing
+    - core-concept:movement
+    - core-concept:tempo
+    - core-concept:verisimilitude
+  - path: research/synthesis/combat-timelines-and-tempos.md
+    purpose: A consolidated synthesis of research on the timescales of combat, providing
+      reference tables for physiological phases, performance degradation, and the
+      duration of discrete tactical actions (e.g., firing a bow, standing from prone).
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:action-resolution
+    - core-concept:verisimilitude
+  - path: research/synthesis/cold-water-immersion-and-hypothermia.md
+    purpose: A synthesis of cold-water immersion physiology and hypothermia kinetics,
+      establishing the 1-10-1 principle and distinguishing acute cold shock and neuromuscular
+      incapacitation from slow systemic core cooling.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:hardship
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/subterranean-gases-and-blackdamp-toxicity.md
+    purpose: A synthesis of subterranean gas behavior, mine damps, flame extinction
+      thresholds, and hypoxic syncope timelines grounded in Haldane (1895).
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:hardship
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/action-duration-and-perceptual-present.md
+    purpose: An empirical cognitive neuroscience and motor control analysis of human
+      action duration, the 2-3 second 'perceptual present', feed-forward vs. feedback
+      motor programs, and simultaneous action limits under acute combat stress.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:perception
+    - core-concept:verisimilitude
+  - path: research/synthesis/movement-interception-and-kinematics.md
+    purpose: A quantitative biomechanical and kinematic investigation into movement
+      interception, reaction latencies, turning radiuses, weapon reach chords, historical
+      counter-rush techniques, and collision mechanics within close proximity (1-4m).
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:movement
+    - core-concept:reach
+    - core-concept:spacing
+    - core-concept:tempo
+    - core-concept:verisimilitude
+  - path: research/synthesis/hydration-and-fluid-deficit-kinetics.md
+    purpose: A quantitative clinical and physiological synthesis of adult dehydration
+      grading (% total body water deficit), fluid loss etiology, plasma and urinary
+      osmolar thresholds, multi-system functional degradation curves, and oral vs
+      IV rehydration kinetics grounded in StatPearls (Singh & Tripathi 2023).
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:hardship
+    - core-concept:attrition
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/stress-induced-analgesia.md
+    purpose: A quantitative clinical and neurobiological synthesis of stress-induced
+      analgesia (SIA), dual opioid and non-opioid (endocannabinoid/serotonergic) pathways,
+      static threshold blunting vs. wind-up slope invariance, temporal decay kinetics,
+      and the 'walking wounded' tissue dissociation.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:fatigue
+    - core-concept:verisimilitude
+  - path: research/synthesis/crisis-agency-and-sacrifice-tradeoffs.md
+    purpose: A multidisciplinary empirical synthesis of human agency and tactical
+      triage during crisis failure, establishing the five realistic axes of sacrifice
+      (Position/Space, Stamina/Effort, Gear/Shields, Anatomy/Trauma, Reputation/Composure)
+      grounded in historical fechtbücher, experimental archaeology of shield degradation
+      (Warming 2016), and naturalistic emergency triage (TCCC / Tien et al. 2011).
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:movement
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/action-failure-modes-and-error-mechanisms.md
+    purpose: An empirical taxonomy and comprehensive classification of human action
+      breakdown across physical, sensory, and cognitive systems, classifying every
+      action category in colors-of-action.md across all four pillars and three operational
+      approaches into realistic failure modes, primary error vectors, and physiological
+      recovery costs grounded in Reason (1990), Rasmussen (1983), Hof (2005), Cham
+      & Redfern (2005), Staal (2004), and Breton & Rousseau (2005).
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:combat
+    - pillar:exploration
+    - pillar:social
+    - pillar:downtime
+    - core-concept:action-resolution
+    - core-concept:movement
+    - core-concept:perception
+    - core-concept:fatigue
+    - core-concept:harm
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/load-strain-and-terrain-bailout-mechanics.md
+    purpose: A quantitative biomechanical and orthopedic synthesis of human locomotion
+      under carried loads and uneven/loose rock terrain, establishing metabolic cost
+      escalation (+28%), joint work/power surges (knee +28%, hip +62%), lateral stability
+      margins, voluntary unburdening/bailout concessions, and the acute failure thresholds
+      of lumbar shear, ankle sprains, and tibial fatigue fractures.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:movement
+    - core-concept:encumbrance
+    - core-concept:fatigue
+    - core-concept:hardship
+    - core-concept:consequences
+    - core-concept:injury
+    - core-concept:verisimilitude
+  - path: research/synthesis/martial-defensive-yielding-and-shield-triage.md
+    purpose: A quantitative biomechanical, experimental archaeology, and historical
+      martial arts synthesis of defensive yielding, establishing the 4 canonical tables
+      of perturbation thresholds, voluntary mitigation concessions (boss deflection,
+      traverse footwork, gardant ward, half-sword), unmitigated cleavage/trauma failure
+      modes, and vulnerability cascade recovery kinetics grounded in Warming (2016),
+      Cavagna (2011), Wylde (2023), Hanson (2009), Askew (2012), Silver (1599), and
+      Fiore (1409).
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:movement
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:reach
+    - core-concept:spacing
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/cognitive-overload-and-task-shedding-under-stress.md
+    purpose: This synthesis establishes the empirical boundaries governing human cognitive
+      capacity, intentional load-shedding concessions, and involuntary error breakdown
+      under acute time pressure, continuous ...
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
