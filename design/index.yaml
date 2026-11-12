@@ -364,6 +364,7 @@ sub_indexes:
   - core-concept:design-theory
   - core-concept:disengagement
   - core-concept:encumbrance
+  - core-concept:equipment
   - core-concept:fatigue
   - core-concept:hardship
   - core-concept:harm
@@ -387,6 +388,7 @@ sub_indexes:
   - doc-type:research-report
   - doc-type:research-synthesis
   - pillar:combat
+  - pillar:crafting
   - pillar:downtime
   - pillar:exploration
   - pillar:magic

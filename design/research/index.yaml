@@ -564,3 +564,88 @@ design_process_and_research:
     - core-concept:injury
     - core-concept:consequences
     - core-concept:verisimilitude
+  - path: research/synthesis/craft-process-failure-and-material-strain-triage.md
+    purpose: A quantitative craft process failure, material strain triage, and workshop trauma
+      synthesis establishing the 4 canonical tables of threat thresholds (wheel and axle dynamic
+      loads, cordage breaking strain formulas, leather punch stress concentration, ergonomic force/repetition
+      synergy, integument shear strain limits, Jackson's burn zones, metal fume inhalation limits, arc UV
+      irradiance, digit ischemia ceilings), voluntary craft and field triage concessions (tip-cart
+      taper, trailing roller-scotch, ford soaking, conical felloe bevelling, axle foreway, hot tarring
+      tensile sacrifice, oval punches, stitch grooving, interfacial slippage offloading, burn water
+      cooling, barrier dressings, fluid resuscitation, digital bone shortening, traction neurectomy),
+      unmitigated breakdown modes (conical wheel inversion, frost axle cleavage, rope core rupture,
+      synergistic PR 17.0 tenosynovitis, stratum spinosum blister cleavage, 50% elevated secondary injury,
+      deep burn tissue necrosis, metal fume fever cytokine peak, thumb loss functional deficit), and
+      material repair vs. tissue remodeling timelines (tyre cutting and shutting, 50-year oak spoke
+      durability, cordage tar curing, burn re-epithelialization curves, Monday fever tachyphylaxis,
+      photokeratitis latency/recovery, digit replantation immobilization, 2-3 month return to work).
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:crafting
+    - pillar:exploration
+    - pillar:downtime
+    - core-concept:equipment
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/interpersonal-face-work-and-trust-repair.md
+    purpose: A quantitative psychosocial, neuroendocrine, cognitive, and legal-historical synthesis
+      establishing the 4 canonical tables of social-evaluative threat thresholds (TSST evaluative scrutiny,
+      uncontrollability, dACC/anterior insula neural alarm activation, prepotent truth dominance, 148-222 ms
+      baseline deception latency delay, 4.4-4.8% error inflation, exchange defection shock), voluntary mitigation
+      concessions (avoidance practices, studied nonobservance, 4-phase corrective ritual interchanges, unilateral
+      binding promise acceleration, social support buffering, ecclesiastical sanctuary, abjuration of the realm
+      voluntary exile and asset forfeiture), unmitigated breakdown modes (wrong face, out of face, shamefacedness
+      poise collapse, 2- to 3-fold cortisol elevation at 20-30 min, executive working memory disruption, mandatory
+      task failure resets, +239 ms deception switch-cost latency surge, +5.27% error rate spike, social/physical
+      pain cross-sensitization, 40-day sanctuary expiration, judicial decree of outlawry caput gerat lupinum, total
+      protection stripping Friedlosigkeit), and trust recovery kinetics vs. chronic allostasis (long-term deception
+      penalty, irreversible trust ceiling deficit, promise discounting, dyadic welfare destruction, deception
+      rehearsal cognitive mimicry at +24 ms latency, item-specificity generalization boundary, hippocampal and mPFC
+      dendritic shrinkage, basolateral amygdalar hypertrophy, cognitive inflexibility, reversibility vs. circuit locking,
+      aerobic exercise and behavioral therapy volumetric remodeling).
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:social
+    - pillar:exploration
+    - core-concept:pacing
+    - core-concept:fatigue
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/acute-panic-and-command-cohesion-breakdown.md
+    purpose: A quantitative C2 communication, acute panic pathophysiology, acoustic trauma,
+      and crew coordination breakdown synthesis establishing the 4 canonical tables of threat
+      thresholds (140 dBA / 140 dB SPL impulse ceiling, mechanical cochlear shearing, speech
+      and alarm masking >25 dB HTL, tachycardia and somatic symptom triad, time-stress ratio
+      T_available / T_required < 1.0, group-level Easterbrook narrowing to individual self-focus,
+      and flight crew heart rate spikes/decision latencies), voluntary command concessions
+      (explicit-to-implicit coordination shift reducing overhead, lateral peer communication
+      buffering +39.8%, hierarchical 3-tier task shedding dropping 'can do' then 'should do'
+      tasks, Sperandio ATC variable reduction, and C2 stopping criteria tripping iteration
+      usefulness or stage time limits), unmitigated breakdown modes (stress-induced verbal throughput
+      surge +32.4% crowding channels, explicit request spikes +47.7%, Anticipation Ratio collapse
+      from 2.09 down to 1.45, subordinate interrogative burden from leader transfer/acknowledgment
+      deficits, upward panic funneling +58%, commander's intent propagation distortion, amygdala
+      autonomic fear storm, 4000 Hz notch acoustic trauma, phantom tinnitus limbic coupling,
+      and hyperacusis intolerance), and recovery kinetics (acute panic peak within minutes, 1-2 hour
+      post-panic exhaustion, 6-month natural course, TTS 1:1 exposure-to-recovery duration equivalence,
+      12-hour obligatory quiet recovery window, continuous 75-80 dBA asymptotic prevention floor,
+      tinnitus residual inhibition prognosis, and C2 bi-directional feedback loop resynchronization).
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:combat
+    - pillar:social
+    - pillar:exploration
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:fatigue
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude

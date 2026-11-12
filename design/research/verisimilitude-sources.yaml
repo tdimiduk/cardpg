@@ -1756,6 +1756,24 @@ modeling_social_psychology_legal:
           type: "empirical literature verification"
           author: "tdimiduk"
           summary: "Empirical literature benchmark for Learning to Lie: Effects of Practice on the Cognitive Cost of Lying."
+    - type: report
+      title: "Distinguishing the Communication and Coordination Differences Between Superior and Good Teams in Tactical Scenarios"
+      author: "David L. Sperry"
+      year: 1995
+      doi_or_url: "https://archive.org/details/distinguishingco1094535087"
+      local_archive: "sources/verisimilitude/sperry-1995-tactical-communication-stress"
+      epistemic_grade: "primary_academic"
+      publication: "Naval Postgraduate School (TADMUS / TACT Program)"
+      description: >
+        Empirical analysis of Naval Combat Information Center (CIC) teams under
+        simulated tactical stress, quantifying communication rates (6.08 to 8.04
+        comms/min under stress) and anticipation ratios of unsolicited transfers to
+        explicit requests (collapsing from 2.09 to 1.45 under high stress).
+      vetting:
+        - date: "2026-11-12"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Rigorous military simulation trial (TADMUS TACT experiment) providing statistical ANOVA breakdowns of communication volume, leadership transmission ratios, explicit requests, and anticipation metrics under escalating operational tempo."
 
 ---
 modeling_arcane_sensory_electrotrauma:
