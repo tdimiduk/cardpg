@@ -460,6 +460,24 @@ modeling_injury_damage_harm:
             type: "empirical literature verification"
             author: "tdimiduk"
             summary: "Empirical literature benchmark for Tactical Combat Casualty Care in the Canadian Forces: lessons learned from the Afghan war."
+      - type: clinical_chapter
+        title: "Hemorrhagic Shock"
+        author: "Nicholas Hooper, Tyler J. Armstrong"
+        year: 2023
+        doi_or_url: "https://www.ncbi.nlm.nih.gov/books/NBK470382/"
+        local_archive: "sources/verisimilitude/statpearls-2023-hemorrhagic-shock"
+        epistemic_grade: "clinical_dataset"
+        publication: "StatPearls Publishing"
+        description: >
+          Clinical monograph on hemorrhagic shock etiology, ATLS physiological staging
+          (Classes I through IV blood volume deficit, heart rate, blood pressure,
+          urine output), oxygen debt pathophysiology, the trauma lethal triad, and
+          damage control resuscitation.
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Empirical literature benchmark for Hemorrhagic Shock."
 
 ---
 weaponry_and_armaments:
@@ -1722,6 +1740,22 @@ modeling_social_psychology_legal:
           type: "empirical literature verification"
           author: "tdimiduk"
           summary: "Empirical literature benchmark for Pollock and Maitland's History of English Law."
+    - type: journal_article
+      title: "Learning to Lie: Effects of Practice on the Cognitive Cost of Lying"
+      author: "B Van Bockstaele, B Verschuere, T Moens, Kristina Suchotzki, Evelyne Debey, Adriaan Spruyt"
+      year: 2012
+      doi_or_url: "https://doi.org/10.3389/fpsyg.2012.00526"
+      local_archive: "sources/verisimilitude/van-bockstaele-2012-learning-to-lie"
+      epistemic_grade: "primary_academic"
+      description: >
+        Human experimental trial (n=42) quantifying the cognitive cost of lying via
+        reaction-time latencies (127-239 ms lie-effect) and error rates under
+        practice manipulations.
+      vetting:
+        - date: "2026-11-12"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Empirical literature benchmark for Learning to Lie: Effects of Practice on the Cognitive Cost of Lying."
 
 ---
 modeling_arcane_sensory_electrotrauma:
