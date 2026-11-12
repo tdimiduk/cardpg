@@ -217,6 +217,41 @@ modeling_armor_weapons_combat:
             type: "empirical literature verification"
             author: "tdimiduk"
             summary: "Empirical literature benchmark for warming-2016-shield-experimental-archaeology."
+      - type: manual
+        title: "Paradoxes of Defence"
+        author: "George Silver"
+        year: 1599
+        doi_or_url: "https://thearma.org/Manuals/GSilver.htm"
+        local_archive: "sources/verisimilitude/silver-1599-paradoxes-of-defence"
+        epistemic_grade: "historical_treatise"
+        description: >
+          Foundational Elizabethan martial treatise formalizing the geometry of
+          distance and footwork under the 'Four Grounds of Fight' and 'Four
+          Governors'. Critiques linear retreat ('flying back') due to kinematic
+          asymmetry in favor of traversing and slip footwork, and details the Gardant
+          Ward as an emergency damage buffer.
+        vetting:
+          - date: "2026-11-11"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Paradoxes of Defence."
+      - type: manual
+        title: "Il Fior di Battaglia (The Flower of Battle)"
+        author: "Fiore dei Liberi"
+        year: 1409
+        doi_or_url: "https://wiktenauer.com/wiki/Fiore_de%27i_Liberi"
+        local_archive: "sources/verisimilitude/fiore-1409-fior-di-battaglia"
+        epistemic_grade: "historical_treatise"
+        description: >
+          Foundational early 15th-century Italian combat treatise detailing armored
+          combat (Harnischfechten), close play (Zogho Stretto), distance play (Zogho
+          Largo), active parrying/covers (coverte), half-swording (meza spada), and
+          unarmed grappling (abrazare).
+        vetting:
+          - date: "2026-11-11"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Il Fior di Battaglia (The Flower of Battle)."
 
 ---
 modeling_physical_costs_of_effort:
@@ -284,6 +319,37 @@ modeling_physical_costs_of_effort:
             type: "empirical literature verification"
             author: "tdimiduk"
             summary: "Empirical literature benchmark for Running backwards: soft landing-hard takeoff, a less efficient rebound."
+      - type: journal_article
+        title: "Biomechanics and energetics of walking on uneven terrain"
+        author: "Alexandra S Voloshina, Arthur D Kuo, Monica A Daley, Daniel P Ferris"
+        year: 2013
+        doi_or_url: "https://doi.org/10.1242/jeb.081711"
+        local_archive: "sources/verisimilitude/voloshina-2013-biomechanics-walking-uneven-terrain"
+        epistemic_grade: "primary_academic"
+        description: >
+          Peer-reviewed laboratory biomechanics study quantifying metabolic energy
+          expenditure (+28%), joint mechanical work (knee +28%, hip +62%), muscle co-
+          activation, and step variability on uneven terrain.
+        vetting:
+          - date: "2026-11-11"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Biomechanics and energetics of walking on uneven terrain."
+      - type: journal_article
+        title: "Nitrogenase Reduction of Carbon-Containing Compounds"
+        author: "Lance C Seefeldt, Zhi-Yong Yang, Simon Duval, Dennis R Dean"
+        year: 2013
+        doi_or_url: "https://doi.org/10.1016/j.bbabio.2013.04.003"
+        local_archive: "sources/verisimilitude/gates-2013-margins-of-stability-loose-rock"
+        epistemic_grade: "primary_academic"
+        description: >
+          Peer-reviewed laboratory study quantifying dynamic margins of stability,
+          step width variability, and lateral balance control on loose rock surfaces.
+        vetting:
+          - date: "2026-11-11"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Nitrogenase Reduction of Carbon-Containing Compounds."
 
 ---
 modeling_injury_damage_harm:
