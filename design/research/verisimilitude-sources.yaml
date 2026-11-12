@@ -336,10 +336,10 @@ modeling_physical_costs_of_effort:
             author: "tdimiduk"
             summary: "Empirical literature benchmark for Biomechanics and energetics of walking on uneven terrain."
       - type: journal_article
-        title: "Nitrogenase Reduction of Carbon-Containing Compounds"
-        author: "Lance C Seefeldt, Zhi-Yong Yang, Simon Duval, Dennis R Dean"
+        title: "Frontal Plane Dynamic Margins of Stability in Individuals With and Without Transtibial Amputation Walking on a Loose Rock Surface"
+        author: "Deanna H Gates, Shawn J Scott, Jason M Wilken, Jonathan B Dingwell"
         year: 2013
-        doi_or_url: "https://doi.org/10.1016/j.bbabio.2013.04.003"
+        doi_or_url: "https://doi.org/10.1016/j.gaitpost.2013.01.024"
         local_archive: "sources/verisimilitude/gates-2013-margins-of-stability-loose-rock"
         epistemic_grade: "primary_academic"
         description: >
@@ -349,7 +349,7 @@ modeling_physical_costs_of_effort:
           - date: "2026-11-11"
             type: "empirical literature verification"
             author: "tdimiduk"
-            summary: "Empirical literature benchmark for Nitrogenase Reduction of Carbon-Containing Compounds."
+            summary: "Empirical literature benchmark for Frontal Plane Dynamic Margins of Stability in Individuals With and Without Transtibial Amputation Walking on a Loose Rock Surface."
 
 ---
 modeling_injury_damage_harm:
