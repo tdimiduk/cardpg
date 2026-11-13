@@ -182,7 +182,7 @@ This synthesis establishes the empirical boundaries governing human cognitive ca
 
 [^cmnr-1994-useful-mental-work-decline]:
     source: cmnr-1994-food-components-performance
-    locator: "p. 128 ([extracted.txt#L1111-L7007](../sources/verisimilitude/cmnr-1994-food-components-performance/extracted.txt#L1111-L7007))"
+    locator: "p. 128 ([extracted.txt#L7005-L7007](../sources/verisimilitude/cmnr-1994-food-components-performance/extracted.txt#L7005-L7007))"
     quote: "The ability to do useful mental work declines by 25 percent for every successive 24 h that an individual is awake."
     status: unverified
 
@@ -212,7 +212,7 @@ This synthesis establishes the empirical boundaries governing human cognitive ca
 
 [^breton-2005-serial-evaluation]:
     source: breton-2005-c-ooda-cognitive-decision-loop
-    locator: "pp. 9-10, Section: The cognitive background of the C-OODA ([extracted.txt#L393-L414](../sources/verisimilitude/breton-2005-c-ooda-cognitive-decision-loop/extracted.txt#L393-L414))"
+    locator: "pp. 9-10, Section: The cognitive background of the C-OODA ([extracted.txt#L396-L414](../sources/verisimilitude/breton-2005-c-ooda-cognitive-decision-loop/extracted.txt#L396-L414))"
     quote: "the RPD model stipulates that rather than weighting advantages and disadvantages of several alternatives, experienced decision makers use their experience to evaluate a situation and determine a solution or a possible course of action from the first attempt. In that sense, it can be applied to represent situations characterized by uncertain and incomplete information and marked by time pressure... Recognition of a valid situation directly activates a process of evaluation. There is no computation of a recognition index leading to a choice amongst a set of alternatives... Each action is then evaluated independently; that is, not in comparison with other alternatives, as is the case with traditional decision models. Thus, the decision maker mentally visualizes how the situation could potentially evolve if a particular action were implemented."
     status: unverified
 
@@ -284,7 +284,7 @@ This synthesis establishes the empirical boundaries governing human cognitive ca
 
 [^staal-2004-unorganized-shedding-breakdown]:
     source: staal-2004-stress-cognition-human-performance
-    locator: "p. 77 ([extracted.txt#L4080-L4085](../sources/verisimilitude/staal-2004-stress-cognition-human-performance/extracted.txt#L4080-L4085))"
+    locator: "p. 77 ([extracted.txt#L4082-L4085](../sources/verisimilitude/staal-2004-stress-cognition-human-performance/extracted.txt#L4082-L4085))"
     quote: "This type of resource management seems to happen logically and/or systematically at first (paring tasks appropriately) but may result in less-organized and less-reasoned shedding as workload and stress increase to dramatic levels."
     status: unverified
 
@@ -314,19 +314,19 @@ This synthesis establishes the empirical boundaries governing human cognitive ca
 
 [^shappell-2000-procedural-decision-errors]:
     source: shappell-2000-hfacs-human-error
-    locator: "p. 5 ([extracted.txt#L339](../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt#L339))"
+    locator: "p. 5 ([extracted.txt#L328-L339](../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt#L328-L339))"
     quote: "Procedural ... decision errors ... or rule-based mis- ... takes, as described by Rasmussen (1982), occur dur- ... ing highly structured tasks of the sorts, if X, then do ... Y. ... when a situation ... is either not recognized or misdiagnosed, and the ... wrong procedure is applied."
     status: unverified
 
 [^shappell-2000-visual-illusions]:
     source: shappell-2000-hfacs-human-error
-    locator: "p. 5 ([extracted.txt#L335](../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt#L335))"
+    locator: "p. 5 ([extracted.txt#L331-L335](../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt#L331-L335))"
     quote: "Visual illu- ... sions, for example, occur when the brain tries to “fill ... in the gaps” with what it feels belongs in a visually ... impoverished environment, like that seen at night or ... when flying in adverse weather."
     status: unverified
 
 [^shappell-2000-spatial-disorientation]:
     source: shappell-2000-hfacs-human-error
-    locator: "p. 5 ([extracted.txt#L335-L340](../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt#L335-L340))"
+    locator: "p. 5 ([extracted.txt#L329-L340](../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt#L329-L340))"
     quote: "spatial ... disorientation occurs when the vestibular system ... cannot resolve one’s orientation in space and there- ... fore makes a “best guess” — typically when visual ... (horizon) cues are absent at night or when flying in ... adverse weather."
     status: unverified
 

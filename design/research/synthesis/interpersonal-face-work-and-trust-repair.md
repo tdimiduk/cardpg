@@ -209,7 +209,7 @@ Over weeks to months, unmitigated chronic social stress shifts allostasis into a
 
 [^schweitzer-2006-asymptotic-unrecovered-trust]:
     source: schweitzer-2006-restoring-violated-trust
-    locator: "ABSTRACT ([extracted.txt#L54](../sources/verisimilitude/schweitzer-2006-restoring-violated-trust/extracted.txt#L54))"
+    locator: "ABSTRACT ([extracted.txt#L54-L60](../sources/verisimilitude/schweitzer-2006-restoring-violated-trust/extracted.txt#L54-L60))"
     quote: "trust harmed by untrustworthy behavior can be effectively restored... Trust harmed by the same untrustworthy actions and deception, however, never fully recovers—... even when deceived participants receive a promise, an apology, and a series of trustworthy... actions."
     status: unverified
 
@@ -245,7 +245,7 @@ Over weeks to months, unmitigated chronic social stress shifts allostasis into a
 
 [^van-bockstaele-2012-cognitive-control-demands]:
     source: van-bockstaele-2012-learning-to-lie
-    locator: "Introduction ([extracted.md#L3-L9](../sources/verisimilitude/van-bockstaele-2012-learning-to-lie/extracted.md#L3-L9))"
+    locator: "Introduction ([extracted.md#L9](../sources/verisimilitude/van-bockstaele-2012-learning-to-lie/extracted.md#L9))"
     quote: "Cognitive theories on deception posit that deliberate and successful lying requires more cognitive resources than telling the truth (Vrij et al., 2006, 2011). Liars have to fabricate a story, monitor the reactions of the interaction partner, make sure that their story remains coherent and consistent, control behaviors that may signal lying or stress, and inhibit or conceal the truth. Several neuroimaging studies have provided evidence in line with this idea, showing that prefrontal brain regions which are involved in cognitive control (i.e., the anterior cingulate, dorsolateral prefrontal, and inferior frontal regions) are more active when participants are lying compared to when they are telling the truth (for reviews, see Christ et al., 2009; Gamer, 2011)."
     status: unverified
 
@@ -269,7 +269,7 @@ Over weeks to months, unmitigated chronic social stress shifts allostasis into a
 
 [^goffman-1967-self-respect-considerateness]:
     source: goffman-1967-interaction-ritual
-    locator: "On Face-Work ([extracted.txt#L381-L424](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L381-L424))"
+    locator: "On Face-Work ([extracted.txt#L383-L424](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L383-L424))"
     quote: "he will be required to show self-respect, abjuring certain actions... while forcing... to perform others even though they cost him dearly... Just as the member of any group is expected to have self-respect, so also he is expected to sustain a standard of considerateness; he is expected to go to certain lengths to save the feelings and the face of others present, and he is expected to do this willingly and spontaneously"
     status: unverified
 
@@ -329,13 +329,13 @@ Over weeks to months, unmitigated chronic social stress shifts allostasis into a
 
 [^goffman-1967-wrong-face]:
     source: goffman-1967-interaction-ritual
-    locator: "On Face-Work ([extracted.txt#L253-L319](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L253-L319))"
+    locator: "On Face-Work ([extracted.txt#L314-L319](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L314-L319))"
     quote: "A person may be said to be in wrong face when... brought forth in some way about his social worth which cannot be integrated, even with effort, into... the line that is being sustained for him."
     status: unverified
 
 [^goffman-1967-out-of-face]:
     source: goffman-1967-interaction-ritual
-    locator: "On Face-Work ([extracted.txt#L253-L329](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L253-L329))"
+    locator: "On Face-Work ([extracted.txt#L319-L329](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L319-L329))"
     quote: "A person may be said to be out of face when he participates in a contact with others without having ready a line of the kind participants in such situations are expected to take... he will find himself expressively out of touch with the situation."
     status: unverified
 
@@ -365,7 +365,7 @@ Over weeks to months, unmitigated chronic social stress shifts allostasis into a
 
 [^van-bockstaele-2012-training-rt-modulation]:
     source: van-bockstaele-2012-learning-to-lie
-    locator: "Results > Test trials > Reaction times ([extracted.md#L39-L35](../sources/verisimilitude/van-bockstaele-2012-learning-to-lie/extracted.md#L39-L35))"
+    locator: "Results > Test trials > Reaction times ([extracted.md#L39](../sources/verisimilitude/van-bockstaele-2012-learning-to-lie/extracted.md#L39))"
     quote: "there was a significant linear effect of Group during the training phase... This linear course illustrates that the size of the lie-effect gradually increased from the frequent-lie group... over the control group... to the frequent-truth group"
     status: unverified
 
@@ -389,7 +389,7 @@ Over weeks to months, unmitigated chronic social stress shifts allostasis into a
 
 [^eisenberger-2012-exclusion-augments-pain]:
     source: eisenberger-2012-neural-bases-social-pain
-    locator: "Factors that increase social pain should increase physical pain ([source.md#L35-L30](../sources/verisimilitude/eisenberger-2012-neural-bases-social-pain/source.md#L35-L30))"
+    locator: "Factors that increase social pain should increase physical pain ([source.md#L35](../sources/verisimilitude/eisenberger-2012-neural-bases-social-pain/source.md#L35))"
     quote: "In this study, participants were randomly assigned to play a round of the Cyberball game in which they were either included or excluded. Then, toward the end of the game, participants received three painful heat stimuli (customized to each participant’s pain threshold) to their forearm and were asked to rate the unpleasantness of each stimulus (which indexes the affective component of pain)... we found that, among excluded subjects, those who felt the most social distress in response to being excluded also reported the highest pain ratings in response to the heat stimuli. In other words, when taking individual differences in susceptibility to social pain into account, those who were more hurt by social exclusion also reported feeling more pain in response to the heat stimuli. Importantly, this effect remained after controlling for neuroticism"
     status: unverified
 
@@ -425,7 +425,7 @@ Over weeks to months, unmitigated chronic social stress shifts allostasis into a
 
 [^schweitzer-2006-deception-promise-discount]:
     source: schweitzer-2006-restoring-violated-trust
-    locator: "RESULTS - Passing Behavior ([extracted.txt#L895-L358](../sources/verisimilitude/schweitzer-2006-restoring-violated-trust/extracted.txt#L895-L358))"
+    locator: "RESULTS - Passing Behavior ([extracted.txt#L895-L901](../sources/verisimilitude/schweitzer-2006-restoring-violated-trust/extracted.txt#L895-L901))"
     quote: "We find a significant negative interaction in initial trust recovery, {rP5,4(3) - rP2,1(3)} = -0.5 (0.1), p<.001, but no significant interaction in long-term trust recovery, {rP5,4(8) - rP2,1 (8)} = 0.059 (0.2), p=n.s. That is, prior deception harmed the initial effectiveness of a promise in restoring trust"
     status: unverified
 
@@ -467,7 +467,7 @@ Over weeks to months, unmitigated chronic social stress shifts allostasis into a
 
 [^van-bockstaele-2012-item-specificity-limits]:
     source: van-bockstaele-2012-learning-to-lie
-    locator: "Discussion ([extracted.md#L61-L13](../sources/verisimilitude/van-bockstaele-2012-learning-to-lie/extracted.md#L61-L13))"
+    locator: "Discussion ([extracted.md#L61](../sources/verisimilitude/van-bockstaele-2012-learning-to-lie/extracted.md#L61))"
     quote: "During the test phase, lying was easier for participants in the frequent-lie group and lying was more difficult for participants in the frequent-truth group. However, these effects were limited to the data of the filler questions (i.e., the specific questions which were used for the training manipulation). The finding that the training effect did not carry over to the test questions (i.e., the questions which required 50% truthful and 50% deceptive responses throughout the entire experiment) indicates that our training manipulation was not sufficient to genuinely alter the dominance of the truth response."
     status: unverified
 

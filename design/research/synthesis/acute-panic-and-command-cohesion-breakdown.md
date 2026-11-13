@@ -117,7 +117,7 @@ vault_sources:
 
 [^statpearls-2023-panic-symptom-threshold]:
     source: statpearls-2023-panic-disorder-emergency
-    locator: "Introduction ([source.md#L6-L13](../sources/verisimilitude/statpearls-2023-panic-disorder-emergency/source.md#L6-L13))"
+    locator: "Introduction ([source.md#L13](../sources/verisimilitude/statpearls-2023-panic-disorder-emergency/source.md#L13))"
     quote: "Four or more of a specific set of physical symptoms accompany a panic attack. These symptoms include; palpitations, pounding heart or accelerated heart rate, sweating, trembling or shaking, sensations of shortness of breath or smothering, feelings of choking, chest pain or discomfort, nausea or abdominal distress, feeling dizzy, unsteady, light-headedness, or faint, chills or heat sensations, paresthesias (numbness or tingling sensations), derealization (feelings of unreality) or depersonalization (being detached from oneself), fear of losing control or \"going crazy,\" and fear of dying.[1]"
     status: unverified
 
@@ -159,7 +159,7 @@ vault_sources:
 
 [^sperry-1995-comm-rate-stress]:
     source: sperry-1995-tactical-communication-stress
-    locator: "Ch. IV, Sec. B.2, p. 47 ([extracted.txt#L2138-L2144](../sources/verisimilitude/sperry-1995-tactical-communication-stress/extracted.txt#L2138-L2144))"
+    locator: "Ch. IV, Sec. B.2, p. 47 ([extracted.txt#L2141-L2144](../sources/verisimilitude/sperry-1995-tactical-communication-stress/extracted.txt#L2141-L2144))"
     quote: "teams in high stress conditions communicate significantly more than teams in low stress conditions (8.044 comms/min & 6.076 comms/min, p = 0.008)."
     status: unverified
 
@@ -381,7 +381,7 @@ vault_sources:
 
 [^statpearls-2023-panic-attack-frequency]:
     source: statpearls-2023-panic-disorder-emergency
-    locator: "Introduction ([source.md#L6-L13](../sources/verisimilitude/statpearls-2023-panic-disorder-emergency/source.md#L6-L13))"
+    locator: "Introduction ([source.md#L13](../sources/verisimilitude/statpearls-2023-panic-disorder-emergency/source.md#L13))"
     quote: "Panic attacks occur as often as several times per day or as infrequently as only a few attacks per year. A hallmark feature of panic disorder is that attacks occur without warning. There is often no specific trigger for a panic attack."
     status: unverified
 
@@ -417,7 +417,7 @@ vault_sources:
 
 [^niosh-1998-baseline-quiet-recovery]:
     source: niosh-1998-occupational-noise-exposure-criteria
-    locator: "Section 1.6.2, p. 5 ([extracted.txt#L918-L2967](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L918-L2967))"
+    locator: "Section 1.6.2, p. 5 ([extracted.txt#L918-L921](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L918-L921))"
     quote: "Workers shall not be exposed to noise levels at or above 85 dBA for a minimum of 12 hr before ... a baseline audiometric test. Hearing protectors shall not be used in lieu of the required quiet period."
     status: unverified
 

@@ -24,7 +24,7 @@ Before executing, load the core standards:
 | Mode               | Trigger Keywords                                                                      | Subagent & Strategy                                                    | Behavior                                                                                                                                                                                                                                                                            |
 | :----------------- | :------------------------------------------------------------------------------------ | :--------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **`gap_analysis`** | "gap analysis", "assess gaps", "what are we missing", "research agenda", broad topics | **Main Agent Direct Execution**                                        | Audit design requirements against `design/research/index.yaml` and catalogs. Decompose broad topics into domain-specific synthesis targets and bounded 1–2 source batches (checkpointed in `scratch/distill/` if multi-batch).                                                      |
-| **`harvest`**      | "find sources", "harvest", "archive paper", "ingest source", "look up research"       | **Delegate to `source_harvester`** (`Model: "flash"`, write-enabled)   | Searches open-access repositories (Tier 1/2), executes `archive_source.py ingest --commit`, verifies extraction, and registers catalog YAML (max 1–2 sources per batch).                                                                                                            |
+| **`harvest`**      | "find sources", "harvest", "archive paper", "ingest source", "look up research"       | **Delegate to `source_harvester`** (`Model: "flash"`, write-enabled)   | Searches open-access repositories (Tier 1/2), executes `./scripts/archive-source ingest --commit`, verifies extraction, and registers catalog YAML (max 1–2 sources per batch).                                                                                                     |
 | **`synthesize`**   | "synthesize", "extract metrics", "summarize research", "build synthesis"              | **Delegate to `empirical_synthesizer`** (`Model: "flash"`, read-only)  | **Vault-Bound Extraction Protocol:** Targets 1 vaulted source (`extracted.*`) per subagent call. Returns ONLY structured parameter rows + verbatim quote footnotes (`[^slug-claim]`). Integrated in micro-slices (<20–30 lines) and gated by `./scripts/audit-citations <file> -u`. |
 | **`audit`**        | "fact check", "audit verisimilitude", "is this realistic", "check rules"              | **Delegate to `verisimilitude_auditor`** (`Model: "flash"`, read-only) | Cross-examines proposed mechanics against `design/research/synthesis/`. Flags Gross Violations vs. Casual Realism stylization (defined in [tabletop_design](file:///.agent/skills/tabletop_design/SKILL.md)).                                                                       |
 
@@ -39,9 +39,9 @@ Before executing, load the core standards:
 - **Tooling:** Write-enabled (`EnableWriteTools: true`, `EnableSubagentTools: false`, `EnableMCPTools: false`).
 - **Focus:** Searching open-access literature, navigating open repositories (Internet Archive, Extension bulletins, CDC Stacks, StatPearls, PMC), gate avoidance, automated vault ingestion, and catalog registration.
 - **Strict Operational Boundaries:**
-  - **Tool Usage Restriction:** Its only permitted shell commands are executing `python3 design/research/sources/scripts/archive_source.py ingest ... --commit` and lightweight inspection (e.g. `curl -sI`).
-  - **Vault Purity Invariant:** It must **never** write or edit files directly inside `design/research/sources/`. All modifications to the sources vault must be mediated exclusively by `archive_source.py`.
-  - **Catalog Registration via CLI:** Passes `--register-catalog`, `--description "..."`, `--section "..."`, and `--epistemic-grade "..."` directly to `archive_source.py ingest`.
+  - **Tool Usage Restriction:** Its only permitted shell commands are executing `./scripts/archive-source ingest ... --commit` and lightweight inspection (e.g. `curl -sI`).
+  - **Vault Purity Invariant:** It must **never** write or edit files directly inside `design/research/sources/`. All modifications to the sources vault must be mediated exclusively by `./scripts/archive-source` (`scripts/research/archive_source.py`).
+  - **Catalog Registration via CLI:** Passes `--register-catalog`, `--description "..."`, `--section "..."`, and `--epistemic-grade "..."` directly to `./scripts/archive-source ingest`.
   - **Self-Verification Loop:** After running ingestion, it must inspect the resulting `extracted.txt` or `extracted.md` via `view_file` to confirm that text was cleanly captured (and not an empty scan or bot challenge) before declaring success.
 - **System Prompt:**
 
@@ -54,7 +54,7 @@ Before executing, load the core standards:
   1. Adhere strictly to `.agent/standards/empirical_research_standards.md`. Prioritize Tier 1 (Primary historical treatises, experimental archaeology, clinical trauma) and Tier 2 (Extension bulletins, NIOSH/CDC standards, peer-reviewed scholarship). Admit Tier 4 (Qualified Practitioner Trials) only when Tier 1/2 are absent and the source passes the 4-Filter Gray Literature Rubric. Reject pop history and RPG tropes.
   2. Follow the 5-tier open-access hierarchy (Internet Archive, Extension bulletins, Federal repositories, StatPearls, PMC). Never curl commercial paywalls (Elsevier, Springer, Wiley) directly.
   3. All vaulted additions must be executed using:
-     `python3 design/research/sources/scripts/archive_source.py ingest --url "<url>" --track <verisimilitude|ludology|ephemera> --slug <slug> --section <section> --epistemic-grade <grade> --description "<summary>" --register-catalog --commit`
+     `./scripts/archive-source ingest --url "<url>" --track <verisimilitude|ludology|ephemera> --slug <slug> --section <section> --epistemic-grade <grade> --description "<summary>" --register-catalog --commit`
   4. Never write synthetic notes or summaries into `design/research/sources/`.
   5. Verify extraction: Check `extracted.txt` or `extracted.md` with `view_file` to ensure clean extraction before completing your task.
   ```
@@ -131,7 +131,7 @@ Before executing, load the core standards:
 
 1. Define and invoke `source_harvester` via `invoke_subagent` (`Model: "flash"`, `EnableWriteTools: true`).
 2. **Batch Limit & Domain Purity:** Request at most **1–2 sources** per subagent invocation. Frame the prompt strictly around the physical/biological phenomenon—never mention "CardPG", card mechanics, or game rules.
-3. The subagent searches open-access tiers per the [Automated Ingestion Hierarchy](file:///home/tdimiduk/cardpg/cardpg/.agent/standards/empirical_research_standards.md#b-automated-ingestion-hierarchy-open-access-tiers), ingests via `archive_source.py ingest --register-catalog --commit`, verifies clean text extraction via `view_file`, and returns the vaulted slug(s).
+3. The subagent searches open-access tiers per the [Automated Ingestion Hierarchy](file:///home/tdimiduk/cardpg/cardpg/.agent/standards/empirical_research_standards.md#b-automated-ingestion-hierarchy-open-access-tiers), ingests via `./scripts/archive-source ingest --register-catalog --commit`, verifies clean text extraction via `view_file`, and returns the vaulted slug(s).
 4. If blocked by an interactive gate or paywall, escalate per the Human Escalation Boundary below.
 
 ### Mode: `synthesize` — The Vault-Bound Extraction Protocol (Subagent: `empirical_synthesizer`)
@@ -176,5 +176,5 @@ Before executing, load the core standards:
 
 When a needed source cannot be obtained automatically, follow the [Human-in-the-Loop Sourcing Escalation Protocol](file:///home/tdimiduk/cardpg/cardpg/.agent/standards/empirical_research_standards.md#e-human-in-the-loop-sourcing-escalation-protocol) in `empirical_research_standards.md`:
 
-- **Web UI Gate / CAPTCHA:** Request the user retrieve the file via browser for CLI ingestion (`archive_source.py ingest --file ...`).
+- **Web UI Gate / CAPTCHA:** Request the user retrieve the file via browser for CLI ingestion (`./scripts/archive-source ingest --file ...`).
 - **Paywall:** Exhaust open-access preprints and government reviews first. If foundational and unreachable, record in `design/research/sources/DEFERRED_ACQUISITIONS.md` or request institutional library retrieval as a last resort.

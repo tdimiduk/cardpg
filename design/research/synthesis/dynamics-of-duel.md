@@ -272,7 +272,7 @@ Acute threat triggers dual opioid and non-opioid (endocannabinoid $\text{CB}_1$ 
 
 [^kostikiadis-2020-tipping-point]:
     source: kostikiadis-2020-fatigue-reaction-time-mma
-    locator: "Discussion, line 148 ([extracted.md#L148-L13](../sources/verisimilitude/kostikiadis-2020-fatigue-reaction-time-mma/extracted.md#L148-L13))"
+    locator: "Discussion, line 148 ([extracted.md#L148](../sources/verisimilitude/kostikiadis-2020-fatigue-reaction-time-mma/extracted.md#L148))"
     quote: "Further, the in/consistency in individual reactions when fatigued (the pattern showed by our participants) might be the so far overlooked “tipping point” of registering and responding on time to opponent’s swipes and attempts for submission or knockout."
     status: unverified
 

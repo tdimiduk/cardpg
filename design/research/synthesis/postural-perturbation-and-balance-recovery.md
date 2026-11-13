@@ -244,7 +244,7 @@ While clinical concussion symptoms resolve within ~7 days in ~90% of individuals
 
 [^miarka-2020-ground-fighting-duration]:
     source: miarka-2020-pacing-tactical-mma
-    locator: "Methods, Behaviors and Performance Analysis ([extracted.md#L29-L7](../sources/verisimilitude/miarka-2020-pacing-tactical-mma/extracted.md#L29-L7))"
+    locator: "Methods, Behaviors and Performance Analysis ([extracted.md#L29](../sources/verisimilitude/miarka-2020-pacing-tactical-mma/extracted.md#L29))"
     quote: "Ground fighting-activity—Groundwork combat, which consists of multiple offensive and defensive techniques, exchanges between adversaries (Chaabene et al., ; Slimani et al., )."
     status: unverified
 

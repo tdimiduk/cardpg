@@ -105,7 +105,7 @@ Every defensive concession or evasive maneuver paid to survive an acute threat c
 
 [^warming-2016-passive-cleavage]:
     source: warming-2016-shield-experimental-archaeology
-    locator: "Trial 5 ([extracted.txt#L304-L371](../sources/verisimilitude/warming-2016-shield-experimental-archaeology/extracted.txt#L304-L371))"
+    locator: "Trial 5 ([extracted.txt#L369-L371](../sources/verisimilitude/warming-2016-shield-experimental-archaeology/extracted.txt#L369-L371))"
     quote: "The rim of the shield received a 4.4 cm deep cut, completely severing the rawhide edging. An examination of the inner surface revealed that the attack had caused the plank to splinter in two places. The outer surface displayed damage in the form of a 5.9 cm long cut."
     status: unverified
 

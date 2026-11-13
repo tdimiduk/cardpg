@@ -33,7 +33,7 @@ Always uphold and cross-reference the project's foundational design documents:
 6. **Fetch-to-Sources Archival Policy:**
    - Whenever an agent fetches or reads a remote document, web essay, academic paper, or dataset to inform research or design, the agent **must immediately archive a clean copy** into `design/research/sources/`.
    - **Local-First Verification:** Before fetching external sources, check `local_archive` entries in `design/research/verisimilitude-sources.yaml` and `design/research/ludology-sources.yaml` to reuse existing vault bundles.
-   - **Canonical Tooling & Architecture:** See `design/research/sources/README.md` for bundle specifications, catalog registration options, and canonical `archive_source.py ingest` CLI syntax. Never write manual notes or unverified text into `design/research/sources/`.
+   - **Canonical Tooling & Architecture:** See `design/research/sources/README.md` for bundle specifications, catalog registration options, and canonical `./scripts/archive-source ingest` CLI syntax. Never write manual notes or unverified text into `design/research/sources/`.
 7. **Human Vetting Invariant (`vetted_by_human`):**
    - **Never Set to True:** AI agents must **never** flip `vetted_by_human` to `true` (or assign a human reviewer string). Only human designers have the authority to mark a document as vetted by a human.
    - **Must Reset to False on Substantial Edits:** Whenever an agent makes substantial edits, structural rewrites, or conceptual additions to any document (including documents previously vetted by a human), the agent **must flip `vetted_by_human` back to `false`** and summarize the alterations in `vetting_notes` for human re-review.
@@ -47,7 +47,7 @@ Always uphold and cross-reference the project's foundational design documents:
 When a task involves deep exploration or high token volume, delegate to specialized subagents defined in our dedicated skills:
 
 - **Empirical Research Vault & Synthesis** ([`.agent/skills/empirical_research/SKILL.md`](file:///home/tdimiduk/cardpg/cardpg/.agent/skills/empirical_research/SKILL.md)):
-  - **`source_harvester`:** Literature retrieval and vault ingestion (`EnableWriteTools: true`). Restricted solely to running `archive_source.py ingest --commit` and registering catalog manifests. Never edits files inside `design/research/sources/` directly.
+  - **`source_harvester`:** Literature retrieval and vault ingestion (`EnableWriteTools: true`). Restricted solely to running `./scripts/archive-source ingest --commit` and registering catalog manifests. Never edits files inside `design/research/sources/` directly.
   - **`empirical_synthesizer`:** Quantitative domain extraction (`EnableWriteTools: false`). Reads local `extracted.txt`/`extracted.md` files to extract Joules, METs, timelines, and material thresholds for living syntheses.
 - **Tabletop Design, Verification & Consequences** ([`.agent/skills/tabletop_design/SKILL.md`](file:///home/tdimiduk/cardpg/cardpg/.agent/skills/tabletop_design/SKILL.md)):
   - **`game_systems_designer`:** Mathematical modeling of probability spreads, deck attrition rates, and card economy balances.

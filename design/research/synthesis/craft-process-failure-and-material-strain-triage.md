@@ -250,7 +250,7 @@ Finally, traumatic digit replantation and reconstruction operate along a rigid r
 
 [^chapman-1868-heart-breaking-kinetics]:
     source: chapman-1868-treatise-on-ropemaking
-    locator: "p. 32 ([extracted.txt#L1208-L1215](../sources/verisimilitude/chapman-1868-treatise-on-ropemaking/extracted.txt#L1208-L1215))"
+    locator: "p. 32 ([extracted.txt#L1211-L1215](../sources/verisimilitude/chapman-1868-treatise-on-ropemaking/extracted.txt#L1211-L1215))"
     quote: "the strands being wound spirally round the heart, it becomes a radius, and when the rope is put upon a breaking strain the heart will be the first to break ; and where the fracture takes place, the strands lose their support and the rope must break."
     status: unverified
 
@@ -280,7 +280,7 @@ Finally, traumatic digit replantation and reconstruction operate along a rigid r
 
 [^bernard-1997-force-definition-emg]:
     source: bernard-1997-niosh-musculoskeletal-disorders
-    locator: "Chapter 5b, p. 5b-9 ([extracted.txt#L13559](../sources/verisimilitude/bernard-1997-niosh-musculoskeletal-disorders/extracted.txt#L13559))"
+    locator: "Chapter 5b, p. 5b-9 ([extracted.txt#L13559-L13562](../sources/verisimilitude/bernard-1997-niosh-musculoskeletal-disorders/extracted.txt#L13559-L13562))"
     quote: "Armstrong et al. [1987a] based high and low force categories on electromyographs of forearm flexor muscles of representative workers."
     status: unverified
 
@@ -448,7 +448,7 @@ Finally, traumatic digit replantation and reconstruction operate along a rigid r
 
 [^sturt-1923-roller-scotch]:
     source: sturt-1923-the-wheelwrights-shop
-    locator: "Chapter XXXIV, pp. 180–181 ([extracted.txt#L6509-L6524](../sources/verisimilitude/sturt-1923-the-wheelwrights-shop/extracted.txt#L6509-L6524))"
+    locator: "Chapter XXXIV, pp. 180–181 ([extracted.txt#L6510-L6524](../sources/verisimilitude/sturt-1923-the-wheelwrights-shop/extracted.txt#L6510-L6524))"
     quote: "The roller was a little cylinder of elm—about eight inches long by three... inches in diameter... ready to keep the load from running backwards, for it followed the hind-wheel at not more than three or four inches away."
     status: unverified
 
@@ -502,7 +502,7 @@ Finally, traumatic digit replantation and reconstruction operate along a rigid r
 
 [^hasluck-1904-screw-race]:
     source: hasluck-1904-harness-making
-    locator: "p. 19 ([extracted.txt#L1125](../sources/verisimilitude/hasluck-1904-harness-making/extracted.txt#L1125))"
+    locator: "p. 19 ([extracted.txt#L1105-L1125](../sources/verisimilitude/hasluck-1904-harness-making/extracted.txt#L1105-L1125))"
     quote: "The screw-race... is a tool for grooving... lines in any part w^here it is desired to sink the stitches below the surface. It is easily adjustable."
     status: unverified
 
@@ -802,6 +802,6 @@ Finally, traumatic digit replantation and reconstruction operate along a rigid r
 
 [^statpearls-2023-digit-late-complications]:
     source: statpearls-2023-digit-amputation
-    locator: "Complications ([source.md#L102-L110](../sources/verisimilitude/statpearls-2023-digit-amputation/source.md#L102-L110))"
+    locator: "Complications ([source.md#L105-L110](../sources/verisimilitude/statpearls-2023-digit-amputation/source.md#L105-L110))"
     quote: "- Late complications - Cold intolerance - Tendon adhesions - Stiffness - Bony malunion - Altered sensation"
     status: unverified

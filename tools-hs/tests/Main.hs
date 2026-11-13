@@ -3,6 +3,7 @@
 
 module Main (main) where
 
+import Control.Exception (bracket)
 import Core.Card
   ( ActorDefinition (..)
   , CardReference (..)
@@ -22,8 +23,10 @@ import Data.ByteString qualified as BS
 import Data.Either (rights)
 import Data.List.NonEmpty qualified as NE
 import Data.Map.Strict qualified as Map
+import Data.Maybe (isJust)
 import Data.Text (Text)
 import Data.Text qualified as T
+import Data.Text.IO qualified as TIO
 import Data.Yaml (ParseException, decodeEither', decodeFileEither, encode)
 import Design.Bundle
   ( AuthorityTier (..)
@@ -33,6 +36,28 @@ import Design.Bundle
   , classifyAuthority
   , computeDynamicFence
   , renderBundle
+  )
+import Design.Citations
+  ( CitationAuditOptions (..)
+  , CitationFootnote (..)
+  , DocumentAuditResult (..)
+  , NormalizedSource (..)
+  , PreparedSource (..)
+  , auditDocuments
+  , buildLocatorLink
+  , buildNormalizedSource
+  , decolumnizeLines
+  , formatLocator
+  , isStructured
+  , isVetted
+  , matchQuoteInSource
+  , mkPreparedSource
+  , normalizeText
+  , parseMarkdownFootnotes
+  , relativePathTo
+  , splitQuoteSegments
+  , splitSourceLines
+  , updateDocumentLocatorsInFile
   )
 import Design.Frontmatter
 import Design.Glossary
@@ -45,7 +70,13 @@ import Design.TOC
 import Design.Types
 import KeywordMod hiding (main)
 import ManageCards
-import System.Directory (doesDirectoryExist)
+import System.Directory
+  ( createDirectoryIfMissing
+  , doesDirectoryExist
+  , getTemporaryDirectory
+  , removePathForcibly
+  )
+import System.FilePath ((</>))
 import Test.Tasty
 import Test.Tasty.HUnit
 
@@ -67,6 +98,7 @@ tests =
     , test_tocNormalization
     , test_cardManagement
     , test_bundler
+    , test_citations
     ]
 
 sampleMarkdown :: Text
@@ -713,4 +745,159 @@ test_bundler =
               ("## 6. Verbatim Source Documents" `T.isInfixOf` rendered)
             assertBool "Contains File Fencing" ("`````markdown\n# Core Rules" `T.isInfixOf` rendered)
         ]
+    ]
+
+test_citations :: TestTree
+test_citations =
+  testGroup
+    "Citation Auditor"
+    [ testCase "Normalizes quotes, dashes, spaces, escapes, and emphasis" $ do
+        let raw = "  “Smart”—‘quote’\\*\x00a0with\n  _multi word_  and foo_bar_baz and __bold__  "
+        normalizeText raw @?= "\"Smart\"-'quote'* with *multi word* and foo_bar_baz and __bold__"
+    , testCase "Splits quote segments across ellipses" $ do
+        splitQuoteSegments "First part ... second part […] third [ ... ] fourth"
+          @?= ["First part", "second part", "third", "fourth"]
+    , testCase "Parses structured and unstructured GFM footnotes with line numbers" $ do
+        let md =
+              "# Title\n\nSome claim[^c1] and note[^n1].\n\n[^c1]:\n    source: smith-2020\n    locator: \"p. 42\"\n    quote: \"Exact quote\"\n    status: vetted\n\n[^n1]: Just a plain prose footnote.\n"
+            fns = parseMarkdownFootnotes "doc.md" md
+        length fns @?= 2
+        case fns of
+          [c1, n1] -> do
+            c1.footnoteId @?= "c1"
+            c1.lineNum @?= 5
+            c1.source @?= Just "smith-2020"
+            c1.locator @?= Just "p. 42"
+            c1.quote @?= Just "Exact quote"
+            isStructured c1 @?= True
+            isVetted c1 @?= True
+            n1.footnoteId @?= "n1"
+            n1.lineNum @?= 11
+            isStructured n1 @?= False
+          _ -> assertFailure "Expected 2 footnotes"
+    , testCase "Matches multiline quotes and resolves exact 1-based line ranges" $ do
+        let src =
+              "Header line\n\
+              \Line two intro\n\
+              \The quick brown\n\
+              \fox jumps over\n\
+              \the lazy dog.\n\
+              \Footer line\n"
+            prep = mkPreparedSource "/repo/sources/s" "/repo/sources/s/extracted.txt" src
+            (res1, _) = matchQuoteInSource "quick brown fox ... lazy dog." prep
+        res1 @?= Right (Just 3, Just 5)
+        let (res2, _) = matchQuoteInSource "Quick Brown Fox" prep
+        case res2 of
+          Left err -> assertBool "Mentions case mismatch" ("case mismatch" `T.isInfixOf` err)
+          Right _ -> assertFailure "Expected case mismatch failure"
+        let doc = "/repo/design/research/synthesis/test.md"
+            txt = "/repo/design/research/sources/verisimilitude/slug/extracted.txt"
+        relativePathTo "/repo/design/research/synthesis" txt
+          @?= "../sources/verisimilitude/slug/extracted.txt"
+        buildLocatorLink doc txt (Just 3) (Just 5)
+          @?= "[extracted.txt#L3-L5](../sources/verisimilitude/slug/extracted.txt#L3-L5)"
+    , testCase "Formats locators and strips preexisting vault links" $ do
+        let link = "[extracted.txt#L10-L12](../sources/verisimilitude/s/extracted.txt#L10-L12)"
+        formatLocator Nothing link @?= link
+        formatLocator (Just "p. 14") link @?= "p. 14 (" <> link <> ")"
+        formatLocator (Just "p. 14 ([extracted.txt#L1-L2](../old/extracted.txt#L1-L2))") link
+          @?= "p. 14 (" <> link <> ")"
+    , testCase "Decolumnizes two-column layout and preserves original line numbers" $ do
+        let page =
+              T.unlines
+                [ "Left column line one starts here       Right column line one starts"
+                , "and continues smoothly on line         and continues on the right"
+                , "two with another sentence here         side of the two-column PDF"
+                , "before ending the left side of         before concluding at the"
+                , "the page clearly enough now.           bottom of the second column."
+                ]
+            rawLns = zip [1 ..] (splitSourceLines page)
+            decol = decolumnizeLines rawLns
+            ns = buildNormalizedSource decol
+            prep = mkPreparedSource "/repo/sources/s" "/repo/sources/s/extracted.txt" page
+            (res, prep') = matchQuoteInSource "Right column line one starts and continues on the right" prep
+        assertBool
+          "Contains left sentence"
+          ("Left column line one starts here and continues smoothly" `T.isInfixOf` ns.normText)
+        assertBool "Decolumnized lazily cached" (isJust prep'.decolNorm)
+        res @?= Right (Just 1, Just 2)
+    , testCase "Audits documents and updates locator links idempotently on disk" $ do
+        sysTmp <- getTemporaryDirectory
+        let tmpRoot = sysTmp </> "cardpg-citations-test"
+        bracket
+          (removePathForcibly tmpRoot >> createDirectoryIfMissing True tmpRoot >> pure tmpRoot)
+          removePathForcibly
+          $ \root -> do
+            let synDir = root </> "design" </> "research" </> "synthesis"
+                sourcesRoot = root </> "design" </> "research" </> "sources"
+                bundleDir = sourcesRoot </> "verisimilitude" </> "slug-one"
+                docPath = synDir </> "doc.md"
+                srcPath = bundleDir </> "extracted.txt"
+            createDirectoryIfMissing True synDir
+            createDirectoryIfMissing True bundleDir
+            TIO.writeFile
+              srcPath
+              "Intro line one\nSecond line alpha\nbeta gamma delta\nFourth line omega\n"
+            TIO.writeFile
+              docPath
+              ( T.unlines
+                  [ "# Sample"
+                  , ""
+                  , "Claim[^c1] and another[^c2] and missing[^c3]."
+                  , ""
+                  , "[^c1]:"
+                  , "    source: slug-one"
+                  , "    quote: \"Second line alpha beta\""
+                  , "    status: vetted"
+                  , ""
+                  , "[^c2]:"
+                  , "    source: slug-one"
+                  , "    locator: \"p. 7 ([extracted.txt#L99](../old/extracted.txt#L99))\""
+                  , "    quote: \"Fourth line omega\""
+                  , "    status: unverified"
+                  , ""
+                  , "[^c3]:"
+                  , "    source: missing-slug"
+                  , "    quote: \"Missing\""
+                  , "    status: unverified"
+                  ]
+              )
+            let opts =
+                  CitationAuditOptions
+                    { repoRoot = root
+                    , sourcesRoot = sourcesRoot
+                    , updateLocators = True
+                    }
+            results1 <- auditDocuments opts [docPath]
+            case results1 of
+              [r1] -> do
+                r1.structuredCitations @?= 3
+                r1.passed @?= 2
+                r1.failed @?= 1
+                r1.vetted @?= 1
+                r1.unverified @?= 2
+                r1.locatorUpdatesNeeded @?= 2
+                r1.locatorUpdatesWritten @?= 2
+              _ -> assertFailure "Expected 1 document result"
+            updated <- TIO.readFile docPath
+            assertBool
+              "Inserted c1 locator"
+              ( "    locator: \"[extracted.txt#L2-L3](../sources/verisimilitude/slug-one/extracted.txt#L2-L3)\""
+                  `T.isInfixOf` updated
+              )
+            assertBool
+              "Replaced stale c2 link"
+              ( "    locator: \"p. 7 ([extracted.txt#L4](../sources/verisimilitude/slug-one/extracted.txt#L4))\""
+                  `T.isInfixOf` updated
+              )
+            results2 <- auditDocuments opts [docPath]
+            case results2 of
+              [r2] -> do
+                r2.locatorUpdatesNeeded @?= 0
+                r2.locatorUpdatesWritten @?= 0
+              _ -> assertFailure "Expected 1 document result on second run"
+            directCnt <- updateDocumentLocatorsInFile docPath (Map.singleton "c1" "custom-loc")
+            directCnt @?= 1
+            afterDirect <- TIO.readFile docPath
+            assertBool "Direct update applied" ("    locator: \"custom-loc\"" `T.isInfixOf` afterDirect)
     ]

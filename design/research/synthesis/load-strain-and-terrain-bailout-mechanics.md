@@ -198,13 +198,13 @@ This synthesis establishes the empirical and biomechanical parameters governing 
 
 [^gates-2013-step-width-surface]:
     source: gates-2013-margins-of-stability-loose-rock
-    locator: "Section 3. Results ([extracted.md#L64-L66](../sources/verisimilitude/gates-2013-margins-of-stability-loose-rock/extracted.md#L64-L66))"
+    locator: "Section 3. Results ([extracted.md#L66](../sources/verisimilitude/gates-2013-margins-of-stability-loose-rock/extracted.md#L66))"
     quote: "There were no between-group differences in average step width (pGroup = 0.222; Fig. 3A). ... Both groups increased step width (pSur = 0.017) and step width variability (pSur < 0.001) on the rock surface compared to level ground."
     status: unverified
 
 [^gates-2013-corrective-strategy]:
     source: gates-2013-margins-of-stability-loose-rock
-    locator: "Section 5. Conclusion ([extracted.md#L102-L3](../sources/verisimilitude/gates-2013-margins-of-stability-loose-rock/extracted.md#L102-L3))"
+    locator: "Section 5. Conclusion ([extracted.md#L102](../sources/verisimilitude/gates-2013-margins-of-stability-loose-rock/extracted.md#L102))"
     quote: "Patients with transtibial amputations and healthy control subjects altered their gait when walking on a rock surface by increasing their base of support and altering their foot placement. Both subject groups thus maintained similar average lateral MOSmin on level ground and a more challenging loose rock surface. ... TTA did exhibit greater variability of both step width and MOSmin, which suggests they made larger step-to-step corrective responses, more often, to achieve the same average result."
     status: unverified
 
@@ -276,7 +276,7 @@ This synthesis establishes the empirical and biomechanical parameters governing 
 
 [^liu-2023-posterior-disc-stress-concentration]:
     source: liu-2023-bag-carrying-styles-lumbar-biomechanics
-    locator: "### Von Mises Stress on the Nucleus Pulposus ([extracted.md#L31-L227](../sources/verisimilitude/liu-2023-bag-carrying-styles-lumbar-biomechanics/extracted.md#L31-L227))"
+    locator: "### Von Mises Stress on the Nucleus Pulposus ([extracted.md#L227](../sources/verisimilitude/liu-2023-bag-carrying-styles-lumbar-biomechanics/extracted.md#L227))"
     quote: "the stress on the nucleus pulposus increased from the proximal segments to the distal segments in the three bag‐carrying models, and was concentrated in the posterior part of the nucleus pulposus."
     status: unverified
 
@@ -420,6 +420,6 @@ This synthesis establishes the empirical and biomechanical parameters governing 
 
 [^sharma-2019-prevention-pause]:
     source: sharma-2019-stress-fractures-military-recruits
-    locator: "## Conclusion ([extracted.md#L73-L17](../sources/verisimilitude/sharma-2019-stress-fractures-military-recruits/extracted.md#L73-L17))"
+    locator: "## Conclusion ([extracted.md#L73](../sources/verisimilitude/sharma-2019-stress-fractures-military-recruits/extracted.md#L73))"
     quote: "It is suggested that the intensity of training shall be increased gradually over the first four months (16 weeks) of training and recruits are to be given a training pause at around the 12th week for healing of stressed bones just before the peak time of occurrence of SFs."
     status: unverified

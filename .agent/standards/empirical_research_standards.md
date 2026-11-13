@@ -108,13 +108,13 @@ When acquiring new literature, prioritize automated access through open reposito
 
 - The `design/research/sources/` directory is an independent git repository strictly reserved for **direct, authentic scrapes and deterministic extractions** (`metadata.yaml`, `source.<ext>`, `extracted.<ext>`).
 - **Zero AI Commentary in Sources:** Never place AI-authored notes, summaries, or interpretations inside `sources/`.
-- All additions to the vault must be performed via `design/research/sources/scripts/archive_source.py ingest` (see `design/research/sources/README.md` for full CLI options and automated catalog registration).
+- All additions to the vault must be performed via `./scripts/archive-source ingest` (implemented in `scripts/research/archive_source.py`; see `design/research/sources/README.md` for full CLI options and automated catalog registration).
 
 ### E. Human-in-the-Loop Sourcing Escalation Protocol
 
 1. **Web UI Access (Gate / CAPTCHA Bypass):**
    - If a specific, high-value document is public or open-access but guarded by an interactive web gate (Cloudflare, CAPTCHA, or complex download form), **the agent asks the human to download the file via desktop browser**.
-   - The human retrieves the file and ingests it via `archive_source.py ingest --file <path> --slug <slug> --commit`.
+   - The human retrieves the file and ingests it via `./scripts/archive-source ingest --file <path> --slug <slug> --commit`.
 2. **Institutional Library Access (Paywall Retrieval — Last Resort):**
    - The human has institutional library access that can penetrate academic paywalls.
    - _Constraint:_ This is strictly a **last resort**. Agents must first exhaust open-access preprints, PMC reviews, government reports, and extension literature. If deferred, log the item in `design/research/sources/DEFERRED_ACQUISITIONS.md`.

@@ -26,6 +26,7 @@ library
     AuditConsequences
     Design.Audit
     Design.Bundle
+    Design.Citations
     Design.Frontmatter
     Design.Glossary
     Design.Index
@@ -89,6 +90,19 @@ executable audit-index
     , directory
     , filepath
     , optparse-applicative
+    , tools-hs
+
+executable audit-citations
+  import:         project-config
+  hs-source-dirs: app/audit-citations
+  main-is:        Main.hs
+  ghc-options:    -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+    , base
+    , directory
+    , filepath
+    , optparse-applicative
+    , text
     , tools-hs
 
 executable manage-cards
