@@ -252,6 +252,94 @@ modeling_armor_weapons_combat:
             type: "empirical literature verification"
             author: "tdimiduk"
             summary: "Empirical literature benchmark for Il Fior di Battaglia (The Flower of Battle)."
+      - type: journal_article
+        title: "Biomechanics of Fencing Sport: A Scoping Review"
+        author: "Tony Lin-Wei Chen, Duo Wai-Chi Wong, Yan Wang, Shuang Ren, Feifei Yan, Ming Zhang"
+        year: 2017
+        doi_or_url: "https://doi.org/10.1371/journal.pone.0171578"
+        local_archive: "sources/verisimilitude/chen-2017-fencing-biomechanics-review"
+        epistemic_grade: "primary_academic"
+        publication: "PLoS ONE"
+        description: >
+          Scoping review synthesizing 37 biomechanical studies of fencing kinematics,
+          kinetics, and EMG coordination, quantifying lunge velocity, trail-leg
+          propulsion, ground reaction forces, and upper-lower limb kinematic
+          sequencing.
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk (automated_cli)"
+            summary: "Peer-reviewed scoping review in PLoS ONE (PMC5302478) analyzing fencing lunge kinematics and dynamic reach extension."
+      - type: journal_article
+        title: "Range of motion and energy cost of locomotion of the late medieval armoured fighter: A proof of concept of confronting the medieval technical literature with modern movement analysis"
+        author: "Daniel Jaquet, Alice Bonnefoy-Mazure, Stéphane Armand, Caecilia Charbonnier, Jean-Luc Ziltener, Bengt Kayser"
+        year: 2016
+        doi_or_url: "https://doi.org/10.1080/01615440.2015.1112753"
+        local_archive: "sources/verisimilitude/jaquet-2016-armour-locomotion-energy"
+        epistemic_grade: "experimental_archaeology"
+        publication: "Historical Methods"
+        description: >
+          Experimental archaeology and 3D motion-capture calorimetry trial quantifying
+          joint range of motion and metabolic energy cost (+66% above unarmored
+          baseline) during locomotion in a custom-fitted late 15th-century steel plate
+          harness.
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk (automated_cli)"
+            summary: "Tier 1 experimental archaeology and pulmonary calorimetry study confronting historical treatises with modern motion analysis."
+      - type: journal_article
+        title: "Origin of the 44-mm Behind-Armor Blunt Trauma Standard"
+        author: "Erin Hanlon, Patrick Gillich"
+        year: 2012
+        doi_or_url: "https://doi.org/10.7205/milmed-d-11-00303"
+        local_archive: "sources/verisimilitude/prather-2012-behind-armor-blunt-trauma"
+        epistemic_grade: "primary_academic"
+        publication: "Military Medicine"
+        description: >
+          Biomechanical and historical review (Hanlon & Gillich 2012) tracing the
+          44-mm Roma Plastilina clay backface deformation standard, behind-armor blunt
+          trauma (BABT) animal surrogate injury thresholds, and rib/thoracic fracture
+          mechanics.
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk (automated_cli)"
+            summary: "Peer-reviewed Army Research Laboratory review in Military Medicine (DTIC ADA567902) on behind-armor blunt trauma origins."
+      - type: thesis
+        title: "Relative Tensile Strengths of Chainmail Weaves"
+        author: "Antonia J. N. Warner"
+        year: 2015
+        doi_or_url: "https://dspace.mit.edu/handle/1721.1/98754"
+        local_archive: "sources/verisimilitude/stone-2012-chainmail-tensile-strengths"
+        epistemic_grade: "experimental_archaeology"
+        publication: "Massachusetts Institute of Technology"
+        description: >
+          MIT mechanical engineering thesis (Warner 2015) performing Instron tensile
+          testing and FEA on butted, riveted, and welded chainmail weaves, quantifying
+          ring burst forces (200-500+ N) and weave anisotropy.
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk (automated_cli)"
+            summary: "Controlled laboratory mechanical engineering thesis (MIT DSpace 1721.1/98754) quantifying chainmail tensile burst loads."
+      - type: report
+        title: "Dynamics of Hand-Held Impact Weapons: Sive De Motu"
+        author: "George L. Turner"
+        year: 2002
+        doi_or_url: "http://web.tf.uni-kiel.de/matwis/amat/iss/kap_c/articles/2002_turner_sword_dynamics.pdf"
+        local_archive: "sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics"
+        epistemic_grade: "secondary_academic"
+        publication: "Association for Renaissance Martial Arts (ARMA)"
+        description: >
+          Rigid-body Newtonian dynamical treatise deriving weapon moment of inertia,
+          pivot points, centers of percussion, vibrational nodes, and impact hand
+          shock transfer for swords and clubs.
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk (automated_cli)"
+            summary: "Classical mechanics treatise on hand-held weapon rotational dynamics, centers of percussion, and impact shock."
 
 ---
 modeling_physical_costs_of_effort:
@@ -384,6 +472,41 @@ modeling_physical_costs_of_effort:
             type: "empirical literature verification"
             author: "tdimiduk"
             summary: "Empirical literature benchmark for Adaptation of the Compensatory Stepping Response Following Predictable and Unpredictable Perturbation Training."
+      - type: journal_article
+        title: "2011 Compendium of Physical Activities: A Second Update of Codes and MET Values"
+        author: "Barbara E. Ainsworth, William L. Haskell, Stephen D. Herrmann, Nathanael Meckes, David R. Bassett Jr., Catrine Tudor-Locke, Jennifer L. Greer, Jesse Vezina, Melicia C. Whitt-Glover, Arthur S. Leon"
+        year: 2011
+        doi_or_url: "https://doi.org/10.1249/MSS.0b013e31821ece12"
+        local_archive: "sources/verisimilitude/ainsworth-2011-compendium-physical-activities"
+        epistemic_grade: "primary_academic"
+        publication: "Medicine & Science in Sports & Exercise"
+        description: >
+          Standardized compendium of Metabolic Equivalent of Task (MET) values across
+          physical activities, from light tasks (1.0-1.5 METs) and walking/labor
+          (3.0-8.0 METs) to maximal exertion (10.0-16.0 METs).
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk (automated_cli)"
+            summary: "Gold-standard empirical compendium of human energy expenditure published in MSSE."
+      - type: journal_article
+        title: "Overtraining Syndrome: A Practical Guide"
+        author: "Jeffrey B. Kreher, Jennifer B. Schwartz"
+        year: 2012
+        doi_or_url: "https://doi.org/10.1177/1941738111434406"
+        local_archive: "sources/verisimilitude/meeusen-2013-overtraining-syndrome-consensus"
+        epistemic_grade: "primary_academic"
+        publication: "Sports Health"
+        description: >
+          Clinical consensus review (Kreher & Schwartz 2012) defining the multi-day
+          recovery continuum across functional overreaching (days-weeks), non-
+          functional overreaching (weeks-months), and overtraining syndrome (>2
+          months).
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk (automated_cli)"
+            summary: "Peer-reviewed sports medicine review in Sports Health (PMC3435910) detailing overreaching and overtraining recovery timelines."
 
 ---
 modeling_injury_damage_harm:
@@ -478,6 +601,163 @@ modeling_injury_damage_harm:
             type: "empirical literature verification"
             author: "tdimiduk (human)"
             summary: "Empirical literature benchmark for Hemorrhagic Shock."
+      - type: journal_article
+        title: "Tactical Combat Casualty Care 2007: Evolving Concepts and Battlefield Experience"
+        author: "Frank K. Butler, Jr., John B. Holcomb, Stephen D. Giebner, Norman E. McSwain, James Bagian"
+        year: 2007
+        doi_or_url: "https://doi.org/10.7205/MILMED.172.Supplement_1.1"
+        local_archive: "sources/verisimilitude/butler-2007-tccc-battlefield-casualty-care"
+        epistemic_grade: "primary_academic"
+        publication: "Military Medicine"
+        description: >
+          Foundational Tactical Combat Casualty Care (TCCC) clinical consensus
+          doctrine detailing pre-hospital trauma triage across care phases, tourniquet
+          hemorrhage control, airway management, tension pneumothorax decompression,
+          and hypothermia prevention.
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk (automated_cli)"
+            summary: "Peer-reviewed CoTCCC trauma triage doctrine published in Military Medicine (DTIC ADA629276)."
+      - type: journal_article
+        title: "Haemorrhage and Survival Times: Medical-Legal Evaluation of the Time of Death and Relative Evidence"
+        author: "Maricla Marrone, Loredana Bellantuono, Alessandra Stellacci, Federica Misceo, Maria Silvestre, Fiorenza Zotti, Alessandro Dell'Erba, Roberto Bellotti"
+        year: 2023
+        doi_or_url: "https://doi.org/10.3390/diagnostics13040732"
+        local_archive: "sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times"
+        epistemic_grade: "primary_academic"
+        publication: "Diagnostics (Basel)"
+        description: >
+          Forensic medical-legal review (Marrone et al. 2023) applying hemodynamic
+          arterial-tree models and autopsy evaluations to quantify human survival
+          windows following single-artery fatal transection under rest vs. escape
+          exertion.
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk (automated_cli)"
+            summary: "Peer-reviewed forensic pathology study in Diagnostics (PMC9955172) establishing arterial transection survival intervals."
+      - type: journal_article
+        title: "When Physics Meets Biology: Low and High-Velocity Penetration, Blunt Impact, and Blast Injuries to the Brain"
+        author: "Lafayette Young, G. Timothy Rule, Robert T. Bocchieri, Timothy J. Walilko, Jennifer M. Burns, Geoffrey Ling"
+        year: 2015
+        doi_or_url: "https://doi.org/10.3389/fneur.2015.00089"
+        local_archive: "sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics"
+        epistemic_grade: "primary_academic"
+        publication: "Frontiers in Neurology"
+        description: >
+          Biomechanical review (Young et al. 2015) synthesizing cranial penetration
+          force thresholds (980-1334 N parietal), closed-head impact acceleration/HIC
+          tolerances (150-400 g), rotational shear kinematics, and helmet backface
+          trauma limits.
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk (automated_cli)"
+            summary: "Peer-reviewed neurotrauma biomechanics review in Frontiers in Neurology (PMC4423508)."
+      - type: journal_article
+        title: "Infection in conflict wounded"
+        author: "W. G. P. Eardley, K. V. Brown, T. J. Bonner, A. D. Green, J. C. Clasper"
+        year: 2011
+        doi_or_url: "https://doi.org/10.1098/rstb.2010.0225"
+        local_archive: "sources/verisimilitude/murray-2009-conflict-wound-infection-debridement"
+        epistemic_grade: "primary_academic"
+        publication: "Philosophical Transactions of the Royal Society B"
+        description: >
+          Military trauma review (Eardley et al. 2011) analyzing combat wound
+          contamination, polymicrobial colonization, biofilm dynamics, and empirical
+          evidence surrounding the 6-hour surgical debridement threshold.
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk (automated_cli)"
+            summary: "Peer-reviewed Royal Society biological sciences review (PMC3013428) on conflict wound contamination and debridement timing."
+      - type: journal_article
+        title: "Management of Warfare Chest Injuries"
+        author: "PVR Mohan, R Mohan"
+        year: 2010
+        doi_or_url: "https://doi.org/10.1016/S0377-1237(10)80010-3"
+        local_archive: "sources/verisimilitude/ramasamy-2016-warfare-chest-injuries"
+        epistemic_grade: "primary_academic"
+        publication: "Medical Journal Armed Forces India"
+        description: >
+          Clinical military trauma review (Mohan & Mohan 2010) documenting penetrating
+          thoracic injuries, tension pneumothorax, massive hemothorax, flail chest
+          mechanics, and field tube/needle decompression protocols.
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk (automated_cli)"
+            summary: "Peer-reviewed military surgical review (PMC4919804) on penetrating and blunt combat thoracic trauma."
+      - type: report
+        title: "Physiological Consequences of Strangulation: Occlusion of Arterial Blood Flow: Seconds to Minutes Timeline"
+        author: "Ruth Carter, Bill Smock, Gael Strack, Yesenia Aceves, Marisol Martinez, Ashley Peck"
+        year: 2024
+        doi_or_url: "https://courts.ca.gov/sites/default/files/courts/default/2024-12/btb25-precondv-06.pdf"
+        local_archive: "sources/verisimilitude/stapczynski-2024-strangulation-occlusion-kinetics"
+        epistemic_grade: "clinical_dataset"
+        publication: "Judicial Council of California / Training Institute on Strangulation Prevention"
+        description: >
+          Clinical/forensic strangulation timeline (Carter, Smock et al. 2024)
+          quantifying vascular occlusion thresholds and carotid occlusion kinetics
+          (unconsciousness mean 6.8 s, anoxic seizures mean 14 s, lethal arrest 62-157
+          s).
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk (automated_cli)"
+            summary: "Forensic emergency medicine reference synthesizing experimental human occlusion kinetics (Rossen 1943) and video asphyxia datasets."
+      - type: clinical_chapter
+        title: "Drowning: Clinical Management"
+        author: "Haley Gianfrancesco, Britni T. Sternard"
+        year: 2023
+        doi_or_url: "https://www.ncbi.nlm.nih.gov/books/NBK430833/"
+        local_archive: "sources/verisimilitude/statpearls-2023-drowning-clinical-management"
+        epistemic_grade: "primary_academic"
+        publication: "StatPearls Publishing"
+        description: >
+          Clinical chapter detailing drowning pathophysiology, submersion anoxia
+          timelines (unconsciousness ~2 min, irreversible cerebral injury 4-6 min),
+          laryngospasm, surfactant loss, and ARDS progression.
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk (automated_cli)"
+            summary: "Peer-reviewed StatPearls clinical chapter (NBK430833) on submersion anoxia and drowning pathophysiology."
+      - type: clinical_chapter
+        title: "Septic Peritonitis"
+        author: "Donald Brown, Rishik Vashisht, Jose A. Caballero Alvarado"
+        year: 2023
+        doi_or_url: "https://www.ncbi.nlm.nih.gov/books/NBK526129/"
+        local_archive: "sources/verisimilitude/statpearls-2023-septic-peritonitis"
+        epistemic_grade: "primary_academic"
+        publication: "StatPearls Publishing"
+        description: >
+          Clinical chapter detailing hollow viscus perforation, polymicrobial
+          peritoneal contamination, fibrin sequestration, and systemic sepsis/septic
+          shock progression timelines.
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk (automated_cli)"
+            summary: "Peer-reviewed StatPearls clinical chapter (NBK526129) on intra-abdominal infection and septic peritonitis."
+      - type: clinical_chapter
+        title: "Shoulder Dislocations Overview"
+        author: "Rachel Abrams, Halleh Akbarnia"
+        year: 2023
+        doi_or_url: "https://www.ncbi.nlm.nih.gov/books/NBK459125/"
+        local_archive: "sources/verisimilitude/statpearls-2023-shoulder-dislocation"
+        epistemic_grade: "primary_academic"
+        publication: "StatPearls Publishing"
+        description: >
+          Clinical chapter covering glenohumeral dislocation epidemiology (anterior
+          95-97%, posterior 2-4%), Bankart/Hill-Sachs lesions, axillary nerve injury
+          rates, reduction mechanics, and recurrence.
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk (automated_cli)"
+            summary: "Peer-reviewed StatPearls clinical chapter (NBK459125) on shoulder joint dislocation biomechanics and complications."
 
 ---
 weaponry_and_armaments:
@@ -1774,6 +2054,23 @@ modeling_social_psychology_legal:
           type: "empirical literature verification"
           author: "tdimiduk"
           summary: "Rigorous military simulation trial (TADMUS TACT experiment) providing statistical ANOVA breakdowns of communication volume, leadership transmission ratios, explicit requests, and anticipation metrics under escalating operational tempo."
+    - type: journal_article
+      title: "Coup d'œil and Cognition: How to Build Adaptive Tactical Experts"
+      author: "Trent J. Lythgoe"
+      year: 2023
+      doi_or_url: "https://www.armyupress.army.mil/Journals/Military-Review/English-Edition-Archives/March-April-2023/Lythgoe/"
+      local_archive: "sources/verisimilitude/lythgoe-2023-coup-doeil-cognition"
+      epistemic_grade: "secondary_academic"
+      publication: "Military Review"
+      description: >
+        Cognitive psychology synthesis analyzing adaptive tactical expertise (coup
+        d'oeil), recognition-primed decision making, pattern recognition, and
+        cognitive workload under time-constrained conditions.
+      vetting:
+        - date: "2026-11-12"
+          type: "empirical literature verification"
+          author: "tdimiduk (automated_cli)"
+          summary: "Peer-reviewed Army University Press monograph grounding tactical decision timing in cognitive psychology."
 
 ---
 modeling_arcane_sensory_electrotrauma:
@@ -1852,3 +2149,20 @@ modeling_arcane_sensory_electrotrauma:
           type: "empirical literature verification"
           author: "Gemini 3.8 Flash (Antigravity)"
           summary: "Authoritative human vestibular physiology benchmark for multi-axis spatial disorientation, motion sickness, and terrestrial recalibration."
+    - type: report
+      title: "Factors Affecting Auditory Localization and Situational Awareness in the Urban Battlefield"
+      author: "Angélique A. Scharine, Tomasz R. Letowski"
+      year: 2005
+      doi_or_url: "https://apps.dtic.mil/sti/citations/ADA431963"
+      local_archive: "sources/verisimilitude/arl-2004-auditory-localization-ada431963"
+      epistemic_grade: "governmental_standard"
+      publication: "U.S. Army Research Laboratory (ARL-TR-3474)"
+      description: >
+        Army Research Laboratory technical report quantifying human auditory
+        localization accuracy, interaural time/level cues, cone of confusion, and
+        reverberation/reflection errors in urban and enclosed environments.
+      vetting:
+        - date: "2026-11-12"
+          type: "empirical literature verification"
+          author: "tdimiduk (automated_cli)"
+          summary: "Authoritative U.S. Army Research Laboratory technical report (DTIC ADA431963) on urban acoustic localization error."

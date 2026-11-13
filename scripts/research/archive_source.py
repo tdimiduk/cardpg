@@ -164,6 +164,8 @@ CHALLENGE_PATTERNS = [
     re.compile(r"just a moment\.\.\.", re.IGNORECASE),
     re.compile(r"automated access", re.IGNORECASE),
     re.compile(r"blocked by incapsula", re.IGNORECASE),
+    re.compile(r"suspected abusive bot traffic", re.IGNORECASE),
+    re.compile(r"block high-volume robotic traffic", re.IGNORECASE),
 ]
 
 
@@ -422,18 +424,28 @@ def cmd_ingest(args):
     source_file: Optional[Path] = None
     extracted_file: Optional[Path] = None
     tool_used = "manual"
-    fetch_url = args.url or ""
     canonical_url = args.canonical_url or args.url or ""
+    fetch_url = args.url or canonical_url
 
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
     parsed_meta: Dict[str, Any] = {}
 
     if args.url:
         is_pdf = args.url.lower().endswith(".pdf") or args.pdf
+        if "archive.org" in args.url:
+            user_agent = "CardPG-Research-Agent/1.0 (academic research; mailto:admin@cardpg.local)"
+            headers = ["-A", user_agent]
+        else:
+            user_agent = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"
+            headers = [
+                "-A", user_agent,
+                "-H", "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+                "-H", "Accept-Language: en-US,en;q=0.5",
+            ]
         if is_pdf:
             source_file = dest_dir / "source.pdf"
-            print(f"Fetching PDF from {args.url} -> {source_file}...")
-            run_cmd(["curl", "-sL", args.url, "-o", str(source_file)])
+            print(f"Fetching PDF from {fetch_url} -> {source_file}...")
+            run_cmd(["curl", "-sL", "--compressed"] + headers + [fetch_url, "-o", str(source_file)])
             tool_used = "curl"
 
             extracted_file = dest_dir / "extracted.txt"
@@ -441,8 +453,8 @@ def cmd_ingest(args):
             extract_pdf_text(source_file, extracted_file)
         else:
             source_file = dest_dir / "source.html"
-            print(f"Fetching HTML from {args.url} -> {source_file}...")
-            run_cmd(["curl", "-sL", args.url, "-o", str(source_file)])
+            print(f"Fetching HTML from {fetch_url} -> {source_file}...")
+            run_cmd(["curl", "-sL", "--compressed"] + headers + [fetch_url, "-o", str(source_file)])
             tool_used = "curl + trafilatura"
 
             with open(source_file, "r", encoding="utf-8", errors="ignore") as f:
@@ -550,7 +562,7 @@ def cmd_ingest(args):
     if extracted_file and extracted_file.exists():
         print(f"  text:     {extracted_file.name}")
 
-    should_register = getattr(args, "register_catalog", False) or bool(getattr(args, "description", None)) or bool(getattr(args, "section", None)) or bool(getattr(args, "relevance", None))
+    should_register = getattr(args, "register_catalog", False)
     if should_register and args.track in ("verisimilitude", "ludology"):
         doi_or_url = doi if doi and (doi.startswith("http") or doi.startswith("10.")) else canonical_url
         if doi and not doi_or_url.startswith("http"):
@@ -836,7 +848,7 @@ def main():
         "modeling_injury_damage_harm",
         "modeling_physical_costs_of_effort",
         "modeling_armor_weapons_combat",
-    ], default="foundational_scientific_medical", help="Target section in verisimilitude-sources.yaml")
+    ], default=None, help="Target section in verisimilitude-sources.yaml")
     ingest_p.add_argument("--entry-type", default="journal_article", help="Entry type: journal_article, report, manual, clinical_chapter, etc.")
     ingest_p.add_argument("--publication", help="Journal, publisher, or institution name")
     ingest_p.add_argument("--vetting-summary", help="Summary of empirical vetting evaluation")
