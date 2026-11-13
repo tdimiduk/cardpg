@@ -9,9 +9,7 @@ epistemic_status:
   vetted_by_human: false
   vetting_notes: "Grounded in experimental biomechanics of perturbation-evoked compensatory stepping and dynamic stability (Carty et al. 2012, Hasegawa et al. 2021), unexpected slip kinematics and lower-limb corrective moments (Cham & Redfern 2005), tactical pacing and combat phase transitions (Miarka et al. 2020), clinching dynamics under fatigue (Martusciello et al. 2025), lower-extremity neuromuscular fatigue degradation of reaction time (Tabben et al. 2023), and acute through chronic post-concussive postural instability, center-of-mass sway, and cognitive-motor dual-task interference (McLeod & Register-Mihalik 2014, Patejak et al. 2021)."
 related_files:
-  - "design/research/synthesis/action-failure-modes-and-error-mechanisms.md"
   - "design/research/synthesis/movement-interception-and-kinematics.md"
-  - "design/research/synthesis/crisis-agency-and-sacrifice-tradeoffs.md"
   - "design/research/synthesis/martial-defensive-yielding-and-shield-triage.md"
 ---
 

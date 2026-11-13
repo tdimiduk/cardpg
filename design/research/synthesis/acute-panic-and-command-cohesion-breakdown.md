@@ -9,8 +9,6 @@ epistemic_status:
   vetted_by_human: false
   vetting_notes: "Vault-bound empirical synthesis integrating 6 vaulted sources on acoustic trauma ceilings, temporary threshold shift kinetics, tinnitus neuroauditory interference, emergency panic pathophysiology, team coordination breakdown, explicit request surges, anticipation ratio collapse, hierarchical task shedding, and C-OODA command tempo mismatch."
 related_files:
-  - "design/research/synthesis/crisis-agency-and-sacrifice-tradeoffs.md"
-  - "design/research/synthesis/action-failure-modes-and-error-mechanisms.md"
   - "design/research/synthesis/cognitive-overload-and-task-shedding-under-stress.md"
   - "design/research/synthesis/interpersonal-face-work-and-trust-repair.md"
 vault_sources:

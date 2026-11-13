@@ -9,8 +9,6 @@ epistemic_status:
   vetted_by_human: false
   vetting_notes: "Grounded in historical craft mechanics of timber selection, wheel dishing, axle-bed shock absorption, and vehicle maintenance (Sturt 1923); hemp cordage tensile scaling, tarring chemistry, and structural core failure (Chapman 1868); leather tensile preparation, punch geometry, chape mechanics, and field repairs (Hasluck 1904); NIOSH epidemiological criteria for forceful repetition and tenosynovitis (Bernard 1997); shear strain mechanics and stratum spinosum cleavage in friction blister formation (Rushton & Richie 2024); Jackson's thermal burn zones, depth classifications, and re-epithelialization kinetics (Walker & Zito 2023); alveolar cytokine latency and resolution kinetics in metal fume fever (StatPearls 2023); arc welding UV irradiance, permissible exposure limits, and photokeratitis kinetics (Takahashi et al. 2020); and digital ischemia tolerances, replantation sequences, and functional recovery kinetics (StatPearls 2023)."
 related_files:
-  - "design/research/synthesis/action-failure-modes-and-error-mechanisms.md"
-  - "design/research/synthesis/crisis-agency-and-sacrifice-tradeoffs.md"
   - "design/research/synthesis/martial-defensive-yielding-and-shield-triage.md"
   - "design/research/synthesis/consequences-crafting.md"
 ---
@@ -288,7 +286,7 @@ Finally, traumatic digit replantation and reconstruction operate along a rigid r
 
 [^bernard-1997-tendinitis-prevalence-range]:
     source: bernard-1997-niosh-musculoskeletal-disorders
-    locator: "Chapter 5b, p. 5b-1 ([extracted.txt](../sources/verisimilitude/bernard-1997-niosh-musculoskeletal-disorders/extracted.txt)) ([extracted.txt](../sources/verisimilitude/bernard-1997-niosh-musculoskeletal-disorders/extracted.txt)) ([extracted.txt](../sources/verisimilitude/bernard-1997-niosh-musculoskeletal-disorders/extracted.txt)) ([extracted.txt](../sources/verisimilitude/bernard-1997-niosh-musculoskeletal-disorders/extracted.txt)) ([extracted.txt](../sources/verisimilitude/bernard-1997-niosh-musculoskeletal-disorders/extracted.txt)) ([extracted.txt](../sources/verisimilitude/bernard-1997-niosh-musculoskeletal-disorders/extracted.txt)) ([extracted.txt](../sources/verisimilitude/bernard-1997-niosh-musculoskeletal-disorders/extracted.txt))"
+    locator: "Chapter 5b, p. 5b-1 ([extracted.txt#L13227-L13231](../sources/verisimilitude/bernard-1997-niosh-musculoskeletal-disorders/extracted.txt#L13227-L13231))"
     quote: "Prevalence or incidence rates of hand/wrist tendinitis reported in these exposed groups ranged from 4% to 56%, and in unexposed groups from 0% to 14%."
     status: unverified
 

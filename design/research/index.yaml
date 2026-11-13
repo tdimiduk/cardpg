@@ -451,44 +451,6 @@ design_process_and_research:
     - core-concept:consequences
     - core-concept:fatigue
     - core-concept:verisimilitude
-  - path: research/synthesis/crisis-agency-and-sacrifice-tradeoffs.md
-    purpose: A multidisciplinary empirical synthesis of human agency and tactical
-      triage during crisis failure, establishing the five realistic axes of sacrifice
-      (Position/Space, Stamina/Effort, Gear/Shields, Anatomy/Trauma, Reputation/Composure)
-      grounded in historical fechtbücher, experimental archaeology of shield degradation
-      (Warming 2016), and naturalistic emergency triage (TCCC / Tien et al. 2011).
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:combat
-    - core-concept:harm
-    - core-concept:injury
-    - core-concept:pacing
-    - core-concept:tempo
-    - core-concept:movement
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/action-failure-modes-and-error-mechanisms.md
-    purpose: An empirical taxonomy and comprehensive classification of human action
-      breakdown across physical, sensory, and cognitive systems, classifying every
-      action category in colors-of-action.md across all four pillars and three operational
-      approaches into realistic failure modes, primary error vectors, and physiological
-      recovery costs grounded in Reason (1990), Rasmussen (1983), Hof (2005), Cham
-      & Redfern (2005), Staal (2004), and Breton & Rousseau (2005).
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:combat
-    - pillar:exploration
-    - pillar:social
-    - pillar:downtime
-    - core-concept:action-resolution
-    - core-concept:movement
-    - core-concept:perception
-    - core-concept:fatigue
-    - core-concept:harm
-    - core-concept:consequences
-    - core-concept:verisimilitude
   - path: research/synthesis/load-strain-and-terrain-bailout-mechanics.md
     purpose: A quantitative biomechanical and orthopedic synthesis of human locomotion
       under carried loads and uneven/loose rock terrain, establishing metabolic cost
@@ -559,6 +521,40 @@ design_process_and_research:
     - pillar:exploration
     - core-concept:movement
     - core-concept:pacing
+    - core-concept:fatigue
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/battlefield-trauma-triage-and-functional-persistence.md
+    purpose: A quantitative battlefield trauma triage, clinical shock kinetics, and functional persistence
+      synthesis establishing the 4 canonical tables of acute threat thresholds (total circulating blood volume
+      baseline 5,000 mL, 1-2 L concealed thigh hematoma capacity, ATLS Classes 1-4 volume loss thresholds <15% to >40%,
+      early tachycardia sign, 110 mmHg hypertensive functional shock floor, 9%/5%/1% preventable combat mortality
+      distribution, 25-56% baseline acute traumatic coagulopathy, core temperature <34 C hypothermic failure, and lethal
+      triad synergism), voluntary tactical triage concessions (fire superiority over immediate medical care, CUF
+      restriction to tourniquet and airway recovery position, pre-shock tourniquet survival window, MARCHE circulation
+      tourniquet conversion, 90 mmHg permissive hypotensive fluid restriction, 1:1:1 hemostatic resuscitation ratio,
+      3-8 hour tranexamic acid window, surgical cricothyrotomy preference, elimination of 5-min/2-provider spinal
+      immobilization overhead, and shift from exothermic granular hemostatics to impregnated gauze), unmitigated
+      functional impairment modes (static pain threshold intercept blunting b = -3.43 vs. central spinal wind-up slope
+      invariance b = 0.12, 500 g tissue crush safety cut-off, walking wounded compound fracture hazard, 85% knee anterior
+      static restraint destruction, 2x hamstring reflex latency doubling producing knee giving-way collapse, 70% cortical
+      P27 somatosensory loss, dissociation of mechanical laxity from functional stability, cervical sigmoid S-curve
+      kinematic distortion exceeding spinal limits, and zygapophysial facet shearing strain), and post-stress vulnerability
+      cascades (40-50 min analgesic maintenance/decay window, CB1 receptor exhaustion rebound hyperalgesia at 30-50 min,
+      acute neck pain transition to delayed paraspinal/trapezius/suboccipital spasm, days to several weeks uncomplicated sprain
+      healing, 6-12 week prognostic disability benchmark, 25% chronic WAD and 50% persistent facet-mediated pain at 1 year,
+      10% thigh muscle cross-sectional atrophy, 2-year persistent bilateral joint position errors, 70-80% recurrent sprain
+      failure rate, up to 75% standard needle thoracostomy failure, lateral catheter adduction occlusion, and cut-down
+      airway right mainstem bronchial migration).
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:combat
+    - pillar:exploration
+    - core-concept:pacing
+    - core-concept:tempo
     - core-concept:fatigue
     - core-concept:harm
     - core-concept:injury

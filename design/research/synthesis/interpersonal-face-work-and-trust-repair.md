@@ -9,8 +9,6 @@ epistemic_status:
   vetted_by_human: false
   vetting_notes: "Grounded in sociological interaction ritual and face-work (Goffman 1967), neuroendocrine and cognitive kinetics of social-evaluative threat (Allen et al. 2014), repeated behavioral trust games and deception penalties (Schweitzer et al. 2006), neural substrates of social pain and exclusion (Eisenberger 2012), allostatic load and chronic social stress neuroplastic remodeling (McEwen & Gianaros 2012), legal sanctuary, abjuration, and outlawry (Pollock & Maitland 1898), and response latency costs of active deception (Van Bockstaele et al. 2012)."
 related_files:
-  - "design/research/synthesis/crisis-agency-and-sacrifice-tradeoffs.md"
-  - "design/research/synthesis/action-failure-modes-and-error-mechanisms.md"
   - "design/research/synthesis/postural-perturbation-and-balance-recovery.md"
 ---
 

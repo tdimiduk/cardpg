@@ -9,8 +9,6 @@ epistemic_status:
   vetted_by_human: false
   vetting_notes: "Vault-bound empirical synthesis integrating 9 vaulted sources on Easterbrook attentional narrowing, Sperandio ATC strategy shifts, Raby & Wickens hierarchical task shedding, Breton C-OODA/RPD decision loops, HFACS unsafe acts error taxonomy, 75-year vigilance decrement kinetics, continuous combat sleep deprivation throughput loss, chronic sleep restriction dose-response, load carriage cognitive dual-task conflict, and cold exposure executive dysfunction."
 related_files:
-  - "design/research/synthesis/action-failure-modes-and-error-mechanisms.md"
-  - "design/research/synthesis/crisis-agency-and-sacrifice-tradeoffs.md"
   - "design/research/synthesis/action-duration-and-perceptual-present.md"
   - "design/research/synthesis/consequences-combat.md"
   - "design/research/synthesis/consequences-exploration.md"
@@ -274,7 +272,7 @@ This synthesis establishes the empirical boundaries governing human cognitive ca
 
 [^staal-2004-hypervigilance-frantic-search]:
     source: staal-2004-stress-cognition-human-performance
-    locator: "p. 77 ([extracted.txt#L4047-L3679](../sources/verisimilitude/staal-2004-stress-cognition-human-performance/extracted.txt#L4047-L3679))"
+    locator: "p. 77 ([extracted.txt#L4047-L4050](../sources/verisimilitude/staal-2004-stress-cognition-human-performance/extracted.txt#L4047-L4050))"
     quote: "Stress can lead to hypervigilance, a state of disorganized and somewhat haphazard attentional processing. This condition often results in a frantic search, rapid attentional shifting and a reduction in the number and quality of alternatives considered."
     status: unverified
 
@@ -328,7 +326,7 @@ This synthesis establishes the empirical boundaries governing human cognitive ca
 
 [^shappell-2000-spatial-disorientation]:
     source: shappell-2000-hfacs-human-error
-    locator: "p. 5 ([extracted.txt](../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt)) ([extracted.txt](../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt)) ([extracted.txt](../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt)) ([extracted.txt](../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt))"
+    locator: "p. 5 ([extracted.txt#L335-L340](../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt#L335-L340))"
     quote: "spatial ... disorientation occurs when the vestibular system ... cannot resolve one’s orientation in space and there- ... fore makes a “best guess” — typically when visual ... (horizon) cues are absent at night or when flying in ... adverse weather."
     status: unverified
 
