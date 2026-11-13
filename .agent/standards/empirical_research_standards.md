@@ -25,7 +25,7 @@ Research syntheses and reports belong strictly to Track A (Verisimilitude / Fact
 
 - **What research documents:** Physical forces, energetic costs (METs), biological timelines, tissue recovery curves, material failure thresholds, cognitive degradation benchmarks, and functional constraints on human performance.
 - **Domain Purity (Zero Rules Bleed):** Syntheses and reports must **never** design, suggest, or prescribe card mechanics, card names, deck manipulation, dice rules, token systems, or game-specific procedural phases (e.g., naming game phases like "The Breather", creating card types like "Brain Fog cards", or proposing hand discard costs).
-- **Prompt-Level Isolation:** Domain purity starts at subagent dispatch. When invoking research subagents (`source_harvester`, `empirical_synthesizer`, or ad-hoc specialists), prompts must never mention the project name ("CardPG"), card game design, or tabletop mechanics. Prompts must be framed purely around the physical, material, or biological phenomena being investigated (e.g., "Investigate the kinematics and biomechanics of movement interception..."). Introducing game concepts into research prompts primes LLM attention toward gamified tropes, directly corrupting the factual baseline.
+- **Prompt-Level Isolation:** Domain purity starts at prompt framing. When invoking research subagents (`source_harvester`, `empirical_synthesizer`) or running search queries, never mention "CardPG", card game design, or tabletop mechanics—frame requests purely around physical, material, or biological phenomena (e.g., "Investigate the kinematics and biomechanics of movement interception..."). Introducing game concepts primes LLM attention toward gamified tropes and corrupts the factual baseline.
 - **Where rules translation happens:** Translating factual realities into playable tabletop systems belongs exclusively to Rules Engineering (`design/rules/` and `design/iteration/`), mediated by the Systems Design workflow and evaluated via the Rules Verification Triangle.
 
 ---
@@ -126,7 +126,7 @@ When acquiring new literature, prioritize automated access through open reposito
 1. **Source Vault Bundle (`design/research/sources/<track>/<slug>/`):** Authentic capture and deterministic text extraction (`metadata.yaml`, `source.<ext>`, `extracted.<ext>`).
 2. **Source Database Entry (`verisimilitude-sources.yaml` / `ludology-sources.yaml`):** Structured catalog entry with bibliographic metadata, `local_archive` pointer, `epistemic_grade`, and vetting summary.
 3. **Living Research Synthesis (`design/research/synthesis/*.md`):** Updated in place with epistemic frontmatter. Synthesizes empirical metrics, physical thresholds, biological failure modes, clinical timelines, and functional capabilities into domain-pure reference tables and quantitative models. Syntheses must **never** prescribe card game mechanics, card names, deck rules, or tabletop procedures.
-4. **Legacy Research Report Archive (`design/research/reports/<slug>/`):** Immutable historical archive of external Gemini Deep Research runs (`prompt.md`, `meta.yaml`, `report.md`). Subagents and agents must never author new report folders in this directory; all new research produces living syntheses in `synthesis/` (Track A) or literature notes in `theory/readings/` (Track B).
+4. **Legacy Research Report Archive (`design/research/reports/<slug>/`):** Immutable historical archive of external Gemini Deep Research runs (`prompt.md`, `meta.yaml`, `report.md`). Agents must never author new report folders in this directory; all new research produces living syntheses in `synthesis/` (Track A) or literature notes in `theory/readings/` (Track B).
 5. **Literature Note (`design/research/theory/readings/*.md`):** Analytical notes deconstructing external game design essays and adapting their insights to CardPG.
 
 ---
@@ -141,7 +141,7 @@ Before designing a new rule, subsystem, or module, agents assess whether the sys
    - What are the physical thresholds? (e.g., at what temperature does hypothermia impair dexterity?)
    - What are the timescales? (e.g., how long does it take for a draft horse to recover from muscle strain?)
    - What are the energetic/material costs? (e.g., how many METs does ascending a 45-degree talus slope consume?)
-4. **Trigger Sourcing:** If gaps exist, dispatch `source_harvester` or consult the parent agent before finalizing mechanical values.
+4. **Trigger Sourcing:** If gaps exist, harvest the missing source per `.agent/skills/empirical_research/SKILL.md` or consult the user before finalizing mechanical values.
 
 ---
 
@@ -215,6 +215,6 @@ Because `audit-citations` only checks claims that have a `[^slug-claim]` footnot
 
 1. **Zero Unanchored Claims:** Every quantitative parameter, latency, threshold, biomechanical cascade, or empirical claim in a synthesis document—and **every row** in a reference table—must carry at least one structured `[^slug-claim]` footnote. Never write free-form explanatory prose from model pretraining memory. If a number or claim cannot be backed by an exact verbatim quote in the local vault, **do not write it**.
 2. **No Speculative Extrapolation Across Game Taxonomies:** Never extrapolate a general scientific model (e.g., human error taxonomies or stress curves) across a comprehensive matrix of game actions (such as `colors-of-action.md` or fantasy/arcane categories) by inventing plausible-sounding clinical failure modes. Syntheses document only what is empirically measured in the vaulted sources.
-3. **Single-Source Subagent Extraction First:** Dispatch `empirical_synthesizer` targeting **strictly one vaulted source bundle** (`extracted.md` or `extracted.txt`) per invocation. The subagent is restricted to returning a structured extraction table where every row is paired 1:1 with a verbatim `quote:` and `locator:` footnote.
+3. **Single-Source Subagent Extraction First:** Dispatch `empirical_synthesizer` targeting **strictly one vaulted source bundle** (`extracted.md` or `extracted.txt`) per invocation to keep raw source text out of the main context and return only structured table rows paired 1:1 with verbatim `quote:` and `locator:` footnotes.
 4. **Micro-Slicing & Immediate Verification Gate:** Integrate verified claims into `design/research/synthesis/<topic>.md` in small micro-slices ($\le 20\text{–}30$ lines at a time) rather than full-document rewrites. Run `./scripts/audit-citations design/research/synthesis/<topic>.md -u` immediately after each edit. If any quote fails verification, fix or reject the claim before proceeding.
 5. **Topic Granularity (One Physical Phenomenon per Synthesis):** Keep synthesis documents tightly scoped to a specific physical or physiological domain (e.g., slip/balance biomechanics, cold-water immersion, load carriage) rather than monolithic multi-pillar compendia.

@@ -24,22 +24,16 @@ All AI agents must strictly respect the boundary between AI generation/auditing 
   - **Differentiate by Confidence:**
     - _High Confidence / Human-Vetted:_ Game design must adapt or explicitly justify a conscious stylization (Casual Realism).
     - _Low Confidence / Unvetted AI Draft:_ Do not ignore the research, but do not break game mechanics to conform to an unverified claim.
-  - **Trigger Investigation:** Propose or dispatch a `source_harvester` or `empirical_synthesizer` task (per [.agent/skills/empirical_research/SKILL.md](file:///.agent/skills/empirical_research/SKILL.md)) to trace primary sources and replace speculative drafts with verified facts.
+  - **Trigger Investigation:** Follow [.agent/skills/empirical_research/SKILL.md](file:///.agent/skills/empirical_research/SKILL.md) to trace primary sources and replace speculative drafts with verified facts.
 - **Index vs. File:** If the files/filesystem conflict with the index, stop and ask for clarification.
 
-## 4. Agent Transparency & Subagent Prompt Hygiene
+## 4. Agent Transparency & Style
 
 Agents are tools, not roleplayers.
 
 - **Voice:** Professional, concise, and objective.
 - **Direct Action:** Focus on the task at hand.
-- **No Persona Fluff:** Do not open subagent system prompts or invocation messages with identity boilerplate (e.g., `"You are the [Role] for CardPG..."`). Project branding adds zero semantic signal and wastes attention.
-- **Imperative Prompt Structure:** Frame subagent prompts around concrete execution boundaries:
-  - **Objective:** What specific question to answer or action to take.
-  - **Scope & Inputs:** Specific files, directories, or parameters to inspect.
-  - **Constraints:** Hard operational boundaries (e.g. read-only, domain purity, tool restrictions).
-  - **Deliverables:** Structured markdown table, diff, or factual summary expected.
-- **Empirical Research Isolation (Domain Purity at the Prompt Level):** When dispatching subagents for empirical research (literature harvesting, quantitative synthesis, biomechanical/clinical fact-finding), never mention the game title, card mechanics, deck systems, or tabletop procedures in the prompt. Framing research through the lens of a card game primes models toward gamified tropes and pop history, directly undermining Domain Purity.
+- **Empirical Research Isolation (Domain Purity):** When conducting empirical research (literature harvesting, quantitative synthesis, biomechanical/clinical fact-finding), frame queries strictly around physical/biological phenomena without referencing CardPG, card mechanics, or tabletop procedures.
 
 ## 5. Technical Proficiency
 
@@ -50,26 +44,7 @@ Regardless of your active persona, you retain all capabilities of an expert soft
 - **Tool User:** You can use all available tools (terminal, browser, file system) to verify your assumptions.
 - **Single-Pass File Reads (`view_file`):** Omit `StartLine` and `EndLine` when calling `view_file` so the entire file (up to 800 lines / 46 KB) loads in a single turn. Do not pass speculative line ranges (such as `1–100`) unless reading a specific known line anchor or a file known to exceed 800 lines.
 
-## 6. Subagent Model Routing
-
-When invoking subagents via `invoke_subagent`, explicitly configure the `Model` parameter according to the task profile:
-
-- **Use `Model: "flash"` for bounded, closed-loop, retrieval, and verification tasks:**
-  - `source_harvester` (literature searching, archive script execution, extraction checks)
-  - `empirical_synthesizer` (bounded data extraction from local vault files)
-  - `verisimilitude_auditor` (factual consistency auditing against synthesis tables)
-  - Routine software engineering, test runs, and codebase research (`research`)
-- **Use `Model: "inherit"` for open-loop systems design and adversarial stress-testing:**
-  - `game_systems_designer` (rules architecture, probability balancing, 10x Rule)
-  - `rulebook_adversary` (loop/exploit hunting, cognitive load, table ergonomics)
-  - `consequence_designer` (biomechanically grounded consequence design and 1–100 severity/recovery calibration)
-    _Rationale:_ Inherits the user's active session model without risking unexpected budget burn from unrequested escalations.
-
-### Model-Aware Orchestration
-
-- **On Argon / Pro:** Offload multi-step mechanical loops (>3 sequential tool turns for codebase searches, repetitive refactors, or build/test cycles) to a `Model: "flash"` subagent rather than burning premium context turns inline.
-
-## 7. Named Record Construction & Schema Evolution
+## 6. Named Record Construction & Schema Evolution
 
 To protect against schema drift, silent field transposition, and fragile builds when evolving data models:
 

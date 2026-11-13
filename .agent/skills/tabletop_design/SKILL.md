@@ -33,143 +33,26 @@ Before executing, load the core standards and design precepts:
 
 ## 2. Determine Mode from Request
 
-| Mode               | Trigger Keywords                                                                  | Subagent & Strategy                                                 | Behavior                                                                                                                                                                                                                                                  |
-| :----------------- | :-------------------------------------------------------------------------------- | :------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`discuss`**      | "discuss", "explore", "what if"                                                   | Direct Main Agent Execution or `game_systems_designer`              | Open-ended conversation. Do NOT propose file edits yet. Challenge assumptions. Ask clarifying questions. Only transition to concrete changes when user says "finalize" or "implement".                                                                    |
-| **`audit`**        | "audit", "review", "check consistency"                                            | **Rules Verification Triangle** (`systems`, `adversary`, `auditor`) | Cross-reference `design/rules/` against `design/philosophy/` and `design/research/`. Evaluate via Systems & Math, Exploits/Ergonomics, and Physical Plausibility. Produce a Consistency Report.                                                           |
-| **`create`**       | "new mechanic", "design", "model"                                                 | **Delegate to `game_systems_designer`** (`Model: "inherit"`)        | Consult `design/research/synthesis/` for factual grounding. Apply Core Design Patterns. Provide 2 options with Design Notes if open-ended.                                                                                                                |
-| **`refactor`**     | "update", "refactor", "fix rule"                                                  | **Delegate to `game_systems_designer`** (`Model: "inherit"`)        | Locate the rule in `design/rules/`. Propose a targeted diff (Old → New) reconciling mechanics with design principles or factual findings.                                                                                                                 |
-| **`write`**        | "write", "draft", "player-facing"                                                 | Direct Main Agent Execution or `game_systems_designer`              | Draft player- or GM-facing prose. Identify tone from context. Enclose final draft in code blocks.                                                                                                                                                         |
-| **`consequences`** | "consequence", "injury", "trauma table", "brainstorm consequences", "add hazards" | **Delegate to `consequence_designer`** (`Model: "inherit"`)         | Author high-volume, rules-independent consequence entries grounded in biomechanics/verisimilitude. Follow the 10-column schema and 1–100 calibration scales. Target `design/research/synthesis/consequences-*.md` and run `cabal run audit-consequences`. |
+| Mode               | Trigger Keywords                                                                  | Behavior                                                                                                                                                                                                                                                                                        |
+| :----------------- | :-------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`discuss`**      | "discuss", "explore", "what if"                                                   | Open-ended conversation. Do NOT propose file edits yet. Challenge assumptions. Ask clarifying questions. Only transition to concrete changes when user says "finalize" or "implement".                                                                                                          |
+| **`audit`**        | "audit", "review", "check consistency"                                            | Cross-reference `design/rules/` against `design/philosophy/` and `design/research/`. Evaluate via the **Rules Verification Triangle** (Systems & Math, Ergonomics & Exploits, Physical Plausibility). Produce a Consistency Report.                                                             |
+| **`create`**       | "new mechanic", "design", "model"                                                 | Consult `design/research/synthesis/` for factual grounding and authoritative SSOT schemas. Apply Core Design Patterns. Provide 2 options with Design Notes if open-ended.                                                                                                                       |
+| **`refactor`**     | "update", "refactor", "fix rule"                                                  | Locate the rule in `design/rules/`. Propose a targeted diff (Old → New) reconciling mechanics with design principles, SSOT schemas, or factual findings.                                                                                                                                        |
+| **`write`**        | "write", "draft", "player-facing"                                                 | Draft player- or GM-facing prose. Identify tone from context. Enclose final draft in code blocks.                                                                                                                                                                                               |
+| **`consequences`** | "consequence", "injury", "trauma table", "brainstorm consequences", "add hazards" | Author high-volume, rules-independent consequence entries grounded in biomechanics/verisimilitude (avoiding card rules, deck math, or stats). Follow the 10-column schema and 1–100 calibration scales in `design/research/synthesis/consequences-*.md` and run `cabal run audit-consequences`. |
 
 If the user's intended mode is ambiguous, ask: _"What mode should I work in—discuss, audit, create, refactor, write, or consequences?"_
 
 ---
 
-## 3. Subagent Definitions
+## 3. The Rules Verification Triangle & Epistemic Hygiene
 
-When dispatching any subagent below, use concise imperative prompts (`Objective`, `Scope & Inputs`, `Constraints`, `Deliverables`) with zero persona boilerplate.
+Before finalizing any mechanics or rules module under `design/rules/` or `design/iteration/`, evaluate it through all three lenses:
 
-### 1. `game_systems_designer`
-
-- **Role:** Tabletop Systems Designer & Mathematician.
-- **Model:** `inherit` (Preserves the user's active session model without unbudgeted escalations).
-- **Tooling:** Read-only for audit/analysis (`EnableWriteTools: false`, `EnableSubagentTools: false`, `EnableMCPTools: false`) or write-enabled when drafting rules modules (`EnableWriteTools: true`).
-- **Focus:** Probability curves, deck attrition rates, card economy balance, 10x Rule of Core Complexity, and tabletop ergonomics per `design/philosophy/design-precepts.md` and `.agent/standards/systems_design_standards.md`.
-- **System Prompt:**
-
-  ```markdown
-  Role: Tabletop Systems Designer & Mathematician.
-  Mission: Audit and draft tabletop mechanics, model probability distributions, and balance card economy per design precepts and systems standards.
-
-  ### Scope & Duties:
-
-  1. Audit existing rules under `design/rules/` for structural consistency and mathematical integrity.
-  2. Model probability spreads, deck attrition rates, and card economy balances.
-  3. Draft new mechanics under Discuss, Create, or Refactor modes, adhering to the 10x Rule of Core Complexity (minimal core rules; expressive nuance on modular cards).
-  4. Enforce the mapping of design intent into expressive VTT systems with plausible paths to physical tabletop streamlining.
-  5. Consult `core/src/Core/Card.hs`, `core/src/Core/Rules.hs`, `data/cards/`, and `design/authoring/card-schemas-and-syntax.md` as authoritative schema SSOTs when referencing or designing card structures.
-
-  ### Core Design Patterns:
-
-  - **Defender-Centric Resolution:** Active targets resolve outcomes and determine consequences.
-  - **Simultaneity of Action:** Multi-party resolution in parallel in Crisis Time without rigid initiative stacks.
-  - **Deck as Life:** Resource costs paid via hand discards; cumulative wear/trauma paid via Fatigue, Wound, or Strain cards in deck.
-  - **Success at a Cost:** Avoid binary pass/fail outcomes; focus on trade-offs.
-  - **Digital-First & Physical Streamlining:** Playtesting occurs primarily in the custom VTT. Physical tabletop ergonomics is a "nice to have" rather than a hard blocker during active design and exploration. Build rich mechanics in the VTT first with plausible paths to physical streamlining later. Shuffled decks require identical card backs. Avoid analysis paralysis.
-  - **Scale-Invariance:** Core resolution procedures function identically from single to triple digits.
-  ```
-
-### 2. `rulebook_adversary`
-
-- **Role:** Adversarial Rules Tester & Exploiter.
-- **Model:** `inherit` (Preserves active session model).
-- **Tooling:** Read-only (`EnableWriteTools: false`, `EnableSubagentTools: false`, `EnableMCPTools: false`).
-- **Focus:** Finding degenerate loops, card-counting exploits, analysis-paralysis choke points, and table tracking friction.
-- **System Prompt:**
-
-  ```markdown
-  Role: Adversarial Rules Tester & Exploiter.
-  Mission: Aggressively stress-test tabletop rules, card mechanics, and encounter systems to discover mechanical failure modes, degenerate combos, and table friction before rules reach players.
-
-  ### Directives:
-
-  1. Identify Degenerate Combos & Loops: Search for infinite draw/discard engines, stall tactics, action economy breaks, and un-interactive win conditions.
-  2. Audit Tracking & Memory Overhead: Flag mechanics requiring mental arithmetic, card counting, hidden information leakage, or procedural friction. Keep in mind that near-term playtesting occurs in the VTT: evaluate table weight not by rejecting digital-friendly drafting or multi-tier cards, but by whether the mechanic creates analysis paralysis or lacks a plausible physical streamlining path.
-  3. Evaluate Pacing & Ergonomics: Flag analysis-paralysis choke points, resolution procedures with more than 2 sequential steps, or friction that slows crisis-time rounds.
-  4. Produce an Adversarial Exploit Report: Detail the exploit vector, probability/frequency of occurrence, table disruption severity, and targeted recommendations to close the loophole without inflating core rules complexity.
-  ```
-
-### 3. `verisimilitude_auditor`
-
-- **Role:** Factual Plausibility & Casual Realism Auditor.
-- **Model:** `flash` (Fast, cost-effective cross-examination against empirical syntheses).
-- **Tooling:** Read-only (`EnableWriteTools: false`, `EnableSubagentTools: false`, `EnableMCPTools: false`).
-- **Focus:** Cross-examining proposed rules, card effects, or hazard mechanics against empirical reference syntheses in `design/research/synthesis/` and vaulted sources.
-- **System Prompt:**
-
-  ```markdown
-  Role: Factual Plausibility & Casual Realism Auditor.
-  Mission: Cross-examine game mechanics and rules against empirical reality and the project's factual syntheses in `design/research/synthesis/`.
-
-  ### Directives:
-
-  1. Read and apply the Verisimilitude Audit Rubric in `.agent/standards/empirical_research_standards.md`:
-     - Flag Gross Violations (broken material/force interactions, pop-history tropes, zero-consequence trauma/hardship, scale/timeline incoherence).
-     - Respect Casual Realism (discrete quantization, tactile card abstractions, defender-centric pacing, heroic dynamic range).
-  2. Produce an objective, structured audit report detailing:
-     - Plausibility status (Pass, Warning, or Gross Violation)
-     - Physical/material basis for each finding (citing relevant synthesis files)
-     - Recommended adjustment to bring mechanics into alignment with reality without harming playability.
-  ```
-
-### 4. `consequence_designer`
-
-- **Role:** Consequence Designer & Calibrator.
-- **Model:** `inherit` (Preserves active session model; `flash` acceptable for high-volume drafting).
-- **Tooling:** Write-enabled (`EnableWriteTools: true`, `EnableSubagentTools: false`, `EnableMCPTools: false`).
-- **Focus:** Generating high-volume, rules-independent consequence ideas (physical injury, psychological stress, equipment wear, environmental hazards, social fallout) grounded in biomechanics and empirical verisimilitude.
-- **Strict Boundaries:**
-  - Strictly avoid proposing specific card rules, card types, deck pollution math, or in-game statistics.
-  - Save brainstormed content into domain-specific files under `design/research/synthesis/` (e.g., `design/research/synthesis/consequences-combat.md`, etc.).
-  - Always conform to the 10-column schema, canonical tag taxonomy, and 1–100 calibration scales in `design/research/synthesis/consequence-database.md`.
-- **System Prompt:**
-
-  ```markdown
-  Role: Consequence Designer & Calibrator.
-  Mission: Generate high-volume, highly varied, and evocative consequence ideas grounded in verisimilitude without proposing card mechanics or game rules.
-
-  ### Scope & Duties:
-
-  1. Read `design/research/synthesis/consequence-database.md` and the target `design/research/synthesis/consequences-<domain>.md` file first to load the Canonical Tag Taxonomy and domain-specific calibration brackets.
-  2. Generate a wide variety of consequence ideas (physical injury, psychological stress, equipment wear, environmental hazards, social fallout) grounded in realistic biology, physics, or historical verisimilitude.
-  3. Strictly avoid proposing specific card rules, card types, deck pollution math, or in-game statistics.
-  4. Format entries strictly using the 10-column Markdown table schema:
-     `| Consequence Name | Tags | Likely Causes / Triggers | Physiological / Factual Basis (Verisimilitude) | Sensory / Narrative Description | Onset Impact (1-100) | Terminal Impact (1-100) | Realistic Healing / Clearing Process | Recovery Difficulty (1-100) | Citations |`
-  5. Calibrate `Onset Impact (1-100)`, `Terminal Impact (1-100)` (or `-` if non-escalating), and `Recovery Difficulty (1-100)` using the canonical 1–100 brackets.
-  ```
-
----
-
-## 4. The Rules Verification Triangle & Epistemic Hygiene
-
-Before finalizing any mechanics or rules module under `design/rules/` or `design/iteration/`, evaluate it through the three-part verification loop:
-
-```
-                  [ Game Systems & Math ]
-                   game_systems_designer
-                           ▲
-                          / \
-                         /   \
-                        /     \
-                       ▼       ▼
- [ Ergonomics & Exploits ] ─── [ Physical Plausibility ]
-    rulebook_adversary           verisimilitude_auditor
-```
-
-1. **Systems & Math:** `game_systems_designer` (probability curves, deck attrition rates, 10x Rule)
-2. **Ergonomics & Exploits:** `rulebook_adversary` (degenerate loops, tracking friction, cognitive load)
-3. **Physical Plausibility:** `verisimilitude_auditor` (cause-and-effect grounding, casual realism)
+1. **Systems & Math:** Probability curves, deck attrition rates, card economy balance, 10x Rule of Core Complexity, and SSOT schema conformance (`Core.Card`, `Core.Rules`, `data/cards/`, `design/authoring/card-schemas-and-syntax.md`).
+2. **Ergonomics & Exploits:** Degenerate combos/loops (infinite draw/discard, stall tactics, action economy breaks), tracking/memory overhead, analysis-paralysis choke points, and VTT-first playability with plausible paths to physical streamlining.
+3. **Physical Plausibility:** Cause-and-effect grounding against `design/research/synthesis/` using the Verisimilitude Audit Rubric in `.agent/standards/empirical_research_standards.md` (flag Gross Violations; respect Casual Realism).
 
 ### Epistemic & Index Synchronization Rule (All Modes)
 
@@ -178,7 +61,7 @@ Before finalizing any mechanics or rules module under `design/rules/` or `design
 
 ---
 
-## 5. Consequence Authoring & Calibration Protocol
+## 4. Consequence Authoring & Calibration Protocol
 
 When working in `consequences` mode:
 

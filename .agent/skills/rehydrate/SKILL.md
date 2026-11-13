@@ -33,7 +33,6 @@ Read the specified `scratch/distill/distill-<topic>.md` or `scratch/distill/plan
 - **`check` Mode (Up-Front Drift Audit):**
   - Verify every entry in the **Active Anchor Scope** against current disk state on Turn 1.
   - Confirm whether disk state still matches the invariants/contracts, or whether any open questions, action items, or steps in the next `### Thread N` have already been resolved or invalidated.
-  - **Context Protection (Argon / Pro):** If `check` mode requires inspecting >3 anchored files on a heavy model tier, delegate the drift audit to a `Model: "flash"` `research` subagent and return a concise drift summary rather than loading every file into the main context window.
 - **Line Drift Rule (Both Modes):** Whenever opening an anchored file, if it has been edited since the file was written, locate the target by its **Symbol, Type, or `#Heading` name** rather than trusting stale line numbers.
 
 ### 3. Hold Solutions & Actions

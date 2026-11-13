@@ -13,12 +13,16 @@ Standards:
 """
 
 import argparse
+from contextlib import contextmanager
 import datetime
+import fcntl
+import hashlib
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import textwrap
 from html.parser import HTMLParser
 from pathlib import Path
@@ -71,6 +75,24 @@ def get_sources_root() -> Path:
 def run_cmd(cmd: List[str], cwd: Optional[Path] = None, check: bool = True) -> subprocess.CompletedProcess:
     """Executes a subprocess command safely."""
     return subprocess.run(cmd, cwd=cwd, check=check, text=True, capture_output=True)
+
+
+@contextmanager
+def vault_write_lock(repo_root: Path):
+    """Serialize catalog YAML edits and nested git commits across concurrent agents.
+
+    Uses an advisory flock in the system temp directory (avoiding untracked lockfiles
+    inside the repo) so parallel source_harvester runs do not overwrite each other's
+    *-sources.yaml updates or collide on design/research/sources/.git/index.lock.
+    """
+    repo_hash = hashlib.sha256(str(repo_root.resolve()).encode("utf-8")).hexdigest()[:12]
+    lock_path = Path(tempfile.gettempdir()) / f"cardpg-archive-source-{repo_hash}.lock"
+    with open(lock_path, "w", encoding="utf-8") as lock_file:
+        fcntl.flock(lock_file, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock_file, fcntl.LOCK_UN)
 
 
 def extract_html_metadata(html_content: str) -> Dict[str, Any]:
@@ -562,21 +584,31 @@ def cmd_ingest(args):
     if extracted_file and extracted_file.exists():
         print(f"  text:     {extracted_file.name}")
 
+    # Require explicit --register-catalog (decoupled from metadata flags like --description
+    # or --section) and serialize catalog/git writes against concurrent ingestion runs.
     should_register = getattr(args, "register_catalog", False)
-    if should_register and args.track in ("verisimilitude", "ludology"):
-        doi_or_url = doi if doi and (doi.startswith("http") or doi.startswith("10.")) else canonical_url
-        if doi and not doi_or_url.startswith("http"):
-            doi_or_url = f"https://doi.org/{doi}"
-        register_catalog_entry(repo_root, args.track, slug, title, authors, year, doi_or_url, args)
+    needs_commit = bool(args.commit)
+    if (should_register and args.track in ("verisimilitude", "ludology")) or needs_commit:
+        with vault_write_lock(repo_root):
+            if should_register and args.track in ("verisimilitude", "ludology"):
+                doi_or_url = doi if doi and (doi.startswith("http") or doi.startswith("10.")) else canonical_url
+                if doi and not doi_or_url.startswith("http"):
+                    doi_or_url = f"https://doi.org/{doi}"
+                register_catalog_entry(repo_root, args.track, slug, title, authors, year, doi_or_url, args)
 
-    if args.commit:
-        if (sources_root / ".git").exists():
-            git_res = run_cmd(["git", "-C", str(sources_root), "add", str(dest_dir.relative_to(sources_root))], check=False)
-            if git_res.returncode == 0:
-                run_cmd(["git", "-C", str(sources_root), "commit", "-m", f"feat(sources): archive {slug}"], check=False)
-                print("Committed to nested sources git repository.")
-        else:
-            print(f"Note: {sources_root} is not a git repository; skipping --commit.", file=sys.stderr)
+            if needs_commit:
+                if (sources_root / ".git").exists():
+                    git_res = run_cmd(["git", "-C", str(sources_root), "add", str(dest_dir.relative_to(sources_root))], check=False)
+                    if git_res.returncode == 0:
+                        commit_res = run_cmd(["git", "-C", str(sources_root), "commit", "-m", f"feat(sources): archive {slug}"], check=False)
+                        if commit_res.returncode == 0:
+                            print("Committed to nested sources git repository.")
+                        else:
+                            print(f"Warning: git commit in {sources_root} failed: {commit_res.stderr.strip()}", file=sys.stderr)
+                    else:
+                        print(f"Warning: git add in {sources_root} failed: {git_res.stderr.strip()}", file=sys.stderr)
+                else:
+                    print(f"Note: {sources_root} is not a git repository; skipping --commit.", file=sys.stderr)
 
 
 def load_catalogs_metadata(repo_root: Path) -> Dict[str, Dict[str, Any]]:
