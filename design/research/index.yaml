@@ -645,3 +645,14 @@ design_process_and_research:
     - core-concept:injury
     - core-concept:consequences
     - core-concept:verisimilitude
+  open_research_threads:
+  - path: research/open-threads/armor-penetration-and-ergonomics.md
+    purpose: Open empirical gaps and Stanford Library reading checklist for Alan Williams
+      (2003) The Knight and the Blast Furnace, tracking vaulted armor/metallurgy sources
+      and remaining gaps after retiring legacy armor.md and armor_effectiveness/report.md.
+    tags:
+    - doc-type:meta
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:armor
+    - core-concept:verisimilitude

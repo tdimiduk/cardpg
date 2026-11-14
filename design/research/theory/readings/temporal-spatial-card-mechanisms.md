@@ -14,7 +14,9 @@ related_files:
   - "design/iteration/action-stack-accumulation-for-extended-actions-brief.md"
   - "design/research/synthesis/combat-timelines-and-tempos.md"
   - "design/research/synthesis/combat-spacing-and-reach.md"
-  - "design/research/synthesis/tactical-movement.md"
+  - "design/research/synthesis/postural-perturbation-and-balance-recovery.md"
+  - "design/research/synthesis/martial-defensive-yielding-and-shield-triage.md"
+  - "design/research/synthesis/movement-interception-and-kinematics.md"
   - "design/rules/core-rules.md"
   - "design/rules/modules/selective-commitment.md"
 ---
@@ -447,7 +449,7 @@ To handle spatial control, screening, and interception cleanly without reactiona
 #### 3. The Bind & Engagement Lock (_Krieg_ Lock)
 
 - When two combatants are at _Krieg_ (in melee contact), they are **Engaged**.
-- As established in `tactical-movement.md`, turning your back and running away is the moment of greatest physical vulnerability. Therefore:
+- As established in `martial-defensive-yielding-and-shield-triage.md` and `movement-interception-and-kinematics.md`, turning your back and running away is the moment of greatest physical vulnerability. Therefore:
   - A combatant cannot simply declare a standard move away from an engaged opponent.
   - To safely disengage, the player must play a **Covering Action** (such as `Disengage`, `Beat & Retreat`, or `Shove`) that creates an empty tempo.
   - If a player declares movement away without a covering action, their opponent's declared attack this round gains an automatic **+3 Strength modifier** (Major Leverage / Unguarded Target), and resolves against the fleeing character's unarmored rear.

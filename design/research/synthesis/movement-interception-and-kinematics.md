@@ -9,7 +9,8 @@ epistemic_status:
   vetted_by_human: false
   vetting_notes: "Grounded in sports biomechanics (change-of-direction sprint trials), collision kinetics, visual evoked potentials, and Liechtenauer/Fiore combat treatises."
 related_files:
-  - "design/research/synthesis/tactical-movement.md"
+  - "design/research/synthesis/postural-perturbation-and-balance-recovery.md"
+  - "design/research/synthesis/martial-defensive-yielding-and-shield-triage.md"
   - "design/research/synthesis/combat-spacing-and-reach.md"
   - "design/iteration/movement-area-control-and-reach-priority-brief.md"
 ---

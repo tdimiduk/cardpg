@@ -10,8 +10,8 @@ epistemic_status:
   vetting_notes: "Grounded in peer-reviewed clinical trials (Matre et al. 2022 / Pain Rep PMC8826964) and neuropharmacological assays (Marques et al. 2024 / Biomedicines PMC10813752)."
 related_files:
   - "design/research/synthesis/dynamics-of-duel.md"
-  - "design/research/synthesis/catastrophic-trauma-and-lethality.md"
-  - "design/research/synthesis/physical-harm-and-trauma.md"
+  - "design/research/synthesis/battlefield-trauma-triage-and-functional-persistence.md"
+  - "design/research/synthesis/martial-defensive-yielding-and-shield-triage.md"
   - "design/research/synthesis/consequences-combat.md"
 ---
 

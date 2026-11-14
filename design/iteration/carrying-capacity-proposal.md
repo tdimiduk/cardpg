@@ -12,7 +12,8 @@ related_files:
   - "design/iteration/carrying-capacity-benchmarks.md"
   - "design/authoring/advancement-and-progression.md"
   - "design/research/synthesis/load-carriage-and-pack-biomechanics.md"
-  - "design/research/synthesis/armor.md"
+  - "design/research/open-threads/armor-penetration-and-ergonomics.md"
+  - "design/research/synthesis/combat-timelines-and-tempos.md"
   - "design/research/synthesis/hardship-and-exertion.md"
   - "design/research/synthesis/consequences-logistics.md"
   - "design/research/theory/readings/exploration-is-logistics.md"
@@ -72,10 +73,10 @@ $$L_{\text{container}} = W_{\text{container}} + A_{\text{container}} + \sum_{i \
 
 Wearing armor functions as a specialized body-worn suspension mode with a calibrated **`Worn Load` ($L_{\text{worn}}$)** on the exact same numerical `Load` scale as carried cargo (see [`carrying-capacity-benchmarks.md`](file:///home/tdimiduk/cardpg/cardpg/design/iteration/carrying-capacity-benchmarks.md) for full stress-test comparisons):
 
-- **No Double Taxing:** Because empirical metabolic multipliers for armor ([`armor.md`](file:///home/tdimiduk/cardpg/cardpg/design/research/synthesis/armor.md)) already include the armor's gravitational mass, armor does not impose a separate `Intrinsic Burden` on top of its `Load`.
+- **No Double Taxing:** Because empirical metabolic multipliers for armor ([`combat-timelines-and-tempos.md`](file:///home/tdimiduk/cardpg/cardpg/design/research/synthesis/combat-timelines-and-tempos.md), [`armor-penetration-and-ergonomics.md`](file:///home/tdimiduk/cardpg/cardpg/design/research/open-threads/armor-penetration-and-ergonomics.md)) already include the armor's gravitational mass, armor does not impose a separate `Intrinsic Burden` on top of its `Load`.
 - **No Stowing Paradox:** Because worn armor contributes its calibrated $L_{\text{worn}}$ to `Total Load`, taking off a gambeson, maille shirt, or standard harness and stowing it in a framed pack ($m_W = 0.75$) never increases your `Burden`.
 
-| Armor Tier                                | Mass $W$ (kg) | Unrigged $A$ | Worn Load ($L_{\text{worn}}$) | Stowed Load (Framed Pack, $m_W=0.75$) | Biomechanical Basis & Tactical Function ([`armor.md`](file:///home/tdimiduk/cardpg/cardpg/design/research/synthesis/armor.md))                                                                                                                                                                                                                               |
+| Armor Tier                                | Mass $W$ (kg) | Unrigged $A$ | Worn Load ($L_{\text{worn}}$) | Stowed Load (Framed Pack, $m_W=0.75$) | Biomechanical Basis & Tactical Function ([`armor-penetration-and-ergonomics.md`](file:///home/tdimiduk/cardpg/cardpg/design/research/open-threads/armor-penetration-and-ergonomics.md), [`combat-timelines-and-tempos.md`](file:///home/tdimiduk/cardpg/cardpg/design/research/synthesis/combat-timelines-and-tempos.md))                                    |
 | :---------------------------------------- | :-----------: | :----------: | :---------------------------: | :-----------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Padded Doublet (Gambeson)**             |      4.0      |     2.0      |            **4.0**            |                **3.0**                | Quilted linen/wool layers. Worn mass rests comfortably on torso ($L=4$). Stowing it in a framed pack yields $3\text{ Load}$, cooling the body on long road marches.                                                                                                                                                                                          |
 | **Maille Hauberk (over Gambeson)**        |     16.0      |     6.0      |           **16.0**            |               **12.0**                | 12 kg maille + 4 kg gambeson. Draped deadweight hanging from clavicles without pelvic transfer; imposes a $1.6\times$ metabolic cost multiplier (Askew et al. 2011). $16\text{ Load}$ consumes $\approx 1$ standard increment. Stowing in a framed pack transfers weight to the hips ($12\text{ Load}$), relieving shoulder fatigue.                         |

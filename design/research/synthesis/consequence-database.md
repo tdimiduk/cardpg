@@ -5,9 +5,9 @@ track: "verisimilitude"
 origin: "Gemini 2.5 Pro"
 epistemic_status:
   confidence: "medium"
-  audited_by: "Gemini 3.8 Flash (Antigravity)"
+  audited_by: "Gemini 4 Hydrogen (Antigravity)"
   vetted_by_human: false
-  vetting_notes: "Framework calibration guide and taxonomy for all domain consequence registries."
+  vetting_notes: "Removed retired physical-harm-and-trauma.md reference, linked active domain syntheses, and updated decade-density table after stripping ungrounded legacy-report consequence rows."
 related_files:
   - "design/research/synthesis/consequences-combat.md"
   - "design/research/synthesis/consequences-exploration.md"
@@ -15,7 +15,14 @@ related_files:
   - "design/research/synthesis/consequences-crafting.md"
   - "design/research/synthesis/consequences-arcane.md"
   - "design/research/synthesis/consequences-logistics.md"
-  - "design/research/synthesis/physical-harm-and-trauma.md"
+  - "design/research/synthesis/battlefield-trauma-triage-and-functional-persistence.md"
+  - "design/research/synthesis/cold-water-immersion-and-hypothermia.md"
+  - "design/research/synthesis/hydration-and-fluid-deficit-kinetics.md"
+  - "design/research/synthesis/load-strain-and-terrain-bailout-mechanics.md"
+  - "design/research/synthesis/postural-perturbation-and-balance-recovery.md"
+  - "design/research/synthesis/craft-process-failure-and-material-strain-triage.md"
+  - "design/research/synthesis/hardship-and-exertion.md"
+  - "design/research/synthesis/dynamics-of-duel.md"
 ---
 
 # Consequence Database Hub
@@ -122,15 +129,15 @@ To keep file sizes manageable and organize consequences logically by the pillar 
 
 | Decade     | Combat | Exploration | Social | Crafting | Arcane | Logistics | Total  |
 | :--------- | :----: | :---------: | :----: | :------: | :----: | :-------: | :----: |
-| **1–10**   |   2    |      1      |   1    |    1     |   1    |     2     | **8**  |
-| **11–20**  |   2    |      1      |   1    |    2     |   0    |     1     | **7**  |
-| **21–30**  |   3    |      3      |   1    |    1     |   2    |     2     | **12** |
-| **31–40**  |   1    |      1      |   2    |    1     |   1    |     1     | **7**  |
-| **41–50**  |   2    |      0      |   1    |    1     |   1    |     1     | **6**  |
-| **51–60**  |   1    |      1      |   0    |    1     |   1    |     1     | **5**  |
-| **61–70**  |   1    |      1      |   0    |    0     |   1    |     0     | **3**  |
-| **71–80**  |   1    |      1      |   1    |    1     |   1    |     1     | **6**  |
-| **81–90**  |   1    |      1      |   0    |    1     |   1    |     1     | **5**  |
-| **91–100** |   1    |      1      |   1    |    1     |   1    |     1     | **6**  |
+| **1–10**   |   1    |      0      |   1    |    1     |   1    |     2     | **6**  |
+| **11–20**  |   1    |      0      |   1    |    2     |   0    |     1     | **5**  |
+| **21–30**  |   2    |      2      |   1    |    1     |   2    |     2     | **10** |
+| **31–40**  |   0    |      0      |   2    |    1     |   1    |     0     | **4**  |
+| **41–50**  |   0    |      0      |   1    |    1     |   1    |     1     | **4**  |
+| **51–60**  |   0    |      1      |   0    |    1     |   0    |     1     | **3**  |
+| **61–70**  |   0    |      1      |   0    |    0     |   1    |     0     | **2**  |
+| **71–80**  |   0    |      1      |   1    |    1     |   0    |     0     | **3**  |
+| **81–90**  |   0    |      0      |   0    |    1     |   0    |     1     | **2**  |
+| **91–100** |   0    |      0      |   1    |    1     |   0    |     0     | **2**  |
 
 <!-- END_DENSITY_TABLE -->

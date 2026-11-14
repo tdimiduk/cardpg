@@ -10,7 +10,10 @@ epistemic_status:
   vetting_notes: "Grounded in peer-reviewed biomechanics, locomotor energetics, and experimental archaeology: medieval armor locomotion costs and limb inertia (Askew 2012; US Army 2008), elite javelin throwing kinematics (Campos 2004), ancient and medieval projectile weapon delivery rates and ranges (Harrison 2006), motor point-of-no-return neurobiology (Schultze-Kraft 2016), and glycogen/phosphagen exercise metabolism (Murray 2018)."
 related_files:
   - "design/research/synthesis/action-duration-and-perceptual-present.md"
-  - "design/research/synthesis/tactical-movement.md"
+  - "design/research/synthesis/combat-spacing-and-reach.md"
+  - "design/research/synthesis/movement-interception-and-kinematics.md"
+  - "design/research/synthesis/postural-perturbation-and-balance-recovery.md"
+  - "design/research/synthesis/martial-defensive-yielding-and-shield-triage.md"
   - "design/research/synthesis/dynamics-of-duel.md"
   - "design/research/synthesis/hardship-and-exertion.md"
 ---

@@ -12,7 +12,8 @@ related_files:
   - "design/philosophy/design-precepts.md"
   - "design/research/synthesis/movement-interception-and-kinematics.md"
   - "design/research/synthesis/combat-spacing-and-reach.md"
-  - "design/research/synthesis/tactical-movement.md"
+  - "design/research/synthesis/postural-perturbation-and-balance-recovery.md"
+  - "design/research/synthesis/martial-defensive-yielding-and-shield-triage.md"
   - "design/research/theory/readings/temporal-spatial-card-mechanisms.md"
 ---
 

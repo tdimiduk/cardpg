@@ -5,14 +5,14 @@ track: "verisimilitude"
 origin: "Gemini 4 Argon (Antigravity)"
 epistemic_status:
   confidence: "high"
-  audited_by: "Gemini 3.8 Flash (empirical_synthesizer)"
+  audited_by: "Gemini 4 Hydrogen (Antigravity)"
   vetted_by_human: false
   vetting_notes: "Synthesizes vaulted empirical military, biomechanical, historical, and veterinary studies on load carriage energetics (LCDA model), hip-belt pelvic force transfer, hand/shoulder awkwardness lever arms, Roman sarcina/furca mechanics, and equid/donkey carrying thresholds."
 related_files:
-  - "design/research/synthesis/armor.md"
   - "design/research/synthesis/hardship-and-exertion.md"
+  - "design/research/synthesis/load-strain-and-terrain-bailout-mechanics.md"
   - "design/research/synthesis/consequences-logistics.md"
-  - "design/research/reports/metabolic-cost-of-armor/report.md"
+  - "design/research/open-threads/armor-penetration-and-ergonomics.md"
 vault_sources:
   - "design/research/sources/verisimilitude/looney-2022-modeling-metabolic-costs-backpacking"
   - "design/research/sources/verisimilitude/oberhofer-2018-backpack-weight-hip-belt-biomechanics"

@@ -340,6 +340,38 @@ modeling_armor_weapons_combat:
             type: "empirical literature verification"
             author: "tdimiduk (automated_cli)"
             summary: "Classical mechanics treatise on hand-held weapon rotational dynamics, centers of percussion, and impact shock."
+      - type: book_chapter
+        title: "Further metallographic studies on early armour from Churburg"
+        author: "Alan Williams"
+        year: 2011
+        doi_or_url: "https://www.researchgate.net/publication/363485633_Further_metallographic_studies_on_early_armour_from_Churburg"
+        local_archive: "sources/verisimilitude/williams-2007-churburg-armour-metallurgy"
+        epistemic_grade: "experimental_archaeology"
+        publication: "The Archaeometallurgy of Iron (ASCR Prague)"
+        description: >
+          Quantitative empirical reference for Further metallographic studies on early
+          armour from Churburg.
+        vetting:
+          - date: "2026-11-14"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Empirical literature benchmark for Further metallographic studies on early armour from Churburg."
+      - type: journal_article
+        title: "Reaction times and anticipatory skills of karate athletes"
+        author: "S. Mori, Y. Ohtani, K. Imanaka"
+        year: 2002
+        doi_or_url: "https://pubmed.ncbi.nlm.nih.gov/12167300/"
+        local_archive: "sources/verisimilitude/mori-2002-karate-reaction-time"
+        epistemic_grade: "primary_academic"
+        publication: "Human Movement Science"
+        description: >
+          Quantitative empirical reference for Reaction times and anticipatory skills
+          of karate athletes.
+        vetting:
+          - date: "2026-11-14"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Empirical literature benchmark for Reaction times and anticipatory skills of karate athletes."
 
 ---
 modeling_physical_costs_of_effort:
@@ -507,6 +539,124 @@ modeling_physical_costs_of_effort:
             type: "empirical literature verification"
             author: "tdimiduk (automated_cli)"
             summary: "Peer-reviewed sports medicine review in Sports Health (PMC3435910) detailing overreaching and overtraining recovery timelines."
+      - type: report
+        title: "Hypohydration Effects on Physical and Cognitive Performance in Cold Environments"
+        author: "John W. Castellani, Robert Carter, Gina Adam, Samuel N. Cheuvront"
+        year: 2009
+        doi_or_url: "https://archive.org/details/DTIC_ADA507114"
+        local_archive: "sources/verisimilitude/castellani-2009-hypohydration-cold-performance"
+        epistemic_grade: "governmental_standard"
+        publication: "U.S. Army Research Institute of Environmental Medicine (USARIEM) / NATO RTO-MP-HFM-168"
+        description: >
+          USARIEM crossover trial (n=8) quantifying 3% body mass hypohydration effects
+          on physical work capacity (30-min cycling time trial: -7.6% in 20 C
+          temperate vs -2.7% in 2 C cold), thermoregulation in cold air, sentry duty
+          marksmanship latency, and 20-min visual vigilance.
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Authoritative USARIEM military physiology trial (DTIC ADA507114) quantifying 3% hypohydration endurance work capacity, cold thermoregulation interaction, and vigilance performance."
+      - type: journal_article
+        title: "High prevalence of hypohydration in occupations with heat stress—Perspectives for performance in combined cognitive and motor tasks"
+        author: "Jacob F. Piil, Jesper Lundbye-Jensen, Lasse Christiansen, Leonidas Ioannou, Lydia Tsoutsoubi, Constantinos N. Dallas, Konstantinos Mantzios, Andreas D. Flouris, Lars Nybo, Caroline Sunderland"
+        year: 2018
+        doi_or_url: "https://doi.org/10.1371/journal.pone.0205321"
+        local_archive: "sources/verisimilitude/piil-2018-hypohydration-cognitive-motor"
+        epistemic_grade: "primary_academic"
+        publication: "PLoS ONE"
+        description: >
+          Crossover laboratory trial and field occupational study (n=139 workers; n=8
+          lab crossover) quantifying 2% body mass deficit (USG 1.020) combined with
+          moderate (+1 C Tcore) and high (+2 C Tcore) heat stress on simple motor
+          (-4%), cognitive math (-4%), combined math-motor (-9%), and complex
+          visuomotor tracking (-16%) performance.
+        vetting:
+          - date: "2026-11-12"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Peer-reviewed open-access human crossover trial in PLoS ONE (PMC6200230) quantifying 2% body mass loss effects on cognitive, motor, and combined tasks under thermal strain."
+      - type: journal_article
+        title: "Phosphocreatine recovery kinetics following low- and high-intensity exercise in human triceps surae and rat posterior hindlimb muscles"
+        author: "Sean C Forbes, Anthony T Paganini, Jill M Slade, Theodore F Towse, Ronald A Meyer"
+        year: 2008
+        doi_or_url: "https://doi.org/10.1152/ajpregu.90704.2008"
+        local_archive: "sources/verisimilitude/forbes-2009-phosphocreatine-recovery-kinetics"
+        epistemic_grade: "primary_academic"
+        publication: "American Journal of Physiology - Regulatory, Integrative and Comparative Physiology"
+        description: >
+          Quantitative empirical reference for Phosphocreatine recovery kinetics
+          following low- and high-intensity exercise in human triceps surae and rat
+          posterior hindlimb muscles.
+        vetting:
+          - date: "2026-11-14"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Empirical literature benchmark for Phosphocreatine recovery kinetics following low- and high-intensity exercise in human triceps surae and rat posterior hindlimb muscles."
+      - type: journal_article
+        title: "Metabolic demands of body armor on physical performance in simulated conditions"
+        author: "Richard Ricciardi, Patricia A. Deuster, Laura A. Talbot"
+        year: 2008
+        doi_or_url: "https://doi.org/10.7205/milmed.173.9.817"
+        local_archive: "sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands"
+        epistemic_grade: "primary_academic"
+        publication: "Military Medicine"
+        description: >
+          Quantitative empirical reference for Metabolic demands of body armor on
+          physical performance in simulated conditions.
+        vetting:
+          - date: "2026-11-14"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Empirical literature benchmark for Metabolic demands of body armor on physical performance in simulated conditions."
+      - type: journal_article
+        title: "The effects of adding mass to the legs on the energetics and biomechanics of walking"
+        author: "Raymond C. Browning, Jesse R. Modica, Rodger Kram, Ambarish Goswami"
+        year: 2007
+        doi_or_url: "https://doi.org/10.1249/mss.0b013e31802b3562"
+        local_archive: "sources/verisimilitude/browning-2007-distal-limb-loading-cost"
+        epistemic_grade: "primary_academic"
+        publication: "Medicine & Science in Sports & Exercise"
+        description: >
+          Quantitative empirical reference for The effects of adding mass to the legs
+          on the energetics and biomechanics of walking.
+        vetting:
+          - date: "2026-11-14"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Empirical literature benchmark for The effects of adding mass to the legs on the energetics and biomechanics of walking."
+      - type: journal_article
+        title: "Mental fatigue impairs physical performance in humans"
+        author: "Samuele M. Marcora, Walter Staiano, Victoria Manning"
+        year: 2009
+        doi_or_url: "https://doi.org/10.1152/japplphysiol.91324.2008"
+        local_archive: "sources/verisimilitude/marcora-2009-mental-fatigue-rpe"
+        epistemic_grade: "primary_academic"
+        publication: "Journal of Applied Physiology"
+        description: >
+          Quantitative empirical reference for Mental fatigue impairs physical
+          performance in humans.
+        vetting:
+          - date: "2026-11-14"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Empirical literature benchmark for Mental fatigue impairs physical performance in humans."
+      - type: journal_article
+        title: "Determinants of post-exercise glycogen synthesis during short-term recovery"
+        author: "Roy Jentjens, Asker E. Jeukendrup"
+        year: 2003
+        doi_or_url: "https://pubmed.ncbi.nlm.nih.gov/12617691/"
+        local_archive: "sources/verisimilitude/jentjens-2003-glycogen-resynthesis"
+        epistemic_grade: "primary_academic"
+        publication: "Sports Medicine"
+        description: >
+          Quantitative empirical reference for Determinants of post-exercise glycogen
+          synthesis during short-term recovery.
+        vetting:
+          - date: "2026-11-14"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Empirical literature benchmark for Determinants of post-exercise glycogen synthesis during short-term recovery."
 
 ---
 modeling_injury_damage_harm:
@@ -758,6 +908,36 @@ modeling_injury_damage_harm:
             type: "empirical literature verification"
             author: "tdimiduk (automated_cli)"
             summary: "Peer-reviewed StatPearls clinical chapter (NBK459125) on shoulder joint dislocation biomechanics and complications."
+      - type: clinical_chapter
+        title: "Gas Gangrene (Archived)"
+        author: "Jerome B. Buboltz, Heather M. Murphy-Lavoie"
+        year: 2023
+        doi_or_url: "https://www.ncbi.nlm.nih.gov/books/NBK537030/"
+        local_archive: "sources/verisimilitude/statpearls-2023-gas-gangrene"
+        epistemic_grade: "primary_academic"
+        publication: "StatPearls Publishing"
+        description: >
+          Quantitative empirical reference for Gas Gangrene (Archived).
+        vetting:
+          - date: "2026-11-14"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Empirical literature benchmark for Gas Gangrene (Archived)."
+      - type: clinical_chapter
+        title: "Tetanus Prophylaxis"
+        author: "Cara Callison, Hao Nguyen"
+        year: 2023
+        doi_or_url: "https://www.ncbi.nlm.nih.gov/books/NBK559008/"
+        local_archive: "sources/verisimilitude/statpearls-2023-tetanus"
+        epistemic_grade: "primary_academic"
+        publication: "StatPearls Publishing"
+        description: >
+          Quantitative empirical reference for Tetanus Prophylaxis.
+        vetting:
+          - date: "2026-11-14"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Empirical literature benchmark for Tetanus Prophylaxis."
 
 ---
 weaponry_and_armaments:
@@ -1653,6 +1833,44 @@ foundational_scientific_medical:
           type: "empirical literature verification"
           author: "tdimiduk"
           summary: "Authoritative defense cognitive engineering paper formalizing how Gary Klein's RPD model and situational awareness interface with OODA cycle speed, tempo mismatches, and cognitive breakdown in high-threat, dynamic operating environments."
+    - type: governmental_standard
+      title: "Mine Rescue Team Training: Metal and Nonmetal Mines (MSHA 3027)"
+      author: "Mine Safety and Health Administration (MSHA)"
+      year: 2008
+      doi_or_url: "https://www.msha.gov/sites/default/files/Training_Education/MSHA3027%28Metal%20and%20Nonmetal%29.pdf"
+      local_archive: "sources/verisimilitude/msha-2008-mine-rescue-team-training-3027"
+      epistemic_grade: "governmental_standard"
+      publication: "U.S. Department of Labor, Mine Safety and Health Administration, National Mine Health and Safety Academy"
+      description: >
+        Official MSHA mine rescue instruction manual (MSHA 3027, formerly IG 6)
+        detailing underground and confined-space atmospheric hazards, including
+        oxygen deficiency thresholds (<19.5% legal minimum, physiological impairment
+        and fatality levels), methane explosive range (5%-15% LEL/UEL), carbon
+        dioxide toxicity and stratification, and hydrogen sulfide properties.
+      vetting:
+        - date: "2026-11-12"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Authoritative U.S. Department of Labor / MSHA federal standard and mine rescue training monograph grounding subterranean atmospheric hazards, gas stratification, explosive limits, and hypoxic thresholds."
+    - type: governmental_standard
+      title: "Hydrogen Sulfide: Hazards"
+      author: "Occupational Safety and Health Administration (OSHA)"
+      year: 2026
+      doi_or_url: "https://www.osha.gov/hydrogen-sulfide/hazards"
+      local_archive: "sources/verisimilitude/osha-hydrogen-sulfide-hazards"
+      epistemic_grade: "governmental_standard"
+      publication: "U.S. Department of Labor, Occupational Safety and Health Administration (OSHA)"
+      description: >
+        Official OSHA occupational hazard guidance on hydrogen sulfide (H2S),
+        specifying concentration-response thresholds (ppm): odor threshold (0.01-1.5
+        ppm), olfactory fatigue/paralysis (~100 ppm within 2-15 minutes), NIOSH IDLH
+        (100 ppm), collapse and unconsciousness (500-700 ppm), and immediate
+        respiratory arrest and rapid death (700-1,000+ ppm).
+      vetting:
+        - date: "2026-11-12"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Authoritative U.S. Department of Labor / OSHA federal occupational health standard detailing quantitative H2S ppm exposure thresholds, olfactory paralysis kinetics, IDLH limit, and acute lethality."
 
 ---
 modeling_logistics_transport_materials:
@@ -2071,6 +2289,22 @@ modeling_social_psychology_legal:
           type: "empirical literature verification"
           author: "tdimiduk (automated_cli)"
           summary: "Peer-reviewed Army University Press monograph grounding tactical decision timing in cognitive psychology."
+    - type: journal_article
+      title: "Cognitive Load Impairs Time to Initiate and Complete Shooting Tasks in ROTC Members"
+      author: "Sean Buckley, Meredith Chaput, Janet E. Simon, Cody R. Criss, Philip Brazalovich, Gillian McCarren, Jae Yom, Dustin R. Grooms"
+      year: 2022
+      doi_or_url: "https://doi.org/10.1093/milmed/usab276"
+      local_archive: "sources/verisimilitude/finan-2022-cognitive-load-shooting-tasks"
+      epistemic_grade: "primary_academic"
+      publication: "Military Medicine"
+      description: >
+        Quantitative empirical reference for Cognitive Load Impairs Time to Initiate
+        and Complete Shooting Tasks in ROTC Members.
+      vetting:
+        - date: "2026-11-14"
+          type: "empirical literature verification"
+          author: "tdimiduk (human)"
+          summary: "Empirical literature benchmark for Cognitive Load Impairs Time to Initiate and Complete Shooting Tasks in ROTC Members."
 
 ---
 modeling_arcane_sensory_electrotrauma:
