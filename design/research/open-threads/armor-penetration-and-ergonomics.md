@@ -29,6 +29,7 @@ This note tracks the open empirical gaps left by retiring the legacy unvaulted `
 
 ### Armor Ergonomics & Metabolic Cost
 
+- [`askew-2012-armour-locomotor-performance`](../sources/verisimilitude/askew-2012-armour-locomotor-performance/extracted.md) — Askew, Formenti & Minetti (2012), `PMC3248716` (`Proc. R. Soc. B`), treadmill respirometry of 15th-c. steel plate harness (`35 ± 5 kg`): `2.1–2.3x` net walking cost (`C_met`), `1.9x` running cost, `+63%` lower-limb swing work, and thoracic breathing restriction (already cited in [`combat-timelines-and-tempos.md`](../synthesis/combat-timelines-and-tempos.md) and [`martial-defensive-yielding-and-shield-triage.md`](../synthesis/martial-defensive-yielding-and-shield-triage.md); note that the `~1.6x` maille+gambeson figure used in [`carrying-capacity-benchmarks.md`](../../iteration/carrying-capacity-benchmarks.md) was an unvalidated heuristic extrapolation from `ricciardi-2008`, not a measurement in Askew 2012).
 - [`jaquet-2016-armour-locomotion-energy`](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.md) — Jaquet et al. (2016), bespoke/tailored 15th-c. plate harness locomotion energy (`+66%` / `~1.7x` baseline) and joint ROM.
 - [`ricciardi-2008-body-armor-metabolic-demands`](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt) — Ricciardi, Deuster & Talbot (2008), torso-only body armor metabolic demands and strength-endurance decrements.
 - [`browning-2007-distal-limb-loading-cost`](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md) — Browning et al. (2007), thigh/shank/foot distal limb loading metabolic penalties.
@@ -56,9 +57,3 @@ Check, transcribe, or photograph (with exact page numbers) the following dataset
    - Empirical angle-of-incidence scaling (e.g., 45° effective thickness / energy gain, critical ricochet angles) and projectile tip flattening/shattering against hardened steel.
 6. **Weapon Energy Benchmarks & Krenn's Graz Firing Tests (Section 9 & Appendices):**
    - Williams's Joules ranges for sword cuts/thrusts, warbows, crossbows, polearms, and Krenn's Graz Arsenal early firearms tests so weapon and armor energy models share a consistent primary baseline.
-
----
-
-## 3. Remaining Acquisition Gap for Armor Ergonomics
-
-- **Askew et al. (2011 / 2012) — _Limitations of movement in medieval armour_ (`Proc. R. Soc. B`):** Primary source for the `~1.6x` (maille) and `~2.2x` (standard-fit plate) walking metabolic cost multipliers cited in [`hardship-and-exertion.md`](../synthesis/hardship-and-exertion.md) and [`carrying-capacity-benchmarks.md`](../../iteration/carrying-capacity-benchmarks.md). Not yet queued in `DEFERRED_ACQUISITIONS.md` (currently referenced only via [`verisimilitude-sources.yaml`](../verisimilitude-sources.yaml)).

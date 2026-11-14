@@ -607,7 +607,7 @@ This section establishes domain-pure empirical constraints and degradation curve
 [^piil-2018-hypohydration-cognitive-motor-target-pinch]:
     source: piil-2018-hypohydration-cognitive-motor
     locator: "Results — Performance measures in the simple, complex and combined tasks — TARGET*PINCH performance ([extracted.md#L135](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L135))"
-    quote: "In the DEH session HYPER reduced performance by 4.2±1.0% compared to BASELINE (\_P<0*._001_) and with euhydration HYPER was also associated with a small but significant (_P = 0_._033)_ decrease in performance (_by 2_._5±1_._0%_) compared to BASELINE. There were no other differences within the EUH session and no significant differences between sessions (_all P>0_._05_—see Fig 3 and Table 2)."
+    quote: "In the DEH session HYPER reduced performance by 4.2±1.0% compared to BASELINE (*P<0*.*001\*) and with euhydration HYPER was also associated with a small but significant (_P = 0_._033)_ decrease in performance (_by 2_._5±1_._0%_) compared to BASELINE. There were no other differences within the EUH session and no significant differences between sessions (_all P>0_._05_—see Fig 3 and Table 2)."
     status: unverified
 
 [^piil-2018-hypohydration-cognitive-motor-math-type]:
@@ -619,13 +619,13 @@ This section establishes domain-pure empirical constraints and degradation curve
 [^piil-2018-hypohydration-cognitive-motor-math-type-errors]:
     source: piil-2018-hypohydration-cognitive-motor
     locator: "Results — Performance measures in the simple, complex and combined tasks — MATH*TYPE errors ([extracted.md#L147](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L147))"
-    quote: "The number of errors did not change during the EUH session (similar at baseline, MOD and HYPER). In contrast, a significant increase in incorrect answers was observed during the DEH session with more than two fold more mistakes during HYPER compared to BASELINE (\_P<0*._001_) and the occurrence of errors during DEH HYPER was significantly higher compared to EUH HYPER (_P<0_._05_—see Table 2)."
+    quote: "The number of errors did not change during the EUH session (similar at baseline, MOD and HYPER). In contrast, a significant increase in incorrect answers was observed during the DEH session with more than two fold more mistakes during HYPER compared to BASELINE (*P<0*.*001\*) and the occurrence of errors during DEH HYPER was significantly higher compared to EUH HYPER (_P<0_._05_—see Table 2)."
     status: unverified
 
 [^piil-2018-hypohydration-cognitive-motor-math-pinch]:
     source: piil-2018-hypohydration-cognitive-motor
     locator: "Results — Performance measures in the simple, complex and combined tasks — MATH*PINCH performance ([extracted.md#L151](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L151))"
-    quote: "In the DEH session, performance was lowered by 9.0±3.3% in HYPER compared to BASELINE (\_P<0*._001)_ and MOD (_P<0_._01)_. In contrast, during the EUH session no significant differences in performance was observed (_all P>0_._05)_, but responses across sessions were significantly different (see Fig 5 and Table 2)."
+    quote: "In the DEH session, performance was lowered by 9.0±3.3% in HYPER compared to BASELINE (*P<0*.*001)\* and MOD (_P<0_._01)_. In contrast, during the EUH session no significant differences in performance was observed (_all P>0_._05)_, but responses across sessions were significantly different (see Fig 5 and Table 2)."
     status: unverified
 
 [^piil-2018-hypohydration-cognitive-motor-vmt]:
@@ -667,7 +667,7 @@ This section establishes domain-pure empirical constraints and degradation curve
 [^castellani-2009-hypohydration-cold-performance-sentry-table]:
     source: castellani-2009-hypohydration-cold-performance
     locator: "Table 2, p. 35-10 ([extracted.txt#L631-L644](../sources/verisimilitude/castellani-2009-hypohydration-cold-performance/extracted.txt#L631-L644))"
-    quote: "Measure Temperature Exercise Temperate Cold Before After Sentry Duty Simulation Target Detection Latency (s) 0.94(0.21) 1.06(0.23) _ 0.99(0.21) 1.01(0.24) Accuracy of Shots (%) 40.18(16.75) 48.12(19.15) 45.42(18.07) 42.89(18.74) Total Response Latency (s) 5.36(0.26) 5.35(0.24) 5.39(0.25) 5.32(0.24) Friend Foe Discrimination (%) 98.03(1.89) 97.67(2.24) 97.52(2.27) 98.19(1.81) _ Number of Targets Detected 238.75(1.39) 239.19(1.17) 239.13(1.26) 238.81(1.33) Scanning Visual Vigilance Hits 11.31(4.37) 7.78(6.12) 9.22(5.77) 9.88(5.45) False Alarms 5.20(3.03) 6.27(2.76) 5.63(2.26) 5.83(3.50) Reaction Time 1.47(0.19) 1.35(0.49) 1.37(0.44) 1.45(0.31) \* Indicates significant main effect at p < .05"
+    quote: "Measure Temperature Exercise Temperate Cold Before After Sentry Duty Simulation Target Detection Latency (s) 0.94(0.21) 1.06(0.23) \* 0.99(0.21) 1.01(0.24) Accuracy of Shots (%) 40.18(16.75) 48.12(19.15) 45.42(18.07) 42.89(18.74) Total Response Latency (s) 5.36(0.26) 5.35(0.24) 5.39(0.25) 5.32(0.24) Friend Foe Discrimination (%) 98.03(1.89) 97.67(2.24) 97.52(2.27) 98.19(1.81) \* Number of Targets Detected 238.75(1.39) 239.19(1.17) 239.13(1.26) 238.81(1.33) Scanning Visual Vigilance Hits 11.31(4.37) 7.78(6.12) 9.22(5.77) 9.88(5.45) False Alarms 5.20(3.03) 6.27(2.76) 5.63(2.26) 5.83(3.50) Reaction Time 1.47(0.19) 1.35(0.49) 1.37(0.44) 1.45(0.31) \* Indicates significant main effect at p < .05"
     status: unverified
 
 [^castellani-2009-hypohydration-cold-performance-thermoregulation]:

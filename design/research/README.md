@@ -23,8 +23,7 @@ Research in caRdPG operates across two distinct epistemological tracks:
 The evidence-based foundation for our "Casual Realism" guiding principle. Governed by [.agent/standards/empirical_research_standards.md](../../.agent/standards/empirical_research_standards.md) and investigated by specialized subagents (`source_harvester`, `empirical_synthesizer`, `verisimilitude_auditor`).
 
 - **[verisimilitude-sources.yaml](verisimilitude-sources.yaml)**: Master bibliography of vetted historical treatises, archaeological data, and scientific/medical publications.
-- **[reports/](reports/)**: Legacy archive of prior external Gemini Deep Research reports (e.g., trauma timelines, metabolic costs of armor). Each report contains its historical findings (`report.md`), research mandate (`prompt.md`), and tooling metadata (`meta.yaml`). Agents must never author new report folders here; all new research produces living syntheses in `synthesis/` or literature notes in `theory/readings/`.
-- **[synthesis/](synthesis/)**: Pure domain syntheses and consequence databases (e.g., `armor.md`, `consequences-combat.md`). Synthesizes raw empirical data into structured reference tables of physical constraints, failure modes, and recovery kinetics (without prescribing game mechanics).
+- **[synthesis/](synthesis/)**: Pure domain syntheses and consequence databases (e.g., `combat-timelines-and-tempos.md`, `consequences-combat.md`). Synthesizes raw empirical data into structured reference tables of physical constraints, failure modes, and recovery kinetics (without prescribing game mechanics).
 
 ### Track B: Ludology & Game Design Theory (Systems & Secondary Sources)
 
@@ -52,7 +51,7 @@ epistemic_status:
   vetted_by_human: false # false | "Tom Dimiduk (YYYY-MM)"
   vetting_notes: "Unvetted AI draft. Contains placeholder citations needing empirical validation."
 related_files:
-  - "design/research/reports/functional-decline-under-physical-hardship/report.md"
+  - "design/research/synthesis/hardship-and-exertion.md"
 ---
 ```
 
@@ -60,7 +59,6 @@ related_files:
 
 - **Human Vetting Invariant (`vetted_by_human`):** AI agents must **never** set `vetted_by_human: true` (or assign a human reviewer identifier). Only human designers may mark a document as vetted by a human. When an agent makes substantial edits, structural rewrites, or conceptual additions to any document, the agent **must flip `vetted_by_human` to `false`** and summarize the changes in `vetting_notes` for human re-review.
 - **Living Syntheses (`synthesis/`):** **Update in place.** Never spawn `-v2.md` files or delete living databases, as rules, card registries, and modules link to them directly. When a newer AI model audits or expands a file, update `audited_by` or `origin`, and update `confidence`. Git permanently preserves prior revisions.
-- **Raw Reports (`reports/`):** Immutable legacy archive of prior external Gemini Deep Research runs. Retained for historical provenance and bibliography links. Agents must never author new report folders in `reports/`; all new research updates living syntheses in `synthesis/` or literature notes in `theory/readings/`.
 
 ---
 
@@ -86,10 +84,7 @@ related_files:
 
 | Document                                                                                                                                   | Summary                                                                                                                                                          |
 | :----------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [The Armor Tradeoff](synthesis/armor.md)                                                                                                   | A synthesis of research on historical armor, analyzing the fundamental tradeoff between protection and the physiological costs of exertion (metabolic energy,... |
 | [Load Carriage, Rigging Biomechanics, and Transport Energetics](synthesis/load-carriage-and-pack-biomechanics.md)                          | A quantitative synthesis of human and quadrupedal load carriage energetics (LCDA model), pack frame and hip-belt pelvic force transfer, hand/shoulder awkward... |
-| [Tactical Movement & Positioning](synthesis/tactical-movement.md)                                                                          | A synthesis of research on historical combat locomotion, providing a factual basis for designing mechanics related to tactical movement, positioning, disenga... |
-| [Physical Harm and Trauma](synthesis/physical-harm-and-trauma.md)                                                                          | A synthesis of research reports on battlefield injuries and physical hardship, providing a factual basis for designing consequences related to physical harm.    |
 | [Consequence Database Hub](synthesis/consequence-database.md)                                                                              | A central hub and calibration guide for the structured, rules-independent databases of physical, cognitive, environmental, and social stress states.             |
 | [Combat Consequence Database](synthesis/consequences-combat.md)                                                                            | A structured, rules-independent database of physical injuries, tactical disruptions, and combat-related trauma.                                                  |
 | [Exploration Consequence Database](synthesis/consequences-exploration.md)                                                                  | A structured, rules-independent database of environmental hazards, travel-related hardship, and wilderness trauma.                                               |
@@ -98,7 +93,6 @@ related_files:
 | [Arcane & Alchemical Consequence Database](synthesis/consequences-arcane.md)                                                               | A structured, rules-independent database of magical backdrafts, alchemical toxicity, elemental exposure, and runic failures.                                     |
 | [Logistics & Equipment Consequence Database](synthesis/consequences-logistics.md)                                                          | A structured, rules-independent database of equipment wear, transport breakdowns, supply contamination, and pack animal injuries.                                |
 | [Hardship and Exertion](synthesis/hardship-and-exertion.md)                                                                                | A synthesis of research on the functional impact of physical hardship, providing a factual basis for designing consequences related to athletics, survival, a... |
-| [Catastrophic Trauma & Lethality](synthesis/catastrophic-trauma-and-lethality.md)                                                          | Translates quantitative research on physiological timelines of death following catastrophic trauma into an evidence-based framework for high-severity consequ... |
 | [Dynamics of the Duel](synthesis/dynamics-of-duel.md)                                                                                      | Synthesizes the key findings from 'The Dynamics of the Duel' report into a concise summary of actionable design principles for combat pacing.                    |
 | [Combat Spacing and Reach](synthesis/combat-spacing-and-reach.md)                                                                          | A synthesis of research on historical weapon lengths, armor, and fighting styles, providing a factual basis and reference table for modeling a combatant's ta... |
 | [Combat Timelines and Tempos](synthesis/combat-timelines-and-tempos.md)                                                                    | A consolidated synthesis of research on the timescales of combat, providing reference tables for physiological phases, performance degradation, and the durat... |
@@ -116,20 +110,6 @@ related_files:
 | [Craft Process Failure, Material Strain Triage & Workshop Trauma Mechanics](synthesis/craft-process-failure-and-material-strain-triage.md) | A quantitative craft process failure, material strain triage, and workshop trauma synthesis establishing the 4 canonical tables of threat thresholds (wheel a... |
 | [Interpersonal Face-Work, Poise Breakdown & Trust Repair](synthesis/interpersonal-face-work-and-trust-repair.md)                           | A quantitative psychosocial, neuroendocrine, cognitive, and legal-historical synthesis establishing the 4 canonical tables of social-evaluative threat thresh... |
 | [Acute Panic and Command Cohesion Breakdown](synthesis/acute-panic-and-command-cohesion-breakdown.md)                                      | A quantitative C2 communication, acute panic pathophysiology, acoustic trauma, and crew coordination breakdown synthesis establishing the 4 canonical tables ... |
-
-### Empirical Reports (`reports/`)
-
-| Report                                                                                                     | Summary                                                                                                                                                          |
-| :--------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Pre-Modern Battlefield Injury](reports/pre-modern_battlefield_injury/report.md)                           | A detailed analysis of pre-modern battlefield trauma, its functional impacts, and progression. Used for designing injury, death, and healing mechanics.          |
-| [Functional Decline Under Physical Hardship](reports/functional-decline-under-physical-hardship/report.md) | A scientific analysis of how real-world injuries and hardship affect the human body, providing a factual basis for the game's consequence and harm mechanics.    |
-| [Catastrophic Trauma Timelines](reports/catastrophic-trauma-timelines/report.md)                           | A quantitative analysis of the physiological timelines of death following catastrophic trauma.                                                                   |
-| [Combat Dynamics Analysis](reports/combat-dynamics-analysis/report.md)                                     | A detailed tactical and mechanical analysis of pre-modern combat.                                                                                                |
-| [Combat Locomotion](reports/combat-locomotion/report.md)                                                   | A detailed biomechanical analysis of pre-modern combat locomotion.                                                                                               |
-| [Metabolic Cost Of Armor](reports/metabolic-cost-of-armor/report.md)                                       | A deep-dive research report on the metabolic and biomechanical costs of wearing replica medieval armor, providing quantitative multipliers for plate and maille. |
-| [Exertion Recovery Dynamics](reports/exertion-recovery-dynamics/report.md)                                 | A quantitative analysis of the physiological dynamics of exertion, stress, and multi-stage recovery.                                                             |
-| [Positional Advantage](reports/positional-advantage/report.md)                                             | A biomechanical, perceptual, and cognitive analysis of positional advantage in pre-modern melee.                                                                 |
-| [Armor Effectiveness](reports/armor_effectiveness/report.md)                                               | Research on armor effectiveness against different damage types.                                                                                                  |
 
 ### Game Design Theory (`theory/readings/`)
 

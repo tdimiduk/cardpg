@@ -316,7 +316,15 @@ generateResearchToc designRoot = do
       reportRows <- mapM formatReportRow (getItemsFrom "research_reports")
       theoryRows <- mapM (formatRelRow "research/") (getItemsFrom "design_theory_and_readings")
 
-      let blocks =
+      let reportBlock =
+            if null reportRows
+              then []
+              else
+                [ "### Empirical Reports (`reports/`)"
+                , makeMarkdownTable ["Report", "Summary"] reportRows
+                , ""
+                ]
+          blocks =
             [ "## Research Catalog"
             , ""
             , "### Bibliographies & Bedrock"
@@ -325,14 +333,13 @@ generateResearchToc designRoot = do
             , "### Living Research Syntheses (`synthesis/`)"
             , makeMarkdownTable ["Document", "Summary"] synthesisRows
             , ""
-            , "### Empirical Reports (`reports/`)"
-            , makeMarkdownTable ["Report", "Summary"] reportRows
-            , ""
-            , "### Game Design Theory (`theory/readings/`)"
-            , makeMarkdownTable ["Document", "Summary"] theoryRows
-            , ""
-            , "_Last synced from `research/index.yaml` via `audit-index`._"
             ]
+              ++ reportBlock
+              ++ [ "### Game Design Theory (`theory/readings/`)"
+                 , makeMarkdownTable ["Document", "Summary"] theoryRows
+                 , ""
+                 , "_Last synced from `research/index.yaml` via `audit-index`._"
+                 ]
       pure $ T.intercalate "\n" blocks
     _ -> pure "Invalid research/index.yaml format"
   where
