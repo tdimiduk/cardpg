@@ -143,11 +143,69 @@ def extract_html_metadata(html_content: str) -> Dict[str, Any]:
     }
 
 
+LIGATURE_MAP = {
+    "\ufb00": "ff",
+    "\ufb01": "fi",
+    "\ufb02": "fl",
+    "\ufb03": "ffi",
+    "\ufb04": "ffl",
+    "\ufb05": "ft",
+    "\ufb06": "st",
+}
+
+EXOTIC_SPACES = {
+    "\u00a0": " ",
+    "\u2007": " ",
+    "\u2009": " ",
+    "\u200a": " ",
+    "\u202f": " ",
+}
+
+ZERO_WIDTH_CHARS = {
+    "\u200b": "",
+    "\u200c": "",
+    "\u200d": "",
+    "\ufeff": "",
+}
+
+# Adobe PUA small-caps (U+F761..U+F77A -> a..z); math-delimiter PUA glyphs (U+F8EB..U+F8FD) stay intact.
+PUA_SMALL_CAPS_MAP = {
+    chr(0xF761 + i): chr(ord("a") + i)
+    for i in range(26)
+}
+
+EXTRACTED_TEXT_TRANSLATION = str.maketrans({
+    **LIGATURE_MAP,
+    **EXOTIC_SPACES,
+    **ZERO_WIDTH_CHARS,
+    **PUA_SMALL_CAPS_MAP,
+})
+
+SOFT_HYPHEN_WRAP_RE = re.compile(r"(?<=[A-Za-z])\xad\n[ \t]*(?=[a-z])")
+
+
+def normalize_extracted_text(text: str) -> str:
+    """Applies deterministic, science-safe character normalization to extracted text.
+
+    Avoids NFKC so scientific notation (m², 10⁻⁶, ½) stays intact.
+    """
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    text = text.translate(EXTRACTED_TEXT_TRANSLATION)
+    text = SOFT_HYPHEN_WRAP_RE.sub("", text)
+    text = text.replace("\xad", "")
+    return text
+
+
 def extract_pdf_text(pdf_path: Path, txt_path: Path) -> bool:
     """Extracts text from a PDF deterministically using pdftotext -layout."""
     try:
         res = run_cmd(["pdftotext", "-layout", str(pdf_path), str(txt_path)], check=False)
-        return res.returncode == 0 and txt_path.exists()
+        if res.returncode == 0 and txt_path.exists():
+            raw = txt_path.read_text(encoding="utf-8", errors="replace")
+            normalized = normalize_extracted_text(raw)
+            txt_path.write_text(normalized, encoding="utf-8")
+            return True
+        return False
     except Exception as e:
         print(f"Error extracting text from {pdf_path}: {e}", file=sys.stderr)
         return False
@@ -166,8 +224,9 @@ def extract_html_text(html_path: Path, md_path: Path) -> bool:
             include_tables=True,
         )
         if extracted:
+            normalized = normalize_extracted_text(extracted)
             with open(md_path, "w", encoding="utf-8") as f:
-                f.write(extracted)
+                f.write(normalized)
             return True
         return False
     except Exception as e:
@@ -834,6 +893,155 @@ def cmd_check(args):
         sys.exit(1)
 
 
+def _reextract_bundle(
+    bundle: Path,
+    track: str,
+    sources_root: Path,
+    dry_run: bool,
+    pdf_only: bool,
+) -> Tuple[str, Optional[Path], str]:
+    """Re-extracts one source bundle via a temporary file.
+
+    Returns (status, target_path, detail) where status is one of:
+    'changed', 'unchanged', 'skipped', 'failed'.
+    """
+    pdf_path = bundle / "source.pdf"
+    html_path = bundle / "source.html"
+    if not html_path.exists():
+        html_path = bundle / "source.htm"
+
+    if pdf_path.exists():
+        src_path = pdf_path
+        ext_name = "extracted.txt"
+        extractor = extract_pdf_text
+    elif html_path.exists():
+        if pdf_only:
+            return ("skipped", None, "HTML bundle skipped (--pdf-only)")
+        src_path = html_path
+        ext_name = "extracted.md"
+        extractor = extract_html_text
+    else:
+        return ("skipped", None, "no source.pdf or source.html")
+
+    ext_path = bundle / ext_name
+    with tempfile.TemporaryDirectory(prefix="cardpg-reextract-") as tmp_dir:
+        tmp_out = Path(tmp_dir) / ext_name
+        if not extractor(src_path, tmp_out):
+            return ("failed", ext_path, f"extraction failed for {src_path.name}")
+        is_valid, reason = validate_extraction_integrity(src_path, tmp_out)
+        if not is_valid:
+            return ("failed", ext_path, f"integrity check failed: {reason}")
+
+        new_text = tmp_out.read_text(encoding="utf-8")
+
+    old_text = ext_path.read_text(encoding="utf-8", errors="replace") if ext_path.exists() else None
+    if old_text == new_text:
+        return ("unchanged", ext_path, "already up to date")
+
+    old_lines = len(old_text.splitlines()) if old_text is not None else 0
+    new_lines = len(new_text.splitlines())
+    line_delta = new_lines - old_lines
+    rel = f"{track}/{bundle.name}/{ext_name}"
+    action = "would update" if dry_run else "updated"
+    detail = f"{action} {rel} (lines: {old_lines} -> {new_lines}, delta {line_delta:+d})"
+
+    if not dry_run:
+        ext_path.write_text(new_text, encoding="utf-8")
+
+    return ("changed", ext_path, detail)
+
+
+def cmd_reextract(args):
+    repo_root = get_repo_root()
+    sources_root = get_sources_root()
+    tracks = [args.track] if args.track else ["verisimilitude", "ludology", "ephemera"]
+
+    bundles: List[Tuple[str, Path]] = []
+    for track in tracks:
+        track_dir = sources_root / track
+        if not track_dir.exists():
+            continue
+        for item in sorted(track_dir.iterdir()):
+            if item.name.startswith(".") or not item.is_dir():
+                continue
+            if args.slug and item.name != args.slug:
+                continue
+            bundles.append((track, item))
+
+    if args.slug and not bundles:
+        print(f"Error: Bundle '{args.slug}' not found in selected track(s).", file=sys.stderr)
+        sys.exit(1)
+
+    changed_paths: List[Path] = []
+    unchanged_count = 0
+    skipped_count = 0
+    failed_count = 0
+
+    def run_pass():
+        nonlocal unchanged_count, skipped_count, failed_count
+        for track, bundle in bundles:
+            status, target_path, detail = _reextract_bundle(
+                bundle=bundle,
+                track=track,
+                sources_root=sources_root,
+                dry_run=args.dry_run,
+                pdf_only=args.pdf_only,
+            )
+            if status == "changed":
+                print(f"[CHANGE] {detail}")
+                if target_path is not None:
+                    changed_paths.append(target_path)
+            elif status == "unchanged":
+                unchanged_count += 1
+            elif status == "skipped":
+                skipped_count += 1
+            elif status == "failed":
+                failed_count += 1
+                print(f"[FAIL] {track}/{bundle.name}: {detail}", file=sys.stderr)
+
+    if args.dry_run:
+        run_pass()
+    else:
+        with vault_write_lock(repo_root):
+            run_pass()
+            if args.commit and failed_count == 0 and changed_paths:
+                if (sources_root / ".git").exists():
+                    rel_paths = [str(p.relative_to(sources_root)) for p in changed_paths]
+                    git_res = run_cmd(["git", "-C", str(sources_root), "add"] + rel_paths, check=False)
+                    if git_res.returncode == 0:
+                        commit_msg = (
+                            f"chore(sources): reextract {args.slug}"
+                            if args.slug
+                            else "chore(sources): reextract normalized extracted text"
+                        )
+                        commit_res = run_cmd(
+                            ["git", "-C", str(sources_root), "commit", "-m", commit_msg],
+                            check=False,
+                        )
+                        if commit_res.returncode == 0:
+                            print("Committed re-extracted files to nested sources git repository.")
+                        else:
+                            print(
+                                f"Warning: git commit in {sources_root} failed: {commit_res.stderr.strip()}",
+                                file=sys.stderr,
+                            )
+                            failed_count += 1
+                    else:
+                        print(f"Warning: git add in {sources_root} failed: {git_res.stderr.strip()}", file=sys.stderr)
+                        failed_count += 1
+                else:
+                    print(f"Note: {sources_root} is not a git repository; skipping --commit.", file=sys.stderr)
+
+    mode = "Dry-run summary" if args.dry_run else "Re-extraction summary"
+    print(
+        f"\n{mode}: {len(bundles)} bundles scanned | "
+        f"changed: {len(changed_paths)} | unchanged: {unchanged_count} | "
+        f"skipped: {skipped_count} | failed: {failed_count}"
+    )
+    if failed_count > 0:
+        sys.exit(1)
+
+
 def main():
     parser = argparse.ArgumentParser(description="CardPG Research Sources Management Tool")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -896,6 +1104,33 @@ def main():
     check_p.add_argument("--citations", action="store_true", help="Also audit structured citation quotes in syntheses")
     check_p.add_argument("-u", "--update-locators", action="store_true", help="Update clickable locator links during citation audit")
 
+    # Reextract
+    reextract_p = subparsers.add_parser(
+        "reextract",
+        help="Deterministically regenerate extracted.* from source.* across existing bundles",
+    )
+    reextract_p.add_argument(
+        "--track",
+        choices=["verisimilitude", "ludology", "ephemera"],
+        help="Limit re-extraction to a single track",
+    )
+    reextract_p.add_argument("--slug", help="Limit re-extraction to a single bundle slug")
+    reextract_p.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Preview bundles that would change without modifying files or committing",
+    )
+    reextract_p.add_argument(
+        "--pdf-only",
+        action="store_true",
+        help="Only re-extract PDF bundles (source.pdf -> extracted.txt)",
+    )
+    reextract_p.add_argument(
+        "--commit",
+        action="store_true",
+        help="Automatically commit updated extracted files to nested sources repository",
+    )
+
     # Audit Citations
     audit_p = subparsers.add_parser("audit-citations", help="Audit structured citations and verify quotes in research syntheses")
     audit_p.add_argument("targets", nargs="*", help="Markdown file(s) or directories to audit")
@@ -909,6 +1144,8 @@ def main():
         cmd_ingest(args)
     elif args.command == "migrate":
         cmd_migrate(args)
+    elif args.command == "reextract":
+        cmd_reextract(args)
     elif args.command == "check":
         cmd_check(args)
         if getattr(args, "citations", False):

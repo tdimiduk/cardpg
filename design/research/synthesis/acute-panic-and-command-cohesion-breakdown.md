@@ -90,25 +90,25 @@ _For individual-level time-stress ratios, hierarchical task shedding, variable r
 
 [^niosh-1998-impulse-peak-spl]:
     source: niosh-1998-occupational-noise-exposure-criteria
-    locator: "Section 3.2, p. 24 ([extracted.txt#L1788-L1791](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L1788-L1791))"
+    locator: "Section 3.2, p. 24 ([extracted.txt#L1787-L1790](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L1787-L1790))"
     quote: "The generally accepted ceiling limit of 140 dB peak SPL for impulsive noise is based on a report by Kryter et al. [1966]. Ward [1986] indicated that “this number was little more than a guess when it was first proposed.” To date, a proposal for a different limit has not been supported."
     status: unverified
 
 [^niosh-1998-human-critical-level]:
     source: niosh-1998-occupational-noise-exposure-criteria
-    locator: "Section 3.2, pp. 24–25 ([extracted.txt#L1791-L1802](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L1791-L1802))"
+    locator: "Section 3.2, pp. 24–25 ([extracted.txt#L1790-L1801](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L1790-L1801))"
     quote: "Henderson et al. [1991] indicated that the critical level for chinchillas is between 119 and 125 dB; and if a 20-dB adjustment is used to account for the difference in susceptibility between chinchillas and humans, the critical level ... extrapolated for humans would be between 139 and 145 dB. Based on the 85-dBA REL and the 3-dB exchange rate, the allowable exposure time at 140 dBA is less than 0.1 sec; thus, 140 dBA is a reasonable ceiling limit for impulsive noise."
     status: unverified
 
 [^niosh-1998-speech-communication-interference]:
     source: niosh-1998-occupational-noise-exposure-criteria
-    locator: "Section 7.3, pp. 69–70 ([extracted.txt#L4038-L4041](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L4038-L4041))"
+    locator: "Section 7.3, pp. 69–70 ([extracted.txt#L4029-L4032](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L4029-L4032))"
     quote: "Workplace accidents need to be analyzed to determine whether noise interference with oral communication or audio alarms... Technologies must be developed to allow easy identification of warning signals and efficient communication in noisy environments"
     status: unverified
 
 [^niosh-1998-speech-discrimination-fence]:
     source: niosh-1998-occupational-noise-exposure-criteria
-    locator: "Section 3.1.2, pp. 22–24 ([extracted.txt#L1708-L1766](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L1708-L1766))"
+    locator: "Section 3.1.2, pp. 22–24 ([extracted.txt#L1707-L1765](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L1707-L1765))"
     quote: "The 4000-Hz audiometric frequency is recognized as being both sensitive to noise and important for hearing and understanding speech in unfavorable or noisy listening conditions [Kuzniarz 1973; Aniansson 1974; Suter 1978; Smoorenburg 1990]. ... NIOSH defines material hear- ... ing impairment as an average of the HTLs for both ears that exceeds 25 dB at 1000, 2000, 3000, and 4000 Hz."
     status: unverified
 
@@ -288,7 +288,7 @@ _For individual-level time-stress ratios, hierarchical task shedding, variable r
 
 [^niosh-1998-acoustic-trauma]:
     source: niosh-1998-occupational-noise-exposure-criteria
-    locator: "Section 5.5, p. 42 ([extracted.txt#L2685-L2689](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L2685-L2689))"
+    locator: "Section 5.5, p. 42 ([extracted.txt#L2678-L2682](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L2678-L2682))"
     quote: "Noise exposure increases hearing thresholds, resulting in threshold shifts toward higher values (poorer hearing). Occasionally, exposure to extremely intense noise may cause an immediate, permanent hearing loss known as acoustic trauma. Most often, exposure to less intense noise causes the gradual development of hearing damage over months and years."
     status: unverified
 
@@ -336,19 +336,19 @@ _For individual-level time-stress ratios, hierarchical task shedding, variable r
 
 [^niosh-1998-tts-definition]:
     source: niosh-1998-occupational-noise-exposure-criteria
-    locator: "Section 2.2, p. 11 ([extracted.txt#L1137-L1141](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L1137-L1141))"
+    locator: "Section 2.2, p. 11 ([extracted.txt#L1136-L1140](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L1136-L1140))"
     quote: "NIHL is caused by exposure to sound levels or durations that damage the hair cells of the cochlea. Initially, the noise exposure may cause a temporary threshold shift—that is, a decrease in hearing sensitivity that typically returns to its former level within a few minutes to a few hours. Repeated exposures lead to a permanent threshold shift, which is an irreversible sensorineural hearing loss."
     status: unverified
 
 [^niosh-1998-tts-reversal-precursor]:
     source: niosh-1998-occupational-noise-exposure-criteria
-    locator: "Section 5.5, p. 42 ([extracted.txt#L2689-L2696](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L2689-L2696))"
+    locator: "Section 5.5, p. 42 ([extracted.txt#L2682-L2689](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L2682-L2689))"
     quote: "During each overexposure to noise, the ear develops a temporary reduction in sensitivity called temporary threshold shift. This shift reverses over a period of hours or days if the ear is allowed to rest in a quieter environment. However, if the exposure is high enough or if exposures are repeated, the temporary threshold shift may not reverse completely, and a permanent threshold shift begins to develop. Although the magnitude of the temporary threshold shift cannot be used to predict the magnitude of the permanent threshold shift, the former serves as a precursor to the latter."
     status: unverified
 
 [^niosh-1998-tts-recovery-kinetics]:
     source: niosh-1998-occupational-noise-exposure-criteria
-    locator: "Section 5.5.1.1, p. 49 ([extracted.txt#L3003-L3006](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L3003-L3006))"
+    locator: "Section 5.5.1.1, p. 49 ([extracted.txt#L2995-L2998](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L2995-L2998))"
     quote: "Data have supported the concept that following a period of noise exposure, the worker should be provided at least as much time for recovery from temporary threshold shifts as the duration of the noise exposure [Johnson et al. 1976]. Use of hearing protectors should not be considered a substitute for an actual 12-hr quiet period."
     status: unverified
 
@@ -360,13 +360,13 @@ _For individual-level time-stress ratios, hierarchical task shedding, variable r
 
 [^niosh-1998-diurnal-tts-resolution]:
     source: niosh-1998-occupational-noise-exposure-criteria
-    locator: "Section 5.5, p. 43 ([extracted.txt#L2710-L2714](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L2710-L2714))"
+    locator: "Section 5.5, p. 43 ([extracted.txt#L2703-L2707](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L2703-L2707))"
     quote: "If the annual monitoring audiometry is performed at the beginning of work shifts or before the workday begins, temporary threshold shifts that might have been present from the previous day’s noise exposure will have been resolved—any threshold shifts observed will represent permanent shifts in hearing."
     status: unverified
 
 [^niosh-1998-tts-asymptotic-threshold]:
     source: niosh-1998-occupational-noise-exposure-criteria
-    locator: "Section 3.1.2, p. 24 ([extracted.txt#L1775-L1778](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L1775-L1778))"
+    locator: "Section 3.1.2, p. 24 ([extracted.txt#L1774-L1777](../sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria/extracted.txt#L1774-L1777))"
     quote: "Stephenson et al. [1980] studied human responses to 24-hr noise exposures and found that no temporary threshold shift occurred for broadband noise exposures less than 75 to 80 dBA. These data are in line with the recommendation that TWA exposures be less than 80 to 81 dBA for durations greater than 16 hr."
     status: unverified
 

@@ -120,13 +120,13 @@ Over weeks to months, unmitigated chronic social stress shifts allostasis into a
 
 [^goffman-1967-face]:
     source: goffman-1967-interaction-ritual
-    locator: "On Face-Work ([extracted.txt#L210-L275](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L210-L275))"
+    locator: "On Face-Work ([extracted.txt#L186-L242](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L186-L242))"
     quote: "The term face may be defined as the positive social value a person... claims for himself by the line others assume he has taken during a particular contact. Face is an image of self delineated in terms of approved social attributes... face clearly is something that is not lodged in or on his body, but rather something that is diffusely located in the flow of events in the encounter"
     status: unverified
 
 [^goffman-1967-working-acceptance]:
     source: goffman-1967-interaction-ritual
-    locator: "On Face-Work ([extracted.txt#L457-L470](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L457-L470))"
+    locator: "On Face-Work ([extracted.txt#L399-L410](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L399-L410))"
     quote: "rule of considerateness is that the person tends to conduct himself during an encounter so as to maintain both his own face and the face of the other participants. This means that the line taken by each participant is usually allowed to prevail, and each participant is allowed to carry off the role he appears to have chosen for himself. A state where everyone temporarily accepts everyone else's line is established... It is typically a \"working\"... not a \"real\" one, since it tends to be based not on agreement of candidly expressed heart-felt evaluations, but upon a willingness to give temporary lip service to judgments with which the participants do not really agree."
     status: unverified
 
@@ -162,19 +162,19 @@ Over weeks to months, unmitigated chronic social stress shifts allostasis into a
 
 [^goffman-1967-poise]:
     source: goffman-1967-interaction-ritual
-    locator: "On Face-Work ([extracted.txt#L363-L545](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L363-L545))"
+    locator: "On Face-Work ([extracted.txt#L319-L474](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L319-L474))"
     quote: "I shall employ the term poise to refer to the capacity to suppress and conceal any tendency to become shamefaced during encounters with others... poise is one important type of face-work, for through poise the person controls his embarrassment and hence the embarrassment that he and others might have over his embarrassment"
     status: unverified
 
 [^goffman-1967-studied-nonobservance]:
     source: goffman-1967-interaction-ritual
-    locator: "On Face-Work ([extracted.txt#L743-L798](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L743-L798))"
+    locator: "On Face-Work ([extracted.txt#L647-L697](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L647-L697))"
     quote: "When a person fails to prevent an incident, he can still attempt to maintain the fiction that no threat to face has occurred... the person acts as if an event that contains a threatening expression has not occurred at all. He may apply this studied nonobservance to his own acts... or to the acts of others, as when he does not \"see\" that another has stumbled... In general, tactful blindness of this kind is applied only to events that, if perceived at all, could be perceived and interpreted only as threats to face... when a person is caught out of face... the others may protectively turn away from him or his activity for a moment, to give him time to assemble himself."
     status: unverified
 
 [^goffman-1967-ritual-disequilibrium-interchange]:
     source: goffman-1967-interaction-ritual
-    locator: "On Face-Work ([extracted.txt#L811-L832](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L811-L832))"
+    locator: "On Face-Work ([extracted.txt#L709-L729](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L709-L729))"
     quote: "fail to prevent the occurrence of an event that is expressively incompatible with the judgments of social worth that are being maintained, and when the event is of the kind that is difficult to overlook, then the participants are likely to give it accredited status as an incident-to ratify it as a threat that deserves direct official attention-and to proceed to try to correct for its effects. At this point one or more participants find... in an established state of ritual disequilibrium... The imagery of equilibrium is apt here because the length and intensity of the corrective effort is nicely adapted to the persistence and intensity of the threat... One's face, then, is a sacred thing, and the expressive order required to sustain it is therefore a ritual one. The sequence of acts set in motion by an acknowledged threat to face, and terminating in the re-establishment of ritual equilibrium, I shall call an interchange."
     status: unverified
 
@@ -198,7 +198,7 @@ Over weeks to months, unmitigated chronic social stress shifts allostasis into a
 
 [^goffman-1967-shamefacedness]:
     source: goffman-1967-interaction-ritual
-    locator: "On Face-Work ([extracted.txt#L348-L360](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L348-L360))"
+    locator: "On Face-Work ([extracted.txt#L307-L318](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L307-L318))"
     quote: "Felt lack of judgmental support from the encounter may take him aback, confuse him, and momentarily incapacitate him as an interactant. His... bearing may falter, collapse, and crumble. He may become embarrassed and chagrined; he may become shamefaced. The feeling, whether warranted or not, that he is perceived in a flustered state by others, and that he... is presenting no usable line, may add further injuries to his feelings"
     status: unverified
 
@@ -270,37 +270,37 @@ Over weeks to months, unmitigated chronic social stress shifts allostasis into a
 
 [^goffman-1967-self-respect-considerateness]:
     source: goffman-1967-interaction-ritual
-    locator: "On Face-Work ([extracted.txt#L383-L424](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L383-L424))"
+    locator: "On Face-Work ([extracted.txt#L337-L373](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L337-L373))"
     quote: "he will be required to show self-respect, abjuring certain actions... while forcing... to perform others even though they cost him dearly... Just as the member of any group is expected to have self-respect, so also he is expected to sustain a standard of considerateness; he is expected to go to certain lengths to save the feelings and the face of others present, and he is expected to do this willingly and spontaneously"
     status: unverified
 
 [^goffman-1967-avoidance-preventative]:
     source: goffman-1967-interaction-ritual
-    locator: "On Face-Work ([extracted.txt#L641-L697](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L641-L697))"
+    locator: "On Face-Work ([extracted.txt#L562-L606](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L562-L606))"
     quote: "The surest way for a person to prevent threats to his face is to avoid contacts in which these threats are likely to occur. In all societies one can observe this in the avoidance relationship... and in the tendency for certain delicate transactions to be conducted by go-betweens... Certain protective maneuvers are as common as these defensive ones. The person shows respect and politeness, making sure to extend to others any ceremonial treatment that might be their due. He employs discretion; he leaves unstated facts that might implicitly or explicitly contradict and embarrass the positive claims made by others."
     status: unverified
 
 [^goffman-1967-corrective-challenge]:
     source: goffman-1967-interaction-ritual
-    locator: "On Face-Work ([extracted.txt#L866-L870](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L866-L870))"
+    locator: "On Face-Work ([extracted.txt#L760-L764](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L760-L764))"
     quote: "There is, first, the challenge, by which participants take on the responsibility of calling attention to the misconduct; by implication they suggest that the threatened claims are to stand firm and that the threatening event itself will have to be brought back into line."
     status: unverified
 
 [^goffman-1967-corrective-offering]:
     source: goffman-1967-interaction-ritual
-    locator: "On Face-Work ([extracted.txt#L871-L916](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L871-L916))"
+    locator: "On Face-Work ([extracted.txt#L765-L803](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L765-L803))"
     quote: "The second move consists of the offering, whereby a participant, typically the offender, is given a chance to correct for the offense... or he can provide punishment, penance, and expiation for himself. These are important moves or phases in the ritual interchange. Even though the offender may fail to prove his innocence, he can suggest through these means that he is now a renewed person, a person who has paid for his sin against the expressive order and is once more to be trusted in the judgmental scene."
     status: unverified
 
 [^goffman-1967-corrective-acceptance]:
     source: goffman-1967-interaction-ritual
-    locator: "On Face-Work ([extracted.txt#L941-L946](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L941-L946))"
+    locator: "On Face-Work ([extracted.txt#L824-L827](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L824-L827))"
     quote: "After the challenge and the offering have been made, the third move can occur: the persons to whom the... is made can accept it as a satisfactory means of... the expressive order and the faces supported by this order. Only then can the offender cease the major part of his ritual offering."
     status: unverified
 
 [^goffman-1967-corrective-thanks]:
     source: goffman-1967-interaction-ritual
-    locator: "On Face-Work ([extracted.txt#L947-L949](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L947-L949))"
+    locator: "On Face-Work ([extracted.txt#L828-L830](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L828-L830))"
     quote: "In the terminal move of the interchange, the forgiven person conveys a sign of gratitude to those who have given him the indulgence of forgiveness."
     status: unverified
 
@@ -330,13 +330,13 @@ Over weeks to months, unmitigated chronic social stress shifts allostasis into a
 
 [^goffman-1967-wrong-face]:
     source: goffman-1967-interaction-ritual
-    locator: "On Face-Work ([extracted.txt#L314-L319](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L314-L319))"
+    locator: "On Face-Work ([extracted.txt#L277-L281](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L277-L281))"
     quote: "A person may be said to be in wrong face when... brought forth in some way about his social worth which cannot be integrated, even with effort, into... the line that is being sustained for him."
     status: unverified
 
 [^goffman-1967-out-of-face]:
     source: goffman-1967-interaction-ritual
-    locator: "On Face-Work ([extracted.txt#L319-L329](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L319-L329))"
+    locator: "On Face-Work ([extracted.txt#L281-L290](../sources/verisimilitude/goffman-1967-interaction-ritual/extracted.txt#L281-L290))"
     quote: "A person may be said to be out of face when he participates in a contact with others without having ready a line of the kind participants in such situations are expected to take... he will find himself expressively out of touch with the situation."
     status: unverified
 

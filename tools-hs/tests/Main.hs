@@ -751,9 +751,11 @@ test_citations :: TestTree
 test_citations =
   testGroup
     "Citation Auditor"
-    [ testCase "Normalizes quotes, dashes, spaces, escapes, and emphasis" $ do
+    [ testCase "Normalizes quotes, dashes, spaces, escapes, emphasis, and ligatures" $ do
         let raw = "  “Smart”—‘quote’\\*\x00a0with\n  _multi word_  and foo_bar_baz and __bold__  "
         normalizeText raw @?= "\"Smart\"-'quote'* with *multi word* and foo_bar_baz and __bold__"
+        normalizeText "\xfb00 \xfb01 \xfb02 \xfb03 \xfb04 \xfb05 \xfb06"
+          @?= "ff fi fl ffi ffl ft st"
     , testCase "Splits quote segments across ellipses" $ do
         splitQuoteSegments "First part ... second part […] third [ ... ] fourth"
           @?= ["First part", "second part", "third", "fourth"]
@@ -796,6 +798,16 @@ test_citations =
           @?= "../sources/verisimilitude/slug/extracted.txt"
         buildLocatorLink doc txt (Just 3) (Just 5)
           @?= "[extracted.txt#L3-L5](../sources/verisimilitude/slug/extracted.txt#L3-L5)"
+    , testCase "Matches ASCII quotes against multiline ligature-containing source text" $ do
+        let src =
+              "Intro line\n\
+              \o\xfb00set \xfb01rst \xfb02ow\n\
+              \o\xfb03\&ce ba\xfb04\&e \xfb05w\n\
+              \la\xfb06 word\n\
+              \Footer line\n"
+            prep = mkPreparedSource "/repo/sources/s" "/repo/sources/s/source.md" src
+            (res, _) = matchQuoteInSource "offset first flow office baffle ftw last word" prep
+        res @?= Right (Just 2, Just 4)
     , testCase "Formats locators and strips preexisting vault links" $ do
         let link = "[extracted.txt#L10-L12](../sources/verisimilitude/s/extracted.txt#L10-L12)"
         formatLocator Nothing link @?= link

@@ -253,10 +253,27 @@ unescapeMd t
               _ ->
                 TB.fromText before <> TB.singleton '\\' <> go afterBs
 
+-- | Expand Unicode Latin typographic ligatures (U+FB00–U+FB06) to ASCII.
+expandLigatures :: Text -> Text
+expandLigatures txt
+  | not (T.any isLigatureChar txt) = txt
+  | otherwise = TL.toStrict . TB.toLazyText $ T.foldl' step mempty txt
+  where
+    isLigatureChar c = c >= '\xfb00' && c <= '\xfb06'
+    step bld c = case c of
+      '\xfb00' -> bld <> TB.fromText "ff"
+      '\xfb01' -> bld <> TB.fromText "fi"
+      '\xfb02' -> bld <> TB.fromText "fl"
+      '\xfb03' -> bld <> TB.fromText "ffi"
+      '\xfb04' -> bld <> TB.fromText "ffl"
+      '\xfb05' -> bld <> TB.fromText "ft"
+      '\xfb06' -> bld <> TB.fromText "st"
+      _ -> bld <> TB.singleton c
+
 prepLine :: (Int, Text) -> (Int, Text)
 prepLine (ln, txt) =
   let cNorm = if T.any needsCharNorm txt then T.map normChar txt else txt
-   in (ln, unescapeMd cNorm)
+   in (ln, unescapeMd (expandLigatures cNorm))
 
 data StreamPos = StreamPos
   { curLine :: !Int
