@@ -94,8 +94,9 @@ Before fetching any literature, inspect `design/research/reports/<slug>/report.m
    ```bash
    mkdir -p scratch/distill
    [ -d scratch/distill/.git ] || git -C scratch/distill init
-   git -C scratch/distill add scratch/distill/plan-<slug>-upgrade.md
-   git -C scratch/distill commit -m "distill: plan upgrade for legacy report <slug>"
+   git -C scratch/distill status --short
+   git -C scratch/distill add -- plan-<slug>-upgrade.md
+   git -C scratch/distill commit --only plan-<slug>-upgrade.md -m "distill: plan upgrade for legacy report <slug>"
    ```
 
 6. **Align with User:** Present the triage summary and proposed batch plan before launching Batch 1.
@@ -151,9 +152,9 @@ Present a clear, focused update to the user:
 
 ### 2. Update Phased Plan (`scratch/distill/plan-<slug>-upgrade.md`)
 
-- Remove or mark the completed batch in `scratch/distill/plan-<slug>-upgrade.md`.
+- Never add `- [x]` or `COMPLETE` progress markers in `scratch/distill/plan-<slug>-upgrade.md`; delete the completed batch `### Thread` cleanly if all items finished (or retain strictly unexecuted items if partial).
 - Fold any newly discovered constraints, source slugs, or file anchors into upcoming thread descriptions per [distill SKILL.md](file:///.agent/skills/distill/SKILL.md).
-- Commit updates to `scratch/distill/`.
+- Commit updates via `git -C scratch/distill add -- plan-<slug>-upgrade.md && git -C scratch/distill commit --only plan-<slug>-upgrade.md -m "distill: <slug> batch N"` (or invoke `/distill`).
 
 ### 3. The Distillation Gate (Pause & Offer Thread Handover)
 
@@ -231,8 +232,9 @@ git commit -m "research: retire legacy report <slug> to git history, superseded 
 Check if `scratch/distill/plan-<slug>-upgrade.md` has any remaining tasks. If fully finished:
 
 ```bash
+git -C scratch/distill status --short
 git -C scratch/distill rm plan-<slug>-upgrade.md
-git -C scratch/distill commit -m "distill: retire completed plan for <slug>"
+git -C scratch/distill commit --only plan-<slug>-upgrade.md -m "distill: retire completed plan for <slug>"
 ```
 
 Report the final commit hash and summary of upgraded assets to the user.

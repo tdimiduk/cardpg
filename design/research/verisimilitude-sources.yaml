@@ -657,6 +657,22 @@ modeling_physical_costs_of_effort:
             type: "empirical literature verification"
             author: "tdimiduk (human)"
             summary: "Empirical literature benchmark for Determinants of post-exercise glycogen synthesis during short-term recovery."
+      - type: journal_article
+        title: "Effect of Fatigue on Movement Patterns During a Loaded Ruck March"
+        author: "Audra E. Bloch, J. Josiah Steckenrider, Rebecca A. Zifchock, Gregory M. Freisinger, Victoria G. Bode, Seth Elkin-Frankston"
+        year: 2024
+        doi_or_url: "https://doi.org/10.1093/milmed/usad086"
+        local_archive: "sources/verisimilitude/lovalekar-2024-loaded-ruck-march-fatigue"
+        epistemic_grade: "primary_academic"
+        publication: "Military Medicine"
+        description: >
+          Quantitative empirical reference for Effect of Fatigue on Movement Patterns
+          During a Loaded Ruck March.
+        vetting:
+          - date: "2026-11-14"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Empirical literature benchmark for Effect of Fatigue on Movement Patterns During a Loaded Ruck March."
 
 ---
 modeling_injury_damage_harm:

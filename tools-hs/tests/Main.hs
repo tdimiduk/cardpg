@@ -24,10 +24,12 @@ import Data.Either (rights)
 import Data.List.NonEmpty qualified as NE
 import Data.Map.Strict qualified as Map
 import Data.Maybe (isJust)
+import Data.Set qualified as Set
 import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Text.IO qualified as TIO
 import Data.Yaml (ParseException, decodeEither', decodeFileEither, encode)
+import Design.Audit qualified as DA
 import Design.Bundle
   ( AuthorityTier (..)
   , BundleConfig (..)
@@ -39,6 +41,7 @@ import Design.Bundle
   )
 import Design.Citations
   ( CitationAuditOptions (..)
+  , CitationFailure (..)
   , CitationFootnote (..)
   , DocumentAuditResult (..)
   , NormalizedSource (..)
@@ -47,6 +50,7 @@ import Design.Citations
   , buildLocatorLink
   , buildNormalizedSource
   , decolumnizeLines
+  , extractMarkdownCitationRefs
   , formatLocator
   , isStructured
   , isVetted
@@ -54,7 +58,9 @@ import Design.Citations
   , mkPreparedSource
   , normalizeText
   , parseMarkdownFootnotes
+  , parseSidecarCitations
   , relativePathTo
+  , sidecarPathFor
   , splitQuoteSegments
   , splitSourceLines
   , updateDocumentLocatorsInFile
@@ -912,4 +918,336 @@ test_citations =
             directCnt @?= 1
             afterDirect <- TIO.readFile docPath
             assertBool "Direct update applied" ("    locator: \"custom-loc\"" `T.isInfixOf` afterDirect)
+    , testCase "Audits paired .citations.yaml sidecars and updates locators idempotently" $ do
+        sysTmp <- getTemporaryDirectory
+        let tmpRoot = sysTmp </> "cardpg-sidecar-test"
+        bracket
+          (removePathForcibly tmpRoot >> createDirectoryIfMissing True tmpRoot >> pure tmpRoot)
+          removePathForcibly
+          $ \root -> do
+            let synDir = root </> "design" </> "research" </> "synthesis"
+                sourcesRoot = root </> "design" </> "research" </> "sources"
+                bundleDir = sourcesRoot </> "verisimilitude" </> "slug-one"
+                docPath = synDir </> "topic.md"
+                scPath = sidecarPathFor docPath
+                srcPath = bundleDir </> "extracted.md"
+            createDirectoryIfMissing True synDir
+            createDirectoryIfMissing True bundleDir
+            TIO.writeFile
+              srcPath
+              "Header line\nAlpha beta gamma\nDelta epsilon zeta\n"
+            let mdBody =
+                  T.unlines
+                    [ "# Topic"
+                    , ""
+                    , "First claim[^s1] and second claim[^s2]."
+                    ]
+            TIO.writeFile docPath mdBody
+            TIO.writeFile
+              scPath
+              ( T.unlines
+                  [ "# Sidecar comment preserved"
+                  , "s1:"
+                  , "  source: slug-one"
+                  , "  quote: \"Alpha beta gamma\""
+                  , "  status: unverified"
+                  , ""
+                  , "s2:"
+                  , "  source: slug-one"
+                  , "  locator: \"Section 2 ([extracted.md#L99](../old/extracted.md#L99))\""
+                  , "  quote: \"Delta epsilon zeta\""
+                  , "  epistemic_grade: practitioner_trial"
+                  , "  status: vetted"
+                  ]
+              )
+            let opts =
+                  CitationAuditOptions
+                    { repoRoot = root
+                    , sourcesRoot = sourcesRoot
+                    , updateLocators = True
+                    }
+            results1 <- auditDocuments opts [docPath]
+            case results1 of
+              [r1] -> do
+                r1.structuredCitations @?= 2
+                r1.passed @?= 2
+                r1.failed @?= 0
+                r1.vetted @?= 1
+                r1.unverified @?= 1
+                r1.locatorUpdatesNeeded @?= 2
+                r1.locatorUpdatesWritten @?= 2
+              _ -> assertFailure "Expected 1 document result"
+            mdAfter <- TIO.readFile docPath
+            mdAfter @?= mdBody
+            scAfter <- TIO.readFile scPath
+            assertBool "Comment preserved" ("# Sidecar comment preserved" `T.isInfixOf` scAfter)
+            assertBool "Extra field preserved" ("epistemic_grade: practitioner_trial" `T.isInfixOf` scAfter)
+            assertBool
+              "Inserted s1 locator"
+              ( "  locator: \"[extracted.md#L2](../sources/verisimilitude/slug-one/extracted.md#L2)\""
+                  `T.isInfixOf` scAfter
+              )
+            assertBool
+              "Updated s2 locator"
+              ( "  locator: \"Section 2 ([extracted.md#L3](../sources/verisimilitude/slug-one/extracted.md#L3))\""
+                  `T.isInfixOf` scAfter
+              )
+            case parseSidecarCitations scPath scAfter of
+              Left err -> assertFailure $ "Sidecar parse failed: " ++ T.unpack err
+              Right fns -> map (.footnoteId) fns @?= ["s1", "s2"]
+            results2 <- auditDocuments opts [docPath]
+            case results2 of
+              [r2] -> do
+                r2.locatorUpdatesNeeded @?= 0
+                r2.locatorUpdatesWritten @?= 0
+              _ -> assertFailure "Expected 1 document result on second run"
+    , testCase "Detects dangling references in markdown and unused keys in .citations.yaml" $ do
+        let sampleMd =
+              T.unlines
+                [ "# Title"
+                , ""
+                , "Real[^used] and missing[^dangling] and inline `[^ignored-inline]`."
+                , ""
+                , "```markdown"
+                , "Fenced[^ignored-fenced]"
+                , "```"
+                , ""
+                , "[^inline-def]:"
+                , "    Note mentioning [^ignored-in-def]."
+                ]
+        extractMarkdownCitationRefs sampleMd @?= ["used", "dangling"]
+        sysTmp <- getTemporaryDirectory
+        let tmpRoot = sysTmp </> "cardpg-integrity-test"
+        bracket
+          (removePathForcibly tmpRoot >> createDirectoryIfMissing True tmpRoot >> pure tmpRoot)
+          removePathForcibly
+          $ \root -> do
+            let synDir = root </> "design" </> "research" </> "synthesis"
+                sourcesRoot = root </> "design" </> "research" </> "sources"
+                bundleDir = sourcesRoot </> "verisimilitude" </> "slug-one"
+                docPath = synDir </> "topic.md"
+                scPath = sidecarPathFor docPath
+            createDirectoryIfMissing True synDir
+            createDirectoryIfMissing True bundleDir
+            TIO.writeFile (bundleDir </> "extracted.txt") "Line one\nVerified claim text\n"
+            TIO.writeFile docPath sampleMd
+            TIO.writeFile
+              scPath
+              ( T.unlines
+                  [ "used:"
+                  , "  source: slug-one"
+                  , "  quote: \"Verified claim text\""
+                  , "  status: unverified"
+                  , ""
+                  , "unused-key:"
+                  , "  source: slug-one"
+                  , "  quote: \"Verified claim text\""
+                  , "  status: unverified"
+                  ]
+              )
+            let opts =
+                  CitationAuditOptions
+                    { repoRoot = root
+                    , sourcesRoot = sourcesRoot
+                    , updateLocators = False
+                    }
+            results <- auditDocuments opts [docPath]
+            case results of
+              [r] -> do
+                r.passed @?= 1
+                r.failed @?= 2
+                let errs = map (.errorMsg) r.failures
+                assertBool "Reports dangling ref" (any ("dangling" `T.isInfixOf`) errs)
+                assertBool "Reports unused sidecar key" (any ("unused-key" `T.isInfixOf`) errs)
+              _ -> assertFailure "Expected 1 document result"
+    , testCase "Resolves internal repo .md files via source: and formats internal links idempotently" $ do
+        let internalLink = "[combat-timelines-and-tempos.md#L42-L44](../synthesis/combat-timelines-and-tempos.md#L42-L44)"
+        formatLocator
+          (Just "Section 2 ([combat-timelines-and-tempos.md#L1-L2](old.md#L1-L2))")
+          internalLink
+          @?= "Section 2 (" <> internalLink <> ")"
+        sysTmp <- getTemporaryDirectory
+        let tmpRoot = sysTmp </> "cardpg-internal-cite-test"
+        bracket
+          (removePathForcibly tmpRoot >> createDirectoryIfMissing True tmpRoot >> pure tmpRoot)
+          removePathForcibly
+          $ \tmpDir -> do
+            let root = tmpDir </> "repo"
+                synDir = root </> "design" </> "research" </> "synthesis"
+                subDir = synDir </> "combat"
+                sourcesRoot = root </> "design" </> "research" </> "sources"
+                baseDoc = synDir </> "base-synthesis.md"
+                overviewDoc = subDir </> "_overview.md"
+                overviewSc = sidecarPathFor overviewDoc
+            createDirectoryIfMissing True subDir
+            createDirectoryIfMissing True sourcesRoot
+            TIO.writeFile (tmpDir </> "outside.md") "Do not leak me\n"
+            TIO.writeFile
+              baseDoc
+              ( T.unlines
+                  [ "# Base Synthesis"
+                  , ""
+                  , "Line three"
+                  , "Sustained parry cadence requires 300 ms minimum."
+                  ]
+              )
+            TIO.writeFile
+              overviewDoc
+              ( T.unlines
+                  [ "# Combat Overview"
+                  , ""
+                  , "Repo-relative[^i1], relative[^i2], and escape[^bad]."
+                  ]
+              )
+            TIO.writeFile
+              overviewSc
+              ( T.unlines
+                  [ "i1:"
+                  , "  source: design/research/synthesis/base-synthesis.md"
+                  , "  locator: \"Section 1 ([base-synthesis.md#L99](../old/base-synthesis.md#L99))\""
+                  , "  quote: \"Sustained parry cadence requires 300 ms minimum.\""
+                  , "  status: unverified"
+                  , ""
+                  , "i2:"
+                  , "  source: ../base-synthesis.md"
+                  , "  quote: \"Sustained parry cadence requires 300 ms minimum.\""
+                  , "  status: unverified"
+                  , ""
+                  , "bad:"
+                  , "  source: ../../../../../outside.md"
+                  , "  quote: \"Do not leak me\""
+                  , "  status: unverified"
+                  ]
+              )
+            let opts =
+                  CitationAuditOptions
+                    { repoRoot = root
+                    , sourcesRoot = sourcesRoot
+                    , updateLocators = True
+                    }
+            results1 <- auditDocuments opts [overviewDoc]
+            case results1 of
+              [r1] -> do
+                r1.structuredCitations @?= 3
+                r1.passed @?= 2
+                r1.failed @?= 1
+                r1.locatorUpdatesNeeded @?= 2
+                r1.locatorUpdatesWritten @?= 2
+                let errs = map (.errorMsg) r1.failures
+                assertBool "Rejects path escaping repoRoot" (any ("escapes repository root" `T.isInfixOf`) errs)
+              _ -> assertFailure "Expected 1 document result"
+            scAfter <- TIO.readFile overviewSc
+            assertBool
+              "i1 internal link updated"
+              ( "  locator: \"Section 1 ([base-synthesis.md#L4](../base-synthesis.md#L4))\""
+                  `T.isInfixOf` scAfter
+              )
+            assertBool
+              "i2 internal link inserted"
+              ( "  locator: \"[base-synthesis.md#L4](../base-synthesis.md#L4)\""
+                  `T.isInfixOf` scAfter
+              )
+            results2 <- auditDocuments opts [overviewDoc]
+            case results2 of
+              [r2] -> do
+                r2.locatorUpdatesNeeded @?= 0
+                r2.locatorUpdatesWritten @?= 0
+              _ -> assertFailure "Expected 1 document result on second run"
+    , testCase "Design.Audit exempts paired .citations.yaml sidecars and catches orphan sidecars" $ do
+        sysTmp <- getTemporaryDirectory
+        let tmpRoot = sysTmp </> "cardpg-audit-sidecar-test"
+        bracket
+          (removePathForcibly tmpRoot >> createDirectoryIfMissing True tmpRoot >> pure tmpRoot)
+          removePathForcibly
+          $ \root -> do
+            let designRoot = root </> "design"
+                synDir = designRoot </> "research" </> "synthesis"
+                rulesDir = designRoot </> "rules"
+                iterDir = designRoot </> "iteration"
+                archDir = designRoot </> "archive"
+                genDir = root </> "core" </> "src" </> "Core" </> "Glossary"
+            createDirectoryIfMissing True synDir
+            createDirectoryIfMissing True rulesDir
+            createDirectoryIfMissing True iterDir
+            createDirectoryIfMissing True archDir
+            createDirectoryIfMissing True genDir
+            TIO.writeFile
+              (designRoot </> "index.yaml")
+              ( T.unlines
+                  [ "design_process_and_research:"
+                  , "  research_synthesis:"
+                  , "    - path: research/synthesis/topic.md"
+                  , "      name: \"Topic\""
+                  , "      tags: [doc-type:research-synthesis]"
+                  , "game_system_and_rules:"
+                  , "  - path: rules/keyword-glossary.md"
+                  , "    name: \"Keyword Glossary\""
+                  , "    tags: [doc-type:rules]"
+                  , "documentation:"
+                  , "  - path: README.md"
+                  , "    name: \"Root README\""
+                  , "  - path: iteration/README.md"
+                  , "    name: \"Iteration README\""
+                  , "  - path: research/README.md"
+                  , "    name: \"Research README\""
+                  , "  - path: archive/README.md"
+                  , "    name: \"Archive README\""
+                  ]
+              )
+            let emptyToc = "<!-- BEGIN AUTO-TOC -->\n<!-- END AUTO-TOC -->\n"
+            TIO.writeFile (designRoot </> "README.md") emptyToc
+            TIO.writeFile (iterDir </> "README.md") emptyToc
+            TIO.writeFile (designRoot </> "research" </> "README.md") emptyToc
+            TIO.writeFile (archDir </> "README.md") emptyToc
+            TIO.writeFile (rulesDir </> "keyword-glossary.md") "# Keyword Glossary\n"
+            TIO.writeFile
+              (synDir </> "topic.md")
+              ( T.unlines
+                  [ "---"
+                  , "title: \"Topic\""
+                  , "doc_type: \"synthesis\""
+                  , "track: \"verisimilitude\""
+                  , "origin: \"AI synthesized\""
+                  , "epistemic_status:"
+                  , "  confidence: \"high\""
+                  , "  audited_by: \"test\""
+                  , "  vetted_by_human: false"
+                  , "  vetting_notes: \"test\""
+                  , "---"
+                  , ""
+                  , "# Topic"
+                  ]
+              )
+            TIO.writeFile (synDir </> "topic.citations.yaml") "{}\n"
+            _ <-
+              DA.runAudit
+                DA.AuditOptions
+                  { strict = False
+                  , fix = True
+                  , repoRoot = root
+                  , designRoot = designRoot
+                  }
+            resClean <-
+              DA.runAudit
+                DA.AuditOptions
+                  { strict = False
+                  , fix = False
+                  , repoRoot = root
+                  , designRoot = designRoot
+                  }
+            resClean.unindexedInRepo @?= Set.empty
+            resClean.orphanSidecars @?= Set.empty
+            resClean.hasFatalError @?= False
+            TIO.writeFile (synDir </> "orphan.citations.yaml") "{}\n"
+            resOrphan <-
+              DA.runAudit
+                DA.AuditOptions
+                  { strict = False
+                  , fix = False
+                  , repoRoot = root
+                  , designRoot = designRoot
+                  }
+            resOrphan.unindexedInRepo @?= Set.empty
+            resOrphan.orphanSidecars @?= Set.singleton "research/synthesis/orphan.citations.yaml"
+            resOrphan.hasFatalError @?= True
     ]

@@ -112,6 +112,17 @@ main = do
         putStrLn $ "  - " ++ f
     else putStrLn "[OK] All design/ files are indexed."
 
+  -- 3b. Orphan citation sidecars
+  if not (Set.null res.orphanSidecars)
+    then do
+      putStrLn $
+        "[ORPHAN SIDECARS] Citation sidecar files lacking a paired .md document ("
+          ++ show (Set.size res.orphanSidecars)
+          ++ "):"
+      forM_ (sort (Set.toList res.orphanSidecars)) $ \f ->
+        putStrLn $ "  - " ++ f
+    else putStrLn "[OK] All .citations.yaml sidecars are paired with a markdown document."
+
   -- 4. Schema errors
   if not (Map.null res.schemaErrors)
     then do

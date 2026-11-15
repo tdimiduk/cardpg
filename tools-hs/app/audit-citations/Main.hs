@@ -43,7 +43,7 @@ import System.Directory
   , makeAbsolute
   )
 import System.Exit (exitFailure, exitSuccess)
-import System.FilePath (takeDirectory, takeExtension, (</>))
+import System.FilePath (takeDirectory, takeExtension, takeFileName, (</>))
 import System.IO (hPutStrLn, stderr)
 
 data CliArgs = CliArgs
@@ -96,18 +96,6 @@ findRepoRoot = do
             if parent == d then pure cwd else walk parent
   walk cwd
 
-collectMdShallow :: FilePath -> IO [FilePath]
-collectMdShallow dir = do
-  exists <- doesDirectoryExist dir
-  if not exists
-    then pure []
-    else do
-      entries <- sort <$> listDirectory dir
-      fmap concat . forM entries $ \e -> do
-        let p = dir </> e
-        isFile <- doesFileExist p
-        pure [p | isFile && takeExtension e == ".md"]
-
 collectMdRecursive :: FilePath -> IO [FilePath]
 collectMdRecursive dir = do
   exists <- doesDirectoryExist dir
@@ -158,10 +146,10 @@ main = do
       else
         if args.scanAll
           then do
-            synth <- collectMdShallow (repoRoot </> "design" </> "research" </> "synthesis")
-            theory <- collectMdShallow (repoRoot </> "design" </> "research" </> "theory" </> "readings")
+            synth <- collectMdRecursive (repoRoot </> "design" </> "research" </> "synthesis")
+            theory <- collectMdRecursive (repoRoot </> "design" </> "research" </> "theory" </> "readings")
             pure (synth ++ theory)
-          else collectMdShallow (repoRoot </> "design" </> "research" </> "synthesis")
+          else collectMdRecursive (repoRoot </> "design" </> "research" </> "synthesis")
 
   when (null targetFiles) $ do
     putStrLn "No markdown files found to audit."
@@ -180,7 +168,8 @@ main = do
           }
 
   results <- auditDocuments opts targetFiles
-  let activeResults = filter (\r -> r.structuredCitations > 0) results
+  let activeResults =
+        filter (\r -> r.structuredCitations > 0 || r.failed > 0 || not (null r.failures)) results
 
   forM_ activeResults $ \res -> do
     putStrLn $ "--- " ++ res.relFile ++ " ---"
@@ -228,10 +217,16 @@ main = do
 
     forM_ res.failures $ \f -> do
       let fn = f.footnote
+          locPrefix =
+            if ".citations.yaml" `isSuffixOf` fn.docPath
+              then T.pack (takeFileName fn.docPath) <> ":"
+              else ""
       TIO.putStrLn $
         "    [FAIL] [^"
           <> fn.footnoteId
-          <> "] (line "
+          <> "] ("
+          <> locPrefix
+          <> "line "
           <> T.pack (show fn.lineNum)
           <> "): "
           <> f.errorMsg

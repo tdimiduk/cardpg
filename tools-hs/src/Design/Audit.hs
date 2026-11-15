@@ -73,6 +73,7 @@ data AuditResult = AuditResult
   , missingFromDisk :: Set FilePath
   , untrackedInGit :: Set FilePath
   , unindexedInRepo :: Set FilePath
+  , orphanSidecars :: Set FilePath
   , schemaErrors :: Map FilePath [String]
   , alignmentErrors :: Map FilePath [String]
   , deadLinkErrors :: Map FilePath [String]
@@ -165,8 +166,11 @@ runAudit opts = do
           )
 
   initMissingFromDisk <- getMissingFromDisk initIdxData.allFiles initIdxData.missingIndexes
-  let initIndexInDesign = getIndexFilesInDesign initIdxData.allFiles
-      initUnindexed = Set.difference initRepoFiles initIndexInDesign
+  let isCitationSidecar f = ".citations.yaml" `isSuffixOf` f
+      partnerForSidecar f = take (length f - length (".citations.yaml" :: String)) f ++ ".md"
+      initIndexInDesign = getIndexFilesInDesign initIdxData.allFiles
+      initDocFiles = Set.filter (not . isCitationSidecar) initRepoFiles
+      initUnindexed = Set.difference initDocFiles initIndexInDesign
 
   -- 1. If fix is requested, auto-index unindexed files
   (idxData, repoFiles, indexInDesign, unindexedInRepo, missingFromDisk) <-
@@ -180,18 +184,22 @@ runAudit opts = do
             (reloadedRepo, _) <- getRepoFiles opts.designRoot
             reMissing <- getMissingFromDisk reloaded.allFiles reloaded.missingIndexes
             let reIndexInDesign = getIndexFilesInDesign reloaded.allFiles
-                reUnindexed = Set.difference reloadedRepo reIndexInDesign
+                reDocFiles = Set.filter (not . isCitationSidecar) reloadedRepo
+                reUnindexed = Set.difference reDocFiles reIndexInDesign
             pure (reloaded, reloadedRepo, reIndexInDesign, reUnindexed, reMissing)
           else pure (initIdxData, initRepoFiles, initIndexInDesign, initUnindexed, initMissingFromDisk)
       else pure (initIdxData, initRepoFiles, initIndexInDesign, initUnindexed, initMissingFromDisk)
 
-  let untrackedInGit =
+  let (sidecarFiles, docFiles) = Set.partition isCitationSidecar repoFiles
+      orphanSidecars =
+        Set.filter (\sc -> partnerForSidecar sc `Set.notMember` docFiles) sidecarFiles
+      untrackedInGit =
         if isGit
           then Set.difference (Set.difference indexInDesign repoFiles) missingFromDisk
           else Set.empty
 
   -- 2. Audit frontmatter across all repo markdown files
-  let mdFiles = [f | f <- Set.toList repoFiles, ".md" `isSuffixOf` f]
+  let mdFiles = [f | f <- Set.toList docFiles, ".md" `isSuffixOf` f]
   (fmChecked, schemaErrs, alignErrs, deadLinkErrs, missingFm) <-
     auditMarkdownFiles opts.repoRoot opts.designRoot idxData.entriesByPath mdFiles
 
@@ -226,6 +234,7 @@ runAudit opts = do
         not (Set.null missingFromDisk)
           || not (Set.null untrackedInGit)
           || not (Set.null unindexedInRepo)
+          || not (Set.null orphanSidecars)
           || not (Map.null schemaErrs)
           || not (Map.null alignErrs)
           || not (Map.null deadLinkErrs)
@@ -240,6 +249,7 @@ runAudit opts = do
       , missingFromDisk = missingFromDisk
       , untrackedInGit = untrackedInGit
       , unindexedInRepo = unindexedInRepo
+      , orphanSidecars = orphanSidecars
       , schemaErrors = schemaErrs
       , alignmentErrors = alignErrs
       , deadLinkErrors = deadLinkErrs

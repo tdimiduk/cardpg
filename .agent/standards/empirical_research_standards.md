@@ -169,37 +169,49 @@ When auditing game mechanics, cards, or rules modules, agents must distinguish b
 
 ## 7. Structured Claim Citations & Machine-Audited Verbatim Quotes
 
-To guarantee verisimilitude while avoiding brittle document-wide vetting resets, empirical syntheses in `design/research/synthesis/` anchor factual claims and quantitative parameters using in-file extended GFM footnotes.
+To guarantee verisimilitude while avoiding brittle document-wide vetting resets—and to keep synthesis `.md` files compact for downstream design agents—empirical syntheses in `design/research/synthesis/` anchor factual claims and quantitative parameters in `.md` prose/tables using `[^slug-claim]` markers backed by a **paired `<topic>.citations.yaml` sidecar** (inline 4-space indented GFM footnote blocks remain supported for `theory/readings/` and legacy documents).
 
-### A. Footnote Syntax & Structure
+### A. Sidecar & Footnote Syntax
 
-Citations are placed inline via standard GFM footnote markers (e.g., `[^poppel-2009-temporal-integration]`) and defined in a dedicated section (e.g., `## Primary Evidence Anchors`) using 4-space indented YAML blocks:
+Citations are placed inline in `<topic>.md` via standard GFM footnote markers (e.g., `[^poppel-2009-temporal-integration]`) and defined in `<topic>.citations.yaml` as top-level YAML mappings:
 
-```markdown
-[^poppel-2009-temporal-integration]:
-    source: poppel-2009-presemantically-defined-temporal-windows
-    locator: "p. 1887"
-    quote: "The other mechanism refers to pre-semantic integration in the temporal range of approximately 2–3 s. ... universal process of temporal integration underlying the mental machinery."
-    status: unverified
+```yaml
+poppel-2009-temporal-integration:
+  source: poppel-2009-presemantically-defined-temporal-windows
+  locator: "p. 1887"
+  quote: "The other mechanism refers to pre-semantic integration in the temporal range of approximately 2–3 s. ... universal process of temporal integration underlying the mental machinery."
+  status: unverified
 ```
+
+For documents citing another repository document (such as higher-level `_overview.md` documents or design specs citing a synthesis), `source:` may reference a repo-relative `.md`, `.txt`, or `.yaml` path instead of a vault slug:
+
+```yaml
+combat-parry-cadence:
+  source: design/research/synthesis/combat-timelines-and-tempos.md
+  locator: "Section 2"
+  quote: "Exact verbatim excerpt copied from the cited repository document."
+  status: unverified
+```
+
+_(Where inline GFM footnotes are used instead of a sidecar, define `[^id]:` at the bottom of the `.md` file with 4-space indented YAML fields.)_
 
 ### B. Required Fields
 
-- **`source`:** Exact kebab-case directory slug under `design/research/sources/<track>/<slug>`.
-- **`locator`:** Physical publication page number (e.g., `"p. 1887"`, `"pp. 1082–1083"`), section heading, or paragraph.
-- **`quote`:** Exact verbatim excerpt from the source's vaulted text (`extracted.md` or `extracted.txt`). Ellipses (`...`, `…`, or `[...]`) may be used to omit intervening text across sentences or paragraphs.
+- **`source`:** Exact kebab-case directory slug under `design/research/sources/<track>/<slug>`, **or** an internal repository file path (containing `/` or ending in `.md`, `.txt`, or `.yaml`, resolved against `<repoRoot>`, `<repoRoot>/design`, or the citing file's directory; paths escaping the repository root are rejected).
+- **`locator`:** Physical publication page number (e.g., `"p. 1887"`, `"pp. 1082–1083"`), section heading, or paragraph. Automated `-u` runs append clickable `#Lstart-Lend` anchors.
+- **`quote`:** Exact verbatim excerpt from the source's vaulted text (`extracted.md`, `extracted.txt`, or cited repo file). Ellipses (`...`, `…`, or `[...]`) may be used to omit intervening text across sentences or paragraphs. In `.citations.yaml`, use standard YAML escaping (never markdown `\*` escapes inside double-quoted YAML strings).
 - **`status`:** Epistemic verification state (`unverified` or `[vetted: <user> YYYY-MM-DD]`).
 
 ### C. Epistemic Integrity Invariant
 
 1. **Agents Only Draft `unverified`:** AI agents must **never** draft citations marked as human-vetted (`status: confirmed`, `status: [vetted: ...]`). All agent-generated citations must strictly specify `status: unverified`.
 2. **Human Vetting Gate:** Only human reviewers may verify citations against source files and promote `status` to `[vetted: <user> YYYY-MM-DD]`.
-3. **Reset Invariant:** If an AI agent modifies a claim, alters referenced numbers, or updates a footnote definition, it must reset `status: unverified`.
-4. **No Inline Badges:** Verification status lives exclusively within the footnote definition block to minimize maintenance overhead in prose.
+3. **Reset Invariant:** If an AI agent modifies a claim, alters referenced numbers, or updates a citation entry, it must reset `status: unverified`.
+4. **No Inline Badges:** Verification status lives exclusively within the citation entry (`.citations.yaml` or footnote definition block) to minimize maintenance overhead in prose.
 
 ### D. Automated Machine Verification
 
-All quotes are mechanically verified against primary vault text via the citation auditor:
+All quotes are mechanically verified against primary vault text (or cited repo files) via the citation auditor:
 
 ```bash
 ./scripts/audit-citations
@@ -207,7 +219,7 @@ All quotes are mechanically verified against primary vault text via the citation
 ./scripts/audit-citations design/research/synthesis/<topic>.md -u
 ```
 
-The tooling normalizes typographic differences (curly quotes, dashes, whitespace, line wraps) and verifies that every segment in a quote appears in proper sequence within the source text, providing instant assurance of quotation authenticity prior to human review.
+`audit-citations` recursively scans `design/research/synthesis/` (and `design/research/theory/readings/` under `--all`), normalizes typographic differences (curly quotes, dashes, whitespace, line wraps), verifies that every segment in a quote appears in proper sequence within the source text, writes `#Lstart-Lend` anchors into `<topic>.citations.yaml` (or inline blocks) under `-u`, and enforces strict 1:1 referential integrity (every `[^id]` in `.md` must resolve to `.citations.yaml` or an inline definition, and every key in `.citations.yaml` must be referenced in `.md`). Paired `*.citations.yaml` files are automatically exempted from `design/research/index.yaml` registration by `./scripts/audit-index`, which also fails if an orphan `.citations.yaml` lacks a `.md` partner.
 
 ### E. The Vault-Bound Extraction Protocol (Zero-Unanchored-Prose)
 

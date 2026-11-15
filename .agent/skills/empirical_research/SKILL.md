@@ -21,12 +21,12 @@ Before executing, load the core standards:
 
 ## 2. Determine Mode from Request
 
-| Mode               | Trigger Keywords                                                                      | Strategy                                                                                                                                                                                                                                                                                                                                                                      |
-| :----------------- | :------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`gap_analysis`** | "gap analysis", "assess gaps", "what are we missing", "research agenda", broad topics | Direct execution. Audit design requirements against `design/research/index.yaml` and catalogs. Decompose broad topics into domain-specific synthesis targets and bounded 1–2 source batches (checkpointed in `scratch/distill/` if multi-batch).                                                                                                                              |
-| **`harvest`**      | "find sources", "harvest", "archive paper", "ingest source", "look up research"       | **Delegate to `source_harvester`** (`.agents/agents/source_harvester.md`, `Model: "inherit"`). Searches open-access repositories (Tier 1/2), runs `./scripts/archive-source ingest --register-catalog --commit`, and verifies `extracted.*` (max 1–2 sources per batch).                                                                                                      |
-| **`synthesize`**   | "synthesize", "extract metrics", "summarize research", "build synthesis"              | **Vault-Bound Extraction Protocol via `empirical_synthesizer`** (`.agents/agents/empirical_synthesizer.md`, `Model: "inherit"`). Processes strictly 1 vaulted source (`extracted.*`) per call, returning structured parameter rows + verbatim quote footnotes (`[^slug-claim]`) integrated in micro-slices (<20–30 lines) and gated by `./scripts/audit-citations <file> -u`. |
-| **`audit`**        | "fact check", "audit verisimilitude", "is this realistic", "check rules"              | Direct execution. Cross-examine proposed mechanics against `design/research/synthesis/`. Flag Gross Violations vs. Casual Realism stylization (defined in [tabletop_design](file:///.agent/skills/tabletop_design/SKILL.md)).                                                                                                                                                 |
+| Mode               | Trigger Keywords                                                                      | Strategy                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| :----------------- | :------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`gap_analysis`** | "gap analysis", "assess gaps", "what are we missing", "research agenda", broad topics | Direct execution. Audit design requirements against `design/research/index.yaml` and catalogs. Decompose broad topics into domain-specific synthesis targets and bounded 1–2 source batches (checkpointed in `scratch/distill/` if multi-batch).                                                                                                                                                                                          |
+| **`harvest`**      | "find sources", "harvest", "archive paper", "ingest source", "look up research"       | **Delegate to `source_harvester`** (`.agents/agents/source_harvester.md`, `Model: "inherit"`). Searches open-access repositories (Tier 1/2), runs `./scripts/archive-source ingest --register-catalog --commit`, and verifies `extracted.*` (max 1–2 sources per batch).                                                                                                                                                                  |
+| **`synthesize`**   | "synthesize", "extract metrics", "summarize research", "build synthesis"              | **Vault-Bound Extraction Protocol via `empirical_synthesizer`** (`.agents/agents/empirical_synthesizer.md`, `Model: "inherit"`). Processes strictly 1 vaulted source (`extracted.*`) per call, returning structured parameter rows + verbatim YAML citation entries (`<slug>-<claim>:`) integrated in micro-slices into `<topic>.md` + paired `<topic>.citations.yaml` (<20–30 lines) and gated by `./scripts/audit-citations <file> -u`. |
+| **`audit`**        | "fact check", "audit verisimilitude", "is this realistic", "check rules"              | Direct execution. Cross-examine proposed mechanics against `design/research/synthesis/`. Flag Gross Violations vs. Casual Realism stylization (defined in [tabletop_design](file:///.agent/skills/tabletop_design/SKILL.md)).                                                                                                                                                                                                             |
 
 ---
 
@@ -55,19 +55,22 @@ Before executing, load the core standards:
                       │
                       ▼
         ( empirical_synthesizer )     ──> Extracts ONLY structured claim rows +
-                      │                   verbatim quote footnotes (1:1 paired)
+                      │                   verbatim YAML quote entries (1:1 paired)
                       ▼
-     [ Micro-Sliced Edit (<20-30 lines) ]
+  [ Micro-Sliced Edit (<20-30 lines) ]
+  ( .md claims + .citations.yaml ledger )
                       │
                       ▼
-  ( ./scripts/audit-citations <file> -u ) ──> Machine checks verbatim match &
-                                              auto-links #Lstart-Lend anchors
+  ( ./scripts/audit-citations <file> -u ) ──> Machine checks verbatim match,
+                                              1:1 ref integrity, & auto-links
+                                              #Lstart-Lend anchors in sidecar
 ```
 
 1. **Single-Source Subagent Extraction First:** Invoke `empirical_synthesizer` (`.agents/agents/empirical_synthesizer.md`, `Model: "inherit"`) targeting **strictly one vaulted source** (`design/research/sources/<track>/<slug>/extracted.*`) per call. _(If not yet auto-discovered in the current session, define it transiently via `define_subagent` with `EnableWriteTools: false`.)_
-2. **Restricted Subagent Output:** Request only structured Markdown table rows paired 1:1 with 4-space indented YAML footnotes (`source:`, `locator:`, `quote:`, `status: unverified`). Never ask it to write free-form narrative essays or un-cited explanatory sections.
-3. **Zero-Unanchored-Prose & Domain Purity:** Integrate the verified claims into `design/research/synthesis/<topic>.md` (Track A) or `design/research/theory/readings/<topic>.md` (Track B) in **micro-slices ($\le 20\text{–}30$ lines per edit)**:
-   - Every factual assertion, metric, threshold, or table row in the synthesis **must** carry a `[^slug-claim]` footnote.
+2. **Restricted Subagent Output:** Request only structured Markdown table rows paired 1:1 with YAML citation entries (`<slug>-<concept>:` with `source:`, `locator:`, `quote:`, `status: unverified`) for `<topic>.citations.yaml` (or inline 4-space indented footnotes if editing `theory/readings/`). Never ask it to write free-form narrative essays or un-cited explanatory sections.
+3. **Zero-Unanchored-Prose & Domain Purity:** Integrate the verified claims into `design/research/synthesis/<topic>.md` + `design/research/synthesis/<topic>.citations.yaml` (Track A) or `design/research/theory/readings/<topic>.md` (Track B) in **micro-slices ($\le 20\text{–}30$ lines per edit)**:
+   - Every factual assertion, metric, threshold, or table row in the synthesis **must** carry a `[^slug-claim]` footnote tag whose key exists in `<topic>.citations.yaml` (and every key in `<topic>.citations.yaml` must be referenced in `<topic>.md`).
+   - When citing another repository file (e.g., in higher-level `_overview.md` docs), `source:` may point to the repo-relative `.md`/`.txt`/`.yaml` file path.
    - Verify author(s) and publication year against the vaulted bundle's `metadata.yaml` (and `extracted.*` header) before citing—plan-assigned `<slug>` directory names and subagent prose summaries can differ from the resolved paper.
    - Never extrapolate general scientific theories across game taxonomies (e.g., `colors-of-action.md`) without direct empirical evidence for each row.
    - Ensure strict **domain purity**: zero card names, deck rules, action colors, or tabletop procedures.
@@ -75,8 +78,8 @@ Before executing, load the core standards:
    ```bash
    ./scripts/audit-citations design/research/synthesis/<topic>.md -u
    ```
-   The `-u` flag verifies character-for-character matching and writes clickable `#Lstart-Lend` line anchors into `locator:`. If `audit-citations` fails, fix or delete the offending claim before proceeding.
-5. **Epistemic Integrity:** Reset `vetted_by_human: false` upon substantial edits and keep all new/modified footnotes as `status: unverified`. Update `design/research/index.yaml` and run `./scripts/audit-index` when creating a new synthesis file.
+   The `-u` flag verifies character-for-character matching, enforces bidirectional `[^id]` integrity between `.md` and `.citations.yaml`, and writes clickable `#Lstart-Lend` line anchors into `locator:` inside `<topic>.citations.yaml`. If `audit-citations` fails, fix or delete the offending claim before proceeding.
+5. **Epistemic Integrity:** Reset `vetted_by_human: false` upon substantial edits and keep all new/modified citations as `status: unverified`. Update `design/research/index.yaml` and run `./scripts/audit-index` when creating a new synthesis file (`*.citations.yaml` sidecars are automatically exempted from `index.yaml` and verified for `.md` pairing).
 
 ### Mode: `audit`
 

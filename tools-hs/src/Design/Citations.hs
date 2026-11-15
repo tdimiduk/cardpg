@@ -23,24 +23,32 @@ module Design.Citations
   , decolumnizeLines
   , splitQuoteSegments
   , parseMarkdownFootnotes
+  , parseSidecarCitations
+  , sidecarPathFor
+  , extractMarkdownCitationRefs
+  , extractMarkdownCitationRefsWithLines
   , formatLocator
   , buildLocatorLink
   , relativePathTo
   , matchQuoteInSource
   , updateDocumentLocatorsInFile
+  , updateSidecarLocatorsInFile
   , auditDocument
   , auditDocuments
   ) where
 
-import Control.Monad (void)
+import Control.Monad (guard, void)
 import Data.Aeson (Value (..))
+import Data.Aeson.Key qualified as Key
 import Data.Aeson.KeyMap qualified as KM
 import Data.ByteString qualified as BS
-import Data.Char (isAlphaNum, isAscii, isAsciiLower, isDigit, isSpace)
-import Data.List (sort)
+import Data.Char (isAlphaNum, isAscii, isDigit, isSpace, toLower)
+import Data.List (isPrefixOf, sort, sortOn)
 import Data.Map.Strict (Map)
 import Data.Map.Strict qualified as Map
 import Data.Maybe (catMaybes, fromMaybe)
+import Data.Set (Set)
+import Data.Set qualified as Set
 import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Text.Encoding qualified as TE
@@ -51,8 +59,17 @@ import Data.Vector qualified as V
 import Data.Vector.Unboxed qualified as U
 import Data.Void (Void)
 import Data.Yaml qualified as Yaml
-import System.Directory (doesDirectoryExist, doesFileExist, getFileSize)
-import System.FilePath (normalise, splitDirectories, takeDirectory, takeFileName, (</>))
+import System.Directory (canonicalizePath, doesDirectoryExist, doesFileExist, getFileSize)
+import System.FilePath
+  ( dropExtension
+  , isAbsolute
+  , normalise
+  , splitDirectories
+  , takeDirectory
+  , takeExtension
+  , takeFileName
+  , (</>)
+  )
 import Text.Megaparsec
   ( Parsec
   , anySingle
@@ -192,6 +209,7 @@ mkPreparedSource bundleDir textPath sourceText =
 data CachedBundle
   = BundleMissing
   | BundleNoExtracted
+  | BundlePathEscapes
   | BundleReady !PreparedSource
   deriving stock (Show, Eq)
 
@@ -522,21 +540,24 @@ splitQuoteSegments quoteTxt =
   let rawSegs = fromMaybe [quoteTxt] (parseMaybe pQuoteSegmentsRaw quoteTxt)
    in filter (not . T.null) (map normalizeText rawSegs)
 
-pVaultLink :: Parser ()
-pVaultLink = do
-  hspace
-  _ <- optional (char '(')
+pAutoLinkBody :: Parser ()
+pAutoLinkBody = do
   _ <- char '['
-  _ <- string "extracted." <|> string "source."
-  _ <- takeWhile1P Nothing (\c -> isAsciiLower c || isDigit c)
+  fileName <- takeWhile1P Nothing (\c -> c /= '#' && c /= ']' && c /= '[' && c /= '\n')
+  let ext = T.toLower (T.takeWhileEnd (/= '.') fileName)
+  guard ('.' `T.elem` fileName && ext `elem` ["md", "txt", "yaml"])
   _ <- string "#L"
   _ <- takeWhile1P Nothing isDigit
   _ <- optional (string "-L" *> takeWhile1P Nothing isDigit)
   _ <- string "]("
-  _ <- takeWhile1P Nothing (/= ')')
+  _ <- takeWhile1P Nothing (\c -> c /= ')' && c /= '\n')
   _ <- char ')'
-  _ <- optional (char ')')
   pure ()
+
+pVaultLink :: Parser ()
+pVaultLink = do
+  hspace
+  try (char '(' *> pAutoLinkBody <* char ')') <|> pAutoLinkBody
 
 pStripVaultLinks :: Parser Text
 pStripVaultLinks =
@@ -601,6 +622,219 @@ parseMarkdownFootnotes docPath content =
   case runParser (pMarkdownFootnotes docPath) docPath (normalizeNewlines content) of
     Left _ -> []
     Right fns -> fns
+
+sidecarPathFor :: FilePath -> FilePath
+sidecarPathFor docPath
+  | map toLower (takeExtension docPath) == ".md" =
+      dropExtension docPath <> ".citations.yaml"
+  | otherwise = docPath <> ".citations.yaml"
+
+valueToNonEmptyString :: Value -> Maybe Text
+valueToNonEmptyString (String s)
+  | not (T.null s) = Just s
+valueToNonEmptyString _ = Nothing
+
+collectTopLevelYamlKeyLines :: Text -> (Map Text Int, Maybe Text)
+collectTopLevelYamlKeyLines normContent =
+  go (zip [1 ..] (T.splitOn "\n" normContent)) Map.empty Nothing
+  where
+    go [] acc dupErr = (acc, dupErr)
+    go ((ln, line) : rest) acc dupErr
+      | T.null line = go rest acc dupErr
+      | isSpace (T.head line) = go rest acc dupErr
+      | T.head line == '#' = go rest acc dupErr
+      | line == "---" || line == "..." || "--- " `T.isPrefixOf` line || "... " `T.isPrefixOf` line =
+          go rest acc dupErr
+      | Just keyName <- parseTopKeyName line =
+          if Map.member keyName acc
+            then
+              let errMsg =
+                    fromMaybe
+                      ( "Duplicate citation key '"
+                          <> keyName
+                          <> "' at line "
+                          <> T.pack (show ln)
+                      )
+                      dupErr
+               in go rest acc (Just errMsg)
+            else go rest (Map.insert keyName ln acc) dupErr
+      | otherwise = go rest acc dupErr
+
+parseTopKeyName :: Text -> Maybe Text
+parseTopKeyName line
+  | T.null line || isSpace (T.head line) || T.head line == '#' || T.head line == '-' = Nothing
+  | otherwise = case T.breakOn ":" line of
+      (rawKey, after)
+        | not (T.null after) ->
+            let rest = T.drop 1 after
+                validRest = T.null rest || isSpace (T.head rest)
+                k = stripOuterQuotes (T.strip rawKey)
+             in if validRest && not (T.null k) then Just k else Nothing
+        | otherwise -> Nothing
+
+parseSidecarCitations :: FilePath -> Text -> Either Text [CitationFootnote]
+parseSidecarCitations sidecarPath rawContent =
+  let normContent = normalizeNewlines rawContent
+      (topKeyLines, mDupErr) = collectTopLevelYamlKeyLines normContent
+   in case mDupErr of
+        Just dupErr ->
+          Left ("Failed to parse citations sidecar '" <> T.pack (takeFileName sidecarPath) <> "': " <> dupErr)
+        Nothing ->
+          case Yaml.decodeEither' (TE.encodeUtf8 normContent) of
+            Left err ->
+              Left
+                ( "Failed to parse citations sidecar '"
+                    <> T.pack (takeFileName sidecarPath)
+                    <> "': "
+                    <> T.pack (Yaml.prettyPrintParseException err)
+                )
+            Right Null -> Right []
+            Right (Object topObj) ->
+              let entries = KM.toList topObj
+                  orderedEntries =
+                    sortOn (\(k, _) -> Map.findWithDefault maxBound (Key.toText k) topKeyLines) entries
+               in mapM (toFootnote topKeyLines) orderedEntries
+            Right _ ->
+              Left
+                ( "Citations sidecar '"
+                    <> T.pack (takeFileName sidecarPath)
+                    <> "' must be a YAML mapping of footnote-id -> citation object"
+                )
+  where
+    toFootnote keyLines (k, val) =
+      let fnId = Key.toText k
+          ln = Map.findWithDefault 1 fnId keyLines
+       in case val of
+            Object obj ->
+              let src = KM.lookup "source" obj >>= valueToNonEmptyString
+                  loc = KM.lookup "locator" obj >>= valueToLocatorText
+                  qt = KM.lookup "quote" obj >>= valueToNonEmptyString
+                  st = fromMaybe "unverified" (KM.lookup "status" obj >>= valueToLocatorText)
+               in Right
+                    CitationFootnote
+                      { footnoteId = fnId
+                      , docPath = sidecarPath
+                      , lineNum = ln
+                      , source = src
+                      , locator = loc
+                      , quote = qt
+                      , status = st
+                      }
+            _ ->
+              Left
+                ( "Sidecar entry '"
+                    <> fnId
+                    <> "' (line "
+                    <> T.pack (show ln)
+                    <> ") must be a YAML mapping"
+                )
+
+isFootnoteIdChar :: Char -> Bool
+isFootnoteIdChar c = isAsciiAlphaNum c || c == '_' || c == '-'
+
+extractMarkdownCitationRefsWithLines :: Text -> [(Int, Text)]
+extractMarkdownCitationRefsWithLines rawContent =
+  let indexedLines = zip [1 ..] (T.splitOn "\n" (normalizeNewlines rawContent))
+   in reverse (go indexedLines Nothing False Set.empty [])
+  where
+    stripUpToThreeSpaces :: Text -> Text
+    stripUpToThreeSpaces t =
+      let (sp, rest) = T.span (== ' ') t
+       in if T.length sp <= 3 then rest else t
+
+    matchFenceOpen :: Text -> Maybe (Char, Int)
+    matchFenceOpen line =
+      let trimmed = stripUpToThreeSpaces line
+       in case T.uncons trimmed of
+            Just (c, _)
+              | c == '`' || c == '~' ->
+                  let (fenceRun, after) = T.span (== c) trimmed
+                      len = T.length fenceRun
+                   in if len >= 3 && (c /= '`' || not ('`' `T.elem` after))
+                        then Just (c, len)
+                        else Nothing
+            _ -> Nothing
+
+    matchFenceClose :: (Char, Int) -> Text -> Bool
+    matchFenceClose (fc, minLen) line =
+      let trimmed = stripUpToThreeSpaces line
+          (fenceRun, after) = T.span (== fc) trimmed
+       in T.length fenceRun >= minLen && T.null (T.strip after)
+
+    isDefStart :: Text -> Bool
+    isDefStart line =
+      let trimmed = stripUpToThreeSpaces line
+       in case T.stripPrefix "[^" trimmed of
+            Nothing -> False
+            Just afterPrefix ->
+              let (fnId, afterId) = T.span isFootnoteIdChar afterPrefix
+               in not (T.null fnId) && "]:" `T.isPrefixOf` afterId
+
+    isContLine :: [(Int, Text)] -> Text -> Bool
+    isContLine rest line
+      | T.null (T.strip line) =
+          case rest of
+            ((_, nxt) : _) -> "    " `T.isPrefixOf` nxt || "\t" `T.isPrefixOf` nxt
+            [] -> False
+      | otherwise =
+          "    " `T.isPrefixOf` line || "\t" `T.isPrefixOf` line || "  " `T.isPrefixOf` line
+
+    findClosingTicks :: Int -> Text -> Maybe Text
+    findClosingTicks k txt
+      | T.null txt = Nothing
+      | T.head txt == '`' =
+          let (run, after) = T.span (== '`') txt
+           in if T.length run == k
+                then Just after
+                else findClosingTicks k after
+      | otherwise =
+          let (_, after) = T.break (== '`') txt
+           in findClosingTicks k after
+
+    scanLineRefs :: Text -> [Text]
+    scanLineRefs txt
+      | T.null txt = []
+      | T.head txt == '`' =
+          let (run, after) = T.span (== '`') txt
+           in case findClosingTicks (T.length run) after of
+                Just afterSpan -> scanLineRefs afterSpan
+                Nothing -> scanLineRefs after
+      | Just afterOpen <- T.stripPrefix "[^" txt =
+          let (fnId, afterId) = T.span isFootnoteIdChar afterOpen
+           in case T.uncons afterId of
+                Just (']', afterClose)
+                  | not (T.null fnId) ->
+                      fnId : scanLineRefs afterClose
+                _ -> scanLineRefs afterOpen
+      | otherwise =
+          let (_, after) = T.break (\c -> c == '`' || c == '[') (T.drop 1 txt)
+           in scanLineRefs after
+
+    recordRefs :: Int -> [Text] -> Set Text -> [(Int, Text)] -> (Set Text, [(Int, Text)])
+    recordRefs _ [] seen acc = (seen, acc)
+    recordRefs ln (r : rs) seen acc
+      | r `Set.member` seen = recordRefs ln rs seen acc
+      | otherwise = recordRefs ln rs (Set.insert r seen) ((ln, r) : acc)
+
+    go [] _ _ _ acc = acc
+    go ((ln, line) : rest) mFence inDef seen acc =
+      case mFence of
+        Just fenceInfo ->
+          let mFence' = if matchFenceClose fenceInfo line then Nothing else mFence
+           in go rest mFence' False seen acc
+        Nothing ->
+          case matchFenceOpen line of
+            Just fenceInfo -> go rest (Just fenceInfo) False seen acc
+            Nothing
+              | isDefStart line -> go rest Nothing True seen acc
+              | inDef && isContLine rest line -> go rest Nothing True seen acc
+              | otherwise ->
+                  let refs = scanLineRefs line
+                      (seen', acc') = recordRefs ln refs seen acc
+                   in go rest Nothing False seen' acc'
+
+extractMarkdownCitationRefs :: Text -> [Text]
+extractMarkdownCitationRefs = map snd . extractMarkdownCitationRefsWithLines
 
 valueToLocatorText :: Value -> Maybe Text
 valueToLocatorText Null = Nothing
@@ -741,23 +975,78 @@ readSourceExtractedText bundlePath = go ["extracted.md", "extracted.txt", "sourc
               bytes <- BS.readFile candPath
               pure (Just (candPath, TE.decodeUtf8With lenientDecode bytes))
 
-loadOrGetSource :: FilePath -> Text -> SourceCache -> IO (CachedBundle, SourceCache)
-loadOrGetSource sourcesRoot slug cache =
-  case Map.lookup slug cache of
-    Just entry -> pure (entry, cache)
-    Nothing -> do
-      mBundle <- findSourceBundle sourcesRoot slug
-      case mBundle of
-        Nothing ->
-          pure (BundleMissing, Map.insert slug BundleMissing cache)
-        Just bundleDir -> do
-          mExtracted <- readSourceExtractedText bundleDir
-          case mExtracted of
-            Nothing ->
-              pure (BundleNoExtracted, Map.insert slug BundleNoExtracted cache)
-            Just (textPath, sourceText) -> do
-              let entry = BundleReady (mkPreparedSource bundleDir textPath sourceText)
-              pure (entry, Map.insert slug entry cache)
+isFilePathSource :: Text -> Bool
+isFilePathSource src =
+  '/' `T.elem` src
+    || any (`T.isSuffixOf` T.toLower src) [".md", ".txt", ".yaml"]
+
+sourceCacheKey :: FilePath -> Text -> Text
+sourceCacheKey docPath src
+  | isFilePathSource src = T.pack (takeDirectory docPath) <> "\0" <> src
+  | otherwise = src
+
+resolveInternalSourcePath
+  :: FilePath -> FilePath -> Text -> IO (Either CachedBundle FilePath)
+resolveInternalSourcePath repoRoot docPath srcText = do
+  let p = T.unpack srcText
+  if isAbsolute p
+    then pure (Left BundlePathEscapes)
+    else do
+      canonRoot <- canonicalizePath repoRoot
+      let rootParts = splitDirectories canonRoot
+          candidates =
+            [ repoRoot </> p
+            , repoRoot </> "design" </> p
+            , takeDirectory docPath </> p
+            ]
+      tryCandidates rootParts False candidates
+  where
+    tryCandidates _ True [] = pure (Left BundlePathEscapes)
+    tryCandidates _ False [] = pure (Left BundleMissing)
+    tryCandidates rootParts sawEscape (cand : rest) = do
+      exists <- doesFileExist cand
+      if not exists
+        then tryCandidates rootParts sawEscape rest
+        else do
+          canonCand <- canonicalizePath cand
+          if not (rootParts `isPrefixOf` splitDirectories canonCand)
+            then tryCandidates rootParts True rest
+            else do
+              sz <- getFileSize canonCand
+              if sz <= 0
+                then tryCandidates rootParts sawEscape rest
+                else pure (Right (normalise cand))
+
+loadOrGetSource
+  :: FilePath -> FilePath -> FilePath -> Text -> SourceCache -> IO (Text, CachedBundle, SourceCache)
+loadOrGetSource repoRoot sourcesRoot docPath slug cache =
+  let cacheKey = sourceCacheKey docPath slug
+   in case Map.lookup cacheKey cache of
+        Just entry -> pure (cacheKey, entry, cache)
+        Nothing
+          | isFilePathSource slug -> do
+              res <- resolveInternalSourcePath repoRoot docPath slug
+              case res of
+                Left errBundle ->
+                  pure (cacheKey, errBundle, Map.insert cacheKey errBundle cache)
+                Right resolvedPath -> do
+                  bytes <- BS.readFile resolvedPath
+                  let sourceText = TE.decodeUtf8With lenientDecode bytes
+                      entry = BundleReady (mkPreparedSource (takeDirectory resolvedPath) resolvedPath sourceText)
+                  pure (cacheKey, entry, Map.insert cacheKey entry cache)
+          | otherwise -> do
+              mBundle <- findSourceBundle sourcesRoot slug
+              case mBundle of
+                Nothing ->
+                  pure (cacheKey, BundleMissing, Map.insert cacheKey BundleMissing cache)
+                Just bundleDir -> do
+                  mExtracted <- readSourceExtractedText bundleDir
+                  case mExtracted of
+                    Nothing ->
+                      pure (cacheKey, BundleNoExtracted, Map.insert cacheKey BundleNoExtracted cache)
+                    Just (textPath, sourceText) -> do
+                      let entry = BundleReady (mkPreparedSource bundleDir textPath sourceText)
+                      pure (cacheKey, entry, Map.insert cacheKey entry cache)
 
 -- ---------------------------------------------------------------------------
 -- Path & Locator Updates
@@ -796,6 +1085,16 @@ buildLocatorLink docPath textPath mStart mEnd =
         Nothing -> ""
       nameTxt = T.pack (takeFileName textPath)
    in "[" <> nameTxt <> anchor <> "](" <> relPath <> anchor <> ")"
+
+escapeYamlDoubleQuoted :: Text -> Text
+escapeYamlDoubleQuoted = T.concatMap escapeChar
+  where
+    escapeChar '\\' = "\\\\"
+    escapeChar '"' = "\\\""
+    escapeChar '\n' = "\\n"
+    escapeChar '\r' = "\\r"
+    escapeChar '\t' = "\\t"
+    escapeChar c = T.singleton c
 
 pFootnoteIdPrefix :: Parser Text
 pFootnoteIdPrefix =
@@ -876,17 +1175,111 @@ updateDocumentLocatorsInFile docPath updates
           let startI = i + 1
               endI = findBlockEnd vec startI
               (mLoc, mSource) = findFieldIndices vec startI endI
+              escLoc = escapeYamlDoubleQuoted newLoc
            in case mLoc of
                 Just (locIdx, indent) ->
-                  let newLine = indent <> "locator: \"" <> newLoc <> "\""
+                  let newLine = indent <> "locator: \"" <> escLoc <> "\""
                    in if vec V.! locIdx /= newLine
                         then applyUpdates (vec V.// [(locIdx, newLine)]) (i + 1) (cnt + 1)
                         else applyUpdates vec (i + 1) cnt
                 Nothing -> case mSource of
                   Just (srcIdx, indent) ->
-                    let newLine = indent <> "locator: \"" <> newLoc <> "\""
+                    let newLine = indent <> "locator: \"" <> escLoc <> "\""
                      in applyUpdates (insertAt (srcIdx + 1) newLine vec) (i + 1) (cnt + 1)
                   Nothing -> applyUpdates vec (i + 1) cnt
+      | otherwise = applyUpdates vec (i + 1) cnt
+
+updateSidecarLocatorsInFile :: FilePath -> Map Text Text -> IO Int
+updateSidecarLocatorsInFile sidecarPath updates
+  | Map.null updates = pure 0
+  | otherwise = do
+      exists <- doesFileExist sidecarPath
+      if not exists
+        then pure 0
+        else do
+          bytes <- BS.readFile sidecarPath
+          let content = TE.decodeUtf8With lenientDecode bytes
+              rawLines = T.splitOn "\n" (normalizeNewlines content)
+              vec0 = V.fromList rawLines
+              (updatedVec, count) = applyUpdates vec0 0 0
+          if count > 0
+            then do
+              let newContent = T.intercalate "\n" (V.toList updatedVec)
+              BS.writeFile sidecarPath (TE.encodeUtf8 newContent)
+              pure count
+            else pure 0
+  where
+    isYamlChildLine :: Text -> Bool
+    isYamlChildLine line =
+      T.null (T.strip line)
+        || "#" `T.isPrefixOf` T.stripStart line
+        || " " `T.isPrefixOf` line
+        || "\t" `T.isPrefixOf` line
+
+    findYamlBlockEnd :: V.Vector Text -> Int -> Int
+    findYamlBlockEnd vec idx
+      | idx >= V.length vec = idx
+      | isYamlChildLine (vec V.! idx) = findYamlBlockEnd vec (idx + 1)
+      | otherwise = idx
+
+    findFieldIndent :: V.Vector Text -> Int -> Int -> Maybe Text
+    findFieldIndent vec j endI
+      | j >= endI = Nothing
+      | T.null (T.strip line) || "#" `T.isPrefixOf` T.stripStart line =
+          findFieldIndent vec (j + 1) endI
+      | otherwise = Just (T.takeWhile (\c -> c == ' ' || c == '\t') line)
+      where
+        line = vec V.! j
+
+    matchFieldAtIndent :: Text -> Text -> Text -> Bool
+    matchFieldAtIndent targetIndent key line =
+      case T.stripPrefix targetIndent line of
+        Just afterIndent ->
+          case T.stripPrefix key afterIndent of
+            Just rest -> T.null rest || isSpace (T.head rest)
+            Nothing -> False
+        Nothing -> False
+
+    findYamlFieldIndices
+      :: V.Vector Text -> Int -> Int -> Text -> (Maybe Int, Maybe Int)
+    findYamlFieldIndices vec startI endI fieldIndent = go startI Nothing
+      where
+        go j mSource
+          | j >= endI = (Nothing, mSource)
+          | matchFieldAtIndent fieldIndent "locator:" (vec V.! j) =
+              (Just j, mSource)
+          | matchFieldAtIndent fieldIndent "source:" (vec V.! j) =
+              go (j + 1) (Just j)
+          | otherwise = go (j + 1) mSource
+
+    insertAt :: Int -> a -> V.Vector a -> V.Vector a
+    insertAt idx x v =
+      let (before, after) = V.splitAt idx v
+       in before V.++ V.singleton x V.++ after
+
+    applyUpdates :: V.Vector Text -> Int -> Int -> (V.Vector Text, Int)
+    applyUpdates vec i !cnt
+      | i >= V.length vec = (vec, cnt)
+      | Just fnId <- parseTopKeyName (vec V.! i)
+      , Just newLoc <- Map.lookup fnId updates =
+          let startI = i + 1
+              endI = findYamlBlockEnd vec startI
+              escLoc = escapeYamlDoubleQuoted newLoc
+           in case findFieldIndent vec startI endI of
+                Nothing -> applyUpdates vec endI cnt
+                Just fieldIndent ->
+                  let (mLocIdx, mSrcIdx) = findYamlFieldIndices vec startI endI fieldIndent
+                   in case mLocIdx of
+                        Just locIdx ->
+                          let newLine = fieldIndent <> "locator: \"" <> escLoc <> "\""
+                           in if vec V.! locIdx /= newLine
+                                then applyUpdates (vec V.// [(locIdx, newLine)]) endI (cnt + 1)
+                                else applyUpdates vec endI cnt
+                        Nothing -> case mSrcIdx of
+                          Just srcIdx ->
+                            let newLine = fieldIndent <> "locator: \"" <> escLoc <> "\""
+                             in applyUpdates (insertAt (srcIdx + 1) newLine vec) (endI + 1) (cnt + 1)
+                          Nothing -> applyUpdates vec endI cnt
       | otherwise = applyUpdates vec (i + 1) cnt
 
 -- ---------------------------------------------------------------------------
@@ -897,27 +1290,108 @@ auditDocument
   :: CitationAuditOptions -> FilePath -> SourceCache -> IO (DocumentAuditResult, SourceCache)
 auditDocument opts docPath initCache = do
   bytes <- BS.readFile docPath
-  let content = TE.decodeUtf8With lenientDecode bytes
-      footnotes = parseMarkdownFootnotes docPath content
+  let mdContent = TE.decodeUtf8With lenientDecode bytes
+      inlineFootnotes = parseMarkdownFootnotes docPath mdContent
+      refPairs = extractMarkdownCitationRefsWithLines mdContent
+      refIdSet = Set.fromList (map snd refPairs)
       relDoc = relativePathTo opts.repoRoot docPath
+      sidecarPath = sidecarPathFor docPath
 
-  (revPasses, revFailures, locUpdates, finalCache, counts) <-
-    go footnotes initCache [] [] Map.empty (0, 0, 0, 0, 0)
+  hasSidecar <- doesFileExist sidecarPath
+  (mSidecarErr, sidecarFootnotes) <-
+    if hasSidecar
+      then do
+        sBytes <- BS.readFile sidecarPath
+        let sContent = TE.decodeUtf8With lenientDecode sBytes
+        case parseSidecarCitations sidecarPath sContent of
+          Left err -> pure (Just err, [])
+          Right fns -> pure (Nothing, fns)
+      else pure (Nothing, [])
+
+  let inlineIdSet = Set.fromList (map (.footnoteId) inlineFootnotes)
+      sidecarIdSet = Set.fromList (map (.footnoteId) sidecarFootnotes)
+      allDefinedIds = Set.union inlineIdSet sidecarIdSet
+      duplicateIds = Set.intersection inlineIdSet sidecarIdSet
+
+      parseFailures =
+        [ CitationFailure
+            { footnote =
+                CitationFootnote
+                  { footnoteId = T.pack (takeFileName sidecarPath)
+                  , docPath = sidecarPath
+                  , lineNum = 1
+                  , source = Nothing
+                  , locator = Nothing
+                  , quote = Nothing
+                  , status = "unverified"
+                  }
+            , errorMsg = err
+            }
+        | Just err <- [mSidecarErr]
+        ]
+
+      danglingFailures =
+        case mSidecarErr of
+          Just _ -> []
+          Nothing ->
+            [ CitationFailure
+                { footnote =
+                    CitationFootnote
+                      { footnoteId = refId
+                      , docPath = docPath
+                      , lineNum = refLn
+                      , source = Nothing
+                      , locator = Nothing
+                      , quote = Nothing
+                      , status = "unverified"
+                      }
+                , errorMsg =
+                    "Dangling footnote reference '[^"
+                      <> refId
+                      <> "]' has no definition in document or .citations.yaml sidecar"
+                }
+            | (refLn, refId) <- refPairs
+            , refId `Set.notMember` allDefinedIds
+            ]
+
+      taggedFootnotes =
+        map (False,) inlineFootnotes ++ map (True,) sidecarFootnotes
+      initialFailuresRev = reverse (parseFailures ++ danglingFailures)
+      initialFailCount = length parseFailures + length danglingFailures
+
+  (revPasses, revFailures, inlineUpdates, sidecarUpdates, finalCache, counts) <-
+    go
+      taggedFootnotes
+      refIdSet
+      duplicateIds
+      initCache
+      []
+      initialFailuresRev
+      Map.empty
+      Map.empty
+      (0, 0, initialFailCount, 0, 0)
 
   let passesList = reverse revPasses
       failuresList = reverse revFailures
       (sCnt, pCnt, fCnt, vCnt, uCnt) = counts
 
-  written <-
-    if opts.updateLocators && not (Map.null locUpdates)
-      then updateDocumentLocatorsInFile docPath locUpdates
+  writtenInline <-
+    if opts.updateLocators && not (Map.null inlineUpdates)
+      then updateDocumentLocatorsInFile docPath inlineUpdates
       else pure 0
+  writtenSidecar <-
+    if opts.updateLocators && not (Map.null sidecarUpdates)
+      then updateSidecarLocatorsInFile sidecarPath sidecarUpdates
+      else pure 0
+
+  let totalWritten = writtenInline + writtenSidecar
+      totalUpdatesNeeded = Map.size inlineUpdates + Map.size sidecarUpdates
 
   pure
     ( DocumentAuditResult
         { relFile = relDoc
         , docPath = docPath
-        , totalFootnotes = length footnotes
+        , totalFootnotes = length inlineFootnotes + length sidecarFootnotes
         , structuredCitations = sCnt
         , passed = pCnt
         , failed = fCnt
@@ -925,52 +1399,155 @@ auditDocument opts docPath initCache = do
         , unverified = uCnt
         , passes = passesList
         , failures = failuresList
-        , locatorUpdatesNeeded = Map.size locUpdates
-        , locatorUpdatesWritten = written
+        , locatorUpdatesNeeded = totalUpdatesNeeded
+        , locatorUpdatesWritten = totalWritten
         }
     , finalCache
     )
   where
-    go [] cache accP accF accU counts =
-      pure (accP, accF, accU, cache, counts)
-    go (fn : rest) cache accP accF accU (sCnt, pCnt, fCnt, vCnt, uCnt)
-      | not (isStructured fn) =
-          go rest cache accP accF accU (sCnt, pCnt, fCnt, vCnt, uCnt)
+    go [] _ _ cache accP accF accInl accSc counts =
+      pure (accP, accF, accInl, accSc, cache, counts)
+    go ((fromSidecar, fn) : rest) refIdSet dupIds cache accP accF accInl accSc (sCnt, pCnt, fCnt, vCnt, uCnt)
+      | not fromSidecar && not (isStructured fn) =
+          go rest refIdSet dupIds cache accP accF accInl accSc (sCnt, pCnt, fCnt, vCnt, uCnt)
+      | fromSidecar && fn.footnoteId `Set.member` dupIds =
+          let sCnt' = sCnt + 1
+              (vCnt', uCnt') = if isVetted fn then (vCnt + 1, uCnt) else (vCnt, uCnt + 1)
+              err =
+                "Duplicate citation definition '[^"
+                  <> fn.footnoteId
+                  <> "]' exists in both markdown and .citations.yaml sidecar"
+              failEntry = CitationFailure{footnote = fn, errorMsg = err}
+           in go
+                rest
+                refIdSet
+                dupIds
+                cache
+                accP
+                (failEntry : accF)
+                accInl
+                accSc
+                (sCnt', pCnt, fCnt + 1, vCnt', uCnt')
+      | fromSidecar && not (isStructured fn) =
+          let sCnt' = sCnt + 1
+              (vCnt', uCnt') = if isVetted fn then (vCnt + 1, uCnt) else (vCnt, uCnt + 1)
+              err = "Sidecar citation entry is missing required 'source' or 'quote' field"
+              failEntry = CitationFailure{footnote = fn, errorMsg = err}
+           in go
+                rest
+                refIdSet
+                dupIds
+                cache
+                accP
+                (failEntry : accF)
+                accInl
+                accSc
+                (sCnt', pCnt, fCnt + 1, vCnt', uCnt')
+      | fromSidecar && fn.footnoteId `Set.notMember` refIdSet =
+          let sCnt' = sCnt + 1
+              (vCnt', uCnt') = if isVetted fn then (vCnt + 1, uCnt) else (vCnt, uCnt + 1)
+              err =
+                "Unused sidecar citation '"
+                  <> fn.footnoteId
+                  <> "' in "
+                  <> T.pack (takeFileName fn.docPath)
+                  <> " is not referenced by [^"
+                  <> fn.footnoteId
+                  <> "] in "
+                  <> T.pack (takeFileName docPath)
+              failEntry = CitationFailure{footnote = fn, errorMsg = err}
+           in go
+                rest
+                refIdSet
+                dupIds
+                cache
+                accP
+                (failEntry : accF)
+                accInl
+                accSc
+                (sCnt', pCnt, fCnt + 1, vCnt', uCnt')
       | otherwise = do
           let sCnt' = sCnt + 1
               (vCnt', uCnt') = if isVetted fn then (vCnt + 1, uCnt) else (vCnt, uCnt + 1)
               slug = fromMaybe "" fn.source
               qt = fromMaybe "" fn.quote
-          (bundleStatus, cache') <- loadOrGetSource opts.sourcesRoot slug cache
+          (cacheKey, bundleStatus, cache') <-
+            loadOrGetSource opts.repoRoot opts.sourcesRoot fn.docPath slug cache
           case bundleStatus of
+            BundlePathEscapes ->
+              let err = "Source path '" <> slug <> "' escapes repository root"
+                  failEntry = CitationFailure{footnote = fn, errorMsg = err}
+               in go
+                    rest
+                    refIdSet
+                    dupIds
+                    cache'
+                    accP
+                    (failEntry : accF)
+                    accInl
+                    accSc
+                    (sCnt', pCnt, fCnt + 1, vCnt', uCnt')
             BundleMissing ->
               let err =
-                    "Source slug '"
-                      <> slug
-                      <> "' not found in vault (design/research/sources/*/"
-                      <> slug
-                      <> ")"
+                    if isFilePathSource slug
+                      then "Source file '" <> slug <> "' not found in repository"
+                      else
+                        "Source slug '"
+                          <> slug
+                          <> "' not found in vault (design/research/sources/*/"
+                          <> slug
+                          <> ")"
                   failEntry = CitationFailure{footnote = fn, errorMsg = err}
-               in go rest cache' accP (failEntry : accF) accU (sCnt', pCnt, fCnt + 1, vCnt', uCnt')
+               in go
+                    rest
+                    refIdSet
+                    dupIds
+                    cache'
+                    accP
+                    (failEntry : accF)
+                    accInl
+                    accSc
+                    (sCnt', pCnt, fCnt + 1, vCnt', uCnt')
             BundleNoExtracted ->
               let err = "No extracted text found in vault bundle '" <> slug <> "'"
                   failEntry = CitationFailure{footnote = fn, errorMsg = err}
-               in go rest cache' accP (failEntry : accF) accU (sCnt', pCnt, fCnt + 1, vCnt', uCnt')
+               in go
+                    rest
+                    refIdSet
+                    dupIds
+                    cache'
+                    accP
+                    (failEntry : accF)
+                    accInl
+                    accSc
+                    (sCnt', pCnt, fCnt + 1, vCnt', uCnt')
             BundleReady prep ->
               let (matchRes, prep') = matchQuoteInSource qt prep
-                  cache'' = Map.insert slug (BundleReady prep') cache'
+                  cache'' = Map.insert cacheKey (BundleReady prep') cache'
                in case matchRes of
                     Left errMsg ->
                       let failEntry = CitationFailure{footnote = fn, errorMsg = errMsg}
-                       in go rest cache'' accP (failEntry : accF) accU (sCnt', pCnt, fCnt + 1, vCnt', uCnt')
+                       in go
+                            rest
+                            refIdSet
+                            dupIds
+                            cache''
+                            accP
+                            (failEntry : accF)
+                            accInl
+                            accSc
+                            (sCnt', pCnt, fCnt + 1, vCnt', uCnt')
                     Right (mStart, mEnd) ->
-                      let linkStr = buildLocatorLink docPath prep'.textPath mStart mEnd
+                      let linkStr = buildLocatorLink fn.docPath prep'.textPath mStart mEnd
                           targetLoc = formatLocator fn.locator linkStr
                           needsUpd = fn.locator /= Just targetLoc
-                          accU' =
+                          (accInl', accSc') =
                             if needsUpd
-                              then Map.insert fn.footnoteId targetLoc accU
-                              else accU
+                              then
+                                if fromSidecar
+                                  then (accInl, Map.insert fn.footnoteId targetLoc accSc)
+                                  else (Map.insert fn.footnoteId targetLoc accInl, accSc)
+                              else (accInl, accSc)
                           passEntry =
                             CitationPass
                               { footnote = fn
@@ -982,7 +1559,16 @@ auditDocument opts docPath initCache = do
                               , targetLocator = targetLoc
                               , needsLocatorUpdate = needsUpd
                               }
-                       in go rest cache'' (passEntry : accP) accF accU' (sCnt', pCnt + 1, fCnt, vCnt', uCnt')
+                       in go
+                            rest
+                            refIdSet
+                            dupIds
+                            cache''
+                            (passEntry : accP)
+                            accF
+                            accInl'
+                            accSc'
+                            (sCnt', pCnt + 1, fCnt, vCnt', uCnt')
 
 auditDocuments :: CitationAuditOptions -> [FilePath] -> IO [DocumentAuditResult]
 auditDocuments opts docs = go (sort docs) Map.empty []
