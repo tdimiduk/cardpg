@@ -242,6 +242,9 @@ docTypeCompatibility dt =
     "synthesis" ->
       Set.fromList
         ["research synthesis", "synthesis", "doc-type:research-synthesis", "doc-type:synthesis"]
+    "overview" ->
+      Set.fromList
+        ["research overview", "overview", "doc-type:research-overview", "doc-type:overview"]
     "literature-note" ->
       Set.fromList ["literature note", "literature-note", "doc-type:literature-note"]
     "report" ->
@@ -293,6 +296,7 @@ docTypeCanonicalTag :: Text -> Text
 docTypeCanonicalTag dt =
   case T.toLower (T.strip dt) of
     "synthesis" -> "doc-type:research-synthesis"
+    "overview" -> "doc-type:research-overview"
     "literature-note" -> "doc-type:literature-note"
     "report" -> "doc-type:research-report"
     "rules" -> "doc-type:rules"
@@ -306,5 +310,6 @@ docTypeCanonicalTag dt =
 frontmatterRequiredDirs :: [FilePath]
 frontmatterRequiredDirs =
   [ "research/synthesis"
+  , "research/consequences"
   , "research/theory/readings"
   ]

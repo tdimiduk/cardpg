@@ -22,7 +22,7 @@ import Data.Text qualified as T
 import Data.Text.Encoding qualified as TE
 import Data.Yaml qualified as Yaml
 import Design.Types
-import System.FilePath (splitDirectories, takeBaseName)
+import System.FilePath (splitDirectories, takeBaseName, takeFileName)
 
 -- | Extract frontmatter YAML text and the markdown body
 extractFrontmatterText :: Text -> Either String (Maybe (Text, Text))
@@ -252,8 +252,13 @@ scaffoldFrontmatter relPath content =
         _ -> humanizeTitle (takeBaseName relPath)
 
       dirs = splitDirectories relPath
+      fileName = takeFileName relPath
       (docType, track) = case dirs of
-        ("research" : "synthesis" : _) -> ("synthesis", Verisimilitude)
+        ("research" : "synthesis" : _) ->
+          if fileName == "_overview.md"
+            then ("overview", Verisimilitude)
+            else ("synthesis", Verisimilitude)
+        ("research" : "consequences" : _) -> ("synthesis", Verisimilitude)
         ("research" : "theory" : "readings" : _) -> ("literature-note", Ludology)
         ("research" : "reports" : _) -> ("report", Verisimilitude)
         ("rules" : _) -> ("rules", Ludology)

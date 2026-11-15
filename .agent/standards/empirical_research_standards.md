@@ -125,9 +125,10 @@ When acquiring new literature, prioritize automated access through open reposito
 
 1. **Source Vault Bundle (`design/research/sources/<track>/<slug>/`):** Authentic capture and deterministic text extraction (`metadata.yaml`, `source.<ext>`, `extracted.<ext>`).
 2. **Source Database Entry (`verisimilitude-sources.yaml` / `ludology-sources.yaml`):** Structured catalog entry with bibliographic metadata, `local_archive` pointer, `epistemic_grade`, and vetting summary.
-3. **Living Research Synthesis (`design/research/synthesis/*.md`):** Updated in place with epistemic frontmatter. Synthesizes empirical metrics, physical thresholds, biological failure modes, clinical timelines, and functional capabilities into domain-pure reference tables and quantitative models. Syntheses must **never** prescribe card game mechanics, card names, deck rules, or tabletop procedures.
-4. **Legacy Research Report Archive (`design/research/reports/<slug>/`):** Immutable historical archive of external Gemini Deep Research runs (`prompt.md`, `meta.yaml`, `report.md`). Agents must never author new report folders in this directory; all new research produces living syntheses in `synthesis/` (Track A) or literature notes in `theory/readings/` (Track B).
-5. **Literature Note (`design/research/theory/readings/*.md`):** Analytical notes deconstructing external game design essays and adapting their insights to CardPG.
+3. **Living Research Synthesis (`design/research/synthesis/<domain>/*.md`):** Updated in place with epistemic frontmatter (`_overview.md` uses `doc_type: "overview"` for Layer 1 domain summaries; topic files use `doc_type: "synthesis"`). Synthesizes empirical metrics, physical thresholds, biological failure modes, clinical timelines, and functional capabilities into domain-pure reference tables and quantitative models. Syntheses must **never** prescribe card game mechanics, card names, deck rules, or tabletop procedures.
+4. **Consequence Databases (`design/research/consequences/*.md`):** Rules-independent trauma, failure, and hardship consequence tables (`consequence-database.md` hub and `consequences-*.md` domain registries) calibrated against empirical syntheses.
+5. **Legacy Research Report Archive (`design/research/reports/<slug>/`):** Immutable historical archive of external Gemini Deep Research runs (`prompt.md`, `meta.yaml`, `report.md`). Agents must never author new report folders in this directory; all new research produces living syntheses in `synthesis/` (Track A) or literature notes in `theory/readings/` (Track B).
+6. **Literature Note (`design/research/theory/readings/*.md`):** Analytical notes deconstructing external game design essays and adapting their insights to CardPG.
 
 ---
 
@@ -187,7 +188,7 @@ For documents citing another repository document (such as higher-level `_overvie
 
 ```yaml
 combat-parry-cadence:
-  source: design/research/synthesis/combat-timelines-and-tempos.md
+  source: design/research/synthesis/combat/combat-timelines-and-tempos.md
   locator: "Section 2"
   quote: "Exact verbatim excerpt copied from the cited repository document."
   status: unverified
@@ -219,7 +220,7 @@ All quotes are mechanically verified against primary vault text (or cited repo f
 ./scripts/audit-citations design/research/synthesis/<topic>.md -u
 ```
 
-`audit-citations` recursively scans `design/research/synthesis/` (and `design/research/theory/readings/` under `--all`), normalizes typographic differences (curly quotes, dashes, whitespace, line wraps), verifies that every segment in a quote appears in proper sequence within the source text, writes `#Lstart-Lend` anchors into `<topic>.citations.yaml` (or inline blocks) under `-u`, and enforces strict 1:1 referential integrity (every `[^id]` in `.md` must resolve to `.citations.yaml` or an inline definition, and every key in `.citations.yaml` must be referenced in `.md`). Paired `*.citations.yaml` files are automatically exempted from `design/research/index.yaml` registration by `./scripts/audit-index`, which also fails if an orphan `.citations.yaml` lacks a `.md` partner.
+`audit-citations` recursively scans `design/research/synthesis/` and `design/research/consequences/` (plus `design/research/theory/readings/` under `--all`), normalizes typographic differences (curly quotes, dashes, whitespace, line wraps), verifies that every segment in a quote appears in proper sequence within the source text, writes `#Lstart-Lend` anchors into `<topic>.citations.yaml` (or inline blocks) under `-u`, and enforces strict 1:1 referential integrity (every `[^id]` in `.md` must resolve to `.citations.yaml` or an inline definition, and every key in `.citations.yaml` must be referenced in `.md`). Paired `*.citations.yaml` files are automatically exempted from `design/research/index.yaml` registration by `./scripts/audit-index`, which also fails if an orphan `.citations.yaml` lacks a `.md` partner.
 
 ### E. The Vault-Bound Extraction Protocol (Zero-Unanchored-Prose)
 

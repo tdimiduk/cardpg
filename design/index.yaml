@@ -382,6 +382,7 @@ sub_indexes:
   - doc-type:content-library
   - doc-type:literature-note
   - doc-type:meta
+  - doc-type:research-overview
   - doc-type:research-synthesis
   - pillar:combat
   - pillar:crafting

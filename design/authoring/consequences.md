@@ -30,7 +30,7 @@ Harm in _caRdPG_ operates on two distinct layers with different tactile roles at
 
 ## 2. Empirical Grounding & Medieval Fantasy Naming
 
-Consequences should draw their **underlying biomechanics, onset triggers, and recovery timelines** from the **[Consequence Database Hub](../research/synthesis/consequence-database.md)** and its domain registries ([Combat](../research/synthesis/consequences-combat.md), [Exploration](../research/synthesis/consequences-exploration.md), [Social](../research/synthesis/consequences-social.md), [Crafting](../research/synthesis/consequences-crafting.md), [Arcane](../research/synthesis/consequences-arcane.md), and [Logistics](../research/synthesis/consequences-logistics.md)).
+Consequences should draw their **underlying biomechanics, onset triggers, and recovery timelines** from the **[Consequence Database Hub](../research/consequences/consequence-database.md)** and its domain registries ([Combat](../research/consequences/consequences-combat.md), [Exploration](../research/consequences/consequences-exploration.md), [Social](../research/consequences/consequences-social.md), [Crafting](../research/consequences/consequences-crafting.md), [Arcane](../research/consequences/consequences-arcane.md), and [Logistics](../research/consequences/consequences-logistics.md)).
 
 ### Diegetic Naming (No Modern Clinical Jargon on Cards)
 
@@ -89,7 +89,7 @@ Instead, focus on expressive **tags** (`Physical`, `Exertion`, `Cold`, `Cut`, `B
 2. **Contextual Vulnerability:** Tags identify what kinds of actions or defenses a condition interacts with across combat, overland travel, and campaign play.
 
 > [!NOTE]
-> The tag taxonomy in [Consequence Database Hub](../research/synthesis/consequence-database.md) is an initial baseline compiled during early domain research and will be revisited to align more closely with whole-campaign play, overland travel, and general actions.
+> The tag taxonomy in [Consequence Database Hub](../research/consequences/consequence-database.md) is an initial baseline compiled during early domain research and will be revisited to align more closely with whole-campaign play, overland travel, and general actions.
 
 ---
 

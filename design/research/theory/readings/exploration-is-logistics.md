@@ -15,8 +15,8 @@ epistemic_status:
 related_files:
   - "design/philosophy/guiding-principles.md"
   - "design/philosophy/design-precepts.md"
-  - "design/research/synthesis/consequences-logistics.md"
-  - "design/research/synthesis/consequences-exploration.md"
+  - "design/research/consequences/consequences-logistics.md"
+  - "design/research/consequences/consequences-exploration.md"
   - "design/rules/modules/clocks-and-fronts.md"
 ---
 

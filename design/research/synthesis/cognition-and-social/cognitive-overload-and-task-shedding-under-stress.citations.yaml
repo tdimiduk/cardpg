@@ -1,0 +1,359 @@
+breton-2005-time-stress-ratio:
+  source: breton-2005-c-ooda-cognitive-decision-loop
+  locator: "p. 15, Section: Setting the control parameters ([extracted.txt#L676-L682](../../sources/verisimilitude/breton-2005-c-ooda-cognitive-decision-loop/extracted.txt#L676-L682))"
+  quote: "In the context of a decision-making task, time-stress, defined as the ratio of the time available to perform a task to the time required, constrains the decision maker to act quickly, which may lead to neglecting relevant information, processing the incorrect or irrelevant information, omitting or delaying action, and then reducing the quality of decision. Time-stress is one factor responsible for cognitive overload in military settings. Overall, time-stress may influence decision-making in terms of reducing information searching and processing (Orasanu & Backer, 1996)."
+  status: unverified
+
+breton-2005-loop-truncation:
+  source: breton-2005-c-ooda-cognitive-decision-loop
+  locator: "p. 14, Section: Specific and General criteria ([extracted.txt#L618-L623](../../sources/verisimilitude/breton-2005-c-ooda-cognitive-decision-loop/extracted.txt#L618-L623))"
+  quote: "However, there is still a general time constraint that affects the total C-OODA cycle. In some circumstances, when the time available to execute the complete decision-making process has elapsed, the final decision will be based on incomplete processing. If an action is absolutely required, the decision-maker will act at the best of his knowledge. The notion of general time constraint raises the importance of scheduling the time allowed to execute the different C-OODA phases."
+  status: unverified
+
+staal-2004-rothstein-time-simplification:
+  source: staal-2004-stress-cognition-human-performance
+  locator: "p. 76 ([extracted.txt#L4055-L4060](../../sources/verisimilitude/staal-2004-stress-cognition-human-performance/extracted.txt#L4055-L4060))"
+  quote: "Rothstein and Markowitz (1982) investigated task-shedding under the stress of time pressure. In their investigation they provided subjects with seven seconds to decide which of two sets of numbers had the largest mean. They found that subjects tended to simplify the task under the pressures of limited time. The most common approach was to use the larger sum as the indicator, even when this strategy was inaccurate."
+  status: unverified
+
+staal-2004-callaway-dembo-tunneling:
+  source: staal-2004-stress-cognition-human-performance
+  locator: "pp. 33-34 ([extracted.txt#L1888-L1896](../../sources/verisimilitude/staal-2004-stress-cognition-human-performance/extracted.txt#L1888-L1896))"
+  quote: "The authors found that subjects of both groups tended to judge the objects as larger than controls. Due to the fact that size judgments typically require the incorporation of peripheral cues such as elements in the foreground (shadow, texture, relative position of other objects, etc.) the authors concluded that subjects had not attended to these cues, focusing instead on the central object. These judgments did not appear to be related to ophthalmic changes, and Callaway and Dembo (1958) surmised that some physiological mechanism seemed to increase the selectivity of an individual’s attention. These effects were then replicated using epinephrine and methamphetamine injections (Callaway, 1959). Interestingly, in yet another examination of the pharmacological effect on attentional processes, Callaway (1959) found that amorbarbital tended to widen attention."
+  status: unverified
+
+drain-2023-heavy-load-cognitive-thresholds:
+  source: drain-2023-cognitive-performance-load-carriage
+  locator: "Introduction, line 36 ([extracted.md#L36](../../sources/verisimilitude/drain-2023-cognitive-performance-load-carriage/extracted.md#L36))"
+  quote: "Under these dual-task conditions, there is evidence that increased cognitive demands are placed on a soldier as the mass carried rises. Reductions in accuracy and decreased sensitivity have been observed during a vigilance task in participants wearing 40 kg in comparison with no load... impaired target detection and memory recall reported with 61 kg loads... and performance declines (demonstrated by reductions in accuracy and decreased sensitivity) during an auditory Go/No Go task when loads ≥40 kg were carried in both laboratory... and field settings."
+  status: unverified
+
+drain-2023-dual-task-neural-competition:
+  source: drain-2023-cognitive-performance-load-carriage
+  locator: "Introduction, line 38 ([extracted.md#L38](../../sources/verisimilitude/drain-2023-cognitive-performance-load-carriage/extracted.md#L38))"
+  quote: "The cognitive demands placed on the wearer during load carriage... are compounded by complex movements, such as navigating obstacles... suggesting that physical movement and cognitive processing compete for shared neural resources. This is supported by findings showing that dual-task conditions, for example, combining running while completing a word recall task, result in impaired performance of one of the tasks compared with single-task performance."
+  status: unverified
+
+drain-2023-dual-task-mass-scaling:
+  source: drain-2023-cognitive-performance-load-carriage
+  locator: "Discussion, line 272 ([extracted.md#L272](../../sources/verisimilitude/drain-2023-cognitive-performance-load-carriage/extracted.md#L272))"
+  quote: "Our data suggest that increasing the mass carried led to increased conflict between the dual cognitive/physical task conditions, that is, there was a greater impact of the physical task on the behavioural ability to complete the cognitive task, and there are initial indications that this occurred to a greater extent in the women."
+  status: unverified
+
+taylor-2021-pre-hypothermia-impairment:
+  source: taylor-2021-cold-exposure-cognitive-performance
+  locator: "Abstract ([extracted.md#L3](../../sources/verisimilitude/taylor-2021-cold-exposure-cognitive-performance/extracted.md#L3))"
+  quote: "Cold exposure induced in most of the experimental settings (15 of 18) an impairment of CP even before accidental hypothermia was established. The most investigated and affected cognitive domains were attention and processing speed, executive function, and memory."
+  status: unverified
+
+taylor-2021-mild-hypothermia-threshold:
+  source: taylor-2021-cold-exposure-cognitive-performance
+  locator: "1. Introduction ([extracted.md#L9](../../sources/verisimilitude/taylor-2021-cold-exposure-cognitive-performance/extracted.md#L9))"
+  quote: "When thermoregulatory responses are not enough, core body temperature will drop below 35 °C [4]. A transient organic brain syndrome (termed delirium) may occur in mild hypothermia (core body temperature [Tco] between 32–35 °C) [5]."
+  status: unverified
+
+taylor-2021-air-vs-water-modality:
+  source: taylor-2021-cold-exposure-cognitive-performance
+  locator: "4.2. Evidence and Existing Theories ([extracted.md#L202](../../sources/verisimilitude/taylor-2021-cold-exposure-cognitive-performance/extracted.md#L202))"
+  quote: "Cold exposure in a water environment more commonly induced a reduction of Tco and Tsk and, in a parallel manner, 9 out of 10 studies showed an impairment in CP; cold exposure to air did not induce significant alteration to Tco, even if Tsk were mostly affected and 6 out of 8 studies showed a CP impairment."
+  status: unverified
+
+cmnr-1994-useful-mental-work-decline:
+  source: cmnr-1994-food-components-performance
+  locator: "p. 128 ([extracted.txt#L7005-L7007](../../sources/verisimilitude/cmnr-1994-food-components-performance/extracted.txt#L7005-L7007))"
+  quote: "The ability to do useful mental work declines by 25 percent for every successive 24 h that an individual is awake."
+  status: unverified
+
+staal-2004-sperandio-atc-strategy-shift:
+  source: staal-2004-stress-cognition-human-performance
+  locator: "p. 76 ([extracted.txt#L4066-L4079](../../sources/verisimilitude/staal-2004-stress-cognition-human-performance/extracted.txt#L4066-L4079))"
+  quote: "Strategy-shifting and task-shedding often result in economical savings in cognitive resources as workload increases. Sperandio (1971) explored this strategy ... In short, “when the traffic level increases, the controller reduces the number of variables that he must process.” (p. 574). ... Sperandio concluded that controllers are economizing their workload with a shift in strategy or method, reducing any redundant information or non-essential information from being processed."
+  status: unverified
+
+staal-2004-raby-wickens-load-shedding:
+  source: staal-2004-stress-cognition-human-performance
+  locator: "p. 76 ([extracted.txt#L4060-L4064](../../sources/verisimilitude/staal-2004-stress-cognition-human-performance/extracted.txt#L4060-L4064))"
+  quote: "Raby and Wickens (1990) also examined task-shedding strategies in an aeronautical decision making task. In their experiment, pilots reduced their workload when task saturated and stressed. This tended to occur in expected directions. They initially dropped tasks that fell into the “can do” category, followed by those considered as “should do” items and lastly by more critical tasks falling into the “must do” category."
+  status: unverified
+
+breton-2005-rpd-levels:
+  source: breton-2005-c-ooda-cognitive-decision-loop
+  locator: "p. 10, Section: The cognitive background of the C-OODA ([extracted.txt#L415-L418](../../sources/verisimilitude/breton-2005-c-ooda-cognitive-decision-loop/extracted.txt#L415-L418))"
+  quote: "From the RPD model, decision-making can be achieved at three different levels: Simple Match, Diagnosis of the situation, and Evaluation of the Course of Action. ... However, each includes various steps allowing for adaptation to the complexity and familiarity of the situation."
+  status: unverified
+
+breton-2005-simple-match:
+  source: breton-2005-c-ooda-cognitive-decision-loop
+  locator: "pp. 16-17, Section: The Simple Match decision cycle ([extracted.txt#L701-L782](../../sources/verisimilitude/breton-2005-c-ooda-cognitive-decision-loop/extracted.txt#L701-L782))"
+  quote: "The Simple Match level depends on the environmental features that are registered. It is activated when the current situation is simple and straightforward; that is when the crucial elements of the situation, the objectives, and the typical course of action to implement are easily recognized and identified (Klein, 1996; 1997)... In very familiar situations, it is believed that a known adequate alternative is already identified following the Orient phase. It is typical of the Simple Match in which the Decide phase may be simply skipped or bypassed."
+  status: unverified
+
+breton-2005-serial-evaluation:
+  source: breton-2005-c-ooda-cognitive-decision-loop
+  locator: "pp. 9-10, Section: The cognitive background of the C-OODA ([extracted.txt#L396-L414](../../sources/verisimilitude/breton-2005-c-ooda-cognitive-decision-loop/extracted.txt#L396-L414))"
+  quote: "the RPD model stipulates that rather than weighting advantages and disadvantages of several alternatives, experienced decision makers use their experience to evaluate a situation and determine a solution or a possible course of action from the first attempt. In that sense, it can be applied to represent situations characterized by uncertain and incomplete information and marked by time pressure... Recognition of a valid situation directly activates a process of evaluation. There is no computation of a recognition index leading to a choice amongst a set of alternatives... Each action is then evaluated independently; that is, not in comparison with other alternatives, as is the case with traditional decision models. Thus, the decision maker mentally visualizes how the situation could potentially evolve if a particular action were implemented."
+  status: unverified
+
+breton-2005-satisficing-truncation:
+  source: breton-2005-c-ooda-cognitive-decision-loop
+  locator: "p. 19, Section: The Evaluate Course of Action decision cycle ([extracted.txt#L945-L951](../../sources/verisimilitude/breton-2005-c-ooda-cognitive-decision-loop/extracted.txt#L945-L951))"
+  quote: "Following the recall of potential actions, a mental simulation process evaluates the pros and cons of selecting those actions in the current situation. As it is shown in Figure 9, if the result of the evaluation stage through the mental simulation is optimistic, the prototypical action is selected to be implemented. In some situations, actions with lesser level of confidence can be selected (as shown by the thin dotted blue arrows). These situations happen when an action must absolutely be implemented, the story does not provide a high-level of optimism, further iterations seem useless or the time to execute them is not available."
+  status: unverified
+
+drain-2023-sensory-modality-postural-disparity:
+  source: drain-2023-cognitive-performance-load-carriage
+  locator: "Discussion, line 277 ([extracted.md#L277](../../sources/verisimilitude/drain-2023-cognitive-performance-load-carriage/extracted.md#L277))"
+  quote: "It is also interesting to note that reductions in accuracy were not observed during the auditory Go/No Go test which conflicts with the findings of others who have used auditory tests to assess cognitive performance during load carriage... In the current study, there was no requirement to look at the projector screen during the auditory tests which could have reduced the conflict between the posture needed to look at the screen and the limitations associated with the load configurations resulting in reduced demands placed on the participant during this test."
+  status: unverified
+
+klein-2025-rt-interruption-recovery:
+  source: klein-2025-vigilance-decrement-75-years
+  locator: "Section 2 ([extracted.md#L17](../../sources/verisimilitude/klein-2025-vigilance-decrement-75-years/extracted.md#L17))"
+  quote: "McCormack (1958), for example, reported that detection response times increased during the course of a 40–50-min vigil and that an interruption after 40 min generated an improvement (reduction) in RT that was greater with a longer interruption. ... In a group with regular (every 5 min) interruptions (30-s duration), both of these effects were markedly reduced."
+  status: unverified
+
+esteban-2019-rest-break-restoration:
+  source: esteban-2019-vigilance-decrement-review
+  locator: "Section 7.2.2 ([extracted.md#L302](../../sources/verisimilitude/esteban-2019-vigilance-decrement-review/extracted.md#L302))"
+  quote: "Resting break during a period of continuous monitoring is an effective countermeasure for restoring the performance in auditory and visual vigilance tasks [37]."
+  status: unverified
+
+esteban-2019-feedback-fa-rates:
+  source: esteban-2019-vigilance-decrement-review
+  locator: "Section 3.2 ([extracted.md#L120](../../sources/verisimilitude/esteban-2019-vigilance-decrement-review/extracted.md#L120))"
+  quote: "In particular, complete feedback (specifically Hit and False Alarm (FA) rates), provides the player with the information on signal characteristics in the task. When players are alerted to signals in this way they display the tendency to maintain sustained attention. Also, the proportion of correct detections will be high while the number of FA committed remains low."
+  status: unverified
+
+staal-2004-easterbrook-tunneling:
+  source: staal-2004-stress-cognition-human-performance
+  locator: "p. 33 ([extracted.txt#L1841-L1846](../../sources/verisimilitude/staal-2004-stress-cognition-human-performance/extracted.txt#L1841-L1846))"
+  quote: "The majority of the field has converged on the notion that stress and workload reduce cue utilization, shrink the perceptive field, or reduce an individual’s environmental scan. Much of this perspective has reverberated from Easterbrook’s (1959) article that demonstrated the relationship between motivation, drive, arousal, and cue utilization, ultimately concluding that there was a restriction in the range of cues attended to under stress conditions."
+  status: unverified
+
+staal-2004-kohn-perceptual-narrowing:
+  source: staal-2004-stress-cognition-human-performance
+  locator: "p. 33 ([extracted.txt#L1854-L1861](../../sources/verisimilitude/staal-2004-stress-cognition-human-performance/extracted.txt#L1854-L1861))"
+  quote: "Specifically, he postulated that intense emotion disorganizes perceptual relationships, “Under conditions of stress.. .the perceptual field is constricted or narrowed, and the scope or span of behavior tends to be restricted to those elements which contribute most to the direction of behavior, or to those elements which appear to be the most threatening.” (p. 290). Kohn (1954) conducted two experiments using threat of electric shock on social-perception comprehension (comic strip analysis) and story comprehension and recall. The results of this study found that recall and analysis of details were worse under emotional conditions than under those of low or no threat. In addition, he found that recall tended to be selective for main features over peripheral details."
+  status: unverified
+
+staal-2004-kohn-appraisal-cycle:
+  source: staal-2004-stress-cognition-human-performance
+  locator: "p. 33 ([extracted.txt#L1867-L1871](../../sources/verisimilitude/staal-2004-stress-cognition-human-performance/extracted.txt#L1867-L1871))"
+  quote: "“A vicious circle may be effected such that the perception of a poor performance results in an emotional experience, which acts to further decrease the efficiency of performance. Perception of this performance decrement then again increases emotional intensity.. .Emotion, then, is the conscious correlate of the person’s perception of the stresses and the strains of the environment, and his perception of his reactions.” (p. 301)."
+  status: unverified
+
+staal-2004-baddeley-danger-attention:
+  source: staal-2004-stress-cognition-human-performance
+  locator: "p. 34 ([extracted.txt#L1904-L1910](../../sources/verisimilitude/staal-2004-stress-cognition-human-performance/extracted.txt#L1904-L1910))"
+  quote: "Baddeley (1972) supported the notion of attentional tunneling through numerous experiments primarily in real-world operational studies (Le., underwater diving). He concluded, “danger affects performance.. .through its influence on an individual’s breadth of attention.” Furthermore, he conjectured that an “increase [in] level of arousal.. .will focus an individual’s attentioh.. .on those aspects of the situation he considers most important.” (p. 545). Interestingly, Baddeley found that experience mediated this effect. He asserted that it was due to an inhibition of anxiety in the dangerous situation, which thereby reduced the impairment on performance."
+  status: unverified
+
+staal-2004-hypervigilance-frantic-search:
+  source: staal-2004-stress-cognition-human-performance
+  locator: "p. 77 ([extracted.txt#L4091-L4094](../../sources/verisimilitude/staal-2004-stress-cognition-human-performance/extracted.txt#L4091-L4094))"
+  quote: "Stress can lead to hypervigilance, a state of disorganized and somewhat haphazard attentional processing. This condition often results in a frantic search, rapid attentional shifting and a reduction in the number and quality of alternatives considered."
+  status: unverified
+
+staal-2004-strategy-rigidity-recursion:
+  source: staal-2004-stress-cognition-human-performance
+  locator: "p. 77 ([extracted.txt#L4094-L4098](../../sources/verisimilitude/staal-2004-stress-cognition-human-performance/extracted.txt#L4094-L4098))"
+  quote: "As fewer alternatives are considered, there is a recursion to previously sampled possibilities. Individuals tend to rely on these previous responses regardless of their previous response success. Thus, in addition to experiencing greater rigidity, individuals may tend to persist with a method or strategy even after it has ceased to be helpful. This assumes that the previous strategy or approach is well-learned."
+  status: unverified
+
+staal-2004-unorganized-shedding-breakdown:
+  source: staal-2004-stress-cognition-human-performance
+  locator: "p. 77 ([extracted.txt#L4126-L4129](../../sources/verisimilitude/staal-2004-stress-cognition-human-performance/extracted.txt#L4126-L4129))"
+  quote: "This type of resource management seems to happen logically and/or systematically at first (paring tasks appropriately) but may result in less-organized and less-reasoned shedding as workload and stress increase to dramatic levels."
+  status: unverified
+
+shappell-2000-attention-failures:
+  source: shappell-2000-hfacs-human-error
+  locator: "p. 3-4 ([extracted.txt#L367-L371](../../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt#L367-L371))"
+  quote: "attention failures have been linked to many skill-based errors ... such as the breakdown in visual scan patterns, task ... fixation, the inadvertent activation of controls, and ... the misordering of steps in a procedure"
+  status: unverified
+
+shappell-2000-memory-failures:
+  source: shappell-2000-hfacs-human-error
+  locator: "p. 4 ([extracted.txt#L419-L421](../../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt#L419-L421))"
+  quote: "In contrast to attention failures, memory failures ... often appear as omitted items in a checklist, place ... losing, or forgotten intentions."
+  status: unverified
+
+shappell-2000-technique-errors:
+  source: shappell-2000-hfacs-human-error
+  locator: "p. 4 ([extracted.txt#L444-L447](../../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt#L444-L447))"
+  quote: "techniques they employ could set them up for specific ... failure modes. In fact, such techniques are as much a ... factor of innate ability and aptitude as they are an ... overt expression of one’s own personality"
+  status: unverified
+
+shappell-2000-decision-errors:
+  source: shappell-2000-hfacs-human-error
+  locator: "p. 4-5 ([extracted.txt#L451-L454](../../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt#L451-L454))"
+  quote: "Decision errors. The second error form, decision errors, represents intentional behavior that proceeds as intended, yet the plan proves inadequate or inappropriate for the situation."
+  status: unverified
+
+shappell-2000-procedural-decision-errors:
+  source: shappell-2000-hfacs-human-error
+  locator: "p. 5 ([extracted.txt#L463-L474](../../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt#L463-L474))"
+  quote: "Procedural decision errors (Orasanu, 1993), or rule-based mistakes, as described by Rasmussen (1982), occur during highly structured tasks of the sorts, if X, then do Y. ... when a situation is either not recognized or misdiagnosed, and the wrong procedure is applied."
+  status: unverified
+
+shappell-2000-visual-illusions:
+  source: shappell-2000-hfacs-human-error
+  locator: "p. 5 ([extracted.txt#L516-L520](../../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt#L516-L520))"
+  quote: "Visual illusions, for example, occur when the brain tries to “fill in the gaps” with what it feels belongs in a visually impoverished environment, like that seen at night or when flying in adverse weather."
+  status: unverified
+
+shappell-2000-spatial-disorientation:
+  source: shappell-2000-hfacs-human-error
+  locator: "p. 5 ([extracted.txt#L520-L525](../../sources/verisimilitude/shappell-2000-hfacs-human-error/extracted.txt#L520-L525))"
+  quote: "spatial disorientation occurs when the vestibular system cannot resolve one’s orientation in space and therefore makes a “best guess” — typically when visual (horizon) cues are absent at night or when flying in adverse weather."
+  status: unverified
+
+cmnr-1994-complex-adaptation-vs-physical-endurance:
+  source: cmnr-1994-food-components-performance
+  locator: "pp. 128-129 ([extracted.txt#L7015-L7040](../../sources/verisimilitude/cmnr-1994-food-components-performance/extracted.txt#L7015-L7040))"
+  quote: "Sleep deprivation degrades the most complex mental functions, including the ability to understand, adapt, and plan under rapidly changing circumstances. In contrast, simple psychomotor performance and physical strength... endurance are unaffected."
+  status: unverified
+
+cmnr-1994-marksmanship-fixed-vs-popup:
+  source: cmnr-1994-food-components-performance
+  locator: "pp. 128-129 ([extracted.txt#L7040-L7049](../../sources/verisimilitude/cmnr-1994-food-components-performance/extracted.txt#L7040-L7049))"
+  quote: "For example, a soldier can shoot as tight a cluster of rounds at a fixed target after 90 h without sleep as he or she can when well... rested, but if he or she has to shoot at targets that pop up at random at random locations on a firing range, then his or her performance drops to below 10 percent of baseline (Haslam and Abraham, 1987)."
+  status: unverified
+
+cmnr-1994-fdc-computations-vs-situational-map:
+  source: cmnr-1994-food-components-performance
+  locator: "p. 132 ([extracted.txt#L7227-L7233](../../sources/verisimilitude/cmnr-1994-food-components-performance/extracted.txt#L7227-L7233))"
+  quote: "Throughout the 36 h, their ability to accurately derive range, bearing, elevation, and charge was unimpaired. However, after about 24 h they stopped keeping up their situation map and stopped computing their preplanned targets immediately upon receipt. They lost their grasp of their place in the operation. They no longer knew where they were located relative to friendly and enemy units. They no longer knew what they were firing at."
+  status: unverified
+
+cmnr-1994-tactical-orientation-loss:
+  source: cmnr-1994-food-components-performance
+  locator: "pp. 133-134 ([extracted.txt#L7299-L7303](../../sources/verisimilitude/cmnr-1994-food-components-performance/extracted.txt#L7299-L7303))"
+  quote: "The ability to lay cross hairs on a target and accurately squeeze off rounds remained intact. What was lost was orientation and grasp of the tactical situation. The crews of the Bradley fighting vehicles that fired on their own comrades held to the sound tactical idea that “if it’s in front of us it dies.” However, they were no longer clear as to where front was."
+  status: unverified
+
+taylor-2021-distraction-mechanism:
+  source: taylor-2021-cold-exposure-cognitive-performance
+  locator: "4.2. Evidence and Existing Theories ([extracted.md#L202](../../sources/verisimilitude/taylor-2021-cold-exposure-cognitive-performance/extracted.md#L202))"
+  quote: "Teichner [16] proposed the distraction hypothesis where cold stress is considered the cause of a deviation of attention away from the primary task provoking an impairment of performance such as an increased number of missing signals and a slowing of RT rather than rapid mistakes [16]."
+  status: unverified
+
+taylor-2021-post-immersion-recovery-afterdrop:
+  source: taylor-2021-cold-exposure-cognitive-performance
+  locator: "3.2. Water Immersion Cold Exposure Studies ([extracted.md#L174](../../sources/verisimilitude/taylor-2021-cold-exposure-cognitive-performance/extracted.md#L174))"
+  quote: "In the study of Seo et al. [28] scores related to the Stroop color word test (word, color, word-color, and interference) measuring the selective attention and the ability to suppress preprogrammed responses (cognitive inhibition) did not change during immersion in cold (13 °C) water but were significantly impaired during the post-immersion recovery. Stroop performance impairments correlated with the increased metabolic rate."
+  status: unverified
+
+klein-2025-decrement-onset:
+  source: klein-2025-vigilance-decrement-75-years
+  locator: "Section 1 Introduction ([extracted.md#L11](../../sources/verisimilitude/klein-2025-vigilance-decrement-75-years/extracted.md#L11))"
+  quote: "wherein a decrement in performance with both visual and auditory targets was shown to be robust after the first half hour on the task. Importantly, in this monograph, Mackworth discovered that a salient interruption (telephone call or a half-hour break from the task) or the provision of performance feedback could reduce or eliminate the decrement while urging the subject to be especially attentive had no effect."
+  status: unverified
+
+klein-2025-pvt-lapse-threshold:
+  source: klein-2025-vigilance-decrement-75-years
+  locator: "Section 6 ([extracted.md#L256](../../sources/verisimilitude/klein-2025-vigilance-decrement-75-years/extracted.md#L256))"
+  quote: "allows for collecting upward of several hundred trials within a short testing session (typically 10 min or less). Researchers focus on various features of the RT distribution, with typical measures being the mean RT, the standard deviation of RT, the mean 10% slowest RT, and the proportion of “lapsed” responses, defined as RTs exceeding some threshold (conventionally, % of RTs ≥ 500 ms). ... even in PVT administrations as short as 3 min"
+  status: unverified
+
+klein-2025-sensitivity-magnitude-swets:
+  source: klein-2025-vigilance-decrement-75-years
+  locator: "Section 4 ([extracted.md#L171](../../sources/verisimilitude/klein-2025-vigilance-decrement-75-years/extracted.md#L171))"
+  quote: "A vigilance decrement attributable to a decline in sensitivity cannot be taken for granted, and indeed, is not very likely across a set of experiments with typical display parameters. The consistent result of passing time is a progressively stricter decision criterion; according to the SDT analysis, this process frequently accounts for all of the decrement in the proportion of true detections, and almost always accounts for at least a part of that decrement. When a statistically significant decrement in d′ did occur, it was on the order of 20%."
+  status: unverified
+
+klein-2025-tripartite-mechanisms:
+  source: klein-2025-vigilance-decrement-75-years
+  locator: "Section 7 ([extracted.md#L306](../../sources/verisimilitude/klein-2025-vigilance-decrement-75-years/extracted.md#L306))"
+  quote: "By comparing curves generated from early vs. late performance, highly credible (in the Bayesian sense) evidence was found in favor of a sensitivity decline, a conservative drift in bias, and an increase in lapse rate (failures to respond)."
+  status: unverified
+
+esteban-2019-monotonous-decrement-rate:
+  source: esteban-2019-vigilance-decrement-review
+  locator: "Section 1 ([extracted.md#L9](../../sources/verisimilitude/esteban-2019-vigilance-decrement-review/extracted.md#L9))"
+  quote: "A study has shown that target detection performance decreases by 15% in 30 minutes during a monotonous task [9]. This reduction in cognitive efficiency results in increased reaction time, error rate, and may even have fatal consequences."
+  status: unverified
+
+esteban-2019-vigilance-decrement-threshold:
+  source: esteban-2019-vigilance-decrement-review
+  locator: "Section 7.2.1 ([extracted.md#L298](../../sources/verisimilitude/esteban-2019-vigilance-decrement-review/extracted.md#L298))"
+  quote: "Vigilance decrement typically requires performance over an extended period of time and enhancement techniques should demonstrate improvements over the entire length of experiment. Thus, researchers in future studies should consider the duration of experiment. At least 30 minutes of measurement should be undertaken to confirm vigilance decrements, as per the prior studies."
+  status: unverified
+
+drain-2023-nback-1back-temporal-degradation:
+  source: drain-2023-cognitive-performance-load-carriage
+  locator: "Results > N-back working memory test > Accuracy, lines 194–195 ([extracted.md#L194-L195](../../sources/verisimilitude/drain-2023-cognitive-performance-load-carriage/extracted.md#L194-L195))"
+  quote: "During the 1-backs, there was a main effect of time in participants wearing HIGH (χ2 (2)=9.160, p=0.010). Accuracy decreased during hour 3 when compared with hour 1 (_p_=0.003, _r_=−0.7) and hour 2 (_p_=0.045, _r_=−0.5)."
+  status: unverified
+
+drain-2023-visual-gono-go-accuracy-load:
+  source: drain-2023-cognitive-performance-load-carriage
+  locator: "Results > Visual Go/No Go test > Accuracy, lines 224–227 ([extracted.md#L224-L227](../../sources/verisimilitude/drain-2023-cognitive-performance-load-carriage/extracted.md#L224-L227))"
+  quote: "During hour 1, there was a main effect of load (χ2 (3)=9.478, _p_=0.024). Accuracy was greatest in LOW when compared with MED (_p_=0.010, _r_=−0.5), HIGH (_p_=0.002, _r_=−0.6) and V-HIGH (_p_=0.017, _r_=−0.5)... Accuracy ranged from 89% to 69% in men and 90% to 65% in women"
+  status: unverified
+
+banks-2007-dose-response-14d:
+  source: banks-2007-sleep-restriction-recovery
+  locator: "p. 521, Section: Effects of Sleep Reduction on Behavioral Alertness and Cognitive Performance ([extracted.md#L64](../../sources/verisimilitude/banks-2007-sleep-restriction-recovery/extracted.md#L64))"
+  quote: "A similar experiment completed in our laboratory12 kept healthy adults (mean age 28 y) in the laboratory for 20 days, randomizing them to either 4, 6, or 8 h time in bed per night for 14 consecutive nights. Psychomotor vigilance test performance and working memory performance were tested every 2 hours throughout each day. Cumulative daytime deficits in both PVT and cognitive throughput were observed for the 4- and 6-h sleep restriction conditions, but not the 8-h condition. In order to quantify the magnitude of cognitive deficits experienced during 14 days of restricted sleep, the effects of sleep restriction were compared to 1, 2, and 3 nights of total sleep deprivation.12 This comparison revealed that both 4- and 6-h sleep periods resulted in the development of impairments of behavioral alertness that increased to levels found after 1, 2, and even 3 nights of total sleep deprivation.12"
+  status: unverified
+
+banks-2007-threshold-7h:
+  source: banks-2007-sleep-restriction-recovery
+  locator: "pp. 521-522, Section: Effects of Sleep Reduction on Behavioral Alertness and Cognitive Performance ([extracted.md#L66](../../sources/verisimilitude/banks-2007-sleep-restriction-recovery/extracted.md#L66))"
+  quote: "The remarkable similarity and internal consistency of the dependence of severity of PVT lapsing on the chronic sleep dose suggests that when the nightly sleep period is restricted to ≤7 h, healthy adults have increasing numbers of lapses of attention in proportion to the dose of sleep allowed (between subjects) and the number of days of sleep restriction (within subjects). A similar finding was observed for cognitive throughput performance on a working memory task,12 which is shown in Figure 3."
+  status: unverified
+
+banks-2007-pvt-lapses-microsleeps:
+  source: banks-2007-sleep-restriction-recovery
+  locator: "p. 521, Section: Effects of Sleep Reduction on Behavioral Alertness and Cognitive Performance ([extracted.md#L62](../../sources/verisimilitude/banks-2007-sleep-restriction-recovery/extracted.md#L62))"
+  quote: "Performance on psychomotor vigilance tasks requiring vigilant attention is very sensitive to sleep loss in general and sleep restriction in particular.33,34 Many experiments have demonstrated that sleep deprivation increases behavioral lapses during performance,33,34 which are assumed to reflect microsleeps.35,36 As sleep loss continues, lapses can range in duration from 0.5 seconds to well over 10 sec, and they can progress to full blown sleep attacks (i.e., lapses from which subjects will not spontaneously arise without additional stimulation).35,36"
+  status: unverified
+
+banks-2007-wake-state-instability:
+  source: banks-2007-sleep-restriction-recovery
+  locator: "p. 521, Section: Effects of Sleep Reduction on Behavioral Alertness and Cognitive Performance ([extracted.md#L62](../../sources/verisimilitude/banks-2007-sleep-restriction-recovery/extracted.md#L62))"
+  quote: "It has been hypothesized37,38 that the lapses produced by sleep loss may originate in sleep-initiating subcortical systems (e.g., hypothalamus, thalamus, and brainstem).39 This has been conceptualized as “wake state instability,”33,34,37 which refers to moment-to-moment shifts in the relationship between neurobiological systems mediating wake maintenance and those mediating sleep initiation.39,40 Behavioral alertness as measured by psychomotor vigilance tasks—or other sustained attention tasks—has proven to be very sensitive to sleep restriction.35,37,38"
+  status: unverified
+
+banks-2007-subjective-objective-divergence:
+  source: banks-2007-sleep-restriction-recovery
+  locator: "pp. 522-523, Section: Sleep Restriction Effect on Subjective Reports of Sleepiness and Mood ([extracted.md#L74](../../sources/verisimilitude/banks-2007-sleep-restriction-recovery/extracted.md#L74))"
+  quote: "Like NREM SWA, subjective sleepiness responses during chronic sleep restriction show a different dynamic profile than those found for total sleep deprivation. While the latter results in immediate increases in feelings of sleepiness, fatigue and cognitive confusion, with concomitant decreases in vigor and alertness21,35,36,38,46,47 chronic sleep restriction yields much smaller changes in these psychometric ratings of internal state.10,12 Thus, in contrast to the continuing accumulation of cognitive performance deficits associated with nightly restriction of sleep <8 h, ratings of sleepiness repeatedly made by subjects on standardized sleepiness scales did not parallel performance deficits.12 As a consequence, after a week or two of sleep restriction, subjects were markedly impaired and less alert, but rated themselves subjectively as only moderately sleepy (see Figure 4). This suggests that people frequently underestimate the cognitive impact of sleep restriction and overestimate their performance readiness when sleep restricted."
+  status: unverified
+
+cmnr-1994-sleep-fragmentation-arousal:
+  source: cmnr-1994-food-components-performance
+  locator: "p. 129 ([extracted.txt#L7064-L7068](../../sources/verisimilitude/cmnr-1994-food-components-performance/extracted.txt#L7064-L7068))"
+  quote: "All three arousal criteria destroyed the recuperative value of sleep as measured by the subjects’ alertness and performance on the next day. Bonnet’s results were not the result of sleep restriction, as subjects in all groups had near normal total sleep times, but rather they were the result of sleep fragmentation."
+  status: unverified
+
+cmnr-1994-chronic-sleep-restriction-droning:
+  source: cmnr-1994-food-components-performance
+  locator: "p. 130 ([extracted.txt#L7107-L7115](../../sources/verisimilitude/cmnr-1994-food-components-performance/extracted.txt#L7107-L7115))"
+  quote: "In one study of one class, Ranger candidates averaged 3.2 h of sleep each night over the 58 days of the school (Pleban et al., 1990). In a second study of two classes, Ranger candidates averaged 3.6 h of sleep each night (Popp and Redmond, in preparation). This sleep was not accrued in a single sleep period but in a several naps over each 24-h period. Anecdotally, cognitive performance in Ranger candidates was marginal, with frequent episodes of what the Rangers call “droning,” in which candidates can put one foot in front of another and respond if challenged but have difficulty grasping their situation or acting on their own initiative."
+  status: unverified
+
+cmnr-1994-partial-restriction-output-tipping-point:
+  source: cmnr-1994-food-components-performance
+  locator: "pp. 130-131 ([extracted.txt#L7144-L7172](../../sources/verisimilitude/cmnr-1994-food-components-performance/extracted.txt#L7144-L7172))"
+  quote: "For 2–3 days, the unit that slept less was able, by virtue of having more time in which to work, to put more... Even though the unit that slept for 4 h each night had 3 h more in each 24-h period in which to work, their overall output for the 24-h period fell below that for the unit that slept for 7 h each night by the third day of operations. In addition, according to the model, the unit’s aggregate output continued to fall as the days passed."
+  status: unverified
+
+taylor-2021-cold-water-head-immersion-tes-correlation:
+  source: taylor-2021-cold-exposure-cognitive-performance
+  locator: "Table 3 ([extracted.md#L150-L153](../../sources/verisimilitude/taylor-2021-cold-exposure-cognitive-performance/extracted.md#L150-L153))"
+  quote: "Tes at 65 min (drysuit: −0.4 ± 0.2 °C; PDF1: −1.5 ± 0.7 °C; PDF2: −2.8 ± 1.6 °C) ... Increased time to complete SCWT and decreased number of correct responses for digit symbol coding, backward digit span, and the third set of the PASAT with Tes decrease"
+  status: unverified
+
+taylor-2021-acclimation-wm-vs-attention:
+  source: taylor-2021-cold-exposure-cognitive-performance
+  locator: "4.1.2. Water Immersion Cold Exposure Studies ([extracted.md#L198](../../sources/verisimilitude/taylor-2021-cold-exposure-cognitive-performance/extracted.md#L198))"
+  quote: "Participants were repeatedly immersed in cold water for 7 days and showed that insulative cold acclimation occurred. Attention (evaluated with the psychomotor vigilance task) worsened during all immersions suggesting no effects of cold acclimation, while WM improved after repeated immersions."
+  status: unverified
+
+taylor-2021-rewarming-persistence-cerebral-vasoconstriction:
+  source: taylor-2021-cold-exposure-cognitive-performance
+  locator: "4.1.1. Climate Chamber Cold Air Exposure Studies ([extracted.md#L192](../../sources/verisimilitude/taylor-2021-cold-exposure-cognitive-performance/extracted.md#L192))"
+  quote: "Muller et al. [20] found that CP was reduced both during cold exposure and during the rewarming phase despite the physiological values (e.g., temperature) returning to baseline levels during the rewarming phase; both the distraction theory and the arousal hypothesis could not explain these findings, but authors hypothesized that possible acute brain vascular changes (e.g., vasoconstriction) could provoke the cognitive dysfunctions [31]."
+  status: unverified

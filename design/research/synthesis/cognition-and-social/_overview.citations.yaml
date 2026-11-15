@@ -1,0 +1,53 @@
+cog-sleep-debt:
+  source: design/research/synthesis/cognition-and-social/cognitive-overload-and-task-shedding-under-stress.md
+  locator: "Section 1 & Section 4 ([cognitive-overload-and-task-shedding-under-stress.md#L47-L111](cognitive-overload-and-task-shedding-under-stress.md#L47-L111))"
+  quote: "25% decline in useful mental work per successive 24 h awake ... Deficits accumulate across 14 consecutive nights of 4 h and 6 h time in bed (TIB) to levels equivalent to 1, 2, and 3 nights (24–72 h) of acute total sleep loss ... Subjective sleepiness ratings plateau after the first few days"
+  status: unverified
+
+c2-anticipation-collapse:
+  source: design/research/synthesis/cognition-and-social/acute-panic-and-command-cohesion-breakdown.md
+  locator: "Section 2 ([acute-panic-and-command-cohesion-breakdown.md#L44-L46](acute-panic-and-command-cohesion-breakdown.md#L44-L46))"
+  quote: "6.08 $\\rightarrow$ 8.04 comms/min (+32.4% surge, $p=0.008$) ... 1.55 $\\rightarrow$ 2.29 req/min (+47.7% surge, $p=0.002$) ... High stress: 2.09 $\\rightarrow$ 1.45 ($p=0.036$) ... collapses implicit anticipation into verbal interrogation"
+  status: unverified
+
+social-deception-penalty:
+  source: design/research/synthesis/cognition-and-social/interpersonal-face-work-and-trust-repair.md
+  locator: "Executive Summary & Section 4 ([interpersonal-face-work-and-trust-repair.md#L20-L93](interpersonal-face-work-and-trust-repair.md#L20-L93))"
+  quote: "active deception imposes an immediate executive burden manifested by a 148–222 ms response latency delay ... active deception inflicts an enduring -0.37 penalty on long-term passing probability ($p < 0.05$) ... trust never fully recovers even after multiple cooperative rounds and apologies"
+  status: unverified
+
+cog-shedding-cascade:
+  source: design/research/synthesis/cognition-and-social/cognitive-overload-and-task-shedding-under-stress.md
+  locator: "Section 1, Section 2 & Section 3 ([cognitive-overload-and-task-shedding-under-stress.md#L37-L78](cognitive-overload-and-task-shedding-under-stress.md#L37-L78))"
+  quote: "Ratio of time available to time required $T_{\\text{available}} / T_{\\text{required}} < 1.0$ ... 3-tier sequential shedding order: 1) \"can do\" dropped first, 2) \"should do\" dropped second, 3) \"must do\" (critical flight tasks) dropped last ... Recursive cycling through previously sampled options regardless of outcome failure ... Degradation from orderly, systematic paring of non-essential tasks to unorganized, less-reasoned shedding"
+  status: unverified
+
+cog-vigilance-load-cold:
+  source: design/research/synthesis/cognition-and-social/cognitive-overload-and-task-shedding-under-stress.md
+  locator: "Section 1, Section 2 & Section 4 ([cognitive-overload-and-task-shedding-under-stress.md#L41-L103](cognitive-overload-and-task-shedding-under-stress.md#L41-L103))"
+  quote: "Carried mass $\\ge 40\\text{ kg}$: significant vigilance decrement ... carried mass $\\ge 61\\text{ kg}$: impaired target detection and memory recall ... Impairment in 15 of 18 experimental settings (83.3%) before accidental hypothermia is established (core body temperature maintained >35.0 °C) ... 30 s interruptions every 5 min markedly attenuate detection loss ... Attentional lapses defined as RT $\\ge 500\\text{ ms}$ ... sensitivity ($d'$) declines average ~20% ... 15% decrease in target detection performance within 30 minutes"
+  status: unverified
+
+c2-acoustic-tts:
+  source: design/research/synthesis/cognition-and-social/acute-panic-and-command-cohesion-breakdown.md
+  locator: "Section 1 & Section 4 ([acute-panic-and-command-cohesion-breakdown.md#L29-L76](acute-panic-and-command-cohesion-breakdown.md#L29-L76))"
+  quote: "140 dBA (<0.1 s allowable duration) / 140 dB peak SPL ... 139–145 dB peak SPL ... direct structural shearing of cochlear stereocilia ... $T_{\\text{recovery}} \\ge T_{\\text{exposure}}$; 12-hr quiet window ... Broadband continuous noise levels below 75–80 dBA produce zero temporary threshold shifts"
+  status: unverified
+
+c2-lateral-buffering:
+  source: design/research/synthesis/cognition-and-social/acute-panic-and-command-cohesion-breakdown.md
+  locator: "Section 2 ([acute-panic-and-command-cohesion-breakdown.md#L49](acute-panic-and-command-cohesion-breakdown.md#L49))"
+  quote: "Lateral surge: +39.8% vs +8.0%; Upward surge to leader: +3.5% vs +58.0% ... High-performing subordinates absorb operational surges by coordinating laterally with peers, whereas stressed crews without shared mental models funnel panic upward to the leader."
+  status: unverified
+
+social-cortisol-repair:
+  source: design/research/synthesis/cognition-and-social/interpersonal-face-work-and-trust-repair.md
+  locator: "Section 1, Section 2 & Section 3 ([interpersonal-face-work-and-trust-repair.md#L37-L69](interpersonal-face-work-and-trust-repair.md#L37-L69))"
+  quote: "3–10 min preparation notification ... four-phase corrective interchange: Move 1 (Challenge), Move 2 (Offering: redefinition, penance, or expiation), Move 3 (Acceptance), and Move 4 (Thanks) ... unilateral promise yields an immediate recovery dividend (+0.579 surge in cooperation probability) ... 2- to 3-fold salivary cortisol surge peaking at 20–30 minutes ... impairs executive working memory manipulation (e.g., digit span backward failure"
+  status: unverified
+
+social-rehearsal-allostasis:
+  source: design/research/synthesis/cognition-and-social/interpersonal-face-work-and-trust-repair.md
+  locator: "Section 4 ([interpersonal-face-work-and-trust-repair.md#L95-L97](interpersonal-face-work-and-trust-repair.md#L95-L97))"
+  quote: "response latency delays drop from 189–226 ms down to +24 ms ($p < 0.005$) ... novel, unpracticed statements immediately revert to baseline lie delays of 127–180 ms ... Ammon's horn undergo dendritic shrinkage ... basolateral amygdala exhibit dendritic expansion ... medial prefrontal cortex, dendritic retraction"
+  status: unverified

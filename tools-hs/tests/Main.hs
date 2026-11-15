@@ -299,6 +299,16 @@ test_scaffolding =
         assertEqual "Track" (Just Verisimilitude) fm.track
         assertBool "Contains --- fence" ("---\n" `T.isPrefixOf` newContent)
         assertBool "Contains body" ("First paragraph" `T.isInfixOf` newContent)
+    , testCase "Scaffolds overview doc for _overview.md under research/synthesis" $ do
+        let content = "# Combat Overview\n\nDomain overview."
+            (fm, _) = scaffoldFrontmatter "research/synthesis/combat/_overview.md" content
+        assertEqual "DocType" "overview" fm.docType
+        assertEqual "Track" (Just Verisimilitude) fm.track
+    , testCase "Scaffolds synthesis doc under research/consequences" $ do
+        let content = "# Combat Consequences\n\nConsequence table."
+            (fm, _) = scaffoldFrontmatter "research/consequences/consequences-combat.md" content
+        assertEqual "DocType" "synthesis" fm.docType
+        assertEqual "Track" (Just Verisimilitude) fm.track
     ]
 
 test_indexOps :: TestTree
@@ -315,6 +325,10 @@ test_indexOps =
           "synthesis target"
           ("research/index.yaml", ["design_process_and_research", "research_synthesis"])
           (resolveIndexTarget "research/synthesis/foo.md" "synthesis")
+        assertEqual
+          "consequences target"
+          ("research/index.yaml", ["design_process_and_research", "consequence_databases"])
+          (resolveIndexTarget "research/consequences/consequences-combat.md" "synthesis")
         assertEqual
           "readings target"
           ("research/index.yaml", ["design_process_and_research", "design_theory_and_readings"])
@@ -663,6 +677,9 @@ test_bundler =
             classifyAuthority "design/iteration/fatigue/proposal.md" @?= ActiveIteration
         , testCase "Research synthesis" $
             classifyAuthority "design/research/synthesis/armor.md" @?= EmpiricalResearchSynthesis
+        , testCase "Research consequences" $
+            classifyAuthority "design/research/consequences/consequences-combat.md"
+              @?= EmpiricalResearchSynthesis
         , testCase "Research report" $
             classifyAuthority "design/research/reports/archery-tests.md" @?= EmpiricalResearchReport
         , testCase "Canonical cards" $

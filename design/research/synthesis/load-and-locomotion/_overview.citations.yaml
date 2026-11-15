@@ -1,0 +1,41 @@
+loco-terrain-load:
+  source: design/research/synthesis/load-and-locomotion/load-strain-and-terrain-bailout-mechanics.md
+  locator: "Section 1 ([load-strain-and-terrain-bailout-mechanics.md#L36-L44](load-strain-and-terrain-bailout-mechanics.md#L36-L44))"
+  quote: "Net metabolic rate increased by 28% ... 2.5 cm surface height variation is energetically equivalent to walking up a 2% steady incline ... Multiplicative load factor: $(1 + 1.96 \\cdot L_{\\text{Bp}}^{1.36})$; loads >75% body mass force abrupt alteration in gait kinematics"
+  status: unverified
+
+loco-mos-step:
+  source: design/research/synthesis/load-and-locomotion/postural-perturbation-and-balance-recovery.md
+  locator: "Section 1 & Section 2 ([postural-perturbation-and-balance-recovery.md#L39-L46](postural-perturbation-and-balance-recovery.md#L39-L46))"
+  quote: "$\\text{MoS}_{\\text{onset}} = -0.04$ to $-0.05\\text{ FL}$ ... liftoff occurs within 260–350 ms, followed by a ballistically invariant swing phase of 180–200 ms, completing touchdown within 450–520 ms ... Successful single-step recoveries achieve a 3.7-fold higher Margin of Stability at touchdown compared to multiple-step failures"
+  status: unverified
+
+loco-legacy-pack:
+  source: design/research/synthesis/load-and-locomotion/load-carriage-and-pack-biomechanics.md
+  locator: "Section 1.5 & Section 1.7 ([load-carriage-and-pack-biomechanics.md#L84-L103](load-carriage-and-pack-biomechanics.md#L84-L103))"
+  quote: "mass added to the feet incurs a metabolic expenditure $4.0\\text{ to }6.0\\times$ greater than an equivalent mass borne on the torso ... Body Weight Ratio (BWR) of approximately $20\\%\\text{ to }22.7\\%$ ... Indian working donkeys ($110\\text{ to }142\\text{ kg}$ body mass) sustainably carry $40\\%\\text{ to }50\\%\\text{ BWR}$"
+  status: unverified
+
+loco-speed-hipbelt:
+  source: design/research/synthesis/load-and-locomotion/load-strain-and-terrain-bailout-mechanics.md
+  locator: "Section 1 & Section 2 ([load-strain-and-terrain-bailout-mechanics.md#L43-L58](load-strain-and-terrain-bailout-mechanics.md#L43-L58))"
+  quote: "0% load: 1.96 ± 0.04 m s−1 ... 66% body mass: 1.48 ± 0.12 m s−1 ... 1/3 (~33.3%) of vertical force transferred off shoulders/spine onto hips ... 2:1 static peak pressure ratio (hip region tolerates 2x higher static pressure for equivalent discomfort)"
+  status: unverified
+
+loco-asymmetric-lumbar:
+  source: design/research/synthesis/load-and-locomotion/load-strain-and-terrain-bailout-mechanics.md
+  locator: "Section 1, Section 2 & Section 3 ([load-strain-and-terrain-bailout-mechanics.md#L45-L72](load-strain-and-terrain-bailout-mechanics.md#L45-L72))"
+  quote: "Handbag +539 N (3.93x carried weight) ... Handbag 291 N (+96.6% higher shear in handbag vs. backpack) ... Relieves sustained paraspinal muscle fatigue and tension, but provides zero reduction in cumulative intervertebral disc compressive burden ... Load > 15% BW: exponential acceleration of nucleus pulposus stress in handheld carriage"
+  status: unverified
+
+loco-sprain-stressfx:
+  source: design/research/synthesis/load-and-locomotion/load-strain-and-terrain-bailout-mechanics.md
+  locator: "Section 3 & Section 4 ([load-strain-and-terrain-bailout-mechanics.md#L75-L89](load-strain-and-terrain-bailout-mechanics.md#L75-L89))"
+  quote: "Peroneal motor nerve conduction velocity reduced for 4 to 8 days (superficial/deep) up to 4–22 days post-inversion trauma ... Mean onset at 15th week of training (range 8th–34th week); site predilection: tibia 86.5% ... 33.3% service invalidment rate for femoral neck stress fractures ... 42% (12/29) reinjury rate in pathologic stabilometry vs. 11% (11/98) in normal stabilometry (~4x risk)"
+  status: unverified
+
+loco-clinch-concussion:
+  source: design/research/synthesis/load-and-locomotion/postural-perturbation-and-balance-recovery.md
+  locator: "Section 2, Section 3 & Section 4 ([postural-perturbation-and-balance-recovery.md#L48-L85](postural-perturbation-and-balance-recovery.md#L48-L85))"
+  quote: "clinching (lasting 4.06 ± 2.27 s on average, and escalating to 22.9% of combat interactions under heavyweight fatigue) ... 30.8% (16/52) revert to multiple-step failure ... elevated mediolateral ($\\text{ML}$) center-of-mass sway and attenuated anteroposterior ($\\text{AP}$) walking velocity that persists for up to 28 days post-injury"
+  status: unverified

@@ -10,10 +10,10 @@ epistemic_status:
 related_files:
   - "design/rules/core-rules.md"
   - "design/philosophy/design-precepts.md"
-  - "design/research/synthesis/movement-interception-and-kinematics.md"
-  - "design/research/synthesis/combat-spacing-and-reach.md"
-  - "design/research/synthesis/postural-perturbation-and-balance-recovery.md"
-  - "design/research/synthesis/martial-defensive-yielding-and-shield-triage.md"
+  - "design/research/synthesis/combat/movement-interception-and-kinematics.md"
+  - "design/research/synthesis/combat/combat-spacing-and-reach.md"
+  - "design/research/synthesis/load-and-locomotion/postural-perturbation-and-balance-recovery.md"
+  - "design/research/synthesis/combat/martial-defensive-yielding-and-shield-triage.md"
   - "design/research/theory/readings/temporal-spatial-card-mechanisms.md"
 ---
 
@@ -29,7 +29,7 @@ A central open question is whether to permit **Resolution Priority** for specifi
 
 ## 1. The Factual Bedrock: Kinematics of Interception & Passing
 
-Our research synthesis ([`movement-interception-and-kinematics.md`](file:///home/tdimiduk/cardpg/cardpg/design/research/synthesis/movement-interception-and-kinematics.md)) establishes the physical realities of intercepting a moving body:
+Our research synthesis ([`movement-interception-and-kinematics.md`](file:///home/tdimiduk/cardpg/cardpg/design/research/synthesis/combat/movement-interception-and-kinematics.md)) establishes the physical realities of intercepting a moving body:
 
 ### A. The "Reactive Impasse" at Sprint Speed
 

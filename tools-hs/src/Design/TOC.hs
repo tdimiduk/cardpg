@@ -18,7 +18,7 @@ import Data.Aeson
 import Data.Aeson.Key qualified as Key
 import Data.Aeson.KeyMap qualified as KM
 import Data.Char (toUpper)
-import Data.List (isPrefixOf, isSuffixOf)
+import Data.List (isPrefixOf, isSuffixOf, nub, partition)
 import Data.Map.Strict qualified as Map
 import Data.Maybe (fromMaybe)
 import Data.Text (Text)
@@ -30,7 +30,7 @@ import Design.Index (loadIndexValue)
 import Design.Prettier (runPrettier)
 import Design.Types
 import System.Directory (doesFileExist)
-import System.FilePath (takeBaseName, takeDirectory, (</>))
+import System.FilePath (splitDirectories, takeBaseName, takeDirectory, takeFileName, (</>))
 
 -- | Clean and truncate descriptions for tables
 cleanDesc :: Text -> Int -> Text
@@ -312,7 +312,73 @@ generateResearchToc designRoot = do
               ++ getItemsFrom "inspiration_library"
               ++ getItemsFrom "ludology_library"
       bedrockRows <- mapM (formatRelRow "research/") bedrockItems
-      synthesisRows <- mapM (formatRelRow "research/") (getItemsFrom "research_synthesis")
+
+      let synthItems = getItemsFrom "research_synthesis"
+          domainOf item = case item.path of
+            Just p -> case splitDirectories p of
+              ("research" : "synthesis" : d : _ : _) -> d
+              _ -> ""
+            Nothing -> ""
+          canonicalDomains =
+            [ "combat"
+            , "physiology-and-survival"
+            , "load-and-locomotion"
+            , "cognition-and-social"
+            , "craft-and-material"
+            ]
+          presentDomains = nub (map domainOf synthItems)
+          orderedDomains =
+            filter (`elem` presentDomains) canonicalDomains
+              ++ filter (`notElem` canonicalDomains) presentDomains
+          isOverview item = maybe False (\p -> takeFileName p == "_overview.md") item.path
+          orderDomainItems items =
+            let (ov, rest) = partition isOverview items
+             in ov ++ rest
+          domainHeading d = case d of
+            "combat" -> "#### Combat & Kinematics (`synthesis/combat/`)"
+            "physiology-and-survival" -> "#### Physiology & Survival (`synthesis/physiology-and-survival/`)"
+            "load-and-locomotion" -> "#### Load & Locomotion (`synthesis/load-and-locomotion/`)"
+            "cognition-and-social" -> "#### Cognition & Social (`synthesis/cognition-and-social/`)"
+            "craft-and-material" -> "#### Craft & Material (`synthesis/craft-and-material/`)"
+            "" -> "#### General Syntheses (`synthesis/`)"
+            other -> "#### " <> humanizeDomain other <> " (`synthesis/" <> T.pack other <> "/`)"
+          humanizeDomain s =
+            let ws = words [if c == '-' || c == '_' then ' ' else c | c <- s]
+                cap (c : cs) = toUpper c : cs
+                cap [] = []
+             in T.pack (unwords (map cap ws))
+
+      synthesisBlocks <-
+        if orderedDomains == [""]
+          then do
+            synthesisRows <- mapM (formatRelRow "research/") synthItems
+            pure [makeMarkdownTable ["Document", "Summary"] synthesisRows, ""]
+          else
+            concat
+              <$> mapM
+                ( \d -> do
+                    let dItems = orderDomainItems [it | it <- synthItems, domainOf it == d]
+                    rows <- mapM (formatRelRow "research/") dItems
+                    pure [domainHeading d, "", makeMarkdownTable ["Document", "Summary"] rows, ""]
+                )
+                orderedDomains
+
+      let rawConseqItems = getItemsFrom "consequence_databases"
+          (hubItems, domConseqItems) =
+            partition
+              (\it -> maybe False (\p -> takeFileName p == "consequence-database.md") it.path)
+              rawConseqItems
+          conseqItems = hubItems ++ domConseqItems
+      conseqRows <- mapM (formatRelRow "research/") conseqItems
+      let conseqBlock =
+            if null conseqRows
+              then []
+              else
+                [ "### Consequence Databases (`consequences/`)"
+                , makeMarkdownTable ["Document", "Summary"] conseqRows
+                , ""
+                ]
+
       reportRows <- mapM formatReportRow (getItemsFrom "research_reports")
       theoryRows <- mapM (formatRelRow "research/") (getItemsFrom "design_theory_and_readings")
 
@@ -331,9 +397,10 @@ generateResearchToc designRoot = do
             , makeMarkdownTable ["Document", "Summary"] bedrockRows
             , ""
             , "### Living Research Syntheses (`synthesis/`)"
-            , makeMarkdownTable ["Document", "Summary"] synthesisRows
             , ""
             ]
+              ++ synthesisBlocks
+              ++ conseqBlock
               ++ reportBlock
               ++ [ "### Game Design Theory (`theory/readings/`)"
                  , makeMarkdownTable ["Document", "Summary"] theoryRows

@@ -92,7 +92,10 @@ classifyAuthority rawPath =
             CanonicalMathBaseline
         | "design/iteration/" `isPrefixOf` p || "iteration/" `isPrefixOf` p ->
             ActiveIteration
-        | "design/research/synthesis/" `isPrefixOf` p || "research/synthesis/" `isPrefixOf` p ->
+        | "design/research/synthesis/" `isPrefixOf` p
+            || "research/synthesis/" `isPrefixOf` p
+            || "design/research/consequences/" `isPrefixOf` p
+            || "research/consequences/" `isPrefixOf` p ->
             EmpiricalResearchSynthesis
         | "design/research/reports/" `isPrefixOf` p || "research/reports/" `isPrefixOf` p ->
             EmpiricalResearchReport

@@ -29,6 +29,11 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 import yaml
 
+try:
+    from pdf_extract import extract_pdf_text_auto
+except ImportError:
+    from .pdf_extract import extract_pdf_text_auto
+
 
 class MetadataHTMLParser(HTMLParser):
     """Extracts common bibliographic meta tags from raw HTML."""
@@ -196,16 +201,32 @@ def normalize_extracted_text(text: str) -> str:
     return text
 
 
+def _read_extraction_mode(pdf_path: Path) -> str:
+    """Reads optional extraction_mode ('auto' | 'layout_raw') from bundle metadata.yaml."""
+    meta_path = pdf_path.parent / "metadata.yaml"
+    if not meta_path.exists():
+        return "auto"
+    with open(meta_path, "r", encoding="utf-8") as f:
+        meta = yaml.safe_load(f) or {}
+    if not isinstance(meta, dict):
+        return "auto"
+    mode = meta.get("extraction_mode") or "auto"
+    if mode not in ("auto", "layout_raw"):
+        raise ValueError(f"Unsupported extraction_mode {mode!r} in {meta_path}")
+    return mode
+
+
 def extract_pdf_text(pdf_path: Path, txt_path: Path) -> bool:
-    """Extracts text from a PDF deterministically using pdftotext -layout."""
+    """Extracts normalized text from a PDF using geometry-aware decolumnization or layout_raw."""
     try:
-        res = run_cmd(["pdftotext", "-layout", str(pdf_path), str(txt_path)], check=False)
-        if res.returncode == 0 and txt_path.exists():
-            raw = txt_path.read_text(encoding="utf-8", errors="replace")
-            normalized = normalize_extracted_text(raw)
-            txt_path.write_text(normalized, encoding="utf-8")
-            return True
-        return False
+        mode = _read_extraction_mode(pdf_path)
+        normalized = extract_pdf_text_auto(
+            pdf_path,
+            normalize_fn=normalize_extracted_text,
+            extraction_mode=mode,
+        )
+        txt_path.write_text(normalized, encoding="utf-8")
+        return True
     except Exception as e:
         print(f"Error extracting text from {pdf_path}: {e}", file=sys.stderr)
         return False
@@ -816,24 +837,25 @@ def cmd_migrate(args):
                 f.write(updated_content)
             print(f"  Updated {cat_name}")
 
-    # Update markdown links in design/research/synthesis/*.md
-    print("Updating markdown links in design/research/synthesis/...")
-    synth_dir = repo_root / "design" / "research" / "synthesis"
-    if synth_dir.exists():
-        for synth_file in synth_dir.glob("*.md"):
-            with open(synth_file, "r", encoding="utf-8") as f:
-                content = f.read()
+    # Update markdown links in design/research/synthesis/ and design/research/consequences/
+    print("Updating markdown links in design/research/synthesis/ and consequences/...")
+    for sub in ("synthesis", "consequences"):
+        target_dir = repo_root / "design" / "research" / sub
+        if target_dir.exists():
+            for synth_file in target_dir.rglob("*.md"):
+                with open(synth_file, "r", encoding="utf-8") as f:
+                    content = f.read()
 
-            updated = re.sub(
-                r'(sources/([a-z]+)/([^/)\s"\'#]+))\.(pdf|md)',
-                r'sources/\2/\3/source.\4',
-                content,
-            )
+                updated = re.sub(
+                    r'(sources/([a-z]+)/([^/)\s"\'#]+))\.(pdf|md)',
+                    r'sources/\2/\3/source.\4',
+                    content,
+                )
 
-            if updated != content:
-                with open(synth_file, "w", encoding="utf-8") as f:
-                    f.write(updated)
-                print(f"  Updated links in {synth_file.name}")
+                if updated != content:
+                    with open(synth_file, "w", encoding="utf-8") as f:
+                        f.write(updated)
+                    print(f"  Updated links in {synth_file.relative_to(repo_root)}")
 
 
 def cmd_check(args):

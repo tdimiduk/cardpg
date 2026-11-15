@@ -1166,7 +1166,7 @@ foundational_scientific_medical:
       author: "Giesbrecht, G. G."
       year: 2000
       doi_or_url: "https://www.ncbi.nlm.nih.gov/pubmed/10902928"
-      synthesis_reference: "synthesis/cold-water-immersion-and-hypothermia.md"
+      synthesis_reference: "synthesis/physiology-and-survival/cold-water-immersion-and-hypothermia.md"
       epistemic_grade: "primary_academic"
       publication: "Aviation, Space, and Environmental Medicine"
       description: >
@@ -1181,7 +1181,7 @@ foundational_scientific_medical:
       author: "Coyle, E. F., et al."
       year: 1986
       doi_or_url: "https://doi.org/10.1152/jappl.1986.61.1.165"
-      synthesis_reference: "synthesis/hardship-and-exertion.md"
+      synthesis_reference: "synthesis/physiology-and-survival/hardship-and-exertion.md"
       epistemic_grade: "primary_academic"
       publication: "Journal of Applied Physiology"
       description: >
@@ -1197,7 +1197,7 @@ foundational_scientific_medical:
       year: 1895
       doi_or_url: "https://archive.org/details/b24398408"
       local_archive: "sources/verisimilitude/haldane-1895-investigation-mine-air-blackdamp"
-      synthesis_reference: "synthesis/subterranean-gases-and-blackdamp-toxicity.md"
+      synthesis_reference: "synthesis/physiology-and-survival/subterranean-gases-and-blackdamp-toxicity.md"
       epistemic_grade: "historical_scientific"
       description: >
         Foundational mine toxicology treatise establishing blackdamp (nitrogen + CO2) behavior, flame extinction thresholds at 15-16% O2, acute hypoxic syncope within 15-30 seconds in pure stagnant pockets, and ground-level heavy gas stratification dynamics. Primary PDF archived in vault.
@@ -1682,7 +1682,7 @@ foundational_scientific_medical:
       year: 2023
       doi_or_url: "https://www.ncbi.nlm.nih.gov/books/NBK555956/"
       local_archive: "sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology"
-      synthesis_reference: "synthesis/hydration-and-fluid-deficit-kinetics.md"
+      synthesis_reference: "synthesis/physiology-and-survival/hydration-and-fluid-deficit-kinetics.md"
       epistemic_grade: "primary_academic"
       publication: "StatPearls Publishing"
       description: >

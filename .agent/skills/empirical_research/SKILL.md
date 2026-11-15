@@ -37,7 +37,7 @@ Before executing, load the core standards:
 1. **Scope & Partition by Physical Domain:** Identify the physical interactions, materials, or physiological limits involved. If the user requests research on a broad cross-cutting theme (e.g., "failure modes across adventuring"), **never** build a single monolithic synthesis spanning Combat, Exploration, Social, and Downtime. Partition the agenda into focused, single-domain synthesis files (e.g., one for balance/slip biomechanics, one for cold/hypothermia, one for cognitive vigilance/stress).
 2. **Catalog Audit:** Check `design/research/verisimilitude-sources.yaml`, `design/research/ludology-sources.yaml`, and `design/research/synthesis/` for existing local coverage before searching externally.
 3. **Formulate Bounded Batches (1–2 Sources Max):** Output a structured research agenda defining:
-   - Target synthesis file(s) (`design/research/synthesis/<domain-topic>.md`)
+   - Target synthesis file(s) (`design/research/synthesis/<domain>/<topic>.md`)
    - Specific quantitative metrics needed (Joules, latencies in ms/s, failure curves, recovery duration, METs)
    - Bounded batches of **1–2 sources per cycle** (if $>2$ sources are needed, initialize a phased plan in `scratch/distill/plan-<topic>.md` and pause between batches for user review or `/distill`).
 
@@ -68,7 +68,7 @@ Before executing, load the core standards:
 
 1. **Single-Source Subagent Extraction First:** Invoke `empirical_synthesizer` (`.agents/agents/empirical_synthesizer.md`, `Model: "inherit"`) targeting **strictly one vaulted source** (`design/research/sources/<track>/<slug>/extracted.*`) per call. _(If not yet auto-discovered in the current session, define it transiently via `define_subagent` with `EnableWriteTools: false`.)_
 2. **Restricted Subagent Output:** Request only structured Markdown table rows paired 1:1 with YAML citation entries (`<slug>-<concept>:` with `source:`, `locator:`, `quote:`, `status: unverified`) for `<topic>.citations.yaml` (or inline 4-space indented footnotes if editing `theory/readings/`). Never ask it to write free-form narrative essays or un-cited explanatory sections.
-3. **Zero-Unanchored-Prose & Domain Purity:** Integrate the verified claims into `design/research/synthesis/<topic>.md` + `design/research/synthesis/<topic>.citations.yaml` (Track A) or `design/research/theory/readings/<topic>.md` (Track B) in **micro-slices ($\le 20\text{–}30$ lines per edit)**:
+3. **Zero-Unanchored-Prose & Domain Purity:** Integrate the verified claims into `design/research/synthesis/<domain>/<topic>.md` + `<topic>.citations.yaml` (Track A) or `design/research/theory/readings/<topic>.md` (Track B) in **micro-slices ($\le 20\text{–}30$ lines per edit)**:
    - Every factual assertion, metric, threshold, or table row in the synthesis **must** carry a `[^slug-claim]` footnote tag whose key exists in `<topic>.citations.yaml` (and every key in `<topic>.citations.yaml` must be referenced in `<topic>.md`).
    - When citing another repository file (e.g., in higher-level `_overview.md` docs), `source:` may point to the repo-relative `.md`/`.txt`/`.yaml` file path.
    - Verify author(s) and publication year against the vaulted bundle's `metadata.yaml` (and `extracted.*` header) before citing—plan-assigned `<slug>` directory names and subagent prose summaries can differ from the resolved paper.
@@ -76,7 +76,7 @@ Before executing, load the core standards:
    - Ensure strict **domain purity**: zero card names, deck rules, action colors, or tabletop procedures.
 4. **Immediate Mechanical Verification Gate:** Immediately after each micro-slice edit, run:
    ```bash
-   ./scripts/audit-citations design/research/synthesis/<topic>.md -u
+   ./scripts/audit-citations design/research/synthesis/<domain>/<topic>.md -u
    ```
    The `-u` flag verifies character-for-character matching, enforces bidirectional `[^id]` integrity between `.md` and `.citations.yaml`, and writes clickable `#Lstart-Lend` line anchors into `locator:` inside `<topic>.citations.yaml`. If `audit-citations` fails, fix or delete the offending claim before proceeding.
 5. **Epistemic Integrity:** Reset `vetted_by_human: false` upon substantial edits and keep all new/modified citations as `status: unverified`. Update `design/research/index.yaml` and run `./scripts/audit-index` when creating a new synthesis file (`*.citations.yaml` sidecars are automatically exempted from `index.yaml` and verified for `.md` pairing).

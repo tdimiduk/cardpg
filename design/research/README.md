@@ -23,7 +23,8 @@ Research in caRdPG operates across two distinct epistemological tracks:
 The evidence-based foundation for our "Casual Realism" guiding principle. Governed by [.agent/standards/empirical_research_standards.md](../../.agent/standards/empirical_research_standards.md) and investigated by specialized subagents (`source_harvester`, `empirical_synthesizer`, `verisimilitude_auditor`).
 
 - **[verisimilitude-sources.yaml](verisimilitude-sources.yaml)**: Master bibliography of vetted historical treatises, archaeological data, and scientific/medical publications.
-- **[synthesis/](synthesis/)**: Pure domain syntheses and consequence databases (e.g., `combat-timelines-and-tempos.md`, `consequences-combat.md`). Synthesizes raw empirical data into structured reference tables of physical constraints, failure modes, and recovery kinetics (without prescribing game mechanics).
+- **[synthesis/](synthesis/)**: Domain-grouped empirical syntheses (`combat/`, `physiology-and-survival/`, `load-and-locomotion/`, `cognition-and-social/`, `craft-and-material/`). Start at each domain's `_overview.md` (`doc_type: "overview"`) for headline invariants and a routing table into the deeper topic syntheses (without prescribing game mechanics).
+- **[consequences/](consequences/)**: Rules-independent trauma, failure, and hardship consequence databases (`consequence-database.md` hub and `consequences-*.md` domain registries) calibrated against empirical syntheses.
 
 ### Track B: Ludology & Game Design Theory (Systems & Secondary Sources)
 
@@ -42,7 +43,7 @@ All internal syntheses and literature notes must include standardized YAML front
 ```yaml
 ---
 title: "Logistics & Equipment Consequence Database"
-doc_type: "synthesis" # report | synthesis | literature-note | card-database
+doc_type: "synthesis" # overview | report | synthesis | literature-note | card-database
 track: "verisimilitude" # verisimilitude | ludology
 origin: "Gemini 2.5 Pro" # Tool or human that laid the foundation
 epistemic_status:
@@ -51,7 +52,7 @@ epistemic_status:
   vetted_by_human: false # false | "Tom Dimiduk (YYYY-MM)"
   vetting_notes: "Unvetted AI draft. Contains placeholder citations needing empirical validation."
 related_files:
-  - "design/research/synthesis/hardship-and-exertion.md"
+  - "design/research/synthesis/physiology-and-survival/hardship-and-exertion.md"
 ---
 ```
 
@@ -82,34 +83,66 @@ related_files:
 
 ### Living Research Syntheses (`synthesis/`)
 
-| Document                                                                                                                                   | Summary                                                                                                                                                          |
-| :----------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Load Carriage, Rigging Biomechanics, and Transport Energetics](synthesis/load-carriage-and-pack-biomechanics.md)                          | A quantitative synthesis of human and quadrupedal load carriage energetics (LCDA model), pack frame and hip-belt pelvic force transfer, hand/shoulder awkward... |
-| [Consequence Database Hub](synthesis/consequence-database.md)                                                                              | A central hub and calibration guide for the structured, rules-independent databases of physical, cognitive, environmental, and social stress states.             |
-| [Combat Consequence Database](synthesis/consequences-combat.md)                                                                            | A structured, rules-independent database of physical injuries, tactical disruptions, and combat-related trauma.                                                  |
-| [Exploration Consequence Database](synthesis/consequences-exploration.md)                                                                  | A structured, rules-independent database of environmental hazards, travel-related hardship, and wilderness trauma.                                               |
-| [Social Consequence Database](synthesis/consequences-social.md)                                                                            | A structured, rules-independent database of social fallout, reputational damage, and psychological stress.                                                       |
-| [Crafting and Labor Consequence Database](synthesis/consequences-crafting.md)                                                              | A structured, rules-independent database of workplace accidents, industrial hazards, downtime exhaustion, and material strain.                                   |
-| [Arcane & Alchemical Consequence Database](synthesis/consequences-arcane.md)                                                               | A structured, rules-independent database of magical backdrafts, alchemical toxicity, elemental exposure, and runic failures.                                     |
-| [Logistics & Equipment Consequence Database](synthesis/consequences-logistics.md)                                                          | A structured, rules-independent database of equipment wear, transport breakdowns, supply contamination, and pack animal injuries.                                |
-| [Hardship and Exertion](synthesis/hardship-and-exertion.md)                                                                                | A synthesis of research on the functional impact of physical hardship, providing a factual basis for designing consequences related to athletics, survival, a... |
-| [Dynamics of the Duel](synthesis/dynamics-of-duel.md)                                                                                      | Synthesizes the key findings from 'The Dynamics of the Duel' report into a concise summary of actionable design principles for combat pacing.                    |
-| [Combat Spacing and Reach](synthesis/combat-spacing-and-reach.md)                                                                          | A synthesis of research on historical weapon lengths, armor, and fighting styles, providing a factual basis and reference table for modeling a combatant's ta... |
-| [Combat Timelines and Tempos](synthesis/combat-timelines-and-tempos.md)                                                                    | A consolidated synthesis of research on the timescales of combat, providing reference tables for physiological phases, performance degradation, and the durat... |
-| [Cold Water Immersion and Hypothermia Kinetics](synthesis/cold-water-immersion-and-hypothermia.md)                                         | A synthesis of cold-water immersion physiology and hypothermia kinetics, establishing the 1-10-1 principle and distinguishing acute cold shock and neuromuscu... |
-| [Subterranean Gases and Blackdamp Toxicity](synthesis/subterranean-gases-and-blackdamp-toxicity.md)                                        | A synthesis of subterranean gas behavior, mine damps, flame extinction thresholds, and hypoxic syncope timelines grounded in Haldane (1895).                     |
-| [Action Duration, the Perceptual Present, and Motor Control](synthesis/action-duration-and-perceptual-present.md)                          | An empirical cognitive neuroscience and motor control analysis of human action duration, the 2-3 second 'perceptual present', feed-forward vs.                   |
-| [Movement Interception, Kinematics, and Close-Proximity Engagement](synthesis/movement-interception-and-kinematics.md)                     | A quantitative biomechanical and kinematic investigation into movement interception, reaction latencies, turning radiuses, weapon reach chords, historical co... |
-| [Hydration, Fluid Deficit Kinetics, and Clinical Dehydration Grading](synthesis/hydration-and-fluid-deficit-kinetics.md)                   | A quantitative clinical and physiological synthesis of adult dehydration grading (% total body water deficit), fluid loss etiology, plasma and urinary osmola... |
-| [Stress-Induced Analgesia and Acute Trauma Dissociation](synthesis/stress-induced-analgesia.md)                                            | A quantitative clinical and neurobiological synthesis of stress-induced analgesia (SIA), dual opioid and non-opioid (endocannabinoid/serotonergic) pathways, ... |
-| [Load Strain, Terrain Perturbation, and Locomotor Bailout Mechanics](synthesis/load-strain-and-terrain-bailout-mechanics.md)               | A quantitative biomechanical and orthopedic synthesis of human locomotion under carried loads and uneven/loose rock terrain, establishing metabolic cost esca... |
-| [Martial Defensive Yielding and Shield Triage](synthesis/martial-defensive-yielding-and-shield-triage.md)                                  | A quantitative biomechanical, experimental archaeology, and historical martial arts synthesis of defensive yielding, establishing the 4 canonical tables of p... |
-| [Cognitive Overload, Task Shedding, and Error Breakdown Under Stress](synthesis/cognitive-overload-and-task-shedding-under-stress.md)      | A quantitative cognitive neuroscience and human factors synthesis establishing empirical boundaries for attentional narrowing, adaptive load-shedding concess... |
-| [Postural Perturbation, Loss of Equilibrium & Dynamic Recovery Mechanics](synthesis/postural-perturbation-and-balance-recovery.md)         | A quantitative biomechanics, perturbation, and neuro-motor recovery synthesis establishing the 4 canonical tables of perturbation thresholds (Hof/Carty MoS, ... |
-| [Battlefield Trauma Triage and Functional Persistence](synthesis/battlefield-trauma-triage-and-functional-persistence.md)                  | A quantitative battlefield trauma triage, clinical shock kinetics, and functional persistence synthesis establishing the 4 canonical tables of acute threat t... |
-| [Craft Process Failure, Material Strain Triage & Workshop Trauma Mechanics](synthesis/craft-process-failure-and-material-strain-triage.md) | A quantitative craft process failure, material strain triage, and workshop trauma synthesis establishing the 4 canonical tables of threat thresholds (wheel a... |
-| [Interpersonal Face-Work, Poise Breakdown & Trust Repair](synthesis/interpersonal-face-work-and-trust-repair.md)                           | A quantitative psychosocial, neuroendocrine, cognitive, and legal-historical synthesis establishing the 4 canonical tables of social-evaluative threat thresh... |
-| [Acute Panic and Command Cohesion Breakdown](synthesis/acute-panic-and-command-cohesion-breakdown.md)                                      | A quantitative C2 communication, acute panic pathophysiology, acoustic trauma, and crew coordination breakdown synthesis establishing the 4 canonical tables ... |
+#### Combat & Kinematics (`synthesis/combat/`)
+
+| Document                                                                                                                      | Summary                                                                                                                                                          |
+| :---------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Combat & Kinematics Research Overview](synthesis/combat/_overview.md)                                                        | Layer 1 domain overview summarizing human combat chronometrics, duel bioenergetics, haptic bind switching, weapon reach/lunge kinematics, and defensive yield... |
+| [Dynamics of the Duel](synthesis/combat/dynamics-of-duel.md)                                                                  | Synthesizes the key findings from 'The Dynamics of the Duel' report into a concise summary of actionable design principles for combat pacing.                    |
+| [Combat Spacing and Reach](synthesis/combat/combat-spacing-and-reach.md)                                                      | Synthesis of historical weapon lengths, armor, and fighting styles establishing a factual basis for a combatant's tactical threat bubble and reach.              |
+| [Combat Timelines and Tempos](synthesis/combat/combat-timelines-and-tempos.md)                                                | Synthesis of combat timescales covering physiological phases, performance degradation, and discrete tactical action durations.                                   |
+| [Action Duration, the Perceptual Present, and Motor Control](synthesis/combat/action-duration-and-perceptual-present.md)      | Cognitive neuroscience and motor-control synthesis of human action duration, the 2-3s perceptual present, and simultaneous action limits under stress.           |
+| [Movement Interception, Kinematics, and Close-Proximity Engagement](synthesis/combat/movement-interception-and-kinematics.md) | Biomechanical synthesis of close-proximity (1-4 m) movement interception, reaction latencies, turning radii, weapon reach chords, and counter-rush mechanics.    |
+| [Martial Defensive Yielding and Shield Triage](synthesis/combat/martial-defensive-yielding-and-shield-triage.md)              | Biomechanical and historical martial arts synthesis of defensive yielding, mitigation concessions (ward, deflection, footwork), cleavage limits, and recovery.   |
+
+#### Physiology & Survival (`synthesis/physiology-and-survival/`)
+
+| Document                                                                                                                                          | Summary                                                                                                                                                          |
+| :------------------------------------------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Physiology & Survival Research Overview](synthesis/physiology-and-survival/_overview.md)                                                         | Layer 1 domain overview summarizing hemorrhagic shock triage, stress-induced analgesia, dehydration kinetics, cold-water immersion, subterranean gas toxicity... |
+| [Hardship and Exertion](synthesis/physiology-and-survival/hardship-and-exertion.md)                                                               | Synthesis of the functional impact of physical hardship, mapping real-world physiological stressors to severity levels for athletics, survival, and exploration. |
+| [Cold Water Immersion and Hypothermia Kinetics](synthesis/physiology-and-survival/cold-water-immersion-and-hypothermia.md)                        | Synthesis of cold-water immersion physiology and hypothermia kinetics, distinguishing acute cold shock and incapacitation from slow core cooling.                |
+| [Subterranean Gases and Blackdamp Toxicity](synthesis/physiology-and-survival/subterranean-gases-and-blackdamp-toxicity.md)                       | A synthesis of subterranean gas behavior, mine damps, flame extinction thresholds, and hypoxic syncope timelines grounded in Haldane (1895).                     |
+| [Hydration, Fluid Deficit Kinetics, and Clinical Dehydration Grading](synthesis/physiology-and-survival/hydration-and-fluid-deficit-kinetics.md)  | Clinical synthesis of adult dehydration grading (% total body water deficit), osmolar thresholds, systemic degradation, and oral vs. IV rehydration kinetics.    |
+| [Stress-Induced Analgesia and Acute Trauma Dissociation](synthesis/physiology-and-survival/stress-induced-analgesia.md)                           | Neurobiological synthesis of stress-induced analgesia, opioid and endocannabinoid pathways, threshold blunting vs. wind-up invariance, and decay kinetics.       |
+| [Battlefield Trauma Triage and Functional Persistence](synthesis/physiology-and-survival/battlefield-trauma-triage-and-functional-persistence.md) | Clinical trauma triage and shock kinetics synthesis covering blood-loss thresholds, lethal triad failure, TCCC concessions, and post-stress impairment cascades. |
+
+#### Load & Locomotion (`synthesis/load-and-locomotion/`)
+
+| Document                                                                                                                                               | Summary                                                                                                                                                          |
+| :----------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Load & Locomotion Research Overview](synthesis/load-and-locomotion/_overview.md)                                                                      | Layer 1 domain overview summarizing load carriage energetics, uneven-terrain mechanics, postural stability recovery, and flagging legacy load-carriage verifi... |
+| [Load Carriage, Rigging Biomechanics, and Transport Energetics](synthesis/load-and-locomotion/load-carriage-and-pack-biomechanics.md)                  | Quantitative synthesis of human and quadrupedal load carriage energetics, pack-frame pelvic force transfer, carry awkwardness, and equid carrying thresholds.    |
+| [Load Strain, Terrain Perturbation, and Locomotor Bailout Mechanics](synthesis/load-and-locomotion/load-strain-and-terrain-bailout-mechanics.md)       | Biomechanical synthesis of loaded locomotion on uneven terrain, covering metabolic cost surges, bailout concessions, and acute injury thresholds.                |
+| [Postural Perturbation, Loss of Equilibrium & Dynamic Recovery Mechanics](synthesis/load-and-locomotion/postural-perturbation-and-balance-recovery.md) | Biomechanical synthesis of postural perturbation thresholds, compensatory stepping and clinching concessions, fall failure kinematics, and recovery curves.      |
+
+#### Cognition & Social (`synthesis/cognition-and-social/`)
+
+| Document                                                                                                                                                   | Summary                                                                                                                                                          |
+| :--------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Cognition & Social Research Overview](synthesis/cognition-and-social/_overview.md)                                                                        | Layer 1 domain overview summarizing cognitive load-shedding, sleep debt, acoustic panic/C2 breakdown, and interpersonal face-work/trust repair, and routing r... |
+| [Cognitive Overload, Task Shedding, and Error Breakdown Under Stress](synthesis/cognition-and-social/cognitive-overload-and-task-shedding-under-stress.md) | Cognitive human-factors synthesis of attentional narrowing, adaptive task-shedding concessions, error breakdown modes, vigilance decrement, and sleep debt loss. |
+| [Interpersonal Face-Work, Poise Breakdown & Trust Repair](synthesis/cognition-and-social/interpersonal-face-work-and-trust-repair.md)                      | Psychosocial, neuroendocrine, and legal-historical synthesis of face-work threats, corrective rituals, deception cognitive costs, and trust recovery kinetics.   |
+| [Acute Panic and Command Cohesion Breakdown](synthesis/cognition-and-social/acute-panic-and-command-cohesion-breakdown.md)                                 | Quantitative synthesis of C2 communication overload, acute panic, acoustic trauma thresholds, task-shedding concessions, and recovery kinetics.                  |
+
+#### Craft & Material (`synthesis/craft-and-material/`)
+
+| Document                                                                                                                                                      | Summary                                                                                                                                                          |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Craft & Material Research Overview](synthesis/craft-and-material/_overview.md)                                                                               | Layer 1 domain overview summarizing material failure limits, craft triage trade-offs, and workshop trauma timelines, and routing readers to topic syntheses i... |
+| [Craft Process Failure, Material Strain Triage & Workshop Trauma Mechanics](synthesis/craft-and-material/craft-process-failure-and-material-strain-triage.md) | Quantitative synthesis of craft material failure, workshop trauma thresholds (burns, fumes, strain), field triage concessions, and healing timelines.            |
+
+### Consequence Databases (`consequences/`)
+
+| Document                                                                             | Summary                                                                                                                                              |
+| :----------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Consequence Database Hub](consequences/consequence-database.md)                     | A central hub and calibration guide for the structured, rules-independent databases of physical, cognitive, environmental, and social stress states. |
+| [Combat Consequence Database](consequences/consequences-combat.md)                   | A structured, rules-independent database of physical injuries, tactical disruptions, and combat-related trauma.                                      |
+| [Exploration Consequence Database](consequences/consequences-exploration.md)         | A structured, rules-independent database of environmental hazards, travel-related hardship, and wilderness trauma.                                   |
+| [Social Consequence Database](consequences/consequences-social.md)                   | A structured, rules-independent database of social fallout, reputational damage, and psychological stress.                                           |
+| [Crafting and Labor Consequence Database](consequences/consequences-crafting.md)     | A structured, rules-independent database of workplace accidents, industrial hazards, downtime exhaustion, and material strain.                       |
+| [Arcane & Alchemical Consequence Database](consequences/consequences-arcane.md)      | A structured, rules-independent database of magical backdrafts, alchemical toxicity, elemental exposure, and runic failures.                         |
+| [Logistics & Equipment Consequence Database](consequences/consequences-logistics.md) | A structured, rules-independent database of equipment wear, transport breakdowns, supply contamination, and pack animal injuries.                    |
 
 ### Game Design Theory (`theory/readings/`)
 

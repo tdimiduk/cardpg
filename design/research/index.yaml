@@ -4,6 +4,74 @@
 # and research syntheses across the Two-Track model.
 
 design_process_and_research:
+  consequence_databases:
+  - path: research/consequences/consequence-database.md
+    purpose: A central hub and calibration guide for the structured, rules-independent
+      databases of physical, cognitive, environmental, and social stress states.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/consequences/consequences-combat.md
+    purpose: A structured, rules-independent database of physical injuries, tactical
+      disruptions, and combat-related trauma.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/consequences/consequences-exploration.md
+    purpose: A structured, rules-independent database of environmental hazards, travel-related
+      hardship, and wilderness trauma.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:hardship
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/consequences/consequences-social.md
+    purpose: A structured, rules-independent database of social fallout, reputational
+      damage, and psychological stress.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:social
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/consequences/consequences-crafting.md
+    purpose: A structured, rules-independent database of workplace accidents, industrial
+      hazards, downtime exhaustion, and material strain.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:downtime
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/consequences/consequences-arcane.md
+    purpose: A structured, rules-independent database of magical backdrafts, alchemical
+      toxicity, elemental exposure, and runic failures.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:magic
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/consequences/consequences-logistics.md
+    purpose: A structured, rules-independent database of equipment wear, transport
+      breakdowns, supply contamination, and pack animal injuries.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:consequences
+    - core-concept:verisimilitude
   design_theory_and_readings:
   - path: research/theory/readings/exploration-is-logistics.md
     purpose: Analysis of OSR resource management and its application to CardPG's card
@@ -64,6 +132,17 @@ design_process_and_research:
     - audience:designer-facing
     - core-concept:ludology
     - core-concept:design-theory
+  open_research_threads:
+  - path: research/open-threads/armor-penetration-and-ergonomics.md
+    purpose: Open empirical gaps and Stanford Library reading checklist for Alan Williams
+      (2003) The Knight and the Blast Furnace, tracking vaulted armor/metallurgy sources
+      and remaining gaps after retiring legacy armor.md and armor_effectiveness/report.md.
+    tags:
+    - doc-type:meta
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:armor
+    - core-concept:verisimilitude
   orientation:
   - path: research/README.md
     purpose: Orientation and context for the empirical research directory and Two-Track
@@ -72,10 +151,9 @@ design_process_and_research:
     - doc-type:meta
     - audience:designer-facing
   research_synthesis:
-  - path: research/synthesis/load-carriage-and-pack-biomechanics.md
-    purpose: A quantitative synthesis of human and quadrupedal load carriage energetics
-      (LCDA model), pack frame and hip-belt pelvic force transfer, hand/shoulder awkwardness
-      lever arms, Roman sarcina/furca mechanics, and equid/donkey carrying thresholds.
+  - path: research/synthesis/load-and-locomotion/load-carriage-and-pack-biomechanics.md
+    purpose: Quantitative synthesis of human and quadrupedal load carriage energetics,
+      pack-frame pelvic force transfer, carry awkwardness, and equid carrying thresholds.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
@@ -84,77 +162,9 @@ design_process_and_research:
     - core-concept:fatigue
     - core-concept:hardship
     - core-concept:verisimilitude
-  - path: research/synthesis/consequence-database.md
-    purpose: A central hub and calibration guide for the structured, rules-independent
-      databases of physical, cognitive, environmental, and social stress states.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - core-concept:harm
-    - core-concept:injury
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/consequences-combat.md
-    purpose: A structured, rules-independent database of physical injuries, tactical
-      disruptions, and combat-related trauma.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:combat
-    - core-concept:harm
-    - core-concept:injury
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/consequences-exploration.md
-    purpose: A structured, rules-independent database of environmental hazards, travel-related
-      hardship, and wilderness trauma.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:exploration
-    - core-concept:hardship
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/consequences-social.md
-    purpose: A structured, rules-independent database of social fallout, reputational
-      damage, and psychological stress.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:social
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/consequences-crafting.md
-    purpose: A structured, rules-independent database of workplace accidents, industrial
-      hazards, downtime exhaustion, and material strain.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:downtime
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/consequences-arcane.md
-    purpose: A structured, rules-independent database of magical backdrafts, alchemical
-      toxicity, elemental exposure, and runic failures.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:magic
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/consequences-logistics.md
-    purpose: A structured, rules-independent database of equipment wear, transport
-      breakdowns, supply contamination, and pack animal injuries.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:exploration
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/hardship-and-exertion.md
-    purpose: A synthesis of research on the functional impact of physical hardship,
-      providing a factual basis for designing consequences related to athletics, survival,
-      and exploration. It maps real-world conditions to the game's severity levels.
+  - path: research/synthesis/physiology-and-survival/hardship-and-exertion.md
+    purpose: Synthesis of the functional impact of physical hardship, mapping real-world
+      physiological stressors to severity levels for athletics, survival, and exploration.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
@@ -163,7 +173,7 @@ design_process_and_research:
     - core-concept:attrition
     - core-concept:consequences
     - core-concept:verisimilitude
-  - path: research/synthesis/dynamics-of-duel.md
+  - path: research/synthesis/combat/dynamics-of-duel.md
     purpose: Synthesizes the key findings from 'The Dynamics of the Duel' report into
       a concise summary of actionable design principles for combat pacing.
     tags:
@@ -174,10 +184,9 @@ design_process_and_research:
     - core-concept:tempo
     - core-concept:fatigue
     - core-concept:verisimilitude
-  - path: research/synthesis/combat-spacing-and-reach.md
-    purpose: A synthesis of research on historical weapon lengths, armor, and fighting
-      styles, providing a factual basis and reference table for modeling a combatant's
-      tactical 'threat bubble' or area of control.
+  - path: research/synthesis/combat/combat-spacing-and-reach.md
+    purpose: Synthesis of historical weapon lengths, armor, and fighting styles establishing
+      a factual basis for a combatant's tactical threat bubble and reach.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
@@ -187,10 +196,9 @@ design_process_and_research:
     - core-concept:movement
     - core-concept:tempo
     - core-concept:verisimilitude
-  - path: research/synthesis/combat-timelines-and-tempos.md
-    purpose: A consolidated synthesis of research on the timescales of combat, providing
-      reference tables for physiological phases, performance degradation, and the
-      duration of discrete tactical actions (e.g., firing a bow, standing from prone).
+  - path: research/synthesis/combat/combat-timelines-and-tempos.md
+    purpose: Synthesis of combat timescales covering physiological phases, performance
+      degradation, and discrete tactical action durations.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
@@ -199,10 +207,9 @@ design_process_and_research:
     - core-concept:tempo
     - core-concept:action-resolution
     - core-concept:verisimilitude
-  - path: research/synthesis/cold-water-immersion-and-hypothermia.md
-    purpose: A synthesis of cold-water immersion physiology and hypothermia kinetics,
-      establishing the 1-10-1 principle and distinguishing acute cold shock and neuromuscular
-      incapacitation from slow systemic core cooling.
+  - path: research/synthesis/physiology-and-survival/cold-water-immersion-and-hypothermia.md
+    purpose: Synthesis of cold-water immersion physiology and hypothermia kinetics,
+      distinguishing acute cold shock and incapacitation from slow core cooling.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
@@ -210,7 +217,7 @@ design_process_and_research:
     - core-concept:hardship
     - core-concept:consequences
     - core-concept:verisimilitude
-  - path: research/synthesis/subterranean-gases-and-blackdamp-toxicity.md
+  - path: research/synthesis/physiology-and-survival/subterranean-gases-and-blackdamp-toxicity.md
     purpose: A synthesis of subterranean gas behavior, mine damps, flame extinction
       thresholds, and hypoxic syncope timelines grounded in Haldane (1895).
     tags:
@@ -220,10 +227,9 @@ design_process_and_research:
     - core-concept:hardship
     - core-concept:consequences
     - core-concept:verisimilitude
-  - path: research/synthesis/action-duration-and-perceptual-present.md
-    purpose: An empirical cognitive neuroscience and motor control analysis of human
-      action duration, the 2-3 second 'perceptual present', feed-forward vs. feedback
-      motor programs, and simultaneous action limits under acute combat stress.
+  - path: research/synthesis/combat/action-duration-and-perceptual-present.md
+    purpose: Cognitive neuroscience and motor-control synthesis of human action duration,
+      the 2-3s perceptual present, and simultaneous action limits under stress.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
@@ -232,10 +238,9 @@ design_process_and_research:
     - core-concept:tempo
     - core-concept:perception
     - core-concept:verisimilitude
-  - path: research/synthesis/movement-interception-and-kinematics.md
-    purpose: A quantitative biomechanical and kinematic investigation into movement
-      interception, reaction latencies, turning radiuses, weapon reach chords, historical
-      counter-rush techniques, and collision mechanics within close proximity (1-4m).
+  - path: research/synthesis/combat/movement-interception-and-kinematics.md
+    purpose: Biomechanical synthesis of close-proximity (1-4 m) movement interception,
+      reaction latencies, turning radii, weapon reach chords, and counter-rush mechanics.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
@@ -245,11 +250,9 @@ design_process_and_research:
     - core-concept:spacing
     - core-concept:tempo
     - core-concept:verisimilitude
-  - path: research/synthesis/hydration-and-fluid-deficit-kinetics.md
-    purpose: A quantitative clinical and physiological synthesis of adult dehydration
-      grading (% total body water deficit), fluid loss etiology, plasma and urinary
-      osmolar thresholds, multi-system functional degradation curves, and oral vs
-      IV rehydration kinetics grounded in StatPearls (Singh & Tripathi 2023).
+  - path: research/synthesis/physiology-and-survival/hydration-and-fluid-deficit-kinetics.md
+    purpose: Clinical synthesis of adult dehydration grading (% total body water deficit),
+      osmolar thresholds, systemic degradation, and oral vs. IV rehydration kinetics.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
@@ -258,11 +261,9 @@ design_process_and_research:
     - core-concept:attrition
     - core-concept:consequences
     - core-concept:verisimilitude
-  - path: research/synthesis/stress-induced-analgesia.md
-    purpose: A quantitative clinical and neurobiological synthesis of stress-induced
-      analgesia (SIA), dual opioid and non-opioid (endocannabinoid/serotonergic) pathways,
-      static threshold blunting vs. wind-up slope invariance, temporal decay kinetics,
-      and the 'walking wounded' tissue dissociation.
+  - path: research/synthesis/physiology-and-survival/stress-induced-analgesia.md
+    purpose: Neurobiological synthesis of stress-induced analgesia, opioid and endocannabinoid
+      pathways, threshold blunting vs. wind-up invariance, and decay kinetics.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
@@ -272,12 +273,9 @@ design_process_and_research:
     - core-concept:consequences
     - core-concept:fatigue
     - core-concept:verisimilitude
-  - path: research/synthesis/load-strain-and-terrain-bailout-mechanics.md
-    purpose: A quantitative biomechanical and orthopedic synthesis of human locomotion
-      under carried loads and uneven/loose rock terrain, establishing metabolic cost
-      escalation (+28%), joint work/power surges (knee +28%, hip +62%), lateral stability
-      margins, voluntary unburdening/bailout concessions, and the acute failure thresholds
-      of lumbar shear, ankle sprains, and tibial fatigue fractures.
+  - path: research/synthesis/load-and-locomotion/load-strain-and-terrain-bailout-mechanics.md
+    purpose: Biomechanical synthesis of loaded locomotion on uneven terrain, covering
+      metabolic cost surges, bailout concessions, and acute injury thresholds.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
@@ -289,14 +287,9 @@ design_process_and_research:
     - core-concept:consequences
     - core-concept:injury
     - core-concept:verisimilitude
-  - path: research/synthesis/martial-defensive-yielding-and-shield-triage.md
-    purpose: A quantitative biomechanical, experimental archaeology, and historical
-      martial arts synthesis of defensive yielding, establishing the 4 canonical tables
-      of perturbation thresholds, voluntary mitigation concessions (boss deflection,
-      traverse footwork, gardant ward, half-sword), unmitigated cleavage/trauma failure
-      modes, and vulnerability cascade recovery kinetics grounded in Warming (2016),
-      Cavagna (2011), Wylde (2023), Hanson (2009), Askew (2012), Silver (1599), and
-      Fiore (1409).
+  - path: research/synthesis/combat/martial-defensive-yielding-and-shield-triage.md
+    purpose: Biomechanical and historical martial arts synthesis of defensive yielding,
+      mitigation concessions (ward, deflection, footwork), cleavage limits, and recovery.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
@@ -310,14 +303,10 @@ design_process_and_research:
     - core-concept:injury
     - core-concept:consequences
     - core-concept:verisimilitude
-  - path: research/synthesis/cognitive-overload-and-task-shedding-under-stress.md
-    purpose: A quantitative cognitive neuroscience and human factors synthesis establishing
-      empirical boundaries for attentional narrowing, adaptive load-shedding concessions
-      (Sperandio variable reduction, Raby & Wickens hierarchical task triage, Breton
-      RPD satisficing), involuntary breakdown modes (Easterbrook cue constriction,
-      HFACS slips/mistakes/perceptual illusions), vigilance decrement kinetics (20-30 min
-      onset, d' sensitivity vs criterion drift), and sleep debt degradation (25% throughput
-      loss per 24h wakefulness, chronic restriction accumulating to acute deprivation).
+  - path: research/synthesis/cognition-and-social/cognitive-overload-and-task-shedding-under-stress.md
+    purpose: Cognitive human-factors synthesis of attentional narrowing, adaptive
+      task-shedding concessions, error breakdown modes, vigilance decrement, and sleep
+      debt loss.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
@@ -327,14 +316,9 @@ design_process_and_research:
     - core-concept:hardship
     - core-concept:consequences
     - core-concept:verisimilitude
-  - path: research/synthesis/postural-perturbation-and-balance-recovery.md
-    purpose: A quantitative biomechanics, perturbation, and neuro-motor recovery synthesis
-      establishing the 4 canonical tables of perturbation thresholds (Hof/Carty MoS,
-      platform translations, lean angles, 50 ms spinal reflex horizon), voluntary mitigation
-      concessions (compensatory stepping, BoS displacement, pre-liftoff impulse braking,
-      tactical clinching), unmitigated fall failure kinematics (overload fall arrest, late braking
-      impulse, slip synergy delays), and vulnerability cascades (fatigue reaction time lag,
-      acute BESS balance spikes, multi-planar dual-task sway, 3-10 day recovery curves).
+  - path: research/synthesis/load-and-locomotion/postural-perturbation-and-balance-recovery.md
+    purpose: Biomechanical synthesis of postural perturbation thresholds, compensatory
+      stepping and clinching concessions, fall failure kinematics, and recovery curves.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
@@ -347,28 +331,10 @@ design_process_and_research:
     - core-concept:injury
     - core-concept:consequences
     - core-concept:verisimilitude
-  - path: research/synthesis/battlefield-trauma-triage-and-functional-persistence.md
-    purpose: A quantitative battlefield trauma triage, clinical shock kinetics, and functional persistence
-      synthesis establishing the 4 canonical tables of acute threat thresholds (total circulating blood volume
-      baseline 5,000 mL, 1-2 L concealed thigh hematoma capacity, ATLS Classes 1-4 volume loss thresholds <15% to >40%,
-      early tachycardia sign, 110 mmHg hypertensive functional shock floor, 9%/5%/1% preventable combat mortality
-      distribution, 25-56% baseline acute traumatic coagulopathy, core temperature <34 C hypothermic failure, and lethal
-      triad synergism), voluntary tactical triage concessions (fire superiority over immediate medical care, CUF
-      restriction to tourniquet and airway recovery position, pre-shock tourniquet survival window, MARCHE circulation
-      tourniquet conversion, 90 mmHg permissive hypotensive fluid restriction, 1:1:1 hemostatic resuscitation ratio,
-      3-8 hour tranexamic acid window, surgical cricothyrotomy preference, elimination of 5-min/2-provider spinal
-      immobilization overhead, and shift from exothermic granular hemostatics to impregnated gauze), unmitigated
-      functional impairment modes (static pain threshold intercept blunting b = -3.43 vs. central spinal wind-up slope
-      invariance b = 0.12, 500 g tissue crush safety cut-off, walking wounded compound fracture hazard, 85% knee anterior
-      static restraint destruction, 2x hamstring reflex latency doubling producing knee giving-way collapse, 70% cortical
-      P27 somatosensory loss, dissociation of mechanical laxity from functional stability, cervical sigmoid S-curve
-      kinematic distortion exceeding spinal limits, and zygapophysial facet shearing strain), and post-stress vulnerability
-      cascades (40-50 min analgesic maintenance/decay window, CB1 receptor exhaustion rebound hyperalgesia at 30-50 min,
-      acute neck pain transition to delayed paraspinal/trapezius/suboccipital spasm, days to several weeks uncomplicated sprain
-      healing, 6-12 week prognostic disability benchmark, 25% chronic WAD and 50% persistent facet-mediated pain at 1 year,
-      10% thigh muscle cross-sectional atrophy, 2-year persistent bilateral joint position errors, 70-80% recurrent sprain
-      failure rate, up to 75% standard needle thoracostomy failure, lateral catheter adduction occlusion, and cut-down
-      airway right mainstem bronchial migration).
+  - path: research/synthesis/physiology-and-survival/battlefield-trauma-triage-and-functional-persistence.md
+    purpose: Clinical trauma triage and shock kinetics synthesis covering blood-loss
+      thresholds, lethal triad failure, TCCC concessions, and post-stress impairment
+      cascades.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
@@ -381,21 +347,9 @@ design_process_and_research:
     - core-concept:injury
     - core-concept:consequences
     - core-concept:verisimilitude
-  - path: research/synthesis/craft-process-failure-and-material-strain-triage.md
-    purpose: A quantitative craft process failure, material strain triage, and workshop trauma
-      synthesis establishing the 4 canonical tables of threat thresholds (wheel and axle dynamic
-      loads, cordage breaking strain formulas, leather punch stress concentration, ergonomic force/repetition
-      synergy, integument shear strain limits, Jackson's burn zones, metal fume inhalation limits, arc UV
-      irradiance, digit ischemia ceilings), voluntary craft and field triage concessions (tip-cart
-      taper, trailing roller-scotch, ford soaking, conical felloe bevelling, axle foreway, hot tarring
-      tensile sacrifice, oval punches, stitch grooving, interfacial slippage offloading, burn water
-      cooling, barrier dressings, fluid resuscitation, digital bone shortening, traction neurectomy),
-      unmitigated breakdown modes (conical wheel inversion, frost axle cleavage, rope core rupture,
-      synergistic PR 17.0 tenosynovitis, stratum spinosum blister cleavage, 50% elevated secondary injury,
-      deep burn tissue necrosis, metal fume fever cytokine peak, thumb loss functional deficit), and
-      material repair vs. tissue remodeling timelines (tyre cutting and shutting, 50-year oak spoke
-      durability, cordage tar curing, burn re-epithelialization curves, Monday fever tachyphylaxis,
-      photokeratitis latency/recovery, digit replantation immobilization, 2-3 month return to work).
+  - path: research/synthesis/craft-and-material/craft-process-failure-and-material-strain-triage.md
+    purpose: Quantitative synthesis of craft material failure, workshop trauma thresholds
+      (burns, fumes, strain), field triage concessions, and healing timelines.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
@@ -407,22 +361,9 @@ design_process_and_research:
     - core-concept:injury
     - core-concept:consequences
     - core-concept:verisimilitude
-  - path: research/synthesis/interpersonal-face-work-and-trust-repair.md
-    purpose: A quantitative psychosocial, neuroendocrine, cognitive, and legal-historical synthesis
-      establishing the 4 canonical tables of social-evaluative threat thresholds (TSST evaluative scrutiny,
-      uncontrollability, dACC/anterior insula neural alarm activation, prepotent truth dominance, 148-222 ms
-      baseline deception latency delay, 4.4-4.8% error inflation, exchange defection shock), voluntary mitigation
-      concessions (avoidance practices, studied nonobservance, 4-phase corrective ritual interchanges, unilateral
-      binding promise acceleration, social support buffering, ecclesiastical sanctuary, abjuration of the realm
-      voluntary exile and asset forfeiture), unmitigated breakdown modes (wrong face, out of face, shamefacedness
-      poise collapse, 2- to 3-fold cortisol elevation at 20-30 min, executive working memory disruption, mandatory
-      task failure resets, +239 ms deception switch-cost latency surge, +5.27% error rate spike, social/physical
-      pain cross-sensitization, 40-day sanctuary expiration, judicial decree of outlawry caput gerat lupinum, total
-      protection stripping Friedlosigkeit), and trust recovery kinetics vs. chronic allostasis (long-term deception
-      penalty, irreversible trust ceiling deficit, promise discounting, dyadic welfare destruction, deception
-      rehearsal cognitive mimicry at +24 ms latency, item-specificity generalization boundary, hippocampal and mPFC
-      dendritic shrinkage, basolateral amygdalar hypertrophy, cognitive inflexibility, reversibility vs. circuit locking,
-      aerobic exercise and behavioral therapy volumetric remodeling).
+  - path: research/synthesis/cognition-and-social/interpersonal-face-work-and-trust-repair.md
+    purpose: Psychosocial, neuroendocrine, and legal-historical synthesis of face-work
+      threats, corrective rituals, deception cognitive costs, and trust recovery kinetics.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
@@ -434,25 +375,9 @@ design_process_and_research:
     - core-concept:injury
     - core-concept:consequences
     - core-concept:verisimilitude
-  - path: research/synthesis/acute-panic-and-command-cohesion-breakdown.md
-    purpose: A quantitative C2 communication, acute panic pathophysiology, acoustic trauma,
-      and crew coordination breakdown synthesis establishing the 4 canonical tables of threat
-      thresholds (140 dBA / 140 dB SPL impulse ceiling, mechanical cochlear shearing, speech
-      and alarm masking >25 dB HTL, tachycardia and somatic symptom triad, time-stress ratio
-      T_available / T_required < 1.0, group-level Easterbrook narrowing to individual self-focus,
-      and flight crew heart rate spikes/decision latencies), voluntary command concessions
-      (explicit-to-implicit coordination shift reducing overhead, lateral peer communication
-      buffering +39.8%, hierarchical 3-tier task shedding dropping 'can do' then 'should do'
-      tasks, Sperandio ATC variable reduction, and C2 stopping criteria tripping iteration
-      usefulness or stage time limits), unmitigated breakdown modes (stress-induced verbal throughput
-      surge +32.4% crowding channels, explicit request spikes +47.7%, Anticipation Ratio collapse
-      from 2.09 down to 1.45, subordinate interrogative burden from leader transfer/acknowledgment
-      deficits, upward panic funneling +58%, commander's intent propagation distortion, amygdala
-      autonomic fear storm, 4000 Hz notch acoustic trauma, phantom tinnitus limbic coupling,
-      and hyperacusis intolerance), and recovery kinetics (acute panic peak within minutes, 1-2 hour
-      post-panic exhaustion, 6-month natural course, TTS 1:1 exposure-to-recovery duration equivalence,
-      12-hour obligatory quiet recovery window, continuous 75-80 dBA asymptotic prevention floor,
-      tinnitus residual inhibition prognosis, and C2 bi-directional feedback loop resynchronization).
+  - path: research/synthesis/cognition-and-social/acute-panic-and-command-cohesion-breakdown.md
+    purpose: Quantitative synthesis of C2 communication overload, acute panic, acoustic
+      trauma thresholds, task-shedding concessions, and recovery kinetics.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
@@ -466,14 +391,74 @@ design_process_and_research:
     - core-concept:injury
     - core-concept:consequences
     - core-concept:verisimilitude
-  open_research_threads:
-  - path: research/open-threads/armor-penetration-and-ergonomics.md
-    purpose: Open empirical gaps and Stanford Library reading checklist for Alan Williams
-      (2003) The Knight and the Blast Furnace, tracking vaulted armor/metallurgy sources
-      and remaining gaps after retiring legacy armor.md and armor_effectiveness/report.md.
+  - path: research/synthesis/cognition-and-social/_overview.md
+    purpose: Layer 1 domain overview summarizing cognitive load-shedding, sleep debt,
+      acoustic panic/C2 breakdown, and interpersonal face-work/trust repair, and routing
+      readers to topic syntheses in synthesis/cognition-and-social/.
     tags:
-    - doc-type:meta
+    - doc-type:research-overview
     - audience:designer-facing
     - pillar:combat
-    - core-concept:armor
+    - pillar:exploration
+    - pillar:social
+    - core-concept:fatigue
+    - core-concept:pacing
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/combat/_overview.md
+    purpose: Layer 1 domain overview summarizing human combat chronometrics, duel
+      bioenergetics, haptic bind switching, weapon reach/lunge kinematics, and defensive
+      yielding/shield triage, and routing readers to topic syntheses in synthesis/combat/.
+    tags:
+    - doc-type:research-overview
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:reach
+    - core-concept:spacing
+    - core-concept:movement
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/craft-and-material/_overview.md
+    purpose: Layer 1 domain overview summarizing material failure limits, craft triage
+      trade-offs, and workshop trauma timelines, and routing readers to topic syntheses
+      in synthesis/craft-and-material/.
+    tags:
+    - doc-type:research-overview
+    - audience:designer-facing
+    - pillar:crafting
+    - pillar:downtime
+    - core-concept:equipment
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/load-and-locomotion/_overview.md
+    purpose: Layer 1 domain overview summarizing load carriage energetics, uneven-terrain
+      mechanics, postural stability recovery, and flagging legacy load-carriage verification
+      status in synthesis/load-and-locomotion/.
+    tags:
+    - doc-type:research-overview
+    - audience:designer-facing
+    - pillar:exploration
+    - pillar:combat
+    - core-concept:encumbrance
+    - core-concept:movement
+    - core-concept:fatigue
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/physiology-and-survival/_overview.md
+    purpose: Layer 1 domain overview summarizing hemorrhagic shock triage, stress-induced
+      analgesia, dehydration kinetics, cold-water immersion, subterranean gas toxicity,
+      and flagging legacy hardship-and-exertion verification status in synthesis/physiology-and-survival/.
+    tags:
+    - doc-type:research-overview
+    - audience:designer-facing
+    - pillar:combat
+    - pillar:exploration
+    - core-concept:hardship
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:attrition
+    - core-concept:consequences
     - core-concept:verisimilitude

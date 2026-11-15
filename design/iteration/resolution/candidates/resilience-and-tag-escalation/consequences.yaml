@@ -1,7 +1,7 @@
 # caRdPG Consequence Card Database (Exploration & Prototype)
 # Structured under the Severity Scale (Severity 1–4) and Tag Vulnerability Exploitation Engine.
 # Calibrated against General Action Difficulty (design/rules/gamemaster-guide.md)
-# and clinical/biomechanical research (design/research/synthesis/consequence-database.md).
+# and clinical/biomechanical research (design/research/consequences/consequence-database.md).
 #
 # Design Standards Enforced:
 #   1. Continual Passives: No one-shot "the next..." phrasing. All effects are continual states until cleared.

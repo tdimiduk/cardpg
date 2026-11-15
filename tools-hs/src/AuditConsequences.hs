@@ -55,7 +55,7 @@ data LintError = LintError
 main :: IO ()
 main = do
   let indexYamlPath = "design/research/index.yaml"
-      hubPath = "design/research/synthesis/consequence-database.md"
+      hubPath = "design/research/consequences/consequence-database.md"
 
   -- 1. Discover consequence files
   indexExists <- doesFileExist indexYamlPath
@@ -135,8 +135,9 @@ extractConsequencePaths = parseEither parseIndex
   where
     parseIndex = withObject "root" $ \obj -> do
       dp <- obj .: "design_process_and_research"
-      rs <- dp .: "research_synthesis"
-      (items :: [IndexItem]) <- mapM parseJSON rs
+      cd <- dp .:? "consequence_databases" .!= []
+      rs <- dp .:? "research_synthesis" .!= []
+      (items :: [IndexItem]) <- mapM parseJSON (cd ++ rs)
       let paths = [p | item <- items, Just p <- [item.path], isConsequencesFile p]
       return paths
 

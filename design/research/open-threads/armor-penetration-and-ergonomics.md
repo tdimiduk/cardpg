@@ -9,7 +9,7 @@ epistemic_status:
   vetting_notes: "Open research thread and physical library reading checklist created prior to retiring legacy armor.md and armor_effectiveness/report.md."
 related_files:
   - "design/research/verisimilitude-sources.yaml"
-  - "design/research/synthesis/load-carriage-and-pack-biomechanics.md"
+  - "design/research/synthesis/load-and-locomotion/load-carriage-and-pack-biomechanics.md"
 ---
 
 # Open Research Thread: Armor Penetration, Metallurgy & Ergonomics
@@ -29,11 +29,11 @@ This note tracks the open empirical gaps left by retiring the legacy unvaulted `
 
 ### Armor Ergonomics & Metabolic Cost
 
-- [`askew-2012-armour-locomotor-performance`](../sources/verisimilitude/askew-2012-armour-locomotor-performance/extracted.md) — Askew, Formenti & Minetti (2012), `PMC3248716` (`Proc. R. Soc. B`), treadmill respirometry of 15th-c. steel plate harness (`35 ± 5 kg`): `2.1–2.3x` net walking cost (`C_met`), `1.9x` running cost, `+63%` lower-limb swing work, and thoracic breathing restriction (already cited in [`combat-timelines-and-tempos.md`](../synthesis/combat-timelines-and-tempos.md) and [`martial-defensive-yielding-and-shield-triage.md`](../synthesis/martial-defensive-yielding-and-shield-triage.md); note that the `~1.6x` maille+gambeson figure used in [`carrying-capacity-benchmarks.md`](../../iteration/carrying-capacity-benchmarks.md) was an unvalidated heuristic extrapolation from `ricciardi-2008`, not a measurement in Askew 2012).
+- [`askew-2012-armour-locomotor-performance`](../sources/verisimilitude/askew-2012-armour-locomotor-performance/extracted.md) — Askew, Formenti & Minetti (2012), `PMC3248716` (`Proc. R. Soc. B`), treadmill respirometry of 15th-c. steel plate harness (`35 ± 5 kg`): `2.1–2.3x` net walking cost (`C_met`), `1.9x` running cost, `+63%` lower-limb swing work, and thoracic breathing restriction (already cited in [`combat-timelines-and-tempos.md`](../synthesis/combat/combat-timelines-and-tempos.md) and [`martial-defensive-yielding-and-shield-triage.md`](../synthesis/combat/martial-defensive-yielding-and-shield-triage.md); note that the `~1.6x` maille+gambeson figure used in [`carrying-capacity-benchmarks.md`](../../iteration/carrying-capacity-benchmarks.md) was an unvalidated heuristic extrapolation from `ricciardi-2008`, not a measurement in Askew 2012).
 - [`jaquet-2016-armour-locomotion-energy`](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.md) — Jaquet et al. (2016), bespoke/tailored 15th-c. plate harness locomotion energy (`+66%` / `~1.7x` baseline) and joint ROM.
 - [`ricciardi-2008-body-armor-metabolic-demands`](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt) — Ricciardi, Deuster & Talbot (2008), torso-only body armor metabolic demands and strength-endurance decrements.
 - [`browning-2007-distal-limb-loading-cost`](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md) — Browning et al. (2007), thigh/shank/foot distal limb loading metabolic penalties.
-- [`us-army-2008-body-armor-effects-ada504354`](../sources/verisimilitude/us-army-2008-body-armor-effects-ada504354/extracted.txt) — Hasselquist et al. (2008), limb vs. torso armor cost (partially synthesized in [`load-carriage-and-pack-biomechanics.md`](../synthesis/load-carriage-and-pack-biomechanics.md)).
+- [`us-army-2008-body-armor-effects-ada504354`](../sources/verisimilitude/us-army-2008-body-armor-effects-ada504354/extracted.txt) — Hasselquist et al. (2008), limb vs. torso armor cost (partially synthesized in [`load-carriage-and-pack-biomechanics.md`](../synthesis/load-and-locomotion/load-carriage-and-pack-biomechanics.md)).
 
 ---
 
