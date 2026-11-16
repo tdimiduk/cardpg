@@ -15,7 +15,7 @@ Consequence cards are the mechanical engine of caRdPG's **"Default to Success at
 3. **All Cards Have All Colors**: Every card has printed {Red}, {Yellow}, and {Blue} values. Never write "a card with {Blue} stats". Qualify either by **Declared Action Color** (e.g., _"All {Blue} actions..."_) or by **Value Threshold** (e.g., _"Whenever you draw a card whose printed {Blue} value is 3 or greater..."_).
 4. **Continual Passives, Not One-Shot Triggers**: Consequences represent persistent conditions on the table. Never write "The next attack..." or "The next round...". Write continual states that apply until the card is actively cleared or mitigated.
 5. **No Redundant Turn Wording**: A character takes **1 action per round** in Crisis Time. Never write _"and take no other action this round"_. Declaring an `action:` is already their action for that round.
-6. **Favor Natural Table Verbs Over Invented Container Nouns:** Describe card drawing, presentation, and selection with everyday table verbs (_"draw cards"_, _"choose cards equal to Resilience to present"_) rather than inventing capitalized container nouns (_"Consequence Pool"_, _"Spread"_, _"Slate"_).
+6. **Favor Natural Table Verbs Over Invented Container Nouns:** Describe card drawing, presentation, and selection with everyday table verbs (_"draw cards"_, _"choose 2 cards to offer"_) rather than inventing capitalized container nouns (_"Consequence Pool"_, _"Spread"_, _"Slate"_).
 
 ---
 
@@ -204,7 +204,7 @@ Every consequence card includes an integer `priority:` rating (**1 to 5**). This
    Automated curation scripts can execute deterministic, high-quality "I Cut" curation:
    - _Step 1 (Vulnerability Exploitation)_: Check drawn cards against active conditions (lowest severity first, so newly drawn higher-severity cards can chain into higher-severity conditions). For each matching condition, place a matching unplaced card (Severity $K \le S$) on the condition and draw 1 additional card from Severity $K+1$.
    - _Step 2 (Return Placed Cards & Curation)_: Return all placed cards to the drawn set, and sort all cards by `severity` descending, then `priority` descending.
-   - _Step 3_: Present cards equal to the defender's Resilience to the defender.
+   - _Step 3_: Offer 2 cards to the defender (unless modified by a card rule, such as 1 for Minions).
 
 ### 6.2. The Tapering Funnel Guidelines by Severity
 

@@ -25,9 +25,8 @@ When an attack lands and generates Impact, the 4-step Action Resolution integrat
 ```mermaid
 flowchart TD
     A["Attack Lands & Generates Impact (I)"] --> B["Identify Attack Damage Tags (e.g. Cut, Blunt)"]
-    B --> C["Step 2: Draw Candidates across Active Sub-Stacks & Check Active Conditions (Vulnerable:)"]
-    C --> D["Step 3: Combine Drawn Cards if Multiple Attackers Coordinate"]
-    D --> E["Step 3/4: Curate Resilience Cards ('I Cut') -> Defender Chooses 1 ('You Choose')"]
+    B --> C["Step 2: Draw Candidates across Active Sub-Stacks (Resilience per Severity) & Check Active Conditions (Vulnerable:)"]
+    C --> D["Step 3/4: If >= 2 Cards Drawn, Curate 2 Cards ('I Cut') -> Defender Chooses 1 ('You Choose')"]
 ```
 
 ---
@@ -68,17 +67,9 @@ The Tag Vulnerability Web connects all consequence decks together through standa
   3. The attacker places the Severity 1 **Chest Graze** onto the active Severity 2 **Cracked Ribs** (matching `[torso]`) and draws **+1 candidate from the Severity 2 Piercing sub-stack** (`Punctured Intercostal`).
   4. _Ludonarrative Result:_ Blunt trauma structurally weakened the torso; subsequent piercing thrusts effortlessly penetrate deeper.
 
-### Step 3: Combining Drawn Cards Across Attackers
+### Step 3 & Step 4: Curate ("I Cut") and Suffer ("You Choose")
 
-When multiple attackers targeting the same defender choose to combine drawn cards:
-
-- Each attacker draws their candidates from their own weapon's active damage deck(s).
-- The drawn cards are physically combined together.
-- _Result:_ A defender facing a goblin with a short sword (`[Cut]`) and a goblin with a club (`[Blunt]`) will see a curated set of cards containing both cutting lacerations and blunt contusions.
-
-### Step 4: Curate ("I Cut") and Suffer ("You Choose")
-
-The attacker returns placed candidates to the drawn cards, selects exactly cards equal to the defender's Resilience to present, and the defender chooses and suffers exactly 1 consequence.
+If at least **2 cards** were drawn, the attacker returns placed candidates to the drawn cards, selects **2 cards** (unless modified by a card rule, such as 1 for Minions) to offer, and the defender chooses and suffers **1 consequence**.
 
 ---
 
@@ -100,10 +91,9 @@ Leg Sweep:
 
 ### How Guaranteed Candidates Resolve at the Table:
 
-1. If the attack fails to achieve Severity 2 (e.g., $I < 2 \times \text{Resilience}$, only generating Severity 1 candidates), the defender resisted the takedown, suffering only minor Severity 1 footing slips or balance strains.
-2. If the attack achieves Severity 2 ($I \ge 2 \times \text{Resilience}$), the attacker automatically places **Knocked Prone** into the drawn candidate cards rather than drawing a random Severity 2 card.
-3. The attacker curates **Knocked Prone** into the cards presented to the defender.
-4. _Result:_ The signature tactical maneuver lands reliably whenever defense is broken, while fully respecting the core resolution engine and armor soak.
+1. If the attack fails to reach Severity 2 ($I \le \text{Resilience}$ without promotions, only generating Severity 1 candidates), the defender resisted the takedown, suffering only minor Severity 1 footing slips or balance strains.
+2. If the attack generates two Severity 2 candidates (e.g., $I \ge \text{Resilience} + 2$, or via `Vulnerable:` promotions), the attacker places **Knocked Prone** into one of the Severity 2 slots and offers both Severity 2 candidates to the defender.
+3. _Result:_ The signature tactical maneuver lands reliably whenever defense is broken, while fully respecting the core resolution engine and armor soak.
 
 ---
 
@@ -114,7 +104,7 @@ Leg Sweep:
 In playtests and systemic evaluations, the consequence engine creates significant draw volume at Severity 1:
 
 - Under $\text{Resilience}=2$, an attack generating $I=2$ draws 2 cards.
-- A combined attack or an unarmored strike ($I=4$) draws 2 Severity 1 cards and 2 Severity 2 cards.
+- An unarmored strike of $I=4$ draws 2 Severity 1 cards and 2 Severity 2 cards.
 - In a 4 vs 4 skirmish round where 3 attacks penetrate, **6 to 8 candidate cards may be pulled in a single round**.
 
 ### 4.2. Ergonomic & Sub-Deck Requirements
@@ -123,7 +113,7 @@ To support this draw volume without running out of cards or feeling repetitive:
 
 1. **Severity 1 Depth Requirement:** Each active damage deck must provide **12 to 16 distinct Severity 1 cards** (as specified in [consequence-ecosystem.md](../../../architecture/consequence-ecosystem.md)).
 2. **Rapid Recycle:** Surplus candidates returned to the deck during Step 3 ("I Cut") return immediately to the bottom of their sub-stacks, ensuring the deck stays replenished during extended fights.
-3. **Minion Threshold Optimization:** Minions or sub-threshold attacks that fail to meet Resilience generate **0 card draws** unless combined. This is critical: isolated weak hits ($I < \text{Resilience}$) do not touch the consequence decks, preventing unnecessary physical churn.
+3. **1-Flip Glance Optimization:** Unboosted 1-Impact glances ($I = 1$ with no matching `Vulnerable:` condition) cannot reach the 2-card offer threshold and generate **0 card draws**, preventing unnecessary physical churn on grazing hits.
 
 ---
 

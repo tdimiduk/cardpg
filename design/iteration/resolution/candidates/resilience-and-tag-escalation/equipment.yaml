@@ -9,6 +9,11 @@
     - plate harness
   rules:
     - passive: Your Resilience against physical harm is 5.
+  notes: >
+    Open design space: Beyond setting physical Resilience to 5 (so each Severity holds 5 cards against
+    raw Impact), heavier armor cards can carry concise rules that dampen `Vulnerable:` tag escalation
+    (e.g., ignoring `Vulnerable: [torso, limbs]` on active conditions unless the attack has Pierce, or
+    ignoring the first Vulnerable promotion on each physical attack).
 
 - name: Maille Hauberk and Brigandine
   burden: 2
@@ -19,6 +24,9 @@
     - maille harness
   rules:
     - passive: Your Resilience against physical harm is 4.
+  notes: >
+    Sets physical Resilience to 4 (requiring 6 native Impact to force Severity 2 across a 2-card offer).
+    Can also host modular tag/escalation protection (e.g., against slashing/cutting vulnerabilities).
 
 - name: Padded Gambeson
   burden: 1
@@ -44,5 +52,6 @@
     - action: Deflect Faux Pas (Spend {Yellow} 15) -> Suppress an active social condition until the end of the scene.
   notes: >
     Example domain table card. In social encounters, characters without relevant skills/standing
-    fall back to base Resilience 2. 'Silver Tongue' provides Resilience 3, allowing the character
-    to soak minor social missteps or choose among 3 presented consequences.
+    fall back to base Resilience 2. 'Silver Tongue' provides Resilience 3 (expanding each social
+    Severity capacity to 3 cards), while specialized veteran traits can also expand the number
+    of cards offered in Step 3 from 2 to 3.

@@ -8,8 +8,8 @@ Patch and companion guide for `design/rules/players-guide.md`, integrating the *
 
 The consequence system transforms action resolution from passive damage calculation into an active psychological duel between attacker and defender. In every combat exchange, players experience both sides of this dynamic:
 
-- **As the Attacker ("I Cut")**: You spend the Impact your attack generated to draw candidate consequence cards, exploit active vulnerabilities on the target, and curate cards equal to the defender's Resilience tailored to punish your opponent.
-- **As the Defender ("You Choose")**: You assess the presented cards equal to your Resilience and decide which cost to absorb, weighing immediate tactical survival against long-term attrition and deadly condition cascades.
+- **As the Attacker ("I Cut")**: You spend the Impact your attack generated to draw candidate consequence cards, exploit active vulnerabilities on the target, and curate **2 cards** (unless modified by a card rule) tailored to punish your opponent.
+- **As the Defender ("You Choose")**: You assess the **2 offered cards** and decide which cost to absorb, weighing immediate tactical survival against long-term attrition and deadly condition cascades.
 
 ---
 
@@ -25,16 +25,14 @@ Each card flipped by the defender gives the attacking side **1 Impact = 1 candid
 - Once Severity 3 is full, each additional point of Impact draws 1 card from the Severity 4 deck.
 - _Severity is determined strictly per attack, never by combining Impact across attacks._
 
-While drawing cards, attackers check active conditions on the defender for rules that modify consequence draws (such as `[[Vulnerable]]: [Tags]` or `redraw:`). Stacking [[Vulnerable]] conditions on a target gives you the option to draw additional higher-severity consequences—which both escalates severity and adds to your total drawn cards to help crack heavy armor. _(Table shortcut: If your attack's Impact plus the maximum possible bonus draws from active conditions and combined attacks is still less than the defender's Resilience, you can skip drawing cards since the blow will glance off in Step 3)._
+While drawing cards, attackers check active conditions on the defender for rules that modify consequence draws (such as `[[Vulnerable]]: [Tags]` or `redraw:`). Stacking [[Vulnerable]] conditions on a target gives you the option to draw additional higher-severity consequences. _(Table shortcut: If your attack generated 1 Impact and cannot exploit an active condition to draw a second card, you can skip drawing cards since fewer than 2 drawn cards will glance off in Step 3)._
 
-### Step 3: Curating Presented Cards ("I Cut")
+### Step 3: Curating Offered Cards ("I Cut")
 
-Once consequence draws and active condition rules are resolved, if total drawn cards are fewer than the defender's Resilience, the blow glances off armor or guard with no effect. Otherwise, curate cards equal to the defender's Resilience from the drawn cards to present to the defender (returning any unchosen cards to their decks):
+Once consequence draws and active condition rules are resolved, if total drawn cards are fewer than **2**, the blow glances off with no effect. Otherwise, curate **2 cards** from the drawn cards to offer to the defender (returning any unchosen cards to their decks):
 
-1. **The Higher-Severity Foundation:** Include your highest-severity cards (native and bonus draws) to occupy slots and force severe platform or structural trauma once cards equal to Resilience are saturated.
-2. **Curating the Bottleneck Slot:** If higher severities do not yet fill all slots presented, the remaining slot(s) must be filled from lower severities. Because the defender will naturally pick the lowest-severity option to survive, **use your surplus lower-severity draws to present the sharpest tactical lock or a key `Vulnerable`-enabler into that bottleneck slot**.
-
-_(When multiple allies attack the same target, you may coordinate to present separately or combine drawn cards before curating; see [Coordinated Party Assaults](#coordinated-party-assaults) below)._
+1. **Saturating Both Slots with Higher Severity:** Include your highest-severity cards (native and bonus draws). Because the defender will naturally choose the lower-severity option to survive when offered `[Sev 2, Sev 1]`, forcing a target to suffer Severity 2+ requires filling **both offered slots** with Severity 2+ cards (`[Sev 2, Sev 2]`).
+2. **Squeezing the Bottleneck Slot:** Whenever you have only one higher-severity card (or are curating among multiple Severity 1 draws against high Resilience), the defender will escape through the lower-severity slot. **Use your surplus lower-severity draws to put the sharpest tactical lock or a key `Vulnerable`-enabler into that bottleneck slot**.
 
 ### Intra-Severity Curation: The Tapering Funnel
 
@@ -56,9 +54,9 @@ Within **Severity 1 (Tactical Impairments & Setbacks)**, cards feature an intent
   - `Strained Offense`: Must expend 1 card from hand to declare an Attack Action.
   - `Bleeding Cut`: Heavy defenses expend extra cards from the draw deck.
 
-When total drawn cards exceed Resilience (either from native higher-severity draws, combined drawn cards, or bonus cards drawn via vulnerability exploitation), lower-severity draws exceed the remaining open slots to present.
+When total drawn cards exceed 2 (either from `Impact 3+` against armor or bonus cards drawn via vulnerability exploitation), you have more cards than the 2 slots you need to offer.
 
-> **The Power of the Cut:** Having surplus lower-severity draws allows the attacking team to **curate away softer, clearable options** (like `Poor Footing` or `Winded`) and fill remaining bottleneck slots with the most punishing tactical locks (`Off Balance`, `Afraid`, `Rattled Guard`).
+> **The Power of the Cut:** Having surplus draws allows the attacker to **curate away softer, clearable options** (like `Poor Footing` or `Winded`) and fill the 2 offered slots with the most punishing tactical locks (`Off Balance`, `Afraid`, `Rattled Guard`).
 
 #### Severity 2: Platform Takedown vs. Biological Attrition
 
@@ -84,8 +82,8 @@ At Severity 4, the character faces defeat or fatal trauma. However, choices stil
 Playing **Defend** cards from hand is valuable even when an attack cannot be fully soaked:
 
 - **Scenario**: You wear Padded Gambeson ($\text{Resilience} = 3$). An incoming strike threatens to generate **5 Impact**.
-- **If you hoard your cards**: At 5 Impact, the attack fills Severity 1 (3 cards) and draws 2 cards from Severity 2. The attacker presents two Severity 2 traumas and one curated Severity 1 lock (e.g., `[Knocked Prone, Cracked Ribs, Off Balance]`).
-- **If you play a Defend card**: Your hand defense reduces the attack from 5 Impact to **3 Impact**. The attack is contained entirely within Severity 1 (drawing 3 Severity 1 cards, e.g., `[Poor Footing, Winded, Off Balance]`). You completely prevent Severity 2 trauma from entering the presented cards and can select a clearable setback like `Poor Footing`.
+- **If you hoard your cards**: At 5 Impact, the attack fills Severity 1 (3 cards) and draws **2 cards from Severity 2**. The attacker offers both Severity 2 traumas (`[Knocked Prone, Cracked Ribs]`), forcing you to suffer a guaranteed Severity 2 injury!
+- **If you play a Defend card**: Your hand defense reduces the attack from 5 Impact to **3 Impact**. The attack is contained entirely within Severity 1 (drawing 3 Severity 1 cards, e.g., `[Poor Footing, Winded, Off Balance]`, from which the attacker offers 2). You completely prevent Severity 2 trauma from entering the offer and can choose the more manageable Severity 1 setback.
 - **The Takeaway:** Hand defense suppresses incoming severity levels and preserves accessible recovery options.
 
 #### Using Printed Priority Numbers
@@ -96,21 +94,18 @@ Every consequence card features a printed **`Priority` rating (1 to 5)** represe
 
 ### Hunting Tag Synergies: Building the Consequence Pyramid
 
-Against heavily armored foes ($\text{Resilience}=4$ or $\text{Resilience}=5$), you don't need to generate 12–15 Impact in a single blow. Instead, you can dismantle them by combining `Pierce` weapons/maneuvers with a **Consequence Pyramid**:
+Against heavily armored foes ($\text{Resilience}=4$ or $\text{Resilience}=5$), you don't need to generate 14–17 Impact in a single blow. Instead, you can dismantle them by combining `Pierce` weapons/maneuvers with a **Consequence Pyramid**:
 
-1. **Establish the Base (Severity 1 Vulnerabilities):** Early hits land Severity 1 conditions (`Poor Footing`, `Winded`, `Dust in Eyes`, `Rattled Guard`), each exposing 2–4 `Vulnerable` tags (`positioning`, `limbs`, `torso`, `head`, `armor`).
-2. **Exploit Vulnerabilities to Squeeze the Presented Cards:** On subsequent hits, whenever you draw a Severity 1 card matching an active Severity 1 condition's `Vulnerable` tags, place it on that condition to draw **+1 Severity 2 card** (returning all placed cards before curation). That bonus card squeezes out soft Severity 1 options and builds toward saturating all presented slots with Severity 2 trauma.
+1. **Establish the Base (Severity 1 Vulnerabilities):** Early hits of `Impact 2+` land Severity 1 conditions (`Poor Footing`, `Winded`, `Dust in Eyes`, `Rattled Guard`), each exposing 2–4 `Vulnerable` tags (`positioning`, `limbs`, `torso`, `head`, `armor`).
+2. **Exploit Vulnerabilities to Fill Both Offered Slots:** On subsequent hits, whenever you draw a Severity 1 card matching an active Severity 1 condition's `Vulnerable` tags, place it on that condition to draw **+1 Severity 2 card** (returning all placed cards before curation). Once you have 2 Severity 2 cards in your drawn hand (and overcome any tag/escalation protection on the target's armor), you offer `[Sev 2, Sev 2]` to force a Severity 2 trauma.
 3. **Climb to Severity 3 & Finish:** Once a Severity 2 condition (like `Knocked Prone` or `Cracked Ribs`) is in play, matching Severity 2 draws can be placed on it to draw **Severity 3 structural trauma** (`Sundered Armor`, `Broken Arm`, `Severe Concussion`), and from an active Severity 3 condition into the **Severity 4 Climax Deck** (inflicting fatal trauma, emergency bleedout clocks, or incapacitation).
 
 ### Coordinated Party Assaults
 
-When multiple attackers strike the same target in the same round during Crisis Time, each attack is faced individually, but attackers may coordinate how their drawn cards are presented:
+When multiple allies strike the same target in the same round during Crisis Time, each attack resolves independently through the standard 4-step loop:
 
-1. **Draw Per Attack:** Each attacker determines [[Impact]] and draws cards strictly based on their individual attack's Impact against the target's [[Resilience]]. [[Severity]] is determined per attack, never by combining Impact: an individual attack must fill Severity 1 on its own to draw higher-severity cards.
-2. **Present Separately or Combine:** Attackers targeting the same defender choose whether to present their cards separately or combine their drawn cards:
-   - **Present Separately (Piling On Conditions):** Each attack with drawn cards equal to or exceeding the defender's Resilience may present its own set of cards equal to Resilience, forcing the defender to choose and suffer 1 consequence from each presentation. Furthermore, because vulnerability exploitation is limited to **at most once per condition per presentation** (with placed cards returned before curation), each separate presentation can independently exploit the target's start-of-round active conditions without competing over them.
-   - **Combine Drawn Cards (Cracking Heavy Armor):** Against high-Resilience targets ($\text{Resilience}=4\text{–}5$), probing hits from skirmishers ($I < \text{Resilience}$) cannot penetrate armor on their own. However, multiple attackers may combine their drawn Severity 1 cards into a single shared set before curating down to the defender's Resilience. This allows multiple sub-threshold attacks to draw and combine Severity 1 cards to reach Resilience, or combines surplus cards for sharper curation. Crucially, **combining drawn cards never increases the Severity of the cards drawn**. Two Severity 1 attacks combined provide surplus Severity 1 cards to curate the sharpest locks—they never generate a Severity 2 card. Only a single attack whose individual Impact exceeds Resilience draws from higher severity decks natively.
-3. **Curate and Suffer:** For each presentation, the attacking side curates cards equal to the defender's Resilience, and the defender chooses and suffers 1 consequence. All suffered consequences enter play simultaneously at the end of the round.
+1. **Resolve Per Attack:** Each attacker determines [[Impact]], draws cards against the target's [[Resilience]], and offers **2 cards** if at least 2 cards were drawn.
+2. **Simultaneous End-of-Round Entry:** All consequences suffered during the round enter play simultaneously at the end of the round. Because vulnerability exploitation is limited to **at most once per active condition per attack** (with placed cards returned before curation), multiple attackers striking an already-compromised foe in the same round can each exploit the foe's start-of-round active conditions without competing over them.
 
 ---
 
@@ -120,13 +115,11 @@ When multiple attackers strike the same target in the same round during Crisis T
 flowchart TD
     subgraph Attacker Decision ["Attacker ('I Cut')"]
         A1["1. Attack Resolves -> Count Impact (I)"] --> A2["2. Draw Cards (1 Impact = 1 Card) & Check Active Conditions (Place Matching Severity K <= S Card -> Draw +1 Severity K+1 Card)"]
-        A2 --> A3["3. Return Placed Cards & Curate Resilience Cards (Glances Off if < Resilience): Include Highest Severities, Squeeze Bottlenecks"]
+        A2 --> A3["3. Return Placed Cards & Curate 2 Cards (Glances Off if < 2): Include Highest Severities, Squeeze Bottleneck"]
     end
 
     subgraph Defender Decision ["Defender ('You Choose')"]
-        D1["Inspect Presented Cards (Count = Resilience)"] --> D2["Weigh Immediate Passives, Vulnerable Tags Exposed, and Recovery Options"]
+        D1["Inspect 2 Offered Cards"] --> D2["Weigh Immediate Passives, Vulnerable Tags Exposed, and Recovery Options"]
         D2 --> D3["Select 1 Consequence (Enters Play at Round End)"]
     end
 ```
-
-_(When multiple attackers target the same defender, see [Coordinated Party Assaults](#coordinated-party-assaults) for rules on presenting separately or combining drawn cards)._

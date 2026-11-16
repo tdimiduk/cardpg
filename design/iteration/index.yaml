@@ -35,13 +35,6 @@ active_design_exploration:
     - core-concept:consequences
     - core-concept:harm
     - core-concept:action-resolution
-  - path: iteration/resolution/candidates/inverted-choice-width-seed.md
-    purpose: 'In the **[Resilience & Tag Escalation Engine](resilience-and-tag-escalation/README.md)**,
-      a single stat (`Resilience`, $R \in \{1 \dots 5\}$) performs three distinct
-      jobs simultaneously:'
-    tags:
-    - doc-type:iteration
-    - audience:designer-facing
   - path: iteration/resolution/candidates/resolution-as-negotiation.md
     purpose: What could a resolution system look like that treated the resolution
       of an action or an attack as a structured negotiation.

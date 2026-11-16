@@ -6,25 +6,27 @@ This document tracks the advantages, disadvantages, tightly coupled trade-offs, 
 
 # Disadvantages, Structural Tensions & Known Risks
 
-## 1. Overloading `Resilience`: Inverted Defender Choice Width & High-Armor Saturation
+## 1. Tuning Heavy-Armor Escalation Protection on Cards (`Resilience` vs. `Vulnerable:` Promotions)
 
-Collapsing `Defense` and `Pool Size` into a single **Resilience** parameter means one number simultaneously governs three things: (a) the penetration threshold in Step 3 ($\text{Drawn Cards} \ge \text{Resilience}$), (b) per-severity draw capacity ($1 \dots \text{Resilience}$ cards per Severity), and (c) presentation width ($\text{Resilience}$ cards presented in Step 3, from which the defender chooses 1 in Step 4). While having the defender choose the lowest-severity presented card is **intentional**—allowing surplus draws and higher-severity cards to squeeze softer options out of the "bottleneck slot(s)" so extra Impact always matters—coupling presentation width directly to `Resilience` creates two real trade-offs:
+Decoupling the **2-card offer size** in Step 3 from **Resilience** ($R$, per-severity draw capacity in Step 2) resolves both Inverted Defender Choice Width (aligning with the 2–3 option human cognitive bandwidth in [option-generation-and-bailout-bandwidth.md](../../../research/synthesis/option-generation-and-bailout-bandwidth.md)) and the 1v1 "hard shell" stall against heavy armor (since an `Impact 2+` strike now offers 2 Severity 1 posture/stamina setbacks against plate without needing `Impact 5` just to interact).
 
-- **Inverted Defender Choice Width ("Rolling with the Blow"):** Because presentation width equals Resilience, an agile unarmored combatant ($\text{Resilience} = 2$) only chooses between **2** presented consequences when hit, whereas a knight in Full Harness ($\text{Resilience} = 5$) chooses the least punishing option out of **5** presented consequences. Narratively and tactically, this gives heavy armor both the highest soak threshold _and_ the widest post-penetration choice flexibility, whereas an unencumbered skirmisher might be expected to have at least as much freedom to dictate how they roll with a blow. _(See [inverted-choice-width-seed.md](../inverted-choice-width-seed.md) for candidate explorations that flip or decouple presentation width from armor soak)._
-- **High-Armor Vertical Saturation Threshold ($\text{Resilience} = 4\text{–}5$):** Heavy armor is intentionally very strong, and checking the `Resilience` threshold in Step 3 (after Step 2 `Vulnerable:` promotions) ensures that active vulnerabilities help sub-threshold attacks reach `Resilience` cards and crack the shell. However, once the shell is cracked, forcing a $\text{Resilience} = 4\text{–}5$ target to actually _suffer_ a Severity 2+ consequence requires filling **all 4 or 5 presented slots** with Severity $\ge 2$ cards. Because each active condition can be exploited at most once per presentation ($+1$ card at Severity $K+1$), an attack of base $I \le \text{Resilience}$ requires 4–5 simultaneous active conditions on the defender to saturate the presentation with Severity 2—a key tuning boundary to watch in playtesting so heavy armor does not become overly immune to vertical tag escalation without massive single-hit spikes.
+However, because **`Vulnerable:` promotions jump directly from Severity $K$ to Severity $K+1$** without filling the remaining $R$ slots of Severity $K$, and an attacker only needs **2 cards of Severity $K+1$** to fill a 2-card offer (`[Sev 2, Sev 2]`):
+
+- **The Unmitigated Tag-Escalation Shortcut:** Against a fresh target (0 active conditions), `Resilience 5` strongly protects against single-hit spikes (requiring `Impact 7` to force Severity 2 and `Impact 12` to force Severity 3, vs. `Impact 4` and `Impact 6` against Unarmored `Resilience 2`). Yet once a defender has **2 active Severity 1 conditions**, an unmitigated `Impact 2` poke draws 2 Severity 1 cards, promotes both via `Vulnerable:` into 2 Severity 2 cards, and offers `[Sev 2, Sev 2]`. Without card-level rules on heavy armor, a chain of `Impact 2` pokes would escalate `Resilience 5` plate from Severity 1 to Severity 4 in the exact same number of hits as an unarmored target, and swarms of `Impact 2` attackers could land multiple Severity 1 conditions per round.
+- **The Design Space on Armor Cards:** Rather than adding exception math to the core rules, heavy armor cards (`Maille Hauberk`, `Full Harness`) can carry concise passive protections—such as ignoring `Vulnerable: [torso, limbs]` on active conditions (unless the attack has `Pierce` or compromises `armor`), ignoring the first `Vulnerable:` promotion per attack, or gating Severity 2+ offers on light hits. Exploring the cleanest, least wordy phrasing for this armor-card protection is an active design task.
 
 ## 2. Runtime Resolution Ceremony vs. Written Rulebook Brevity
 
-Progressive disclosure in [core-rules-patch.md](core-rules-patch.md) compresses the written rule into 4 steps (`Determine Impact` $\to$ `Draw Consequences` $\to$ `Curate` $\to$ `Suffer`) by delegating `Vulnerable: [Tags]` to `Keywords and Timing` and multi-attacker coordination to an Appendix. However, the **runtime execution** of a penetrating exchange still traverses up to six sequential table operations:
+Progressive disclosure in [core-rules-patch.md](core-rules-patch.md) compresses the written rule into 4 steps (`Determine Impact` $\to$ `Draw Consequences` $\to$ `Curate` $\to$ `Suffer`) by delegating `Vulnerable: [Tags]` to `Keywords and Timing` and dropping multi-attacker combining rules. However, the **runtime execution** of a penetrating exchange still traverses up to six sequential table operations:
 
-1. Count flipped cards (`Impact`). _(If $I$ plus possible `Vulnerable:` bonus draws and combined attacks cannot reach `Resilience`, skip drawing)._
+1. Count flipped cards (`Impact`). _(If $I = 1$ and no active `Vulnerable:` condition can be exploited to reach 2 cards, skip drawing)._
 2. Draw $I$ cards across layered Severity sub-stacks (and distribute across weapon damage-type decks if using multi-tag weapons).
 3. Scan the bottom bar of each start-of-round active condition on the defender (lowest severity first), physically place matching Severity $K \le S$ drawn cards onto them, and draw $+1$ card from Severity $K+1$ (chaining upward if applicable).
 4. Check `redraw:` clauses on any duplicate non-stackable binary conditions.
-5. Scoop placed cards back into the drawn hand; if total drawn cards reach `Resilience`, curate down to `Resilience` cards to present ("I Cut"), returning unchosen cards to their decks.
-6. Defender reads the `Resilience` presented cards and selects 1 to suffer ("You Choose").
+5. Scoop placed cards back into the drawn hand; if total drawn cards are at least 2, curate down to **2 cards** to offer ("I Cut"), returning unchosen cards to their decks.
+6. Defender reads the **2 offered cards** and selects 1 to suffer ("You Choose").
 
-Having **two back-to-back reading and decision steps** per penetrating hit (attacker curation followed by defender evaluation) creates more pacing friction during Crisis Time than single-decision resolution loops.
+While capping the offer at **2 cards** (1 for Minions, 3 for specialized traits) eliminates the 5-card reading wall in Step 4, having **two back-to-back decision steps** per penetrating hit (attacker curation followed by defender evaluation) still creates more pacing friction during Crisis Time than single-decision resolution loops.
 
 ## 3. Returned Duplicate Binary Conditions (`redraw:` vs. "Place to Draw, Return to Curate")
 
@@ -33,12 +35,9 @@ Unifying vulnerability exploitation into _"place matching Severity $K \le S$ car
 - In the earlier replacement model, placing a duplicate binary condition (e.g., drawing `Poor Footing` when `Poor Footing` is already active) onto the active condition consumed the duplicate card.
 - Because placed cards now **return to the drawn set before Step 3 curation**, that duplicate `Poor Footing` re-enters the attacker's curation hand after being used to draw a Severity 2 card—leaving ambiguity around whether `redraw:` triggers before placement, after return (yielding both a promotion _and_ a fresh Severity 1 redraw), or only when the card was not used for promotion.
 
-## 4. Multi-Attacker Middle-Ground Edge Cases
+## 4. Per-Attack Vulnerability Exploitation Under Multiple Attackers
 
-The multi-attacker rules in `Appendix: Multiple Attackers` aim for a middle ground between two undesirable extremes: _"resolve only 1 consequence per round total"_ (which makes swarms non-threatening against unarmored targets) and _"every attack resolves completely independently"_ (which makes swarms bounce off `Resilience 4–5` forever). Threading that needle via **Present Separately or Combine** leaves several edge cases:
-
-- **Per-Presentation Vulnerability Double-Dipping:** Because `Vulnerable:` exploitation is limited to _"at most 1 drawn card per active condition **per presentation**"_ (and placed cards are returned before curation), two attackers who each reach `Resilience` and **present separately** can _each_ exploit the exact same start-of-round active conditions on the defender in the same round—multiplying bonus higher-severity draws across presentations without competing for openings.
-- **Mixed-Severity Combining & Post-Combine Promotions:** [core-rules-patch.md](core-rules-patch.md) states that attackers _"combine their drawn Severity 1 cards"_ and that _"combining drawn cards never increases the Severity of the cards drawn,"_ whereas [gamemaster-guide-patch.md](gamemaster-guide-patch.md) describes combining minion Severity 1 draws into a boss's higher-severity hand _and_ using combined draws to trigger `Vulnerable:` promotions on the defender's existing conditions (which draws higher-severity cards). While the core invariant is that _Impact integers are never summed across attacks prior to Step 2_, the exact rules boundary for combining mixed-severity hands and exploiting `Vulnerable:` tags on combined hands remains slightly fuzzy.
+Because each attack resolves independently and `Vulnerable:` exploitation is limited to _"at most 1 drawn card per active condition per attack"_ (with placed cards returned before curation), two attackers who strike the same compromised defender in the same round can _each_ exploit the exact same start-of-round active conditions—multiplying bonus higher-severity draws across attacks without competing for openings.
 
 ## 5. Heavy Card Draw Volume, 4-Severity Deck Footprint & Sub-Stack Cycling
 
@@ -47,8 +46,8 @@ The multi-attacker rules in `Appendix: Multiple Attackers` aim for a middle grou
 
 ## 6. GM Cognitive Load & Minion Condition Tracking
 
-- **GM Dual-Side Curation:** Even with printed `Priority (1–5)` numbers and the Default Curation Algorithm, the GM must manage tag-matching and card sorting when monsters attack PCs, and must read and choose among `Resilience` ($2\text{–}5$) presented cards whenever PCs hit an elite or boss antagonist.
-- **Intermediate Hits on `Resilience 1` Minions:** Giving minions `Resilience: 1` cleanly eliminates Step 3 curation (1 card drawn per Severity, 1 card presented = auto-suffered) and scales one-shot thresholds naturally ($I = 3\text{–}4$ drops a minion immediately). However, glances of $I = 1\text{–}2$ against a minion without a _"Fragile: Drops at Severity 2"_ clause still place active Severity 1–2 condition cards onto individual minions on the table.
+- **GM Dual-Side Curation:** Even with printed `Priority (1–5)` numbers, the Default Curation Algorithm, and the universal 2-card offer cap, the GM must manage tag-matching and card sorting when monsters attack PCs, and must read and choose between 2 offered cards whenever PCs hit an elite or boss antagonist.
+- **Intermediate Hits on `Resilience 1` Minions:** Giving minions `Resilience: 1` and a `1-card offer` cleanly eliminates Step 3 curation (1 card drawn per Severity, 1 card offered = auto-suffered) and scales one-shot thresholds naturally ($I = 3\text{–}4$ drops a minion immediately). However, glances of $I = 1\text{–}2$ against a minion without a _"Fragile: Drops at Severity 2"_ clause still place active Severity 1–2 condition cards onto individual minions on the table.
 
 ## 7. Scale-Invariant Resolution vs. Fixed Numbers on Consequence Cards
 
@@ -59,15 +58,15 @@ The multi-attacker rules in `Appendix: Multiple Attackers` aim for a middle grou
 
 # Advantages
 
-## 1. `1 Impact = 1 Card` as a Multi-Duty Analog State Computer
+## 1. `1 Impact = 1 Card` + `Offer 2 Cards` as a Multi-Duty Analog State Computer
 
-The core primitive (`1 Impact = 1 card drawn`, filling each Severity up to `Resilience`) solves five traditionally conflicting resolution problems with a single mechanism and zero division math:
+The core primitive (`1 Impact = 1 card drawn` filling each Severity up to `Resilience`, then offering **2 cards** to the defender) solves five traditionally conflicting resolution problems with zero division math:
 
-1. **Clean Soak Threshold with Vulnerability Assist:** Attacks that fail to reach `Resilience` drawn cards by Step 3 (even after `Vulnerable:` bonus draws) bounce off without subtraction or remainder bookkeeping, while compromised targets with active `Vulnerable:` tags allow sub-Resilience hits ($I < \text{Resilience}$) to draw bonus cards and crack the shell.
-2. **Multiplicative Top-End Scaling (The 2 / 8 / 12 Curve):** Severity thresholds scale proportionally ($\text{Resilience}, 2\times\text{Resilience}, 3\times\text{Resilience}, 4\times\text{Resilience}$). An `Impact 8` strike cleanly incapacitates an unarmored target ($\text{Resilience} = 2$, reaching two Severity 4 cards) or minion ($\text{Resilience} = 1$), while a fresh knight in Full Plate ($\text{Resilience} = 5$) survives `Impact 12` (reaching only Severity 2–3).
-3. **Continuous Intra-Severity Leverage ("Squeezing the Bottleneck"):** Even though the defender naturally chooses the lowest-severity card presented, every single additional card drawn (from extra Impact or `Vulnerable:` promotions) lets the attacker replace soft, clearable Severity 1 outs (`Poor Footing`, `Winded`) in the bottleneck slot with punishing tactical locks (`Off Balance`, `Afraid`, `Rattled Guard`) or specific tag setups.
-4. **Safe Multi-Attacker Combining:** Multiple weak attackers can combine their drawn Severity 1 cards to reach a heavy target's `Resilience` threshold and force 1 Severity 1 consequence without their combined hits summing into an instant Severity 4 execution.
-5. **Bidirectional Variance Dampening:** Defender selection ("You Choose" 1 of `Resilience`) buffers early RNG spikes from the consequence deck, while attacker curation ("I Cut" down to `Resilience`) prevents late-combat tag starvation.
+1. **Clean Glance Threshold with Vulnerability Assist:** Unboosted 1-flip glances ($I = 1$) fail to reach 2 drawn cards and bounce off without subtraction or remainder bookkeeping, while compromised targets with an active `Vulnerable:` tag allow even an $I = 1$ poke to draw a bonus card, reach 2 cards (`[Sev 1, Sev 2]`), and force the Severity 1 consequence.
+2. **Proportional Top-End Scaling ($R \times (S-1) + 2$):** Native Severity thresholds scale with `Resilience`. An `Impact 8` strike cleanly incapacitates an unarmored target ($\text{Resilience} = 2$, reaching two Severity 4 cards), while a fresh knight in Full Plate ($\text{Resilience} = 5$) survives `Impact 12` (reaching two Severity 3 cards, needing `Impact 17` for a native Severity 4 one-shot).
+3. **Continuous Intra-Severity Leverage ("Squeezing the 2-Card Offer"):** Even though the defender naturally chooses the lower-severity card offered, every single additional card drawn (from extra Impact up to $R$ or `Vulnerable:` promotions) lets the attacker replace soft, clearable Severity 1 outs (`Poor Footing`, `Winded`) in the 2-card offer with punishing tactical locks (`Off Balance`, `Afraid`, `Rattled Guard`) or specific tag setups.
+4. **Zero Multi-Attacker Combining Rules Needed:** Because any attack generating $I \ge 2$ reaches the 2-card offer threshold on its own (even against `Resilience 4–5` armor, where it inflicts Severity 1 posture/stamina friction without penetrating for Severity 2 trauma), the core rules no longer need an `Appendix: Multiple Attackers` or card-pooling subsystem.
+5. **Cognitively Grounded Choice Width:** Grounded in empirical decision-making research ([option-generation-and-bailout-bandwidth.md](../../../research/synthesis/option-generation-and-bailout-bandwidth.md)), a universal **2-card offer** eliminates the 5-card reading wall on heavy armor, gives unarmored and armored combatants consistent baseline bailout bandwidth (1 of 2), and leaves `1` (Minions) and `3` (veteran/elusive traits) as clean card-level hooks.
 
 ## 2. Solves Unified Doom & Preserves Bounded Asymmetric Bleed
 
@@ -76,17 +75,13 @@ The core primitive (`1 Impact = 1 card drawn`, filling each Severity up to `Resi
 
 ## 3. High Tactical Agency on Both Sides of Every Exchange
 
-- **Attacker Agency ("I Cut"):** Attackers make meaningful tactical choices when curating cards—deciding whether to target an opponent's action economy, strip their hand defense (`Off Balance`, `Dust in Eyes`), attack their archetype pillar (`Broken Arm` vs. `Severe Concussion`), or plant specific `Vulnerable:` tags (`torso`, `limbs`, `positioning`) to set up allies.
-- **Defender Agency ("You Choose"):** Defenders retain active agency on every penetrating blow even when caught with an empty hand or no reactive `Defend` cards, weighing immediate tactical lockouts against long-term biological attrition.
+- **Attacker Agency ("I Cut"):** Attackers make meaningful tactical choices when curating down to 2 cards—deciding whether to target an opponent's action economy, strip their hand defense (`Off Balance`, `Dust in Eyes`), attack their archetype pillar (`Broken Arm` vs. `Severe Concussion`), or plant specific `Vulnerable:` tags (`torso`, `limbs`, `positioning`) to set up allies.
+- **Defender Agency ("You Choose"):** Defenders retain fast, active agency (choosing 1 of 2 offered consequences) on every penetrating blow even when caught with an empty hand or no reactive `Defend` cards, weighing immediate tactical lockouts against long-term biological attrition.
 
-## 4. Streamlined Vocabulary & Stat Consolidation
+## 4. Streamlined Vocabulary & Single-Job `Resilience`
 
-- Collapses `Defense` and `Resilience` into a single intuitive stat (**Resilience**) and eliminates invented container jargon (`Consequence Pool`, `Candidate Pool`, `Spread`, `Tier`) in favor of natural table verbs (_"draw cards"_, _"choose cards equal to the defender's Resilience to present"_).
-- Localizing `Vulnerable: [Tags]` and `redraw:` into Step 2 (`Draw Consequences`) and a visually distinct bottom bar on condition cards keeps the core rulebook footprint compact while leaving open design runway for future card-level draw modifiers.
-
-## 5. Emergent Swarm vs. Heavy Armor Dynamics
-
-- Attackers naturally adapt to the defender's armor profile without special swarm subsystems: against unarmored targets ($\text{Resilience} = 2$), multiple attackers present separately to pile on multiple simultaneous Severity 1 conditions; against heavy plate ($\text{Resilience} = 5$), attackers combine their drawn Severity 1 cards to crack the shell and land an initial opening.
+- Collapses `Defense` and `Resilience` into a single intuitive stat (**Resilience**) that appears **only once** in the core resolution procedure (Step 2: filling each Severity up to `Resilience`), while Step 3 always offers **2 cards** using natural table verbs (_"draw cards"_, _"choose 2 cards to offer"_).
+- Localizing `Vulnerable: [Tags]` and `redraw:` into Step 2 (`Draw Consequences`) and a visually distinct bottom bar on condition cards keeps the core rulebook footprint compact while leaving open design runway for modular armor and condition rules.
 
 ---
 
@@ -96,6 +91,6 @@ The core primitive (`1 Impact = 1 card drawn`, filling each Severity up to `Resi
 
 - Action generation (`Action Stack` Color sum + modifier = `Strength`), reactive `Defend` cards from hand, Vigilance commitment on General Actions, and flipping cards into a **flipped stack** (`1 flipped card = 1 Impact`) remain completely unchanged.
 
-## 2. Initial "Cracking the Shell" Benchmarks
+## 2. Clean 1-Flip Success on General Actions
 
-- The Impact required to land an initial consequence against a fresh unarmored or armored target remains closely aligned with canon `Defense` thresholds (e.g., Unarmored `Resilience 2`, Light Armor `Resilience 3`, War Armor `Resilience 4`, Full Harness `Resilience 5`), while shifting subsequent escalation from a flat geometric grid onto contextual `Vulnerable:` tags.
+- Because offering consequences requires at least **2 drawn cards**, meeting a General Action's Strength with a single card flip (`Impact 1`) on an uncompromised character still results in a clean success with zero complications.
