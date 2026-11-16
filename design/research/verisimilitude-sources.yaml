@@ -1166,7 +1166,7 @@ foundational_scientific_medical:
       author: "Giesbrecht, G. G."
       year: 2000
       doi_or_url: "https://www.ncbi.nlm.nih.gov/pubmed/10902928"
-      synthesis_reference: "synthesis/physiology-and-survival/cold-water-immersion-and-hypothermia.md"
+      synthesis_reference: "extractions/cold-water-immersion-and-hypothermia.md"
       epistemic_grade: "primary_academic"
       publication: "Aviation, Space, and Environmental Medicine"
       description: >
@@ -1181,7 +1181,7 @@ foundational_scientific_medical:
       author: "Coyle, E. F., et al."
       year: 1986
       doi_or_url: "https://doi.org/10.1152/jappl.1986.61.1.165"
-      synthesis_reference: "synthesis/physiology-and-survival/hardship-and-exertion.md"
+      synthesis_reference: "extractions/hardship-and-exertion.md"
       epistemic_grade: "primary_academic"
       publication: "Journal of Applied Physiology"
       description: >
@@ -1197,7 +1197,7 @@ foundational_scientific_medical:
       year: 1895
       doi_or_url: "https://archive.org/details/b24398408"
       local_archive: "sources/verisimilitude/haldane-1895-investigation-mine-air-blackdamp"
-      synthesis_reference: "synthesis/physiology-and-survival/subterranean-gases-and-blackdamp-toxicity.md"
+      synthesis_reference: "extractions/subterranean-gases-and-blackdamp-toxicity.md"
       epistemic_grade: "historical_scientific"
       description: >
         Foundational mine toxicology treatise establishing blackdamp (nitrogen + CO2) behavior, flame extinction thresholds at 15-16% O2, acute hypoxic syncope within 15-30 seconds in pure stagnant pockets, and ground-level heavy gas stratification dynamics. Primary PDF archived in vault.
@@ -1682,7 +1682,7 @@ foundational_scientific_medical:
       year: 2023
       doi_or_url: "https://www.ncbi.nlm.nih.gov/books/NBK555956/"
       local_archive: "sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology"
-      synthesis_reference: "synthesis/physiology-and-survival/hydration-and-fluid-deficit-kinetics.md"
+      synthesis_reference: "extractions/hydration-and-fluid-deficit-kinetics.md"
       epistemic_grade: "primary_academic"
       publication: "StatPearls Publishing"
       description: >
@@ -1887,6 +1887,51 @@ foundational_scientific_medical:
           type: "empirical literature verification"
           author: "tdimiduk"
           summary: "Authoritative U.S. Department of Labor / OSHA federal occupational health standard detailing quantitative H2S ppm exposure thresholds, olfactory paralysis kinetics, IDLH limit, and acute lethality."
+    - type: journal_article
+      title: "Does playing experience improve coaching? An exploratory study of perceptual-cognitive skill in soccer coaches"
+      author: "Andreas Gründel, Jörg Schorer, Bernd Strauss, Joseph Baker"
+      year: 2013
+      doi_or_url: "https://doi.org/10.3389/fpsyg.2013.00129"
+      local_archive: "sources/verisimilitude/grundel-2013-option-generation-perceptual-cognitive"
+      synthesis_reference: "extractions/option-generation-and-decision-bandwidth.md"
+      epistemic_grade: "primary_academic"
+      publication: "Frontiers in Psychology"
+      description: >
+        Empirical trial (N=76) applying the Johnson and Raab (2003) Take-the-First
+        option-generation paradigm alongside flicker change-blindness and forced-
+        choice pattern recognition tests across high- and low-skilled players and
+        coaches. Quantifies mean generated option counts (2.0 to 2.5 options),
+        superior quality of immediate intuitive first choices (7.2-7.6) over average
+        generated option quality (6.2-6.7), high first-to-final choice consistency
+        (70-80%), and visual recognition latencies (1.5-1.9 s).
+      vetting:
+        - date: "2026-11-15"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Empirical literature benchmark for Does playing experience improve coaching? An exploratory study of perceptual-cognitive skill in soccer coaches."
+    - type: journal_article
+      title: "Understanding a Player's Decision-Making Process in Team Sports: A Systematic Review of Empirical Evidence"
+      author: "Michael Ashford, Andy Abraham, Jamie Poolton"
+      year: 2021
+      doi_or_url: "https://doi.org/10.3390/sports9050065"
+      local_archive: "sources/verisimilitude/ashford-2021-decision-making-team-sports-review"
+      synthesis_reference: "extractions/option-generation-and-decision-bandwidth.md"
+      epistemic_grade: "primary_academic"
+      publication: "Sports"
+      description: >
+        Systematic review synthesizing 50 empirical studies on human decision-making
+        across information processing, recognition-primed decision-making (Klein),
+        and ecological dynamics frameworks. Details Take-the-First heuristic and
+        option generation across temporal occlusion horizons (0-400 ms and 7.5-30
+        s), less-is-more negative relationship between option count and first-option
+        accuracy, working memory and decision-reinvestment degradation under
+        pressure, visual search fixation rates across task complexities, and
+        perception-action coupling during defensive perturbation.
+      vetting:
+        - date: "2026-11-15"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Empirical literature benchmark for Understanding a Player's Decision-Making Process in Team Sports: A Systematic Review of Empirical Evidence."
 
 ---
 modeling_logistics_transport_materials:

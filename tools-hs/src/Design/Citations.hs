@@ -734,9 +734,17 @@ isFootnoteIdChar c = isAsciiAlphaNum c || c == '_' || c == '-'
 
 extractMarkdownCitationRefsWithLines :: Text -> [(Int, Text)]
 extractMarkdownCitationRefsWithLines rawContent =
-  let indexedLines = zip [1 ..] (T.splitOn "\n" (normalizeNewlines rawContent))
+  let indexedLines = skipYamlFrontmatter (zip [1 ..] (T.splitOn "\n" (normalizeNewlines rawContent)))
    in reverse (go indexedLines Nothing False Set.empty [])
   where
+    skipYamlFrontmatter :: [(Int, Text)] -> [(Int, Text)]
+    skipYamlFrontmatter allLines@((_, firstLine) : rest)
+      | T.strip firstLine == "---" =
+          case dropWhile (\(_, l) -> T.strip l /= "---") rest of
+            (_ : bodyLines) -> bodyLines
+            [] -> allLines
+    skipYamlFrontmatter allLines = allLines
+
     stripUpToThreeSpaces :: Text -> Text
     stripUpToThreeSpaces t =
       let (sp, rest) = T.span (== ' ') t

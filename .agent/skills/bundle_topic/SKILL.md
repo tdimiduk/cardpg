@@ -24,7 +24,7 @@ Select a focused set of 5–15 files across four buckets:
 
 1. **Baseline Law**: `design/philosophy/design-precepts.md`, `data/math-baseline.md`, `.agent/standards/systems_design_standards.md`, and relevant files in `design/rules/`.
 2. **Active Iteration**: The specific proposal, schema, or trace files in `design/iteration/` under discussion.
-3. **Research Synthesis**: Matching domain files in `design/research/synthesis/` (prefer synthesis over full `reports/` unless deep empirical data is explicitly requested).
+3. **Research & Empirical Bedrock**: Matching files in `design/research/synthesis/` and relevant single-phenomenon files in `design/research/extractions/` (prefer syntheses and extractions over full `reports/` unless deep raw data is explicitly requested).
 4. **Data / Engine Grounding**: 1–2 representative YAML files from `data/cards/` (or `core/src/Core/` Haskell types if AST/resolution constraints are involved).
 
 _Guardrail_: Never include generated bloat (`client/static/*.json`, `export/glossary.json`, `Core/Glossary/Generated.hs`, or `.outdated` files) unless explicitly requested.

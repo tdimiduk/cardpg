@@ -107,6 +107,263 @@ design_process_and_research:
     - core-concept:movement
     - core-concept:reach
     - core-concept:ludology
+  empirical_extractions:
+  - path: research/extractions/load-carriage-and-pack-biomechanics.md
+    purpose: Quantitative extraction of human and quadrupedal load carriage energetics,
+      pack-frame pelvic force transfer, carry awkwardness, and equid carrying thresholds.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:encumbrance
+    - core-concept:fatigue
+    - core-concept:hardship
+    - core-concept:verisimilitude
+  - path: research/extractions/hardship-and-exertion.md
+    purpose: Empirical extraction of the functional impact of physical hardship, mapping
+      real-world physiological stressors to severity levels for athletics, survival,
+      and exploration.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:hardship
+    - core-concept:attrition
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/extractions/dynamics-of-duel.md
+    purpose: Empirical extraction of duel bioenergetics, work-to-rest ratios, and
+      action phase durations from combat sports and HEMA time-motion data.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:fatigue
+    - core-concept:verisimilitude
+  - path: research/extractions/combat-spacing-and-reach.md
+    purpose: Empirical extraction of historical weapon lengths, armor, and lunge/reach
+      kinematics establishing physical threat distances.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:reach
+    - core-concept:spacing
+    - core-concept:movement
+    - core-concept:tempo
+    - core-concept:verisimilitude
+  - path: research/extractions/combat-timelines-and-tempos.md
+    purpose: Empirical extraction of combat timescales covering physiological phases,
+      performance degradation, and discrete tactical action durations.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:action-resolution
+    - core-concept:verisimilitude
+  - path: research/extractions/cold-water-immersion-and-hypothermia.md
+    purpose: Empirical extraction of cold-water immersion physiology and hypothermia
+      kinetics, distinguishing acute cold shock and incapacitation from slow core
+      cooling.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:hardship
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/extractions/subterranean-gases-and-blackdamp-toxicity.md
+    purpose: Empirical extraction of subterranean gas behavior, mine damps, flame
+      extinction thresholds, and hypoxic syncope timelines grounded in Haldane (1895).
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:hardship
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/extractions/action-duration-and-perceptual-present.md
+    purpose: Cognitive neuroscience and motor-control extraction of human action duration,
+      the 2-3s perceptual present, and simultaneous action limits under stress.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:perception
+    - core-concept:verisimilitude
+  - path: research/extractions/movement-interception-and-kinematics.md
+    purpose: Biomechanical extraction of close-proximity (1-4 m) movement interception,
+      reaction latencies, turning radii, weapon reach chords, and counter-rush kinematics.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:movement
+    - core-concept:reach
+    - core-concept:spacing
+    - core-concept:tempo
+    - core-concept:verisimilitude
+  - path: research/extractions/hydration-and-fluid-deficit-kinetics.md
+    purpose: Clinical extraction of adult dehydration grading (% total body water deficit),
+      osmolar thresholds, systemic degradation, and oral vs. IV rehydration kinetics.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:hardship
+    - core-concept:attrition
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/extractions/stress-induced-analgesia.md
+    purpose: Neurobiological extraction of stress-induced analgesia, opioid and endocannabinoid
+      pathways, threshold blunting vs. wind-up invariance, and decay kinetics.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:fatigue
+    - core-concept:verisimilitude
+  - path: research/extractions/load-strain-and-terrain-bailout-mechanics.md
+    purpose: Biomechanical extraction of loaded locomotion on uneven terrain, covering
+      metabolic cost surges, compensatory adjustments, and acute injury thresholds.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:movement
+    - core-concept:encumbrance
+    - core-concept:fatigue
+    - core-concept:hardship
+    - core-concept:consequences
+    - core-concept:injury
+    - core-concept:verisimilitude
+  - path: research/extractions/martial-defensive-yielding-and-shield-triage.md
+    purpose: Biomechanical and historical martial arts extraction of defensive yielding,
+      mitigation mechanics (ward, deflection, footwork), cleavage limits, and recovery.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:movement
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:reach
+    - core-concept:spacing
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/extractions/cognitive-overload-and-task-shedding-under-stress.md
+    purpose: Cognitive human-factors extraction of attentional narrowing, adaptive task-shedding,
+      error breakdown modes, vigilance decrement, and sleep debt loss.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:exploration
+    - pillar:combat
+    - core-concept:fatigue
+    - core-concept:hardship
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/extractions/postural-perturbation-and-balance-recovery.md
+    purpose: Biomechanical extraction of postural perturbation thresholds, compensatory
+      stepping and clinching responses, fall failure kinematics, and recovery curves.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - pillar:exploration
+    - core-concept:movement
+    - core-concept:pacing
+    - core-concept:fatigue
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/extractions/battlefield-trauma-triage-and-functional-persistence.md
+    purpose: Clinical trauma triage and shock kinetics extraction covering blood-loss
+      thresholds, lethal triad failure, TCCC interventions, and post-stress impairment
+      cascades.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - pillar:exploration
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:fatigue
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/extractions/craft-process-failure-and-material-strain-triage.md
+    purpose: Quantitative extraction of craft material failure, workshop trauma thresholds
+      (burns, fumes, strain), field repair kinetics, and healing timelines.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:crafting
+    - pillar:exploration
+    - pillar:downtime
+    - core-concept:equipment
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/extractions/interpersonal-face-work-and-trust-repair.md
+    purpose: Psychosocial, neuroendocrine, and legal-historical extraction of face-work
+      threats, corrective rituals, deception cognitive costs, and trust recovery kinetics.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:social
+    - pillar:exploration
+    - core-concept:pacing
+    - core-concept:fatigue
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/extractions/acute-panic-and-command-cohesion-breakdown.md
+    purpose: Quantitative extraction of C2 communication overload, acute panic, acoustic
+      trauma thresholds, task-shedding, and recovery kinetics.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - pillar:social
+    - pillar:exploration
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:fatigue
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/extractions/option-generation-and-decision-bandwidth.md
+    purpose: Vault-bound empirical extraction of real-time option-generation volume,
+      serial option quality decay, Take-the-First heuristics, temporal occlusion windows,
+      scene structure recognition, cue clustering, and decision-reinvestment under pressure.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - pillar:exploration
+    - pillar:social
+    - core-concept:action-resolution
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:perception
+    - core-concept:verisimilitude
   factual_bedrock:
   - path: research/verisimilitude-sources.yaml
     purpose: A list of historical and scientific sources used to ground the game in
@@ -151,314 +408,21 @@ design_process_and_research:
     - doc-type:meta
     - audience:designer-facing
   research_synthesis:
-  - path: research/synthesis/load-and-locomotion/load-carriage-and-pack-biomechanics.md
-    purpose: Quantitative synthesis of human and quadrupedal load carriage energetics,
-      pack-frame pelvic force transfer, carry awkwardness, and equid carrying thresholds.
+  - path: research/synthesis/option-generation-and-bailout-bandwidth.md
+    purpose: Cross-cutting synthesis bridging empirical extractions on option-generation
+      bandwidth, sensorimotor timing, martial yielding, postural recovery, load carriage,
+      and social face-work to Casual Realism design principles for defender agency
+      and failure concessions.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
+    - pillar:combat
     - pillar:exploration
-    - core-concept:encumbrance
-    - core-concept:fatigue
-    - core-concept:hardship
-    - core-concept:verisimilitude
-  - path: research/synthesis/physiology-and-survival/hardship-and-exertion.md
-    purpose: Synthesis of the functional impact of physical hardship, mapping real-world
-      physiological stressors to severity levels for athletics, survival, and exploration.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:exploration
-    - core-concept:hardship
-    - core-concept:attrition
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/combat/dynamics-of-duel.md
-    purpose: Synthesizes the key findings from 'The Dynamics of the Duel' report into
-      a concise summary of actionable design principles for combat pacing.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:combat
-    - core-concept:pacing
-    - core-concept:tempo
-    - core-concept:fatigue
-    - core-concept:verisimilitude
-  - path: research/synthesis/combat/combat-spacing-and-reach.md
-    purpose: Synthesis of historical weapon lengths, armor, and fighting styles establishing
-      a factual basis for a combatant's tactical threat bubble and reach.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:combat
-    - core-concept:reach
-    - core-concept:spacing
-    - core-concept:movement
-    - core-concept:tempo
-    - core-concept:verisimilitude
-  - path: research/synthesis/combat/combat-timelines-and-tempos.md
-    purpose: Synthesis of combat timescales covering physiological phases, performance
-      degradation, and discrete tactical action durations.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:combat
-    - core-concept:pacing
-    - core-concept:tempo
+    - pillar:social
+    - pillar:crafting
     - core-concept:action-resolution
-    - core-concept:verisimilitude
-  - path: research/synthesis/physiology-and-survival/cold-water-immersion-and-hypothermia.md
-    purpose: Synthesis of cold-water immersion physiology and hypothermia kinetics,
-      distinguishing acute cold shock and incapacitation from slow core cooling.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:exploration
-    - core-concept:hardship
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/physiology-and-survival/subterranean-gases-and-blackdamp-toxicity.md
-    purpose: A synthesis of subterranean gas behavior, mine damps, flame extinction
-      thresholds, and hypoxic syncope timelines grounded in Haldane (1895).
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:exploration
-    - core-concept:hardship
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/combat/action-duration-and-perceptual-present.md
-    purpose: Cognitive neuroscience and motor-control synthesis of human action duration,
-      the 2-3s perceptual present, and simultaneous action limits under stress.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:combat
-    - core-concept:pacing
-    - core-concept:tempo
-    - core-concept:perception
-    - core-concept:verisimilitude
-  - path: research/synthesis/combat/movement-interception-and-kinematics.md
-    purpose: Biomechanical synthesis of close-proximity (1-4 m) movement interception,
-      reaction latencies, turning radii, weapon reach chords, and counter-rush mechanics.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:combat
-    - core-concept:movement
-    - core-concept:reach
-    - core-concept:spacing
-    - core-concept:tempo
-    - core-concept:verisimilitude
-  - path: research/synthesis/physiology-and-survival/hydration-and-fluid-deficit-kinetics.md
-    purpose: Clinical synthesis of adult dehydration grading (% total body water deficit),
-      osmolar thresholds, systemic degradation, and oral vs. IV rehydration kinetics.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:exploration
-    - core-concept:hardship
-    - core-concept:attrition
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/physiology-and-survival/stress-induced-analgesia.md
-    purpose: Neurobiological synthesis of stress-induced analgesia, opioid and endocannabinoid
-      pathways, threshold blunting vs. wind-up invariance, and decay kinetics.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:combat
-    - core-concept:harm
-    - core-concept:injury
-    - core-concept:consequences
-    - core-concept:fatigue
-    - core-concept:verisimilitude
-  - path: research/synthesis/load-and-locomotion/load-strain-and-terrain-bailout-mechanics.md
-    purpose: Biomechanical synthesis of loaded locomotion on uneven terrain, covering
-      metabolic cost surges, bailout concessions, and acute injury thresholds.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:exploration
-    - core-concept:movement
-    - core-concept:encumbrance
-    - core-concept:fatigue
-    - core-concept:hardship
-    - core-concept:consequences
-    - core-concept:injury
-    - core-concept:verisimilitude
-  - path: research/synthesis/combat/martial-defensive-yielding-and-shield-triage.md
-    purpose: Biomechanical and historical martial arts synthesis of defensive yielding,
-      mitigation concessions (ward, deflection, footwork), cleavage limits, and recovery.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:combat
-    - core-concept:movement
-    - core-concept:pacing
-    - core-concept:tempo
-    - core-concept:reach
-    - core-concept:spacing
-    - core-concept:harm
-    - core-concept:injury
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/cognition-and-social/cognitive-overload-and-task-shedding-under-stress.md
-    purpose: Cognitive human-factors synthesis of attentional narrowing, adaptive
-      task-shedding concessions, error breakdown modes, vigilance decrement, and sleep
-      debt loss.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:exploration
-    - pillar:combat
-    - core-concept:fatigue
-    - core-concept:hardship
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/load-and-locomotion/postural-perturbation-and-balance-recovery.md
-    purpose: Biomechanical synthesis of postural perturbation thresholds, compensatory
-      stepping and clinching concessions, fall failure kinematics, and recovery curves.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:combat
-    - pillar:exploration
-    - core-concept:movement
-    - core-concept:pacing
-    - core-concept:fatigue
-    - core-concept:harm
-    - core-concept:injury
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/physiology-and-survival/battlefield-trauma-triage-and-functional-persistence.md
-    purpose: Clinical trauma triage and shock kinetics synthesis covering blood-loss
-      thresholds, lethal triad failure, TCCC concessions, and post-stress impairment
-      cascades.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:combat
-    - pillar:exploration
     - core-concept:pacing
     - core-concept:tempo
     - core-concept:fatigue
-    - core-concept:harm
-    - core-concept:injury
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/craft-and-material/craft-process-failure-and-material-strain-triage.md
-    purpose: Quantitative synthesis of craft material failure, workshop trauma thresholds
-      (burns, fumes, strain), field triage concessions, and healing timelines.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:crafting
-    - pillar:exploration
-    - pillar:downtime
-    - core-concept:equipment
-    - core-concept:harm
-    - core-concept:injury
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/cognition-and-social/interpersonal-face-work-and-trust-repair.md
-    purpose: Psychosocial, neuroendocrine, and legal-historical synthesis of face-work
-      threats, corrective rituals, deception cognitive costs, and trust recovery kinetics.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:social
-    - pillar:exploration
-    - core-concept:pacing
-    - core-concept:fatigue
-    - core-concept:harm
-    - core-concept:injury
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/cognition-and-social/acute-panic-and-command-cohesion-breakdown.md
-    purpose: Quantitative synthesis of C2 communication overload, acute panic, acoustic
-      trauma thresholds, task-shedding concessions, and recovery kinetics.
-    tags:
-    - doc-type:research-synthesis
-    - audience:designer-facing
-    - pillar:combat
-    - pillar:social
-    - pillar:exploration
-    - core-concept:pacing
-    - core-concept:tempo
-    - core-concept:fatigue
-    - core-concept:harm
-    - core-concept:injury
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/cognition-and-social/_overview.md
-    purpose: Layer 1 domain overview summarizing cognitive load-shedding, sleep debt,
-      acoustic panic/C2 breakdown, and interpersonal face-work/trust repair, and routing
-      readers to topic syntheses in synthesis/cognition-and-social/.
-    tags:
-    - doc-type:research-overview
-    - audience:designer-facing
-    - pillar:combat
-    - pillar:exploration
-    - pillar:social
-    - core-concept:fatigue
-    - core-concept:pacing
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/combat/_overview.md
-    purpose: Layer 1 domain overview summarizing human combat chronometrics, duel
-      bioenergetics, haptic bind switching, weapon reach/lunge kinematics, and defensive
-      yielding/shield triage, and routing readers to topic syntheses in synthesis/combat/.
-    tags:
-    - doc-type:research-overview
-    - audience:designer-facing
-    - pillar:combat
-    - core-concept:pacing
-    - core-concept:tempo
-    - core-concept:reach
-    - core-concept:spacing
-    - core-concept:movement
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/craft-and-material/_overview.md
-    purpose: Layer 1 domain overview summarizing material failure limits, craft triage
-      trade-offs, and workshop trauma timelines, and routing readers to topic syntheses
-      in synthesis/craft-and-material/.
-    tags:
-    - doc-type:research-overview
-    - audience:designer-facing
-    - pillar:crafting
-    - pillar:downtime
-    - core-concept:equipment
-    - core-concept:injury
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/load-and-locomotion/_overview.md
-    purpose: Layer 1 domain overview summarizing load carriage energetics, uneven-terrain
-      mechanics, postural stability recovery, and flagging legacy load-carriage verification
-      status in synthesis/load-and-locomotion/.
-    tags:
-    - doc-type:research-overview
-    - audience:designer-facing
-    - pillar:exploration
-    - pillar:combat
-    - core-concept:encumbrance
-    - core-concept:movement
-    - core-concept:fatigue
-    - core-concept:consequences
-    - core-concept:verisimilitude
-  - path: research/synthesis/physiology-and-survival/_overview.md
-    purpose: Layer 1 domain overview summarizing hemorrhagic shock triage, stress-induced
-      analgesia, dehydration kinetics, cold-water immersion, subterranean gas toxicity,
-      and flagging legacy hardship-and-exertion verification status in synthesis/physiology-and-survival/.
-    tags:
-    - doc-type:research-overview
-    - audience:designer-facing
-    - pillar:combat
-    - pillar:exploration
-    - core-concept:hardship
-    - core-concept:harm
-    - core-concept:injury
-    - core-concept:attrition
     - core-concept:consequences
     - core-concept:verisimilitude

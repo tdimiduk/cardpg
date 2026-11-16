@@ -62,13 +62,13 @@ cliParser =
           str
           ( metavar "TARGETS..."
               <> help
-                "Markdown file(s) or directories to audit (defaults to design/research/synthesis/ and design/research/consequences/)"
+                "Markdown file(s) or directories to audit (defaults to design/research/extractions/, design/research/synthesis/, and design/research/consequences/)"
           )
       )
     <*> switch
       ( long "all"
           <> help
-            "Scan design/research/synthesis/, design/research/consequences/, and design/research/theory/readings/"
+            "Scan design/research/extractions/, design/research/synthesis/, design/research/consequences/, and design/research/theory/readings/"
       )
     <*> switch
       ( long "verbose"
@@ -148,14 +148,16 @@ main = do
       else
         if args.scanAll
           then do
+            extr <- collectMdRecursive (repoRoot </> "design" </> "research" </> "extractions")
             synth <- collectMdRecursive (repoRoot </> "design" </> "research" </> "synthesis")
             conseq <- collectMdRecursive (repoRoot </> "design" </> "research" </> "consequences")
             theory <- collectMdRecursive (repoRoot </> "design" </> "research" </> "theory" </> "readings")
-            pure (synth ++ conseq ++ theory)
+            pure (extr ++ synth ++ conseq ++ theory)
           else do
+            extr <- collectMdRecursive (repoRoot </> "design" </> "research" </> "extractions")
             synth <- collectMdRecursive (repoRoot </> "design" </> "research" </> "synthesis")
             conseq <- collectMdRecursive (repoRoot </> "design" </> "research" </> "consequences")
-            pure (synth ++ conseq)
+            pure (extr ++ synth ++ conseq)
 
   when (null targetFiles) $ do
     putStrLn "No markdown files found to audit."

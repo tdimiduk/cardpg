@@ -837,9 +837,9 @@ def cmd_migrate(args):
                 f.write(updated_content)
             print(f"  Updated {cat_name}")
 
-    # Update markdown links in design/research/synthesis/ and design/research/consequences/
-    print("Updating markdown links in design/research/synthesis/ and consequences/...")
-    for sub in ("synthesis", "consequences"):
+    # Update markdown links in design/research/extractions/, synthesis/, and consequences/
+    print("Updating markdown links in design/research/extractions/, synthesis/, and consequences/...")
+    for sub in ("extractions", "synthesis", "consequences"):
         target_dir = repo_root / "design" / "research" / sub
         if target_dir.exists():
             for synth_file in target_dir.rglob("*.md"):

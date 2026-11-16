@@ -52,7 +52,7 @@ Before finalizing any mechanics or rules module under `design/rules/` or `design
 
 1. **Systems & Math:** Probability curves, card economy, 10x Rule, and SSOT schema conformance.
 2. **Ergonomics & Exploits:** Degenerate loops, action economy breaks, tracking friction, and analysis paralysis.
-3. **Physical Plausibility:** Cause-and-effect grounding and Casual Realism against `design/research/synthesis/`.
+3. **Physical Plausibility:** Cause-and-effect grounding and Casual Realism against `design/research/extractions/` and `design/research/synthesis/`.
 
 ## 4. Output Conventions
 

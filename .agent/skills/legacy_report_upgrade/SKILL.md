@@ -17,10 +17,10 @@ To protect context tokens, prevent hallucination, and preserve prompt adherence,
 2. **Context Window Protection via Bounded Chunks:** Never attempt an open-ended, monolithic migration in a single thread. Break acquisitions into small batches of **1–2 (max 3) sources**.
 3. **Subagent Context Isolation:** Never load multi-thousand-token raw texts (`extracted.txt` / `extracted.md`) into the parent context. Offload literature harvesting to `source_harvester` and quantitative parameter/quote extraction to `empirical_synthesizer` (`Model: "inherit"`). The parent agent receives only compact candidate tables and footnote blocks.
 4. **Periodic Summaries & Distillation Gates:** After each chunk, stop, summarize the empirical discoveries and claim deltas, update the implementation plan in `scratch/distill/`, and offer the user an explicit gate to `/distill` and continue in a fresh thread via `/rehydrate`.
-5. **Domain Purity (Zero Rules Bleed):** Syntheses in `design/research/synthesis/` document physical and biological reality only (forces, timescales, metabolic costs, failure curves). They must never prescribe card mechanics, card names, deck rules, or tabletop phases.
-6. **Machine-Audited Quotes:** All empirical parameters in the resulting synthesis must be anchored using structured GFM footnotes with exact verbatim quotes and `status: unverified`, checked via `./scripts/audit-citations`.
+5. **Domain Purity (Zero Rules Bleed):** Extractions in `design/research/extractions/` document physical and biological reality only (forces, timescales, metabolic costs, failure curves) with zero game concepts. Cross-cutting syntheses in `design/research/synthesis/` bridge extractions to Casual Realism goals without anchoring on current CardPG rules, card names, or deck procedures.
+6. **Machine-Audited Quotes:** All empirical parameters in the resulting extraction must be anchored using structured GFM footnotes with exact verbatim quotes and `status: unverified`, checked via `./scripts/audit-citations`.
 7. **Epistemic Transparency (The Delta Review):** Never silently discard or change a parameter that rules might depend on. Explicitly document what held up, what shifted, what was discredited, and what game mechanics are impacted.
-8. **Clean Working Tree:** Once all valid conclusions are captured in living syntheses and references repointed, the legacy report folder is deleted from the active working tree (`git rm -r`) so it lives strictly in Git history and cannot attract or confuse AI agents.
+8. **Clean Working Tree:** Once all valid conclusions are captured in living extractions (and syntheses where cross-cutting) and references repointed, the legacy report folder is deleted from the active working tree (`git rm -r`) so it lives strictly in Git history and cannot attract or confuse AI agents.
 
 ---
 
@@ -54,7 +54,7 @@ Before fetching any literature, inspect `design/research/reports/<slug>/report.m
 
    ## 1. Architectural Decisions & Scope
 
-   - Target Synthesis: `design/research/synthesis/<topic>.md`
+   - Target Extraction: `design/research/extractions/<topic>.md` (plus `design/research/synthesis/<topic>.md` if cross-cutting design mapping is also needed)
    - Legacy Report: `design/research/reports/<slug>/`
    - Living Catalogs: `design/research/verisimilitude-sources.yaml`, `design/research/index.yaml`
 
@@ -62,10 +62,10 @@ Before fetching any literature, inspect `design/research/reports/<slug>/report.m
 
    ### Thread 1: Batch 1 (<Claim / Literature Focus>)
 
-   **Scope:** Ingest 1–2 sources on <topic>, synthesize parameters, anchor GFM citations.
+   **Scope:** Ingest 1–2 sources on <topic>, extract parameters, anchor GFM citations.
 
    1. Harvest: <Target paper or phenomenon> via `source_harvester`
-   2. Synthesize: Extract metrics into `synthesis/<topic>.md` via `empirical_synthesizer`
+   2. Extract: Extract metrics into `extractions/<topic>.md` via `empirical_synthesizer`
    3. Verify: `./scripts/audit-citations`
    4. Checkpoint: Summarize learnings & deltas
 
@@ -118,8 +118,8 @@ Execute strictly one batch at a time. Never launch multiple batches in parallel 
 - **Subagent:** `empirical_synthesizer` (`.agents/agents/empirical_synthesizer.md`, `Model: "inherit"`).
 - **Single-Source Scope:** Pass **strictly one** vaulted bundle path per subagent invocation (e.g. `design/research/sources/verisimilitude/<slug>/extracted.txt`).
 - **Restricted Output & Context Isolation:** All raw text processing stays within the subagent's isolated context; it returns **only** structured table rows paired 1:1 with verbatim quote footnotes (`status: unverified`). Never ask it to write free-form narrative prose or unanchored summaries.
-- Inspect existing living synthesis in `design/research/synthesis/<topic>.md` (or create if new).
-- **Micro-Slicing (<20–30 lines per edit):** Integrate structured table rows and GFM footnote blocks in small, surgical slices. Every factual claim, metric, or table row in the synthesis must carry a `[^slug-concept]` footnote.
+- Inspect existing living extraction in `design/research/extractions/<topic>.md` (or create if new).
+- **Micro-Slicing (<20–30 lines per edit):** Integrate structured table rows and GFM footnote blocks in small, surgical slices. Every factual claim, metric, or table row in the extraction must carry a `[^slug-concept]` footnote.
 - **Epistemic Invariant:** Ensure `vetted_by_human: false` on substantial edits and keep all footnote statuses as `status: unverified`. Never claim human vetting.
 
 ### 3. Immediate Machine Citation Verification Gate
@@ -127,7 +127,7 @@ Execute strictly one batch at a time. Never launch multiple batches in parallel 
 Run the citation audit tool with `-u` immediately after each micro-slice edit:
 
 ```bash
-./scripts/audit-citations design/research/synthesis/<topic>.md -u
+./scripts/audit-citations design/research/extractions/<topic>.md -u
 ```
 
 The `-u` flag verifies that every quote matches the vault text verbatim and automatically writes clickable `#Lstart-Lend` line anchors into `locator:`. If any citation fails, fix or reject the claim before proceeding to the next source or concluding the chunk.
@@ -206,12 +206,12 @@ git grep -n "reports/<slug>" design/
 
 Update each link:
 
-- In `design/research/synthesis/*.md`: Update `related_files` and inline links to point to the new/updated living synthesis.
-- In `design/iteration/*.md` or `design/rules/*.md`: Repoint links to the living synthesis.
+- In `design/research/extractions/*.md` and `design/research/synthesis/*.md`: Update `related_files` and inline links to point to the new/updated living extraction or synthesis.
+- In `design/iteration/*.md` or `design/rules/*.md`: Repoint links to the living extraction or synthesis.
 
 ### 3. Update Catalogs & Verify Index
 
-- In `design/research/index.yaml`: Remove the legacy report entry under `research_reports` or mark it superseded. Ensure the living synthesis is fully registered.
+- In `design/research/index.yaml`: Remove the legacy report entry under `research_reports` or mark it superseded. Ensure the living extraction (and synthesis, if any) is fully registered.
 - In `design/research/README.md`: Remove the report from the active empirical reports table, or move to `Retired Reports (Superseded)`.
 - Verify catalog integrity:
   ```bash
@@ -224,7 +224,7 @@ Remove the legacy directory from the working tree and commit:
 
 ```bash
 git rm -r design/research/reports/<slug>
-git commit -m "research: retire legacy report <slug> to git history, superseded by synthesis/<topic>"
+git commit -m "research: retire legacy report <slug> to git history, superseded by extractions/<topic>"
 ```
 
 ### 5. Retire Distillation Plan

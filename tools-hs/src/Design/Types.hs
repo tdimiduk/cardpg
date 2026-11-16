@@ -239,6 +239,14 @@ instance FromJSON IndexItem where
 docTypeCompatibility :: Text -> Set Text
 docTypeCompatibility dt =
   case T.toLower (T.strip dt) of
+    "extraction" ->
+      Set.fromList
+        [ "empirical extraction"
+        , "extraction"
+        , "doc-type:empirical-extraction"
+        , "doc-type:extraction"
+        , "doc-type:research-synthesis"
+        ]
     "synthesis" ->
       Set.fromList
         ["research synthesis", "synthesis", "doc-type:research-synthesis", "doc-type:synthesis"]
@@ -295,6 +303,7 @@ docTypeCompatibility dt =
 docTypeCanonicalTag :: Text -> Text
 docTypeCanonicalTag dt =
   case T.toLower (T.strip dt) of
+    "extraction" -> "doc-type:empirical-extraction"
     "synthesis" -> "doc-type:research-synthesis"
     "overview" -> "doc-type:research-overview"
     "literature-note" -> "doc-type:literature-note"
@@ -309,7 +318,8 @@ docTypeCanonicalTag dt =
 
 frontmatterRequiredDirs :: [FilePath]
 frontmatterRequiredDirs =
-  [ "research/synthesis"
+  [ "research/extractions"
+  , "research/synthesis"
   , "research/consequences"
   , "research/theory/readings"
   ]

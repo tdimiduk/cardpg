@@ -20,11 +20,22 @@ Research in caRdPG operates across two distinct epistemological tracks:
 
 ### Track A: Verisimilitude Research (Physical Reality & Factual Bedrock)
 
-The evidence-based foundation for our "Casual Realism" guiding principle. Governed by [.agent/standards/empirical_research_standards.md](../../.agent/standards/empirical_research_standards.md) and investigated by specialized subagents (`source_harvester`, `empirical_synthesizer`, `verisimilitude_auditor`).
+The evidence-based foundation for our "Casual Realism" guiding principle. Governed by [.agent/standards/empirical_research_standards.md](../../.agent/standards/empirical_research_standards.md) and investigated by specialized subagents (`source_harvester`, `empirical_synthesizer`).
 
-- **[verisimilitude-sources.yaml](verisimilitude-sources.yaml)**: Master bibliography of vetted historical treatises, archaeological data, and scientific/medical publications.
-- **[synthesis/](synthesis/)**: Domain-grouped empirical syntheses (`combat/`, `physiology-and-survival/`, `load-and-locomotion/`, `cognition-and-social/`, `craft-and-material/`). Start at each domain's `_overview.md` (`doc_type: "overview"`) for headline invariants and a routing table into the deeper topic syntheses (without prescribing game mechanics).
-- **[consequences/](consequences/)**: Rules-independent trauma, failure, and hardship consequence databases (`consequence-database.md` hub and `consequences-*.md` domain registries) calibrated against empirical syntheses.
+Research in `design/research/` separates raw empirical findings from cross-cutting design syntheses in a **3-layer architecture** (`sources/` $\to$ `extractions/` $\to$ `synthesis/`), so neither layer fights the epistemological rules of the other:
+
+- **[verisimilitude-sources.yaml](verisimilitude-sources.yaml)** & **[sources/](sources/)**: Master bibliography and local vault of vetted historical treatises, archaeological data, and scientific/medical publications (`extracted.md` / `extracted.txt`).
+- **[extractions/](extractions/)**: Flat directory of narrow, single-phenomenon empirical reference files (`doc_type: "extraction"`) paired 1:1 with machine-audited `.citations.yaml` sidecars. Strictly domain-pure (zero game concepts or rules). **Answers:** _"What is empirically true in physical/historical reality?"_
+- **[synthesis/](synthesis/)**: Flat directory of cross-cutting, game-concept-organized analytical syntheses (`doc_type: "synthesis"`, no `.citations.yaml` required). Bridges `extractions/` and Track B readings to Casual Realism design goals. **Answers:** _"How does empirical reality map to Casual Realism design goals and tabletop game concepts?"_ **Portability Test:** A synthesis document should be something a designer could pick up with minimal friction if writing a _different_ game in the same genre with completely different rules—mapping from reality to Casual Realism goals without getting anchored or bogged down in CardPG's current rules.
+- **[consequences/](consequences/)**: Rules-independent trauma, failure, and hardship consequence databases (`consequence-database.md` hub and `consequences-*.md` domain registries) calibrated against empirical extractions.
+
+#### The Boundary Check
+
+| Layer                       | Question Answered                                                                             | Epistemological Scope                                                                                                                   |
+| :-------------------------- | :-------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
+| **`research/extractions/`** | _"What is empirically true in physical/historical reality?"_                                  | Narrow, single-phenomenon facts backed 1:1 by verbatim quotes from `sources/`. Zero game rules or tabletop concepts.                    |
+| **`research/synthesis/`**   | _"How does empirical reality map to Casual Realism design goals and tabletop game concepts?"_ | Cross-cutting, genre-portable design syntheses linking `extractions/` and Track B readings without anchoring to CardPG's current rules. |
+| **`iteration/` & `rules/`** | _"How do we implement this in CardPG's specific card economy, schemas, and rules right now?"_ | Concrete CardPG mechanics, card schemas, Mini-DSL, and rules modules.                                                                   |
 
 ### Track B: Ludology & Game Design Theory (Systems & Secondary Sources)
 
@@ -42,24 +53,24 @@ All internal syntheses and literature notes must include standardized YAML front
 
 ```yaml
 ---
-title: "Logistics & Equipment Consequence Database"
-doc_type: "synthesis" # overview | report | synthesis | literature-note | card-database
+title: "Option-Generation Bandwidth, Bailout Selection, and Protective Concessions Across Time Horizons"
+doc_type: "synthesis" # extraction | synthesis | literature-note | card-database | meta
 track: "verisimilitude" # verisimilitude | ludology
-origin: "Gemini 2.5 Pro" # Tool or human that laid the foundation
+origin: "Gemini 4 Argon (Antigravity)" # Tool or human that laid the foundation
 epistemic_status:
-  confidence: "medium-low" # speculative | medium-low | medium | high
-  audited_by: "Gemini 3.8" # Optional: Set when a newer model reviews/corrects the document
+  confidence: "high" # speculative | medium-low | medium | high
+  audited_by: "Gemini 4 Argon (Antigravity)" # Optional: Set when a newer model reviews/corrects the document
   vetted_by_human: false # false | "Tom Dimiduk (YYYY-MM)"
-  vetting_notes: "Unvetted AI draft. Contains placeholder citations needing empirical validation."
+  vetting_notes: "Unvetted AI draft."
 related_files:
-  - "design/research/synthesis/physiology-and-survival/hardship-and-exertion.md"
+  - "design/research/extractions/hardship-and-exertion.md"
 ---
 ```
 
 ### Document Revision Rules:
 
 - **Human Vetting Invariant (`vetted_by_human`):** AI agents must **never** set `vetted_by_human: true` (or assign a human reviewer identifier). Only human designers may mark a document as vetted by a human. When an agent makes substantial edits, structural rewrites, or conceptual additions to any document, the agent **must flip `vetted_by_human` to `false`** and summarize the changes in `vetting_notes` for human re-review.
-- **Living Syntheses (`synthesis/`):** **Update in place.** Never spawn `-v2.md` files or delete living databases, as rules, card registries, and modules link to them directly. When a newer AI model audits or expands a file, update `audited_by` or `origin`, and update `confidence`. Git permanently preserves prior revisions.
+- **Living Extractions (`extractions/`) & Syntheses (`synthesis/`):** **Update in place.** Never spawn `-v2.md` files or delete living databases, as rules, syntheses, and modules link to them directly. When a newer AI model audits or expands a file, update `audited_by` or `origin`, and update `confidence`. Git permanently preserves prior revisions.
 
 ---
 
@@ -69,7 +80,9 @@ related_files:
 - **Quantification Standard:** When researching physical exertion, prioritize quantifiable metrics of energy expenditure. **Metabolic Equivalent of Task (METs)** is our system-agnostic standard for comparing action costs.
 - **External Archival Mandate:** Whenever an agent or researcher fetches an external paper, report, or essay, archive a clean local copy into `design/research/sources/` (`verisimilitude/`, `ludology/`, or `ephemera/`), commit it to the nested repository, and link it in the appropriate catalog via `local_archive`.
 - **Literature Sourcing & Human Escalation Protocol:** Follow the verified 5-tier open-access hierarchy (Internet Archive, Extension Bulletins, CDC Stacks/Federal guides, StatPearls, PMC) detailed in [.agent/standards/empirical_research_standards.md](../../.agent/standards/empirical_research_standards.md#4-literature-sourcing-ingestion-hierarchy--human-escalation) and [sources/README.md](sources/README.md). If a critical source is trapped behind an interactive gate/CAPTCHA, agents are explicitly empowered to request human web UI retrieval. If behind a paywall with no open-access equivalent, request human institutional library retrieval as a last resort.
-- **Constraint:** **Do not propose specific game mechanics here.** This directory establishes facts and theoretical frameworks. Mechanic design and rule brainstorming belong in `design/iteration/` and `design/rules/`.<!-- BEGIN AUTO-TOC -->
+- **Constraint:** **Do not propose specific CardPG game mechanics here.** This directory establishes empirical facts (`extractions/`) and genre-portable Casual Realism design syntheses and theoretical frameworks (`synthesis/`, `theory/readings/`). CardPG-specific mechanic design and rule brainstorming belong in `design/iteration/` and `design/rules/`.
+
+<!-- BEGIN AUTO-TOC -->
 
 ## Research Catalog
 
@@ -83,54 +96,34 @@ related_files:
 
 ### Living Research Syntheses (`synthesis/`)
 
-#### Combat & Kinematics (`synthesis/combat/`)
+| Document                                                                                                                                                | Summary                                                                                                                                                          |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Option-Generation Bandwidth, Bailout Selection, and Protective Concessions Across Time Horizons](synthesis/option-generation-and-bailout-bandwidth.md) | Cross-cutting synthesis bridging empirical extractions on option-generation bandwidth, sensorimotor timing, martial yielding, postural recovery, load carriag... |
 
-| Document                                                                                                                      | Summary                                                                                                                                                          |
-| :---------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Combat & Kinematics Research Overview](synthesis/combat/_overview.md)                                                        | Layer 1 domain overview summarizing human combat chronometrics, duel bioenergetics, haptic bind switching, weapon reach/lunge kinematics, and defensive yield... |
-| [Dynamics of the Duel](synthesis/combat/dynamics-of-duel.md)                                                                  | Synthesizes the key findings from 'The Dynamics of the Duel' report into a concise summary of actionable design principles for combat pacing.                    |
-| [Combat Spacing and Reach](synthesis/combat/combat-spacing-and-reach.md)                                                      | Synthesis of historical weapon lengths, armor, and fighting styles establishing a factual basis for a combatant's tactical threat bubble and reach.              |
-| [Combat Timelines and Tempos](synthesis/combat/combat-timelines-and-tempos.md)                                                | Synthesis of combat timescales covering physiological phases, performance degradation, and discrete tactical action durations.                                   |
-| [Action Duration, the Perceptual Present, and Motor Control](synthesis/combat/action-duration-and-perceptual-present.md)      | Cognitive neuroscience and motor-control synthesis of human action duration, the 2-3s perceptual present, and simultaneous action limits under stress.           |
-| [Movement Interception, Kinematics, and Close-Proximity Engagement](synthesis/combat/movement-interception-and-kinematics.md) | Biomechanical synthesis of close-proximity (1-4 m) movement interception, reaction latencies, turning radii, weapon reach chords, and counter-rush mechanics.    |
-| [Martial Defensive Yielding and Shield Triage](synthesis/combat/martial-defensive-yielding-and-shield-triage.md)              | Biomechanical and historical martial arts synthesis of defensive yielding, mitigation concessions (ward, deflection, footwork), cleavage limits, and recovery.   |
+### Empirical Extractions (`extractions/`)
 
-#### Physiology & Survival (`synthesis/physiology-and-survival/`)
-
-| Document                                                                                                                                          | Summary                                                                                                                                                          |
-| :------------------------------------------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Physiology & Survival Research Overview](synthesis/physiology-and-survival/_overview.md)                                                         | Layer 1 domain overview summarizing hemorrhagic shock triage, stress-induced analgesia, dehydration kinetics, cold-water immersion, subterranean gas toxicity... |
-| [Hardship and Exertion](synthesis/physiology-and-survival/hardship-and-exertion.md)                                                               | Synthesis of the functional impact of physical hardship, mapping real-world physiological stressors to severity levels for athletics, survival, and exploration. |
-| [Cold Water Immersion and Hypothermia Kinetics](synthesis/physiology-and-survival/cold-water-immersion-and-hypothermia.md)                        | Synthesis of cold-water immersion physiology and hypothermia kinetics, distinguishing acute cold shock and incapacitation from slow core cooling.                |
-| [Subterranean Gases and Blackdamp Toxicity](synthesis/physiology-and-survival/subterranean-gases-and-blackdamp-toxicity.md)                       | A synthesis of subterranean gas behavior, mine damps, flame extinction thresholds, and hypoxic syncope timelines grounded in Haldane (1895).                     |
-| [Hydration, Fluid Deficit Kinetics, and Clinical Dehydration Grading](synthesis/physiology-and-survival/hydration-and-fluid-deficit-kinetics.md)  | Clinical synthesis of adult dehydration grading (% total body water deficit), osmolar thresholds, systemic degradation, and oral vs. IV rehydration kinetics.    |
-| [Stress-Induced Analgesia and Acute Trauma Dissociation](synthesis/physiology-and-survival/stress-induced-analgesia.md)                           | Neurobiological synthesis of stress-induced analgesia, opioid and endocannabinoid pathways, threshold blunting vs. wind-up invariance, and decay kinetics.       |
-| [Battlefield Trauma Triage and Functional Persistence](synthesis/physiology-and-survival/battlefield-trauma-triage-and-functional-persistence.md) | Clinical trauma triage and shock kinetics synthesis covering blood-loss thresholds, lethal triad failure, TCCC concessions, and post-stress impairment cascades. |
-
-#### Load & Locomotion (`synthesis/load-and-locomotion/`)
-
-| Document                                                                                                                                               | Summary                                                                                                                                                          |
-| :----------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Load & Locomotion Research Overview](synthesis/load-and-locomotion/_overview.md)                                                                      | Layer 1 domain overview summarizing load carriage energetics, uneven-terrain mechanics, postural stability recovery, and flagging legacy load-carriage verifi... |
-| [Load Carriage, Rigging Biomechanics, and Transport Energetics](synthesis/load-and-locomotion/load-carriage-and-pack-biomechanics.md)                  | Quantitative synthesis of human and quadrupedal load carriage energetics, pack-frame pelvic force transfer, carry awkwardness, and equid carrying thresholds.    |
-| [Load Strain, Terrain Perturbation, and Locomotor Bailout Mechanics](synthesis/load-and-locomotion/load-strain-and-terrain-bailout-mechanics.md)       | Biomechanical synthesis of loaded locomotion on uneven terrain, covering metabolic cost surges, bailout concessions, and acute injury thresholds.                |
-| [Postural Perturbation, Loss of Equilibrium & Dynamic Recovery Mechanics](synthesis/load-and-locomotion/postural-perturbation-and-balance-recovery.md) | Biomechanical synthesis of postural perturbation thresholds, compensatory stepping and clinching concessions, fall failure kinematics, and recovery curves.      |
-
-#### Cognition & Social (`synthesis/cognition-and-social/`)
-
-| Document                                                                                                                                                   | Summary                                                                                                                                                          |
-| :--------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Cognition & Social Research Overview](synthesis/cognition-and-social/_overview.md)                                                                        | Layer 1 domain overview summarizing cognitive load-shedding, sleep debt, acoustic panic/C2 breakdown, and interpersonal face-work/trust repair, and routing r... |
-| [Cognitive Overload, Task Shedding, and Error Breakdown Under Stress](synthesis/cognition-and-social/cognitive-overload-and-task-shedding-under-stress.md) | Cognitive human-factors synthesis of attentional narrowing, adaptive task-shedding concessions, error breakdown modes, vigilance decrement, and sleep debt loss. |
-| [Interpersonal Face-Work, Poise Breakdown & Trust Repair](synthesis/cognition-and-social/interpersonal-face-work-and-trust-repair.md)                      | Psychosocial, neuroendocrine, and legal-historical synthesis of face-work threats, corrective rituals, deception cognitive costs, and trust recovery kinetics.   |
-| [Acute Panic and Command Cohesion Breakdown](synthesis/cognition-and-social/acute-panic-and-command-cohesion-breakdown.md)                                 | Quantitative synthesis of C2 communication overload, acute panic, acoustic trauma thresholds, task-shedding concessions, and recovery kinetics.                  |
-
-#### Craft & Material (`synthesis/craft-and-material/`)
-
-| Document                                                                                                                                                      | Summary                                                                                                                                                          |
-| :------------------------------------------------------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Craft & Material Research Overview](synthesis/craft-and-material/_overview.md)                                                                               | Layer 1 domain overview summarizing material failure limits, craft triage trade-offs, and workshop trauma timelines, and routing readers to topic syntheses i... |
-| [Craft Process Failure, Material Strain Triage & Workshop Trauma Mechanics](synthesis/craft-and-material/craft-process-failure-and-material-strain-triage.md) | Quantitative synthesis of craft material failure, workshop trauma thresholds (burns, fumes, strain), field triage concessions, and healing timelines.            |
+| Document                                                                                                                                                    | Summary                                                                                                                                                          |
+| :---------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Load Carriage, Rigging Biomechanics, and Transport Energetics](extractions/load-carriage-and-pack-biomechanics.md)                                         | Quantitative extraction of human and quadrupedal load carriage energetics, pack-frame pelvic force transfer, carry awkwardness, and equid carrying thresholds.   |
+| [Hardship and Exertion](extractions/hardship-and-exertion.md)                                                                                               | Empirical extraction of the functional impact of physical hardship, mapping real-world physiological stressors to severity levels for athletics, survival, an... |
+| [Dynamics of the Duel](extractions/dynamics-of-duel.md)                                                                                                     | Empirical extraction of duel bioenergetics, work-to-rest ratios, and action phase durations from combat sports and HEMA time-motion data.                        |
+| [Combat Spacing and Reach](extractions/combat-spacing-and-reach.md)                                                                                         | Empirical extraction of historical weapon lengths, armor, and lunge/reach kinematics establishing physical threat distances.                                     |
+| [Combat Timelines and Tempos](extractions/combat-timelines-and-tempos.md)                                                                                   | Empirical extraction of combat timescales covering physiological phases, performance degradation, and discrete tactical action durations.                        |
+| [Cold Water Immersion and Hypothermia Kinetics](extractions/cold-water-immersion-and-hypothermia.md)                                                        | Empirical extraction of cold-water immersion physiology and hypothermia kinetics, distinguishing acute cold shock and incapacitation from slow core cooling.     |
+| [Subterranean Gases and Blackdamp Toxicity](extractions/subterranean-gases-and-blackdamp-toxicity.md)                                                       | Empirical extraction of subterranean gas behavior, mine damps, flame extinction thresholds, and hypoxic syncope timelines grounded in Haldane (1895).            |
+| [Action Duration, the Perceptual Present, and Motor Control](extractions/action-duration-and-perceptual-present.md)                                         | Cognitive neuroscience and motor-control extraction of human action duration, the 2-3s perceptual present, and simultaneous action limits under stress.          |
+| [Movement Interception, Kinematics, and Close-Proximity Engagement](extractions/movement-interception-and-kinematics.md)                                    | Biomechanical extraction of close-proximity (1-4 m) movement interception, reaction latencies, turning radii, weapon reach chords, and counter-rush kinematics.  |
+| [Hydration, Fluid Deficit Kinetics, and Clinical Dehydration Grading](extractions/hydration-and-fluid-deficit-kinetics.md)                                  | Clinical extraction of adult dehydration grading (% total body water deficit), osmolar thresholds, systemic degradation, and oral vs. IV rehydration kinetics.   |
+| [Stress-Induced Analgesia and Acute Trauma Dissociation](extractions/stress-induced-analgesia.md)                                                           | Neurobiological extraction of stress-induced analgesia, opioid and endocannabinoid pathways, threshold blunting vs. wind-up invariance, and decay kinetics.      |
+| [Load Strain, Terrain Perturbation, and Locomotor Bailout Mechanics](extractions/load-strain-and-terrain-bailout-mechanics.md)                              | Biomechanical extraction of loaded locomotion on uneven terrain, covering metabolic cost surges, compensatory adjustments, and acute injury thresholds.          |
+| [Martial Defensive Yielding and Shield Triage](extractions/martial-defensive-yielding-and-shield-triage.md)                                                 | Biomechanical and historical martial arts extraction of defensive yielding, mitigation mechanics (ward, deflection, footwork), cleavage limits, and recovery.    |
+| [Cognitive Overload, Task Shedding, and Error Breakdown Under Stress](extractions/cognitive-overload-and-task-shedding-under-stress.md)                     | Cognitive human-factors extraction of attentional narrowing, adaptive task-shedding, error breakdown modes, vigilance decrement, and sleep debt loss.            |
+| [Postural Perturbation, Loss of Equilibrium & Dynamic Recovery Mechanics](extractions/postural-perturbation-and-balance-recovery.md)                        | Biomechanical extraction of postural perturbation thresholds, compensatory stepping and clinching responses, fall failure kinematics, and recovery curves.       |
+| [Battlefield Trauma Triage and Functional Persistence](extractions/battlefield-trauma-triage-and-functional-persistence.md)                                 | Clinical trauma triage and shock kinetics extraction covering blood-loss thresholds, lethal triad failure, TCCC interventions, and post-stress impairment cas... |
+| [Craft Process Failure, Material Strain Triage & Workshop Trauma Mechanics](extractions/craft-process-failure-and-material-strain-triage.md)                | Quantitative extraction of craft material failure, workshop trauma thresholds (burns, fumes, strain), field repair kinetics, and healing timelines.              |
+| [Interpersonal Face-Work, Poise Breakdown & Trust Repair](extractions/interpersonal-face-work-and-trust-repair.md)                                          | Psychosocial, neuroendocrine, and legal-historical extraction of face-work threats, corrective rituals, deception cognitive costs, and trust recovery kinetics.  |
+| [Acute Panic and Command Cohesion Breakdown](extractions/acute-panic-and-command-cohesion-breakdown.md)                                                     | Quantitative extraction of C2 communication overload, acute panic, acoustic trauma thresholds, task-shedding, and recovery kinetics.                             |
+| [Option-Generation Bandwidth, Take-the-First Heuristics, and Perceptual-Cognitive Decision Making](extractions/option-generation-and-decision-bandwidth.md) | Vault-bound empirical extraction of real-time option-generation volume, serial option quality decay, Take-the-First heuristics, temporal occlusion windows, s... |
 
 ### Consequence Databases (`consequences/`)
 

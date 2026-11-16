@@ -19,14 +19,16 @@ Research is not limited to combat trauma. It establishes the factual grounding a
 - **Cognitive & Neurological Stress:** Sensory disorientation (vestibular illusions), sustained vigilance degradation, acute panic physiology, acoustic trauma/tinnitus, social stress/trust dynamics.
 - **Ludological Grounding (Track B):** Structural game design theory, resource logistics, post-mortems, and player dynamics.
 
-### Strict Domain Separation: Factual Bedrock vs. Rules Engineering
+### Strict Domain Separation: Factual Bedrock vs. Synthesis vs. Rules Engineering
 
-Research syntheses and reports belong strictly to Track A (Verisimilitude / Factual Bedrock) or Track B (Ludological Foundations). They establish the objective physical, biological, and material constraints of reality:
+Research documents belong strictly to Track A (Verisimilitude / Factual Bedrock & Cross-Cutting Syntheses) or Track B (Ludological Foundations). They separate empirical reality from game-design mapping and CardPG-specific rules:
 
-- **What research documents:** Physical forces, energetic costs (METs), biological timelines, tissue recovery curves, material failure thresholds, cognitive degradation benchmarks, and functional constraints on human performance.
-- **Domain Purity (Zero Rules Bleed):** Syntheses and reports must **never** design, suggest, or prescribe card mechanics, card names, deck manipulation, dice rules, token systems, or game-specific procedural phases (e.g., naming game phases like "The Breather", creating card types like "Brain Fog cards", or proposing hand discard costs).
+- **Empirical Extractions (`design/research/extractions/<topic>.md`, `doc_type: "extraction"`):** Establish what is empirically true in physical, biological, historical, and material reality—forces, energetic costs (METs), biological timelines, tissue recovery curves, material failure thresholds, cognitive degradation benchmarks, and functional constraints on human performance.
+  - **Strict Domain Purity (Zero Game Concepts):** Extractions must **never** mention, design, suggest, or prescribe tabletop concepts, Casual Realism design goals, card mechanics, card names, deck manipulation, dice rules, token systems, or procedural phases (e.g., naming game phases like "The Breather", creating card types like "Brain Fog cards", or proposing hand discard costs).
+- **Research Syntheses (`design/research/synthesis/<topic>.md`, `doc_type: "synthesis"`):** Answer _"How does empirical reality map to Casual Realism design goals and tabletop game concepts?"_ Cross-cutting analyses that bridge `extractions/` and Track B (`theory/readings/`) to genre-level design problems without anchoring on CardPG's current rules.
+  - **Portability Test:** A synthesis document should be something a designer could pick up with minimal friction if writing a _different_ game in the same genre with completely different rules—mapping from reality to Casual Realism goals without getting anchored or bogged down in CardPG's current card economy, schemas, or procedural phases.
 - **Prompt-Level Isolation:** Domain purity starts at prompt framing. When invoking research subagents (`source_harvester`, `empirical_synthesizer`) or running search queries, never mention "CardPG", card game design, or tabletop mechanics—frame requests purely around physical, material, or biological phenomena (e.g., "Investigate the kinematics and biomechanics of movement interception..."). Introducing game concepts primes LLM attention toward gamified tropes and corrupts the factual baseline.
-- **Where rules translation happens:** Translating factual realities into playable tabletop systems belongs exclusively to Rules Engineering (`design/rules/` and `design/iteration/`), mediated by the Systems Design workflow and evaluated via the Rules Verification Triangle.
+- **Where CardPG rules translation happens:** Translating empirical findings and genre syntheses into concrete CardPG card mechanics, schemas, Mini-DSL, and procedures belongs exclusively to Rules Engineering (`design/rules/` and `design/iteration/`), mediated by the Systems Design workflow and evaluated via the Rules Verification Triangle.
 
 ---
 
@@ -125,10 +127,11 @@ When acquiring new literature, prioritize automated access through open reposito
 
 1. **Source Vault Bundle (`design/research/sources/<track>/<slug>/`):** Authentic capture and deterministic text extraction (`metadata.yaml`, `source.<ext>`, `extracted.<ext>`).
 2. **Source Database Entry (`verisimilitude-sources.yaml` / `ludology-sources.yaml`):** Structured catalog entry with bibliographic metadata, `local_archive` pointer, `epistemic_grade`, and vetting summary.
-3. **Living Research Synthesis (`design/research/synthesis/<domain>/*.md`):** Updated in place with epistemic frontmatter (`_overview.md` uses `doc_type: "overview"` for Layer 1 domain summaries; topic files use `doc_type: "synthesis"`). Synthesizes empirical metrics, physical thresholds, biological failure modes, clinical timelines, and functional capabilities into domain-pure reference tables and quantitative models. Syntheses must **never** prescribe card game mechanics, card names, deck rules, or tabletop procedures.
-4. **Consequence Databases (`design/research/consequences/*.md`):** Rules-independent trauma, failure, and hardship consequence tables (`consequence-database.md` hub and `consequences-*.md` domain registries) calibrated against empirical syntheses.
-5. **Legacy Research Report Archive (`design/research/reports/<slug>/`):** Immutable historical archive of external Gemini Deep Research runs (`prompt.md`, `meta.yaml`, `report.md`). Agents must never author new report folders in this directory; all new research produces living syntheses in `synthesis/` (Track A) or literature notes in `theory/readings/` (Track B).
-6. **Literature Note (`design/research/theory/readings/*.md`):** Analytical notes deconstructing external game design essays and adapting their insights to CardPG.
+3. **Empirical Extraction (`design/research/extractions/<topic>.md`):** Flat directory (no domain subdirectories or `_overview.md` files) updated in place with epistemic frontmatter (`doc_type: "extraction"`) and a paired `<topic>.citations.yaml` sidecar. Captures narrow, single-phenomenon collections of empirical metrics, physical thresholds, biological failure modes, clinical timelines, and functional capabilities backed 1:1 by verbatim quotes from `sources/`. Strictly domain-pure—must contain **zero** game concepts, card mechanics, deck rules, or tabletop procedures.
+4. **Living Research Synthesis (`design/research/synthesis/<topic>.md`):** Flat directory (no domain subdirectories) updated in place with epistemic frontmatter (`doc_type: "synthesis"`; no `.citations.yaml` sidecar required). Cross-cutting, game-concept-organized analytical syntheses that link `extractions/*.md` and Track B `theory/readings/*.md` via standard markdown links and map empirical reality to Casual Realism design goals. Must pass the **Portability Test**: useful to a designer writing a _different_ game in the same genre with completely different rules, without getting anchored or bogged down in CardPG's current rules or card schemas.
+5. **Consequence Databases (`design/research/consequences/*.md`):** Rules-independent trauma, failure, and hardship consequence tables (`consequence-database.md` hub and `consequences-*.md` domain registries) calibrated against empirical extractions (`extractions/*.md`).
+6. **Legacy Research Report Archive (`design/research/reports/<slug>/`):** Immutable historical archive of external Gemini Deep Research runs (`prompt.md`, `meta.yaml`, `report.md`). Agents must never author new report folders in this directory; all new research produces empirical extractions in `extractions/` and/or living syntheses in `synthesis/` (Track A) or literature notes in `theory/readings/` (Track B).
+7. **Literature Note (`design/research/theory/readings/*.md`):** Analytical notes deconstructing external game design essays and adapting their insights to CardPG.
 
 ---
 
@@ -137,7 +140,7 @@ When acquiring new literature, prioritize automated access through open reposito
 Before designing a new rule, subsystem, or module, agents assess whether the system has adequate factual bedrock:
 
 1. **Inventory Operational Assumptions:** What physical interactions, materials, environmental stresses, or physiological limits does this mechanic touch?
-2. **Cross-Reference Existing Vault:** Scan `design/research/index.yaml` and `verisimilitude-sources.yaml`. Does an existing synthesis or vaulted source supply empirical numbers?
+2. **Cross-Reference Existing Vault:** Scan `design/research/index.yaml` and `verisimilitude-sources.yaml`. Does an existing extraction, synthesis, or vaulted source supply empirical numbers?
 3. **Isolate Factual Gaps:** Formulate precise, quantitative research questions:
    - What are the physical thresholds? (e.g., at what temperature does hypothermia impair dexterity?)
    - What are the timescales? (e.g., how long does it take for a draft horse to recover from muscle strain?)
@@ -170,7 +173,7 @@ When auditing game mechanics, cards, or rules modules, agents must distinguish b
 
 ## 7. Structured Claim Citations & Machine-Audited Verbatim Quotes
 
-To guarantee verisimilitude while avoiding brittle document-wide vetting resets—and to keep synthesis `.md` files compact for downstream design agents—empirical syntheses in `design/research/synthesis/` anchor factual claims and quantitative parameters in `.md` prose/tables using `[^slug-claim]` markers backed by a **paired `<topic>.citations.yaml` sidecar** (inline 4-space indented GFM footnote blocks remain supported for `theory/readings/` and legacy documents).
+To guarantee verisimilitude while avoiding brittle document-wide vetting resets—and to keep extraction `.md` files compact and auditable—empirical extractions in `design/research/extractions/<topic>.md` (`doc_type: "extraction"`) anchor factual claims and quantitative parameters in `.md` prose/tables using `[^slug-claim]` markers backed by a **paired `<topic>.citations.yaml` sidecar** (inline 4-space indented GFM footnote blocks remain supported for `theory/readings/` and legacy documents). Cross-cutting design syntheses in `design/research/synthesis/<topic>.md` (`doc_type: "synthesis"`) cite `extractions/*.md` and `theory/readings/*.md` via standard markdown links and do not require `.citations.yaml` sidecars.
 
 ### A. Sidecar & Footnote Syntax
 
@@ -184,11 +187,11 @@ poppel-2009-temporal-integration:
   status: unverified
 ```
 
-For documents citing another repository document (such as higher-level `_overview.md` documents or design specs citing a synthesis), `source:` may reference a repo-relative `.md`, `.txt`, or `.yaml` path instead of a vault slug:
+For documents citing another repository document (such as a design spec or consequence table using a citation sidecar to quote an extraction), `source:` may reference a repo-relative `.md`, `.txt`, or `.yaml` path instead of a vault slug:
 
 ```yaml
 combat-parry-cadence:
-  source: design/research/synthesis/combat/combat-timelines-and-tempos.md
+  source: design/research/extractions/combat-timelines-and-tempos.md
   locator: "Section 2"
   quote: "Exact verbatim excerpt copied from the cited repository document."
   status: unverified
@@ -217,17 +220,17 @@ All quotes are mechanically verified against primary vault text (or cited repo f
 ```bash
 ./scripts/audit-citations
 # Or target a single file and auto-populate #Lstart-Lend line anchors:
-./scripts/audit-citations design/research/synthesis/<topic>.md -u
+./scripts/audit-citations design/research/extractions/<topic>.md -u
 ```
 
-`audit-citations` recursively scans `design/research/synthesis/` and `design/research/consequences/` (plus `design/research/theory/readings/` under `--all`), normalizes typographic differences (curly quotes, dashes, whitespace, line wraps), verifies that every segment in a quote appears in proper sequence within the source text, writes `#Lstart-Lend` anchors into `<topic>.citations.yaml` (or inline blocks) under `-u`, and enforces strict 1:1 referential integrity (every `[^id]` in `.md` must resolve to `.citations.yaml` or an inline definition, and every key in `.citations.yaml` must be referenced in `.md`). Paired `*.citations.yaml` files are automatically exempted from `design/research/index.yaml` registration by `./scripts/audit-index`, which also fails if an orphan `.citations.yaml` lacks a `.md` partner.
+`audit-citations` recursively scans `design/research/extractions/`, `design/research/synthesis/`, and `design/research/consequences/` (plus `design/research/theory/readings/` under `--all`), normalizes typographic differences (curly quotes, dashes, whitespace, line wraps), verifies that every segment in a quote appears in proper sequence within the source text, writes `#Lstart-Lend` anchors into `<topic>.citations.yaml` (or inline blocks) under `-u`, and enforces strict 1:1 referential integrity (every `[^id]` in `.md` must resolve to `.citations.yaml` or an inline definition, and every key in `.citations.yaml` must be referenced in `.md`). Paired `*.citations.yaml` files are automatically exempted from `design/research/index.yaml` registration by `./scripts/audit-index`, which also fails if an orphan `.citations.yaml` lacks a `.md` partner.
 
 ### E. The Vault-Bound Extraction Protocol (Zero-Unanchored-Prose)
 
-Because `audit-citations` only checks claims that have a `[^slug-claim]` footnote, un-footnoted prose or table rows can silently bypass verification. To prevent LLM hallucination and interpolation during synthesis authoring, all agents must follow the **Vault-Bound Extraction Protocol**:
+Because `audit-citations` only checks claims that have a `[^slug-claim]` footnote, un-footnoted prose or table rows can silently bypass verification. To prevent LLM hallucination and interpolation during empirical extraction, the **Vault-Bound Extraction Protocol** strictly governs `design/research/extractions/<topic>.md` (`doc_type: "extraction"`):
 
-1. **Zero Unanchored Claims:** Every quantitative parameter, latency, threshold, biomechanical cascade, or empirical claim in a synthesis document—and **every row** in a reference table—must carry at least one structured `[^slug-claim]` footnote. Never write free-form explanatory prose from model pretraining memory. If a number or claim cannot be backed by an exact verbatim quote in the local vault, **do not write it**.
-2. **No Speculative Extrapolation Across Game Taxonomies:** Never extrapolate a general scientific model (e.g., human error taxonomies or stress curves) across a comprehensive matrix of game actions (such as `colors-of-action.md` or fantasy/arcane categories) by inventing plausible-sounding clinical failure modes. Syntheses document only what is empirically measured in the vaulted sources.
+1. **Zero Unanchored Claims:** Every quantitative parameter, latency, threshold, biomechanical cascade, or empirical claim in an extraction document (`design/research/extractions/<topic>.md`)—and **every row** in a reference table—must carry at least one structured `[^slug-claim]` footnote. Never write free-form explanatory prose from model pretraining memory. If a number or claim cannot be backed by an exact verbatim quote in the local vault, **do not write it**.
+2. **Strict Single-Phenomenon Scope & Zero Game Concepts:** Extractions document only what is empirically measured in the vaulted sources—never include tabletop terminology, Casual Realism framing, or game-concept mappings, and never extrapolate a general scientific model across a matrix of game actions (such as `colors-of-action.md` or fantasy/arcane categories). Cross-cutting, genre-portable mappings belong in `design/research/synthesis/<topic>.md` (`doc_type: "synthesis"`).
 3. **Single-Source Subagent Extraction First:** Dispatch `empirical_synthesizer` targeting **strictly one vaulted source bundle** (`extracted.md` or `extracted.txt`) per invocation to keep raw source text out of the main context and return only structured table rows paired 1:1 with verbatim `quote:` and `locator:` footnotes.
-4. **Micro-Slicing & Immediate Verification Gate:** Integrate verified claims into `design/research/synthesis/<topic>.md` in small micro-slices ($\le 20\text{–}30$ lines at a time) rather than full-document rewrites. Run `./scripts/audit-citations design/research/synthesis/<topic>.md -u` immediately after each edit. If any quote fails verification, fix or reject the claim before proceeding.
-5. **Topic Granularity (One Physical Phenomenon per Synthesis):** Keep synthesis documents tightly scoped to a specific physical or physiological domain (e.g., slip/balance biomechanics, cold-water immersion, load carriage) rather than monolithic multi-pillar compendia.
+4. **Micro-Slicing & Immediate Verification Gate:** Integrate verified claims into `design/research/extractions/<topic>.md` in small micro-slices ($\le 20\text{–}30$ lines at a time) rather than full-document rewrites. Run `./scripts/audit-citations design/research/extractions/<topic>.md -u` immediately after each edit. If any quote fails verification, fix or reject the claim before proceeding.
+5. **Topic Granularity (One Physical Phenomenon per Extraction):** Keep extraction documents in the flat `design/research/extractions/` directory tightly scoped to a specific physical or physiological phenomenon (e.g., postural perturbation and balance recovery, cold-water immersion, load carriage) rather than monolithic multi-pillar compendia. Cross-cutting syntheses combining multiple extractions belong in `design/research/synthesis/<topic>.md`.

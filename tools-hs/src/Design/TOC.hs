@@ -349,19 +349,39 @@ generateResearchToc designRoot = do
              in T.pack (unwords (map cap ws))
 
       synthesisBlocks <-
-        if orderedDomains == [""]
-          then do
-            synthesisRows <- mapM (formatRelRow "research/") synthItems
-            pure [makeMarkdownTable ["Document", "Summary"] synthesisRows, ""]
+        if null synthItems
+          then pure []
           else
-            concat
-              <$> mapM
-                ( \d -> do
-                    let dItems = orderDomainItems [it | it <- synthItems, domainOf it == d]
-                    rows <- mapM (formatRelRow "research/") dItems
-                    pure [domainHeading d, "", makeMarkdownTable ["Document", "Summary"] rows, ""]
-                )
-                orderedDomains
+            if orderedDomains == [""]
+              then do
+                synthesisRows <- mapM (formatRelRow "research/") synthItems
+                pure
+                  [ "### Living Research Syntheses (`synthesis/`)"
+                  , makeMarkdownTable ["Document", "Summary"] synthesisRows
+                  , ""
+                  ]
+              else do
+                domBlocks <-
+                  concat
+                    <$> mapM
+                      ( \d -> do
+                          let dItems = orderDomainItems [it | it <- synthItems, domainOf it == d]
+                          rows <- mapM (formatRelRow "research/") dItems
+                          pure [domainHeading d, "", makeMarkdownTable ["Document", "Summary"] rows, ""]
+                      )
+                      orderedDomains
+                pure (["### Living Research Syntheses (`synthesis/`)", ""] ++ domBlocks)
+
+      let extractionItems = getItemsFrom "empirical_extractions"
+      extractionRows <- mapM (formatRelRow "research/") extractionItems
+      let extractionBlock =
+            if null extractionRows
+              then []
+              else
+                [ "### Empirical Extractions (`extractions/`)"
+                , makeMarkdownTable ["Document", "Summary"] extractionRows
+                , ""
+                ]
 
       let rawConseqItems = getItemsFrom "consequence_databases"
           (hubItems, domConseqItems) =
@@ -396,10 +416,9 @@ generateResearchToc designRoot = do
             , "### Bibliographies & Bedrock"
             , makeMarkdownTable ["Document", "Summary"] bedrockRows
             , ""
-            , "### Living Research Syntheses (`synthesis/`)"
-            , ""
             ]
               ++ synthesisBlocks
+              ++ extractionBlock
               ++ conseqBlock
               ++ reportBlock
               ++ [ "### Game Design Theory (`theory/readings/`)"

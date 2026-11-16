@@ -10,9 +10,9 @@ epistemic_status:
 related_files:
   - "design/rules/core-rules.md"
   - "design/philosophy/design-precepts.md"
-  - "design/research/synthesis/combat/action-duration-and-perceptual-present.md"
-  - "design/research/synthesis/combat/combat-timelines-and-tempos.md"
-  - "design/research/synthesis/combat/dynamics-of-duel.md"
+  - "design/research/extractions/action-duration-and-perceptual-present.md"
+  - "design/research/extractions/combat-timelines-and-tempos.md"
+  - "design/research/extractions/dynamics-of-duel.md"
 ---
 
 # Design Brief: Crisis Round Duration and Phrase Cadence
@@ -97,4 +97,4 @@ We recommend retaining **Round** as the primary mechanical container in procedur
 
 - [ ] Update `design/rules/core-rules.md` Section 3 to explicitly anchor Crisis Time rounds at roughly 2 seconds ("a phrase of action").
 - [ ] Incorporate the "Phrase of Arms" concept into `design/rules/players-guide.md` to ground player decision-making.
-- [ ] Cross-reference round duration in `design/research/synthesis/combat/combat-timelines-and-tempos.md`.
+- [ ] Cross-reference round duration in `design/research/extractions/combat-timelines-and-tempos.md`.

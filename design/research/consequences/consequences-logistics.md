@@ -10,8 +10,8 @@ epistemic_status:
   vetting_notes: "NEEDS SOURCE CHECK (no .citations.yaml sidecar): Consequence rows lack structured [^id] inline citations and a paired .citations.yaml sidecar for machine-verified quote checking. Stripped ungrounded legacy-report rows; retained 8 vaulted-source items and linked craft-process-failure-and-material-strain-triage and load-strain-and-terrain-bailout-mechanics."
 related_files:
   - "design/research/consequences/consequence-database.md"
-  - "design/research/synthesis/craft-and-material/craft-process-failure-and-material-strain-triage.md"
-  - "design/research/synthesis/load-and-locomotion/load-strain-and-terrain-bailout-mechanics.md"
+  - "design/research/extractions/craft-process-failure-and-material-strain-triage.md"
+  - "design/research/extractions/load-strain-and-terrain-bailout-mechanics.md"
   - "design/research/verisimilitude-sources.yaml"
 ---
 

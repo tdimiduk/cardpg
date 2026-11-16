@@ -285,6 +285,8 @@ resolveIndexTarget relPath _docType =
    in if
         | "research/" `isPrefixOf` p ->
             if
+              | "research/extractions/" `isPrefixOf` p ->
+                  ("research/index.yaml", ["design_process_and_research", "empirical_extractions"])
               | "research/synthesis/" `isPrefixOf` p ->
                   ("research/index.yaml", ["design_process_and_research", "research_synthesis"])
               | "research/consequences/" `isPrefixOf` p ->

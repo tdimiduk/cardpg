@@ -10,7 +10,7 @@ epistemic_status:
   vetting_notes: "NEEDS SOURCE CHECK (no .citations.yaml sidecar): Consequence rows lack structured [^id] inline citations and a paired .citations.yaml sidecar for machine-verified quote checking. All 10 consequence items grounded in empirical clinical burn management, occupational biomechanics, toxicology, and blast injury literature."
 related_files:
   - "design/research/consequences/consequence-database.md"
-  - "design/research/synthesis/physiology-and-survival/hardship-and-exertion.md"
+  - "design/research/extractions/hardship-and-exertion.md"
   - "design/research/verisimilitude-sources.yaml"
 ---
 

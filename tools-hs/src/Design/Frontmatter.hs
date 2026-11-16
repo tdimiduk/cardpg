@@ -254,6 +254,7 @@ scaffoldFrontmatter relPath content =
       dirs = splitDirectories relPath
       fileName = takeFileName relPath
       (docType, track) = case dirs of
+        ("research" : "extractions" : _) -> ("extraction", Verisimilitude)
         ("research" : "synthesis" : _) ->
           if fileName == "_overview.md"
             then ("overview", Verisimilitude)

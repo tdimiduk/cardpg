@@ -380,9 +380,9 @@ sub_indexes:
   - core-concept:tempo
   - core-concept:verisimilitude
   - doc-type:content-library
+  - doc-type:empirical-extraction
   - doc-type:literature-note
   - doc-type:meta
-  - doc-type:research-overview
   - doc-type:research-synthesis
   - pillar:combat
   - pillar:crafting

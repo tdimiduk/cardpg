@@ -51,6 +51,7 @@ import Design.Citations
   , buildNormalizedSource
   , decolumnizeLines
   , extractMarkdownCitationRefs
+  , extractMarkdownCitationRefsWithLines
   , formatLocator
   , isStructured
   , isVetted
@@ -299,6 +300,11 @@ test_scaffolding =
         assertEqual "Track" (Just Verisimilitude) fm.track
         assertBool "Contains --- fence" ("---\n" `T.isPrefixOf` newContent)
         assertBool "Contains body" ("First paragraph" `T.isInfixOf` newContent)
+    , testCase "Scaffolds extraction doc under research/extractions" $ do
+        let content = "# Dynamic Injury Mechanics\n\nFirst paragraph of text."
+            (fm, _) = scaffoldFrontmatter "research/extractions/injury-mechanics.md" content
+        assertEqual "DocType" "extraction" fm.docType
+        assertEqual "Track" (Just Verisimilitude) fm.track
     , testCase "Scaffolds overview doc for _overview.md under research/synthesis" $ do
         let content = "# Combat Overview\n\nDomain overview."
             (fm, _) = scaffoldFrontmatter "research/synthesis/combat/_overview.md" content
@@ -321,6 +327,10 @@ test_indexOps =
         assertEqual "Header comments" "# Header line 1\n# Header line 2\n\n" header
         assertEqual "Rest" "root_key:\n  child: value\n" rest
     , testCase "Resolves index target based on path" $ do
+        assertEqual
+          "extractions target"
+          ("research/index.yaml", ["design_process_and_research", "empirical_extractions"])
+          (resolveIndexTarget "research/extractions/foo.md" "extraction")
         assertEqual
           "synthesis target"
           ("research/index.yaml", ["design_process_and_research", "research_synthesis"])
@@ -677,6 +687,8 @@ test_bundler =
             classifyAuthority "design/iteration/fatigue/proposal.md" @?= ActiveIteration
         , testCase "Research synthesis" $
             classifyAuthority "design/research/synthesis/armor.md" @?= EmpiricalResearchSynthesis
+        , testCase "Research extractions" $
+            classifyAuthority "design/research/extractions/armor.md" @?= EmpiricalResearchSynthesis
         , testCase "Research consequences" $
             classifyAuthority "design/research/consequences/consequences-combat.md"
               @?= EmpiricalResearchSynthesis
@@ -1077,6 +1089,23 @@ test_citations =
                 assertBool "Reports dangling ref" (any ("dangling" `T.isInfixOf`) errs)
                 assertBool "Reports unused sidecar key" (any ("unused-key" `T.isInfixOf`) errs)
               _ -> assertFailure "Expected 1 document result"
+    , testCase "Skips YAML frontmatter when extracting citation refs and preserves line numbers" $ do
+        let mdWithFm =
+              T.unlines
+                [ "---"
+                , "title: \"Sample\""
+                , "vetting_notes: \"Lacks [^ignored-fm] inline citations.\""
+                , "---"
+                , ""
+                , "Body claim[^real]."
+                ]
+        extractMarkdownCitationRefsWithLines mdWithFm @?= [(6, "real")]
+        let mdUnterminatedRule =
+              T.unlines
+                [ "---"
+                , "Body claim[^still-scanned]."
+                ]
+        extractMarkdownCitationRefsWithLines mdUnterminatedRule @?= [(2, "still-scanned")]
     , testCase "Resolves internal repo .md files via source: and formats internal links idempotently" $ do
         let internalLink = "[combat-timelines-and-tempos.md#L42-L44](../synthesis/combat-timelines-and-tempos.md#L42-L44)"
         formatLocator

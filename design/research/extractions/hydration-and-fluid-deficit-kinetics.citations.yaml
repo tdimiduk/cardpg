@@ -1,0 +1,329 @@
+statpearls-tbw-compartments:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Pathophysiology ([extracted.md#L56](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L56))"
+  quote: "The human body is composed of 55% to 65% water (total body water), with two-thirds intracellular and one-third extracellular. Of the extracellular water, one-fifth is found in the intravascular space."
+  status: unverified
+
+statpearls-volume-depletion:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Pathophysiology ([extracted.md#L58](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L58))"
+  quote: "Dehydration is often used interchangeably with hypovolemia or volume depletion, which is a reduction in intravascular volume.[1] Both of these can coexist in some conditions like inadequate fluid intake, gastrointestinal losses through diarrhea or vomiting, osmotic diuresis, and excessive sweating."
+  status: unverified
+
+statpearls-etiology-obligatory:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Etiology ([extracted.md#L32](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L32))"
+  quote: "Body water is lost through the skin, lungs, kidneys, and gastrointestinal tract. Dehydration occurs when water loss exceeds replacement and may result from the loss of free water with or without sodium. This condition often arises when obligatory water losses are not adequately replaced."
+  status: unverified
+
+statpearls-three-types:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Pathophysiology: Types of Dehydration ([extracted.md#L72-L74](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L72-L74))"
+  quote: "Isotonic dehydration: This occurs when water and sodium are lost in equal proportions, as seen in conditions such as vomiting, diarrhea, and hemorrhage. This leads to hypovolemia or reduced plasma volume, manifesting as tachycardia, hypotension, and diminished organ perfusion. ... Hypertonic dehydration: This occurs when free water loss exceeds sodium loss, resulting in hypernatremia and increased plasma osmolality (>300 mOsm/kg). ... An increased osmotic gradient draws water out of cells, leading to intracellular volume contraction. ... Hypotonic dehydration: This occurs when sodium loss exceeds water loss, resulting in hyponatremia; it is commonly seen in individuals using diuretics or those with chronic kidney disease (CKD) or adrenal insufficiency. Hyponatremia results in decreased osmotic gradient, which drives water into the cells, leading to intracellular swelling and concurrent extracellular volume depletion."
+  status: unverified
+
+statpearls-clinical-grading:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Introduction ([extracted.md#L26](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L26))"
+  quote: "Clinically, dehydration ranges from mild symptoms, such as thirst and fatigue, to severe manifestations, including confusion, hypotension, and multiple organ dysfunction."
+  status: unverified
+
+statpearls-physical-signs:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: History and Physical ([extracted.md#L106](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L106))"
+  quote: "The physical examination may reveal tachycardia, hypotension upon standing, and delayed capillary refill, indicating reduced intravascular volume ... Severe cases may present with confusion, lethargy, or even coma, especially with hypernatremia. Dark-colored urine and oliguria are frequently observed, and in extreme cases, dehydration can lead to shock, characterized by profound hypotension, cool, moist, and clammy skin, and poor circulation to vital organs."
+  status: unverified
+
+statpearls-prognosis-severity:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Prognosis Based on Severity ([extracted.md#L226-L227](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L226-L227))"
+  quote: "Mild-to-moderate dehydration: Most cases resolve quickly with oral or intravenous fluid replacement, and patients typically recover within 24 to 48 hours without complications. ... Severe dehydration: The prognosis worsens if hypovolemia, electrolyte imbalances, or organ dysfunction develop. If left untreated, severe dehydration can lead to hypovolemic shock, acute kidney injury, and multiple organ failure."
+  status: unverified
+
+statpearls-osmolality-thresholds:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Laboratory Evaluation ([extracted.md#L114](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L114))"
+  quote: "direct measurement of serum osmolality is a valuable diagnostic marker for assessing hypertonic dehydration, with values greater than 295 mOsm/kg suggesting impending dehydration, and greater than 300 mOsm/kg indicating current dehydration. ... However, it cannot detect isotonic dehydration, and the rate of fluid loss can influence its accuracy."
+  status: unverified
+
+statpearls-nhanes:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Introduction ([extracted.md#L22](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L22))"
+  quote: "defining dehydration as a urine osmolality of 800 mOsm/kg or greater, an estimated 29.5% of adults in the United States were classified as dehydrated."
+  status: unverified
+
+statpearls-lab-evaluation:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Laboratory Evaluation ([extracted.md#L116-L120](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L116-L120))"
+  quote: "Hypernatremia (sodium >145 mEq/L) suggests water loss or hypertonic dehydration, whereas hyponatremia (sodium <135 mEq/L) indicates sodium loss or hypotonic dehydration. ... Elevated lactate (>2 mmol/L) suggests tissue hypoperfusion and may indicate hypovolemic shock. ... Urine specific gravity greater than 1.020 and urine osmolality exceeding 450 mOsm/kg indicate concentrated urine, reflecting renal compensation for fluid loss. ... Urine sodium levels below 20 mEq/L and Fractional Excretion of Sodium (FENa) less than 1% suggest hypovolemia"
+  status: unverified
+
+statpearls-bun-cr:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Laboratory Evaluation ([extracted.md#L116](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L116))"
+  quote: "A blood urea nitrogen-to-creatinine ratio (BUN:Cr) greater than 20:1 suggests prerenal azotemia, consistent with volume depletion, due to increased proximal tubular urea reabsorption and water retention with vasopressin release."
+  status: unverified
+
+statpearls-ivc-collapse:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Point-of-Care Assessments ([extracted.md#L124](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L124))"
+  quote: "IVC diameter less than 2.1 cm with more than 50% inspiratory collapse suggests low right atrial pressure and possible intravascular volume depletion."
+  status: unverified
+
+statpearls-salivary-osm:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Point-of-Care Assessments ([extracted.md#L126](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L126))"
+  quote: "salivary osmolality, with values more than 93 mOsm showing good sensitivity and specificity for detecting both hypertonic and isotonic dehydration."
+  status: unverified
+
+statpearls-ort-mechanisms:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Mild-to-Moderate Dehydration ([extracted.md#L134](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L134))"
+  quote: "Oral rehydration therapy (ORT) is the preferred treatment for mild-to-moderate dehydration if the patient can tolerate oral intake. ... The physiological basis of ORT is that coupled sodium-glucose cotransport across the intestinal brush border remains intact even during diarrhea, enabling enhanced water absorption. ... ORT may require less volume than intravenous fluid therapy to achieve a similar pressor effect because oral fluid has an independent pressor effect mediated by the portal-hepatic osmoreceptor reflex."
+  status: unverified
+
+statpearls-ort-dose:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Mild-to-Moderate Dehydration: ORT administration ([extracted.md#L145](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L145))"
+  quote: "Adults should consume 1 to 2 liters of oral rehydration over the first 4 hours, continuing as needed to maintain hydration."
+  status: unverified
+
+statpearls-ors-reduced-osm:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Mild-to-Moderate Dehydration ([extracted.md#L138](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L138))"
+  quote: "Reduced-osmolarity oral rehydration solutions (<250 mOsm/L) are preferred over the older standard WHO-ORS (311 mOsm/L), as they reduce the risk of hypernatremia."
+  status: unverified
+
+statpearls-ors-recipe:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Mild-to-Moderate Dehydration ([extracted.md#L142](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L142))"
+  quote: "Homemade oral rehydration solution: Half teaspoon salt + 6 teaspoons sugar + 1 liter of water."
+  status: unverified
+
+statpearls-iv-fluids:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Severe Dehydration ([extracted.md#L151](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L151))"
+  quote: "Isotonic crystalloids: Lactated Ringer solution, Plasma-Lyte A, or 0.9% normal saline are preferred first-line management options. Balanced crystalloids, such as Lactated Ringer solution or Plasma-Lyte, may reduce the risk of hyperchloremic metabolic acidosis and major adverse kidney events compared with 0.9% normal saline in hospitalized and critically ill adults."
+  status: unverified
+
+statpearls-sodium-correction:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Electrolyte and Acid-Base Correction: Hypernatremia ([extracted.md#L162](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L162))"
+  quote: "Previous recommendations have been to reduce serum sodium by no more than 10 mEq/L per 24 hours (or 0.5 mmol/L per hour) for chronic or unknown-duration hypernatremia to avoid cerebral edema. ... In acute hypernatremia (developed over hours), rapid correction at 1 mmol/L per hour is appropriate and improves prognosis without increasing the risk of cerebral edema."
+  status: unverified
+
+statpearls-sodium-hyponatremia:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Electrolyte and Acid-Base Correction: Hyponatremia ([extracted.md#L163](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L163))"
+  quote: "Hypovolemic hyponatremia should be treated with isotonic crystalloid solutions to restore intravascular volume. If symptomatic (eg, seizures and confusion), hypertonic saline (3% NaCl) should be administered cautiously under close monitoring, with a correction rate not exceeding 4 to 8 mEq/L per 24 hours to avoid osmotic demyelination syndrome."
+  status: unverified
+
+statpearls-hypernatremia-mortality:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Death and Mortality Risk ([extracted.md#L309](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L309))"
+  quote: "If left untreated, hypernatremia can have a mortality rate as high as 50% when sodium levels exceed 160 mEq/L."
+  status: unverified
+
+statpearls-sodium-pearls:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Pearls and Other Issues ([extracted.md#L355-L357](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L355-L357))"
+  quote: "The previous recommendation was to slowly correct hypernatremia, not exceeding 6 to 12 mEq/L per 24 hours, to prevent cerebral edema. However, emerging evidence suggests that rapid correction at 1 mmol/L per hour is appropriate and improves prognosis without increasing the risk of cerebral edema. ... A slower sodium correction is preferred for hyponatremia, with a correction rate not exceeding 4 to 8 mEq/L per 24 hours (ideally 4-6 mEq/L per 24 hours). ... In severe hyponatremia, rapid volume repletion may cause a sharp rise in serum sodium, increasing the risk of central pontine myelinolysis."
+  status: unverified
+
+statpearls-daily-intake:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Deterrence and Patient Education ([extracted.md#L337](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L337))"
+  quote: "adults are generally encouraged to consume between 2 and 3 liters of water daily.[59] Patients should adjust fluid intake based on their activity level."
+  status: unverified
+
+statpearls-poor-prognosis:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Prognosis: Poor prognostic factors ([extracted.md#L239-L240](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L239-L240))"
+  quote: "Poor prognostic factors ... Serum osmolality more than 300 mOsm/kg.[1]"
+  status: unverified
+
+statpearls-urine-volume:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Complications: Renal Complications ([extracted.md#L260](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L260))"
+  quote: "Chronic dehydration reduces urine volume and increases solute supersaturation, which promotes the formation of calcium oxalate and uric acid stones."
+  status: unverified
+
+statpearls-urine-output-target:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Monitoring and Prevention ([extracted.md#L189](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L189))"
+  quote: "Urine output goal: More than or equal to 0.5 mL/kg/h, indicating normal hydration status."
+  status: unverified
+
+statpearls-adh-raas:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Pathophysiology: Physiological Mechanisms ([extracted.md#L64-L66](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L64-L66))"
+  quote: "Specialized neurons in the hypothalamus (osmoreceptors) can detect increased plasma osmolality and trigger a thirst response, promoting increased water intake. ... When plasma osmolality increases, the posterior pituitary gland secretes ADH, also known as arginine vasopressin (AVP). AVP acts on V2 receptors in the renal collecting duct to insert aquaporin-2 (AQP2) water channels into the apical membrane, increasing water reabsorption and concentrating the urine. ... When intravascular volume is low, the kidneys release renin, which converts angiotensinogen into angiotensin I. The angiotensin-converting enzyme (ACE) then converts angiotensin I to angiotensin II. Angiotensin II stimulates aldosterone release from the adrenal glands, which increases sodium reabsorption through epithelial sodium channels in the distal nephron. Water reabsorption occurs secondarily by following the osmotic gradient created by sodium transport."
+  status: unverified
+
+statpearls-systemic-effects:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Pathophysiology: Systemic Effects of Dehydration ([extracted.md#L80-L84](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L80-L84))"
+  quote: "Cardiovascular effects: Hypovolemia decreases cardiac output, which stimulates tachycardia and hypotension. In severe cases, shock and multiple organ failure may occur. ... Neurological effects: Hypertonic dehydration induces an osmotic shift, causing brain cells to shrink and leading to delirium, confusion, and seizures. ... Renal effects: Reduced renal perfusion can lead to an acute kidney injury, presenting with oliguria or anuria. ... Gastrointestinal effects: Hypoperfusion of the gut mucosa can lead to ischemic injury, resulting in nausea and impaired nutrient absorption. ... Musculoskeletal effects: Fluid and electrolyte imbalances can cause muscle cramps, weakness, and an increased risk of falls"
+  status: unverified
+
+statpearls-neurological-effects:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Complications: Neurological Complications ([extracted.md#L272-L275](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L272-L275))"
+  quote: "Cognitive impairment and delirium: Dehydration can reduce cerebral perfusion, causing confusion, disorientation, and delirium ... Seizures: Electrolyte imbalances such as hypernatremia or hyponatremia can disrupt neuronal function, leading to seizures and altered mental status. ... Cerebral edema: Rapid correction of hypernatremia can cause osmotic shifts, resulting in brain swelling and increased intracranial pressure. ... Cerebral hemorrhage: Severe hypernatremia can cause brain shrinkage, leading to vascular rupture and intracranial hemorrhage."
+  status: unverified
+
+statpearls-orthostatic-falls:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Complications: Cardiovascular Complications ([extracted.md#L267](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L267))"
+  quote: "Orthostatic hypotension and falls: Reduced circulating volume can cause dizziness and syncope upon standing, increasing the risk of falls and fractures"
+  status: unverified
+
+statpearls-musculoskeletal-effects:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Complications: Musculoskeletal Complications ([extracted.md#L285](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L285))"
+  quote: "Muscle spasms and weakness: Electrolyte imbalances, including sodium, potassium, and magnesium deficiencies, can lead to muscle spasms and weakness."
+  status: unverified
+
+statpearls-rhabdomyolysis:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Complications: Musculoskeletal Complications ([extracted.md#L286](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L286))"
+  quote: "Risk of rhabdomyolysis: Severe dehydration, particularly in athletes, military personnel, or patients with critical illness, can trigger muscle breakdown, presenting with myoglobinuria and acute kidney injury."
+  status: unverified
+
+statpearls-renal-effects:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Complications: Renal Complications ([extracted.md#L258](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L258))"
+  quote: "Acute kidney injury: Reduced renal perfusion due to dehydration leads to prerenal azotemia, which, if not managed promptly, can progress to acute tubular necrosis."
+  status: unverified
+
+statpearls-education-intake:
+  source: statpearls-2023-adult-dehydration-pathophysiology
+  locator: "Section: Deterrence and Patient Education ([extracted.md#L337](../sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology/extracted.md#L337))"
+  quote: "Excessive water intake in older adults can lead to hyponatremia; therefore, balanced hydration solutions are recommended to maintain proper electrolyte levels."
+  status: unverified
+
+the-2021-shigella-dysentery:
+  source: the-2021-brief-history-of-shigella
+  locator: "Section: Dysentery - Clinical Symptoms and Transmission ([extracted.md#L22](../sources/verisimilitude/the-2021-brief-history-of-shigella/extracted.md#L22))"
+  quote: "The disease ranges from mild diarrhea to frank dysentery, which is marked by fever, abdominal pain and cramps, tenesmus, and the passage of bloody, mucoid stools ... These symptoms are manifestations of the ability of _Shigella_ to invade, and multiply within, epithelial cells of the large intestine, spread to adjacent cells, and ultimately kill the infected cells."
+  status: unverified
+
+cmnr-1994-dehydration-thresholds:
+  source: cmnr-1994-food-components-performance
+  locator: "Part II: Food Components That May Optimize Physical Performance, p. 232 ([extracted.txt#L12323-L12334](../sources/verisimilitude/cmnr-1994-food-components-performance/extracted.txt#L12323-L12334))"
+  quote: "sweating can reach 3 to 4 liters. A water loss equivalent to 2 percent of body weight will impair cardiovascular function and the thermal regulatory ... mechanisms of the body ... Water loss of 4 percent of body weight will reduce muscle endurance and work capacity ... Water loss that exceeds 6 percent of body weight will drastically hamper physical performance and possibly lead to severe heat injury."
+  status: unverified
+
+roth-1999-roman-water:
+  source: roth-1999-logistics-roman-army
+  locator: "Chapter 1: Supply Needs and Rations, pp. 36–37 ([extracted.txt#L2280-L2373](../sources/verisimilitude/roth-1999-logistics-roman-army/extracted.txt#L2280-L2373))"
+  quote: "The most basic need of troops in the field is not food, but liquid. ... but without liquids death will follow in a matter of days. ... soldiers on the march would have required at least two liters per day in order to operate effectively."
+  status: unverified
+
+roth-1999-salt-water:
+  source: roth-1999-logistics-roman-army
+  locator: "Chapter 1: Supply Needs and Rations, p. 41 ([extracted.txt#L2556-L2584](../sources/verisimilitude/roth-1999-logistics-roman-army/extracted.txt#L2556-L2584))"
+  quote: "Human salt and water requirements are closely linked: the body needs extra sodium chloride to retain water ... modern armies issued salt tablets to soldiers during periods of extreme heat stress."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-field-prevalence:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Results — Occupational study — Hydration ([extracted.md#L109](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L109))"
+  quote: "The average USG across all industries was 1.023±0.001, at the onset of a work shift and 1.023±0.001 at the end; with 70% (range 44–92% across the five different industries) of the workers initiating work and 69% (range; 14–100%) ending their work shift with a USG level ≥1.020 (see Fig 2)."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-mod-null:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Abstract — Results ([extracted.md#L15](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L15))"
+  quote: "At this hydration level, HYPER was associated with reductions in simple motor task performance by 4±1%, math task by 4±1%, math and pinch by 9±3% and visuo-motor tracking by 16±4% (_all P<0_._05_ compared to baseline), whereas no significant changes were observed when the heat stress was MOD (_P_>0.05)."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-target-pinch:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Results — Performance measures in the simple, complex and combined tasks — TARGET*PINCH performance ([extracted.md#L135](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L135))"
+  quote: "In the DEH session HYPER reduced performance by 4.2±1.0% compared to BASELINE (*P<0*.*001*) and with euhydration HYPER was also associated with a small but significant (_P = 0_._033)_ decrease in performance (_by 2_._5±1_._0%_) compared to BASELINE. There were no other differences within the EUH session and no significant differences between sessions (_all P>0_._05_—see Fig 3 and Table 2)."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-math-type:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Abstract — Results ([extracted.md#L15](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L15))"
+  quote: "At this hydration level, HYPER was associated with reductions in simple motor task performance by 4±1%, math task by 4±1%, math and pinch by 9±3% and visuo-motor tracking by 16±4% (_all P<0_._05_ compared to baseline) ... In the euhydration session, HYPER reduced complex (tracking) motor performance by 10±3% and simple pinch by 3±1% (_both P<0_._05_, compared to baseline), while performance in the two cognitively dominated tasks were unaffected when dehydration was prevented (_P>0_._05_)."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-math-type-errors:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Results — Performance measures in the simple, complex and combined tasks — MATH*TYPE errors ([extracted.md#L147](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L147))"
+  quote: "The number of errors did not change during the EUH session (similar at baseline, MOD and HYPER). In contrast, a significant increase in incorrect answers was observed during the DEH session with more than two fold more mistakes during HYPER compared to BASELINE (*P<0*.*001*) and the occurrence of errors during DEH HYPER was significantly higher compared to EUH HYPER (_P<0_._05_—see Table 2)."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-math-pinch:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Results — Performance measures in the simple, complex and combined tasks — MATH*PINCH performance ([extracted.md#L151](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L151))"
+  quote: "In the DEH session, performance was lowered by 9.0±3.3% in HYPER compared to BASELINE (*P<0*.*001)* and MOD (_P<0_._01)_. In contrast, during the EUH session no significant differences in performance was observed (_all P>0_._05)_, but responses across sessions were significantly different (see Fig 5 and Table 2)."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-vmt:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Results — Performance measures in the simple, complex and combined tasks — VMT performance ([extracted.md#L157](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L157))"
+  quote: "HYPER reduced complex motor performance by 10.5±3.3% in the EUH session (_P<0_._01_) and by 16.2±3.9% (_P<0_._001_) in the DEH session compared to BASELINE. In both sessions the performance was also impaired from MOD to HYPER (_P<0_._01)_, but the reduction in performance was not different across sessions (see Fig 6 and Table 2)."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-hr-bpm:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Discussion ([extracted.md#L171](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L171))"
+  quote: "The higher heart rate associated with dehydration (141 vs. 131 bpm) equivalent to 7% increase in dehydration HYPER compared to euhydration HYPER, signifies an overall elevation of cardiovascular stress."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-hr-p:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Results — Laboratory study — Heart rate ([extracted.md#L125](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L125))"
+  quote: "Furthermore, the HR response was augmented in HYPER during the DEH session compared to EUH (_P = 0_._031_—see Table 1)."
+  status: unverified
+
+castellani-2009-hypohydration-cold-performance-tt-work:
+  source: castellani-2009-hypohydration-cold-performance
+  locator: "Section 3.2, p. 35-5 ([extracted.txt#L347-L352](../sources/verisimilitude/castellani-2009-hypohydration-cold-performance/extracted.txt#L347-L352))"
+  quote: "Total work in Temp HYP was lower than Temp EUH (P = 0.012). There was no effect of hydration in the Cold (Cold EUH vs. Cold HYP) and no independent effect of environment on performance (Cold EUH vs. Temp EUH). Associated mean power outputs from Table 1 were 140 ± 30 (Temp HYP), 152 ± 30 (Temp EUH), 154 ± 36 (Cold EUH), and 150 ± 35 (Cold HYP) W. Viewed individually, all 8 subjects performed worse when hypohydrated in temperate air, while only 5 of 8 experienced the same from hypohydration in the cold."
+  status: unverified
+
+castellani-2009-hypohydration-cold-performance-tt-pct-change:
+  source: castellani-2009-hypohydration-cold-performance
+  locator: "Section 3.2, p. 35-6 ([extracted.txt#L360-L366](../sources/verisimilitude/castellani-2009-hypohydration-cold-performance/extracted.txt#L360-L366))"
+  quote: "The change was significantly larger for Temp (-7.6 ± 5.9%) than Cold (-2.7 ± 4.9%) (P = 0.021). The means and 95% confidence limits for performance (-12.6 to -2.7% Temp; -6.8 to 1.4% Cold) provide the likely range of the true change effects and illustrate why there is a difference between HYP and EUH within Temp, but not within Cold (i.e., confidence interval crosses zero for Cold). In addition, only the range of the confidence interval for Temp falls entirely outside the a priori zone of indifference (P = 0.04, one-sample t-test), which provides evidence that the negative effect of hypohydration on performance in temperate air is also of practical importance."
+  status: unverified
+
+castellani-2009-hypohydration-cold-performance-hyp-cognition:
+  source: castellani-2009-hypohydration-cold-performance
+  locator: "Abstract, p. 35-1 ([extracted.txt#L118-L125](../sources/verisimilitude/castellani-2009-hypohydration-cold-performance/extracted.txt#L118-L125))"
+  quote: "Volunteers also completed one hour of militarily-relevant cognitive testing: 30 min of simulated sentry duty/marksmanship, 20 min of a visual vigilance task, a self-report workload assessment, and a mood questionnaire. Cognitive testing was conducted before and after exercise. ... HYP did not alter any cognitive, psychomotor, or self-report parameter in either environment before or after exercise."
+  status: unverified
+
+castellani-2009-hypohydration-cold-performance-sentry-table:
+  source: castellani-2009-hypohydration-cold-performance
+  locator: "Table 2, p. 35-10 ([extracted.txt#L631-L644](../sources/verisimilitude/castellani-2009-hypohydration-cold-performance/extracted.txt#L631-L644))"
+  quote: "Measure Temperature Exercise Temperate Cold Before After Sentry Duty Simulation Target Detection Latency (s) 0.94(0.21) 1.06(0.23) * 0.99(0.21) 1.01(0.24) Accuracy of Shots (%) 40.18(16.75) 48.12(19.15) 45.42(18.07) 42.89(18.74) Total Response Latency (s) 5.36(0.26) 5.35(0.24) 5.39(0.25) 5.32(0.24) Friend Foe Discrimination (%) 98.03(1.89) 97.67(2.24) 97.52(2.27) 98.19(1.81) * Number of Targets Detected 238.75(1.39) 239.19(1.17) 239.13(1.26) 238.81(1.33) Scanning Visual Vigilance Hits 11.31(4.37) 7.78(6.12) 9.22(5.77) 9.88(5.45) False Alarms 5.20(3.03) 6.27(2.76) 5.63(2.26) 5.83(3.50) Reaction Time 1.47(0.19) 1.35(0.49) 1.37(0.44) 1.45(0.31) * Indicates significant main effect at p < .05"
+  status: unverified
+
+castellani-2009-hypohydration-cold-performance-thermoregulation:
+  source: castellani-2009-hypohydration-cold-performance
+  locator: "Section 3.3.2, p. 35-7 ([extracted.txt#L441-L448](../sources/verisimilitude/castellani-2009-hypohydration-cold-performance/extracted.txt#L441-L448))"
+  quote: "HR for Temp HYP at 30-min was higher than for Temp EUH and Cold HYP. Both Temp HYP and Cold HYP were higher than Temp EUH (~5 b/min, P>0.05) and Cold EUH (~11 b/min, P<0.05) at 60-min. RPE increased over time with no differences among trials (60-min > 30-min, P<0.05). Tre increased significantly over time in all trials (Figure 3A). At rest, Tre was higher in both Cold compared to Temp trials due to rigorous shivering. No differences among trials were seen at 30-min, but Temp HYP was higher than Cold EUH (0.4°C, P<0.05) and Temp EUH (0.3°C, P<0.05) at exercise cessation. Tsk was significantly lower in the Cold (Fig 3B) and was independent of hydration status."
+  status: unverified
+
+castellani-2009-hypohydration-cold-performance-cold-strain:
+  source: castellani-2009-hypohydration-cold-performance
+  locator: "Section 4.0, p. 35-13 ([extracted.txt#L807-L810](../sources/verisimilitude/castellani-2009-hypohydration-cold-performance/extracted.txt#L807-L810))"
+  quote: "However, in this study, we produced moderate cold strain without hypothermia, as indicated by the absence of a decline in core temperature. In fact, the observed increase in core temperature in the cold condition is not unexpected due to shivering and peripheral vasoconstriction. This response is commonly observed early in cold air conditions (4; 26)."
+  status: unverified
+
+castellani-2009-hypohydration-cold-performance-cold-literature:
+  source: castellani-2009-hypohydration-cold-performance
+  locator: "Section 1.0, p. 35-2 ([extracted.txt#L153-L159](../sources/verisimilitude/castellani-2009-hypohydration-cold-performance/extracted.txt#L153-L159))"
+  quote: "Recent examination of the same parameters during exercise in cooler environments (3 – 8°C) indicates that core temperature elevations associated with hypohydration are significantly reduced (19; 26). Tachycardia is also attenuated and stroke volume and cardiac output better preserved during progressive dehydration up to – 4% of body mass during both moderate (50%VO2max) (26) and more intense (72%VO2max) (19) exercise-cold stress. Taken together, cardiovascular strain attributed to hyperthermia and hypovolemia in warm and hot climates is blunted in cooler conditions, which may preserve endurance exercise performance."
+  status: unverified
+
+statpearls-2023-hypothermia-cold-diuresis:
+  source: statpearls-2023-hypothermia
+  locator: "## History and Physical ([extracted.md#L68](../sources/verisimilitude/statpearls-2023-hypothermia/extracted.md#L68))"
+  quote: "\"Cold diuresis\" may occur due to peripheral vasoconstriction, leading to increased diuresis and subsequent volume depletion."
+  status: unverified

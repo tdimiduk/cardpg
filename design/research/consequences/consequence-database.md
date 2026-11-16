@@ -15,14 +15,14 @@ related_files:
   - "design/research/consequences/consequences-crafting.md"
   - "design/research/consequences/consequences-arcane.md"
   - "design/research/consequences/consequences-logistics.md"
-  - "design/research/synthesis/physiology-and-survival/battlefield-trauma-triage-and-functional-persistence.md"
-  - "design/research/synthesis/physiology-and-survival/cold-water-immersion-and-hypothermia.md"
-  - "design/research/synthesis/physiology-and-survival/hydration-and-fluid-deficit-kinetics.md"
-  - "design/research/synthesis/load-and-locomotion/load-strain-and-terrain-bailout-mechanics.md"
-  - "design/research/synthesis/load-and-locomotion/postural-perturbation-and-balance-recovery.md"
-  - "design/research/synthesis/craft-and-material/craft-process-failure-and-material-strain-triage.md"
-  - "design/research/synthesis/physiology-and-survival/hardship-and-exertion.md"
-  - "design/research/synthesis/combat/dynamics-of-duel.md"
+  - "design/research/extractions/battlefield-trauma-triage-and-functional-persistence.md"
+  - "design/research/extractions/cold-water-immersion-and-hypothermia.md"
+  - "design/research/extractions/hydration-and-fluid-deficit-kinetics.md"
+  - "design/research/extractions/load-strain-and-terrain-bailout-mechanics.md"
+  - "design/research/extractions/postural-perturbation-and-balance-recovery.md"
+  - "design/research/extractions/craft-process-failure-and-material-strain-triage.md"
+  - "design/research/extractions/hardship-and-exertion.md"
+  - "design/research/extractions/dynamics-of-duel.md"
 ---
 
 # Consequence Database Hub

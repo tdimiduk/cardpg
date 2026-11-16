@@ -1,0 +1,58 @@
+---
+title: "Option-Generation Bandwidth, Take-the-First Heuristics, and Perceptual-Cognitive Decision Making"
+doc_type: "extraction"
+track: "verisimilitude"
+origin: "Gemini 4 Argon (Antigravity)"
+epistemic_status:
+  confidence: "high"
+  audited_by: "Gemini 4 Argon (empirical_synthesizer)"
+  vetted_by_human: false
+  vetting_notes: "Vault-bound empirical extraction of real-time option-generation volume, serial option quality decay, Take-the-First (TTF) heuristics across occlusion and deliberation windows, RPD serial evaluation, perceptual cue clustering, action-capability scaling, and decision-reinvestment under pressure (Gründel et al. 2013; Ashford et al. 2021; Breton 2005)."
+related_files:
+  - "design/research/extractions/cognitive-overload-and-task-shedding-under-stress.md"
+  - "design/research/extractions/action-duration-and-perceptual-present.md"
+  - "design/research/synthesis/option-generation-and-bailout-bandwidth.md"
+vault_sources:
+  - "design/research/sources/verisimilitude/grundel-2013-option-generation-perceptual-cognitive"
+  - "design/research/sources/verisimilitude/ashford-2021-decision-making-team-sports-review"
+  - "design/research/sources/verisimilitude/breton-2005-c-ooda-cognitive-decision-loop"
+---
+
+# Option-Generation Bandwidth, Take-the-First Heuristics, and Perceptual-Cognitive Decision Making
+
+## 1. Option-Generation Volume & Serial Quality Decay
+
+Under dynamic perceptual-motor constraints, human decision-makers do not construct parallel multi-attribute matrices of alternatives[^breton-2005-serial-evaluation]. Instead, following the _Take-the-First_ (TTF) heuristic and Recognition-Primed Decision (RPD) paradigms, performers generate a small number of realistic options serially in decreasing order of quality and retain their initial intuitive choice in the vast majority of trials[^grundel-2013-intuition-deliberation-paradigm][^grundel-2013-table-2-metrics]:
+
+| Parameter / Phenomenon                                      | Quantitative Value / Threshold                                                                                                                                                  | Experimental / Physical Context                                                                                                          | Primary Citation                                                                                |
+| :---------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------- |
+| Active performer option-generation volume                   | Low-skilled players: $2.0 \pm 0.3$ options; High-skilled players: $2.1 \pm 0.3$ options                                                                                         | Johnson & Raab (2003) option-generation paradigm across 15 frozen dynamic game scenes ($N = 73$)                                         | [^grundel-2013-option-count-by-group][^grundel-2013-table-2-metrics]                            |
+| Strategist / coach option-generation volume                 | High-skilled coaches: $2.3 \pm 0.4$ options; Low-skilled coaches: $2.5 \pm 0.4$ options ($F(3, 72) = 10.63, p < 0.01, f = 0.57$)                                                | Explicit sideline strategizing role vs. implicit player execution ($D = 0.27\text{ to }0.46, p \le 0.02$)                                | [^grundel-2013-option-count-by-group][^grundel-2013-implicit-vs-explicit-processing]            |
+| Serial option quality decay (first vs. mean of all options) | First choice quality: $7.2 \pm 1.0$ to $7.6 \pm 0.6$ (out of 10); Mean quality of all generated options: $6.2 \pm 0.6$ to $6.7 \pm 0.4$ ($F(3, 72) = 3.26, p = 0.03, f = 0.35$) | Subsequent options generated after the first intuitive candidate drop ~0.9–1.0 points in expert rating                                   | [^grundel-2013-table-2-metrics][^grundel-2013-option-quality-and-consistency]                   |
+| First-to-final choice retention (consistency)               | $0.7 \pm 0.2$ to $0.8 \pm 0.2$ (70%–80% retention of first option; $F(3, 69) = 0.38, p = 0.77$)                                                                                 | Final deliberated choice ($7.0\text{–}7.9$ quality) retains the initial intuitive option in 70%–80% of cases                             | [^grundel-2013-table-2-metrics][^grundel-2013-option-quality-and-consistency]                   |
+| Naturalistic RPD Level 1–3 distribution                     | Level 1 (single sufficient match), Level 2 (atypical diagnosis), Level 3 (multi-option mental rehearsal; rarely verbalized)                                                     | Naturalistic sports decision studies ($N = 23$ ice hockey, $N = 10$ rugby, $N = 7$ basketball/volleyball); independent serial evaluation | [^ashford-2021-ndm-sufficient-option][^ashford-2021-rpd-levels][^breton-2005-serial-evaluation] |
+
+---
+
+## 2. Temporal Windows & Deliberation Invariance
+
+Empirical manipulations of occlusion timing ($0\text{–}400\text{ ms}$), post-occlusion pause duration ($7.5\text{ s}$ vs. $30\text{ s}$), and scene structure demonstrate how available time interacts with option generation[^ashford-2021-basevitch-occlusion][^ashford-2021-musculus-ttf][^grundel-2013-flicker-structure-anova]:
+
+| Temporal Regime / Task                                                    | Quantitative Window / Latency                                                                                                                                                             | Empirical Decision Effect                                                                                                                                                                             | Primary Citation                                                                 |
+| :------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------- |
+| Sub-second temporal occlusion ($0\text{–}400\text{ ms}$)                  | $0\text{ ms}$, $200\text{ ms}$, and $400\text{ ms}$ occlusion trials ($N = 40$)                                                                                                           | Less time demands automatic/intuitive first-option execution; extended time allows high-skilled performers to complement intuition with analytical exploration                                        | [^ashford-2021-basevitch-occlusion]                                              |
+| Multi-second post-occlusion invariance ($7.5\text{ s}$ vs. $30\text{ s}$) | Short-time ($7.5\text{ s}$) vs. long-time ($30\text{ s}$) paused decision frames ($N = 169$)                                                                                              | "Less-is-more" Take-the-First heuristic holds across both $7.5\text{ s}$ and $30\text{ s}$ windows; generating fewer options yields more accurate initial responses for both experts and near-experts | [^ashford-2021-musculus-ttf]                                                     |
+| Conscious multi-option deliberation penalty                               | Deliberative vs. intuitive decision-makers ($N = 54$ across expert, near-expert, non-expert)                                                                                              | Tendency to consciously process and deliberate over options reduces decision success relative to intuitive action                                                                                     | [^ashford-2021-raab-laborde-deliberation]                                        |
+| Scene structure change-detection latency                                  | High structure: $4,766\text{–}5,473\text{ ms}$; Medium structure: $4,605\text{–}6,111\text{ ms}$; Low structure: $7,305\text{–}10,061\text{ ms}$ ($F(2, 69) = 75.22, p < 0.01, f = 1.04$) | Detecting critical spatial changes in unstructured scenes requires $+3.1\text{ to }+3.3\text{ s}$ longer than in structured formations ($D = 3,067.9\text{ to }3,345.4\text{ ms}, p = 0.02$)          | [^grundel-2013-flicker-structure-anova][^grundel-2013-table-1-flicker-latencies] |
+
+---
+
+## 3. Perceptual, Biomechanical, and Cognitive Modulators
+
+| Modulating Factor                                        | Empirical Mechanism & Quantitative Effect                                                                                                                                                        | Primary Citation                                                                                                       |
+| :------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
+| Perceptual cue clustering & visual search adaptation     | Skilled performers cluster local cues into global patterns (e.g., defensive line width vs. individual gaps) and scale fixation counts to opponent density ($1\text{v}1$ vs. $11\text{v}11$)      | [^ashford-2021-cue-clustering][^ashford-2021-roca-visual-search]                                                       |
+| Spatial-temporal gap closure ($\tau$) vs. novice locking | Skilled actors decide to run or pass dynamically based on emerging spatial-temporal gaps ($\tau$), whereas less-skilled actors lock onto the first gap regardless of superior alternatives       | [^ashford-2021-correia-tau-gap]                                                                                        |
+| Action-capability scaling & defender foot posture        | Action selection scales directly to the actor's physical speed and skill relative to the gap; perturbing a defender's front foot timing/placement directly alters the attacker's drive direction | [^ashford-2021-passos-action-scaling][^ashford-2021-fuji-foot-perturbation][^ashford-2021-esteves-posture-calibration] |
+| Decision-reinvestment & rumination under pressure        | Engaging declarative rules (decision-reinvestment) or worrying about consequences (decision-rumination) degrades complex decision performance under pressure, though it aids simple tasks        | [^ashford-2021-reinvestment-pressure][^ashford-2021-reinvestment-complexity]                                           |
+| Working memory capacity under distraction                | Low working memory capacity increases susceptibility to secondary task-irrelevant distraction and limits the ability to apply task-specific declarative knowledge                                | [^ashford-2021-working-memory-distraction]                                                                             |

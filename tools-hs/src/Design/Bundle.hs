@@ -94,6 +94,8 @@ classifyAuthority rawPath =
             ActiveIteration
         | "design/research/synthesis/" `isPrefixOf` p
             || "research/synthesis/" `isPrefixOf` p
+            || "design/research/extractions/" `isPrefixOf` p
+            || "research/extractions/" `isPrefixOf` p
             || "design/research/consequences/" `isPrefixOf` p
             || "research/consequences/" `isPrefixOf` p ->
             EmpiricalResearchSynthesis

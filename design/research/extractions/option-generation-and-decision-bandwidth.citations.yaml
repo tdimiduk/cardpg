@@ -1,0 +1,131 @@
+grundel-2013-intuition-deliberation-paradigm:
+  source: grundel-2013-option-generation-perceptual-cognitive
+  locator: "Introduction & Materials and Methods — Decision-making test ([extracted.md#L22-L48](../sources/verisimilitude/grundel-2013-option-generation-perceptual-cognitive/extracted.md#L22-L48))"
+  quote: "Highly skilled athletes use both intuitive and deliberative processes; in high game tempo situations, they are able to make fast, intuitive, and accurate decisions, but when given the opportunity they are also able to deliberate this decision and propose other options (cf. Hogarth, 2001). ... Our decision-making test utilized a similar approach to that described by Johnson and Raab (2003) for handball and can be classified in the family of Guilford tests (Christensen et al., 1960; Berger and Guilford, 1969). ... At this point, participants provided one quick first decision (=intuition) followed by generation of as many realistic options as possible (=option generation). After the last option was named, they were asked to identify which one they would see as the best option (=deliberation)."
+  status: unverified
+
+grundel-2013-option-count-by-group:
+  source: grundel-2013-option-generation-perceptual-cognitive
+  locator: "Results — Decision-making test ([extracted.md#L101](../sources/verisimilitude/grundel-2013-option-generation-perceptual-cognitive/extracted.md#L101))"
+  quote: "In the decision-making test (Table 2), significant differences between groups were revealed in the number of options generated, *F*(3, 72) = 10.63, *p* < 0.01, *f* = 0.57. The difference between both of the player groups and both of the coaches groups was significant. The low-skilled players differed from the low-skilled coaches, *D* = 0.46, *p* < 0.01 and from the high-skilled coaches, *D* = 0.31, *p* < 0.01. Similarly, the high-skilled players differed from the low-skilled coaches, *D* = 0.41, *p* < 0.01, as well as from the high-skilled coaches *D* = 0.27, *p* = 0.02."
+  status: unverified
+
+grundel-2013-table-2-metrics:
+  source: grundel-2013-option-generation-perceptual-cognitive
+  locator: "Results — Table 2 ([extracted.md#L116-L120](../sources/verisimilitude/grundel-2013-option-generation-perceptual-cognitive/extracted.md#L116-L120))"
+  quote: "| Number of options | 2.0 | 0.3 | 2.1 | 0.3 | 2.5 | 0.4 | 2.3 | 0.4 |\n| Quality of the first choice | 7.2 | 1.0 | 7.6 | 0.6 | 7.4 | 0.9 | 7.5 | 0.7 |\n| Quality of the final choice | 7.0 | 1.0 | 7.5 | 0.7 | 7.9 | 1.0 | 7.6 | 0.6 |\n| Average option quality | 6.2 | 0.6 | 6.7 | 0.4 | 6.6 | 0.4 | 6.6 | 0.4 |\n| Consistency between first choice and final choice | 0.8 | 0.2 | 0.8 | 0.1 | 0.8 | 0.2 | 0.7 | 0.2 |"
+  status: unverified
+
+grundel-2013-option-quality-and-consistency:
+  source: grundel-2013-option-generation-perceptual-cognitive
+  locator: "Results — Decision-making test ([extracted.md#L101](../sources/verisimilitude/grundel-2013-option-generation-perceptual-cognitive/extracted.md#L101))"
+  quote: "Focusing on the quality of the options, there was neither a significant difference in the quality of the first choice between the groups, *F*(3, 69) = 0.74, *p* = 0.53, *f* = 0.18, 1−β = 0.21, nor in the quality of the final choice between the groups, *F*(3, 69) = 2.25, *p* = 0.09, *f* = 0.31, 1−β = 0.57, although in this latter case, the effect size was of moderate strength and the alpha value was approaching significance. A significant difference in the mean quality of all options was detected, *F*(3, 72) = 3.26, *p* = 0.03, *f* = 0.35, but the *post hoc* tests showed no significant differences between the groups. The consistency between the First and Final choice was also not significant, *F*(3, 69) = 0.38, *p* = 0.77, *f* = 0.13, 1−β = 0.12."
+  status: unverified
+
+grundel-2013-implicit-vs-explicit-processing:
+  source: grundel-2013-option-generation-perceptual-cognitive
+  locator: "Discussion ([extracted.md#L169-L171](../sources/verisimilitude/grundel-2013-option-generation-perceptual-cognitive/extracted.md#L169-L171))"
+  quote: "In the decision-making task, coaches reported more options than players but there were no differences between the skill groups. ... It seems that in lower levels of information processing, such as the more perceptual tasks, players outperform coaches, especially when the coaches have little or less qualified experience as players, while tasks with higher demands on information processing, like strategizing or decision-making, are more specifically related to coaching skill. Although this is obviously quite preliminary, it seems plausible that players would use more implicit ways of information processing in contrast to coaches who need to be very explicit in their processing."
+  status: unverified
+
+grundel-2013-flicker-structure-anova:
+  source: grundel-2013-option-generation-perceptual-cognitive
+  locator: "Results — Flicker-test ([extracted.md#L72](../sources/verisimilitude/grundel-2013-option-generation-perceptual-cognitive/extracted.md#L72))"
+  quote: "A between groups (groups) repeated measures (structure) ANOVA revealed significant differences for structure, *F*(2, 69) = 75.22, *p* < 0.01, *f* = 1.04, and group *F*(3, 69) = 3.46, *p* = 0.02, *f* = 0.39. As seen in Table 1, reaction times increased with less structure. *Post hoc* tests demonstrated significant differences between the low structured scenes and the medium, *D* = 3345.4, *p* = 0.02, and high structured ones, *D* = 3067.9, *p* = 0.02, while the medium and highly structured scenes did not differ."
+  status: unverified
+
+grundel-2013-table-1-flicker-latencies:
+  source: grundel-2013-option-generation-perceptual-cognitive
+  locator: "Results — Table 1 ([extracted.md#L87-L89](../sources/verisimilitude/grundel-2013-option-generation-perceptual-cognitive/extracted.md#L87-L89))"
+  quote: "| High structured scenes | 4961 | 342 | 4766 | 342 | 5473 | 352 | 4983 | 325 |\n| Medium structured scenes | 5168 | 372 | 4605 | 372 | 6111 | 383 | 5459 | 353 |\n| Low structured scenes | 7802 | 707 | 7305 | 707 | 10061 | 727 | 7779 | 670 |"
+  status: unverified
+
+ashford-2021-basevitch-occlusion:
+  source: ashford-2021-decision-making-team-sports-review
+  locator: "Table 1 & Section 3.2.1, pp. 4, 9 ([extracted.md#L85-L265](../sources/verisimilitude/ashford-2021-decision-making-team-sports-review/extracted.md#L85-L265))"
+  quote: "Basevitch, Tenenbaum, Filho, Razon, Boiangin, and Ward [40] | Information processing | High skill vs. low skill | 40 adult males | Soccer | Lab based video task ... Additionally, the temporal constraints were time varied across three trials of 400 ms, 200 ms, and 0 ms and in cued (screen paused at point of occlusion) and non-cued (screen blacked out at point of occlusion) conditions. Skill based differences between groups indicated that high skilled participants automatic/intuitive and analytical decision-making complimented each other. More time gave higher skilled players an increased opportunity to explore and analyse all options successfully, whilst less time demanded a successful automatic/intuitive response."
+  status: unverified
+
+ashford-2021-musculus-ttf:
+  source: ashford-2021-decision-making-team-sports-review
+  locator: "Table 1 & Section 3.2.1, pp. 6, 9 ([extracted.md#L185-L265](../sources/verisimilitude/ashford-2021-decision-making-team-sports-review/extracted.md#L185-L265))"
+  quote: "Musculus [73] | Information processing | Expert vs. near expert | 169 adult males | Soccer | Lab based video task | Option generation ... Finally, Musculus et al. [73] only presenting findings supporting the less-is-more process, as participants who generated less options were more successful at indicating an accurate first response. ... Musculus [73] employed a comparable video task with soccer players, with short-time (7.5 s) and long-time (30 s) of a paused frame at the point of occlusion. Their findings presented that intuitive decision-making was more effective for both near experts and experts across both conditions."
+  status: unverified
+
+ashford-2021-raab-laborde-deliberation:
+  source: ashford-2021-decision-making-team-sports-review
+  locator: "Table 1 & Section 3.2.1, pp. 6, 9 ([extracted.md#L206-L263](../sources/verisimilitude/ashford-2021-decision-making-team-sports-review/extracted.md#L206-L263))"
+  quote: "Raab and Laborde [80] | Information processing | Youth expert, near expert, and non-expert | 54 (27 females and 27 males) | Handball | Lab based tasks | Decision-accuracy and decision-type ... Similarly, Raab and Laborde [80] found that players with a tendency to consciously process and deliberate over their decisions were less successful than those who acted through intuition."
+  status: unverified
+
+ashford-2021-ndm-sufficient-option:
+  source: ashford-2021-decision-making-team-sports-review
+  locator: "Table 2, p. 8 ([extracted.md#L11-L251](../sources/verisimilitude/ashford-2021-decision-making-team-sports-review/extracted.md#L11-L251))"
+  quote: "“…the NDM approach is also grounded in the premise that decisions are based on fast, pattern-matching processes which generally result in the rapid generation of one ‘sufficient’ option.” [72] p. 200"
+  status: unverified
+
+ashford-2021-rpd-levels:
+  source: ashford-2021-decision-making-team-sports-review
+  locator: "Section 3.2.3, p. 10 ([extracted.md#L283](../sources/verisimilitude/ashford-2021-decision-making-team-sports-review/extracted.md#L283))"
+  quote: "Mulligan et al. [72] reported that expert ice hockey players identify patterns of play that encapsulate salient information in an attempt to assess the typicality of the situation. Johnston and Morrison [61] found that expert rugby league players also possess higher levels of pattern recognition and tend to make decisions with little conscious thought when a situation is typical. Taken together the two studies are consistent with Zsambok and Klein’s [24] view that a situation that is rapidly perceived as typical may only demand a simple match between the situation and a decision as the goals, cues and expectancies present themselves in a rapid and simple fashion (Level I). A situation that is initially perceived as atypical requires diagnosis to decide on an appropriate course of action (Level II), [24]. Macquet and Kragba [68] found that as the typicality of the situation decreased, there was a greater requirement for players to deliberately make sense of the unfolding situation and assess the risk associated with, in this instance, running a pre-planned play; players were aware of the risk of a decision having a negative outcome (e.g., loss of the point being played; see also); [61,67,68]. The final level of decision processing proposed by Zsambok and Klein’s [24] describes, a situation that is perceived as typical yet leads to mental rehearsal of multiple courses of action in order to evaluate which course is likely to result in the best possible outcome (Level 3). Both Macquet [68] and Macquet and Krabga [67] found that in team sports players rarely verbalised decision-making processes that were consistent with this level of decision."
+  status: unverified
+
+ashford-2021-cue-clustering:
+  source: ashford-2021-decision-making-team-sports-review
+  locator: "Section 3.3.1, p. 12 ([extracted.md#L339](../sources/verisimilitude/ashford-2021-decision-making-team-sports-review/extracted.md#L339))"
+  quote: "Johnston and Morrison [61] found that skilled players were able to cluster higher order cues together into one source of information (e.g., the width of a defensive line), whereas less skilled players more readily focus on discrete bits of information (e.g., gaps between individual defenders). ‘Cue clustering’ is presumed to allow numerous sources of information to be seen through one ‘global’ cue, thereby accelerating and optimising the decision-making process [61]."
+  status: unverified
+
+ashford-2021-roca-visual-search:
+  source: ashford-2021-decision-making-team-sports-review
+  locator: "Section 3.3.1, p. 12 ([extracted.md#L347](../sources/verisimilitude/ashford-2021-decision-making-team-sports-review/extracted.md#L347))"
+  quote: "In direct contrast, Lex et al. [66] found that more experienced soccer players made less fixations than their less experienced counterparts when a 11 vs. 11 situation was presented. Roca et al. [83] reported a similar pattern of findings, when the situation contained only 1 or 2 opponents or teammates. However, unlike Lex et al. [66], when Roca et al. [83] presented a full 11 vs. 11 situation more experienced players made relatively more fixations [83]. The authors of these studies appear to agree that differences reflect the ability of skilled players to adapt their visual search behaviour to the changing demands of the task [66,71,83]."
+  status: unverified
+
+ashford-2021-correia-tau-gap:
+  source: ashford-2021-decision-making-team-sports-review
+  locator: "Section 3.2.2, p. 10 ([extracted.md#L271](../sources/verisimilitude/ashford-2021-decision-making-team-sports-review/extracted.md#L271))"
+  quote: "Similar inferences emerged from an evaluation of movement responses in relation to variables, including distances between attackers and defenders and the time it took to close tau [46], the posture of the players [52], physical height [45], and the manipulation of instructional and task constraints [45,49,50]. ... Correia et al. [48] found that skilled rugby player’s decisions were dependent on the emergence of gaps between defenders. The skilled group were found to make a decision to run or pass depending on whether a clear gap emerged between the defenders, whereas the less skilled group were found to take the first gap frequently, regardless of a better option being available."
+  status: unverified
+
+ashford-2021-passos-action-scaling:
+  source: ashford-2021-decision-making-team-sports-review
+  locator: "Section 3.3.2, p. 12 ([extracted.md#L351](../sources/verisimilitude/ashford-2021-decision-making-team-sports-review/extracted.md#L351))"
+  quote: "In contrast, both Passos et al. [74] and Correia et al. [50] found significant relationships between rugby players tendency to run and the distance of the defender from the touchline. Passos et al. [74] suggested that the ball carrier’s capability (speed, skill) to run through the gap between the defender and touchline directly influenced the action performed."
+  status: unverified
+
+ashford-2021-fuji-foot-perturbation:
+  source: ashford-2021-decision-making-team-sports-review
+  locator: "Section 3.3.1, p. 12 ([extracted.md#L341](../sources/verisimilitude/ashford-2021-decision-making-team-sports-review/extracted.md#L341))"
+  quote: "Furthermore, within a simulated model of a basketball 1-on-1 situation, Fuji et al. [54] artificially changed the timing and location of a defenders front foot. The adjustment had a direct impact on the attackers drive direction and the performance outcome."
+  status: unverified
+
+ashford-2021-esteves-posture-calibration:
+  source: ashford-2021-decision-making-team-sports-review
+  locator: "Section 3.3.2, p. 12 ([extracted.md#L351](../sources/verisimilitude/ashford-2021-decision-making-team-sports-review/extracted.md#L351))"
+  quote: "Likewise, Esteves et al. [52] found that the decision on which side to attack a defender in a 1-on-1 situation was independent of expertise, but was significantly influenced by defender posture (i.e., foot placement). In this case, the action capability of the defender to regain a position to defend the basket influenced the attacker’s decision. The novice attacker’s posture gave away information regarding their upcoming drive direction, while intermediate attackers were better able to hide this information."
+  status: unverified
+
+ashford-2021-reinvestment-pressure:
+  source: ashford-2021-decision-making-team-sports-review
+  locator: "Section 3.2.1, p. 9 ([extracted.md#L263](../sources/verisimilitude/ashford-2021-decision-making-team-sports-review/extracted.md#L263))"
+  quote: "Kinrade et al. [62] and Jackson et al. [60] both found that a player’s disposition to engage task specific declarative knowledge in decision-making (decision-reinvestment) or worry about the consequences of a decision (decision-rumination) predicted performance under pressure. Players with a raised tendency to ‘reinvest’ in task specific declarative knowledge or ruminate were more likely to suffer performance decrements when placed under pressure."
+  status: unverified
+
+ashford-2021-reinvestment-complexity:
+  source: ashford-2021-decision-making-team-sports-review
+  locator: "Section 3.2.1, p. 9 ([extracted.md#L265](../sources/verisimilitude/ashford-2021-decision-making-team-sports-review/extracted.md#L265))"
+  quote: "Four studies manipulated the complexity of information (number of attackers, defenders and options) and temporal constraints (time available) [40,63,73,79]. Kinrade et al. [63] found that tendencies for decision-reinvestment and decision-rumination were both negatively associated with performance on relatively complex tasks yet led to faster and more accurate decisions when the task was less complex."
+  status: unverified
+
+ashford-2021-working-memory-distraction:
+  source: ashford-2021-decision-making-team-sports-review
+  locator: "Section 3.3.3, p. 13 ([extracted.md#L357](../sources/verisimilitude/ashford-2021-decision-making-team-sports-review/extracted.md#L357))"
+  quote: "Additionally, Furley and Memmert [56] found that recreational basketball players with a low working memory capacity (i.e., more limited cognitive resources] were more susceptible to being distracted by secondary task-irrelevant information than players who have a high capacity, suggesting that the availability of cognitive resource influences a player’s capability to use task specific declarative knowledge."
+  status: unverified
+
+breton-2005-serial-evaluation:
+  source: breton-2005-c-ooda-cognitive-decision-loop
+  locator: "pp. 9-10, Section: The cognitive background of the C-OODA ([extracted.txt#L396-L414](../sources/verisimilitude/breton-2005-c-ooda-cognitive-decision-loop/extracted.txt#L396-L414))"
+  quote: "the RPD model stipulates that rather than weighting advantages and disadvantages of several alternatives, experienced decision makers use their experience to evaluate a situation and determine a solution or a possible course of action from the first attempt. In that sense, it can be applied to represent situations characterized by uncertain and incomplete information and marked by time pressure... Recognition of a valid situation directly activates a process of evaluation. There is no computation of a recognition index leading to a choice amongst a set of alternatives... Each action is then evaluated independently; that is, not in comparison with other alternatives, as is the case with traditional decision models. Thus, the decision maker mentally visualizes how the situation could potentially evolve if a particular action were implemented."
+  status: unverified

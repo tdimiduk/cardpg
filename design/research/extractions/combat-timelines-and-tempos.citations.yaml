@@ -1,0 +1,59 @@
+murray-2018-glycogen-metabolism:
+  source: murray-2018-fundamentals-glycogen-metabolism
+  locator: "Introduction, p. 244 ([extracted.md#L9](../sources/verisimilitude/murray-2018-fundamentals-glycogen-metabolism/extracted.md#L9))"
+  quote: "During intense, intermittent exercise and throughout prolonged physical activity, muscle glycogen particles are broken down, freeing glucose molecules that muscle cells then oxidize through anaerobic and aerobic processes to produce the adenosine triphosphate (ATP) molecules required for muscle contraction.1 The rate at which muscle glycogen is degraded depends primarily upon the intensity of physical activity; the greater the exercise intensity, the greater the rate at which muscle glycogen is degraded."
+  status: unverified
+
+schultze-kraft-2016-point-of-no-return:
+  source: schultze-kraft-2016-point-of-no-return-vetoing
+  locator: "Discussion, p. 1083 ([extracted.md#L55](../sources/verisimilitude/schultze-kraft-2016-point-of-no-return-vetoing/extracted.md#L55))"
+  quote: "several aspects of our data suggest that subjects were able to cancel an upcoming movement until a point of no return was reached around 200 ms before movement onset. If the stop signal occurs later than 200 ms before EMG onset, the subject cannot avoid moving."
+  status: unverified
+
+harrison-2006-longbow-rate-of-fire:
+  source: harrison-2006-sling-weaponry
+  locator: "Section: Contemporary Weapons ([extracted.md#L1](../sources/verisimilitude/harrison-2006-sling-weaponry/extracted.md#L1))"
+  quote: "An experienced archer could fire ten to twelve un-aimed arrows a minute."
+  status: unverified
+
+harrison-2006-crossbow-rate-of-fire:
+  source: harrison-2006-sling-weaponry
+  locator: "Section: Contemporary Weapons ([extracted.md#L1](../sources/verisimilitude/harrison-2006-sling-weaponry/extracted.md#L1))"
+  quote: "However, the biggest drawback was the slow reloading time; sometimes less than two bolts a minute could be fired, depending on the version (Devries, 1956; Wise, 1976)."
+  status: unverified
+
+harrison-2006-sling-rate-of-fire:
+  source: harrison-2006-sling-weaponry
+  locator: "Section: Contemporary Weapons ([extracted.md#L2](../sources/verisimilitude/harrison-2006-sling-weaponry/extracted.md#L2))"
+  quote: "A good slinger could fire more than twelve rounds a minute."
+  status: unverified
+
+campos-2004-javelin-phase-timing:
+  source: campos-2004-javelin-kinematics
+  locator: "Section 4.1 (Phase Timing), p. 48 ([extracted.txt#L112-L114](../sources/verisimilitude/campos-2004-javelin-kinematics/extracted.txt#L112-L114))"
+  quote: "The results show that the greatest differences between athletes occur in the preparatory phase. Times recorded for the duration of the Preparatory Phase (t1–t2) ranged from 140 to 260 milliseconds, and from 100 to 140 milliseconds for the Final Phase (t2 –t3)."
+  status: unverified
+
+harrison-2006-throwing-axe-range:
+  source: harrison-2006-sling-weaponry
+  locator: "Section: Contemporary Weapons ([extracted.md#L1](../sources/verisimilitude/harrison-2006-sling-weaponry/extracted.md#L1))"
+  quote: "The throwing axe, like the spear, is thrown by hand and has similar limitations. The effective range is around 12m, allowing the weapon to be used only just before hand-to-hand combat commenced (Underwood, 1999)."
+  status: unverified
+
+askew-2012-metabolic-cost:
+  source: askew-2012-armour-locomotor-performance
+  locator: "Abstract / Section 3 ([extracted.md#L3](../sources/verisimilitude/askew-2012-armour-locomotor-performance/extracted.md#L3))"
+  quote: "We found that the net cost of locomotion (*C*met) during armoured walking and running is much more energetically expensive than unloaded locomotion. *C*met for locomotion in armour was 2.1–2.3 times higher for walking, and 1.9 times higher for running when compared with *C*met for unloaded locomotion at the same speed. An important component of the increased energy use results from the extra force that must be generated to support the additional mass. However, the energetic cost of locomotion in armour was also much higher than equivalent trunk loading. This additional cost is mostly explained by the increased energy required to swing the limbs and impaired breathing."
+  status: unverified
+
+us-army-2008-foot-mass-cost:
+  source: us-army-2008-body-armor-effects-ada504354
+  locator: "Section 1.3.2 (Lower Extremity Weighting), p. 3 ([extracted.txt#L222-L228](../sources/verisimilitude/us-army-2008-body-armor-effects-ada504354/extracted.txt#L222-L228))"
+  quote: "A number of investigators have reported that the energy cost of walking with a given mass on the feet is 4 to 6 times greater than the cost of the same mass on the torso (Catlin & Dressendorfer, 1979; Holewijn, Heus, & Wammes, 1992; Jones, Knapik, Daniels, & Toner, 1986; Jones, Toner, Daniels, & Knapik, 1984; Legg & Mahanty, 1986; Soule & Goldman, 1969)."
+  status: unverified
+
+askew-2012-limb-swing-breathing:
+  source: askew-2012-armour-locomotor-performance
+  locator: "Section 3 (Results and Discussion), p. 642 ([extracted.md#L43](../sources/verisimilitude/askew-2012-armour-locomotor-performance/extracted.md#L43))"
+  quote: "The mass added to the chest and the geometrical constraints imposed by the armour are likely to be additional factors contributing to the increase in the metabolic cost of locomotion. Finally, other potential contributors to the increase in *C*met such as frictional losses within the joints between armour components cannot be ruled out."
+  status: unverified
