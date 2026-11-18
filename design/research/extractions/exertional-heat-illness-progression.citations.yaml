@@ -1,0 +1,617 @@
+liu-2020-heat-stroke-expert-consensus-hs-definition:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Overview > HS ([extracted.md#L21](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L21))"
+  quote: "HS is an imbalance between heat production by and dissipation from the body caused by exposure to a hot environment and/or intense exercise, characterized by a core temperature of > 40 °C and abnormalities of the central nervous system, including changes in mental status, convulsions or coma and accompanied by life-threatening multiple organ damage. According to the differences in the cause of the disease and susceptible population, HS is classified into classic heat stroke (CHS) and exertional heat stroke (EHS)."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-ehi-spectrum-overlap:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 4, paras 4–1a–b, pp. 32–33 ([extracted.txt#L2054-L2067](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L2054-L2067))"
+  quote: "The spectrum of exertional heat illness includes HE, EHI (heat exhaustion with clinical evidence of injury to vital organs), and EHS. The diagnostic conditions of HE, EHI, and EHS often share overlapping features that blur their interpretation as discrete disorders with their own distinct pathogenesis. ... All illnesses are associated with elevated body core temperature and the consequent metabolic and circulatory perturbations (heat strain) that are brought about by heat stress from exercise and the environment. The disorders share overlapping features and increase in severity along the spectrum."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-ehs-cns-and-temp-threshold:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 4, para 4–6a(1), p. 38 ([extracted.txt#L2353-L2358](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L2353-L2358))"
+  quote: "EHS is a serious, life-threatening condition characterized by profound central nervous system (CNS) dysfunction (for example, delirium, agitation, inappropriate aggressiveness, convulsions or coma) that occurs in the presence of severe hyperthermia. EHS is often defined as body core temperature (that is, rectal) > 104 °F (see paragraph 3–2), although reliance on a specific rectal temperature value is not advised. In fact, many cases of EHS with severe damage to the brain but modest hyperthermia have been reported."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-chs-vs-uchs:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, para 3–2a, p. 13 ([extracted.txt#L989-L997](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L989-L997))"
+  quote: "Heat stress can be divided into compensated heat stress (CHS) and uncompensated heat stress (UCHS). ... Compensation refers to a balance between rates of heat gain and heat loss. CHS is reflected by an elevated steady state body core temperature. CHS represents the majority of military situations. UCHS exists when rates of heat gain exceed rates of heat loss. During UCHS, heat storage accumulates and a body core temperature steady state cannot be achieved. If the activity lasts long enough, body temperature (core and skin) will rise until exhaustion occurs at physiological limits."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-metabolic-work-rates:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, para 3–3b, p. 17 ([extracted.txt#L1168-L1170](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1168-L1170))"
+  quote: "Four time-weighted work intensities are provided representing easy (~250 W), moderate (~425 W), hard (~600 W), and very hard (~800 W) military tasks; examples are provided."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-high-risk-above-800w:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, para 3–3d, p. 17 ([extracted.txt#L1184-L1186](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1184-L1186))"
+  quote: "Several military training and graduation standards require “high-risk” activities with metabolic heat production rates well above 800 W. Two common examples include a 5-mile run in < 40 minutes and a 12-mile march with 55 pounds completed in < 180 minutes."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-metabolic-heat-storage-ceiling:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 2, para 2–2b(1), p. 4 ([extracted.txt#L543-L548](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L543-L548))"
+  quote: "Metabolic heat production (energy expenditure) is the single most significant factor related to body heat storage. ... If body heat loss were not possible, a 176-pound Service member carrying a 40-pound load could march at a rate of 3.5 miles per hour (mph) for only 21 minutes before reaching a potentially lethal body core temperature."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-sweating-and-evaporative-ceiling:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 2, para 2–2b(5), pp. 6–7 ([extracted.txt#L620-L641](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L620-L641))"
+  quote: "As air temperature increases, there is greater dependence on evaporative heat loss. When air temperature is higher than skin temperature, evaporative heat loss accounts for all body cooling. ... The body can lose water quickly due to heavier sweating, which may for short periods exceed 2 quarts per hour. ... As long as skin temperature remains higher than air temperature (that is, until air temperatures exceed ~ 95 °F), sweat that forms on the skin will have a higher vapor pressure than the surrounding air (even if the air is 100% humidified), and evaporative cooling can continue."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-evaporative-cessation-threshold:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 5, para 5–1b(11), p. 46 ([extracted.txt#L2772-L2774](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L2772-L2774))"
+  quote: "Evaporative cooling remains beneficial even in very humid environments as long as skin temperatures are warmer than the air; evaporative cooling potential ceases only when the air is both very humid (> 90%) and hotter than the skin (> 95 °F)."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-respiratory-and-mask-heat-loss:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, para 3–2h, p. 17 ([extracted.txt#L1150-L1157](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1150-L1157))"
+  quote: "Respiratory evaporative and convective heat loss is less than 10% of total heat production in a thermoneutral environment. As environmental heat and/or humidity increase, respiratory heat losses actually decrease. ... a typical face mask covers a negligible portion of the total body surface area (<1% BSA for a 4\"x6\" mask), and skin on the face has not been shown to have a high sweat rate. The impact on evaporative cooling should be minimal."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-tolerable-core-temp-range:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 2, para 2–3b, p. 8 ([extracted.txt#L700-L701](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L700-L701))"
+  quote: "The typical range of tolerable body core temperatures covers only ~10 °F (~95 °F to 105 °F) but is buffered by wider fluctuations in skin temperature."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-skin-temp-range:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 2, para 2–3c, p. 8 ([extracted.txt#L740-L742](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L740-L742))"
+  quote: "The typical range for skin temperature is almost 30 °F (~68 °F in cold air and 98 °F in hot air), but it is normally ~91 °F and thus conducive for heat loss except on very hot days."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-hsda-safety-endpoints:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, para 3–2f, p. 16 ([extracted.txt#L1131-L1134](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1131-L1134))"
+  quote: "Body core temperature safety endpoints for work-rest (CHS, UCHS) and continuous work tables (CHS) are set to 101.3 ⁰F and 104 °F, respectively, and assume heat-acclimatized Service members working in a field environment. Body core temperatures below these thresholds are largely sustainable and those above are cautionary for exhaustion from heat strain."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-rectal-temp-and-mad:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, para 3–2d & Table 3–1, pp. 15–16 ([extracted.txt#L1080-L1105](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1080-L1105))"
+  quote: "rectal temperature is the only method that is sufficiently accurate. ... The largest individual differences observed in the Table 3–1 data exceeded 8 °F; thus, methods other than rectal temperature cannot be trusted. ... Oral                 Temporal2        Tympanic         Axillary            Forehead3 ... MAD              2.62 °F             2.55 °F            1.77 °F            4.26 °F            1.37 °F"
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-core-temp-measurement:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "On-site emergency treatments ([extracted.md#L186](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L186))"
+  quote: "Rectal temperature should be preferred; it can be measured by inserting a flexible rectal thermometer to a depth of at least 15 cm [55]. ... furthermore, body temperature should be measured every 10 min or monitored continuously."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-surface-temp-limitations:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Diagnosis and differential diagnosis > Diagnosis ([extracted.md#L152](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L152))"
+  quote: "Additionally, core temperature cannot be replaced with surface temperature (usually axillary temperature). Because the accuracy of surface temperature is easily affected by many factors, it has limited reference value and cannot be used as a diagnostic condition. Tympanic temperature, rather than axillary temperature, is closer to the core temperature and can be used a reference."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-acclimatization-adaptation-window:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 2, paras 2–5b–c, p. 11 ([extracted.txt#L878-L895](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L878-L895))"
+  quote: "Typical body core temperature and heart rate responses to work in the heat are reduced by ~2 °F and 40 beats per minute after acclimatization, respectively. ... heat acclimatization strategies can be used to achieve partial adaptations in as little as 72 hours before deployment. ... Optimal heat acclimatization takes approximately 10 days."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-acclimatization-tolerance-and-hsp:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 2, para 2–5f, p. 12 ([extracted.txt#L924-L930](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L924-L930))"
+  quote: "~90% of Service members cannot patrol for 100 continuous minutes in conditions akin to the summer heat of Baghdad (120 °F) before heat acclimatization, while ~90% can do so easily after 10 days of heat acclimatization and with less strain (lower heart rates and body core temperatures). Importantly, blood cells taken from acclimatized Service members show ~20% greater HSP expression after heat acclimatization; those same cells demonstrate ~20% less stress when incubated in water heated well in excess of EHS body temperatures (110 °F) for 1 hour."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-acclimatization-decay:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 2, Table 2–1, p. 12 ([extracted.txt#L953-L954](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L953-L954))"
+  quote: "If heat exposure is discontinued, benefits are retained for about 1 week and lost within 1 month"
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-wbgt-cat1-work-rest:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, Table 3–2, p. 18 ([extracted.txt#L1210](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1210))"
+  quote: "78-81.9      NL          ½        NL         ¾         40/20       ¾        20/40         1"
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-continuous-work-cat1:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, Table 3–3, p. 19 ([extracted.txt#L1263](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1263))"
+  quote: "78-81.9      NL         ½         NL         ¾        110        ¾          45         ¾"
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-wbgt-cat2-work-rest:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, Table 3–2, p. 18 ([extracted.txt#L1213](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1213))"
+  quote: "82-84.9      NL          ½        NL         ¾         30/30        1       15/45         1"
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-continuous-work-cat2:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, Table 3–3, p. 19 ([extracted.txt#L1266](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1266))"
+  quote: "82-84.9      NL         ½         NL          1        70         1         40          1"
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-wbgt-cat3-work-rest:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, Table 3–2, p. 18 ([extracted.txt#L1216](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1216))"
+  quote: "85-87.9      NL          ¾        NL         ¾         30/30        1       10/50         1"
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-continuous-work-cat3:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, Table 3–3, p. 19 ([extracted.txt#L1269](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1269))"
+  quote: "85-87.9      NL         ¾         NL          1        60         1         25          1"
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-wbgt-cat4-work-rest:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, Table 3–2, p. 18 ([extracted.txt#L1219](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1219))"
+  quote: "88-89.9      NL          ¾       50/10       ¾         20/40        1       10/50         1"
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-continuous-work-cat4:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, Table 3–3, p. 19 ([extracted.txt#L1272](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1272))"
+  quote: "88-89.9      NL         ¾         180        1¼        50        1¼         20         1¼"
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-wbgt-cat5-work-rest:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, Table 3–2, p. 18 ([extracted.txt#L1222](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1222))"
+  quote: "> 90       NL          1       20/40        1        15/45        1       10/50         1"
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-continuous-work-cat5:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, Table 3–3, p. 19 ([extracted.txt#L1275](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1275))"
+  quote: "> 90       NL          1         70        1½        45        1½         20         1½"
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-wbgt-formula-and-spatial-variance:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Appendix B, para B–1a, p. 60 & Chapter 2, para 2–2e, p. 7 ([extracted.txt#L3521-L3522](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L3521-L3522))"
+  quote: "Outdoor WBGT equals 0.7 natural wet bulb plus 0.2 black globe plus 0.1 dry bulb. ... Indoor WBGT equals 0.7 natural wet bulb plus 0.3 black globe."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-wbgt-initiation-and-categories:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, para 3–3a, p. 17 & Figure 3–3, p. 20 ([extracted.txt#L1160-L1313](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1160-L1313))"
+  quote: "The recommended air temperature threshold for initiating hot weather WBGT index guidelines is ~75 °F, though exertional heat illness can occur in cooler environments. ... Military CAT 1 (white: 78-81.9 °F), CAT 2 (green: 82-84.9 °F), CAT 3 (yellow: 85-87.9 °F), CAT 4 (red: 88-89.9 °F), CAT 5 (black: > 90 °F); Sports CAT 1 (white: < 50 °F), CAT 2 (green: 50-64.4 °F), CAT 3 (yellow: 64.5-73.4 °F), CAT 4 (red: 73.5-82.4 °F), CAT 5 (black: > 82.4 °F)."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-heat-index-threshold:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Prevention > Prevention of EHS > Appropriate training time ([extracted.md#L338](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L338))"
+  quote: "HS occurs significantly more frequently when the heat index is > 40, and HS is extremely likely to occur when the heat index is > 55."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-cbrn-jslist-wbgt-offset:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, Table 3–2 Note 7, p. 18 ([extracted.txt#L1243-L1244](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1243-L1244))"
+  quote: "If wearing heavy protective clothing (CBRN, JSLIST), add 10 ⁰F to WBGT index for easy work and 20 ⁰F to WBGT index for moderate and heavy work."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-ballistic-armor-vs-protective-clothing:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Appendix B, para B–3f, p. 60 ([extracted.txt#L3553-L3554](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L3553-L3554))"
+  quote: "Wearing of ballistic protection adds minimally to heat strain independent of the added weight carried, but protective clothing can shorten work times by as much as half."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-jslist-over-ocp-risk:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Appendix C, para C–4o, p. 64 ([extracted.txt#L3738-L3742](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L3738-L3742))"
+  quote: "Wearing the Joint Service Lightweight Integrated Suit Technology (JSLIST) decreases evaporative cooling and increases heat strain. Wearing underwear and the complete OCP, with the sleeves rolled down, under the JSLIST, provides additional protection against chemical agents. However, this clothing combination will also substantially increase the risk of heat casualties. Wearing only underwear under the JSLIST should be considered, depending on mission requirements and threat level."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-vehicle-and-cockpit-heat-load:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, paras 3–4g & 3–5a & Table 3–4, pp. 23–25 ([extracted.txt#L1549-L1654](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1549-L1654))"
+  quote: "The interior air temperature of a Bradley Fighting Vehicle located in Taji, Iraq was measured at 140 °F at mid-day in June 2004. It is common for interior combat vehicle temperatures to reach 125 °F. ... The WBGT index in the cockpit may be as much as 20 °F higher than on the ground. ... FITS caution zone (air temperature from 100 °F to 110 °F). ... limit ground period to 90 minutes; ensure minimum 2 hours recovery between flights ... Cancel low-level flights; limit ground period to 45 minutes; ensure minimum 2 hours recovery between flights ... FITS danger zone (dry bulb temperature 115 °F to 120 °F)"
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-load-carriage-and-heat-slowing:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 2, para 2–3g, p. 9 ([extracted.txt#L785-L789](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L785-L789))"
+  quote: "Note that heat stress (heat category ≥ 4) alone reduces performance by > 10% and by > 20% when combined with dehydration. The combined effect of heat and dehydration is similar to the combination of heat and altitude, while the addition of heat doubles the performance penalty of carrying a load. Extrapolation to a 12-mile march ordinarily completed in 180 minutes would be a slowing to 360 minutes when air temperatures exceed 100 °F."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-march-pace-load-uniform-mitigation:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, para 3–3f & Figure 3–5, pp. 20–21 ([extracted.txt#L1327-L1332](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1327-L1332))"
+  quote: "the heat storage rate for the same task at 0600 is almost 20% less than at 1200 hours. Figure 3–5 shows how independently reducing the pace by 10%, the load by 50%, or a uniform change to a PFU all decrease the rate of heat storage ... march activity performed at 0600 hours. In fact, in this example, if a uniform compromise is made then the same training stimulus (pace and load) can be achieved, because greater heat losses while wearing PFUs reverse UCHS to CHS."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-dehydration-thermal-cv-strain:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 2, para 2–3f, p. 9 ([extracted.txt#L773-L777](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L773-L777))"
+  quote: "Dehydration reduces evaporative and convective heat loss, increases body core temperature (~0.36 °F per percent of body weight loss), increases cardiovascular strain (~5 heartbeats per minute per percent of body weight loss), may reduce the body core temperature that can be tolerated, and contributes to exertional heat illness risk."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-dehydration-impairment-thresholds:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, para 3–6a, p. 25 ([extracted.txt#L1668-L1671](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1668-L1671))"
+  quote: "For a 176-pound Service member, a body water deficit of 1½ quarts (-2% of body weight) will begin to impair work performance. A deficit of 3¼ quarts (-4% of body weight) would have more dramatic effects – especially in hot environments (Figure 2–4)."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-dehydration-incapacitation-thresholds:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, para 3–6b, p. 26 ([extracted.txt#L1681-L1683](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1681-L1683))"
+  quote: "A body water deficit of 6½ quarts (-8% of body weight) would make standing in the heat difficult, while a 13-quart deficit (-16% of body weight) would produce incapacitation and possibly death depending on the rate of water loss and proximity to treatment."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-dehydration-threshold:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Prevention > Prevention of EHS > Timely water replenishment during training ([extracted.md#L346](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L346))"
+  quote: "People are extremely prone to HS with a body weight loss > 2% [6, 129]. When performing high-intensity training in a very hot and humid environment, individuals can lose 1-2 L or more of water each hour; supplementation with a sodium-containing beverage (1 L/h) is recommended [130]."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-fluid-intake-upper-limits:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, Table 3–2 Notes 5–6, p. 18 & Table 3–6 Note 1, p. 30 ([extracted.txt#L1241-L1924](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1241-L1924))"
+  quote: "CAUTION: Hourly fluid intake should not exceed 1½ qt. ... CAUTION: Daily fluid intake should not exceed 12 qt. ... The stomach empties less than 1½ quarts per hour; thus, drinking more than this may result in bloating and increases hyponatremia risk."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-fluid-guidance-validation-and-hyponatremia:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, paras 3–6d & 3–6f, pp. 26–27 ([extracted.txt#L1698-L1740](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1698-L1740))"
+  quote: "For a 176-pound Service member with 42 quarts of body water and a “normal” blood sodium of 140 millimoles per liter (mmol/L), a body water gain of 2 quarts (+2.5% of body weight) would lower blood sodium to < 135 mmol/L; 3 quarts (+3.7% of body weight) would lower blood levels to < 130 mmol/L and would likely manifest gross symptoms of hyponatremia (see paragraph 5–4). ... when sweating rates of 324 Service members were measured against adherence to the prescribed drinking rates in tables 3–2 and 3–3, > 90% neither lost nor gained more than 2% of their body weight over 4 hours of activity."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-chamber-climate:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Methods > Experimental design > Laboratory study ([extracted.md#L61](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L61))"
+  quote: "All testing procedures were conducted in an environmental chamber (University of Copenhagen, DK), at room temperature/air temperature (Ta); 40°C, relative humid (%RH); 25% and wet bulb globe temperature (WBGT); 29°C."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-metabolic-heat-load:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Methods > Experimental design > Experimental procedure of the laboratory study ([extracted.md#L69](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L69))"
+  quote: "Following completion of the BASELINE test, the participant exercised on an ergometer bicycle (Monark Ergomedic, E839) for ~30 min. at a fixed load (100 W corresponding to a metabolic heat production of ~400 W) with a steady cadence ~75 rpm."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-tcore-mod:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Results > Laboratory study > Tcore ([extracted.md#L117](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L117))"
+  quote: "Values were similar across sessions at BASELINE and elevated by ~1°C, over BASELINE core temperature, in both EUH and DEH MOD conditions (*both P<0*.*001*)."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-rpe-borg-range:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Methods > Experimental design > Experimental procedure of the laboratory study ([extracted.md#L67](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L67))"
+  quote: "until reaching a core temperature >2°C above BASELINE corresponding to a rate of perceived exhaustion (RPE) of ~18 on BORG-scale (RPE ranging—from 9–15 during MOD and from 15–19 during HYPER, across sessions)"
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-thermal-comfort-sensation:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Results > Laboratory study > Thermal comfort rating, temperature sensation rating and rate of perceived exertion ([extracted.md#L129](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L129))"
+  quote: "TC and TS followed the same pattern of increase as Tcore, with average rating-scores of ~1.0 in MOD (*both P<0*.*001*) compared to BASELINE. Further, TC and TS was further elevated in HYPER (~3.0, compared to BASELINE and MOD, *both P<0*.*001*). No difference between sessions was observed (*all P>0*.*05*—see Table 1)."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-mod-threshold-sparing:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Discussion ([extracted.md#L163](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L163))"
+  quote: "When dehydration was prevented, by matching water intake to sweat loss, the participants tolerated moderate heat stress without any performance decrements. ... Whereas, when two-percentage dehydration was combined with moderate heat stress, no task performances were significantly impaired."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-tcore-hyper:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Results > Laboratory study > Tcore ([extracted.md#L117](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L117))"
+  quote: "Tcore further increased to 39.3±0.1°C in EUH HYPER and 39.2±0.1°C in DEH HYPER and was significant higher than BASELINE and MOD (*all P<0*.*001)*. No differences between sessions in any conditions was observed (*P<0*.*05*—see Table 1)."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-usg-lab:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Results > Laboratory study > Hydration (Body weight and USG) ([extracted.md#L121](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L121))"
+  quote: "USG values in the laboratory were similar at the onset of the experimental days (average of 1.010 and with all individual values below 1.020) and was increased above BASELINE in HYPER to 1.020±0.002, following DEH HYPER and 1.016±0.003, following EUH HYPER (*P<0*.*001 and P = 0*.*032*, *respectively*—see Table 1)."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-heart-rate-hyper:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Discussion ([extracted.md#L171](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L171))"
+  quote: "The higher heart rate associated with dehydration (141 vs. 131 bpm) equivalent to 7% increase in dehydration HYPER compared to euhydration HYPER, signifies an overall elevation of cardiovascular stress."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-simple-motor-target-pinch:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Results > Performance measures in the simple, complex and combined tasks > TARGET_PINCH performance ([extracted.md#L135](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L135))"
+  quote: "In the DEH session HYPER reduced performance by 4.2±1.0% compared to BASELINE (*P<0*.*001*) and with euhydration HYPER was also associated with a small but significant (*P = 0*.*033)* decrease in performance (*by 2*.*5±1*.*0%*) compared to BASELINE. There were no other differences within the EUH session and no significant differences between sessions (*all P>0*.*05*—see Fig 3 and Table 2)."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-hyper-summary:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Abstract > Results ([extracted.md#L15](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L15))"
+  quote: "HYPER was associated with reductions in simple motor task performance by 4±1%, math task by 4±1%, math and pinch by 9±3% and visuo-motor tracking by 16±4% (*all P<0*.*05* compared to baseline), whereas no significant changes were observed when the heat stress was MOD (*P*>0.05). In the euhydration session, HYPER reduced complex (tracking) motor performance by 10±3% and simple pinch by 3±1% (*both P<0*.*05*, compared to baseline), while performance in the two cognitively dominated tasks were unaffected when dehydration was prevented (*P>0*.*05*)."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-cognitive-math-type-errors:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Results > Performance measures in the simple, complex and combined tasks > MATH_TYPE errors ([extracted.md#L147](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L147))"
+  quote: "The number of errors did not change during the EUH session (similar at baseline, MOD and HYPER). In contrast, a significant increase in incorrect answers was observed during the DEH session with more than two fold more mistakes during HYPER compared to BASELINE (*P<0*.*001*) and the occurrence of errors during DEH HYPER was significantly higher compared to EUH HYPER (*P<0*.*05*—see Table 2)."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-combined-math-pinch:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Results > Performance measures in the simple, complex and combined tasks > MATH_PINCH performance ([extracted.md#L151](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L151))"
+  quote: "In the DEH session, performance was lowered by 9.0±3.3% in HYPER compared to BASELINE (*P<0*.*001)* and MOD (*P<0*.*01)*. In contrast, during the EUH session no significant differences in performance was observed (*all P>0*.*05)*, but responses across sessions were significantly different (see Fig 5 and Table 2)."
+  status: unverified
+
+piil-2018-hypohydration-cognitive-motor-complex-vmt:
+  source: piil-2018-hypohydration-cognitive-motor
+  locator: "Results > Performance measures in the simple, complex and combined tasks > VMT performance ([extracted.md#L157](../sources/verisimilitude/piil-2018-hypohydration-cognitive-motor/extracted.md#L157))"
+  quote: "HYPER reduced complex motor performance by 10.5±3.3% in the EUH session (*P<0*.*01*) and by 16.2±3.9% (*P<0*.*001*) in the DEH session compared to BASELINE. In both sessions the performance was also impaired from MOD to HYPER (*P<0*.*01)*, but the reduction in performance was not different across sessions (see Fig 6 and Table 2)."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-training-stop-threshold:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Prevention > Prevention of EHS > Focus on monitoring during training ([extracted.md#L350](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L350))"
+  quote: "Training should be stopped if an individual’s core temperature exceeds 39 °C and measures should be taken promptly to reduce body temperature; training can be continued when the individual’s body temperature returns to normal [131–133]."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-minor-heat-illnesses:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Overview > EHS ([extracted.md#L31](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L31))"
+  quote: "Febrile convulsion refers to the occurrence of transient, intermittent muscle spasms during or after training that may be related to the loss of sodium salts. Heat syncope refers to the upright dizziness that occurs after standing or sudden change in posture for a long time in a hot environment, and it may be related to dehydration or poor self-regulation. Heat exhaustion is a clinical syndrome characterized by insufficient blood volume caused by loss of fluids during heat stress."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-minor-conditions-eamc-syncope:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 4, paras 4–3b–c, pp. 36–37 ([extracted.txt#L2251-L2287](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L2251-L2287))"
+  quote: "EAMCs are brief, recurrent, and often agonizing skeletal muscle cramps of the limbs and trunk. The cramp in an individual muscle is often preceded by palpable or visible fasciculations generally lasting ~2 to 3 minutes but can be prolonged in duration. ... Skin temperature is typically elevated in heat/parade syncope but body core temperature is not unless the attack follows exercise. Victims of heat/parade syncope will recover rapidly once they sit or lay supine, though complete recovery of stable blood pressure and heart rate (resolution of orthostasis or ability to stand without fainting) in some individuals may take 1 to 2 hours."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-heat-exhaustion-clinical-profile:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 4, paras 4–4a–b, pp. 37–38 & Chapter 5, para 5–1b(3), p. 43 ([extracted.txt#L2318-L2658](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L2318-L2658))"
+  quote: "HE is the most common form of exertional heat illness without significant organ injury. It occurs when the body cannot sustain the level of cardiac output necessary to meet the combined demands of increased skin blood flow for heat dissipation as well as blood flow for the metabolic requirements of exercising skeletal muscle and vital organs. ... The signs and symptoms of HE are nonspecific and typically include undue fatigue, transient ataxia (slurred speech, stumbling, falling, incoordination), dizziness, headache, nausea, vomiting, malaise, tachycardia (rapid heart rate), hyperventilation, and transient mildly impaired cognition. Sweating persists and may even be profuse. ... HE patients generally demonstrate rapid improvement (within the first hour) with simple cooling measures and rehydration; however, those failing to respond to treatment or manifesting decline in status during treatment should be evacuated to an MTF."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-exertional-heat-injury-profile:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 4, paras 4–5a–b, p. 38 ([extracted.txt#L2339-L2349](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L2339-L2349))"
+  quote: "EHI represents a condition that is intermediate in severity between HE and EHS. As opposed to HE, individuals with EHI will exhibit more sustained mild confusion and disorientation and demonstrate clinical evidence of injury to a vital organ. EHI improves very slowly with cessation of exertion and removal from heat stress; thermoregulatory control is maintained. ... all suspected EHI patients should undergo laboratory evaluation for damage to muscle tissue or to vital organs (for example, exertional rhabdomyolysis, acute kidney injury) before release, with re-evaluation necessary on the following day."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-diagnostic-criteria:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Diagnosis and differential diagnosis > Diagnosis ([extracted.md#L148](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L148))"
+  quote: "Clinical presentations: 1) functional impairment of the central nervous system (such as coma, convulsions, delirium and abnormal behavior);2) core temperature exceeds 40 °C;3) functional impairment of multiple organs (≥2) (such as liver, kidney, striated muscle and gastrointestinal tract);4) severe coagulopathy or DIC."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-core-temp-nonexclusion:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Diagnosis and differential diagnosis > Diagnosis ([extracted.md#L154](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L154))"
+  quote: "Rectal temperature is recommended as the standard mode for acquiring core temperature. If the medical history and clinical presentations of a patient are consistent with HS, HS cannot be excluded simply because body temperature (including core temperature) does not exceed 40 °C."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-ehs-presentation:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Presentations of HS > Presentations of different types of HS > EHS ([extracted.md#L51](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L51))"
+  quote: "EHS is usually seen in healthy young people (such as military officers and soldiers, athletes, firefighters and construction workers), who, after a period of high intensity training or physically demanding labor, suddenly feel ill, such as extreme fatigue, persistent headache, uncoordinated movement, improper behavior, impaired judgment, flushing or paleness, nausea, vomiting and fainting, and may be accompanied by profuse sweating or no sweating. Subsequently, the body temperature rises rapidly above 40 °C, which causes severe central nervous system damage, resulting in delirium, epilepsy, decreased level of consciousness and coma [27]."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-chs-presentation:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Presentations of HS > Presentations of different types of HS > CHS ([extracted.md#L47](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L47))"
+  quote: "CHS is seen in elderly, young and weak individuals and patients with chronic diseases, and the onset is gradual. Prodromal symptoms of CHS are not easily identified, and the symptoms aggravate after 1-2 days with the presence of confusion, delirium and coma. The body temperature can reach as high as 40-42 °C, often accompanied by incontinence, heart failure and renal failure."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-epidemiology-mortality:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Epidemiology ([extracted.md#L35](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L35))"
+  quote: "According to the limited data, the incidence rate of CHS during summer heat waves is 17.6-26.5/100,000, the mortality of hospitalized patients is 14%-65%, and the mortality of ICU patients is > 60% [9–14]. EHS accounts for 8.6%-18.0% of patients with exertional heat-induced diseases, and the mortality rate is usually > 30% when combined with hypotension [13–16]."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-ehi-epidemiology-and-prior-risk:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 4, paras 4–2a & 4–2f, pp. 33, 35 ([extracted.txt#L2078-L2202](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L2078-L2202))"
+  quote: "In 2019, there were 2,681 active component Service members hospitalized for heat illness with 507 incident cases of the most serious condition of EHS. ... The estimated annual direct medical cost for all exertional heat illness is almost 9 million dollars. The annual direct medical cost of EHS alone is almost 2 million dollars. ... Of the ~2,500 documented EHS cases among Service members between 2008 and 2014— ... 20% suffered a prior exertional heat illness; ... 30% were diagnosed with at least one infection 2 months before or within 7 days after the EHS; and ... 33% were taking at least one medication in the 2 weeks leading up to the EHS."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-cooling-targets-prognosis:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "On-site emergency treatments ([extracted.md#L188](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L188))"
+  quote: "If initial cooling is delayed by 30 min, internal damage will continue even if the body temperature reaches the target. Previous studies have indicated that patients may not die if their core temperature is reduced to below 40.0 °C within 30 min [23, 57]. This consensus recommends that the core temperature should be reduced below 39.0 °C within 30 min and below 38.5 °C within 2 h."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-field-cooling-cwi-tarp-rates:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 5, paras 5–1b(3) & 5–1b(7), pp. 43–45 ([extracted.txt#L2652-L2696](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L2652-L2696))"
+  quote: "Delay in cooling is the single most important factor leading to death or residual serious disability in those who survive. Do not delay cooling for want of rectal temperature. ... The most effective, but least practical, means of whole-body cooling is to use cold (ice) water immersion (~36 °F) (see paragraph 3–4). ... However, cool water (< 68 °F) is less demanding logistically and can still be extremely effective. ... Rates of 0.25 °F to 0.50 °F ... per minute are possible. In the absence of a “tub,” EHS victims can lie supine in a waterproof tarp, which can then be filled with ice water and agitated by persons supporting the ends of a tarp. ... can decrease body core temperatures within the range reported for solid, less portable tubs."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-cold-water-immersion:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "On-site emergency treatments ([extracted.md#L188](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L188))"
+  quote: "Based on the principle of conduction cooling, the patient can be immersed, below the neck, in cold water (2-20 °C) using large containers (such as bath tubes, tarpaulins and sinks); this can be the most effective on-site cooling method. The cooling rate is 0.13-0.19 °C °C/min, and there is no significant difference in cooling effects of cold water at different temperatures. If cold water is not available, room temperature water (e.g., water at 26 °C) can be used for immersion. ... Adverse reactions of cooling by immersion in cold water include chills and restlessness, which usually occur after 9-10 min."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-modality-cessation-thresholds:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "In-hospital treatment > Targeted temperature management (TTM) > Maintenance of target temperature ([extracted.md#L224](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L224))"
+  quote: "To prevent potential risks induced by hypothermia, such as arrhythmia and coagulopathy, the target temperature of cooling should be set slightly higher than normal body temperature [59]. Most studies recommend termination of cooling by cold water immersion at 38.6-39.0 °C and by evaporation at 38 °C [6, 8, 59, 77]. This consensus recommends maintaining a rectal temperature at 37.0-38.5 °C as the core temperature goal."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-cooling-termination-and-monitoring:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 5, paras 5–3b & 5–3b(5)(a), pp. 48–49 ([extracted.txt#L2914-L2959](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L2914-L2959))"
+  quote: "Aggressive cooling measures should continue until mental status returns to normal and body core temperature is 102 °F. ... After discontinuation of cooling, rectal temperature should be monitored every 5 minutes to ensure that it does not increase. ... Rapid cooling of hyperthermic patients should continue until the rectal temperature remains below 102 °F, after which cooling can proceed without cold water (such as a tepid shower) until the rectal temperature remains below 100 °F, if needed."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-field-cooling-dousing-113-curves:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 5, para 5–1b(9), p. 45 ([extracted.txt#L2706-L2712](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L2706-L2712))"
+  quote: "Cold or cool water dousing is also an effective method to rapidly lower skin and rectal temperature. Dousing involves placing casualties on a litter over a tub of cold or cool water, which is then continuously used to splash, pour, and massage over the victim (Figure 5–2). Figure 5–3 shows the average (bold line) and individual cooling curves for 113 documented EHS patients with starting rectal temperatures of at least 104 °F. The cooling methodology was the same or very similar to that shown in Figure 5–2. While the average cooling rate is ~0.10 °F per minute, the range of cooling responses is quite wide despite nearly identical treatment protocols."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-field-cooling-iced-sheets-rates:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 5, para 5–1b(10) & Table 5–2, pp. 46–47 ([extracted.txt#L2764-L2811](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L2764-L2811))"
+  quote: "Table 5–2 outlines the best practices for using iced sheets, which can provide an average cooling power of ~120 W for short periods (≤ 6 min) with the potential to reduce rectal temperature at a rate of ~0.06 °F per minute. While this may seem small, a drop of 1.2 °F over 20 minutes could be lifesaving. ... Additional cooling can be achieved by covering the casualty’s torso and/or legs with an iced sheet and re-icing every 5 minutes. However, failure to re-ice after 6 minutes can result in ~50 to 75 W of heat gain while sheets remain in place. ... Re-wet or replace iced sheets every 3 minutes to ... achieve maximum rates of body cooling"
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-evaporative-cooling:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "On-site emergency treatments ([extracted.md#L188](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L188))"
+  quote: "A maximum cooling effect can be reached by maintaining the water temperature at 15-30 °C and the fan air at 45 °C, which prevents vasoconstriction by keeping the skin temperature at 30-33 °C."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-preventive-cooling-aics-fan-ice:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 3, paras 3–4b–c, p. 22 ([extracted.txt#L1489-L1508](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1489-L1508))"
+  quote: "about 6½ pounds of crushed ice has the potential to absorb ~260 W of body heat as it melts to a temperature of 99 °F. However, when applied to major arteries in an attempt to reduce body temperature, the actual heat removal is ~120 W (~46% efficient) due to small body surface area contact, vasoconstriction, and ambient heat gain. The removal of 120 W of body heat would theoretically reduce body core temperature by ~1.2 °F over 20 minutes. ... the potential rate of body core temperature cooling using a fan in the shade is ~30% of ice water immersion to the neck ... An AICS, shown in Figure 3–6, can be any reservoir of cold water used to immerse the hands and forearms during rest periods and provides ~40% of the body core temperature cooling rate achieved using ice water immersion to the neck."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-cooling-cessation-hypothermia:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "On-site emergency treatments ([extracted.md#L188](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L188))"
+  quote: "We recommend stopping the cooling measures or reducing the cooling intensity when the core temperature drops to 38.5 °C and maintaining a rectal temperature of 37.0-38.5 °C, in order to avoid hypothermia [6, 58]."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-ice-cooling-rate:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "On-site emergency treatments ([extracted.md#L188](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L188))"
+  quote: "The ice packs should not be in place for more than 30 min each treatment. When applying ice, changes in local skin color should be monitored to avoid frostbite. Because this method leads to vasoconstriction in the skin, the skin should be massaged intensely while applying the ice. In fact, the effect of ice cooling is not ideal; the cooling rate is approximately 0.034 °C/min."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-in-vivo-cooling:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "On-site emergency treatments ([extracted.md#L188](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L188))"
+  quote: "Body temperature can be reduced by stomach tube irrigation with normal saline at 4-10°C (rapid injection (total volume of 10 ml/kg within 1 min) through the gastric tube followed by aspiration after 1 min; the procedure can be repeated multiple times) or by rectal lavage (total volume of 200-500 ml injected at the rate of 15-20 ml/min at a depth of no less than 6 cm; it can be release after being placed for 1-2 min, and the procedure can be repeated multiple times.) ... Based on relevant literature, this consensus recommends infusion of normal saline at 4 °C at 25 ml/kg or a total volume of 1000-1500 ml within 60 min."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-onsite-fluid-resuscitation:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "On-site emergency treatments ([extracted.md#L190](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L190))"
+  quote: "This consensus recommends infusion of 30 ml/kg or a total volume of 1500-2000 ml within the first hour on site (if cooling by cold saline is initiated, the amount should be included in the total volume calculation). The infusion rate should be adjusted according to the patient response (such as blood pressure, pulse and urine volume) after the first hour so that the urine volume of patients without renal failure is maintained at 100-200 ml/h while avoiding fluid overload."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-cooling-blanket-cbp:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "In-hospital treatment > Targeted temperature management (TTM) > Effective body temperature control ([extracted.md#L220](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L220))"
+  quote: "The patient lies flat on the cooling blanket and the starting temperature of the blanket is set to 38.5 °C, the shutdown temperature is 37.5 °C, and the surface temperature of the blanket is 4 °C; An ice cap or ice pillow can be used simultaneously to achieve rapid cooling. ... Commonly used nonsteroidal antipyretic and analgesic drugs (such as aspirin and indomethacin) in clinical practice are not appropriate for rapid cooling in the early stage of HS and can increase risk of liver toxicity."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-cbp-indications:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "In-hospital treatment > CBP ([extracted.md#L314](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L314))"
+  quote: "CBP can be considered for HS patients with the presence of any of the following and administered immediately if a patient meets 2 or more of the following: 1) ineffective general physical cooling methods and body temperature continuously higher than 40° for over 2 h; 2) blood potassium exceeds 6.5 mmol/L; 3) CK > 5000 U/L or the rate of elevation exceeds one-fold every 12 min the presence of AKI; 4) oliguria, anuria or uncontrollable capacity overload; 5) daily increment of Scr exceeds 44.2 μmol/L; 6) uncorrectable electrolyte and acid-base imbalances."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-ehs-early-cascade:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Presentations of HS > Organ damage resulting from HS ([extracted.md#L89](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L89))"
+  quote: "EHS is often accompanied by severe rhabdomyolysis, early occurrence of acute renal injury, liver injury and DIC, which can appear within hours of onset and progress rapidly."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-cns-acute-chronic:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Presentations of HS > Organ damage resulting from HS > Central nervous system ([extracted.md#L57](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L57))"
+  quote: "Functional impairment of the central nervous system is a main characteristic of HS, and severe damage can be present in the early stage of HS, manifested as delirium, drowsiness, epileptic seizure and coma. Other neurological abnormalities may also occur, including strange behavior, hallucinations, opisthotonus and decerebrate rigidity [28]. Some patients may have long-term damage to the central nervous system including lack of concentration, memory loss, cognitive impairment, language disorder and ataxia [29]."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-cerebral-edema-ct:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Auxiliary examinations > Cranial CT ([extracted.md#L130](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L130))"
+  quote: "In the early stage of HS, there are usually no positive findings in cranial CT. Diffusive edema of the brain parenchyma may occur after 2-5 d. ... Compared to brain edema caused by trauma and stroke, most cerebral edema in patients with HS is reversible and can gradually disappear after 7-10 d when the disease conditions stabilize [44]."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-cns-mri-lesions:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Auxiliary examinations > Cranial MRI ([extracted.md#L134](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L134))"
+  quote: "Patients with HS have a wide range of injured central nervous system sites; common sites include the cerebellum, basal ganglia, hypothalamus and the limbic system, and some less common sites are motor neurons in the anterior horn of the spinal cord, cerebral cortex and brain stem [43–46]. ... Long-term MRI follow up has revealed that residual damage to the central nervous system of survivors occurs mainly in the cerebellum and hippocampus."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-cns-permanent-sequelae:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "In-hospital treatment > Central nervous system injury and brain protection ([extracted.md#L274](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L274))"
+  quote: "The brain is one of the most easily affected organs in the early stage of HS, and it recovers slowly. The incidence rate of permanent nerve injury among surviving patients is 20%-30% [96]."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-dic-coagulation:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Presentations of HS > Organ damage resulting from HS > Coagulation ([extracted.md#L61](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L61))"
+  quote: "Patients complicated with disseminated intravascular coagulation (DIC) account for approximately 45% of patients with HS, which often indicates a poor prognosis [29]. When HS is complicated with coagulation impairment, thrombomodulin (TM), tissue plasminogen activator/plasminogen activator inhibitor-1 complex (t-PIC), thrombin-antithrombin complex (TAT) and plasmin-α2-antiplasmin complex (PIC) are elevated within hours of disease onset. ... Abnormalities in these routine coagulation indexes (D-dimer, PLT, Fib, PT, APTT) often present 1–3 d after HS onset, and patients complicated with DIC may have significant abnormalities within hours."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-ehs-multi-organ-complications:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 4, Table 4–3, p. 39 & paras 4–6b(4), (7), pp. 40–41 ([extracted.txt#L2396-L2502](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L2396-L2502))"
+  quote: "Acute kidney injury                 Fairly rare (< 5%)                 Common (~30%) ... Disseminated intravascular          Mild                               May be marked ... Serum transaminase values up to ~50-60 times the upper limit of normal may be observed. ... With severe liver injury, jaundice may be noted within 24 to 36 hours of onset. ... White blood cell count can be as high as 30,000 to 40,000 per microliter."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-fulminant-hepatic-failure:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "In-hospital treatment > Treatment of liver damage ([extracted.md#L280](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L280))"
+  quote: "The liver is the sentinel organ of heat shock, and evidence of liver damage can be detected within hours of HS onset. ... Fulminant hepatic failure can occur in very few cases, with an incidence rate of approximately 5%, and hypophosphatemia can be used as a predictive biomarker [108, 109]."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-liver-injury-biomarkers:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Presentations of HS > Organ damage resulting from HS > Liver function ([extracted.md#L67](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L67))"
+  quote: "Blood tests show rapid elevation of aspartate aminotransferase (AST), alanine aminotransferase (ALT) and lactate dehydrogenase (LDH), peaking at 3-4d (levels in some patients may peak at 2 weeks). AST can increase above 9000 U/L and ALT and LDH can increase above 10,000 U/L. These indexes gradually decrease with improvements in disease conditions. Increases in bilirubin levels relatively lag, usually starting 24-72 h after HS onset [5, 29]."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-renal-failure-incidence:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Presentations of HS > Organ damage resulting from HS > Renal function ([extracted.md#L71](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L71))"
+  quote: "Renal damage in HS patients is characterized by oliguria, anuria and dark urine (brown or soy sauce-colored urine). Acute oliguric renal failure occurs in 25%-35% of EHS patients and 5% of CHS patient [31]."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-rhabdomyolysis-peaks:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Presentations of HS > Organ damage resulting from HS > Rhabdomyolysis ([extracted.md#L87](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L87))"
+  quote: "The elevation of CK within 24 h of HS onset is usually not prominent but gradually increases and often peaks 5-7d after onset. The peak CK value is higher than that for exertional rhabdomyolysis and can reach as high as 400,000 U/L. Myoglobin (Mb) in the blood is often > 1000 ng/ml but can be 70,000-80,000 ng/ml or higher [5]."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-rhabdomyolysis-diagnosis:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "In-hospital treatment > Treatment of rhabdomyolysis (RM) ([extracted.md#L298](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L298))"
+  quote: "1) Significant elevation of CK that exceeds normal peak values by 5 fold of more or is more than 1000 U/L. CK may be the most sensitive indicator for the diagnosis of RM at present,[115] and elevated level is related to acute renal injury. A previous study showed that the changes in CK values at 48 h after hospital admission are effective indicators for determining the prognosis of HS patients [116]. 2) The levels of blood and urinary myoglobin are elevated significantly. Myoglobin is a specific but insensitive marker because its half-life is only 1-3 h and it is easily cleared. Additionally, urine turns red if the concentration of urinary myoglobin exceeds 150 ng/ml."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-er-ck-and-renal-thresholds:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 4, para 4–7b(1), p. 41 & Chapter 5, paras 5–3b(4) & 5–4c(2), pp. 49, 52 ([extracted.txt#L2545-L3133](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L2545-L3133))"
+  quote: "ER should not be defined by a specific CK level. CK levels sometimes as high as 10,000 international units per liter may be a consequence of strenuous exertion alone. ... If CK levels exceed 100,000 IU, consider alkalinization of the urine; there is no advantage to alkalinization when levels are lower. Hemodialysis should be considered if anuria, oliguria (< 0.5 milliliters per kilogram of urine per hr for > 6 hr), uremia, or hyperkalemia develops. ... Where co-morbid ER is clinically suspected, IV fluid bolus therapy (for example, 2 to 4 L) should be administered soon after onset to mitigate acute kidney injury and effects of myoglobin. ... Those manifesting brown ... urine will require continuous high volume IV fluid therapy (targeting urine output of 200–300 mL/hr) until clearing of myoglobinuria."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-myocardial-injury:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Presentations of HS > Organ damage resulting from HS > Cardiovascular function ([extracted.md#L83](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L83))"
+  quote: "Myocardial injury can occur on the first day of HS onset, and creatine kinase (CK), creatine kinase isoenzyme (CK-MB) and troponin I (cTnI) can increase to varying degrees. At HS onset, patients are in a highly dynamic status with an increased cardiac index (CI) and decreased peripheral vascular resistance (SVR). With cardiovascular damage aggravation, patients gradually transition to a low-dynamic status with decreased CI and elevated SVR."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-ecg-abnormalities:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Auxiliary examinations > Electrocardiography ([extracted.md#L122](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L122))"
+  quote: "Abnormal electrocardiography may continue for over 24 h in patients with HS, who often have abnormal sinus node dysfunction, tachyarrhythmia (sinus tachycardia, supraventricular tachycardia and atrial fibrillation), conduction abnormalities (right bundle branch block and intraventricular block), prolonged QT interval, and nonspecific changes in the ST segment."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-gi-ischemia-endotoxemia:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Presentations of HS > Organ damage resulting from HS > Gastrointestinal function ([extracted.md#L79](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L79))"
+  quote: "In the acute phase of HS, high fever, reduced blood volume and gastrointestinal ischemia (diversion of gastrointestinal blood to the skin and muscle), oxidative stress and DIC may lead to gastrointestinal mucosal ischemia, intestinal wall edema, intestinal effusion and even bleeding [32, 33]. Gastrointestinal dysfunction can occur within 72 h of HS onset, presenting as nausea, vomiting, abdominal pain, diarrhea, and drainage-like stool, and patients with severe HS may have gastrointestinal hemorrhage, perforation and peritonitis [34, 35]. Intestinal endothelial damage can cause migrate in intestinal bacteria and toxins which may induce or aggravate the systemic inflammatory response to HS, intestinal infection or even shock, affecting the prognosis of HS patients [36, 37]."
+  status: unverified
+
+liu-2020-heat-stroke-expert-consensus-respiratory-ards:
+  source: liu-2020-heat-stroke-expert-consensus
+  locator: "Presentations of HS > Organ damage resulting from HS > Respiratory function ([extracted.md#L75](../sources/verisimilitude/liu-2020-heat-stroke-expert-consensus/extracted.md#L75))"
+  quote: "Approximately 60% of patients require mechanical ventilation, and 10% patients may develop acute respiratory distress syndrome (ARDS) [29]."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-ehs-serial-analyte-2529-cases:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 4, Table 4–4, p. 40 & Chapter 5, para 5–4c(1)(a), p. 52 ([extracted.txt#L2442-L3104](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L2442-L3104))"
+  quote: "ALT2              50.6 ± 1.8    267.9 ± 39.7       104.2 ± 14.7         38.7 ± 2.9         6 – 43 ... AST2              79.3 ± 4.4    114.8 ± 16.1         48.9 ± 6.6         30.4 ± 4.9        10 – 40 ... CK2              1861 ± 140      2392 ± 594          457 ± 133          279 ± 95          22 – 269 ... Myoglobin2         838 ± 63        105 ± 27          170 ± 44             26 ± 9          28 – 72 ... The total number of patients evaluated with EHS was 2,529. The number of patients with lab values for serial analysis ranged between n = 816 (lactate dehydrogenase) to n = 2,231 (creatinine) at admission. The average number of patients with clinical measurements at each interval declined from n = 210 at 7 days, n = 48 at 14 days, and 30 days (n = 5). ... Importantly, several common biomarkers of EHI, such as AST, ALT, CK, and myoglobin, appear to remain elevated longer (> 14 days) than following ordinary strenuous exercise (< 7 days) (see Table 4–4)."
+  status: unverified
+
+us-army-2022-tb-med-507-heat-stress-return-to-duty-profiling:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Chapter 5, para 5–5, p. 53 ([extracted.txt#L3191-L3196](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L3191-L3196))"
+  quote: "5-5. Return to duty. A consistent definition to the type and diagnosis of exertional heat illness is critical to the safe disposition, profiling, prevention of further injury, and the prognosis of the Service member. All medical personnel must familiarize with and be able to differentiate the types of exertional heat illness in accordance with AR 40–501. Service members admitted to the hospital with EHI or EHS will have an eProfile up to the maximal time required for recovery documented prior to discharge. See AR 40–501, table 3–2 for details on profiling for HE, EHI, and EHS with or without sequelae."
+  status: unverified

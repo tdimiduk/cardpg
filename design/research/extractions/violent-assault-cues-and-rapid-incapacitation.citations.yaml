@@ -1,0 +1,785 @@
+mori-2002-karate-reaction-time-video-stimulus-timing:
+  source: mori-2002-karate-reaction-time
+  locator: "Section 2.1.2, p. 220 ([extracted.txt#L258-L269](../sources/verisimilitude/mori-2002-karate-reaction-time/extracted.txt#L258-L269))"
+  quote: "Each stimulus was edited in a form of successive pictures, or frames, and presented at 33 ms per frame on the monitor. ... For the stimuli used here, the numbers ranged from 13 to 20 frames which corresponded to stimulus durations of 430–660 ms. They showed no systematic difference between the actions aimed at the upper level and at the middle level."
+  status: unverified
+
+stapczynski-2024-strangulation-occlusion-kinetics-loc-carotid:
+  source: stapczynski-2024-strangulation-occlusion-kinetics
+  locator: "Lines 15-21, 25-27, 42-47, 56, 61-65 ([extracted.txt#L17-L65](../sources/verisimilitude/stapczynski-2024-strangulation-occlusion-kinetics/extracted.txt#L17-L65))"
+  quote: "6.8   sec. ... (5-10 sec. ... range) ... Occlusion ... nconscious ... of ... U ... ≈ 6.8 seconds ... carotid      Adult Male1 ... arteries"
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-case3-subclavian-6-24s:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 3.3. Case 3 ([extracted.md#L202](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L202))"
+  quote: "Since also in this case the precise dynamics of the event are not certain, i.e., it is not known how many movements the victim could make after the injury, the estimated range is between 6 (subject in full motion) and 24 s (immobilised matter)."
+  status: unverified
+
+mori-2002-karate-reaction-time-camera-geometry:
+  source: mori-2002-karate-reaction-time
+  locator: "Section 2.1.2, p. 219 ([extracted.txt#L244-L247](../sources/verisimilitude/mori-2002-karate-reaction-time/extracted.txt#L244-L247))"
+  quote: "where the video camera was positioned at the height of 1.7 m and approximately 2 m away from the athlete’s initial position. This camera position simulated the eye level and viewing distance of karate athletes in real sparring situations"
+  status: unverified
+
+mori-2002-karate-reaction-time-viewing-geometry:
+  source: mori-2002-karate-reaction-time
+  locator: "Section 2.1.2, p. 220 ([extracted.txt#L259-L262](../sources/verisimilitude/mori-2002-karate-reaction-time/extracted.txt#L259-L262))"
+  quote: "The viewing distance of the screen was 26 cm so that the vertical size of the athlete on the screen subtended approximately 19–22 cm, or a visual angle of 40–45°, which matched the real perspective of an athlete standing 2 m away (see above)."
+  status: unverified
+
+mori-2002-karate-reaction-time-video-crt-athletes:
+  source: mori-2002-karate-reaction-time
+  locator: "Section 2.3, p. 224 ([extracted.txt#L431-L437](../sources/verisimilitude/mori-2002-karate-reaction-time/extracted.txt#L431-L437))"
+  quote: "In the video stimuli used here, the opponent’s attack was completed in 430–660 ms from the start of the motion (13–20 frames at 33 ms/frame), while the athletes’ mean RT to those stimuli was 552 ms, which must have included an irreducible latency, approximately 200 ms, for neural transmission and response execution (McLeod, 1987; Williams et al., 1994). Subtraction of 200 ms from the athletes’ mean RT indicates that their decisions were made before the offensive actions were completed in the video stimuli."
+  status: unverified
+
+mori-2002-karate-reaction-time-video-crt-novices:
+  source: mori-2002-karate-reaction-time
+  locator: "Section 2.3, p. 224 ([extracted.txt#L430-L442](../sources/verisimilitude/mori-2002-karate-reaction-time/extracted.txt#L430-L442))"
+  quote: "The approximately 100-ms advantage of the athletes is ascribed to their superior anticipation of the opponent’s attacking position. ... Their mean choice RT to the video stimuli was 657 ms, and the time delay for the response would be the same as that taken for the athletes (McLeod, 1987). It thus seems that the novices, as well as the karate athletes, anticipated the target area of the opponent’s attack, although the 100-ms delay in choice RT reflects inferiority of the novices’ anticipatory skills."
+  status: unverified
+
+mori-2002-karate-reaction-time-crt-group-f-tests:
+  source: mori-2002-karate-reaction-time
+  locator: "Section 2.2, p. 222 ([extracted.txt#L373-L374](../sources/verisimilitude/mori-2002-karate-reaction-time/extracted.txt#L373-L374))"
+  quote: "The choice RTs were faster for the athlete group than for the novice group in the video (F ð1; 44Þ ¼ 77:10, p < 0:01) and the dot (F ð1; 44Þ ¼ 5:14, p < 0:05)"
+  status: unverified
+
+mori-2002-karate-reaction-time-exp1-crt-accuracy:
+  source: mori-2002-karate-reaction-time
+  locator: "Section 2.2, p. 223 ([extracted.txt#L380-L384](../sources/verisimilitude/mori-2002-karate-reaction-time/extracted.txt#L380-L384))"
+  quote: "In the choice RT conditions, proportions of correct responses (PCRs) for either type of stimulus were higher than 90% for each participant, and mean PCRs were identical for the two participant groups: both groups yielded 94.7% for the video stimuli and nearly 100% for the dot stimuli (with one error in 100 trials for a few participants)."
+  status: unverified
+
+mori-2002-karate-reaction-time-exp1-crt-accuracy-black-belts:
+  source: mori-2002-karate-reaction-time
+  locator: "Section 3.2, p. 226 ([extracted.txt#L529-L531](../sources/verisimilitude/mori-2002-karate-reaction-time/extracted.txt#L529-L531))"
+  quote: "That the mean PCR of the athlete group is close to their value in the video-stimulus choice-RT condition of Experiment 1 (94.7%; for the four black-belts, 95.2%)"
+  status: unverified
+
+mori-2002-karate-reaction-time-dot-crt-by-hand:
+  source: mori-2002-karate-reaction-time
+  locator: "Section 2.2, p. 223 ([extracted.txt#L404-L409](../sources/verisimilitude/mori-2002-karate-reaction-time/extracted.txt#L404-L409))"
+  quote: "In the choice RT task, the mean RTs of the left and the right hand were, respectively, 273 and 272 ms for the athletes, and 302 and 296 ms for the novices. A 2 (Group: athlete, novice) ... 2 (Hand: left, right) ANOVA showed a significant main effect of Group, F ð1; 11Þ ¼ 7:36, p < 0:05, but neither main effect of Hand, F ð1; 11Þ ¼ 0:61, nor Hand–Group interaction, F ð1; 11Þ ¼ 0:37, was significant."
+  status: unverified
+
+mori-2002-karate-reaction-time-dot-srt-by-hand:
+  source: mori-2002-karate-reaction-time
+  locator: "Section 2.2, p. 223 ([extracted.txt#L409-L419](../sources/verisimilitude/mori-2002-karate-reaction-time/extracted.txt#L409-L419))"
+  quote: "In contrast, both groups showed slight but significant right-hand advantages in the simple RT task, where the two hands were used equally often to press a key in response to a centrally presented dot. The mean RTs of the left and the right hand were, respectively, 241 and 231 ms for the athlete group, and 252 and 242 ms for the novice group. An ANOVA showed a significant main effect of Hand, F ð1; 11Þ ¼ 15:56, p < 0:01, but no main effect of Group, F ð1; 11Þ ¼ 1:05, or Hand–Group interaction, F ð1; 11Þ ¼ 0:02. For both groups, the t test showed significant differences between the two hands, tð5Þ ¼ 3:04 for the athlete and tð6Þ ¼ 2:03 for the novice group, both ps < 0:05. Therefore, the choice RT data of both groups may have been contaminated by right-hand advantages of about 10 ms, indicated by their simple RTs"
+  status: unverified
+
+mori-2002-karate-reaction-time-srt-null-group-diff:
+  source: mori-2002-karate-reaction-time
+  locator: "Section 2.2, p. 223 ([extracted.txt#L377-L379](../sources/verisimilitude/mori-2002-karate-reaction-time/extracted.txt#L377-L379))"
+  quote: "the simple RTs did not differ between the two groups for either stimulus condition (F ð1; 44Þ ¼ 2:58 and 0.95 in the video and the dot condition, respectively)."
+  status: unverified
+
+mori-2002-karate-reaction-time-occlusion-cutoff:
+  source: mori-2002-karate-reaction-time
+  locator: "Section 3.1, p. 225 ([extracted.txt#L494-L498](../sources/verisimilitude/mori-2002-karate-reaction-time/extracted.txt#L494-L498))"
+  quote: "The stimuli were identical to the 50 video stimuli of Experiment 1, except that their presentation was cut off at the seventh frame. This cut-off point was chosen in consideration of results of a preliminary experiment, which showed that the presentation of the first seven frames were sufficient for the karate athlete to make correct decisions in more than 90% of trials."
+  status: unverified
+
+mori-2002-karate-reaction-time-occlusion-pcr:
+  source: mori-2002-karate-reaction-time
+  locator: "Section 3.2, p. 225 ([extracted.txt#L511-L512](../sources/verisimilitude/mori-2002-karate-reaction-time/extracted.txt#L511-L512))"
+  quote: "The mean PCR of the athlete group was 96% (SD ¼ 2:0), which was significantly higher than that of the novice group, 80% (SD ¼ 7:8), tð10Þ ¼ 4:85, p < 0:01."
+  status: unverified
+
+mori-2002-karate-reaction-time-occlusion-pcr-black-belts:
+  source: mori-2002-karate-reaction-time
+  locator: "Section 3.2, Footnote 2, p. 225 ([extracted.txt#L518-L520](../sources/verisimilitude/mori-2002-karate-reaction-time/extracted.txt#L518-L520))"
+  quote: "A similar result was obtained when the analysis was confined to the four black-belt athletes and the five younger novices (see Footnote 1). The mean PCR of the four athletes, 97.0% (SD ¼ 2:0), was significantly higher than the PCR of the five novices, 82.8% (SD ¼ 5:6), tð7Þ ¼ 4:79, p < 0:01."
+  status: unverified
+
+mori-2002-karate-reaction-time-extraction-window:
+  source: mori-2002-karate-reaction-time
+  locator: "Section 3.2, p. 226 ([extracted.txt#L533-L542](../sources/verisimilitude/mori-2002-karate-reaction-time/extracted.txt#L533-L542))"
+  quote: "In other words, the athletes might be able to extract enough information from the first seven frames to estimate the target area of the opponent’s attack at over 90% accuracy irrespective of the experimental tasks used in the present study (i.e., RT and temporal occlusion tasks). On the other hand, the mean PCR of the novices was lower than their value in the choice RT task (94.7%, identical to the athletes’). In conjunction with the 100-ms delay of the choice RT from the athletes, this suggests that the extraction process of the novices worked on the first 10 frames, which corresponded to three extra frames, or a 100-ms delay (33 ms per frame), from the seventh frame suggested for the karate athletes."
+  status: unverified
+
+mori-2002-karate-reaction-time-real-defensive-rt:
+  source: mori-2002-karate-reaction-time
+  locator: "Section 4, p. 228 ([extracted.txt#L636-L638](../sources/verisimilitude/mori-2002-karate-reaction-time/extracted.txt#L636-L638))"
+  quote: "Indeed, Williams and Elliott (1999) showed that the athletes’ mean RTs for real defensive actions were around 300–400 ms, which appear to better represent the athletes’ RTs in real situations (also see Scott et al., 1993)."
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-blood-volume-norm:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 1. Introduction ([extracted.md#L9](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L9))"
+  quote: "As is well known, the human body contains approximately 5–6 litres of blood, equal to about of the body weight (considering an adult man weighing 70 kg and being 180 cm tall); this blood consists of a corpuscular part (45%) and a fluid part (55%)."
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-atls-class-i:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 1. Introduction ([extracted.md#L13](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L13))"
+  quote: "Class I Haemorrhage: involves up to 15% of the blood volume."
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-atls-class-ii:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 1. Introduction ([extracted.md#L15](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L15))"
+  quote: "Class II Haemorrhage: involves 15–30% of total blood volume. The patient is often tachycardic. The body responds to blood loss with vasoconstriction, and skin is pale and cold to the touch."
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-atls-class-iii:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 1. Introduction ([extracted.md#L17](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L17))"
+  quote: "Class III Haemorrhage: involves the loss of 30–40% of the circulating blood volume. Blood pressure begins to decrease rapidly, heartbeats increase and a state of hypoperfusion of peripheral tissue (shock) occurs. Blood transfusion becomes necessary."
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-atls-class-iv:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 1. Introduction ([extracted.md#L19](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L19))"
+  quote: "Class IV Haemorrhage: results in loss of more than 40% of circulating blood volume. At this stage, the patient is in a coma."
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-shock-mortality-share:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 1. Introduction ([extracted.md#L26](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L26))"
+  quote: "Since haemorrhage is responsible for up to 40 percent of trauma-related deaths, it is important to define the underlying pathogenetic mechanism, but it is also essential to establish, with a good degree of approximation, the time span in which death occurred, starting from the moment of the fatal injury."
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-lethal-ebv-threshold:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 2. Materials and Methods ([extracted.md#L36](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L36))"
+  quote: "Therefore, since it can be estimated that death from hypovolaemic shock occurs after a person loses 40% of their EBV, the time between receiving an injury at a single artery *a* and the death of the affected individual can be evaluated as"
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-systemic-resistance-fraction:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 2. Materials and Methods ([extracted.md#L56](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L56))"
+  quote: "The resistance of the aorta and the resistance of the arteries represent 4% and 21% of the total systemic resistance, respectively [10]."
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-proximal-distal-gradient:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 3. Results ([extracted.md#L93](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L93))"
+  quote: "In particular, in Case 1, the estimated time for hypovolaemic shock is about 4 min if the wound is close to the proximal end, and more than 11 h if it is close to the distal end of the artery in question."
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-escape-cardiac-output:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 3.1. Case 1 ([extracted.md#L124](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L124))"
+  quote: "During this escape phase, the subject increases the cardiac output by up to 4 times [12]."
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-case1-superior-thyroid-167s:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 3.1. Case 1 ([extracted.md#L124](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L124))"
+  quote: "The obtained result of 167 s thus corresponds to the time in which 40 percent of the blood leaked from the left upper thyroid artery, causing a state of shock and thus the death of the woman."
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-case1-motion-70s:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 3.1. Case 1 ([extracted.md#L130](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L130))"
+  quote: "Since the dynamics of the event, i.e., whether and how many movements the victim could have made after the trauma, are not known unequivocally, we consider a time interval between 70 s (subject in full movement) and min (subject immobilised) to be more appropriate."
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-case1-agony-time:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 3.1. Case 1 ([extracted.md#L130](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L130))"
+  quote: "In the present case, based on the relevance of the classical parameters used in the medico-legal field, an agony time of 1–10 min was estimated (total time in which the assault, fatal injury and death of the victim occurred)."
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-case2-axillary-ebv-ambulation:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 3.2. Case 2 ([extracted.md#L134](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L134))"
+  quote: "The subject was at home with their granddaughter, intent on repairing the boiler on the balcony of their house, when he suddenly lost balance, breaking the glass of the bathroom window and causing an extensive laceration of the armpit vessels. He then moved inside the house in search of help, passing through the kitchen, the corridor and finally falling to the floor in the entrance of the house."
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-case2-axillary-1-9l:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 3.2. Case 2 ([extracted.md#L161](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L161))"
+  quote: "The result obtained in minutes therefore corresponds to the time in which 1.9 litres of blood (corresponding to 40% of the total volume of blood, calculated with the EBV formula, the loss of which leads to a state of hypovolaemic shock) escaped from the right artery axillary, causing a state of shock and therefore the death of the subject."
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-case3-subclavian-aortic-prox:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 3.3. Case 3 ([extracted.md#L196](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L196))"
+  quote: "In this case, we consider as an estimate of , as if the aorta were injured. This is reasonable, as a very small and low-resistance tract connects the wound to the first segment of the aorta."
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-case4-femoral-20min:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 3.4. Case 4 ([extracted.md#L206](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L206))"
+  quote: "This lesion extended deep into the tissue planes until it severed the left femoral artery (see Figure 4). The damaging event took place at 4:45 p.m. on a February day and the death was registered at 5:05 p.m. on the same day."
+  status: unverified
+
+de-giorgio-2023-haemorrhage-survival-times-complex-acts-variability:
+  source: de-giorgio-2023-haemorrhage-survival-times
+  locator: "Section 4. Discussion ([extracted.md#L245](../sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times/extracted.md#L245))"
+  quote: "These factors, which cannot be quantified, must be considered ‘imponderables’ and are responsible for abnormal behaviour that can sometimes be observed in subjects who are capable of performing complex acts, even after particularly severe traumatic punctures or major haemorrhages [17,18,19,20,21]."
+  status: unverified
+
+stapczynski-2024-strangulation-occlusion-kinetics-anoxic-seizure:
+  source: stapczynski-2024-strangulation-occlusion-kinetics
+  locator: "Lines 17, 20-21, 25, 43, 48 ([extracted.txt#L17-L48](../sources/verisimilitude/stapczynski-2024-strangulation-occlusion-kinetics/extracted.txt#L17-L48))"
+  quote: "14   sec. ... (11-17 sec. ... range) ... Anoxic ... eizure ... S"
+  status: unverified
+
+stapczynski-2024-strangulation-occlusion-kinetics-bladder-control-loss:
+  source: stapczynski-2024-strangulation-occlusion-kinetics
+  locator: "Lines 17-18, 20, 25-26, 28, 45, 49, 57-58 ([extracted.txt#L17-L56](../sources/verisimilitude/stapczynski-2024-strangulation-occlusion-kinetics/extracted.txt#L17-L56))"
+  quote: "15 ... sec. ... (minimum) ... oss of ... Bl dder ... L ... a ... on rol1 ... C ... t"
+  status: unverified
+
+stapczynski-2024-strangulation-occlusion-kinetics-bowel-control-loss:
+  source: stapczynski-2024-strangulation-occlusion-kinetics
+  locator: "Lines 18-20, 25-26, 29, 49, 59-60 ([extracted.txt#L18-L56](../sources/verisimilitude/stapczynski-2024-strangulation-occlusion-kinetics/extracted.txt#L18-L56))"
+  quote: "30 ... sec. ... (minimum) ... oss of ... Bowel ... L ... on rol1 ... C ... t"
+  status: unverified
+
+stapczynski-2024-strangulation-occlusion-kinetics-death-beginning:
+  source: stapczynski-2024-strangulation-occlusion-kinetics
+  locator: "Lines 19, 25, 30-34, 43, 54-56, 63-64 ([extracted.txt#L19-L64](../sources/verisimilitude/stapczynski-2024-strangulation-occlusion-kinetics/extracted.txt#L19-L64))"
+  quote: "62 sec. ... e ses ... Beginning Time2 ... (First patient, 1/14 ... dead at 62 seconds)"
+  status: unverified
+
+stapczynski-2024-strangulation-occlusion-kinetics-death-ending:
+  source: stapczynski-2024-strangulation-occlusion-kinetics
+  locator: "Lines 10-11, 19, 25, 35-43, 56, 61 ([extracted.txt#L19-L61](../sources/verisimilitude/stapczynski-2024-strangulation-occlusion-kinetics/extracted.txt#L19-L61))"
+  quote: "157 sec. ... e ses ... Ending Time2 ... (All patients, 14/14 dead ... between 62 and 157 seconds)"
+  status: unverified
+
+ramasamy-2016-warfare-chest-injuries-abstract-incidence-management:
+  source: ramasamy-2016-warfare-chest-injuries
+  locator: "Abstract ([extracted.md#L3](../sources/verisimilitude/ramasamy-2016-warfare-chest-injuries/extracted.md#L3))"
+  quote: "About 15 % of war injuries involve the chest. Fortunately 85% of patients sustaining chest injuries that reach medical facility will require clinical observation or a simple procedure like tube thoracostomy. Only one in six patients has life-threatening injuries that necessitate urgent operative repair."
+  status: unverified
+
+ramasamy-2016-warfare-chest-injuries-early-death-causes:
+  source: ramasamy-2016-warfare-chest-injuries
+  locator: "Abstract ([extracted.md#L3](../sources/verisimilitude/ramasamy-2016-warfare-chest-injuries/extracted.md#L3))"
+  quote: "Early deaths are caused by airway obstruction, major respiratory problems such as tension pneumothorax or massive hemothorax, and cardiac tamponade. These conditions are easily managed if recognized promptly."
+  status: unverified
+
+ramasamy-2016-warfare-chest-injuries-trauma-mechanism-breakdown:
+  source: ramasamy-2016-warfare-chest-injuries
+  locator: "Introduction ([extracted.md#L9](../sources/verisimilitude/ramasamy-2016-warfare-chest-injuries/extracted.md#L9))"
+  quote: "Chest injury occurs in about 15% cases of war injuries in conventional warfare. Majority have penetrating trauma, blunt chest trauma occurs in war in about 5% of patients. Blast injuries can result in the rupture of the lung as well as penetrating injuries from fragments."
+  status: unverified
+
+ramasamy-2016-warfare-chest-injuries-central-column-fatality:
+  source: ramasamy-2016-warfare-chest-injuries
+  locator: "Introduction ([extracted.md#L9](../sources/verisimilitude/ramasamy-2016-warfare-chest-injuries/extracted.md#L9))"
+  quote: "Injuries involving the central column of the chest (heart, great vessels, and pulmonary hilum) which constitute about 9% of war casualties are generally fatal on the battlefield."
+  status: unverified
+
+ramasamy-2016-warfare-chest-injuries-thoracotomy-life-threatening:
+  source: ramasamy-2016-warfare-chest-injuries
+  locator: "Introduction ([extracted.md#L9](../sources/verisimilitude/ramasamy-2016-warfare-chest-injuries/extracted.md#L9))"
+  quote: "Other casualties with wounds of the lung and chest wall usually survive to reach medical setup and can be managed effectively and definitively, by relatively simple maneuvers like observation/chest tube insertion. Approximately one in six patients has life-threatening injuries like cardiac tamponade, a massive hemothorax, or uncontrolled massive air leaks that necessitate thoracotomy."
+  status: unverified
+
+ramasamy-2016-warfare-chest-injuries-urgent-occult-injuries:
+  source: ramasamy-2016-warfare-chest-injuries
+  locator: "Clinical features and Evaluation ([extracted.md#L13](../sources/verisimilitude/ramasamy-2016-warfare-chest-injuries/extracted.md#L13))"
+  quote: "The key to effective trauma management is to minimize the time to definitive treatment of life-threatening conditions. Primary survey begins with the identification and treatment of conditions that constitute an immediate threat to life. Any life-threatening problem identified must be treated before advancing to the next step. Injuries that are not immediately obvious, but require urgent treatment are tension pneumothorax, massive hemothorax, and cardiac tamponade."
+  status: unverified
+
+ramasamy-2016-warfare-chest-injuries-sub-t4-abdominal-involvement:
+  source: ramasamy-2016-warfare-chest-injuries
+  locator: "Clinical features and Evaluation ([extracted.md#L15](../sources/verisimilitude/ramasamy-2016-warfare-chest-injuries/extracted.md#L15))"
+  quote: "However normal breath sounds should never be assumed to confirm the absence of significant intrathoracic injury. It should be remembered that penetrating thoracic injuries below the T4 level (nipple line) have a high chance of involving abdominal organs."
+  status: unverified
+
+ramasamy-2016-warfare-chest-injuries-rib-fractures-visceral-mortality:
+  source: ramasamy-2016-warfare-chest-injuries
+  locator: "Rib Fractures ([extracted.md#L23](../sources/verisimilitude/ramasamy-2016-warfare-chest-injuries/extracted.md#L23))"
+  quote: "Simple Rib Fractures are the most common chest wall injuries. The main consequences of rib fractures are pain and prevention of cough. ... Poor pain control contributes significantly to complications like atelectasis and pneumonia. ... The presence of greater than three rib fractures on chest radiograph is a marker for associated solid visceral trauma and mortality, and thus has been used as a marker for transfer to higher level [2]."
+  status: unverified
+
+ramasamy-2016-warfare-chest-injuries-upper-rib-vascular-injury:
+  source: ramasamy-2016-warfare-chest-injuries
+  locator: "Rib Fractures ([extracted.md#L23](../sources/verisimilitude/ramasamy-2016-warfare-chest-injuries/extracted.md#L23))"
+  quote: "Fractures of the first or second rib require a significant force and in about 20-30% of these patients there is a possibility of major thoracic vascular injury."
+  status: unverified
+
+ramasamy-2016-warfare-chest-injuries-flail-chest-pathology:
+  source: ramasamy-2016-warfare-chest-injuries
+  locator: "Flail Chest ([extracted.md#L27](../sources/verisimilitude/ramasamy-2016-warfare-chest-injuries/extracted.md#L27))"
+  quote: "Flail chest is the most serious of the blunt chest wall injuries, occurs in 10-15% of patients sustaining major chest trauma, and is usually associated with other significant injuries [3]. By definition, a flail chest occurs in the presence of two or more fractures in three or more consecutive ribs and causes instability of the chest wall; however, it can also occur after costochondral separation. In flail chest there is disruption of the stability and normal respiratory mechanics of the rib cage, characterized by paradoxical motion of the chest wall (inward with inspiration and outward with expiration). ... Presence of underlying pulmonary contusion and pain during inspiration are the main components in the development of the respiratory failure. Isolated flail chest carries a low mortality rate and these injuries won't require immediate intubation."
+  status: unverified
+
+ramasamy-2016-warfare-chest-injuries-pulmonary-injury-timeline-complications:
+  source: ramasamy-2016-warfare-chest-injuries
+  locator: "Pulmonary Injuries ([extracted.md#L31](../sources/verisimilitude/ramasamy-2016-warfare-chest-injuries/extracted.md#L31))"
+  quote: "The diagnosis is confirmed by low PaO2 and presence of well-defined infiltrate in chest radiograph, but radiologic findings may take 24 to 48 hours to develop. Respiratory failure may occur in patients with large contusions, and in those with underlying chronic lung disease. ... Pneumonia is the most frequent complication and significantly contributes to mortality. High velocity gunshot wounds are associated with larger area devitalization of lung parenchyma leading to higher incidence of empyema."
+  status: unverified
+
+ramasamy-2016-warfare-chest-injuries-tracheobronchial-injuries:
+  source: ramasamy-2016-warfare-chest-injuries
+  locator: "Tracheobronchial injuries ([extracted.md#L37](../sources/verisimilitude/ramasamy-2016-warfare-chest-injuries/extracted.md#L37))"
+  quote: "Injuries to the trachea or main stem bronchi are rare in patients who survive, with an estimated incidence of 0.2-8% [7]. These injuries are suspected when pneumothorax persists even after chest tube placement or there is a continuous air leak. ... It has been reported that as many as two thirds of tracheobronchial injuries go unrecognized initially and approximately 10% of patients may present weeks or months later with strictures [9]. ... Most tracheobronchial injuries occur within 2 cm of the carina, right thoracotomy approach is ideally suited in all of these injuries."
+  status: unverified
+
+ramasamy-2016-warfare-chest-injuries-pneumothorax-tension-mechanism:
+  source: ramasamy-2016-warfare-chest-injuries
+  locator: "Pleural Cavity - Pneumothorax ([extracted.md#L41](../sources/verisimilitude/ramasamy-2016-warfare-chest-injuries/extracted.md#L41))"
+  quote: "Pneumothorax is one of the most common injuries sustained in chest trauma, occurring in about 20% of patients [10]. ... A tension pneumothorax occurs when air collects in the pleural space under pressures more than atmospheric pressure. This pressure results in shifting of the heart and great vessels to the opposite side. Tension pneumothorax is characterized by respiratory distress, lung collapse, tracheal deviation, mediastinal shift and hypotension. Immediate recognition and treatment of tension pneumothorax is the most important and lifesaving intervention in the treatment of chest injuries in battle field. ... Pneumothorax is classified as small when the volume loss is less than a third of the normal lung volume."
+  status: unverified
+
+ramasamy-2016-warfare-chest-injuries-pneumothorax-intervention:
+  source: ramasamy-2016-warfare-chest-injuries
+  locator: "Pleural Cavity - Pneumothorax ([extracted.md#L43](../sources/verisimilitude/ramasamy-2016-warfare-chest-injuries/extracted.md#L43))"
+  quote: "In a case of tension pneumothorax initially chest decompression is done with a large-bore needle inserted in the second intercostal space in the midclavicular line and subsequent tube thoracostomy. ... Open pneumothorax is managed by application of an occlusive dressing and insertion of a chest tube before closure of the chest wall defect to avoid the development of tension pneumothorax."
+  status: unverified
+
+ramasamy-2016-warfare-chest-injuries-hemothorax-thresholds:
+  source: ramasamy-2016-warfare-chest-injuries
+  locator: "Hemothorax ([extracted.md#L47](../sources/verisimilitude/ramasamy-2016-warfare-chest-injuries/extracted.md#L47))"
+  quote: "Massive hemothorax generally occurs following a major pulmonary vascular or major arterial injury, whereas minor lung injuries cause small hemothorax. ... A chest radiograph reveals accumulations of blood more than 200 mL. A massive hemothorax is defined as the presence of one liter or more blood in the pleural cavity. ... Approximately 85% of cases of hemothorax can be treated by chest tube placement (36-French tube). ... Indications for thoracotomy in the management of hemothorax are caked hemothorax, drainage of more than 1500 mL of blood when chest tube is first inserted, continuous hemorrhage of more than 200 mL/h for 3 consecutive hours."
+  status: unverified
+
+ramasamy-2016-warfare-chest-injuries-esophageal-injury-24h-window:
+  source: ramasamy-2016-warfare-chest-injuries
+  locator: "Esophageal Injuries ([extracted.md#L51](../sources/verisimilitude/ramasamy-2016-warfare-chest-injuries/extracted.md#L51))"
+  quote: "Morbidity and mortality associated with esophageal injury is high because of injury to several other intrathoracic organs along with it. Spillage from the esophagus leads to mediastinitis, causing sepsis, and this results in increased morbidity and mortality as is seen with delayed diagnosis and treatment of esophageal injuries [11]. ... Treatment is early wound excision (débridement) primary repair, and drainage if these injuries are identified within 24 hours after injury. Injuries diagnosed after 24 hours have mediastinal contamination and are treated by cervical esophagostomy and feeding jejunostomy."
+  status: unverified
+
+ramasamy-2016-warfare-chest-injuries-survival-reaching-care:
+  source: ramasamy-2016-warfare-chest-injuries
+  locator: "Conclusion ([extracted.md#L59](../sources/verisimilitude/ramasamy-2016-warfare-chest-injuries/extracted.md#L59))"
+  quote: "Survival of at least 90% of the chest casualties that reach him is expected and is possible with simple measures like tube thoracostomy and careful observation. ... Due care should be taken in air evacuation of these patients in unpressurised aircrafts."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-velocity-definitions:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Ballistics, para. 1 ([extracted.md#L19](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L19))"
+  quote: "From a ballistics protection perspective, “low-velocity” is sometimes defined as <120 m/s, but British researchers define “low velocity” as below 335 m/s, and American researchers have also drawn the line anywhere between 610 m/s and 914 m/s (4)."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-skin-perforation-thresholds:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Ballistics, para. 1 ([extracted.md#L19](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L19))"
+  quote: "A.38 caliber air rifle pellet weighing 8.25 grains must impact at a velocity of at least 101 m/s to perforate skin, leaving relatively little residual kinetic energy with which to penetrate the skull and damage the brain. ... By comparison, a round nose.38 caliber lead bullet weighing 113 grains can perforate skin at 58 m/s, leaving much more residual energy with which to penetrate the skull and underlying brain matter (5)."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-low-vs-high-velocity-cavitation:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Ballistics, para. 1 ([extracted.md#L19](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L19))"
+  quote: "perhaps the best way of defining “low velocity” and “high velocity” is by the nature of the injury, with “low velocity” penetrations characterized by highly localized tissue damage along the object’s trajectory, while “high velocity” penetrations generate both permanent and temporary cavities, resulting in damage beyond the immediate contact region between projectile and tissue (6)."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-skull-weak-points:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Ballistics > Low-velocity penetrations, para. 1 ([extracted.md#L23](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L23))"
+  quote: "The head is most commonly violated by low-velocity projectiles at weak points of the skull, where the bone is thinnest. These skull locations are the orbital roof, temporal squama and cribriform plate (nasal cavity)."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-low-velocity-midbrain-coma:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Ballistics > Low-velocity penetrations, para. 1 ([extracted.md#L23](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L23))"
+  quote: "As only a relatively small portion of the brain region is affected, neurological deficits may be limited. However, if a particularly critical brain region, such as the midbrain, is involved, then even a very small foreign body may result in irreversible coma or death."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-spallation-consciousness-cascade:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Ballistics > Low-velocity penetrations, para. 2 ([extracted.md#L25](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L25))"
+  quote: "If there is a depressed skull fracture without foreign body penetration, then bone fragment spallation into the brain may still occur. If this happens, the patient usually remains conscious with minimal neurological deficit, but is at risk of an infection, epidural, subdural or subarachnoid hematoma (9). In the event of a subarachnoid hematoma, clots and debris may form in the basal cisterns, or fibrosis and adhesion of the meninges may occur, resulting in a disruption of cerebralspinal fluid flow in the subarachnoid space and leading to ventricular enlargement from obstructive hydrocephalus (10)."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-parietal-penetration-force:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Ballistics > Low-velocity penetration thresholds, para. 1 ([extracted.md#L29](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L29))"
+  quote: "With respect to the location of impact, the thickest parts of the human skull are the posterior parietal and occipital skull followed by the temporal and frontal (11). Studies have shown that at the parietal bone, an impactor of 200–297 mm2 will penetrate with quasi-static forces ranging from 980 to 1334 N (12)."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-sharp-blunt-low-velocity-gaps:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Ballistics > Low-velocity penetration thresholds, para. 2 ([extracted.md#L31](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L31))"
+  quote: "In fact, the threshold for skull penetration with thin sharp objects such as a knife or glass is not known. Similarly, the thresholds are unknown for most rounded projectiles, such as the nose of a low-velocity handgun bullet."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-high-velocity-damage-zones:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Ballistics > High-velocity penetrations, para. 1 ([extracted.md#L35](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L35))"
+  quote: "High-velocity penetration is characterized by high kinetic energy, and accompanying shock waves resulting in three distinct areas of tissue damage: (1) the wound tract, where tissue is lacerated and crushed, (2) an adjacent area of damaged tissues caused by shearing and stretching, and (3) a surrounding area with a lack of filling of small blood vessels and extravasation of blood (14). ... In contrast to low-velocity penetrators, the permanent cavity from a high-velocity deforming penetrator is typically a few times greater than the projectile diameter. ... For a non-deforming, tumbling penetrator, the cavity is roughly the length of the penetrator. ... The adjacent area of damaged tissues is called the temporary cavity. It is caused by large scale cavitation, i.e., a “transient displacement of tissue” (16) within brain tissue."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-edema-icp-herniation-cascade:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Ballistics > High-velocity penetrations, para. 3 ([extracted.md#L39](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L39))"
+  quote: "For example, a large temporary cavity formed following a high-velocity bullet injury will lead to wide spread cerebral edema. This edema results in increased intracranial pressure (ICP) (18). With high ICP, brain tissue herniates. A particularly devastating event is downward herniation of the cerebrum into the posterior skull fossa leading to compression and then functional failure of the brainstem respiratory and cardiac centers, resulting in death (19)."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-blunt-coup-contrecoup-epidural:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Blunt Trauma, para. 1 ([extracted.md#L55](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L55))"
+  quote: "Both elastic and plastic localized skull deformations transmit localized stress to underlying tissues, resulting in strains to the neural or neurovascular tissues and leading to contusions at the site of impact. The subsequent rebound of the skull can separate the dura mater and skull, resulting in epidural hematomas (28). ... Contusions at the point of impact are referred to as *coup* lesions, and contusions distal to the point of impact are referred to as *contrecoup* lesions."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-rotational-shearing-depth:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Blunt Trauma, para. 2 ([extracted.md#L57](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L57))"
+  quote: "In support of this theory, research has shown that diffuse injuries caused by rotation are greatest near the surface of the brain, where the rotational motion is the greatest; they are reduced near the center of mass, where the rotational motion is the least (28, 30). Thus, low levels of rotational inertial loading primarily result in cortical injuries, whereas more significant rotational motions can cause injuries deep into brain regions within the diencephalon."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-impact-direction-asdh-dai:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Blunt Trauma, para. 6 ([extracted.md#L65](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L65))"
+  quote: "In a frontal impact, both hemispheres will move together as a single mass. Thus, higher angular accelerations are required to cause a TBI, and with bridging veins more vulnerable, there is a higher rate of acute subdural hematoma. In contrast, in a lateral impact the two brain hemispheres respond as two separate masses. Thus, with half the mass to move, lower levels of angular acceleration are required to cause a TBI, and DAI are more likely (36, 37)."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-peak-linear-acceleration-standards:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Blunt Trauma > Blunt trauma thresholds, para. 1 ([extracted.md#L69](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L69))"
+  quote: "The Federal Motor Vehicle Safety Standard (FMVSS) 571.218 (for motorcycle protection) uses a threshold of 400 g peak acceleration, which is interpreted as the limit above which there is significant risk of serious head and brain injury (38). The Snell Memorial Foundation sets forth a lower standard threshold for motorcycle helmets at 275 g peak acceleration (39). The US Army aircrew HGU-56/P helmet is designed to a standard of 175 g peak acceleration at the headband and 150 g peak acceleration at the crown (40)."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-hic-thresholds-risk:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Blunt Trauma > Blunt trauma thresholds, para. 3 ([extracted.md#L77](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L77))"
+  quote: "The National Highway Traffic and Safety Administration (NHTSA) standard is a HIC of 700 for ages six and up, and is based on a 15 ms window. ... This curve, based upon human cadaver test data, indicates that a HIC of 1400 gives a 50% probability of sustaining a life-threatening brain injury, and a HIC of 700 reduces the probability to 5% (48)."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-repeated-subthreshold-impacts:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Blunt Trauma > Blunt trauma protection, para. 2 ([extracted.md#L85](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L85))"
+  quote: "The current helmets also do not specifically address the effects of repeated impacts, where there is emerging evidence that repeated sub-injury threshold blows to the head can still cause mild to moderate TBI."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-repeated-concussion-susceptibility:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Discussion, para. 4 ([extracted.md#L129](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L129))"
+  quote: "This challenge is further exacerbated in human studies by the fact that the susceptibility of the brain changes with repeated impacts (87), and research participants in the sports and military populations are often *not* naïve to concussion."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-tympanic-rupture-threshold:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Blast, para. 4 ([extracted.md#L95](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L95))"
+  quote: "However, exposures to the left ear exceeded 55 kPa, which is more than enough to potentially rupture the tympanic membrane (70)."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-blast-duration-vs-blunt-criteria:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Blast > Blast thresholds, para. 2 ([extracted.md#L107](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L107))"
+  quote: "Unfortunately, both modeling and test data confirm that blast loads can induce very short acceleration durations (from <1 to 7 ms) with load levels in excess of 1000 g (79). These parameters are way beyond that for which any blunt trauma or acceleration criterion has been validated."
+  status: unverified
+
+finan-2015-brain-impact-penetration-biomechanics-porcine-apnea-threshold:
+  source: finan-2015-brain-impact-penetration-biomechanics
+  locator: "Discussion, para. 5 ([extracted.md#L131](../sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics/extracted.md#L131))"
+  quote: "Although the significance of this error is sometimes dismissed, recent porcine blast experiments in which the specimen was placed in front of a tube resulted in head accelerations in excess of 1,200 g. Not surprisingly, those subjects with peak accelerations over 1000 g had a 50% risk of apnea (5/10), indicative of possible neurotrauma. No subjects with less than 1000 g peak acceleration experienced apnea (78)."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-sample-corpus:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 4 Data and methods ([extracted.md#L59](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L59))"
+  quote: "We obtained 42 videos from websites such as YouTube, LiveLeak, and WorldStarHipHop using search terms with the English keywords “brawl,” “street fight,” and “assault.” ... Of these clips, 36 are from English-speaking countries (mainly the US and the United Kingdom, with one from Canada and one from India); five of the remaining clips are from the Netherlands, and one is from Colombia."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-exclusions:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 4 Data and methods ([extracted.md#L59](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L59))"
+  quote: "To keep distracting factors away from our analysis, we excluded clips with professional fighters, long range weapons, protective clothing, a referee, ambush attacks, or youths in a school yard."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-clip-durations:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 4 Data and methods ([extracted.md#L59](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L59))"
+  quote: "Most of our videos are recorded on phones by bystanders and are left-truncated; in all likelihood, there would have already been some turmoil that motivated bystanders to start filming. The shortest lasted 30 s and the longest was nearly 5 min (mean 101 s; s.d. 59 s)."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-group-participant-counts:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 4 Data and methods ([extracted.md#L59](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L59))"
+  quote: "Because a lone individual is unable to act collectively, this leaves 59 groups to examine ... One group had 14 members, but all other groups were small, (mean 3.6). ... Each of the 406 individuals was coded for group belonging, and their behavior was interpreted and coded on the timeline."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-lone-target-assaults:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 4 Data and methods ([extracted.md#L59](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L59))"
+  quote: "Out of a potential 2 x 42 groups, where the opponents in one analysis become the focal group in the next, 25 groups attacked a single individual rather than a group."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-proximity-verbal-agitation:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 1 Introduction ([extracted.md#L7](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L7))"
+  quote: "Before punches are thrown, individuals in the focal group and their opponents insult and threaten, and thereby agitate, one another. For this to result in collective violence by focal group members, a critical level of agitation has to be reached. A necessary condition is that focal group members are in close proximity and maintain face-to-face contact"
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-turmoil-cues:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 4 Data and methods ([extracted.md#L63](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L63))"
+  quote: "We subsumed the following behaviors of members of the opponent group under *turmoil* for the focal group: aggressing (including fighting gestures); pulling off clothing (jackets or vests); pulling up pants (signaling readiness to fight); pointing toward opponents; provocative gesturing with fingers or hands (as an invitation to engage); bending forward toward an opponent; approaching the focal group; encroaching (invading opponents’ personal space through using or damaging objects belonging to them); teasing, such as lightly hitting or ridiculing; and violence. Because stumbling and falling signal vulnerability of opponents, which tends to agitate focal group members [ , , ], we included these mishaps in our measure."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-unheralded-exception:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 5 Results ([extracted.md#L77](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L77))"
+  quote: "Turmoil preceded all collective violence with one exception, where two individuals suddenly assaulted a passive victim."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-synchrony-definition:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 5.1 Alternative explanation ([extracted.md#L93](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L93))"
+  quote: "We measured the synchronization of focal group members pairwise if they engaged in the following behaviors simultaneously (i.e., overlapping intervals on the timeline): approaching members of the opponent group at the same pace (normal, energetic, or running), distancing from the opponent group at normal walking speed (we consider simultaneous distancing at energetic or running pace uncontrolled attempts to escape rather than forms of synchrony), or simultaneously engaging in aggressing."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-synchrony-blustering:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 5.1 Alternative explanation ([extracted.md#L95](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L95))"
+  quote: "Although in 21 out of 23 bursts, some degree of synchronization (10.8 on average) preceded collective violence, there were 18 cases in which synchronization (9.6 on average) was not followed by collective violence. In several of the latter cases, synchrony turned out to be a deceptive performance composed of blustering and aggrandizing without commitment to fighting."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-synchrony-nonpredictive:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 6 Discussion and conclusion ([extracted.md#L101](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L101))"
+  quote: "We also investigated whether synchronous action precedes violence, but we found that synchronization precedes both collective and solitary violence, and cannot predict either of these outcomes."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-burst-timing-threshold:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 4 Data and methods ([extracted.md#L65](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L65))"
+  quote: "Given the distraction caused by turmoil, it is not feasible for all group members to react within 1 s to a group member who initiates violence (as they might in a well-organized sports team), whereas 3 s is too long for the notion of burst to apply to our small groups. Hence we defined a *burst* as an outbreak of violence by at least half of the group (Figure 3), or both individuals in a dyad, if they started fighting less than 2 s after the first, with a 5% margin6 (Supplementary Tables S1, S2)."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-onset-type-counts:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 5 Results ([extracted.md#L75](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L75))"
+  quote: "Of the 59 groups considered, there were 23 groups where violence started in a burst, 15 groups where violence was collective without a burst, and 21 cases of violence by a single group member."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-nonfighter-threshold:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 5 Results ([extracted.md#L81](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L81))"
+  quote: "The proportions of non-fighters in groups with bursts (mean = 0.19; s.d. = 0.21) and groups without bursts (mean = 0.49; s.d. = 0.26) are box-plotted in Figure 4 (Welch test x ; df = 54.41; the ROC-curve has AUC = 0.774)."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-nonfighter-coding:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 4 Data and methods ([extracted.md#L61](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L61))"
+  quote: "To contrast non-fighters from conditional cooperators, we coded them as *non-fighters* if others were fighting while they were not. Among them we include de-escalators, as well as group members who were prevented to fight by de-escalators (who in turn might belong to either group or none)."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-violence-strike-vs-move:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 4 Data and methods ([extracted.md#L61](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L61))"
+  quote: "We coded *violence* when force was used against another’s body (punching, slapping, kicking, hitting, stomping) and/or when another person’s body was forcefully moved."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-delayed-onset-causes:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 5 Results ([extracted.md#L85](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L85))"
+  quote: "The empirical distinction between bursts and non-bursts is not perfect, and Figure 4 shows that 14 groups out of 59 (24%) are categorized incorrectly. Most of the errors are due to local circumstances, not a flawed Ising model. In 11 of these 14 groups, the time between the first violent act and last participant joining in was above our 2-s interval. ... When re-examining the cases with time lags beyond 2 seconds, we noticed various causes of delay: (1) group members were in a car and it took time to get out; (2) a focal group member stood at a distance from the fight on a slippery floor next to a pool; (3) a focal group member was beaten and seemed intoxicated by alcohol, hence responded slowly; (4) a focal group member was first pushed over and it took him time to get on his feet again; (5) opponents moved around so fast that it took time to hit one; (6) an opponent fell into thick bushes such that only one focal group member at a time could get to him; (7) group members were sitting in a train and needed time to get on their feet; (8) group members were constrained in a small room where they searched for space to lash out; and, (9) group members were hindered by the mess of two opponents fighting on a collapsed table full of food. ... Finally, two delays were caused by ambiguous behavior: (10) someone tried to de-escalate, was hit, and then attacked, and (11) someone tried to pull back his fighting friend (de-escalation) but almost simultaneously attacked."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-forward-panic-vulnerability:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 1 Introduction ([extracted.md#L11](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L11))"
+  quote: "Collins’ notion of “forward panics” corresponds to the bursts we observed. In forward panics, assailants seize the opportunity to forcefully attack opponents in moments of vulnerability or weakness, for example, when being isolated or falling down to the ground."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-fight-victory-outcomes:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 2 Theory ([extracted.md#L17](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L17))"
+  quote: "In our case, the public good is victory over opponents, which occurs when opponents flee or are forced to the ground. If victory is not feasible, a second tier public good is the prevention of ingroup humiliation."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-fight-termination:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 3 Model ([extracted.md#L55](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L55))"
+  quote: "Fighting ends when exhaustion sets in, one party dominates (i.e., opponents flee or are wrestled to the ground), or others intervene."
+  status: unverified
+
+bruggeman-2026-intergroup-violence-bursts-numerical-dominance:
+  source: bruggeman-2026-intergroup-violence-bursts
+  locator: "Section 5 Results ([extracted.md#L79](../sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts/extracted.md#L79))"
+  quote: "If there was one party that dominated, it was always the larger group, with only one exception, in line with earlier models of warfare when controlling for weapons"
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-corpus-screening:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Summary, p. vii ([extracted.txt#L206-L208](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L206-L208))"
+  quote: "over 1000 hours of CCTV video footage was screened, and 78 videos were selected for detailed, quantitative coding and analysis. I also used a subsample of 17 videos for a qualitative, sequential analysis."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-sample-78-oversample:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Coding procedure, p. 40 ([extracted.txt#L2380-L2384](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2380-L2384))"
+  quote: "Due to force being rare, we decided to oversample forceful encounters. Therefore, we randomly selected videos from the dataset, with the only condition being that 50% should involve some kind of physical force, given our aim to study the relationship between different citizen behavioural modes and force outcomes. The analytical sample consists of 78 videos, where half involved force."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-duration-min-threshold:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Selection of encounters, p. 37 ([extracted.txt#L2205-L2206](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2205-L2206))"
+  quote: "First, a video had to show an encounter between law enforcement and citizen lasting at least 30 s."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-duration-range-table1:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Results, Table 1, p. 43 ([extracted.txt#L2534](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2534))"
+  quote: "Duration of the encounter in              Continuous variable         0.67             47.18        8.514    7.768"
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-force-frequency-table1:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Results, Table 1, p. 42 ([extracted.txt#L2468](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2468))"
+  quote: "Force frequency                     Count variable           0       17       2.321   3.638"
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-no-lethal-lesslethal:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Notes (Note 5), p. 52 ([extracted.txt#L3025](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L3025))"
+  quote: "We did not observe pepper spray, TASER or gun usage."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-bad-attitude-codes:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Citizen behavioural variables, p. 38 ([extracted.txt#L2260-L2264](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2260-L2264))"
+  quote: "The codes argumentative gesturing, pointing directly at an officer, videotaping or photographing an officer, yelling at an officer, and non-friendly touching, make up this behavioural mode. Such behaviours are not unlawful, yet they indicate a disagreement with, or symbolic resistance towards the officer. These codes constitute the variable bad attitude."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-bad-attitude-table1:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Results, Table 1, p. 42 ([extracted.txt#L2476](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2476))"
+  quote: "Bad attitude occurs                 Dichotomous variable     0       1        0.692   0.465"
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-noncompliance-codes:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Citizen behavioural variables, p. 38 ([extracted.txt#L2267-L2269](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2267-L2269))"
+  quote: "Third, we coded behaviours in which citizens failed to comply, consisting of refusing to follow orders (‘inactivity’ where officers would expect activity), resisting arrest (but not fighting back), and trying to escape. These codes make up the variable non-compliance."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-aggression-crime-codes:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Citizen behavioural variables, p. 38 ([extracted.txt#L2278-L2282](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2278-L2282))"
+  quote: "We observed invasion of personal space (i.e. moving very close) and threatening gestures as aggression, and trespassing, stealing, public drunkenness, possession of a weapon, and violence as crime. Due to the rarity of these events, we lumped them together in one variable – aggression and/or crime."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-behavioral-mode-prevalence:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Results, p. 43 ([extracted.txt#L2551-L2556](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2551-L2556))"
+  quote: "We observed bad attitude behaviours in 62% of the encounters, averaging 6.64 behaviours per encounter, with argumentative gesturing as the most prevalent. Non-compliance, and aggression and/ ... or crime, were both observed in 21.8% of the encounters, averaging 0.4 observations of non-compliance (e.g. trying to escape), 0.28 observations of aggression (e.g. invasion of personal space) and 0.28 observations of crimes (e.g. violence) per encounter."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-crosstab-force-employment:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Results, Table 2, p. 43 ([extracted.txt#L2570](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2570))"
+  quote: "Force is employed 1 (5%)           38 (63%)   32 (62%) 7 (27%)            15 (88%) 24 (40%)       16 (94%) 23 (38%)"
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-bivariate-or-table2:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Results, Table 2, p. 43 ([extracted.txt#L2571](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2571))"
+  quote: "Bivariate OR           0.03                   4.3                         11.6                    26.4"
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-bivariate-or-ci-table2:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Results, Table 2, p. 43 ([extracted.txt#L2572](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2572))"
+  quote: "[95% CI]               [0.0–0.2]              [1.5–12.2]                  [2.4–55.1]              [3.3–212.8]"
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-force-frequency-irr:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Results, p. 44 ([extracted.txt#L2614-L2622](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2614-L2622))"
+  quote: "The bad attitude variable produces an incidence rate ratio of 3.5. This means that when we observed an encounter with citizens displaying bad attitude behaviours, the force frequency was predicted to increase with a factor of 2.5, as compared to cases in which we only observed compliant behaviours. Furthermore, we find a positive, and stronger, association between non-compliance and the force frequency (IRR = 3.8). The same was true for the IRR for our aggression and crime variable (IRR = 4.1), indicating that when citizens display any such behaviours, the force was predicted to increase with a factor of 3.1 as compared to cases in which we did not observe these behaviours."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-force-severity-ols:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Results, p. 45 ([extracted.txt#L2683-L2688](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2683-L2688))"
+  quote: "When estimating the effects on force severity, the bad attitude variable produces an unstandardised regression coefficient of 0.5. Non-compliance produces a non- ... significant result, and we cannot conclude that this effect is significantly different from the effect of bad attitude. The aggression and crime variable is once again the strongest predictor (β = 1.3). Practically speaking, the effect of bad attitude is just marginally significant (p = 0.046) and modest in size, predicting an increase of half a level of force."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-severity-tiers-def:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Officer behavioural variables, p. 39 ([extracted.txt#L2318-L2332](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2318-L2332))"
+  quote: "The physical force categories start with what we call spatial and bodily control as the lower threshold. This code indicates that police delimited citizens’ space, without being impactful by, for example, blocking a potential escape route, grabbing, pushing or holding a citizen... Further, we distinguished two types of arrests, without and with the use of pain stimuli, based on the officers’ usage of their bodies. The prior involved ‘traditional’ arrest behaviour, handcuffing a citizen who put their hands on their back. In arrests with pain stimuli, we observed more forceful techniques such as restraining grips and wrestling the person to the ground. We also observed instances that involved threats with the baton. We coded this as threats with baton. Finally, we observed striking techniques such as punching, and the use of batons."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-spatial-control-table1:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Results, Table 1, p. 42 ([extracted.txt#L2493](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2493))"
+  quote: "Spatial and bodily control occurs   Dichotomous variable     0       1        0.436   0.499"
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-arrest-nopain-table1:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Results, Table 1, p. 42 ([extracted.txt#L2494](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2494))"
+  quote: "Arrest w/o pain occurs              Dichotomous variable     0       1        0.230   0.424"
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-threats-table1:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Results, Table 1, p. 42 ([extracted.txt#L2495](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2495))"
+  quote: "Threats occurs                      Dichotomous variable     0       1        0.039   0.194"
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-arrest-pain-table1:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Results, Table 1, p. 42 ([extracted.txt#L2496](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2496))"
+  quote: "Arrest w pain occurs                Dichotomous variable     0       1        0.039   0.194"
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-striking-table1:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 2, Results, Table 1, p. 42 ([extracted.txt#L2497](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L2497))"
+  quote: "Striking techniques occurs          Dichotomous variable     0       1        0.039   0.194"
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-pathway-distribution:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 4, Results, p. 97 ([extracted.txt#L5213-L5215](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L5213-L5215))"
+  quote: "In our sample of 17 videos, there are 7 cases of officer-driven escalations, 8 citizen-driven escalations, and 2 cases that somewhat fall outside of these pathways in their respective ways."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-officer-driven:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 4, Results, p. 98 ([extracted.txt#L5240-L5246](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L5240-L5246))"
+  quote: "We identified features of “officer-driven escalations” in seven videos. Officers are here the catalysts for violence, instigating conflict resolution through force. The prevailing pattern involves officers presenting citizens with a behavioral ultimatum: either submit, or the situation will escalate. This ultimatum, delivered through verbal commands, is accompanied by threats such as brandishing a baton or employing mild force like a downward shoulder push, often coupled with explicit gestures. Citizens, however, challenge the situational authority, resisting or ignoring the ultimatum."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-citizen-driven:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 4, Results, p. 100 ([extracted.txt#L5363-L5372](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L5363-L5372))"
+  quote: "Next, we present the “citizen-driven” escalation pathway, that we identified in eight videos. The key difference is that here, the citizen is the driving actor that escalates, suggests, and also sometimes initiates the use of force. This pathway exhibits two distinct variations across police-citizen and citizen-citizen conflicts. In the first, citizens directly aggress towards officers, while in the second two citizens (or more) instigate violence towards each other and the officers intervene into as third-parties. Notably, officers respond differently to these variations, either cautiously employing repeated de-escalation techniques, or decisively resorting to immediate and overwhelming force. We interpret that when force comes into action through this process, it is an attempt to (re)gain the situational dominance and control over the situation."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-citizen-driven-threshold:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 4, Results, p. 102 ([extracted.txt#L5466-L5469](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L5466-L5469))"
+  quote: "Despite the calm behavior of the officers, force does eventually erupt: we observed that these situations have easily identifiable tipping points, when the citizen’s behavior simply reaches a threshold that either challenges the officer’s dominance too much or jeopardizes the wider situational control."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-escape-path-blocking:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 5, Practical Examples of Ethograms, p. 135 ([extracted.txt#L7167-L7171](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L7167-L7171))"
+  quote: "Much like the ticket inspectors blocking the passengers, we observed in our inductive phase that officers would lightly hold a citizen on their upper arm or wrist, touch them on their shoulder, slightly push them away on their chest, or position themselves such as to block potential exit or escape paths: but such coercion was not considered in the extant research reviewed."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-escape-blocked-rule:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 1, Section 1.3.3, p. 18 ([extracted.txt#L1308-L1311](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L1308-L1311))"
+  quote: "Indeed, police cannot simply leave a conflict, nor can they usually allow a citizen to leave. Thus, the ways out are likely blocked—and the only way to exit a conflict is to resolve it. If a citizen attempts to flee, this will likely be interpreted as a challenge of authority."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-walkaway-hood-grab:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 4, Results, p. 99 ([extracted.txt#L5292-L5297](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L5292-L5297))"
+  quote: "Around half a minute later, however, Citizen1 gets up and starts to walk away while the officers are addressing Citizen2. As PoliceOfficer1 notices this, he immediately turns around and follows Citizen1, before grabbing him by the hood of his sweater, and talks harshly to him before escorting him back to the bench. This sequence is the first where actual physical force – albeit very mild – comes into action."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-move-away-grip-bystander:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 4, Results, p. 103 ([extracted.txt#L5518-L5524](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L5518-L5524))"
+  quote: "The citizens mirror the force as one of them try to wiggle out of the grip and move away, constituting some kind of active-defensive resistance (Terrill, 2005). One of the conflict parties seems to indicate that he is or will be recording the officer, as he lifts up his phone between his own and the officer’s face. As this citizen moves away, the officer grabs him and pushes him in the chest, while tightening the grip of the other citizen. The bystanders and the officer work together, and the officer is able to end the ongoing non-compliance."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-escape-vs-ticket-inspectors:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 6, Section 6.5.3, p. 167 ([extracted.txt#L8735-L8739](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L8735-L8739))"
+  quote: "For example, where police officers use what I called “spatial and bodily control” quite often and—seemingly—quite effectively, the opposite was found for ticket inspectors (Friis et al., 2020). In our “first aid toolkit” (Liebst et al., 2023) and our end report, we emphasized the risks of this escalating rather than de- ... escalating conflicts."
+  status: unverified
+
+sunde-2025-policing-cctv-violence-ethology-ticket-inspector-blocking:
+  source: sunde-2025-policing-cctv-violence-ethology
+  locator: "Chapter 5, Practical Examples of Ethograms, pp. 133–134 ([extracted.txt#L7064-L7079](../sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology/extracted.txt#L7064-L7079))"
+  quote: "Our findings revealed that physically dominant behaviors, such as the confinement of physical space variable, was highly and robustly correlated with passenger aggression. This type of behavior occurred in 19% of the ... encounters."
+  status: unverified

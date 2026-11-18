@@ -210,8 +210,9 @@ design_process_and_research:
     - core-concept:tempo
     - core-concept:verisimilitude
   - path: research/extractions/hydration-and-fluid-deficit-kinetics.md
-    purpose: Clinical extraction of adult dehydration grading (% total body water deficit),
-      osmolar thresholds, systemic degradation, and oral vs. IV rehydration kinetics.
+    purpose: Clinical extraction of adult dehydration grading (% total body water
+      deficit), osmolar thresholds, systemic degradation, and oral vs. IV rehydration
+      kinetics.
     tags:
     - doc-type:empirical-extraction
     - audience:designer-facing
@@ -263,8 +264,8 @@ design_process_and_research:
     - core-concept:consequences
     - core-concept:verisimilitude
   - path: research/extractions/cognitive-overload-and-task-shedding-under-stress.md
-    purpose: Cognitive human-factors extraction of attentional narrowing, adaptive task-shedding,
-      error breakdown modes, vigilance decrement, and sleep debt loss.
+    purpose: Cognitive human-factors extraction of attentional narrowing, adaptive
+      task-shedding, error breakdown modes, vigilance decrement, and sleep debt loss.
     tags:
     - doc-type:empirical-extraction
     - audience:designer-facing
@@ -352,7 +353,8 @@ design_process_and_research:
   - path: research/extractions/option-generation-and-decision-bandwidth.md
     purpose: Vault-bound empirical extraction of real-time option-generation volume,
       serial option quality decay, Take-the-First heuristics, temporal occlusion windows,
-      scene structure recognition, cue clustering, and decision-reinvestment under pressure.
+      scene structure recognition, cue clustering, and decision-reinvestment under
+      pressure.
     tags:
     - doc-type:empirical-extraction
     - audience:designer-facing
@@ -365,9 +367,9 @@ design_process_and_research:
     - core-concept:perception
     - core-concept:verisimilitude
   - path: research/extractions/wilderness-incident-cascades-and-evacuation-burden.md
-    purpose: Vault-bound empirical extraction of mountain rescue fatality rates,
-      trauma-to-hypothermia cascades, twilight/solo/hazardous-terrain co-occurrence,
-      prehospital survival cutoffs, and single-rescuer casualty drag physiological load.
+    purpose: Vault-bound empirical extraction of mountain rescue fatality rates, trauma-to-hypothermia
+      cascades, twilight/solo/hazardous-terrain co-occurrence, prehospital survival
+      cutoffs, and single-rescuer casualty drag physiological load.
     tags:
     - doc-type:empirical-extraction
     - audience:designer-facing
@@ -405,8 +407,8 @@ design_process_and_research:
     - core-concept:verisimilitude
   - path: research/extractions/crisis-negotiation-and-standoff-escalation.md
     purpose: Vault-bound empirical extraction of crisis negotiation expressive vs.
-      instrumental communication shifts, POSAC failure thresholds, and 3-second
-      interpersonal confrontation sequencing and third-party intervention odds ratios.
+      instrumental communication shifts, POSAC failure thresholds, and 3-second interpersonal
+      confrontation sequencing and third-party intervention odds ratios.
     tags:
     - doc-type:empirical-extraction
     - audience:designer-facing
@@ -416,9 +418,9 @@ design_process_and_research:
     - core-concept:consequences
     - core-concept:verisimilitude
   - path: research/extractions/small-group-cohesion-and-panic-rout.md
-    purpose: Vault-bound empirical extraction of small-unit mortality attrition,
-      social fragmentation, peer desertion contagion, leadership legitimacy, and
-      controlled emergency flight initiation vs. passive social inhibition.
+    purpose: Vault-bound empirical extraction of small-unit mortality attrition, social
+      fragmentation, peer desertion contagion, leadership legitimacy, and controlled
+      emergency flight initiation vs. passive social inhibition.
     tags:
     - doc-type:empirical-extraction
     - audience:designer-facing
@@ -428,6 +430,27 @@ design_process_and_research:
     - core-concept:fatigue
     - core-concept:consequences
     - core-concept:verisimilitude
+  - path: research/extractions/dangerous-wildlife-encounters-and-envenomation.md
+    purpose: This extraction documents empirical human–wildlife conflict epidemiology
+      for brown bear (_Ursus arctos_) attacks[^bombieri-2019-brown-bear-attacks-dataset-scope-2000-2015]
+      and clinical timelines fo...
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+  - path: research/extractions/exertional-heat-illness-progression.md
+    purpose: Exertional heat illness spans an overlapping clinical continuum—from
+      heat exhaustion (HE) and exertional heat injury (EHI) with vital organ damage
+      to life-threatening exertional heat stroke (EHS) c...
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+  - path: research/extractions/violent-assault-cues-and-rapid-incapacitation.md
+    purpose: Empirical biomechanics, reaction-time testing, and forensic pathology
+      establish that offensive strikes complete within **430–660 ms**[^mori-2002-karate-reaction-time-video-stimulus-timing],
+      arteria...
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
   factual_bedrock:
   - path: research/verisimilitude-sources.yaml
     purpose: A list of historical and scientific sources used to ground the game in
@@ -493,7 +516,8 @@ design_process_and_research:
   - path: research/synthesis/crisis-progression-and-warning-signs.md
     purpose: Cross-cutting synthesis integrating Phase 1 crisis extractions with existing
       empirical bedrock into three progression archetypes (eroding, threshold cliffs,
-      first-contact), five cross-domain compounding chains, and observable warning windows.
+      first-contact), five cross-domain compounding chains, and observable warning
+      windows.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing

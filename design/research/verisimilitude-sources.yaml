@@ -372,6 +372,44 @@ modeling_armor_weapons_combat:
             type: "empirical literature verification"
             author: "tdimiduk (human)"
             summary: "Empirical literature benchmark for Reaction times and anticipatory skills of karate athletes."
+      - type: journal_article
+        title: "Intergroup violence in bursts"
+        author: "Jeroen Bruggeman, Don Weenink, Bram Mak"
+        year: 2026
+        doi_or_url: "https://doi.org/10.3389/fphy.2026.1853069"
+        local_archive: "sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts"
+        epistemic_grade: "primary_academic"
+        publication: "Frontiers in Physics, 14, 1853069"
+        description: >
+          Video-observational study of real-world street fights using Noldus Observer
+          XT coding of discrete strikes (punches, kicks, slaps, stomps) and continuous
+          holds, quantifying strike clustering (<2 s intervals), burst escalation
+          onset, and fight temporal dynamics.
+        vetting:
+          - date: "2026-11-17"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Intergroup violence in bursts."
+      - type: dissertation
+        title: "Policing in Action: An Interaction-Ethological Study of Conflicts, Violence and De-Escalation"
+        author: "Hans Myhre Sunde"
+        year: 2025
+        doi_or_url: "https://hdl.handle.net/11245.1/4b998246-8809-4a94-bd59-00109968a3f8"
+        local_archive: "sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology"
+        epistemic_grade: "primary_academic"
+        publication: "University of Amsterdam (UvA-DARE / AISSR)"
+        description: >
+          Interaction-ethological CCTV observational dissertation (University of
+          Amsterdam / NSCR) coding real-world police-citizen violent conflicts in
+          Amsterdam, quantifying pre-attack behavioral/postural warning indicators
+          (gestures, spatial invasion, demeanor), escalation to
+          punches/weapons/physical coercion, encounter durations, and de-escalation
+          outcomes.
+        vetting:
+          - date: "2026-11-17"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Policing in Action: An Interaction-Ethological Study of Conflicts, Violence and De-Escalation."
 
 ---
 modeling_physical_costs_of_effort:
@@ -713,6 +751,27 @@ modeling_physical_costs_of_effort:
             type: "empirical literature verification"
             author: "tdimiduk"
             summary: "Empirical literature benchmark for Physical Fitness Determinants of a Military Casualty Evacuation Test."
+      - type: report
+        title: "Heat Stress Control and Heat Casualty Management (TB MED 507 / AFPAM 48-152(I))"
+        author: "U.S. Department of the Army, U.S. Department of the Air Force"
+        year: 2022
+        doi_or_url: "https://www.govinfo.gov/app/details/GOVPUB-D101-PURL-gpo216616"
+        local_archive: "sources/verisimilitude/us-army-2022-tb-med-507-heat-stress"
+        epistemic_grade: "governmental_standard"
+        publication: "Departments of the Army and the Air Force"
+        description: >
+          Joint U.S. Army and Air Force technical bulletin establishing Wet-Bulb Globe
+          Temperature (WBGT) heat-strain risk categories (Heat Categories 1-5), work-
+          rest cycles and fluid replacement limits across light/moderate/heavy
+          metabolic workloads, biophysical heat exchange vs. evaporative cooling
+          limits, core temperature responses, and thermal strain WBGT offsets for body
+          armor (+5 °F / +2.8 °C) and chemical-biological protective ensembles (MOPP
+          4).
+        vetting:
+          - date: "2026-11-17"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Heat Stress Control and Heat Casualty Management (TB MED 507 / AFPAM 48-152(I))."
 
 ---
 modeling_injury_damage_harm:
@@ -1015,6 +1074,43 @@ modeling_injury_damage_harm:
             type: "empirical literature verification"
             author: "source_harvester"
             summary: "Peer-reviewed ICAR MEDCOM scoping review on PubMed Central (PMC10710713, 2023) establishing clinical pathophysiology, syncope latencies, and rescue positioning standards for harness suspension trauma."
+      - type: journal_article
+        title: "Brown bear attacks on humans: a worldwide perspective"
+        author: "G Bombieri, J Naves, V Penteriani, N Selva, A Fernández-Gil, J V López-Bao, H Ambarli, C Bautista, T Bespalova, V Bobrov, V Bolshakov, S Bondarchuk, J J Camarra, S Chiriac, P Ciucci, A Dutsov, I Dykyy, J M Fedriani, A García-Rodríguez, P J Garrote, S Gashev, C Groff, B Gutleb, M Haring, S Härkönen, D Huber, M Kaboli, Y Kalinkin, A A Karamanlidis, V Karpin, V Kastrikin, L Khlyap, P Khoetsky, I Kojola, Y Kozlow, A Korolev, N Korytin, V Kozsheechkin, M Krofel, J Kurhinen, I Kuznetsova, E Larin, A Levykh, V Mamontov, P Männil, D Melovski, Y Mertzanis, A Meydus, A Mohammadi, H Norberg, S Palazón, L M Pătrașcu, K Pavlova, P Pedrini, P Y Quenette, E Revilla, R Rigg, Y Rozhkov, L F Russo, A Rykov, L Saburova, V Sahlén, A P Saveljev, I V Seryodkin, A Shelekhov, A Shishikin, M Shkvyria, V Sidorovich, V Sopin, O Støen, J Stofik, J E Swenson, D Tirski, A Vasin, P Wabakken, L Yarushina, T Zwijacz-Kozica, M M Delgado"
+        year: 2019
+        doi_or_url: "https://doi.org/10.1038/s41598-019-44341-w"
+        local_archive: "sources/verisimilitude/bombieri-2019-brown-bear-attacks"
+        epistemic_grade: "primary_academic"
+        publication: "Scientific Reports"
+        description: >
+          Global empirical dataset of 664 brown bear (Ursus arctos) attacks on humans
+          (2000-2015) across North America, Europe, and Asia/Russia, quantifying
+          encounter scenarios (defensive female with cubs vs. predatory), human group
+          size, risk-enhancing behaviors, and injury vs. fatality outcomes.
+        vetting:
+          - date: "2026-11-17"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Brown bear attacks on humans: a worldwide perspective."
+      - type: journal_article
+        title: "Snake Bite in South Asia: A Review"
+        author: "Emilie Alirol, Sanjib Kumar Sharma, Himmatrao Saluba Bawaskar, Ulrich Kuch, François Chappuis"
+        year: 2010
+        doi_or_url: "https://doi.org/10.1371/journal.pntd.0000603"
+        local_archive: "sources/verisimilitude/alirol-2010-snake-bite-south-asia"
+        epistemic_grade: "primary_academic"
+        publication: "PLoS Neglected Tropical Diseases"
+        description: >
+          Comprehensive clinical and epidemiological review of snakebite envenoming
+          across viperid (hemotoxic/cytotoxic) and elapid (neurotoxic) species,
+          detailing local swelling/blistering/necrosis, neuroparalytic onset (ptosis,
+          bulbar palsy, respiratory failure), consumption coagulopathy, systemic
+          shock, and antivenom management.
+        vetting:
+          - date: "2026-11-17"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Snake Bite in South Asia: A Review."
 
 ---
 weaponry_and_armaments:
@@ -2054,6 +2150,29 @@ foundational_scientific_medical:
           type: "empirical literature verification"
           author: "tdimiduk"
           summary: "Empirical literature benchmark for Causes of death and characteristics of non-survivors rescued during recreational mountain activities in Japan between 2011 and 2015: a retrospective analysis."
+    - type: journal_article
+      title: "Expert consensus on the diagnosis and treatment of heat stroke in China"
+      author: "Liu SY, Song JC, Mao HD, Zhao JB, Song Q"
+      year: 2020
+      doi_or_url: "https://doi.org/10.1186/s40779-019-0229-2"
+      local_archive: "sources/verisimilitude/liu-2020-heat-stroke-expert-consensus"
+      epistemic_grade: "primary_academic"
+      publication: "Military Medical Research"
+      description: >
+        Peer-reviewed expert consensus defining diagnostic progression across heat-
+        induced illnesses (heat convulsion, heat syncope, heat exhaustion, and
+        exertional heat stroke with core temperature >40 °C and CNS dysfunction),
+        quantitative cooling rates across modalities (cold-water immersion 0.13-0.19
+        °C/min, evaporative cooling, ice-pack cooling ~0.034 °C/min, <30 min cooling
+        target to <39.0 °C), and end-organ damage timelines and biomarkers
+        (rhabdomyolysis CK peaking 5-7 d up to 400,000 U/L, acute oliguric renal
+        failure in 25-35% of EHS, hepatic AST/ALT/LDH peaking 3-4 d and bilirubin
+        24-72 h, DIC in ~45% of HS, and cerebellar/hippocampal encephalopathy).
+      vetting:
+        - date: "2026-11-17"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Empirical literature benchmark for Expert consensus on the diagnosis and treatment of heat stroke in China."
 
 ---
 modeling_logistics_transport_materials:

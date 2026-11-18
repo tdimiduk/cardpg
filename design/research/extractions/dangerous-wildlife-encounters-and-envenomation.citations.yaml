@@ -1,0 +1,437 @@
+bombieri-2019-brown-bear-attacks-dataset-scope-2000-2015:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Spatio-temporal patterns of the attacks ([extracted.md#L27](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L27))"
+  quote: "Our search resulted in a total of 664 attacks between 2000 and 2015 from the three main geographical blocks of the brown bear distribution: West (i.e. and hereafter North America, n = 183), Centre (i.e. and hereafter Europe, n = 291), and East (i.e. Russia, Iran and Turkey, hereafter East, n = 190), for which at least information regarding the year was available (Fig. 1 and Table 1)."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-viperid-pathology:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Clinical Features of Snake Bite Envenoming ([extracted.md#L66](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L66))"
+  quote: "In bites by South Asian viperid snakes, envenoming results in local pain and tissue damage, characterised by swelling, blistering, bleeding, and necrosis at the bite site, sometimes extending to the whole limb [17]. Viperid venoms can also induce coagulopathy and platelet dysfunction, leading to spontaneous systemic haemorrhages and persistent bleeding from fang marks, wounds, or gums (Figure 1). Intracranial bleeding, including anterior pituitary haemorrhage, and multi-organ failure are common causes of death [51]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-descending-paralysis:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Clinical Features of Snake Bite Envenoming ([extracted.md#L68](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L68))"
+  quote: "Progressive descending paralysis is the hallmark of systemic envenoming by elapid snakes in South Asia (Figure 2). Extraocular muscles are particularly sensitive to neuromuscular blockade, leading to a droop of upper eyelids (bilateral ptosis), a frequently observed early sign of paralysis [55]. Patients are often unable to protrude their tongue beyond the incisors and may present with difficulty speaking or swallowing. Limb weakness, loss of deep tendon reflexes, and fixed dilated pupils may follow. Once paralysis reaches the diaphragm and the intercostal muscles, victims usually die of respiratory failure if they are not adequately ventilated."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-case-inclusion-definition:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Methods — Brown bear attack data ([extracted.md#L96](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L96))"
+  quote: "We collected reports of brown bear attacks on humans that resulted in physical injury (i.e., the person required medical attention) or death from 2000 to 2015 all around the world."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-annual-attack-rates:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Spatio-temporal patterns of the attacks ([extracted.md#L27](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L27))"
+  quote: "We recorded an attack rate of 39.6 attacks/year globally: 11.4 attacks/year in North America and 18.2 attacks/year in Europe (10 attacks/year, if we exclude Romania). The recorded value of 19 attacks/year in the East probably represents an underestimation, due to the lack of information for several regions of the continent."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-overall-injury-fatality-rate:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Spatio-temporal patterns of the attacks ([extracted.md#L27](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L27))"
+  quote: "Most attacks, 85.7% (n = 568), resulted in human injury and 14.3% (n = 95) ended with the death of the person involved."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-regional-fatality-rates:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Spatio-temporal patterns of the attacks ([extracted.md#L27](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L27))"
+  quote: "Specifically, 19 deaths occurred in Europe (6.6% of the attacks recorded in Europe), 24 in North America (13.1% of the total attacks in North America) and 52 in the East (32.0% of the total attacks in the East)."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-scenario-female-with-cubs:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Main circumstances of the attacks ([extracted.md#L70](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L70))"
+  quote: "The most prevalent scenario of a brown bear attack was an encounter with a female bear with cubs (47%, n = 137; Fig. 4)"
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-scenario-sudden-encounter:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Main circumstances of the attacks ([extracted.md#L70](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L70))"
+  quote: "followed by sudden encounters (20%, n = 59)"
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-scenario-dog-presence:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Main circumstances of the attacks ([extracted.md#L70](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L70))"
+  quote: "dog presence (17%, n = 48)"
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-scenario-interaction-female-dog:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Main circumstances of the attacks ([extracted.md#L70](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L70))"
+  quote: "For example, in seven cases, the attack was caused by the interaction of a female with cubs and a dog."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-scenario-wounded-bear:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Main circumstances of the attacks ([extracted.md#L70](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L70))"
+  quote: "bear attacking after being shot or trapped (10%, n = 30)"
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-scenario-predatory:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Main circumstances of the attacks ([extracted.md#L70](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L70))"
+  quote: "and predatory attacks (5%; n = 9 in Russia and n = 6 in North America) (Fig. 3b)."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-romania-harassment-trigger:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Discussion ([extracted.md#L84](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L84))"
+  quote: "Interestingly, in at least 8 cases, the person was attacked while chasing or directly harassing the bear after it had attacked livestock or crops."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-alaska-human-initiated-share:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Discussion ([extracted.md#L82](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L82))"
+  quote: "In Alaska, for instance, Smith and Herrero14 found that the majority of people involved in attacks by bears were adult males (83%), who were primarily engaged in hiking and hunting. The authors also found that interactions were usually initiated by humans (59%), such as people surprising bears, wounding them in hunts, or disturbing them while defending a carcass14."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-victim-solitary-rate:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Main circumstances of the attacks ([extracted.md#L68](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L68))"
+  quote: "In 63% of the cases, the person was alone at the moment of the attack (Supplementary Fig. S3c)."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-victim-age-sex:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Main circumstances of the attacks ([extracted.md#L68](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L68))"
+  quote: "Attacked people were almost exclusively adults (99%; Supplementary Fig. S3a) and males (88%; Supplementary Fig. S3b)."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-activity-leisure-breakdown:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Main circumstances of the attacks ([extracted.md#L68](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L68))"
+  quote: "When the attack occurred, 50% (n = 279) of the people were engaged in leisure activities, such as hiking (n = 88), picking berries, mushrooms, or antlers (n = 64), camping (n = 31), fishing (n = 18), or jogging (n = 17)."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-activity-outdoor-work:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Main circumstances of the attacks ([extracted.md#L68](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L68))"
+  quote: "As for the other activities, 28% (n = 158) of the attacked people were working outside, i.e. farming, guarding livestock, or logging (n = 104), or doing wildlife-related fieldwork (n = 12)"
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-activity-outdoor-work-europe-romania:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Main circumstances of the attacks ([extracted.md#L68](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L68))"
+  quote: "The attacks that occurred while working outside were more frequent in Europe (n = 94, of which 64 occurred in Romania) than in the rest of the brown bear range included in our study."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-romania-herder-farmer-proportion:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Discussion ([extracted.md#L84](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L84))"
+  quote: "This might explain the fact that 50% of bear attacks in Romania for which detailed information was available (n = 109) involved shepherds, farmers, or cattle herders."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-activity-hunting-overall:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Main circumstances of the attacks ([extracted.md#L68](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L68))"
+  quote: "and 22% (n = 123) were hunting (Fig. 3a)."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-activity-bear-hunt-subtypes:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Main circumstances of the attacks ([extracted.md#L68](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L68))"
+  quote: "Attacks that occurred during bear hunts (n = 27) were concentrated in a few countries/states (Sweden, Finland, Alaska and Russia). In Europe, this kind of attack was only present in Fennoscandia (n = 16), where bears are often hunted with chasing dogs. No attacks occurred in European countries where bears are hunted using bait from a stand."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-seasonal-diurnal-peaks:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Spatio-temporal patterns of the attacks ([extracted.md#L64](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L64))"
+  quote: "The number of attacks increased worldwide over the years (Fig. 2; Supplementary Tables S1 and S2; Supplementary Fig. S1), with most of the attacks occurring in summer (48%; Supplementary Fig. S2a) and during daytime (73%; Supplementary Fig. S2b)."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-europe-winter-activity:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Discussion ([extracted.md#L78](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L78))"
+  quote: "Europe had a slightly higher number of attacks during winter than North America and the East, which might be because hibernation is usually shorter in Europe25 and, thus, brown bears are more active in Europe during this season than on the other continents."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-glmm-correlates-results:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Results — Correlates of the attacks ([extracted.md#L74](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L74))"
+  quote: "The importance of these three variables was also confirmed by their P-values (P always ≤0.01) and confidence intervals (Supplementary Table S2). Specifically, we observed: (1) a significant increase in the number of attacks over the years; (2) higher bear density was associated with higher number of recorded attacks; whereas (3) attacks were negatively correlated with human population density. Bear density explained the largest proportion of variance (Supplementary Table S2). We found no significant difference in the number of attacks between continents or between countries with different management practices."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-group-size-flee-response:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Discussion ([extracted.md#L82](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L82))"
+  quote: "The reason for this is likely related to the fact that larger groups are more easily detectable and, consequently, avoided by bears, because groups tend to make more noise than a lone person. Additionally, when an encounter actually occurs, bears are more likely to flee than attack when confronted with a group of people14."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-dogs-termination-vs-initiation:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Discussion ([extracted.md#L80](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L80))"
+  quote: "In Alaska, dogs have been found to help terminate attacks in nearly half of the cases14; however, in other cases both during leisure activities and hunting, dogs are known to have initiated the attack1,2,14."
+  status: unverified
+
+bombieri-2019-brown-bear-attacks-bear-spray-efficacy-legality:
+  source: bombieri-2019-brown-bear-attacks
+  locator: "Discussion ([extracted.md#L82](../sources/verisimilitude/bombieri-2019-brown-bear-attacks/extracted.md#L82))"
+  quote: "Bear spray is also commonly used in North America as a personal safety measure by people who engage in recreation and work in bear areas, and its effectiveness in deterring attacking bears has been demonstrated14,37. This non-lethal deterrent has also been successfully used in Slovakia (R. Rigg, unpublished data), however, it is currently illegal in many other European countries."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-dry-bite-nepal:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Clinical Features of Snake Bite Envenoming ([extracted.md#L64](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L64))"
+  quote: "A large survey conducted in ten hospitals of southern Nepal revealed that envenoming occurred in only 10% of the victims [12]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-dry-bite-kerala:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Clinical Features of Snake Bite Envenoming ([extracted.md#L64](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L64))"
+  quote: "In Kerala, India, only 219 out of 635 patients (34%) with proven snake bite developed signs of systemic envenoming [49]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-dry-bite-bangladesh:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Clinical Features of Snake Bite Envenoming ([extracted.md#L64](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L64))"
+  quote: "Likewise, in Bangladesh the proportion of nonenvenomed bites reported in hospital-based studies varied between 60% and 80% [29],[50]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-mortality-range:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Epidemiology, Table 1 ([extracted.md#L45](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L45))"
+  quote: "Mortality rates are highly variable, ranging from 0.5% to 58%. Most fatalities occur before reaching treatment centres."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-nepal-hospital-cfr:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Box 3: Main Challenges ([extracted.md#L152](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L152))"
+  quote: "In Nepal, the application of different protocols may play a role in the wide range (3%–58%) of case-fatality rates reported from various hospitals [12]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-bite-site:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Epidemiology, Table 1 ([extracted.md#L36](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L36))"
+  quote: "60%–80% of bites occur on the foot, ankle, or leg. Bites on the head and trunk are mostly due to nocturnal species biting sleeping people."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-bite-time:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Epidemiology, Table 1 ([extracted.md#L33](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L33))"
+  quote: "Krait bites generally occur at night, whereas viper and cobra bites mostly occur during daytime."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-cobra-timing:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Venomous Snakes in South Asia ([extracted.md#L55](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L55))"
+  quote: "Bites by cobras (*Naja* species), which are best known for raising their head and anterior body and spreading their neck as a hood in defence, typically occur outdoors in the late afternoon [17],[18]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-victim-occupation:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Epidemiology, Table 1 ([extracted.md#L30](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L30))"
+  quote: "Farmers account for more than half of the victims."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-victim-gender:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Epidemiology, Table 1 ([extracted.md#L27](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L27))"
+  quote: "There is a clear preponderance of males among snake bite victims. A 2∶1 male to female ratio is frequently observed."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-victim-age:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Epidemiology, Table 1 ([extracted.md#L24](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L24))"
+  quote: "The mean age of snake bite victims is around 30 years. Three-quarters of the victims are in the 10- to 40-year age group, broadly in agreement with demography."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-species-diversity:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Venomous Snakes in South Asia ([extracted.md#L49](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L49))"
+  quote: "The number of different snake species found south of the Himalayas is estimated to be around 300, including about 67 front-fanged venomous species of the families Elapidae and Viperidae [17]–[21]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-russells-viper-share:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Venomous Snakes in South Asia ([extracted.md#L51](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L51))"
+  quote: "Viperid snakes are represented by 26 species belonging to the true vipers (subfamily Viperinae) and pit vipers (Crotalinae). Among the true vipers, Russell's viper (*Daboia russelii*) is associated with the highest morbidity and mortality. In Anuradhapura District, Sri Lanka, up to 73% of all admitted snake bites are attributed to this species [22]"
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-elapid-species-count:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Venomous Snakes in South Asia ([extracted.md#L55](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L55))"
+  quote: "The family Elapidae is represented by at least 17 terrestrial species (including cobras, king cobras, kraits, and coral snakes) and numerous species of sea snakes in South Asia."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-bangladesh-flood:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Epidemiology ([extracted.md#L17](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L17))"
+  quote: "During the 2007 monsoon flood disaster in Bangladesh, snake bite was the second most common cause of death, after drowning, eclipsing mortality from diarrheal and respiratory diseases and illustrating how important snake bite can be in this region compared to other health problems [16]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-russells-viper-clinical:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Clinical Features of Snake Bite Envenoming ([extracted.md#L66](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L66))"
+  quote: "A prospective study conducted in Anuradhapura District, Sri Lanka, showed that 92% of patients with Russell's viper envenoming presented with local swelling and 77% had haemostatic disturbances [7]. In addition, Russell's viper can cause acute renal failure and neurotoxicity, as has been shown in several studies conducted in south India and Sri Lanka [7],[22],[49],[52]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-20wbct:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Diagnosis ([extracted.md#L76](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L76))"
+  quote: "Coagulopathy, when present, is diagnostic of viper and pit viper bites in South Asia and can be observed using the 20-minute whole blood clotting test [61]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-hump-nosed-viper:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Venomous Snakes in South Asia ([extracted.md#L53](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L53))"
+  quote: "Hump-nosed pit vipers (*Hypnale hypnale* and *H. nepa*) are also emerging as medically important species in the region, and can cause renal failure and haemostatic dysfunctions [34],[35]. Several fatalities due to *H. hypnale* envenoming, for which there is no specific antivenom, were reported in India and Sri Lanka [34],[36],[37]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-hump-nosed-misid:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Diagnosis ([extracted.md#L74](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L74))"
+  quote: "For example, hump-nosed pit vipers (*H. hypnale*) are frequently misidentified as saw-scale vipers (*E. carinatus*) in Kerala, India [34]. Consequently, many *H. hypnale* bite victims end up receiving ineffective antivenom."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-compartment-fasciotomy:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Management of Snake Bite Victims and Recommended Treatment > Ancillary treatment ([extracted.md#L108](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L108))"
+  quote: "Tensed swelling, pale and cold skin with severe pain may suggest increased intracompartmental pressure in the affected limb. However, fasciotomy is rarely justified. In particular, it can be disastrous when performed before coagulation has been restored. A clear proof of significant compartment syndrome by measurement of substantially elevated intracompartmental pressures is a prerequisite [61]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-necrosis-tetanus:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Management of Snake Bite Victims and Recommended Treatment > Ancillary treatment ([extracted.md#L108](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L108))"
+  quote: "A booster dose of tetanus toxoid should be administered but only in the absence of coagulopathy [17]. Necrosis on the bitten limb may require surgery and skin grafts, particularly in the case of cobra bites. If necrotic tissues are not removed, secondary bacterial infections can occur [53]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-pit-viper-altitude:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Venomous Snakes in South Asia ([extracted.md#L53](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L53))"
+  quote: "bites by the mountain pit viper (*Ovophis monticola*) occur in Nepal where it is the most frequently encountered venomous snake at altitudes of 900–2,700 m [21],[30]. Although causing few fatalities, bites by these species produce marked local effects that can result in chronic conditions and permanent sequelae [31],[32]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-elapid-toxin-mechanisms:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Clinical Features of Snake Bite Envenoming ([extracted.md#L68](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L68))"
+  quote: "Cobra venom contains mainly postsynaptic neurotoxins, which bind and block acetylcholine receptors of the neuromuscular junction, while krait venom in addition contains presynaptic toxins that damage nerve endings [54]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-elapid-local-effects:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Clinical Features of Snake Bite Envenoming ([extracted.md#L68](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L68))"
+  quote: "Among the Elapidae, bites by *N. naja* and *N. kaouthia* can cause significant local swelling and sometimes extensive tissue necrosis of the bitten limb [31],[38],[53], whereas bites by kraits or sea snakes do not usually cause signs of local envenoming and can be virtually painless."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-neurotoxic-onset-latency:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Clinical Features of Snake Bite Envenoming ([extracted.md#L68](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L68))"
+  quote: "Although many clinical signs of neurotoxic envenoming by cobras and kraits are similar, with both genera able to cause respiratory failure within 30 minutes of the bite [57],[58], krait bite envenoming is often associated with a delayed onset and prolonged total period of paralysis. This is due to the function and effects of the most lethal components of krait venoms, beta-bungarotoxins, which destroy nerve terminals [59]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-krait-ventilation:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Clinical Features of Snake Bite Envenoming ([extracted.md#L68](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L68))"
+  quote: "Hospital-based studies in Sri Lanka showed that 48%–64% of *B. caeruleus* victims developed respiratory paralysis and required mechanical ventilation [15],[56]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-krait-untreated-cfr:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Venomous Snakes in South Asia ([extracted.md#L55](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L55))"
+  quote: "Case fatality rates of krait envenoming reach up to 77%–100% without treatment [17],[39]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-elapid-coagulopathy-rhabdo:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Clinical Features of Snake Bite Envenoming ([extracted.md#L68](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L68))"
+  quote: "clinical bleeding and clotting problems have not been reported after bites by South Asian elapids. ... However, venom-induced generalized rhabdomyolysis and renal failure has recently also been observed in envenoming by the greater black krait (*B. niger*) in Bangladesh, further complicating clinical management (Faiz et al., unpublished data)."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-treatment-delay:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Epidemiology, Table 1 ([extracted.md#L39](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L39))"
+  quote: "The bite-to-treatment delay varies greatly, ranging from 30 minutes to 15 days. Most studies show that at least 60% of victims reach a health centre within six hours but very few in less than one hour."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-delay-24h:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Control and Prevention ([extracted.md#L114](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L114))"
+  quote: "Many areas where snake bite envenoming occurs are relatively inaccessible by road, especially during the rainy season, and transport to a health centre sometimes takes more than 24 hours [14],[74],[104]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-delay-mortality:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Management of Snake Bite Victims and Recommended Treatment > First aid ([extracted.md#L86](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L86))"
+  quote: "In fact, time of transport was shown to be a crucial determinant of snake bite mortality in eastern Nepal [13], and studies in southern India confirmed that delayed antivenom administration was associated with an increased risk of complications [49],[75]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-harmful-first-aid:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Epidemiology, Table 1 ([extracted.md#L42](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L42))"
+  quote: "In eight out of 15 studies, more than 50% of snake bite victims used inappropriate and harmful first aid methods. Tourniquets are used by up to 98% of patients."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-tourniquet-rates:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Management of Snake Bite Victims and Recommended Treatment > First aid ([extracted.md#L88](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L88))"
+  quote: "The majority of victims first report to traditional healers [10],[40],[55],[76]. ... Two studies in Nepal and Bangladesh showed that 90% and 98% of snake bite victims, respectively, used tourniquets (Figure 3) [40],[77]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-tourniquet-harm:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Management of Snake Bite Victims and Recommended Treatment > First aid ([extracted.md#L88](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L88))"
+  quote: "For example, tourniquets cannot be safely left on for long without risking severe local damage including ischemia, necrosis, and gangrene [78],[79]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-incision-rates:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Management of Snake Bite Victims and Recommended Treatment > First aid ([extracted.md#L88](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L88))"
+  quote: "In Bangladesh, incisions at and around the bite site were made in 28% of envenomed victims and in 13%–14% of those without signs of envenoming [40]. In northwest India, incision and drainage were practiced by 20% of patients [74]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-pressure-immobilization:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Management of Snake Bite Victims and Recommended Treatment > First aid ([extracted.md#L90](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L90))"
+  quote: "This method is, however, contraindicated for viper and cobra bites as it may increase local tissue damage [81],[84] and may contribute to delaying transport of the victim to a treatment centre."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-antivenom-efficacy:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Management of Snake Bite Victims and Recommended Treatment > Antivenoms ([extracted.md#L96](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L96))"
+  quote: "While their efficacy in restoring haemostasis and cardiovascular functions is well established, the ability of antivenoms to prevent tissue damage and to reverse neurotoxicity is more controversial [56],[86],[87]. For instance, administration of antivenom to krait bite victims with established respiratory paralysis does not reverse paralysis [55],[86],[87]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-anticholinesterase:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Management of Snake Bite Victims and Recommended Treatment > Ancillary treatment ([extracted.md#L106](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L106))"
+  quote: "Anticholinesterase drugs such as edrophonium can partly overcome blockade by postsynaptic neurotoxins and have shown good efficacy in cobra bite envenoming [61],[99]. A few cases of successful anticholinesterase use have also been reported in krait bite envenoming in India [100], but there is currently no treatment to stop the destruction of nerve endings by presynaptic krait toxins once this degeneration process has started."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-antivenom-cost-dosing:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Management of Snake Bite Victims and Recommended Treatment > Antivenoms ([extracted.md#L100](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L100))"
+  quote: "One vial of antivenom of Indian production costs around US$8–10, which is equivalent to several days of salary for poor farmers. Thus, many cannot afford to purchase the average 10–15 vials needed to reverse envenoming [97]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-antivenom-coverage:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Management of Snake Bite Victims and Recommended Treatment > Antivenoms ([extracted.md#L94](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L94))"
+  quote: "Antivenoms have been available in South Asia for the past 60 years, and all existing products are manufactured by Indian companies. Traditionally, the production has focused on four species believed to be responsible for most deaths: *N. naja*, *B. caeruleus*, *D. russelii*, and *E. carinatus*."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-antivenom-geographic-var:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Management of Snake Bite Victims and Recommended Treatment > Antivenoms ([extracted.md#L96](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L96))"
+  quote: "Indian antivenoms are produced using venoms from snakes captured in a tiny geographic area of the State of Tamil Nadu, and may therefore be less effective in other regions [92]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-antivenom-adverse:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Management of Snake Bite Victims and Recommended Treatment > Antivenoms ([extracted.md#L98](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L98))"
+  quote: "Up to 80% of patients treated with Indian antivenoms present one or more adverse effect(s) such as anaphylactoid or pyrogenic reactions, or late serum sickness [37],[93],[94]. While to our knowledge no fatal cases have been reported in South Asia, severe drug reactions occur and are likely to be under-reported."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-ventilation-recovery:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Management of Snake Bite Victims and Recommended Treatment > Ancillary treatment ([extracted.md#L104](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L104))"
+  quote: "Cases of complete recovery from severe neuromuscular paralysis without antivenom have been reported after prolonged artificial ventilation [98]."
+  status: unverified
+
+alirol-2010-snake-bite-south-asia-intubation-deficit:
+  source: alirol-2010-snake-bite-south-asia
+  locator: "Management of Snake Bite Victims and Recommended Treatment ([extracted.md#L82](../sources/verisimilitude/alirol-2010-snake-bite-south-asia/extracted.md#L82))"
+  quote: "Another study in northwest India revealed that most snake bite victims presenting at primary health centres received inadequate doses of antivenom and that out of 42 patients who required assisted ventilation, only one was intubated [74]."
+  status: unverified
