@@ -11,9 +11,6 @@ epistemic_status:
 related_files:
   - "design/research/extractions/interpersonal-face-work-and-trust-repair.md"
   - "design/research/extractions/acute-panic-and-command-cohesion-breakdown.md"
-vault_sources:
-  - "design/research/sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome"
-  - "design/research/sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict"
 ---
 
 # Crisis Negotiation, Standoff Escalation, and Interpersonal Confrontation Sequencing

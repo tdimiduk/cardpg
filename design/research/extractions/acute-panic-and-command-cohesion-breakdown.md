@@ -9,15 +9,7 @@ epistemic_status:
   vetted_by_human: false
   vetting_notes: "Vault-bound empirical synthesis integrating 6 vaulted sources on acoustic trauma ceilings, temporary threshold shift kinetics, tinnitus neuroauditory interference, emergency panic pathophysiology, team coordination breakdown, explicit request surges, anticipation ratio collapse, and multi-echelon C2 intent propagation/resynchronization. Individual cognitive overload, task shedding, and C-OODA loop truncation are isolated in cognitive-overload-and-task-shedding-under-stress.md."
 related_files:
-  - "design/research/extractions/cognitive-overload-and-task-shedding-under-stress.md"
   - "design/research/extractions/interpersonal-face-work-and-trust-repair.md"
-vault_sources:
-  - "design/research/sources/verisimilitude/sperry-1995-tactical-communication-stress"
-  - "design/research/sources/verisimilitude/staal-2004-stress-cognition-human-performance"
-  - "design/research/sources/verisimilitude/breton-2005-c-ooda-cognitive-decision-loop"
-  - "design/research/sources/verisimilitude/statpearls-2023-panic-disorder-emergency"
-  - "design/research/sources/verisimilitude/niosh-1998-occupational-noise-exposure-criteria"
-  - "design/research/sources/verisimilitude/statpearls-2023-tinnitus-auditory-processing"
 ---
 
 # Acute Panic and Command Cohesion Breakdown

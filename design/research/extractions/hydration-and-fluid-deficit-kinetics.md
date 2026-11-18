@@ -12,14 +12,6 @@ related_files:
   - "design/research/extractions/hardship-and-exertion.md"
   - "design/research/consequences/consequences-exploration.md"
   - "design/research/extractions/cold-water-immersion-and-hypothermia.md"
-vault_sources:
-  - "design/research/sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology"
-  - "design/research/sources/verisimilitude/the-2021-brief-history-of-shigella"
-  - "design/research/sources/verisimilitude/roth-1999-logistics-roman-army"
-  - "design/research/sources/verisimilitude/cmnr-1994-food-components-performance"
-  - "design/research/sources/verisimilitude/piil-2018-hypohydration-cognitive-motor"
-  - "design/research/sources/verisimilitude/castellani-2009-hypohydration-cold-performance"
-  - "design/research/sources/verisimilitude/statpearls-2023-hypothermia"
 ---
 
 # Hydration, Fluid Deficit Kinetics, and Clinical Dehydration Grading

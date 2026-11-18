@@ -10,9 +10,6 @@ epistemic_status:
   vetting_notes: "Vault-bound empirical extraction of enclosed-compartment smoke obscuration, convected-heat and asphyxiant-gas (CO, HCN) Fractional Effective Dose (FED = 0.3) untenability timelines (Bukowski et al. 2008), and upper-airway thermal edema, chemical tracheobronchitis, bronchoscopic grading, and CO/HCN intoxication pathophysiology (Dries & Endorf 2013)."
 related_files:
   - "design/research/extractions/subterranean-gases-and-blackdamp-toxicity.md"
-vault_sources:
-  - "design/research/sources/verisimilitude/bukowski-2008-residential-fire-tenability"
-  - "design/research/sources/verisimilitude/dries-2013-inhalation-injury"
 ---
 
 # Enclosed-Compartment Fire Smoke Obscuration, Gas Toxicity, and Airway Thermal Trauma

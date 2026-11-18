@@ -8,9 +8,6 @@ epistemic_status:
   audited_by: "Antigravity (empirical_synthesizer)"
   vetted_by_human: false
   vetting_notes: "Vault-bound empirical extraction of small-unit cohesion attrition, operational morale shocks, social heterogeneity, peer desertion contagion, officer legitimacy/deterrence (Costa & Kahn 2001), and emergency evacuation social influence and pre-movement latency (Kinateder & Warren 2016)."
-vault_sources:
-  - "design/research/sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty"
-  - "design/research/sources/verisimilitude/kinateder-2016-social-influence-evacuation"
 ---
 
 # Small-Group Cohesion Breakdown, Peer Contagion, and Acute Threat Flight Behavior

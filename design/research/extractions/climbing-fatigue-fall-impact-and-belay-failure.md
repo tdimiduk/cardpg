@@ -8,9 +8,6 @@ epistemic_status:
   audited_by: "Antigravity (empirical_synthesizer)"
   vetted_by_human: false
   vetting_notes: "Vault-bound empirical extraction of climbing forearm flexor ischemic fatigue and endurance decay (Feldmann et al. 2020) and harness suspension intolerance, neurocardiogenic syncope latencies, organ/nerve compression timelines, and prolonged suspension morbidity (Rauch et al. 2023). Explicitly notes unharvested gaps for dynamic fall-factor arrest forces (kN) and free-fall height trauma curves (m)."
-vault_sources:
-  - "design/research/sources/verisimilitude/feldmann-2020-climbing-forearm-oxygen-dynamics"
-  - "design/research/sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom"
 ---
 
 # Climbing Forearm Flexor Fatigue and Harness Suspension Intolerance

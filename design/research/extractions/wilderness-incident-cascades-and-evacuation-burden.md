@@ -12,9 +12,6 @@ related_files:
   - "design/research/extractions/cold-water-immersion-and-hypothermia.md"
   - "design/research/extractions/load-strain-and-terrain-bailout-mechanics.md"
   - "design/research/extractions/hydration-and-fluid-deficit-kinetics.md"
-vault_sources:
-  - "design/research/sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course"
-  - "design/research/sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness"
 ---
 
 # Wilderness Incident Cascades and Field Casualty Evacuation Burden

@@ -13,10 +13,6 @@ related_files:
   - "design/research/extractions/cognitive-overload-and-task-shedding-under-stress.md"
   - "design/research/extractions/hydration-and-fluid-deficit-kinetics.md"
   - "design/research/consequences/consequences-exploration.md"
-vault_sources:
-  - "design/research/sources/verisimilitude/shattock-2012-autonomic-conflict-cold-water"
-  - "design/research/sources/verisimilitude/statpearls-2023-hypothermia"
-  - "design/research/sources/verisimilitude/taylor-2021-cold-exposure-cognitive-performance"
 ---
 
 # Cold Water Immersion and Hypothermia Kinetics

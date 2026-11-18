@@ -10,12 +10,6 @@ epistemic_status:
   vetting_notes: "Grounded in vaulted fencing lunge biomechanics (Chen et al. 2017), experimental archaeology on active shield deflection vs. passive cleavage (Warming 2016), and armored locomotor energetics (Askew et al. 2012). Historical German fencing measures (Zufechten, Krieg, Ringen am Schwert) and approximate weapon-reach geometry remain medium-confidence taxonomic baselines pending primary Fechtbuch archival."
 related_files:
   - "design/research/extractions/combat-timelines-and-tempos.md"
-  - "design/research/extractions/movement-interception-and-kinematics.md"
-  - "design/research/extractions/martial-defensive-yielding-and-shield-triage.md"
-vault_sources:
-  - "design/research/sources/verisimilitude/chen-2017-fencing-biomechanics-review"
-  - "design/research/sources/verisimilitude/warming-2016-shield-experimental-archaeology"
-  - "design/research/sources/verisimilitude/askew-2012-armour-locomotor-performance"
 ---
 
 # Combat Spacing and Reach

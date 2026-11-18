@@ -26,7 +26,7 @@ Research in `design/research/` separates raw empirical findings from cross-cutti
 
 - **[verisimilitude-sources.yaml](verisimilitude-sources.yaml)** & **[sources/](sources/)**: Master bibliography and local vault of vetted historical treatises, archaeological data, and scientific/medical publications (`extracted.md` / `extracted.txt`).
 - **[extractions/](extractions/)**: Flat directory of narrow, single-phenomenon empirical reference files (`doc_type: "extraction"`) paired 1:1 with machine-audited `.citations.yaml` sidecars. Strictly domain-pure (zero game concepts or rules). **Answers:** _"What is empirically true in physical/historical reality?"_
-- **[synthesis/](synthesis/)**: Flat directory of cross-cutting, game-concept-organized analytical syntheses (`doc_type: "synthesis"`, no `.citations.yaml` required). Bridges `extractions/` and Track B readings to Casual Realism design goals. **Answers:** _"How does empirical reality map to Casual Realism design goals and tabletop game concepts?"_ **Portability Test:** A synthesis document should be something a designer could pick up with minimal friction if writing a _different_ game in the same genre with completely different rules—mapping from reality to Casual Realism goals without getting anchored or bogged down in CardPG's current rules.
+- **[synthesis/](synthesis/)**: Flat directory of cross-cutting, game-concept-organized analytical syntheses (`doc_type: "synthesis"`) paired with `.citations.yaml` sidecars referencing `extractions/` and Track B readings (`[^id]` tags for empirical claims; original design-mapping prose remains un-footnoted). Bridges `extractions/` and Track B readings to Casual Realism design goals. **Answers:** _"How does empirical reality map to Casual Realism design goals and tabletop game concepts?"_ **Portability Test:** A synthesis document should be something a designer could pick up with minimal friction if writing a _different_ game in the same genre with completely different rules—mapping from reality to Casual Realism goals without getting anchored or bogged down in CardPG's current rules.
 - **[consequences/](consequences/)**: Rules-independent trauma, failure, and hardship consequence databases (`consequence-database.md` hub and `consequences-*.md` domain registries) calibrated against empirical extractions.
 
 #### The Boundary Check
@@ -49,7 +49,7 @@ The structural analysis of how tabletop mechanics generate player dynamics, tens
 
 ## Epistemic Provenance & Frontmatter Standard
 
-All internal syntheses and literature notes must include standardized YAML frontmatter tracking their origin, AI generation tool, and human vetting status:
+All internal syntheses and literature notes must include standardized YAML frontmatter tracking their origin, AI generation tool, and human vetting status (source manifests for `extractions/` and `synthesis/` live in paired `<topic>.citations.yaml` sidecars rather than `vault_sources:` or cited `related_files:` lists):
 
 ```yaml
 ---
@@ -62,8 +62,6 @@ epistemic_status:
   audited_by: "Gemini 4 Argon (Antigravity)" # Optional: Set when a newer model reviews/corrects the document
   vetted_by_human: false # false | "Tom Dimiduk (YYYY-MM)"
   vetting_notes: "Unvetted AI draft."
-related_files:
-  - "design/research/extractions/hardship-and-exertion.md"
 ---
 ```
 

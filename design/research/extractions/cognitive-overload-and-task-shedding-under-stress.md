@@ -12,16 +12,6 @@ related_files:
   - "design/research/extractions/action-duration-and-perceptual-present.md"
   - "design/research/consequences/consequences-combat.md"
   - "design/research/consequences/consequences-exploration.md"
-vault_sources:
-  - "design/research/sources/verisimilitude/staal-2004-stress-cognition-human-performance"
-  - "design/research/sources/verisimilitude/breton-2005-c-ooda-cognitive-decision-loop"
-  - "design/research/sources/verisimilitude/shappell-2000-hfacs-human-error"
-  - "design/research/sources/verisimilitude/klein-2025-vigilance-decrement-75-years"
-  - "design/research/sources/verisimilitude/esteban-2019-vigilance-decrement-review"
-  - "design/research/sources/verisimilitude/drain-2023-cognitive-performance-load-carriage"
-  - "design/research/sources/verisimilitude/cmnr-1994-food-components-performance"
-  - "design/research/sources/verisimilitude/banks-2007-sleep-restriction-recovery"
-  - "design/research/sources/verisimilitude/taylor-2021-cold-exposure-cognitive-performance"
 ---
 
 # Cognitive Overload, Task Shedding, and Error Breakdown Under Stress

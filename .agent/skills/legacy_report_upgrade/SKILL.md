@@ -206,7 +206,7 @@ git grep -n "reports/<slug>" design/
 
 Update each link:
 
-- In `design/research/extractions/*.md` and `design/research/synthesis/*.md`: Update `related_files` and inline links to point to the new/updated living extraction or synthesis.
+- In `design/research/extractions/*.md` and `design/research/synthesis/*.md`: Update `.citations.yaml` sidecars (and any uncited `related_files` or inline links where applicable) to point to the new/updated living extraction or synthesis.
 - In `design/iteration/*.md` or `design/rules/*.md`: Repoint links to the living extraction or synthesis.
 
 ### 3. Update Catalogs & Verify Index

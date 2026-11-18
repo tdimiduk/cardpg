@@ -10,10 +10,6 @@ epistemic_status:
   vetting_notes: "Grounded in Haldane (1895/1896) mine toxicology experiments for blackdamp, firedamp, CO, lamp extinction (17.1–17.6% O2), and acute hypoxic syncope (40–50 s at <1–2% O2), paired with MSHA (2008) Module 2 mine rescue gas limits (O2, CO2, CH4, CO, H2S) and OSHA (2026) H2S ppm dose-response, olfactory paralysis (>=100 ppm), NIOSH REL/IDLH, and knockdown timelines."
 related_files:
   - "design/research/consequences/consequences-exploration.md"
-vault_sources:
-  - "design/research/sources/verisimilitude/haldane-1895-investigation-mine-air-blackdamp"
-  - "design/research/sources/verisimilitude/msha-2008-mine-rescue-team-training-3027"
-  - "design/research/sources/verisimilitude/osha-hydrogen-sulfide-hazards"
 ---
 
 # Subterranean Gases and Blackdamp Toxicity

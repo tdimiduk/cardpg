@@ -8,14 +8,6 @@ epistemic_status:
   audited_by: "Gemini (Antigravity)"
   vetted_by_human: false
   vetting_notes: "Grounded in vaulted peer-reviewed studies on karate anticipation/reaction kinetics (Mori et al. 2002), arterial haemorrhage survival intervals (Marrone et al. 2023), thoracic trauma pathology (Mohan & Mohan 2010), cranial impact/penetration biomechanics (Young et al. 2015), arterial strangulation occlusion kinetics (Carter et al. 2024), and Batch 6 real-world video/CCTV violent assault studies (Bruggeman et al. 2026; Sunde 2025)."
-vault_sources:
-  - "design/research/sources/verisimilitude/mori-2002-karate-reaction-time"
-  - "design/research/sources/verisimilitude/de-giorgio-2023-haemorrhage-survival-times"
-  - "design/research/sources/verisimilitude/ramasamy-2016-warfare-chest-injuries"
-  - "design/research/sources/verisimilitude/finan-2015-brain-impact-penetration-biomechanics"
-  - "design/research/sources/verisimilitude/stapczynski-2024-strangulation-occlusion-kinetics"
-  - "design/research/sources/verisimilitude/bruggeman-2026-intergroup-violence-bursts"
-  - "design/research/sources/verisimilitude/sunde-2025-policing-cctv-violence-ethology"
 ---
 
 # Real-World Violent Encounter Cues and Rapid Incapacitation Kinetics

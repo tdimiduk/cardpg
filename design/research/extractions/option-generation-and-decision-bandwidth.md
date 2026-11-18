@@ -12,10 +12,6 @@ related_files:
   - "design/research/extractions/cognitive-overload-and-task-shedding-under-stress.md"
   - "design/research/extractions/action-duration-and-perceptual-present.md"
   - "design/research/synthesis/option-generation-and-bailout-bandwidth.md"
-vault_sources:
-  - "design/research/sources/verisimilitude/grundel-2013-option-generation-perceptual-cognitive"
-  - "design/research/sources/verisimilitude/ashford-2021-decision-making-team-sports-review"
-  - "design/research/sources/verisimilitude/breton-2005-c-ooda-cognitive-decision-loop"
 ---
 
 # Option-Generation Bandwidth, Take-the-First Heuristics, and Perceptual-Cognitive Decision Making

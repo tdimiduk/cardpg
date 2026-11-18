@@ -12,15 +12,6 @@ related_files:
   - "design/research/extractions/load-carriage-and-pack-biomechanics.md"
   - "design/research/extractions/hardship-and-exertion.md"
   - "design/research/consequences/consequences-logistics.md"
-vault_sources:
-  - "design/research/sources/verisimilitude/voloshina-2013-biomechanics-walking-uneven-terrain"
-  - "design/research/sources/verisimilitude/gates-2013-margins-of-stability-loose-rock"
-  - "design/research/sources/verisimilitude/looney-2022-modeling-metabolic-costs-backpacking"
-  - "design/research/sources/verisimilitude/oberhofer-2018-backpack-weight-hip-belt-biomechanics"
-  - "design/research/sources/verisimilitude/liu-2023-bag-carrying-styles-lumbar-biomechanics"
-  - "design/research/sources/verisimilitude/roth-1999-logistics-roman-army"
-  - "design/research/sources/verisimilitude/mattacola-2002-rehabilitation-ankle-sprain-instability"
-  - "design/research/sources/verisimilitude/sharma-2019-stress-fractures-military-recruits"
 ---
 
 # Load Strain, Terrain Perturbation, and Locomotor Bailout Mechanics

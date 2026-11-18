@@ -13,7 +13,6 @@ related_files:
   - "design/research/extractions/combat-spacing-and-reach.md"
   - "design/research/extractions/action-duration-and-perceptual-present.md"
   - "design/research/extractions/hardship-and-exertion.md"
-  - "design/research/extractions/stress-induced-analgesia.md"
 ---
 
 # Dynamics of the Duel

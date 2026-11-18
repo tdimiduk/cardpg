@@ -13,10 +13,6 @@ related_files:
   - "design/research/extractions/hardship-and-exertion.md"
   - "design/research/extractions/cold-water-immersion-and-hypothermia.md"
   - "design/research/extractions/cognitive-overload-and-task-shedding-under-stress.md"
-vault_sources:
-  - "design/research/sources/verisimilitude/liu-2020-heat-stroke-expert-consensus"
-  - "design/research/sources/verisimilitude/us-army-2022-tb-med-507-heat-stress"
-  - "design/research/sources/verisimilitude/piil-2018-hypohydration-cognitive-motor"
 ---
 
 # Exertional Heat Illness Progression, Thermal Strain Multipliers, Cooling Kinetics, and End-Organ Damage

@@ -12,9 +12,6 @@ related_files:
   - "design/research/extractions/wilderness-incident-cascades-and-evacuation-burden.md"
   - "design/research/extractions/battlefield-trauma-triage-and-functional-persistence.md"
   - "design/research/extractions/acute-panic-and-command-cohesion-breakdown.md"
-vault_sources:
-  - "design/research/sources/verisimilitude/bombieri-2019-brown-bear-attacks"
-  - "design/research/sources/verisimilitude/alirol-2010-snake-bite-south-asia"
 ---
 
 # Dangerous Wildlife Encounters and Acute Envenomation
