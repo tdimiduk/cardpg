@@ -465,21 +465,3 @@ cold-water-rewarming-gentle-handling:
   locator: "Section 4 ([cold-water-immersion-and-hypothermia.md#L78](../extractions/cold-water-immersion-and-hypothermia.md#L78))"
   quote: "Victims in moderate or severe hypothermia must be handled gently because rough movement can precipitate fatal arrhythmias ... rapid peripheral vasodilation from extremity warming in severe hypothermia can trigger hemodynamic instability"
   status: unverified
-
-assault-scope-boundaries:
-  source: design/research/extractions/violent-assault-cues-and-rapid-incapacitation.md
-  locator: "Sections 3 & 5–7 ([violent-assault-cues-and-rapid-incapacitation.md#L50-L108](../extractions/violent-assault-cues-and-rapid-incapacitation.md#L50-L108))"
-  quote: "`5–10 s` to unconsciousness, `62–157 s` to respiratory cessation and death ... quasi-static parietal penetration requires **980–1,334 N** for a `200–297 mm²` impactor, penetration thresholds for thin sharp objects (knives, glass) and rounded handgun bullets remain unknown ... excluding ambush attacks and long-range weapons ... no pepper spray, TASER, or firearms observed"
-  status: unverified
-
-wildlife-scope-boundaries:
-  source: design/research/extractions/dangerous-wildlife-encounters-and-envenomation.md
-  locator: "Frontmatter ([dangerous-wildlife-encounters-and-envenomation.md#L10](../extractions/dangerous-wildlife-encounters-and-envenomation.md#L10))"
-  quote: "n=664 global brown bear attacks ... South Asian viperid and elapid snakebite clinical review ... does not tabulate exact meter-band encounter distances or survival percentages for playing dead vs. fighting back ... covers snakebite rather than arthropod envenomation"
-  status: unverified
-
-heat-scope-boundaries:
-  source: design/research/extractions/exertional-heat-illness-progression.md
-  locator: "Sections 1 & 3 ([exertional-heat-illness-progression.md#L29-L65](../extractions/exertional-heat-illness-progression.md#L29-L65))"
-  quote: "high-risk events `> 800 W` ... EHS: sudden onset in young/active individuals ... CHS: gradual `1–2 d` aggravation (`40–42 °C`) in elderly/chronically ill"
-  status: unverified
