@@ -364,6 +364,70 @@ design_process_and_research:
     - core-concept:tempo
     - core-concept:perception
     - core-concept:verisimilitude
+  - path: research/extractions/wilderness-incident-cascades-and-evacuation-burden.md
+    purpose: Vault-bound empirical extraction of mountain rescue fatality rates,
+      trauma-to-hypothermia cascades, twilight/solo/hazardous-terrain co-occurrence,
+      prehospital survival cutoffs, and single-rescuer casualty drag physiological load.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:hardship
+    - core-concept:injury
+    - core-concept:fatigue
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/extractions/climbing-fatigue-fall-impact-and-belay-failure.md
+    purpose: Vault-bound empirical extraction of climbing forearm flexor ischemic
+      fatigue and endurance decay alongside harness suspension intolerance, vagal
+      syncope latencies, organ/nerve compression, and prolonged suspension lethality.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:fatigue
+    - core-concept:hardship
+    - core-concept:harm
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/extractions/enclosed-fire-smoke-and-thermal-inhalation.md
+    purpose: Vault-bound empirical extraction of enclosed-compartment smoke obscuration,
+      convected-heat and asphyxiant-gas (CO, HCN) FED untenability timelines, and
+      upper-airway thermal edema, chemical tracheobronchitis, and inhalation toxicology.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:exploration
+    - core-concept:hardship
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/extractions/crisis-negotiation-and-standoff-escalation.md
+    purpose: Vault-bound empirical extraction of crisis negotiation expressive vs.
+      instrumental communication shifts, POSAC failure thresholds, and 3-second
+      interpersonal confrontation sequencing and third-party intervention odds ratios.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:social
+    - pillar:combat
+    - core-concept:pacing
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/extractions/small-group-cohesion-and-panic-rout.md
+    purpose: Vault-bound empirical extraction of small-unit mortality attrition,
+      social fragmentation, peer desertion contagion, leadership legitimacy, and
+      controlled emergency flight initiation vs. passive social inhibition.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:social
+    - pillar:combat
+    - pillar:exploration
+    - core-concept:fatigue
+    - core-concept:consequences
+    - core-concept:verisimilitude
   factual_bedrock:
   - path: research/verisimilitude-sources.yaml
     purpose: A list of historical and scientific sources used to ground the game in
@@ -424,5 +488,21 @@ design_process_and_research:
     - core-concept:pacing
     - core-concept:tempo
     - core-concept:fatigue
+    - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/crisis-progression-and-warning-signs.md
+    purpose: Cross-cutting synthesis integrating Phase 1 crisis extractions with existing
+      empirical bedrock into three progression archetypes (eroding, threshold cliffs,
+      first-contact), five cross-domain compounding chains, and observable warning windows.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:exploration
+    - pillar:combat
+    - pillar:social
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:hardship
+    - core-concept:harm
     - core-concept:consequences
     - core-concept:verisimilitude

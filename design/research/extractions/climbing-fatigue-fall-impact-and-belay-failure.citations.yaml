@@ -1,0 +1,215 @@
+feldmann-2020-participants:
+  source: feldmann-2020-climbing-forearm-oxygen-dynamics
+  locator: "Methods > Participants, line 48 ([extracted.md#L48](../sources/verisimilitude/feldmann-2020-climbing-forearm-oxygen-dynamics/extracted.md#L48))"
+  quote: "The participants were all male elite level climbers (n = 11; ±SD age 24 ± 4.0 years; height 172.9 ± 7.1 cm; weight 65.7 ± 2.5 kg; climbing level: redpoint 27 ± 2.5 IRCRA23). ... All participants were in good health, non-smokers and unmedicated."
+  status: unverified
+
+feldmann-2020-loading-protocol:
+  source: feldmann-2020-climbing-forearm-oxygen-dynamics
+  locator: "Methods > Experimental approach to the problem, line 44 ([extracted.md#L44](../sources/verisimilitude/feldmann-2020-climbing-forearm-oxygen-dynamics/extracted.md#L44))"
+  quote: "Therefore, each participant partook in four trials of the finger-hang test under four separate conditions; body weight (BW), body weight +20% (BW +20%), body weight −20% (BW −20%) and body weight −40% (BW −40%). Each trial was separated by at least 20 minutes of rest, similar to finger-hang test protocols in other studies12,15. All participants started with the BW trial and then the following three trials were in randomized order to eliminate a serial effect."
+  status: unverified
+
+feldmann-2020-grip-geometry:
+  source: feldmann-2020-climbing-forearm-oxygen-dynamics
+  locator: "Methods > Finger-hang test, line 56 ([extracted.md#L56](../sources/verisimilitude/feldmann-2020-climbing-forearm-oxygen-dynamics/extracted.md#L56))"
+  quote: "The finger-hang test was conducted on a commercially available hang-board (AIX, CZ). ... The hand position applied by all participants was a half crimp; the thumb was not used. A 23 mm rung depth was used for all the trails, following the procedure of a series of previous publication17,24. For every trial the participants were allowed to apply commercially available climbing chalk (magnesium carbonate)."
+  status: unverified
+
+feldmann-2020-task-failure-and-rigging:
+  source: feldmann-2020-climbing-forearm-oxygen-dynamics
+  locator: "Methods > Finger-hang test, line 56 ([extracted.md#L56](../sources/verisimilitude/feldmann-2020-climbing-forearm-oxygen-dynamics/extracted.md#L56))"
+  quote: "base-line physiological measurements were recorded for 30 seconds. ... The task was considered failed and the timer stopped if either a hand left the hang-board or when a foot returned to the floor. After failure two minutes of data recording followed where the participant again took a natural standing position with arms down and to the side. ... For the +20%BW condition the participants were equipped with a commercially available climbing harness and the appropriate amount of weight was added using a carabiner and a sling around the belay loop. For the −20%BW and −40%BW conditions a single-wheel pulley system was setup directly behind the hang-board. The participant was attached to one end of the pulley via the climbing harness (belay loop) and the appropriate amount of weight was added to the second end."
+  status: unverified
+
+feldmann-2020-nirs-fdp-placement:
+  source: feldmann-2020-climbing-forearm-oxygen-dynamics
+  locator: "Methods > Near-infrared spectroscopy, line 60 ([extracted.md#L60](../sources/verisimilitude/feldmann-2020-climbing-forearm-oxygen-dynamics/extracted.md#L60))"
+  quote: "NIRS sensors were placed on the forearm flexor digitorum profundus (FDP) muscles, which can be palpated on the anterior side of the forearm one-third between the medial epicondyle of the humerus and the styloid process of the ulna ... A commercially available continuous wave NIRS device was used (Moxy Monitor; Fortiori Designs LLC, US) to measure muscle oxygenation. The device uses four wave lengths (680,720,760 and 800 nm) to assess absorbency of oxyhemoglobin (O2Hb) and oxymyoglobin (O2Mb) and deoxyhemoglobin (HHb) and deoxymyoglobin (HMb)"
+  status: unverified
+
+feldmann-2020-smo2min-values:
+  source: feldmann-2020-climbing-forearm-oxygen-dynamics
+  locator: "Results > Table 1, lines 74–77 ([extracted.md#L77](../sources/verisimilitude/feldmann-2020-climbing-forearm-oxygen-dynamics/extracted.md#L77))"
+  quote: "21.6 ± 6.4 | 24.0 ± 7.0 | 23.0 ± 7.3 | 30.4 ± 9.1 |"
+  status: unverified
+
+feldmann-2020-ttmin-values:
+  source: feldmann-2020-climbing-forearm-oxygen-dynamics
+  locator: "Results > Table 1, line 78 ([extracted.md#L78](../sources/verisimilitude/feldmann-2020-climbing-forearm-oxygen-dynamics/extracted.md#L78))"
+  quote: "| TTmin (s) | 66.9 ± 20.8 | 39.7 ± 12.8 | 67.5 ± 33.1 | 112.6 ± 107.8 |"
+  status: unverified
+
+feldmann-2020-ttf-values:
+  source: feldmann-2020-climbing-forearm-oxygen-dynamics
+  locator: "Results > Table 1, line 79 ([extracted.md#L79](../sources/verisimilitude/feldmann-2020-climbing-forearm-oxygen-dynamics/extracted.md#L79))"
+  quote: "| TTF (s) | 77.5 ± 27.8 | 47.7 ± 12.4 | 106.4 ± 24.5 | 311.5 ± 209.0 |"
+  status: unverified
+
+feldmann-2020-high-intensity-agreement:
+  source: feldmann-2020-climbing-forearm-oxygen-dynamics
+  locator: "Results, line 70 ([extracted.md#L70](../sources/verisimilitude/feldmann-2020-climbing-forearm-oxygen-dynamics/extracted.md#L70))"
+  quote: "Evaluating the graphical output of the Bland-Altman analysis for SmO2min (Fig. 2) at high intensity a consistent SmO2min is reached regardless of duration of the finger-hang. An acceptable agreement can be discerned in both BW +20 and BW −20 conditions against the BW condition. Both comparisons show no systemic bias against the line of equality indicating no statistical difference, and well bounded upper and lower limits of agreement to the a priori determined EI. In both cases, however statistical equivalency can not be clearly discerned as CI expand beyond the the a priori set EI."
+  status: unverified
+
+feldmann-2020-ttf-ttmin-divergence:
+  source: feldmann-2020-climbing-forearm-oxygen-dynamics
+  locator: "Results, line 81 ([extracted.md#L81](../sources/verisimilitude/feldmann-2020-climbing-forearm-oxygen-dynamics/extracted.md#L81))"
+  quote: "For the BW −40 condition against the BW condition there was no statistical equivalency and a clear difference, with a systemic bias towards higher SmO2min values for the BW −40 condition (Fig. 2). ... Comparison between BW and BW +20 (Fig. 3) show a good degree of agreement. ... While BW −40% condition to a much greater extent than the BW −20% condition, both are statistically different and not equivalent (Fig. 3)."
+  status: unverified
+
+feldmann-2020-deoxygenation-rate-predictor:
+  source: feldmann-2020-climbing-forearm-oxygen-dynamics
+  locator: "Discussion, line 85 ([extracted.md#L85](../sources/verisimilitude/feldmann-2020-climbing-forearm-oxygen-dynamics/extracted.md#L85))"
+  quote: "The results of this study show that for the three high intensity conditions, isometric muscle contraction results in the same SmO2min value at the point of failure. ... Considering these findings, a value as simple as SmO2min and rate of SmO2 change can be used to potentially predict failure during isometric muscle contraction."
+  status: unverified
+
+feldmann-2020-low-intensity-reperfusion:
+  source: feldmann-2020-climbing-forearm-oxygen-dynamics
+  locator: "Discussion, line 89 ([extracted.md#L89](../sources/verisimilitude/feldmann-2020-climbing-forearm-oxygen-dynamics/extracted.md#L89))"
+  quote: "The first which needs to be further evaluated is a study design limitation, in that performance was controlled externally, but not effectively measured. Considering the experimental population, if the task is set at merely maintaining hand position and not falling, the ability to release tension between the left and right hand could explain the volatility in the NIRS data at low intensity. ... It is almost certain that at low intensities force exerted on the wooden rung was not constant between left and right hand. ... It is highly likely that in comparison to the higher intensity bouts, the low intensity bouts allow for a greater degree or chance of muscle reperfusion."
+  status: unverified
+
+rauch-2023-preload-hypothesis-unproven:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Background, line 27 ([extracted.md#L27](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L27))"
+  quote: "A widespread hypothesis assumes that blood pooling in the lower limbs leads to a reduction in cardiac preload, a consecutive decrease in cardiac output, tissue hypoperfusion and lastly loss of consciousness and cardiac arrest [2, 8, 9]. However, no study has ever proven this hypothesis and recent studies suggest a neurocardiogenic mechanism [10, 11]."
+  status: unverified
+
+rauch-2023-neurocardiogenic-pathophysiology:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Results > Pathophysiology, line 115 ([extracted.md#L115](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L115))"
+  quote: "Experimental studies in healthy participants hanging in a harness system showed venous pooling starting from bigger veins and progressively involving small venous vessels in the lower extremities [11, 38]. However, despite this sequestration of blood in the lower limbs due to the force of gravity and the absence of muscle activity, no relevant effects on systemic hemodynamic parameters were found (i.e., heart rate, blood pressure, stroke volume), besides occasionally a mild tachycardia and hypertension which was attributed to discomfort and sympathetic activation [10, 11, 15, 24, 27, 28, 37]. This persisted until a sudden drop in heart rate, blood pressure and stroke volume, similar to a neurocardiogenic syncope with a vasodilatory and cardio-inhibitory response, which led to a decreased cerebral oxygenation [10, 11, 26–28, 36–38]."
+  status: unverified
+
+rauch-2023-vagal-presyncope-rate:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Table 1 (Rauch et al. [11], 2019), lines 89-90 ([extracted.md#L90](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L90))"
+  quote: "Sudden pre-syncope in 30% Vagal mechanism leads to loss of consciousness (bradycardia and drop in systolic blood pressure) Time to pre-syncope is unpredictable"
+  status: unverified
+
+rauch-2023-syncope-rate-10pct:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Table 1 (Lanfranconi et al. [10], 2017), lines 80-81 ([extracted.md#L81](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L81))"
+  quote: "Syncope in 10% with drop of systolic blood pressure, tachycardia just before syncope and bradycardia during recovery Onset of syncope from aprupt to minutes after first clinical signs Decrease of cerebral oxygenated hemoglobin before syncope"
+  status: unverified
+
+rauch-2023-armpit-sling-tolerance:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Table 1 (Rollnik et al. [29], 2001), lines 58-59 ([extracted.md#L59](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L59))"
+  quote: "Suspension in supine position (one sling around the thorax and one sling around the thighs) caused only moderate heart rate changes, which were significantly lower compared to vertical suspension Vertical suspension with a sling placed under the armpits was tolerated only 2—4 min"
+  status: unverified
+
+rauch-2023-chest-vs-sit-harness-latency:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Table 1 (Stuehlinger et al. [24], 1972), lines 46-47 ([extracted.md#L47](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L47))"
+  quote: "Hanging in a chest harness was aborted after 8 to 22 min due to pallor, cold sweat, nausea and paraesthesia in the upper extremities Hanging in a sit harness was aborted in 3 cases after 22 to 28 min due to clinical symptoms"
+  status: unverified
+
+rauch-2023-full-body-harness-latency:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Table 1 (Hsiao et al. [33], 2012), lines 71-72 ([extracted.md#L72](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L72))"
+  quote: "Suspension tolerance between 5 and 56 min Static harness fit does not correlate with suspension tolerance Improperly conformed / sized harness could increase risk of suspension syndrome Rear attachment with angle > 35° between torso and suspension line has shorter suspension time"
+  status: unverified
+
+rauch-2023-rear-vs-front-attachment:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Table 1 (Beverly et al. [36], 2019), lines 83-84 ([extracted.md#L84](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L84))"
+  quote: "Tolerance of rear attachment hanging is significantly lower than front attachment (shorter duration of hanging, more trial terminations) 25% suffered symptoms which lead to trial termination, one near syncope Bradycardia in three subjects who terminated trial early Weak laboratory signs of muscle damage with dorsal attachment (significant aspartate aminotransferase increase)"
+  status: unverified
+
+rauch-2023-presyncope-interindividual-range:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Results > Pathophysiology, line 119 ([extracted.md#L119](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L119))"
+  quote: "Studies showed an inter-individual variability in time to occurrence of the first symptoms of pre-syncope. This can be as short as a few minutes but can be up to several hours [2, 10, 25, 33]. In addition to the unpredictable pathophysiological development, the symptoms of pre-syncope can also occur suddenly without a prodromal stage [11]. The level of pain might be an important factor contributing to the (time to the) vagal event [11, 26]. Gender does not seem to have any effect, whereas increased body weight seems to decrease time suspension is tolerated [31, 33]. Exercise before suspension could increase the susceptibility and decrease the time until suspension syndrome occurs [11]."
+  status: unverified
+
+rauch-2023-leg-support-doubles-time:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Table 1 (Turner et al. [31], 2008), lines 63-65 ([extracted.md#L65](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L65))"
+  quote: "Harness with leg support doubled suspension time Body weight reduced suspension time with back attachment"
+  status: unverified
+
+rauch-2023-knee-strap-vs-tilt:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Table 1 (Madsen et al. [27], 1998), lines 51-53 ([extracted.md#L53](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L53))"
+  quote: "11% developed symptoms with knee strap, 87% developed symptoms with 50° head up tilt Longer tolerance of suspension with support strap under knees due to preserved venous return"
+  status: unverified
+
+rauch-2023-active-leg-pump:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Discussion > Prevention, line 170 ([extracted.md#L170](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L170))"
+  quote: "Suspension syndrome is a consequence of passive, immobile suspension, not just being suspended on rope. Active movement of the legs maintains and restores venous return to the heart [38]."
+  status: unverified
+
+rauch-2023-renal-filtration-8min:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Table 1 (Stuehlinger et al. [24], 1972), lines 46-47 ([extracted.md#L47](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L47))"
+  quote: "Glomerular filtration and renal plasma flow drops already after only 8 min, with further drop while hanging"
+  status: unverified
+
+rauch-2023-brachial-plexus-10-20min:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Table 1 (Flora et al. [2], 1972), lines 43-44 ([extracted.md#L44](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L44))"
+  quote: "Arm plexus damage in chest harness after 10 to 20 min of free suspension, if no foot loops were used"
+  status: unverified
+
+rauch-2023-lethality-2h-threshold:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Table 1 (Flora et al. [2], 1972), lines 43-44 ([extracted.md#L44](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L44))"
+  quote: "Death occurred regularly after suspension longer than two hours"
+  status: unverified
+
+rauch-2023-rhabdomyolysis-aki-2h:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Discussion > Diagnosis and treatment, line 162 ([extracted.md#L162](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L162))"
+  quote: "Rhabdomyolysis from lower extremity ischaemia should be suspected in cases where there has been more than 2 h of passive suspension [2, 3, 7]. Hyperkalaemia and kidney failure could develop in both the conscious and unconscious patient."
+  status: unverified
+
+rauch-2023-rhabdomyolysis-1h-heatstroke:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Table 1 (Goossens et al. [35], 2014), lines 77-78 ([extracted.md#L78](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L78))"
+  quote: "Combination of heat stroke and suspension syndrome after 1 h of suspension Unconsciousness, rhabdomyolysis, and acute kidney injury"
+  status: unverified
+
+rauch-2023-post-rescue-cardiac-arrest-60min:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Discussion > Definitions and classification, lines 146, 150 ([extracted.md#L146-L150](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L146-L150))"
+  quote: "d) Post-suspension cardiac arrest within 60 min after rescue ... c) Cardiac arrest > 60 min after rescue"
+  status: unverified
+
+rauch-2023-rescue-death-supine-positioning:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Discussion > Diagnosis and treatment, line 156 ([extracted.md#L156](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L156))"
+  quote: "The horizontal supine position to improve cerebral blood flow is recommended. Previous recommendations suggested not laying a patient down abruptly, but there is no evidence to support this [1, 4, 9, 45, 46]."
+  status: unverified
+
+rauch-2023-airway-neck-obstruction:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Results > Pathophysiology, line 117 ([extracted.md#L117](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L117))"
+  quote: "Moreover, in the scenario of an unconscious patient suspended on a rope, airway obstruction caused by hyperflexion or hyperextension of the neck can further contribute to a potentially fatal outcome [42]."
+  status: unverified
+
+rauch-2023-epidemiology-irata:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Results > Epidemiology, line 111 ([extracted.md#L111](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L111))"
+  quote: "Exact data on the epidemiology of suspension syndrome is lacking. Since the use of sit harnesses, the incidence of death from suspension syndrome is very rare. In an industrial setting, there have been no fatalities or syncopal events published; this was confirmed by a negative enquiry to a large trade body in the UK by Seddon in 2002, which found no suspension syndrome within 5.8 million on-rope hours by rope access technicians qualified by IRATA (International Rope Access Trade Association) [4]."
+  status: unverified
+
+rauch-2023-gap-rct-and-late-stage:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Discussion, line 131 ([extracted.md#L131](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L131))"
+  quote: "Notably, comprehensive and credible data are exclusively available from experimental human studies, as randomized controlled interventional studies are absent. These experimental studies predominantly center on the underlying pathogenetic mechanisms during the early stages of suspension syndrome. Ethical considerations constrain the evaluation of prolonged exposure beyond the onset of pre-syncopal symptoms and signs, leaving the outcomes of later stages, including cardiac arrest, shrouded in uncertainty."
+  status: unverified
+
+rauch-2023-gap-no-treatment-trials:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Discussion, line 133 ([extracted.md#L133](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L133))"
+  quote: "Our scoping review did not yield experimental studies on the prevention, diagnosis, and treatment of suspension syndrome."
+  status: unverified
+
+rauch-2023-gap-no-trauma-data:
+  source: rauch-2023-suspension-syndrome-icar-medcom
+  locator: "Discussion > Definitions and classification, line 139 ([extracted.md#L139](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L139))"
+  quote: "Also, all terms with trauma as “suspension trauma” are inappropriate, because often there is no or only minimal trauma."
+  status: unverified

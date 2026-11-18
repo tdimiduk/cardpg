@@ -1,0 +1,347 @@
+costa-2001-sample-size:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 11 ([extracted.txt#L617-L621](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L617-L621))"
+  quote: "Our data consist of 31,854 white, enlisted men in 303 Union Army infantry companies.9 The sample represents roughly 1.3 percent of all whites mustered into the Union Army and 8 percent of all regiments that comprised the Union Army."
+  status: unverified
+
+costa-2001-company-size:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "pp. 2-3 ([extracted.txt#L157-L173](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L157-L173))"
+  quote: "Our data contain a large number of companies (303), ... but because each company consists of roughly 100 men, each is small enough so there can be relatively little Tiebout sorting within the company."
+  status: unverified
+
+costa-2001-outcome-counts-timing:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 15, Table 3 ([extracted.txt#L779-L816](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L779-L816))"
+  quote: "All      Deserted     Arrested     AWOL        Promoted ... Days from muster until                                            190.644      385.175      356.181     301.776 ... Number of observations                                31,850      3289         646          1049        330"
+  status: unverified
+
+costa-2001-baseline-probabilities:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 27, Table 8 ([extracted.txt#L1332-L1333](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L1332-L1333))"
+  quote: "Desertion      Arrest AWOL Promotion ... Using true variable values                              0.094          0.020 0.033 0.011"
+  status: unverified
+
+costa-2001-overall-mortality-reenlist:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 1 ([extracted.txt#L69-L89](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L69-L89))"
+  quote: "more than one out of every five white men participating died, over half of them from disease (Vinovskis 1990). ... over 90 percent of all Union Army soldiers did not (Linderman 1987) and among Union Army soldiers whose three year enlistment terms were up, half of them re-enlisted (McPherson 1997: 81-82)."
+  status: unverified
+
+costa-2001-morale-sample-means:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 15, Table 3 ([extracted.txt#L814-L822](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L814-L822))"
+  quote: "Percent in company dying                              13.712      12.880z      11.595z      13.982      14.601 ... Fraction Union victories in 6 months of event         0.450       0.273z       0.410z       0.393z      0.373z ... The standard deviations of log(total household personal property), birth place fragmentation, occupational fragmentation, the coefficient of variation for age, the percent in the company dying, and log(population) are 2.699, 0.204, 0.181, 3.193, 8.667, and 1.874, respectively."
+  status: unverified
+
+costa-2001-mortality-desertion-hr:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 19, Table 4 ([extracted.txt#L968](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L968))"
+  quote: "Percent in company dying (time-varying)                      1.037z       0.005     1.037z       0.010 1.036z          0.011"
+  status: unverified
+
+costa-2001-mortality-awol-hr:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 21, Table 6 ([extracted.txt#L1060](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L1060))"
+  quote: "Percent in company dying (time-varying)                       1.069z      0.009      1.069z      0.014 1.068z           0.014"
+  status: unverified
+
+costa-2001-mortality-arrest-hr:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 20, Table 5 ([extracted.txt#L1014](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L1014))"
+  quote: "Percent in company dying (time-varying)                    0.991       0.014 0.991           0.019 0.990           0.019"
+  status: unverified
+
+costa-2001-mortality-counterfactual:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 27, Table 8 ([extracted.txt#L1332-L1342](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L1332-L1342))"
+  quote: "Desertion      Arrest AWOL Promotion ... Using true variable values                              0.094          0.020 0.033 0.011 ... If company death rate=0                                0.084          0.020      0.027       0.010"
+  status: unverified
+
+costa-2001-victories-desertion-hr:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 19, Table 4 ([extracted.txt#L969](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L969))"
+  quote: "Fraction Union victories (time-varying)                                                                0.610z          0.075"
+  status: unverified
+
+costa-2001-victories-arrest-hr:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 20, Table 5 ([extracted.txt#L1015](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L1015))"
+  quote: "Fraction Union victories (time-varying)                                                            0.599y          0.128"
+  status: unverified
+
+costa-2001-victories-awol-hr:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 21, Table 6 ([extracted.txt#L1061](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L1061))"
+  quote: "Fraction Union victories (time-varying)                                                                0.605            0.105"
+  status: unverified
+
+costa-2001-victories-promotion-hr:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 22, Table 7 ([extracted.txt#L1107](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L1107))"
+  quote: "Fraction Union victories (time-varying)                                                            2.799z     0.740     2.795z      0.705"
+  status: unverified
+
+costa-2001-victories-counterfactual:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 27, Table 8 ([extracted.txt#L1343-L1344](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L1343-L1344))"
+  quote: "If fraction Union victories=1                          0.067          0.015      0.034       0.021 ... If both                                                0.060          0.022      0.028       0.020"
+  status: unverified
+
+costa-2001-peer-desertion-contagion:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 24 ([extracted.txt#L1192-L1204](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L1192-L1204))"
+  quote: "because of the non-linearity of our estimation equation, the endogeneous interaction can be estimated off of the functional form (Manksi 1993, 2000; Brock and Durlauf 2001). ... included a time-varying measure of the fraction in the company deserting in our desertion specification as a robustness check. We found that this measure significantly increased desertion rates, but that the company death rate became an insignificant predictor of desertion and that the significance of the coefficient on the proportion of Union victories fell from 1 to 10 percent. All other coefficients were unaffected."
+  status: unverified
+
+costa-2001-unit-dissolution-policy:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 10 ([extracted.txt#L548-L556](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L548-L556))"
+  quote: "Because of the strong loyalties men felt toward their companies, a company was not replenished with new men when disease, military casualties, and expirations of enlistment terms whittled down a company’s numbers. If a company’s numbers were sufficiently reduced, the company disappeared and the men who continued to fight would transfer to another company."
+  status: unverified
+
+costa-2001-dominant-predictors:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "pp. 27-28 ([extracted.txt#L1368-L1388](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L1368-L1388))"
+  quote: "In the case of desertion the single most important variables were age and occupational diversity within the company. ... On the whole company socioeconomic and demographic characteristics were the most important predictors of desertion, arrest, AWOL, and promotion to officer. Morale was relatively more important than ideology for promotion to officer and ideology was relatively more important than morale for desertion, arrest, and AWOL."
+  status: unverified
+
+costa-2001-heterogeneity-sample-means:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 15, Table 3 ([extracted.txt#L799-L822](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L799-L822))"
+  quote: "Birth place fragmentation 0.564 0.614z 0.648z 0.591z 0.634z ... Occupational fragmentation 0.549 0.620z 0.613z 0.566z 0.459z ... Coefficient of variation for age ... 100 28.373 28.394 27.492z 28.596y 27.822z ... The standard deviations of log(total household personal property), birth place fragmentation, occupational fragmentation, the coefficient of variation for age, the percent in the company dying, and log(population) are 2.699, 0.204, 0.181, 3.193, 8.667, and 1.874, respectively."
+  status: unverified
+
+costa-2001-desertion-heterogeneity-hr:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 19, Table 4 ([extracted.txt#L955-L958](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L955-L958))"
+  quote: "Birth place fragmentation 1.395z 0.163 1.395 0.492 1.405 0.496 ... Occupational fragmentation 3.414z 0.557 3.414y 1.681 3.428y 1.682 ... Coefficient of variation for age ... 100 1.031z 0.007 1.031 ... 0.017 1.032 ... 0.017 ... Log(population) city enlistment 1.059z 0.011 1.059y 0.028 1.058y 0.028"
+  status: unverified
+
+costa-2001-birthplace-omission-note:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 23 ([extracted.txt#L1143-L1147](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L1143-L1147))"
+  quote: "Although birth place fragmentation was not a statistically significant predictor of desertion when we clustered on companies, it became a statistically significant predictor when we dropped occupational fragmentation from the regression."
+  status: unverified
+
+costa-2001-arrest-heterogeneity-hr:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 20, Table 5 ([extracted.txt#L1001-L1003](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L1001-L1003))"
+  quote: "Birth place fragmentation 2.961z 0.836 2.961z 1.218 3.001z 1.230 ... Occupational fragmentation 2.890z 1.044 2.890y 1.420 2.983y 1.451 ... Coefficient of variation for age ... 100 0.994 0.015 0.994 0.025 0.993 0.025"
+  status: unverified
+
+costa-2001-awol-heterogeneity-hr:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 21, Table 6 ([extracted.txt#L1047-L1049](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L1047-L1049))"
+  quote: "Birth place fragmentation 2.580z 0.535 2.580y 1.001 2.593z 1.007 ... Occupational fragmentation 0.753 0.193 0.753 0.374 0.759 0.376 ... Coefficient of variation for age ... 100 1.014 0.011 1.014 0.022 1.014 0.022"
+  status: unverified
+
+costa-2001-homogeneity-counterfactuals:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 27, Table 8 ([extracted.txt#L1335-L1340](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L1335-L1340))"
+  quote: "If birthplace fragmentation=0                         0.078          0.010      0.019       0.010 ... If occupational fragmentation=0                       0.047          0.010      0.039       0.019 ... If coefficient of variation for age=0                 0.042          0.023      0.023       0.025 ... If all of above                                       0.016          0.006      0.016       0.043 ... If population in city of enlistment=2500              0.088          0.020      0.032       0.011 ... If all of above                                       0.015          0.006      0.015       0.042"
+  status: unverified
+
+costa-2001-leadership-familiarity-resignation:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "pp. 10-11 ([extracted.txt#L574-L593](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L574-L593))"
+  quote: "When officers were men soldiers had known all their lives, the men had ... trouble thinking of officers as their superiors and were slow to or refused to follow orders. The officers who commanded respect were those concerned for the welfare of their men and those who demonstrated personal courage and a willingness to do themselves what they asked of their men. Those who commanded contempt resigned their commissions, driven out by the ill-will of their men."
+  status: unverified
+
+costa-2001-officer-casualty-risk:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 3 ([extracted.txt#L201](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L201))"
+  quote: "faced a higher risk of death on the battlefield if promoted because officers led the charges."
+  status: unverified
+
+costa-2001-weibull-desertion:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 19, Table 4 ([extracted.txt#L970](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L970))"
+  quote: "Duration dependence parameter                                0.643        0.010      0.643       0.026 0.682           0.027"
+  status: unverified
+
+costa-2001-weibull-arrest:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 20, Table 5 ([extracted.txt#L1016](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L1016))"
+  quote: "Duration dependence parameter                              1.226       0.041     1.226       0.051 1.325           0.072"
+  status: unverified
+
+costa-2001-weibull-awol:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 21, Table 6 ([extracted.txt#L1062](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L1062))"
+  quote: "Duration dependence parameter                                 1.206       0.032      1.206       0.043 1.298            0.050"
+  status: unverified
+
+costa-2001-weibull-promotion:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 22, Table 7 ([extracted.txt#L1108](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L1108))"
+  quote: "Duration dependence parameter                          0.657       0.033     0.657       0.062     0.575      0.055     0.569       0.053"
+  status: unverified
+
+costa-2001-capture-probability:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 1 ([extracted.txt#L79-L83](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L79-L83))"
+  quote: "Had he deserted, he would have faced only a 40 percent chance of being caught and a negligible risk of death if arrested (Linderman 1987: 174, 176)."
+  status: unverified
+
+costa-2001-executions-deterrence:
+  source: costa-2001-cowards-and-heroes-group-loyalty
+  locator: "p. 11 ([extracted.txt#L595-L611](../sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty/extracted.txt#L595-L611))"
+  quote: "The Army’s coercive powers were limited. As the war progressed, the Army designated units of provost guards to drive stragglers (men who milled at the rear) into line. However, because they were reluctant to shoot soldiers wearing the same uniform, they were not always effective. Similarly, executions for such serious penalties as desertion were relatively rare. Out of roughly 200,000 deserters, 80,000 were caught and returned to the army and 147 were executed for desertion (Linderman 1987: 174, 176). Executions were loathsome both to soldiers and to civilians. Instead the penalties for desertion, and also AWOL, generally ranged from fines and loss of pay to imprisonment (including with hard labor) to performance of the more onerous duties in the company to the social sanctions of men’s home communities."
+  status: unverified
+
+kinateder-2016-sample-design:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Materials and Methods — Participants and Design ([extracted.md#L25](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L25))"
+  quote: "One hundred fifty participants [74 female, M(age) = 21.45 years, SD = 4.3] completed the experiment. Another three volunteers were excluded due to technical or procedural errors. ... Participants were randomly assigned to one of six experimental groups (25 per group), while attempting to balance for gender (Table 1). Half of the participants (40 female) were tested in the real environment and the other half (34 female) in the virtual environment, with no difference in mean age, *F*(2,144) = 0.70, *p* = 0.50. A third of the participants each were in the Active bystander, Passive bystander, and control conditions. This yielded a 2 (environment) × 3 (bystander condition) between-subjects design."
+  status: unverified
+
+kinateder-2016-task-timing:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Materials and Methods — Procedure ([extracted.md#L58](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L58))"
+  quote: "Images from this pool were randomly presented in pairs for 2 s each. Participants received three blocks of 40 trials each. ... There was a 30 s break between each block.Ten minutes into the bogus task (shortly after the beginning of the third block), the fire alarm sounded. In the Active bystander condition, the confederate (real or virtual) looked at the fire alarm and then turned, walked to the door, and exited. The confederate needed about 10 s to exit. In the Passive bystander condition, the confederate briefly looked at the alarm but continued performing the bogus task. ... If participants asked the confederates in the passive condition about what to do during the fire alarm, they were instructed to shrug and then return to the task (just as the virtual bystander did). The experiment ended after the participant either walked to the exit door or completed the third block of trials."
+  status: unverified
+
+kinateder-2016-latane-benchmark:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Introduction ([extracted.md#L7](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L7))"
+  quote: "As early as the 1960s, Latané and Darley (*smoke-filled room* study, participants waited in a room that gradually filled with smoke. A participant either waited alone, with two other naive participants, or with two confederates who ignored the smoke and stayed in the room. Seventy-five percent of the solitary participants reported the smoke, whereas only 38% of the participants who were with other participants and only 10% of the participants who were with confederates did so."
+  status: unverified
+
+kinateder-2016-evac-overall-conditions:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Results ([extracted.md#L64](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L64))"
+  quote: "Nearly, half of the 150 participants (73) walked to the exit, after the alarm sounded. Overall, more participants evacuated in the active bystander condition (38) and fewer in the passive bystander condition (9) compared to the control condition (26), confirming the social influence effect."
+  status: unverified
+
+kinateder-2016-evac-environment:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Results ([extracted.md#L64](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L64))"
+  quote: "This pattern was similar in the two environments (Figure 2), although fewer participants evacuated in the virtual environment (30) than in the real environment (43), overall."
+  status: unverified
+
+kinateder-2016-evac-environment-pct:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Discussion ([extracted.md#L142](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L142))"
+  quote: "The fact that 40% of VR participants did so (compared to 57% in the real room) suggests that the scenario achieved some degree of presence"
+  status: unverified
+
+kinateder-2016-logreg-fit:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Results ([extracted.md#L68](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L68))"
+  quote: "The saturated model was required to explain the data adequately. For example, without the interaction term (bystander condition × environment) the model would be rejected, *p* = 0.017. Since previous studies had found effect of gender on evacuation behavior [e.g., Kinateder et al. ( )], adding gender as a predictor, however, did not significantly improve the model, *p* = 0.19."
+  status: unverified
+
+kinateder-2016-logreg-intercept-r2:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Results — Table 2 ([extracted.md#L74-L87](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L74-L87))"
+  quote: "| Intercept | 0.75 | 2.12 | 0.47 | −0.06 | 1.65 | 0.08 | ... *R 2 = 0.76 (Hosmer–Lemeshow), 0.29 (Cox–Snell), 0.38 (Nagelkerke)*."
+  status: unverified
+
+kinateder-2016-logreg-active-vs-control:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Results — Table 2 ([extracted.md#L72-L76](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L72-L76))"
+  quote: "b | Exp(b) = odds leaving | 1/exp(b) = odds staying | Lower 95% CI | Upper 95% CI | p | | ... | Active | 1.69 | 5.41 | 0.18 | 0.16 | 3.66 | <0.05 |"
+  status: unverified
+
+kinateder-2016-logreg-passive-vs-control:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Results — Table 2 ([extracted.md#L77](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L77))"
+  quote: "| Passive | −2.75 | 0.06 | 15.58 | −4.39 | −1.39 | <0.001 |"
+  status: unverified
+
+kinateder-2016-logreg-active-vs-passive:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Results ([extracted.md#L89](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L89))"
+  quote: "The odds ratio (OR) of leaving was (active/control)/(passive/control) = 5.41/0.06 = 90.16; that is, all else equal, the odds of evacuating in the active condition were ninety times those of evacuating in the passive condition."
+  status: unverified
+
+kinateder-2016-logreg-environment:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Results — Table 2 ([extracted.md#L78](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L78))"
+  quote: "| Virtual environment | −1.33 | 0.26 | 3.78 | −2.55 | −0.19 | <0.05 |"
+  status: unverified
+
+kinateder-2016-logreg-interactions:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Results — Table 2 ([extracted.md#L80-L89](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L80-L89))"
+  quote: "| Active – VE | −0.71 | 0.49 | 2.03 | −2.94 | 1.23 | 0.49 | | Passive – VE | 2.17 | 8.75 | 0.11 | 0.30 | 4.19 | <0.05 | ... Relative to the control condition, participants in the active condition responded similarly in the two environments [odds (leaving) = 0.49], whereas participants in the passive condition were more likely to evacuate in the virtual environment than the real environment [odds (leaving) = 8.75]. This indicates that the positive social influence was preserved but the negative social influence was significantly reduced in the virtual environment."
+  status: unverified
+
+kinateder-2016-kinematics-nonparam:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Results ([extracted.md#L91](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L91))"
+  quote: "To further compare evacuation behavior in the real and virtual worlds, we analyzed the following variables for the 73 participants who evacuated: pre-movement time (between the fire alarm and the initiation of movement), movement time (between initiation of movement and arrival at the exit), mean walking speed and distance walked (during movement time, Table 3). The criterion for movement initiation was a head displacement >0.5 m after the alarm was triggered. Shapiro–Wilk tests revealed that none of these four dependent variables were normally distributed (all *p* < 0.001) and, with the exception of distance, Bartlett tests of homoscedasticity indicated that variance across the bystander conditions was not homogeneous (all *p* < 0.01). Consequently, Kruskal–Wallis rank sum tests were used to analyze effects of bystander condition and environment on the four variables. There were no effects of bystander condition or environment on pre-movement time, χ2(2) = 2.85, *p* = 0.24, movement time, χ2(2) = 5.28, *p* = 0.07, average walking speed, χ2(2) = 2.56, *p* = 0.27, and distance walked, χ2(2) = 0.20, *p* = 0.90."
+  status: unverified
+
+kinateder-2016-premovement-cells:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Results — Table 3 ([extracted.md#L29-L99](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L29-L99))"
+  quote: "| Control condition | Active bystander | Passive bystander | ... | Real | Virtual | Real | Virtual | Real | Virtual | ... | M | SD | M | SD | M | SD | M | SD | M | SD | M | SD | | | Pre-movement time | 26.10 | 19.30 | 15.73 | 10.20 | 20.59 | 5.88 | 30.81 | 44.64 | 22.80 | 15.75 | 16.47 | 11.01 |"
+  status: unverified
+
+kinateder-2016-movement-time-cells:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Results — Table 3 ([extracted.md#L100](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L100))"
+  quote: "| Movement time | 5.33 | 1.99 | 10.77 | 10.15 | 5.37 | 1.80 | 12.37 | 18.47 | 8.14 | 0.97 | 6.73 | 1.88 |"
+  status: unverified
+
+kinateder-2016-distance-cells:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Results — Table 3 ([extracted.md#L102](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L102))"
+  quote: "| Distance | 6.96 | 1.22 | 6.91 | 1.74 | 6.31 | 0.73 | 7.75 | 2.61 | 8.32 | 1.79 | 6.30 | 0.63 |"
+  status: unverified
+
+kinateder-2016-walking-speed-cells:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Results — Table 3 ([extracted.md#L101](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L101))"
+  quote: "| Walking speed | 0.32 | 0.20 | 0.47 | 0.51 | 0.42 | 0.09 | 0.31 | 0.15 | 0.33 | 0.23 | 0.34 | 0.19 |"
+  status: unverified
+
+kinateder-2016-spatial-layout:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Materials and Methods — Apparatus and Displays ([extracted.md#L40](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L40))"
+  quote: "Testing was conducted in the Virtual Environment Navigation Lab (VENLab), a 14 m × 16 m room. ... a table with a laptop (Dell, Round Rock, TX, USA) and a flat-panel monitor were positioned about 3 m from the entrance door, near the center of the room. The participant stood 1 m in front of the table, facing the screen; in the bystander conditions, a male or female confederate stood next to the participant, between the participant and the door, also facing the screen."
+  status: unverified
+
+kinateder-2016-perceived-risk:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Results ([extracted.md#L106](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L106))"
+  quote: "In the post-experiment questionnaire, participants reported higher perceived risk during the fire alarm in the real environment compared to the virtual environment, *F*(1,144) = 6.60, *p* < 0.05. There was no effect of bystander condition, *F*(2,144) = 2.56, *p* = 0.08, and no interaction, *F*(2,144) = 0.65, *p* = 0.52 (Figure 3), on perceived risk. Adding perceived risk to the logistic regression model did not significantly improve the predicted evacuation decision, *p* = 0.22."
+  status: unverified
+
+kinateder-2016-recognition-realism-attribution:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Results ([extracted.md#L106](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L106))"
+  quote: "In addition, 90% of the participants (88% in the real environment and 92% in the virtual environment) rated the simulated fire alarm as either “realistic” or “very realistic” and 87% recognized the simulated alarm as a fire alarm (91% in the real environment and 84% in the virtual environment). However, only 20% in the real environment but 68% in the virtual environment reported that they thought the simulated fire alarm was part of the experiment."
+  status: unverified
+
+kinateder-2016-hmd-retention:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Discussion ([extracted.md#L142](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L142))"
+  quote: "If they experienced a virtual alarm as real, the appropriate response was to rip off the HMD and leave the building, and, in fact, none of the participants did so."
+  status: unverified
+
+kinateder-2016-ipq-presence:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Results — Table 4 ([extracted.md#L110-L120](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L110-L120))"
+  quote: "Experienced realism was reported to be significantly higher in the active bystander condition than in the control condition, *p* < 0.05 (Table 4), consonant with the positive influence of the active virtual bystander. ... | Control group | Passive bystander | Active bystander | F | p | ... IPQ G1a | 4.20 | 1.41 | 3.96 | 1.77 | 4.68 | 0.85 | 1.72 | 0.19 | IPQ spatial presencea | 3.92 | 1.03 | 4.12 | 1.01 | 4.53 | 1.05 | 2.26 | 0.11 | IPQ involvementa | 3.15 | 1.30 | 3.12 | 1.09 | 3.58 | 1.00 | 1.28 | 0.28 | IPQ experienced realisma | 2.28 | 1.01 | 2.71 | 1.00 | 2.96 | 0.86 | 3.23 | <0.05 |"
+  status: unverified
+
+kinateder-2016-limits-confederate-gender:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Discussion ([extracted.md#L140](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L140))"
+  quote: "However, we observed no difference between the influence of the male and female bystander or between the responses of male and female participants. These results suggest that men and women exert a comparable social influence on the evacuation decisions of others, at least in dyadic interactions. Some caution is advisable in drawing implications from this null result. Because we used only one male and one female bystander in both the real and virtual environments, it is possible that any effects of gender were confounded with effects of other bystander characteristics."
+  status: unverified
+
+kinateder-2016-limits-vr-differences:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Materials and Methods — Differences between Real and Virtual Environments ([extracted.md#L50](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L50))"
+  quote: "First and foremost, participants were obviously aware that they were in VR. Second, for the bogus task, the pixel resolution of the HMD (640 × 800) was lower than that of the flat-panel monitor used to present the bogus stimuli (1920 × 1080). To insure that the stimuli were visible in the HMD, the size of the virtual monitor was increased to 150% of the size of the physical monitor. Third, in the real environment, the alarm sound was produced by a wall-mounted fire alarm, whereas in the virtual environment, the alarm sound was presented to participants over stereo headphones. Fourth, although the virtual humans closely resembled the real confederates, they were still clearly computer-generated figures and did not react to the participant’s behavior. ... Finally, in the real environment the participant could see their own body, whereas in the virtual environment they could not."
+  status: unverified
+
+kinateder-2016-limits-smoke-coverstory:
+  source: kinateder-2016-social-influence-evacuation
+  locator: "Discussion ([extracted.md#L144](../sources/verisimilitude/kinateder-2016-social-influence-evacuation/extracted.md#L144))"
+  quote: "Some limitations of the present study need to be considered. First, although the virtual environment matched the physical room as closely as possible, they were not identical (see Materials and Methods), and this may partially account for the reduced evacuation response in VR. Second, the present scenario did not include fire or smoke, and consequently further validation studies are necessary for behavior in virtual smoke or fire. Third, participants in the VR condition were instructed that the virtual human was a recording of the previous participant and that their own behavior would be played back to the following participant. It is possible that this drove participants to attend more closely to their own behavior than to the bystander in the virtual environment."
+  status: unverified

@@ -1,0 +1,287 @@
+taylor-2002-dataset-sample:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Method: Transcription Data & Classification of Outcome, pp. 7–8 ([extracted.txt#L326-L359](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L326-L359))"
+  quote: "The data were a convenience sample of chronological transcripts from nine actual hostage crises. The accounts were produced from audiotape recordings of negotiations collected from the archives of various U.S. police departments ... Five negotiations were classed as unsuccessful (Cases A through E) while the remaining four negotiations were classed as successful (Cases F through I)."
+  status: unverified
+
+taylor-2002-episode-unit-composition:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Method: Rhetorical Structure Analysis, p. 10 ([extracted.txt#L481-L483](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L481-L483))"
+  quote: "The rhetorical structure analysis identified 189 episodes across the 9 transcripts (M = 24.0, SD = 12.7, Range = 8–41), with a mean frequency of 103.0 thought units in each episode (SD = 47.8, Range = 14–233)."
+  status: unverified
+
+taylor-2002-outcome-composition-diff:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Method: Classification of Outcome, p. 8 ([extracted.txt#L359-L363](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L359-L363))"
+  quote: "Successful and unsuccessful negotiations differed in composition, with successful negotiations involving more episodes (M = 24.3) compared to unsuccessful negotiations (M = 18.4), but less thought units per episode (M = 96.9, SD = 37.2, Range 14– 208) in comparison to unsuccessful incidents (M = 109.4, SD = 56.3, Range = 14–233)."
+  status: unverified
+
+taylor-2002-coding-taxonomy:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Method: Coding of Communication Behaviors, p. 11 ([extracted.txt#L541-L546](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L541-L546))"
+  quote: "these distinctions were combined to form four coding categories, namely, Distributive–Instrumental, Integrative– Instrumental, Distributive– Expressive and Integrative–Expressive. A fifth Functional category was also used during coding to capture those aspects of dialogue that contain no objective psychological information and act as the simple building blocks of interaction."
+  status: unverified
+
+taylor-2002-coding-examples-dist-inst:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Table 2, p. 12 ([extracted.txt#L574-L576](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L574-L576))"
+  quote: "“Bring me a couple packs of cigarettes”. ... “If she comes here, I’ll open fire”. ... “They’re ain’t nobody going to see me responsible for nothing”."
+  status: unverified
+
+taylor-2002-coding-examples-int-inst:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Table 2, p. 12 ([extracted.txt#L577-L579](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L577-L579))"
+  quote: "“All right, I’ll attempt to get you the cigarettes”. ... “I guarantee that nobody will hurt you”. ... “Do you people need medical attention?”"
+  status: unverified
+
+taylor-2002-coding-examples-dist-exp:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Table 2, p. 12 ([extracted.txt#L580-L583](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L580-L583))"
+  quote: "“You sound a little bit immature to me”. ... “I’m not going to have a pissing contest with you”. ... “I’ve gone through this all my life, I’ve lost and lost and lost, and I’m tired of losing”."
+  status: unverified
+
+taylor-2002-coding-examples-int-exp:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Table 2, p. 12 ([extracted.txt#L584-L586](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L584-L586))"
+  quote: "“Well, everybody has problems with girls”. ... “Nobody has to convince me if good or bad about Johnny”. ... “We’re all saying what a great guy you are”."
+  status: unverified
+
+taylor-2002-interrater-kappa:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Method: Coding of Communication Behaviors, pp. 11–12 ([extracted.txt#L554-L565](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L554-L565))"
+  quote: "Reliability of the transcript coding was assessed by having two judges, experienced in content analysis but blind to the research hypotheses, independently code each thought unit in Case B. Agreement with the ... author’s coding, measured using Cohen’s Kappa (Cohen, 1960), was .69 (Range .59 to .74) with 81% agreement for the first judge and .77 (Range .63 to .82) with 86% for the second judge. Inter-judge coding achieved a reliability of .66 (Range .49 to .73) with 80% agreement."
+  status: unverified
+
+taylor-2002-trichotomous-scoring:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Method: Coding of Communication Behaviors, p. 12 ([extracted.txt#L597-L605](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L597-L605))"
+  quote: "For each episode of interaction, the remaining four behavioral variables were scored according to the number of times they occurred in the thought units of the episodes’ dialogue. Scoring categories were absent (1), occurring at least seven times but less than fourteen times (2), and occurring fourteen or more times (3), with the scoring of variables Integrative–Expressive and Integrative–Instrumental reversed to produce a common range in which positive occurrences reflected a higher level of competitiveness. These scoring divisions were not arbitrary, but represent the rounding of one half a standard deviation above and below the grand mean of occurrences for all four variables."
+  status: unverified
+
+taylor-2002-posac-profiles-correp:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Results, p. 19 ([extracted.txt#L955-L958](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L955-L958))"
+  quote: "The 189 interaction episodes were represented by 60 distinct profiles (out of a possible 3 x 3 x 3 x 3 = 81). A two-dimensional solution represented these profiles with a coefficient of correct representation (CORREP) of .832, indicating that approximately 92% of profiles are placed in the correct regions of the configuration."
+  status: unverified
+
+taylor-2002-posac-axes-definition:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Method: Analysis of Communication Behavior, p. 16 ([extracted.txt#L780-L784](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L780-L784))"
+  quote: "Profiles differing in the degree of competitiveness are ordered according to their sum of structs as points along the Joint axis from bottom-left (i.e., 1111) to top-right (i.e., 3333). Profiles that involve the same degree of competitiveness but differ in the type of behavior (non-comparable) are represented as points spread along the Lateral axis that spans from top-left to bottom-right."
+  status: unverified
+
+taylor-2002-posac-axis-roles:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Results: Behavioral Structure of the Competitive Scale, p. 21 ([extracted.txt#L1061-L1077](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1061-L1077))"
+  quote: "As shown in Figure 5a, the struct measuring Distributive–Instrumental behavior partitioned the solution space along the Joint direction, with increasing severity towards the top-right corner of the plot. ... In contrast, the struct measuring Integrative–Instrumental behavior (Figure 5b) plays a polar role in dividing the POSAC space, inducing roughly parallel regions along the X-axis that concord with the prediction that movement up the scale is associated with less occurrence of the behavior. These regions are orthogonal to the regions formed by scores on the third Distributive–Expressive struct (Figure 5c), which partition the spatial configuration into regions aligned with the vertical Y-axis. ... Finally, the struct measuring Integrative–Expressive behavior (Figure 5d) adopted a secondary role in structuring the solution space by forming inverted L-shaped divisions that were ordered in accordance with the common range."
+  status: unverified
+
+taylor-2002-loading-int-inst:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Figure 5b, p. 22 ([extracted.txt#L1202](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1202))"
+  quote: "Note: X partitioning loading coefficient = 1.00"
+  status: unverified
+
+taylor-2002-loading-dist-exp:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Figure 5c, p. 23 ([extracted.txt#L1261](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1261))"
+  quote: "Note: Y partitioning loading coefficient = .99"
+  status: unverified
+
+taylor-2002-loading-dist-inst:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Figure 5a, p. 22 ([extracted.txt#L1145](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1145))"
+  quote: "Note: J partitioning loading coefficient = .78"
+  status: unverified
+
+taylor-2002-loading-int-exp:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Figure 5d, p. 23 ([extracted.txt#L1317](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1317))"
+  quote: "Note: Q partitioning loading coefficient = .86"
+  status: unverified
+
+taylor-2002-joint-score-threshold:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Results: Discriminating Successful and Unsuccessful Negotiations, p. 24 ([extracted.txt#L1355-L1357](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1355-L1357))"
+  quote: "The sum of these two base coordinates produces a Joint score (which ranges from 0 to 200), according to which a final episode of interaction scoring over 98.31 is associated with an unsuccessful negotiation."
+  status: unverified
+
+taylor-2002-struct-sum-threshold:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Results: Discriminating Successful and Unsuccessful Negotiations, p. 24 ([extracted.txt#L1362-L1367](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1362-L1367))"
+  quote: "In the current project, a final episode whose sum of scores across the structs is equal to or greater than 8 (12 is the highest score according to the present classification) will end in failure, regardless of the position of these scores in the profile. In other words, the prognosis of outcome relates directly to the degree of competitiveness in interaction and is not particularly influenced by the kind of behavior that occurs."
+  status: unverified
+
+taylor-2002-solid-line-error-rate:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Results: Discriminating Successful and Unsuccessful Negotiations, p. 24 ([extracted.txt#L1339-L1345](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1339-L1345))"
+  quote: "The differentiation between the two groups is so distinct that the region that encapsulated the concluding episodes of unsuccessful incidents contained only 13 incorrect predictions (6.9% of total episodes), isolated episodes from negotiations that ended successfully. Thus, an episode involving behavior whose profile is located to the right of the discriminating level would be prognosed as almost certainly ending unsuccessfully, even when subsequent interactions fall below this critical threshold."
+  status: unverified
+
+taylor-2002-broken-line-percentages:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Results: Discriminating Successful and Unsuccessful Negotiations, p. 26 ([extracted.txt#L1440-L1444](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1440-L1444))"
+  quote: "For instance, the broken line overlaid in Figure 6 produces a region containing 54 (59%) of the interactions relating to unsuccessful negotiations while only incorrectly partitioning 23 (24%) of the ... interactions. This leaves only 41% of unsuccess ful episodes, but over 76% of successful episodes in the broad lower region."
+  status: unverified
+
+taylor-2002-threshold-odds-ratios:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Results: Discriminating Successful and Unsuccessful Negotiations, p. 26 ([extracted.txt#L1447-L1452](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1447-L1452))"
+  quote: "For example, episodes falling above the solid line are 2.62 times more likely to be associated with unsuccessful rather than successful negotiations. In contrast, episodes falling between the solid line and the broken line are 2.00 times more likely to be unsuccessful, while episodes falling below the broken line are 1.95 times more likely to end in success."
+  status: unverified
+
+taylor-2002-longitudinal-unsuccessful-summary:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Results: Longitudinal Trend along the Distributive Partial-Order, p. 27 ([extracted.txt#L1528-L1538](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1528-L1538))"
+  quote: "An inspection of the top half of Table 3 revealed that 4 of the 5 unsuccessful negotiations were most effectively modeled by the predicted final trend of increasing competitive behavior. Three cases (Case A, Case C, and Case D) were adequately modeled by a duetone trend, which initially showed good progress but became increasingly distributive during later stages of interactions. The predicted upward movement is also evident in Case E, which is adequately modeled by a tritone curve where the final interval involved rapidly increasing competitive behavior. An exception was the developing sequence of interactions in Case B, which yielded a tritone curve whose final interval was a shallow slope ... thereby contradicting the hypothesized direction of increasing competitiveness."
+  status: unverified
+
+taylor-2002-longitudinal-successful-summary:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Results: Longitudinal Trend along the Distributive Partial-Order, p. 28 ([extracted.txt#L1544-L1550](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1544-L1550))"
+  quote: "The lower half of Table 3 shows that all but one of the successful incidents were best modeled by an overall decrease in competitiveness (Joint score). Specifically, the analysis indicated that a duetone curve provided a good approximation of development in Case F and Case G, while Case H required a more comple x tritone model that concluded with decreasing competition. In contrast, Case I did not fit the hypothesized pattern of development and was characterized by increasing competitive behavior during the final episodes of interaction."
+  status: unverified
+
+taylor-2002-longitudinal-mean-r2:
+  source: taylor-2002-posac-crisis-negotiation-outcome
+  locator: "Results: Longitudinal Trend along the Distributive Partial-Order, p. 28 ([extracted.txt#L1553-L1556](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1553-L1556))"
+  quote: "The regression models accounted for approxi mately 25% of change in Joint score for unsuccessful incidents (Mean R2 = .25) and at least 18% of development in successful negotiations (Mean R2 = .18)."
+  status: unverified
+
+ejbye-ernst-2023-cctv-sample:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Materials and Methods: Collecting the video footage, p. 82 ([extracted.txt#L313-L318](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L313-L318))"
+  quote: "Out of the original sample of 165 situations, 25 did not depict a conflict, 36 lacked sufficiently high resolution, and 72 had parts of the conflict missing (the categories are not mutually exclusive). ... This results in a final sample of 52 situations. The final analysis, thus, utilizes 31% of the collected videos."
+  status: unverified
+
+ejbye-ernst-2023-panel-sample:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Materials and Methods: Descriptive statistics, p. 85 ([extracted.txt#L447-L454](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L447-L454))"
+  quote: "Across the 52 situations investigated, there are 1274 observations of 122 antagonists. This means that there are on average are 10.4 observations per antagonist. ... Figure 1 shows that the lowest number of observations for an antagonist is 2 (the model requires variation on the outcome variable and thus necessitates at least two observations) and the highest number of observations for an antagonist is 65. The most frequent number of observations per antagonist is 2. There are 13 antagonists with two observations in the sample."
+  status: unverified
+
+ejbye-ernst-2023-segment-structure:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Materials and Methods: Data structure, p. 83 ([extracted.txt#L365-L373](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L365-L373))"
+  quote: "In order to analyse the interpersonal conflicts, each situation is divided into a number of 3-second time segments (the findings based on 3-second segments overall seem to generalize to shorter and longer segment durations as discussed below). ... The unit of measurement is thus 3-second segments per antagonist of which there can be (and often is) more than one of per situation. Since the ambition of the current article is to study the continuation of conflict, the analysis is only based on time segments directly preceded by conflict behaviour by the same antagonist."
+  status: unverified
+
+ejbye-ernst-2023-baseline-continuation:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Materials and Methods: Descriptive statistics, p. 85 ([extracted.txt#L457-L460](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L457-L460))"
+  quote: "The dependent variable of the analysis is a binary variable measuring the presence of absence of continued conflict behaviour (conflict behaviour in the time segment following another time segment with conflict behaviour). Four hundred and seventy-eight of the 1,274 observations in the data are instances of continued conflict behaviour."
+  status: unverified
+
+ejbye-ernst-2023-antagonist-exclusions:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Materials and Methods: Data structure, p. 84 ([extracted.txt#L394-L398](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L394-L398))"
+  quote: "This amounts the exclusion of 18 antagonists out of the original 140 of the coded empirical material. Half of the excluded antagonists only perform conflict behaviours in a single time segment and more than 80% of the excluded antagonists perform conflict behaviours in no more than two (nonconsecutive) time segments or less across the conflict situation."
+  status: unverified
+
+ejbye-ernst-2023-interrater-reliability:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Materials and Methods: Assessment of reliability, p. 84 ([extracted.txt#L401-L407](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L401-L407))"
+  quote: "To estimate the reliability of the codes, a trained graduate student independently coded 11 videos. Cohen’s Kappa (κ) was used to estimate the agreement between the two coders. Agreement was defined as both coders identifying the same behaviour performed by the same actor towards the same target within three seconds. All of the measures used in the analysis reach a substantial interrater agreement with a kappa above 0.6 (κ intervention behaviour = 0.71, κ phys. forceful int. = 0.69, κ exp. disappr. = 0.63, κ antagonist behaviour = 0.72, κ social relation = 0.89)."
+  status: unverified
+
+ejbye-ernst-2023-def-invading-space:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Appendix 1. Behavioural Coding Scheme, p. 94 ([extracted.txt#L927-L940](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L927-L940))"
+  quote: "Invading The actor moves his face ... space very close to the face of the receiver without touching him/her. This usually involves just a few centimetres of distance between the actor and receiver, but could be slightly more."
+  status: unverified
+
+ejbye-ernst-2023-def-aggressive-gestures:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Appendix 1. Behavioural Coding Scheme, p. 93 ([extracted.txt#L908-L920](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L908-L920))"
+  quote: "Aggressive Fast, angry and expressive ... gestures gestures. Aggressive gestures typically involve pointing at someone in a forceful manner, palms turned upwards, simulating hitting or slapping, movements that incite the other party to attack (e.g. waving them closer). Aggressive gestures also include hitting objects."
+  status: unverified
+
+ejbye-ernst-2023-intervention-counts:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Materials and Methods: Descriptive statistics, p. 85 ([extracted.txt#L462-L467](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L462-L467))"
+  quote: "In the data, there are intervention preceding the outcome variable in 234 of 1,274 observations. Of the 1,274 observations, there are 108 observations where an in-group third party makes a physically forceful intervention. There are 88 observations where an out-group third party makes a physically forceful intervention. Furthermore, there are 32 observations where an in-group third-party expresses disapproval and 38 observations of an out-group ... expressing disapproval."
+  status: unverified
+
+ejbye-ernst-2023-overall-intervention-or:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Results: Table 1, Section 1, p. 86 ([extracted.txt#L488](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L488))"
+  quote: "(1) Intervention 0.512 0.088 <0.001 0.366 0.716"
+  status: unverified
+
+ejbye-ernst-2023-violence-intervention-or:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Results: Table 1, Section 3, p. 86 ([extracted.txt#L493](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L493))"
+  quote: "(3) Intervention (violence) 0.492 0.171 0.041 0.249 0.972"
+  status: unverified
+
+ejbye-ernst-2023-disapproval-ingroup-or:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Results: Table 1, Section 2, p. 86 ([extracted.txt#L489](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L489))"
+  quote: "(2) Expressed disapproval by in-group 0.815 0.307 0.587 0.389 1.705"
+  status: unverified
+
+ejbye-ernst-2023-disapproval-outgroup-or:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Results: Table 1, Section 2, p. 86 ([extracted.txt#L491](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L491))"
+  quote: "Expressed disapproval by out-group 1.716 0.618 0.134 0.847 3.477"
+  status: unverified
+
+ejbye-ernst-2023-pooled-disapproval-or:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Appendix 2. Robustness of Model, p. 95 ([extracted.txt#L1025](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L1025))"
+  quote: "Expressed disapproval 1.119 0.291 0.664 0.673 1.863"
+  status: unverified
+
+ejbye-ernst-2023-forceful-ingroup-or:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Results: Table 1, Section 2, p. 86 ([extracted.txt#L490](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L490))"
+  quote: "Physically forceful in-group intervention 0.458 0.106 0.001 0.291 0.720"
+  status: unverified
+
+ejbye-ernst-2023-forceful-outgroup-or:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Results: Table 1, Section 2, p. 86 ([extracted.txt#L492](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L492))"
+  quote: "Physically forceful out-group intervention 0.467 0.146 0.015 0.253 0.863"
+  status: unverified
+
+ejbye-ernst-2023-pooled-forceful-or:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Appendix 2. Robustness of Model, p. 95 ([extracted.txt#L1026](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L1026))"
+  quote: "Physically forceful intervention 0.416 0.078 <0.001 0.288 0.601"
+  status: unverified
+
+ejbye-ernst-2023-robustness-segment-durations:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Results: Robustness of findings, p. 87 ([extracted.txt#L542-L547](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L542-L547))"
+  quote: "I reran the analysis with varying durations of time segments spanning from 1 to 5 seconds. The results of these estimations can be seen in Figure 2. Figure 2 shows that the odds ratio for intervention on the continuation of conflict across the five different durations of time segments. This figure shows no major changes in the odds ratio across the different lengths of time segments and that the confidence intervals consistently fall below one, which means that intervention remains statistically significant across the configurations."
+  status: unverified
+
+ejbye-ernst-2023-outgroup-segment-threshold:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Results: Robustness of findings, p. 87 ([extracted.txt#L549-L555](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L549-L555))"
+  quote: "This shows that the in-group physically forceful intervention is consistently statistically significant and only shows small variations in odds ratio across the different configurations. The out-group physically forceful intervention, however, is only statistically significant when the time segments are 3 seconds or longer. Furthermore, there appears to be an increase in the odds ratio for this variable as the time segments increase in length. Neither of the subtypes of expressing disapproval reach statistical significance across the various segment durations."
+  status: unverified
+
+ejbye-ernst-2023-lag1-lag2-forceful-or:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Appendix 2. Robustness of Model, p. 96 ([extracted.txt#L1050-L1051](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L1050-L1051))"
+  quote: "Physically forceful intervention (lag 1) 0.365 0.081 <0.001 0.236 0.563 Physically forceful intervention (lag 2) 1.430 0.393 0.193 0.834 2.451"
+  status: unverified
+
+ejbye-ernst-2023-concurrent-intervention-or:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Appendix 2. Robustness of Model, p. 95 ([extracted.txt#L1034](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L1034))"
+  quote: "Concurrent intervention 0.889 0.167 0.532 0.616 1.285"
+  status: unverified
+
+ejbye-ernst-2023-no-audio-limitation:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Discussion, p. 91 ([extracted.txt#L745-L758](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L745-L758))"
+  quote: "Another limitation of the current analysis is the lack of sound. While the video footage offers a high resolution of the behaviour that transpires throughout the conflict situation, it does not have any sound. ... Any interventions that are based solely on the third parties speaking or shouting are thus not included in the analysis. These types of behaviour are beyond the current study and require videos that contain sound or an alternative data source to investigate further. This also means that the findings of the current study should be viewed in this light. It might be that the verbal utterances allow non-physically forceful interventions to influence the conflict development."
+  status: unverified
+
+ejbye-ernst-2023-immediate-effect-limitation:
+  source: ejbye-ernst-2023-third-party-intervention-conflict
+  locator: "Discussion, p. 90 ([extracted.txt#L730-L735](../sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict/extracted.txt#L730-L735))"
+  quote: "A limitation of the current study is that it only investigates the immediate effect of intervention. The outcome of the analysis only measures the effect of intervention on antagonist behaviour in a single segment. This means that the analysis is limited to investigations of how the intervention shapes the immediate development of the antagonist behaviour. It might be that the conflict later re-escalates, even though the intervention de-escalates the antagonist behaviour just after the intervention."
+  status: unverified

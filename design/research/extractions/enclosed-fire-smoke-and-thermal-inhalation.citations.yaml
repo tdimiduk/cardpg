@@ -1,0 +1,293 @@
+bukowski-2008-optical-density-threshold:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Section 5.4.1, p. 120 ([extracted.txt#L6916-L6920](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L6916-L6920))"
+  quote: "Smoke obscuration: For smoke obscuration, an optical density of 0.25 m-1 was used as a tenability criterion, a value typically used by the smoke alarm industry. For all calculations, temperature, smoke obscuration, and gas concentration values 900 mm below the ceiling (1.5 m from the floor) were used. This height was intended to be representative of the mouth and nose height for a typical adult during egress from the home."
+  status: unverified
+
+bukowski-2008-smoke-extinction-coefficients:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Section 5.6, p. 124 ([extracted.txt#L7092-L7099](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L7092-L7099))"
+  quote: "Surrogate measures of smoke concentration via light extinction techniques, such as the laser beam smoke extinction meters used in this study, may provide approximate measures of smoke mass concentration by application of Bouguer’s Law if an appropriate specific extinction coefficient is know for the smoke causing the extinction. In the case of soot generated from flaming fires, an estimated mean value of 8.7 m2/g with an expanded uncertainty (95 % confidence interval) of 1.1 m2/g computed from a wide range of experiments has been reported [31]. In the case of non-soot smolder smokes, the specific extinction coefficient lies typically between 3 m2/g to 5 m2/g."
+  status: unverified
+
+bukowski-2008-smoke-meter-drift-limitation:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Section 4.5, pp. 85-86 ([extracted.txt#L5515-L5577](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L5515-L5577))"
+  quote: "The relative uncertainty of the field-calibrated smoke meters was typically 10 % of the reading. ... Smoke obscuration coupled with irritant effects may impair the ability of occupants to egress in fires [23]. ... Laboratory tests on un-insulated and insulated smoke meters indicated that a temperature change approximately 20 EC to 40 EC over 100 s to 200 s, would start to affect the reliability of the computed smoke obscuration by the end of the heating period (the insulated meters performed better.) ... During the flaming phase of these tests, the optical density tenability limits were reached prior to significant smoke meter heating."
+  status: unverified
+
+bukowski-2008-sdc05-smoke-spatial-profile:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Section 5.2, p. 104; Section 5.4.2, p. 121 ([extracted.txt#L6233-L6955](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L6233-L6955))"
+  quote: "Like the gas temperatures, peak values are highest near the fire (an optical density of nearly 5.0 m-1 near the ceiling in the main bedroom) and peak values less than 2.0 m-1 further removed from the fire. ... Values at the 1.5 m level are naturally lower, typically below 1.0 m-1. In the closed bedroom, an increase in obscuration is noticeable, but still near ambient levels throughout the test. ... For this test, only the smoke obscuration reached untenable conditions in times ranging from 137 s to 217 s."
+  status: unverified
+
+bukowski-2008-smoldering-obscuration-timelines:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Appendix A, Test SDC04 Tenability Times ([extracted.txt#L17052-L18868](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L17052-L18868))"
+  quote: "SDC04       Smoldering Mattress in Bedroom ... 3383 (Smoke)         3443 (Smoke) ... Utility Hallway (C)                     Smoke          SMC_4                                                                        4013           3.356 ... Closed Bedroom (G)                      Smoke           SMG                                                                         4008           3.482"
+  status: unverified
+
+bukowski-2008-closed-door-flaming-timelines:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Appendix A, Tests SDC09 and SDC36 Tenability Times ([extracted.txt#L17334-L19531](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L17334-L19531))"
+  quote: "SDC09       Flaming Mattress in Bedroom (Burn Room Door Closed) ... 163 (ISO Heat)       1067 (Smoke) ... SDC36       Flaming Mattress in Bedroom (Burn Room Door Closed) ... 128 (Smoke)         1922 (Smoke)"
+  status: unverified
+
+bukowski-2008-iso-convected-heat-fed:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Section 5.4.1, p. 120 ([extracted.txt#L6883-L6908](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L6883-L6908))"
+  quote: "Thus, the Fractional Effective Dose (FED) for heat exposure is given from ISO TS 13571 as: ... 3.4 ... FEDHEAT = ... 5x10 ... where T is in °C and Δt is in min. ... To determine a time to incapacitation, an FED value of 0.3, indicating incapacitation of the susceptible population was used [26]. This limit was used for both heat and gas tenability."
+  status: unverified
+
+bukowski-2008-radiant-heat-scope:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Section 5.4.1, p. 120; Section 7.5.3, p. 247 ([extracted.txt#L6876-L16165](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L6876-L16165))"
+  quote: "Heat exposure: The current version of ISO TS 13571 includes equations for calculating incapacitation from skin exposure to radiant heating, from exposure to convected heat resulting form elevated gas temperatures, from exposure to the incapacitating effects of asphyxiant gases, and from exposure to irritant gases. For these tests, heat exposure is determined as an effect of only elevated gas temperatures. At early times of fire development typical of the tests included in this project, the effects of radiant heating would be negligible. ... In the tests presented in this report, only the very early stages of a fire were studied, up to the point of incapacitation for occupants."
+  status: unverified
+
+bukowski-2008-temperature-equivalents-table31:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Section 7.6, Table 31, p. 248 ([extracted.txt#L16219-L16240](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L16219-L16240))"
+  quote: "Temperature            T $ 66 EC             T $ 88 ECa ... a – value for flaming fires calculated from ISO TS 13571 equation for convected heat ... For nearly all tests, the temperature or smoke criteria was met prior to the CO criterion."
+  status: unverified
+
+bukowski-2008-ceiling-growth-65c-table32:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Section 7.6, Table 32, pp. 248-249 ([extracted.txt#L16245-L16253](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L16245-L16253))"
+  quote: "Flaming               969 ± 527             131 ± 40 ... Smoldering            4893 ± 2236           4332 ± 1893 ... the time for the temperature near the ceiling to reach 65 EC was used as an indication of the rate of fire growth (table 32). Average time for flaming fires was significantly longer in the 1975 tests than in the current study – 969 s versus 131 s. Average times for smoldering fires in the current test series were comparable to those observed in the 1975 tests."
+  status: unverified
+
+bukowski-2008-sdc05-gas-temps:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Section 5.2, p. 95 ([extracted.txt#L5900-L5905](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L5900-L5905))"
+  quote: "In the ignition location (in a bedroom at one end of the manufactured home, noted as “Main Bedroom” for this report), temperatures reached 120 EC near the ceiling (20 mm from the ceiling) and 98 EC near face level (900 mm below ceiling or 1.5 m from the floor) at the end of the test. Further from the fire, peak temperatures were naturally lower, ranging from 87 EC just outside the main bedroom down to 42 EC in the bedroom farthest from the fire. In the closed bedroom, temperatures remain near ambient."
+  status: unverified
+
+bukowski-2008-ceiling-peak-temps-by-mode:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Appendix B (NRC Research Report 107), Sections 3.1-3.5, pp. 8-10 ([extracted.txt#L20592-L20731](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L20592-L20731))"
+  quote: "The ceiling temperature rise at the living area was 3°C or less during the smouldering period. ... Before the fire suppression, the ceiling temperature of the living area reached 125°C in Test 2 and 500°C in Test 10. ... During the smouldering period (90, 55, 99 and 61 min long, respectively), the change of temperatures in the house was very small in these tests; the maximum temperature rise was approximately 2°C in the room of fire origin. ... Before the fire suppression, the ceiling temperature of the fire room reached 180°C in Test 5 ... and 500°C in Test 7. ... Before the fire suppression, the ceiling temperature of the fire room reached 340°C. ... (the ceiling temperature of the fire room reached 380°C before the fire suppression). ... The cooking oil reached 382-387°C and auto-ignited 22-23 minutes after being heated in these two tests. ... Before the fire extinguishment, the ceiling temperature in the living area was 121°C in Test 12 and 118°C in Test 13; the ceiling temperature in the master bedroom was 59°C in Test 12 and 55°C in Test 13."
+  status: unverified
+
+bukowski-2008-multiroom-heat-gas-fed:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Appendix A, Test SDC28 Tenability Times ([extracted.txt#L18091-L20221](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L18091-L20221))"
+  quote: "SDC28       Fully-Furnished Living Room ... ASET     Final Value   Minimum            Outside Room of Origin ... Bedroom 1 (B1)                 FEDG           GASB3        0.0299    0.035     GASB1    0.003877     -        -           352         0.309      236 (Smoke)          250 (Smoke) ... Upstairs Hallway (H)           FEDG           GASF3       0.037252   0.035     GASF1    0.008643     -        -           326         0.316 ... Bedroom 1 (B1)                 FEDH          TCB14                                                                          308         0.319 ... Upstairs Hallway (H)           FEDH           TCH4                                                                          274         0.348 ... Living Room Burn Room (L)      FEDH           TCL4                                                                          262         0.397 ... Foyer (F)                      FEDH           TCF4                                                                          266         0.364"
+  status: unverified
+
+bukowski-2008-table30-untenability-comparison:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Section 7.6, Table 30, p. 248 ([extracted.txt#L16209-L16211](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L16209-L16211))"
+  quote: "Flaming         1036 ± 374      177 ± 69 ... Smoldering      4419 ± 1790   2148 ± 1023"
+  status: unverified
+
+bukowski-2008-iso-gas-fed-equation:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Section 5.4.1, p. 120 ([extracted.txt#L6894-L6914](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L6894-L6914))"
+  quote: "Exposure to toxic gases: The FED equation for the incapacitating effects of asphyxiant gases, derived from the current version of ISO TS 13571 is: ... ( HCN 43) ... CO ... FEDGASES = ... 35000 ... 220 ... where CO and HCN are in volume fraction x 106 (ppm) and Δt is in min. CO and HCN are the average values over the time increment Δt. The person “receives” incremental doses of smoke until an incapacitating value of FED is reached. To determine a time to incapacitation, an FED value of 0.3, indicating incapacitation of the susceptible population was used [26]. This limit was used for both heat and gas tenability. ... ISO TS 13571 also includes an equation for incapacitation from irritant gases. The primary gas analysis available for this report included only CO, CO2, and O2; data on irritant gases were not available."
+  status: unverified
+
+bukowski-2008-co-tenability-range:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Section 7.6, Table 31, p. 248 ([extracted.txt#L16220-L16238](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L16220-L16238))"
+  quote: "CO $ 0.04 %           CO $ 0.02 – 0.3b ... b – range of average values calculated from ISO TS 13571 ... equation for asphyxiant gases with tenability times for flaming ... fires and smoldering fires ... For CO concentration, the range for the FED-based model used in the current study includes the value used in the 1975 study, but is also quite a wide range, depending on duration of the fire."
+  status: unverified
+
+bukowski-2008-sdc05-gas-concentrations:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Section 5.2, p. 104 ([extracted.txt#L6242-L6251](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L6242-L6251))"
+  quote: "Figure 115 shows carbon monoxide concentration 900 mm below ceiling level (1.5 m from the floor) at several locations throughout the home. Peak values range from a high of 0.099 % volume fraction near the fire down to 0.043 % volume fraction remote from the fire – both shortly after initiation of suppression. Just prior to suppression, these values are 0.049 % volume fraction and 0.017 % volume fraction, respectively. Similarly, values from carbon dioxide (figure 116) range from 2.3 % volume fraction near the fire down to 0.74 % volume fraction remote from the fire overall and 2.0 % volume fraction down to 0.25 % volume fraction prior to suppression. Oxygen concentration (figure 117) lowers quickly in the main bedroom fire room to a low of about 19 % volume fraction. By the end of the test, concentrations at all measurement points are similar at just under 20 % volume fraction."
+  status: unverified
+
+bukowski-2008-ftir-mdl-and-acid-gases:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Appendix B (NRC Research Report 107), Section 3.7, p. 11 ([extracted.txt#L20765-L20775](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L20765-L20775))"
+  quote: "There was no apparent absorption from chemical species such as HCl, NOx, HBr and HF in the FTIR spectra. In other words, these chemical species were below the minimum detection limit (MDL) of the FTIR spectrometer in this full-scale experimental set-up. ... The MDL under this full-scale experimental set-up and operation conditions was estimated to be 30 ppm for HCN and HF, 50 ppm for HCl and NO2, and 100 ppm for NO and HBr"
+  status: unverified
+
+bukowski-2008-ftir-closed-door-hcn-peak:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Appendix B (NRC Research Report 107), Section 3.4, p. 10 ([extracted.txt#L20698-L20718](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L20698-L20718))"
+  quote: "Test 14 was similar to Test 9 with the fire-room door being closed. However, the mattress smouldered for 3400 s. ... The mattress fire became a flaming one approximately 3400 s after energizing the ignitor. ... Approximately 1 minute after flaming, experimental conditions met the criteria for terminating the test and water was discharged to extinguish the fire (the ceiling temperature of the fire room reached 380°C before the fire suppression). ... Since this test was conducted with an under-ventilated condition, the spectra did show absorption from HCN. The HCN concentration was at a maximum of 60 ppm, which was determined from the 1-min average spectra immediately after spraying water on the fire."
+  status: unverified
+
+bukowski-2008-smoldering-transition-kinetics:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Appendix B (NRC Research Report 107), Section 3.3, p. 9; Section 3.6, p. 11 ([extracted.txt#L20649-L20757](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L20649-L20757))"
+  quote: "The mattress smouldering changed to flaming 55, 99 and 61 minutes after energizing the ignitor in Tests 4, 6 and 8, respectively. ... For smouldering fires, most of the concentration rise happened after transition to flaming, similar to other parameters measured by NIST."
+  status: unverified
+
+bukowski-2008-tenability-variability-table21:
+  source: bukowski-2008-residential-fire-tenability
+  locator: "Section 5.7, Table 21, p. 148 ([extracted.txt#L755-L8468](../sources/verisimilitude/bukowski-2008-residential-fire-tenability/extracted.txt#L755-L8468))"
+  quote: "Table 21. Variability for tenability time and alarm time during tests of residential smoke alarms (expressed as the ratio of standard uncertainty for replicate tests and the average value for these tests) ... Flaming               10 ... Smoldering            32 ... Cooking Oil            6"
+  status: unverified
+
+dries-2013-anatomical-classes-steam:
+  source: dries-2013-inhalation-injury
+  locator: "Anatomy and physiology of inhalation injury ([extracted.md#L25](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L25))"
+  quote: "Anatomically, injuries are divided into three classes: 1) heat injury which is restricted to upper airway structures except in the case of steam jet exposure, 2) local chemical irritation throughout the respiratory tract and 3) systemic toxicity as may occur with inhalation of carbon monoxide or cyanide [3]."
+  status: unverified
+
+dries-2013-upper-airway-temp-closure:
+  source: dries-2013-inhalation-injury
+  locator: "Anatomy and physiology of inhalation injury — Heat injury to the upper airway ([extracted.md#L29](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L29))"
+  quote: "Air temperature in a room containing a fire reaches 1000°F. Because of the combination of efficient heat dissipation in the upper airway, low heat capacity of air and reflex closure of the larynx, super-heated air usually causes injury only to airway structures above the carina."
+  status: unverified
+
+dries-2013-upper-airway-edema-timeline:
+  source: dries-2013-inhalation-injury
+  locator: "Anatomy and physiology of inhalation injury — Heat injury to the upper airway ([extracted.md#L29](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L29))"
+  quote: "Injury to these airway structures may cause massive swelling of the tongue, epiglottis, and aryeepiglottic folds with obstruction. Airway swelling develops over a matter of hours as fluid resuscitation is ongoing. Initial evaluation is not a good indicator of the severity of obstruction that may occur later [3,12]."
+  status: unverified
+
+dries-2013-chemical-combustion-toxins:
+  source: dries-2013-inhalation-injury
+  locator: "Anatomy and physiology of inhalation injury — Chemical injury to the lower airway ([extracted.md#L35](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L35))"
+  quote: "Burning rubber and plastic produces sulfur dioxide, nitrogen dioxide, ammonia and chlorine with strong acids and alkali when combined with water in the airways and alveoli. Laminated furniture contains glues and wall paneling also may release cyanide gas when burned. Burning cotton or wool produces toxic aldehydes."
+  status: unverified
+
+dries-2013-chemical-tracheobronchitis-surfactant:
+  source: dries-2013-inhalation-injury
+  locator: "Anatomy and physiology of inhalation injury — Chemical injury to the lower airway ([extracted.md#L35](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L35))"
+  quote: "Smoke-related toxins damage epithelial and capillary endothelial cells of the airway. Histologic changes resemble tracheobronchitis. Mucociliary transport is destroyed and bacterial clearance reduced. Alveolar collapse and atelectasis occur due to surfactant loss. ... A combination of necrotizing bronchitis, bronchial swelling, and bronchospasm causes obstruction of large and small airways. Wheezing occurs with bronchial swelling and irritant receptor stimulation. Increased capillary permeability magnifies airway and pulmonary edema [13-15]."
+  status: unverified
+
+dries-2013-lower-airway-failure-onset:
+  source: dries-2013-inhalation-injury
+  locator: "Anatomy and physiology of inhalation injury — Chemical injury to the lower airway ([extracted.md#L37](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L37))"
+  quote: "Respiratory failure may occur from 12 to 48 hours after smoke exposure. Characteristics are decreased lung compliance, increased ventilation perfusion mismatch, and increase in dead space ventilation. Injury may progress to mucosal sloughing and intrapulmonary hemorrhage with mechanical obstruction of lower airways and flooding of alveoli [16,17]. Because of necrosis of respiratory epithelium, patients are predisposed to secondary bacterial invasion and superimposed bacterial pneumonia [5]. Recovery may require several months [18]."
+  status: unverified
+
+dries-2013-airway-casts-composition:
+  source: dries-2013-inhalation-injury
+  locator: "Medical adjuncts for treatment of smoke inhalation — Anticoagulants ([extracted.md#L255](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L255))"
+  quote: "Significant airway obstruction is one of the hallmarks of inhalation injury. Airway casts are formed by a combination of sloughed epithelial cells, mucus, inflammatory cells, and fibrin."
+  status: unverified
+
+dries-2013-severe-failure-aerated-lung:
+  source: dries-2013-inhalation-injury
+  locator: "Mechanical ventilation — Ventilation ([extracted.md#L221](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L221))"
+  quote: "Gattinoni and coworkers suggest that as little as 20% of the lung may be aerated in patients with severe respiratory failure."
+  status: unverified
+
+dries-2013-clinical-diagnostic-signs:
+  source: dries-2013-inhalation-injury
+  locator: "Diagnosis of inhalation injury ([extracted.md#L53](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L53))"
+  quote: "For the clinician, the diagnosis of inhalation injury is a somewhat subjective decision based largely on a history of smoke exposure in a closed space. Physical findings including facial injury, singed nasal hairs, soot in the proximal airways, carbonaceous sputum production and changes in voice may help support the diagnosis [2,3,9,22]. These findings may be confirmed by diagnostic studies including fiberoptic bronchoscopy, typically performed within 24 hours of admission [25]."
+  status: unverified
+
+dries-2013-bronchoscopic-grading-scale:
+  source: dries-2013-inhalation-injury
+  locator: "Diagnosis of inhalation injury — Table 1 ([extracted.md#L61-L72](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L61-L72))"
+  quote: "Grade 0 (No Injury): ... Absence of carbonaceous deposits, erythema, edema, bronchorrhea, or obstruction. ... Grade 1 (Mild Injury): ... Minor or patchy areas of erythema, carbonaceous deposits in proximal or distal bronchi. [any or combination] ... Grade 2 (Moderate Injury): ... Moderate degree of erythema, carbonaceous deposits, bronchorrhea, with or without compromise of the bronchi. ... Grade 3 (Severe Injury): ... Severe inflammation with friability, copious carbonaceous deposits, bronchorrhea, bronchial obstruction. ... Grade 4 (Massive Injury): ... Evidence of mucosal sloughing, necrosis, endoluminal obliteration. [any or combination]"
+  status: unverified
+
+dries-2013-bronchoscopy-grade-survival:
+  source: dries-2013-inhalation-injury
+  locator: "Diagnosis of inhalation injury — Table 2 ([extracted.md#L80-L107](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L80-L107))"
+  quote: "Patients with more severe bronchoscopic injury on initial bronchoscopy (Grades 2, 3, 4) had significantly worse survival than patients with bronchoscopic Grades 0 or 1 (*p* = 0.03). ... (Grades 0 and 1) ... (Grades 2, 3, 4) ... Survival ... 21 (84%) ... 20 (57%) ... .03"
+  status: unverified
+
+dries-2013-inhalation-mortality-pneumonia:
+  source: dries-2013-inhalation-injury
+  locator: "Introduction (citing Shirani et al., [5]) ([extracted.md#L13](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L13))"
+  quote: "The diagnosis of pneumonia was made at approximately 10 days for patients experiencing this complication along with inhalation injury. ... Expected mortality increased by a maximum of 20% in the presence of inhalation injury alone and 60% when both inhalation injury and pneumonia were present. The contributions of inhalation injury and pneumonia to mortality were found to be independent and additive."
+  status: unverified
+
+dries-2013-overall-mortality-meta:
+  source: dries-2013-inhalation-injury
+  locator: "Introduction ([extracted.md#L15](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L15))"
+  quote: "A more recent meta-analysis on prognostic factors in burn injury with smoke inhalation reveals that overall mortality increased dramatically with inhalation injury (27.6% versus 13.9%)."
+  status: unverified
+
+dries-2013-pf-ratio-fluid-resuscitation:
+  source: dries-2013-inhalation-injury
+  locator: "Diagnosis of inhalation injury — Table 3 ([extracted.md#L80-L135](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L80-L135))"
+  quote: "Notably, patients with a PaO2/FiO2 ratio <350 at presentation had a statistically significant increase in fluid resuscitation requirement compared with patients having a PaO2/FiO2 ratio >350 (*p* = 0.03) (Tables 2 and 3). ... mL/kg/%TBSA ... 7.4 (±0.4) ... 5.9 (±0.5) ... .03"
+  status: unverified
+
+dries-2013-co-threshold-injury:
+  source: dries-2013-inhalation-injury
+  locator: "Anatomy and physiology of inhalation injury — Carbon monoxide and cyanide exposure ([extracted.md#L41](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L41))"
+  quote: "Carbon monoxide poisoning is a major source of early morbidity in burn-injured patients with many fatalities occurring at the scene of the fire due to this mechanism. Carboxyhemoglobin levels exceed 10% in a closed space fire. Significant injury may occur in a short period of time with the exposure with as little as 10% carboxyhemoglobin [3,19]."
+  status: unverified
+
+dries-2013-co-hb-affinity-cytochrome:
+  source: dries-2013-inhalation-injury
+  locator: "Anatomy and physiology of inhalation injury — Carbon monoxide and cyanide exposure ([extracted.md#L43](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L43))"
+  quote: "The affinity of carbon monoxide for hemoglobin is 200 times greater than for oxygen. Carbon monoxide competes with oxygen for hemoglobin binding which shifts the oxyhemoglobin dissociation curve to the left and alters its shape. Oxygen delivery to tissues is compromised because of reduced oxygen carrying capacity of the blood and less efficient dissociation at the tissue level. Carbon monoxide competitively inhibits intracellular cytochrome oxidase enzyme systems, most notably cytochrome P-450 resulting in inability of cellular systems to utilize oxygen (Figures 4 and 5) [20,21]."
+  status: unverified
+
+dries-2013-co-pulse-ox-delay:
+  source: dries-2013-inhalation-injury
+  locator: "Anatomy and physiology of inhalation injury — Carbon monoxide and cyanide exposure ([extracted.md#L47](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L47))"
+  quote: "The absorbent spectrum of carboxyhemoglobin and oxyhemoglobin are very similar and pulse oximeters cannot distinguish between the two forms of hemoglobin. ... Because of the inevitable delay between smoke exposure and carboxyhemoglobin testing, levels measured on arrival at a healthcare facility do not reflect the true extent of intoxication [3,22,23]."
+  status: unverified
+
+dries-2013-cohb-halflife:
+  source: dries-2013-inhalation-injury
+  locator: "Anatomy and physiology of inhalation injury — Carbon monoxide and cyanide exposure ([extracted.md#L49](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L49))"
+  quote: "Half-life of carboxyhemoglobin is 250 minutes for the victim breathing room air. This is reduced to 40 to 60 minutes with inhalation of 100% oxygen [3,15]."
+  status: unverified
+
+dries-2013-cohb-diagnostic-thresholds:
+  source: dries-2013-inhalation-injury
+  locator: "Treatment strategies — Carbon monoxide toxicity ([extracted.md#L171](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L171))"
+  quote: "Since normobaric oxygen is safe, readily available and inexpensive, however, it should be provided until a carboxyhemoglobin level is less than 5%. ... A carboxyhemoglobin level greater than 3% in nonsmokers or greater than 10% in smokers confirms exposure to carbon monoxide. *The carbon monoxide level does not correlate with the presence or absence of initial symptoms or with later outcomes*[35,43,44]."
+  status: unverified
+
+dries-2013-co-neurologic-sequelae-6wk:
+  source: dries-2013-inhalation-injury
+  locator: "Treatment strategies — Carbon monoxide toxicity ([extracted.md#L169](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L169))"
+  quote: "In some trials, 40% of involved patients treated with normobaric oxygen had cognitive sequelae when evaluated six weeks after carbon monoxide exposure and a similar number had affective sequelae. Other potential consequences include gait and motor disturbances, peripheral neuropathy, hearing loss and vestibular abnormalities, dementia and psychosis. These changes may be permanent [37,40-42]."
+  status: unverified
+
+dries-2013-co-hbo-cognitive-trial:
+  source: dries-2013-inhalation-injury
+  locator: "Treatment strategies — Carbon monoxide toxicity ([extracted.md#L177](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L177))"
+  quote: "One single center prospective trial showed that the incidence of cognitive sequelae was lower among patients who underwent three hyperbaric oxygen sessions (initial session of 150 minutes, followed by two sessions of 120 minutes each, separated by an interval of 6 to 12 hours) within 24 hours after acute carbon monoxide poisoning than among patients treated with normobaric oxygen (25% versus 46%, p = 0.007 and p = 0.03 after adjustment for cerebellar dysfunction and stratification). Use of hyperbaric oxygen in this trial reduced the rate of cognitive sequelae at 12 months (18% versus 33% with normobaric oxygen; p = 0.04)."
+  status: unverified
+
+dries-2013-hcn-co-synergy:
+  source: dries-2013-inhalation-injury
+  locator: "Anatomy and physiology of inhalation injury — Carbon monoxide and cyanide exposure ([extracted.md#L45](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L45))"
+  quote: "Inhaled hydrogen cyanide, produced during combustion of multiple household materials, also inhibits the cytochrome oxidase system and may have a synergistic effect with carbon monoxide producing tissue hypoxia and acidosis as well as a decrease in cerebral oxygen consumption [3,21]."
+  status: unverified
+
+dries-2013-cyanide-normal-and-survival:
+  source: dries-2013-inhalation-injury
+  locator: "Treatment strategies — Cyanide toxicity ([extracted.md#L189](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L189))"
+  quote: "In normal individuals, blood cyanide levels range from up to 0.3 mg/L in nonsmokers to 0.5 mg/L in smokers. ... Survival with blood cyanide levels of 7–9 mg/L has been documented after cyanide ingestion or inhalation."
+  status: unverified
+
+dries-2013-cyanide-fatal-threshold-europe:
+  source: dries-2013-inhalation-injury
+  locator: "Treatment strategies — Cyanide toxicity ([extracted.md#L193](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L193))"
+  quote: "In Europe, 1 mg/L blood cyanide level is considered significant or fatal."
+  status: unverified
+
+dries-2013-cyanide-supportive-survival:
+  source: dries-2013-inhalation-injury
+  locator: "Treatment strategies — Cyanide toxicity ([extracted.md#L199](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L199))"
+  quote: "Even with severe cyanide poisoning (blood levels of 5–9 mg/L), after cyanide ingestion or smoke inhalation, survival has been documented with aggressive supportive therapy provided without cyanide antidotes [58,72,73]."
+  status: unverified
+
+dries-2013-cyanide-methemoglobin-kit:
+  source: dries-2013-inhalation-injury
+  locator: "Treatment strategies — Cyanide toxicity ([extracted.md#L191](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L191))"
+  quote: "Notably, a methemoglobin level of 20-30% is required to optimally bind cyanide. Additionally, this is contraindicated in patients with concurrent carbon monoxide poisoning as the conversion of carboxyhemoglobin to methemoglobin may exacerbate hypoxia."
+  status: unverified
+
+dries-2013-cyanide-hydroxycobalamin-dosing:
+  source: dries-2013-inhalation-injury
+  locator: "Treatment strategies — Cyanide toxicity ([extracted.md#L193](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L193))"
+  quote: "Hydroxycobalamin is an effective cyanide antidote at a dose of 100 mg/kg. Unfortunately, in the United States, hydroxycobalamin has been available at 1 mg/mL concentrations which limits usefulness as approximately 10 L of material would be needed to neutralize a fatal cyanide dose [58,66]."
+  status: unverified
+
+dries-2013-cyanide-hydroxycobalamin-profile:
+  source: dries-2013-inhalation-injury
+  locator: "Treatment strategies — Cyanide toxicity ([extracted.md#L195](../sources/verisimilitude/dries-2013-inhalation-injury/extracted.md#L195))"
+  quote: "Hydroxycobalamin has rapid onset of action and neutralizes cyanide without interfering with cellular oxygen use. At present, multiple investigators suggest that if employed, hydroxycobalamin is the antidote of first resort in cyanide exposure [67,68]."
+  status: unverified

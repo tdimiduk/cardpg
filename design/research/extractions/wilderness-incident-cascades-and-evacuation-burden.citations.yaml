@@ -1,0 +1,286 @@
+oshiro-2022-overall-fatality-rate:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Results — Causes of death and alive rate at rescue team arrival ([extracted.md#L62](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L62))"
+  quote: "The overall fatality rate (FR) (number of death/number of callouts) was 12.0% (737/6159)."
+  status: unverified
+
+oshiro-2022-national-callouts-2015:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Introduction ([extracted.md#L40](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L40))"
+  quote: "According to the National Police Agency report, the total callouts in 2015 were 3043, of which 11% died (335/3043)."
+  status: unverified
+
+oshiro-2022-regional-fatality-rate:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Results — Regional differences in mortality outcomes ([extracted.md#L68](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L68))"
+  quote: "The major cause of death was hypothermia in Hokkaido (FR: 4.1%, 32/784) and trauma in the Alps range (FR: 15.5%, 358/2308)."
+  status: unverified
+
+
+oshiro-2022-causes-and-alive-rate:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Results — Causes of death and alive rate at rescue team arrival ([extracted.md#L64](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L64))"
+  quote: "The causes of the majority of the deaths were the following: trauma (49.1%, 269), hypothermia (14.8%, 81), cardiac death (13.1%, 72) and avalanche-related death (6.6%, 36). During rescue team arrival, only 3.5% (19) were alive. Of these 19 alive cases, 14 (5.2% of 269), 4 (4.9% of 81) and 1 (1.4% of 71) exhibited trauma, hypothermia and cardiac death, respectively."
+  status: unverified
+
+oshiro-2022-avalanche-etiology:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Results — Type of trauma and avalanche-related death ([extracted.md#L105](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L105))"
+  quote: "Avalanche-related death was mainly caused by asphyxia (84.6%, 22/26) followed by trauma (15.4%, 4/22). Unfortunately, none were alive when the rescue team arrived."
+  status: unverified
+
+oshiro-2022-trauma-anatomical-distribution:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Results — Type of trauma and avalanche-related death ([extracted.md#L103](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L103))"
+  quote: "The types of trauma included traumatic brain injury (TBI) (36.4%, 98/269), multiple injuries (35.7%, 96/269), cervical spine injury (7.4%, 20/269), chest injury (3.7%, 10/269), pelvic fracture (2.6%, 7/269) and others/undocumented (14.1%, 38/269), but only 7.1% (7/98), 2.1% (2/96), 5.0% (1/20), 0% (0/10) and 28.6% (2/7) were alive at rescue arrival, respectively."
+  status: unverified
+
+oshiro-2022-trauma-mechanisms:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Results — Characteristics at the time of occurrence ([extracted.md#L109](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L109))"
+  quote: "In trauma death, the mechanisms of injury (excluding the undocumented) were fall (94%, 222/236) and falling rocks (3.0%, 7/236). The predominant injury was blunt trauma."
+  status: unverified
+
+
+oshiro-2022-secondary-hypothermia-cascade:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Discussion ([extracted.md#L123](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L123))"
+  quote: "In our study, secondary to trauma by 17.5% (14/81); thus, most of the hypothermia cases were primary because of prolonged exposure to heat loss, bad weather, and fasting."
+  status: unverified
+
+oshiro-2022-hypothermia-cognitive-delay:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Discussion ([extracted.md#L123](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L123))"
+  quote: "When hypothermia progresses to stage ≥2, the victims lose their judgement because of the decreased level of consciousness. Moreover, lone subjects were mostly men, and the onset of hypothermia was unclear. Consequently, making callouts on the site becomes impossible once the stage progresses. These views are the reasons why 59.7% of the callout was from a person who was not at the site, such as a family member, after recognising that the casualty had not returned home."
+  status: unverified
+
+oshiro-2022-hypothermia-seasonality-and-timing:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Results — Characteristics at the time of occurrence ([extracted.md#L109](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L109))"
+  quote: "Hypothermia deaths were recorded every month and most frequently in May (26%, 20/81), followed by April (10.4%, 8/81), both spring months, and then in December (10.4%, 8/81), which is the winter month. The callout time peaked at 17:00 and was between 17:00 and 6:00 at 49% (40/81); those made by themselves and persons not on-site accounted for 5.2% (4/77) and 59.7% (46/77), respectively."
+  status: unverified
+
+oshiro-2022-terrain-and-cardiac-timing:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Results — Characteristics at the time of occurrence ([extracted.md#L109](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L109))"
+  quote: "Regarding cardiac death, the callout time peaked at 11:00 and was 7:00–13:00 in 70.8%. In addition, 88.7% (63/71) of cardiac death cases were found on mountain trails (p<0.001), while 59.2% (126/223) of trauma cases and 53.5% (38/71) of hypothermia cases were found at the hazardous areas such as snow, rock and ice (p<0.001) (table 1)."
+  status: unverified
+
+
+oshiro-2022-solo-travel-rates:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Results — Table 1 ([extracted.md#L74-L93](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L74-L93))"
+  quote: "| Trauma | Hypothermia | Cardiac death | Avalanche-related | P value | | ... | n | 269 | 81 | 72 | 36 | | ... | Solo | 130 (48.3) | 44 (54.3) | 21 (29.2) | 6 (16.7) | <0.001 |"
+  status: unverified
+
+oshiro-2022-table1-terrain-distribution:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Results — Table 1 ([extracted.md#L74-L97](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L74-L97))"
+  quote: "| Trauma | Hypothermia | Cardiac death | Avalanche-related | P value | | ... | On trail (multiple choices) | 87 (41.0) | 35 (49.3) | 63 (88.7) | 1 (2.9) | <0.001 | ... | Hazardous | 126 (59.2) | 38 (53.5) | 6 (8.5) | 35 (100.0) | <0.001 |"
+  status: unverified
+
+oshiro-2022-cardiac-demographics:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Results — Regional differences in mortality outcomes ([extracted.md#L70](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L70))"
+  quote: "In cardiac death, the percentage of male victims was high (93.1%, 67/72), and all victims were >41 years of age (p<0.001). Meanwhile, those who had avalanche-related deaths were the youngest."
+  status: unverified
+
+oshiro-2022-cardiac-witnessed-rate:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Discussion ([extracted.md#L125](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L125))"
+  quote: "In the present study, 52.1% (38/73) of callouts were made by a companion or a passerby and at least 24.7% (18/73) of cardiac arrest incidences were witnessed."
+  status: unverified
+
+
+oshiro-2022-rescue-within-one-hour:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Results — Characteristics at the time of occurrence ([extracted.md#L111](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L111))"
+  quote: "The proportion of within 1 hour from the onset to rescue arrival was 17.1% (24/140) for trauma, 3.1% (2/67) for hypothermia, 50.0% (22/44) for cardiac death and 0% in avalanche."
+  status: unverified
+
+oshiro-2022-survival-time-cutoffs:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Abstract — Results ([extracted.md#L21](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L21))"
+  quote: "People with >6 hours in trauma or >1 hour in cardiac death already died on rescue team arrival, but some with hypothermia after 6 hours were alive."
+  status: unverified
+
+oshiro-2022-cardiac-scd-1h:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Discussion ([extracted.md#L121](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L121))"
+  quote: "In our study, the time of collapse in an unwitnessed arrest was impossible to estimate, but at least 48.8% of the cases resulted in death within 1 hour of onset, which corresponded to SCD.16"
+  status: unverified
+
+oshiro-2022-oht-mountain-vs-non-alpine:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Discussion ([extracted.md#L123](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L123))"
+  quote: "Regarding the time from the onset to rescue team arrival, our results revealed that at least 83% of trauma deaths took >60 min to be rescued, and no alive cases were rescued in >6 hours. In previous studies, an out-of-hospital time (OHT) exceeding 60 min was observed in 84% and 67% of mountain trauma and helicopter rescue cases, respectively,12 19 which led to an increased mortality rate in seriously injured patients.20 Meanwhile, mountain rescue operations have a longer OHT (mean: 117.4±142.9 min) associated with a prolonged treatment-free interval (TFI) than rescue operations in non-alpine areas (68.7±28.6 min), but there was no difference in the hospital mortality.12"
+  status: unverified
+
+
+oshiro-2022-onsite-interventions:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Results — On-site treatment ([extracted.md#L115](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L115))"
+  quote: "On-site treatment was done in 31.1% (59/190) of documented cases. The most applied treatment was cardiopulmonary resuscitation (CPR) followed by automated external defibrillators (AEDs) (applied with or without record of shock), rewarming, bleeding control, immobilisation and oxygen therapy (44, 7, 6, 4, 1 and 1, respectively). ... In cardiac death, 75.9% (22/29) underwent CPR, and 6.8% (5/7), including a bystander, underwent AED. ... Meanwhile, rewarming was provided in six hypothermia cases (three were initiated by bystanders) and zero trauma cases."
+  status: unverified
+
+oshiro-2022-altitude-cpr-degradation:
+  source: oshiro-2022-mountain-rescue-mortality-time-course
+  locator: "Discussion ([extracted.md#L129](../sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course/extracted.md#L129))"
+  quote: "However, the quality of chest compressions apparently decreases in 5–10 min at an altitude of 3454 m.31"
+  status: unverified
+
+mussalo-2025-participant-sample:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Methods — Subjects ([extracted.md#L41](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L41))"
+  quote: "Measurements were conducted during a medical non-commissioned officer course in the Armored Brigade, Army, Finnish Defence Forces. In total, 25 conscripts (20 men, 5 women) participated voluntarily in the study and signed an informed consent. Subjects’ mean age was 20 ± 2 years."
+  status: unverified
+
+mussalo-2025-load-casualty-mass:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Methods — Procedures ([extracted.md#L47](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L47))"
+  quote: "Casualty was simulated with a mannequin wearing light combat gear (uniform, vest, helmet). Casualty’s total mass was 80.2 kg, which was nearly equal to subjects’ average mass with light combat gear. Subjects wore similar gear as the mannequin (11.7 ± 1.6 kg)."
+  status: unverified
+
+
+mussalo-2025-evacuation-protocol:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Methods — Procedures ([extracted.md#L47](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L47))"
+  quote: "The CEE test started with a subject grabbing from the casualty’s vest in a crawling position (whole body below 1.0 m). The test started from a mark. In the first phase, the subject dragged the casualty a Z-pattern while crawling (28 m). After the first phase, the subject stood up and continued dragging upright (20 m). The test ended when the casualty reached the starting line."
+  status: unverified
+
+mussalo-2025-evacuation-time:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Results ([extracted.md#L79](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L79))"
+  quote: "Evacuation time lasted on average 87 ± 32 (50-171) s"
+  status: unverified
+
+mussalo-2025-peak-heart-rate:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Results ([extracted.md#L79](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L79))"
+  quote: "subjects’ peak HR during the CEE test was 184 ± 6 (169-192) bpm."
+  status: unverified
+
+mussalo-2025-blood-lactate:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Results ([extracted.md#L79](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L79))"
+  quote: "Lactate concentration pre-CEE was 1.4 ± 0.5 (0.7-2.7) mmol/l, and 5 min post-CEE was 9.4 ± 2.7 (2.8-14.5) mmol/l."
+  status: unverified
+
+
+mussalo-2025-borg-rpe:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Results ([extracted.md#L79](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L79))"
+  quote: "Rate of physical exertion was pre-CEE 11 ± 2 (7-13), post-CEE 17 ± 1 (14-19), and 5 min post-CEE 14 ± 2 (10-18)."
+  status: unverified
+
+mussalo-2025-drag-time-standard:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Introduction ([extracted.md#L23](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L23))"
+  quote: "Casualty drag has been identified to be a very important task, which soldiers should be able to perform in less than 5 min.8"
+  status: unverified
+
+mussalo-2025-literature-drag-parameters:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Introduction ([extracted.md#L25](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L25))"
+  quote: "Typically, subjects have dragged a simulated casualty, which has weighed 54-82 kg, in an upright position.10–12 Casualty drag distances have varied from 15 to 56 m.10,13,14"
+  status: unverified
+
+mussalo-2025-crawl-upright-biomechanics:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Discussion ([extracted.md#L162](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L162))"
+  quote: "Also, the nature of CEE transforms during the first 28 m, where the casualty is being dragged by crawling and then 20 m in the upright position. The biomechanics during the task changes significantly and raises the duration of CEE."
+  status: unverified
+
+
+mussalo-2025-baseline-anaerobic:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Results — Table 1 ([extracted.md#L99-L100](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L99-L100))"
+  quote: "| AC (W) | 573 ± 71 | 379−663 | ... | MAP (W) | 839 ± 147 | 547−1140 |"
+  status: unverified
+
+mussalo-2025-corr-ac:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Results — Table 2 ([extracted.md#L110](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L110))"
+  quote: "| AC | −0.78 ***"
+  status: unverified
+
+mussalo-2025-corr-map:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Results — Table 2 ([extracted.md#L114](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L114))"
+  quote: "| MAP | −0.72 ***"
+  status: unverified
+
+mussalo-2025-corr-lbm:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Results — Table 2 ([extracted.md#L112](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L112))"
+  quote: "| Lean body mass | −0.74 ***"
+  status: unverified
+
+
+mussalo-2025-baseline-strength:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Results — Table 1 ([extracted.md#L95-L98](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L95-L98))"
+  quote: "| Grip strength (kg) | 45.5 ± 7.0 | 32.5−62.0 | ... | Isometric bench press (kg) | 86 ± 16 | 62−118 | ... | Isometric leg press (kg) | 329 ± 98 | 171−547 | ... | Standing long jump (m) | 2.11 ± 0.26 | 1.65−2.48 |"
+  status: unverified
+
+mussalo-2025-corr-bench-press:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Results — Table 2 ([extracted.md#L116](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L116))"
+  quote: "| Isometric bench press | −0.69 ***"
+  status: unverified
+
+mussalo-2025-corr-leg-press:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Results — Table 2 ([extracted.md#L118](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L118))"
+  quote: "| Isometric leg press | −0.69 ***"
+  status: unverified
+
+mussalo-2025-corr-grip-strength:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Results — Table 2 ([extracted.md#L120](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L120))"
+  quote: "| Grip strength | −0.58 **"
+  status: unverified
+
+
+mussalo-2025-corr-long-jump:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Results — Table 2 ([extracted.md#L122](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L122))"
+  quote: "| Standing long jump | −0.57 **"
+  status: unverified
+
+mussalo-2025-corr-height:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Results — Table 2 ([extracted.md#L124](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L124))"
+  quote: "| Body height | −0.53 **"
+  status: unverified
+
+mussalo-2025-corr-fat-pct:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Results ([extracted.md#L103](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L103))"
+  quote: "Also, fat percentage was moderately correlated with ET (*r* = 0.48, *P* ≤ .05)."
+  status: unverified
+
+
+mussalo-2025-non-sig-aerobic-endurance:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Abstract — Results ([extracted.md#L13](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L13))"
+  quote: "Evacuation time correlated inversely and strongly with anaerobic capacity and power (*r* = −0.72-0.78, *P* ≤ .001), but not with aerobic fitness. Inverse and strong correlations were observed between ET and maximal strength variables (*r* = −0.58-0.69, *P* ≤ .01), whereas muscular endurance and ET revealed non-significant correlations."
+  status: unverified
+
+mussalo-2025-corr-12min-run:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Results — Table 2 ([extracted.md#L128](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L128))"
+  quote: "| 12-min run test | −0.40"
+  status: unverified
+
+mussalo-2025-corr-endurance-bodymass:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Results — Table 2 ([extracted.md#L129-L133](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L129-L133))"
+  quote: "| 1-min push-ups | −0.39 ... | Body mass | −0.30 ... | 1-min sit-ups | 0.05"
+  status: unverified
+
+mussalo-2025-regression-model:
+  source: mussalo-2025-military-casualty-evacuation-fitness
+  locator: "Results ([extracted.md#L148](../sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness/extracted.md#L148))"
+  quote: "The backward regression analysis showed that AC (standardized *β* = −0.52, *P* ≤ .001), fat percentage (standardized *β* = 0.40, *P* ≤ .001) and isometric leg press (standardized *β* = −0.25, *P* ≤ .1) altogether explained the variance in ET significantly by 84% (adjusted *R*2 = 0.84, *P* ≤ .001)."
+  status: unverified

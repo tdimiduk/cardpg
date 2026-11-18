@@ -673,6 +673,46 @@ modeling_physical_costs_of_effort:
             type: "empirical literature verification"
             author: "tdimiduk (human)"
             summary: "Empirical literature benchmark for Effect of Fatigue on Movement Patterns During a Loaded Ruck March."
+      - type: journal_article
+        title: "Muscle oxygen dynamics in elite climbers during finger-hang tests at varying intensities"
+        author: "Anna M. Feldmann, Daniel Erlacher, Simon Pfister, Ralph Lehmann"
+        year: 2020
+        doi_or_url: "https://doi.org/10.1038/s41598-020-60029-y"
+        local_archive: "sources/verisimilitude/feldmann-2020-climbing-forearm-oxygen-dynamics"
+        epistemic_grade: "primary_academic"
+        publication: "Scientific Reports"
+        description: >
+          Experimental sports physiology study (N=15 elite climbers) measuring flexor
+          digitorum profundus muscle oxygen saturation (SmO2 via NIRS), time to
+          minimum oxygenation (TTmin), and time to task failure (TTF) during sustained
+          dead-hangs at four intensities (BW+20%, BW, BW-20%, BW-40%). Quantifies
+          force-duration decay (TTF 47.7 s to 311.5 s) and consistent ischemic
+          deoxygenation floor (SmO2min 21.6-24.0%) at high intensities.
+        vetting:
+          - date: "2026-11-17"
+            type: "empirical literature verification"
+            author: "source_harvester"
+            summary: "Peer-reviewed experimental trial on PubMed Central (PMC7033122, Scientific Reports 2020) providing quantitative forearm flexor endurance times to failure and NIRS oxygenation kinetics."
+      - type: journal_article
+        title: "Physical Fitness Determinants of a Military Casualty Evacuation Test"
+        author: "Capt Jussi Mussalo, Heikki Kyröläinen, Jani P Vaara"
+        year: 2024
+        doi_or_url: "https://doi.org/10.1093/milmed/usae414"
+        local_archive: "sources/verisimilitude/mussalo-2025-military-casualty-evacuation-fitness"
+        epistemic_grade: "primary_academic"
+        publication: "Military Medicine"
+        description: >
+          Experimental study (n=25) quantifying physiological strain and physical
+          fitness determinants of simulated field casualty evacuation (80.2 kg
+          casualty dragged 48 m while wearing 11.7 kg combat gear): mean evacuation
+          time 87 +/- 32 s, peak heart rate 184 +/- 6 bpm, blood lactate 9.4 +/- 2.7
+          mmol/L, RPE 17 +/- 1, and correlations with anaerobic capacity (r=-0.78),
+          lean body mass (r=-0.74), and grip strength (r=-0.58).
+        vetting:
+          - date: "2026-11-17"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Physical Fitness Determinants of a Military Casualty Evacuation Test."
 
 ---
 modeling_injury_damage_harm:
@@ -954,6 +994,27 @@ modeling_injury_damage_harm:
             type: "empirical literature verification"
             author: "tdimiduk (human)"
             summary: "Empirical literature benchmark for Tetanus Prophylaxis."
+      - type: journal_article
+        title: "Suspension syndrome: a scoping review and recommendations from the International Commission for Mountain Emergency Medicine (ICAR MEDCOM)"
+        author: "Simon Rauch, Raimund Lechner, Giacomo Strapazzon, Robert B. Mortimer, John Ellerton, Sven Christoffer Skaiaa, Tobias Huber, Hermann Brugger, Mathieu Pasquier, Peter Paal"
+        year: 2023
+        doi_or_url: "https://doi.org/10.1186/s13049-023-01164-z"
+        local_archive: "sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom"
+        epistemic_grade: "primary_academic"
+        publication: "Scandinavian Journal of Trauma, Resuscitation and Emergency Medicine"
+        description: >
+          ICAR MEDCOM scoping review synthesizing 23 original physiological,
+          observational, and case-series studies on harness suspension syndrome.
+          Quantifies presyncope onset latencies across harness geometries (8-22 min
+          chest harness, 22-28 min sit harness, 13.4-59.7 min with mean 44.7 min in
+          experimental crossover trials), early renal plasma flow drop (8 min), arm
+          plexus injury (10-20 min without foot loops), and fatal/organ injury
+          thresholds (>2 h suspension).
+        vetting:
+          - date: "2026-11-17"
+            type: "empirical literature verification"
+            author: "source_harvester"
+            summary: "Peer-reviewed ICAR MEDCOM scoping review on PubMed Central (PMC10710713, 2023) establishing clinical pathophysiology, syncope latencies, and rescue positioning standards for harness suspension trauma."
 
 ---
 weaponry_and_armaments:
@@ -1932,6 +1993,67 @@ foundational_scientific_medical:
           type: "empirical literature verification"
           author: "tdimiduk"
           summary: "Empirical literature benchmark for Understanding a Player's Decision-Making Process in Team Sports: A Systematic Review of Empirical Evidence."
+    - type: report
+      title: "Performance of Home Smoke Alarms: Analysis of the Response of Several Available Technologies in Residential Fire Settings (NIST Technical Note 1455-1, February 2008 Revision)"
+      author: "Richard W. Bukowski, Richard D. Peacock, Jason D. Averill, Thomas G. Cleary, Nelson P. Bryner, William D. Walton, Paul A. Reneke, Erica D. Kuligowski"
+      year: 2008
+      doi_or_url: "https://doi.org/10.6028/NIST.tn.1455-1r2007"
+      local_archive: "sources/verisimilitude/bukowski-2008-residential-fire-tenability"
+      epistemic_grade: "governmental_standard"
+      publication: "National Institute of Standards and Technology (NIST)"
+      description: >
+        NIST Technical Note 1455-1 (Feb 2008 revision) documenting full-scale
+        enclosed residential compartment fire experiments, optical smoke obscuration
+        / extinction thresholds, upper-layer temperatures and radiant heat flux
+        limits, and toxic gas (CO, HCN, CO2, O2) Fractional Effective Dose (FED =
+        0.3 and 1.0) tenability timelines.
+      vetting:
+        - date: "2026-11-17"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Empirical literature benchmark for Performance of Home Smoke Alarms: Analysis of the Response of Several Available Technologies in Residential Fire Settings (NIST Technical Note 1455-1, February 2008 Revision)."
+    - type: journal_article
+      title: "Inhalation injury: epidemiology, pathology, treatment strategies"
+      author: "David J Dries, Frederick W Endorf"
+      year: 2013
+      doi_or_url: "https://doi.org/10.1186/1757-7241-21-31"
+      local_archive: "sources/verisimilitude/dries-2013-inhalation-injury"
+      epistemic_grade: "primary_academic"
+      publication: "Scandinavian Journal of Trauma, Resuscitation and Emergency Medicine"
+      description: >
+        Peer-reviewed clinical review on smoke inhalation injury covering thermal
+        upper airway edema and obstruction timelines, chemical tracheobronchitis,
+        bronchospasm, alveolar surfactant loss, bronchoscopic grading (Grades 0-4),
+        diagnostic signs (singed nasal hairs, carbonaceous sputum, soot, voice
+        changes), carboxyhemoglobin half-life (250 min room air; 40-60 min 100% O2)
+        and clinical thresholds, and hydrogen cyanide cytochrome oxidase inhibition.
+      vetting:
+        - date: "2026-11-17"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Empirical literature benchmark for Inhalation injury: epidemiology, pathology, treatment strategies."
+    - type: journal_article
+      title: "Causes of death and characteristics of non-survivors rescued during recreational mountain activities in Japan between 2011 and 2015: a retrospective analysis"
+      author: "Kazue Oshiro, Tomikazu Murakami"
+      year: 2022
+      doi_or_url: "https://doi.org/10.1136/bmjopen-2021-053935"
+      local_archive: "sources/verisimilitude/oshiro-2022-mountain-rescue-mortality-time-course"
+      epistemic_grade: "primary_academic"
+      publication: "BMJ Open"
+      description: >
+        Retrospective 5-year mountain SAR epidemiology study (6,159 rescues, 548
+        non-survivors, Japan 2011-2015) quantifying cause-of-death profiles (trauma
+        49.1% [94% falls], hypothermia 14.8%, cardiac 13.1%, avalanche 6.6%), late-
+        day twilight callout cascades (49% of hypothermia callouts 17:00-06:00),
+        delayed off-site reporting due to Stage >=2 hypothermia cognitive impairment
+        (59.7%), secondary trauma-to-hypothermia progression (17.5%), solo vs.
+        accompanied risk, and survival time horizons (>6 h trauma and >1 h cardiac
+        zero survival vs. >6 h hypothermia survival).
+      vetting:
+        - date: "2026-11-17"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Empirical literature benchmark for Causes of death and characteristics of non-survivors rescued during recreational mountain activities in Japan between 2011 and 2015: a retrospective analysis."
 
 ---
 modeling_logistics_transport_materials:
@@ -2366,6 +2488,93 @@ modeling_social_psychology_legal:
           type: "empirical literature verification"
           author: "tdimiduk (human)"
           summary: "Empirical literature benchmark for Cognitive Load Impairs Time to Initiate and Complete Shooting Tasks in ROTC Members."
+    - type: working_paper
+      title: "Cowards and Heroes: Group Loyalty in the American Civil War"
+      author: "Dora L. Costa, Matthew E. Kahn"
+      year: 2001
+      doi_or_url: "https://doi.org/10.3386/w8627"
+      local_archive: "sources/verisimilitude/costa-2001-cowards-and-heroes-group-loyalty"
+      epistemic_grade: "primary_academic"
+      publication: "National Bureau of Economic Research (NBER Working Paper No. 8627)"
+      description: >
+        Large-scale empirical competing-risk hazard analysis of 31,854 enlisted
+        Union Army soldiers across 303 infantry companies quantifying unit cohesion
+        breakdown (desertion, AWOL, arrest) and officer promotion under combat
+        casualties, defeat/morale decline, peer desertion contagion, and group
+        demographic fragmentation.
+      vetting:
+        - date: "2026-11-17"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Primary empirical hazard-model analysis of 31,854 soldiers across 303 Union Army companies (later published in Quarterly Journal of Economics, 2003), providing exact hazard ratios and predicted probability shifts for desertion, AWOL, arrest, and officer promotion under company mortality, morale shocks, and social fragmentation."
+    - type: journal_article
+      title: "A Partial Order Scalogram Analysis of Communication Behavior in Crisis Negotiation with the Prediction of Outcome"
+      author: "Paul J. Taylor"
+      year: 2002
+      doi_or_url: "https://doi.org/10.1108/eb022865"
+      local_archive: "sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome"
+      epistemic_grade: "primary_academic"
+      publication: "International Journal of Conflict Management"
+      description: >
+        Empirical Partial Order Scalogram Analysis (POSAC) of 189 interaction
+        episodes across 9 real police hostage and barricade crisis negotiations
+        (~20,600 thought units) comparing peaceful surrender vs. unsuccessful
+        breakdown (suicide or tactical assault). Quantifies expressive vs.
+        instrumental and distributive vs. integrative shifts over time, showing that
+        Distributive-Expressive hostility and low Integrative-Instrumental problem
+        solving predict failure above a Joint competitive threshold (>98.31; struct
+        sum >=8) with 6.9% episode misclassification, while late-stage competitive
+        slopes differentiate unsuccessful escalations (Mean R^2 = .25) from peaceful
+        de-escalation (Mean R^2 = .18).
+      vetting:
+        - date: "2026-11-17"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Empirical literature benchmark for A Partial Order Scalogram Analysis of Communication Behavior in Crisis Negotiation with the Prediction of Outcome."
+    - type: journal_article
+      title: "Social Influence on Evacuation Behavior in Real and Virtual Environments"
+      author: "Max Kinateder, William H. Warren"
+      year: 2016
+      doi_or_url: "https://doi.org/10.3389/frobt.2016.00043"
+      local_archive: "sources/verisimilitude/kinateder-2016-social-influence-evacuation"
+      epistemic_grade: "primary_academic"
+      publication: "Frontiers in Robotics and AI"
+      description: >
+        Controlled real-world and virtual-reality fire-alarm evacuation experiment
+        (N=150) quantifying positive and negative peer social influence on flight
+        initiation vs. task continuation. Demonstrates 76% evacuation (38/50, odds
+        leaving = 5.41) with an active fleeing bystander, 52% alone (26/50), and 18%
+        (9/50, odds staying = 15.58) with a passive stationary bystander (active vs.
+        passive OR = 90.16), alongside pre-movement latencies of 15.73-30.81 s and
+        movement times of 5.33-12.37 s.
+      vetting:
+        - date: "2026-11-17"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Peer-reviewed open-access experimental study quantifying social contagion of evacuation vs. behavioral inaction in matched real and virtual fire-alarm environments."
+    - type: journal_article
+      title: "Does Third-Party Intervention Matter? A Video-Based Analysis of the Effect of Third-Party Intervention on the Continuation of Interpersonal Conflict Behaviour"
+      author: "Peter Ejbye-Ernst"
+      year: 2023
+      doi_or_url: "https://doi.org/10.1093/bjc/azab121"
+      local_archive: "sources/verisimilitude/ejbye-ernst-2023-third-party-intervention-conflict"
+      epistemic_grade: "primary_academic"
+      publication: "The British Journal of Criminology, 63(1), 78-96"
+      description: >
+        Fixed-effects panel logistic regression of 52 CCTV-recorded public
+        interpersonal conflicts (1,274 3-second antagonist-segment observations
+        across 122 antagonists) quantifying conflict continuation vs.
+        discontinuation odds ratios after third-party intervention (OR = 0.512
+        overall, p < 0.001; OR = 0.492 for violent continuation, p = 0.041),
+        physically forceful intervention (OR = 0.416 pooled, p < 0.001), and failed
+        non-forceful expressed disapproval (OR = 1.119 pooled, p = 0.664; OR = 1.716
+        out-group, p = 0.134), with robustness across 1-5 second windows and
+        behavioral coding of spatial invasion and physical aggression.
+      vetting:
+        - date: "2026-11-17"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Empirical literature benchmark for Does Third-Party Intervention Matter? A Video-Based Analysis of the Effect of Third-Party Intervention on the Continuation of Interpersonal Conflict Behaviour."
 
 ---
 modeling_arcane_sensory_electrotrauma:
