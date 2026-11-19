@@ -154,22 +154,10 @@ rauch-2023-brachial-plexus-10-20min:
   quote: "Arm plexus damage in chest harness after 10 to 20 min of free suspension, if no foot loops were used"
   status: unverified
 
-rauch-2023-lethality-2h-threshold:
-  source: rauch-2023-suspension-syndrome-icar-medcom
-  locator: "Table 1 (Flora et al. [2], 1972), lines 43-44 ([extracted.md#L44](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L44))"
-  quote: "Death occurred regularly after suspension longer than two hours"
-  status: unverified
-
 rauch-2023-rhabdomyolysis-aki-2h:
   source: rauch-2023-suspension-syndrome-icar-medcom
   locator: "Discussion > Diagnosis and treatment, line 162 ([extracted.md#L162](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L162))"
   quote: "Rhabdomyolysis from lower extremity ischaemia should be suspected in cases where there has been more than 2 h of passive suspension [2, 3, 7]. Hyperkalaemia and kidney failure could develop in both the conscious and unconscious patient."
-  status: unverified
-
-rauch-2023-rhabdomyolysis-1h-heatstroke:
-  source: rauch-2023-suspension-syndrome-icar-medcom
-  locator: "Table 1 (Goossens et al. [35], 2014), lines 77-78 ([extracted.md#L78](../sources/verisimilitude/rauch-2023-suspension-syndrome-icar-medcom/extracted.md#L78))"
-  quote: "Combination of heat stroke and suspension syndrome after 1 h of suspension Unconsciousness, rhabdomyolysis, and acute kidney injury"
   status: unverified
 
 rauch-2023-post-rescue-cardiac-arrest-60min:

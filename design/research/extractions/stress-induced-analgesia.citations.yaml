@@ -70,12 +70,6 @@ marques-2024-nan-post-stress:
   quote: "AEA+NAN-administration after 1 h CS led to a constant level of c-SIA. The PPT of 1 h CS+AEA+NAN-animals were lower than the 1 h CS+AEA+DPAT-animals’ ones at the 10th and 20th min but they exceeded them from the 30th min until the 50th min of the experiment (Figure 2B)."
   status: unverified
 
-marques-2024-cb1-post-maintenance:
-  source: marques-2024-cannabinoid-serotonergic-sia
-  locator: "extracted.md#L119 ([extracted.md#L119](../sources/verisimilitude/marques-2024-cannabinoid-serotonergic-sia/extracted.md#L119))"
-  quote: "AM+DPAT-administration after 1 h CS decreased PPT at the 10th min compared with 1 h CS+AEA+DPAT-animals’ ones, with no c-SIA detected at the 20th min, and a tendency toward hyperalgesia from the 30th min to the end of the experiment (1 h CS+AM+DPAT, Figure 2B)."
-  status: unverified
-
 marques-2024-system-roles:
   source: marques-2024-cannabinoid-serotonergic-sia
   locator: "extracted.md#L147 ([extracted.md#L147](../sources/verisimilitude/marques-2024-cannabinoid-serotonergic-sia/extracted.md#L147))"

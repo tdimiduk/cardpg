@@ -52,12 +52,6 @@ climbing-grip-ischemia-and-ttf:
   quote: "$23\\text{ mm}$ wooden rung depth ... BW: $21.6 \\pm 6.4\\%$; BW $+20\\%$: $24.0 \\pm 7.0\\%$ ... Time to minimum oxygenation ... BW: $66.9 \\pm 20.8\\text{ s}$; BW $+20\\%$: $39.7 \\pm 12.8\\text{ s}$; BW $-20\\%$: $67.5 \\pm 33.1\\text{ s}$ ... Time to task failure ... BW: $77.5 \\pm 27.8\\text{ s}$; BW $+20\\%$: $47.7 \\pm 12.4\\text{ s}$; BW $-20\\%$: $106.4 \\pm 24.5\\text{ s}$"
   status: unverified
 
-climbing-harness-suspension-and-aki:
-  source: design/research/extractions/climbing-fatigue-fall-impact-and-belay-failure.md
-  locator: "Sections 2–3 ([climbing-fatigue-fall-impact-and-belay-failure.md#L39-L60](../extractions/climbing-fatigue-fall-impact-and-belay-failure.md#L39-L60))"
-  quote: "Lower-limb venous pooling without systemic change until sudden drop in heart rate, blood pressure, stroke volume, and cerebral oxygenation ... $30\\%$ sudden pre-syncope ... $10\\%$ syncope ... onset abrupt to minutes after first signs ... $2\\text{–}4\\text{ min}$ tolerated in vertical armpit sling ... Chest harness aborted after $8\\text{–}22\\text{ min}$ ... $5\\text{–}56\\text{ min}$ tolerance ... Glomerular filtration and renal plasma flow drop after $8\\text{ min}$ ... Arm (brachial) plexus damage after $10\\text{–}20\\text{ min}$ ... Death occurred regularly after suspension $> 2\\text{ h}$ ... $> 2\\text{ h}$ passive suspension triggers suspicion of lower-extremity ischaemic rhabdomyolysis, hyperkalaemia, and acute kidney injury"
-  status: unverified
-
 postural-mos-step-and-reversion:
   source: design/research/extractions/postural-perturbation-and-balance-recovery.md
   locator: "Sections 1–2 ([postural-perturbation-and-balance-recovery.md#L39-L67](../extractions/postural-perturbation-and-balance-recovery.md#L39-L67))"
@@ -100,18 +94,6 @@ cold-water-shivering-cessation:
   quote: "Shivering ceases at **$30\\text{–}32^\\circ\\text{C}$**"
   status: unverified
 
-sia-cb1-rebound-hyperalgesia:
-  source: design/research/extractions/stress-induced-analgesia.md
-  locator: "Sections 2 & 5 ([stress-induced-analgesia.md#L65](../extractions/stress-induced-analgesia.md#L65))"
-  quote: "total loss of analgesia by 20 minutes, and rebound hyperalgesia (pain sensitivity worse than non-stressed baseline) between 30 and 50 minutes."
-  status: unverified
-
-standoff-posac-threshold-failure:
-  source: design/research/extractions/crisis-negotiation-and-standoff-escalation.md
-  locator: "Section 1 ([crisis-negotiation-and-standoff-escalation.md#L40-L44](../extractions/crisis-negotiation-and-standoff-escalation.md#L40-L44))"
-  quote: "Joint score ($X + Y$, range $0\\text{–}200$) $> 98.31$ ... Struct sum $\\ge 8$ ... $13$ incorrect predictions ($6.9\\%$ of $189$ episodes) ... Episodes passing the upper competitive boundary predict unsuccessful outcome even if later episodes return below threshold ... Above solid line: $2.62\\times$ more likely unsuccessful"
-  status: unverified
-
 assault-policing-force-and-forward-panic:
   source: design/research/extractions/violent-assault-cues-and-rapid-incapacitation.md
   locator: "Sections 6–7 ([violent-assault-cues-and-rapid-incapacitation.md#L100-L115](../extractions/violent-assault-cues-and-rapid-incapacitation.md#L100-L115))"
@@ -122,12 +104,6 @@ face-work-deception-trust-deficit:
   source: design/research/extractions/interpersonal-face-work-and-trust-repair.md
   locator: "Section 4 ([interpersonal-face-work-and-trust-repair.md#L93](../extractions/interpersonal-face-work-and-trust-repair.md#L93))"
   quote: "active deception inflicts an enduring -0.37 penalty on long-term passing probability ... trust never fully recovers even after multiple cooperative rounds and apologies"
-  status: unverified
-
-small-group-peer-flight-contagion:
-  source: design/research/extractions/small-group-cohesion-and-panic-rout.md
-  locator: "Section 2 ([small-group-cohesion-and-panic-rout.md#L60](../extractions/small-group-cohesion-and-panic-rout.md#L60))"
-  quote: "$\\text{OR} = 5.41 / 0.06 = 90.16$ ... $90\\times$ higher odds of evacuating with an active fleeing peer vs. a passive stationary peer"
   status: unverified
 
 heat-uchs-and-ehs-cliff:
@@ -244,28 +220,10 @@ climbing-grip-offload-reperfusion:
   quote: "BW $-40\\%$: $311.5 \\pm 209.0\\text{ s}$ ... Partial muscle reperfusion"
   status: unverified
 
-climbing-harness-dorsal-tilt-and-immobility:
-  source: design/research/extractions/climbing-fatigue-fall-impact-and-belay-failure.md
-  locator: "Section 2 ([climbing-fatigue-fall-impact-and-belay-failure.md#L44-L49](../extractions/climbing-fatigue-fall-impact-and-belay-failure.md#L44-L49))"
-  quote: "rear attachment angle $> 35^\\circ$ between torso and line ... Active leg movement maintains and restores venous return; syndrome results from passive, immobile suspension"
-  status: unverified
-
-climbing-harness-post-rescue-60min:
-  source: design/research/extractions/climbing-fatigue-fall-impact-and-belay-failure.md
-  locator: "Section 3 ([climbing-fatigue-fall-impact-and-belay-failure.md#L61-L62](../extractions/climbing-fatigue-fall-impact-and-belay-failure.md#L61-L62))"
-  quote: "$1\\text{ h}$ suspension combined with heat stroke ... $\\le 60\\text{ min}$ after rescue classified as Acute post-suspension cardiac arrest; $> 60\\text{ min}$ classified as Subacute suspension syndrome"
-  status: unverified
-
 option-generation-scene-change-latency:
   source: design/research/extractions/option-generation-and-decision-bandwidth.md
   locator: "Section 2 ([option-generation-and-decision-bandwidth.md#L42](../extractions/option-generation-and-decision-bandwidth.md#L42))"
   quote: "Detecting critical spatial changes in unstructured scenes requires $+3.1\\text{ to }+3.3\\text{ s}$ longer than in structured formations"
-  status: unverified
-
-small-group-premovement-and-passive-flight:
-  source: design/research/extractions/small-group-cohesion-and-panic-rout.md
-  locator: "Sections 2–3 ([small-group-cohesion-and-panic-rout.md#L56-L71](../extractions/small-group-cohesion-and-panic-rout.md#L56-L71))"
-  quote: "Passive stationary bystander: $9/50$ ($18\\%$) ... Real: Control $26.10 \\pm 19.30\\text{ s}$ ... VR: Control $15.73 \\pm 10.20\\text{ s}$, Active $30.81 \\pm 44.64\\text{ s}$"
   status: unverified
 
 fire-co-hcn-and-mortality:
@@ -306,7 +264,7 @@ face-work-cortisol-and-deception-cost:
 
 standoff-bystander-intervention-decay:
   source: design/research/extractions/crisis-negotiation-and-standoff-escalation.md
-  locator: "Section 2 ([crisis-negotiation-and-standoff-escalation.md#L62-L73](../extractions/crisis-negotiation-and-standoff-escalation.md#L62-L73))"
+  locator: "Section 2 ([crisis-negotiation-and-standoff-escalation.md#L57-L68](../extractions/crisis-negotiation-and-standoff-escalation.md#L57-L68))"
   quote: "Face moved within a few centimeters ... Aggressive gestures ... $\\text{OR} = 0.815$ ns ... $\\text{OR} = 1.716$ ns ... Pooled physically forceful intervention ... $\\text{OR} = 0.416$ ... Direct physical suppression decays rapidly beyond $3\\text{ s}$"
   status: unverified
 
@@ -362,12 +320,6 @@ wildlife-antivenom-mismatch-and-vent-gap:
   source: design/research/extractions/dangerous-wildlife-encounters-and-envenomation.md
   locator: "Section 2 ([dangerous-wildlife-encounters-and-envenomation.md#L78-L104](../extractions/dangerous-wildlife-encounters-and-envenomation.md#L78-L104))"
   quote: "Frequently misidentified as _E. carinatus_ in Kerala ... fails to reverse established krait paralysis ... Up to 80% experience anaphylactoid, pyrogenic, or late serum sickness reactions ... only 1 of 42 (2.4%) requiring ventilation intubated in northwest India"
-  status: unverified
-
-climbing-harness-leg-support-knee-strap:
-  source: design/research/extractions/climbing-fatigue-fall-impact-and-belay-failure.md
-  locator: "Section 2 ([climbing-fatigue-fall-impact-and-belay-failure.md#L43-L48](../extractions/climbing-fatigue-fall-impact-and-belay-failure.md#L43-L48))"
-  quote: "pallor, cold sweat, nausea, upper-extremity paraesthesia ... Harness with leg support doubled suspension tolerance time ... $11\\%$ developed symptoms with knee strap vs. $87\\%$ with $50^\\circ$ head-up tilt"
   status: unverified
 
 fire-closed-door-corridor-delay:
@@ -426,7 +378,7 @@ heat-eamc-cwi-and-iced-sheets:
 
 sia-structural-fracture-40min:
   source: design/research/extractions/stress-induced-analgesia.md
-  locator: "Sections 1 & 3 ([stress-induced-analgesia.md#L29-L89](../extractions/stress-induced-analgesia.md#L29-L89))"
+  locator: "Sections 1 & 3 ([stress-induced-analgesia.md#L29-L84](../extractions/stress-induced-analgesia.md#L29-L84))"
   quote: "SIA suppresses _subjective pain perception_, but provides **zero structural fortification to tissues** ... Mechanical threshold significantly elevated for $\\ge 40\\text{ min}$"
   status: unverified
 

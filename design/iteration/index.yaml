@@ -35,6 +35,17 @@ active_design_exploration:
     - core-concept:consequences
     - core-concept:harm
     - core-concept:action-resolution
+  - path: iteration/resolution/consequence-progression-design-space.md
+    purpose: Design brief mapping empirical crisis progression archetypes, non-linear
+      severity cliffs, warning windows, and rescuer burden into the consequence progression
+      design space.
+    tags:
+    - doc-type:iteration
+    - audience:designer-facing
+    - core-concept:consequences
+    - core-concept:harm
+    - core-concept:action-resolution
+    - track:verisimilitude
   - path: iteration/resolution/candidates/resolution-as-negotiation.md
     purpose: What could a resolution system look like that treated the resolution
       of an action or an attack as a structured negotiation.

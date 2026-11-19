@@ -208,12 +208,6 @@ marques-2024-cold-sia:
   quote: "In the 1h CS group, we observed an increase in PPT values compared with those of the control animals. One-way ANOVA showed a significant effect—_p_-values were <0.00001 (F = 2749.61972 on the 10th min; F = 1375.5814 on the 20th min; F = 1962.33333 on the 30th min; F = 2373.71795 on the 40th min) for the whole time estimated (Figure 1)."
   status: unverified
 
-marques-2024-cb1-post-maintenance:
-  source: marques-2024-cannabinoid-serotonergic-sia
-  locator: "extracted.md#L119 ([extracted.md#L119](../sources/verisimilitude/marques-2024-cannabinoid-serotonergic-sia/extracted.md#L119))"
-  quote: "AM+DPAT-administration after 1 h CS decreased PPT at the 10th min compared with 1 h CS+AEA+DPAT-animals’ ones, with no c-SIA detected at the 20th min, and a tendency toward hyperalgesia from the 30th min to the end of the experiment (1 h CS+AM+DPAT, Figure 2B)."
-  status: unverified
-
 statpearls-2023-whiplash-acute-presentation:
   source: statpearls-2023-cervical-whiplash-biomechanics
   locator: "History and Physical ([source.md#L35-L37](../sources/verisimilitude/statpearls-2023-cervical-whiplash-biomechanics/source.md#L35-L37))"

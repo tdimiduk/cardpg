@@ -62,7 +62,6 @@ SIA is not a monolithic adrenaline rush; it is mediated across distinct anatomic
 
 - **Receptors & Ligands:** Retrograde activation of presynaptic cannabinoid type 1 ($\text{CB}_1$) receptors by lipid ligands anandamide (AEA) and 2-arachidonoylglycerol (2-AG) across the amygdala, hippocampus, PAG, RVM, and spinal dorsal horn.[^marques-2024-ecs-mechanisms]
 - **Post-Stress Maintenance Dominance:** While serotonergic signaling triggers the initial onset of SIA, $\text{CB}_1$ receptor activity is mechanistically responsible for **sustaining** antinociception once the stressor ceases.[^marques-2024-system-roles]
-- **Rebound Hyperalgesia under Blockade:** Blocking $\text{CB}_1$ receptors with an antagonist (AM251) post-stress causes a rapid breakdown of antinociception within 10 minutes, total loss of analgesia by 20 minutes, and rebound hyperalgesia (pain sensitivity worse than non-stressed baseline) between 30 and 50 minutes.[^marques-2024-cb1-post-maintenance]
 - **HPA Axis Regulation:** Endocannabinoids provide essential negative feedback to the hypothalamic-pituitary-adrenal (HPA) axis, acting as an off-switch for excessive neuroendocrine alarm.[^marques-2024-hpa-negative-feedback]
 
 ### 1.3. Serotonergic Pathways ($5\text{-HT}_{1\text{A}}$)
@@ -70,10 +69,6 @@ SIA is not a monolithic adrenaline rush; it is mediated across distinct anatomic
 - **Circuitry:** Descending projections from the midbrain dorsal and median raphe nuclei express $5\text{-HT}_{1\text{A}}$ receptors on spinal nociceptive interneurons.[^marques-2024-raphe-serotonin]
 - **"All-or-Nothing" Induction Gate:** Pharmacological blockade of $5\text{-HT}_{1\text{A}}$ receptors (with NAN-190) prior to acute stress **completely abolishes** the induction of SIA.[^marques-2024-serotonin-all-or-nothing] Intact $5\text{-HT}_{1\text{A}}$ signaling is an absolute physiological prerequisite for triggering the cascade.[^marques-2024-all-or-nothing-principle]
 - **Post-Stress Re-Sensitization:** Conversely, blocking $5\text{-HT}_{1\text{A}}$ receptors _after_ stress exposure artificially prolongs analgesia, confirming that post-stress serotonergic activity normally serves to terminate SIA and restore protective pain awareness.[^marques-2024-nan-post-stress] [^marques-2024-all-or-nothing-principle]
-
-### 1.4. Noradrenergic descending inhibition
-
-- Acute sympathetic activation triggers descending noradrenergic efferents from the locus coeruleus and A7 cell groups to release norepinephrine in the dorsal horn, stimulating $\alpha_2$-adrenergic receptors to hyperpolarize projection neurons and suppress nociceptive transmission.
 
 ---
 
@@ -91,7 +86,7 @@ SIA is not a monolithic adrenaline rush; it is mediated across distinct anatomic
 | **Stressor Effect on Sensitization Rate** | Not measured                                                                                                                                                                    | **Zero effect on summation slope:** $b = 0.12, \text{SE} = 0.17, p = 0.50$[^matre-2022-initial-vs-slope]                                                                                    |
 | **Opioid Blockade Interaction**           | N/A (investigated ECS / $5\text{-HT}_{1\text{A}}$)                                                                                                                              | Main SIA effect intact under naltrexone ($b = -3.35, p < 0.001$; drug interaction $p = 0.97$)[^matre-2022-nonopioid-persistence]                                                            |
 | **High Reactor Paradox**                  | Pre-stress AEA + DPAT potentiates threshold ($p = 0.000021$)[^marques-2024-pre-potentiation]                                                                                    | Naltrexone in high stress reactors produced _greater_ initial antinociception ($b = -4.40, p < 0.001$)[^matre-2022-paradoxical-analgesia]                                                   |
-| **Time Course & Decay**                   | Sustained through $40\text{ min}$; decays by $50\text{ min}$. Collapses by $20\text{ min}$ if $\text{CB}_1$ blocked post-stress[^marques-2024-cb1-post-maintenance]             | Evaluated immediately post-stressor (~16–30 min post-induction)[^matre-2022-study-design]                                                                                                   |
+| **Time Course & Decay**                   | Sustained through $40\text{ min}$[^marques-2024-cold-sia]                                                                                                                       | Evaluated immediately post-stressor (~16–30 min post-induction)[^matre-2022-study-design]                                                                                                   |
 
 ---
 
@@ -124,27 +119,9 @@ Pain Rating (0-100)
 
 ---
 
-### 2.3. Temporal Kinetics and the Post-Stress Decay Curve
+### 2.3. Temporal Kinetics Post-Stress
 
-```
-Analgesic Threshold (PPT Arbitrary Units)
-High |   [c-SIA Intact]
-     |   *--------*--------*--------*
-     |                               \
-     |   [CB1 Receptor Blocked Post-Stress]
-     |   *                             \
-     |    \                             * [Natural Physiological Decay: ~50 min]
-     |     \  [No SIA: 20 min]
-     |      *--------*
-Low  |                \  [Rebound Hyperalgesia: 30-50 min]
-     |                 *--------*
-     +--------------------------------------------------------> Time Post-Stress (min)
-     0        10       20       30       40       50
-```
-
-- **Active Maintenance Window (0–40 Minutes):** Following acute stress exposure, antinociception remains robust and statistically stable through 40 minutes post-crisis.[^marques-2024-cold-sia]
-- **Physiological Decay (~50 Minutes):** Endocannabinoid signaling declines and descending serotonergic/noradrenergic tone normalizes, causing antinociceptive thresholds to decay back toward baseline by approximately 50 minutes.[^marques-2024-cold-sia]
-- **Rebound Hyperalgesia:** If the maintenance cascade is disrupted or exhausted (modeled by $\text{CB}_1$ receptor blockade), antinociception collapses within 20 minutes and transitions into severe rebound hyperalgesia (elevated pain sensitivity well above baseline) between 30 and 50 minutes.[^marques-2024-cb1-post-maintenance]
+- **Active Maintenance Window (0–40 Minutes):** Following acute stress exposure, antinociception remains robust and statistically elevated through 40 minutes post-crisis.[^marques-2024-cold-sia]
 
 ---
 
@@ -175,17 +152,3 @@ Under SIA, this biological governor is offline.[^marques-2024-protective-paradox
      - Hairline, undisplaced stress fractures are sheared into displaced, compound fractures.
      - Partial ligament tears are converted into complete joint capsule dislocations.
      - Elevated heart rate and blood pressure from continued exertion rip open clotting lacerations, vastly accelerating hemorrhagic shock.
-
----
-
-## 4. The Post-Combat State: Autonomic Collapse and Parasympathetic Rebound
-
-When acute life-threatening danger resolves, the organism experiences a profound neuroendocrine and autonomic whiplash:
-
-1. **Sympathetic Withdrawal:** Catecholamines (epinephrine, norepinephrine) rapidly clear from active synapses.
-2. **Parasympathetic Overcompensation ("The Crash"):** To protect the cardiovascular system from prolonged hypertension and tachycardia, the vagus nerve and parasympathetic system trigger dramatic rebound overcompensation:
-   - Systemic peripheral vasodilation drops blood pressure sharply.
-   - Core muscular tone collapses, producing tremors, postural ataxia, and nausea.
-   - Cognitive lethargy and acute disorientation set in.
-3. **The Sensory Rebound:** As endocannabinoid and descending monoaminergic inhibition fade (between 30 and 50 minutes), the cumulative tissue trauma sustained across the entire encounter registers simultaneously.[^marques-2024-cb1-post-maintenance]
-4. **Functional Vulnerability:** The victor of an armed engagement is frequently incapacitated within 15–30 minutes of the fight's conclusion—not by their opponent's continuing attacks, but by the collapse of their own physiological stress buffer.

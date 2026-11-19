@@ -100,36 +100,6 @@ taylor-2002-loading-int-exp:
   quote: "Note: Q partitioning loading coefficient = .86"
   status: unverified
 
-taylor-2002-joint-score-threshold:
-  source: taylor-2002-posac-crisis-negotiation-outcome
-  locator: "Results: Discriminating Successful and Unsuccessful Negotiations, p. 24 ([extracted.txt#L1355-L1357](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1355-L1357))"
-  quote: "The sum of these two base coordinates produces a Joint score (which ranges from 0 to 200), according to which a final episode of interaction scoring over 98.31 is associated with an unsuccessful negotiation."
-  status: unverified
-
-taylor-2002-struct-sum-threshold:
-  source: taylor-2002-posac-crisis-negotiation-outcome
-  locator: "Results: Discriminating Successful and Unsuccessful Negotiations, p. 24 ([extracted.txt#L1362-L1367](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1362-L1367))"
-  quote: "In the current project, a final episode whose sum of scores across the structs is equal to or greater than 8 (12 is the highest score according to the present classification) will end in failure, regardless of the position of these scores in the profile. In other words, the prognosis of outcome relates directly to the degree of competitiveness in interaction and is not particularly influenced by the kind of behavior that occurs."
-  status: unverified
-
-taylor-2002-solid-line-error-rate:
-  source: taylor-2002-posac-crisis-negotiation-outcome
-  locator: "Results: Discriminating Successful and Unsuccessful Negotiations, p. 24 ([extracted.txt#L1339-L1345](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1339-L1345))"
-  quote: "The differentiation between the two groups is so distinct that the region that encapsulated the concluding episodes of unsuccessful incidents contained only 13 incorrect predictions (6.9% of total episodes), isolated episodes from negotiations that ended successfully. Thus, an episode involving behavior whose profile is located to the right of the discriminating level would be prognosed as almost certainly ending unsuccessfully, even when subsequent interactions fall below this critical threshold."
-  status: unverified
-
-taylor-2002-broken-line-percentages:
-  source: taylor-2002-posac-crisis-negotiation-outcome
-  locator: "Results: Discriminating Successful and Unsuccessful Negotiations, p. 26 ([extracted.txt#L1440-L1444](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1440-L1444))"
-  quote: "For instance, the broken line overlaid in Figure 6 produces a region containing 54 (59%) of the interactions relating to unsuccessful negotiations while only incorrectly partitioning 23 (24%) of the ... interactions. This leaves only 41% of unsuccess ful episodes, but over 76% of successful episodes in the broad lower region."
-  status: unverified
-
-taylor-2002-threshold-odds-ratios:
-  source: taylor-2002-posac-crisis-negotiation-outcome
-  locator: "Results: Discriminating Successful and Unsuccessful Negotiations, p. 26 ([extracted.txt#L1447-L1452](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1447-L1452))"
-  quote: "For example, episodes falling above the solid line are 2.62 times more likely to be associated with unsuccessful rather than successful negotiations. In contrast, episodes falling between the solid line and the broken line are 2.00 times more likely to be unsuccessful, while episodes falling below the broken line are 1.95 times more likely to end in success."
-  status: unverified
-
 taylor-2002-longitudinal-unsuccessful-summary:
   source: taylor-2002-posac-crisis-negotiation-outcome
   locator: "Results: Longitudinal Trend along the Distributive Partial-Order, p. 27 ([extracted.txt#L1528-L1538](../sources/verisimilitude/taylor-2002-posac-crisis-negotiation-outcome/extracted.txt#L1528-L1538))"

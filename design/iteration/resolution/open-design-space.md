@@ -116,6 +116,7 @@ Any mechanism for converting `Impact` into consequences lives in a web of compet
 
 When an idea or seed matures enough to test as a full candidate, cross-check it against:
 
+- **[consequence-progression-design-space.md](consequence-progression-design-space.md)** — Consequence progression drivers, non-linear severity cliffs, warning windows, and rescuer inheritance from `crisis-progression-and-warning-signs.md`.
 - **[candidates/README.md](candidates/README.md)** — Active candidate proposals and standalone exploration seeds.
 - **[constraints.md](constraints.md)** — Detailed specification of settled engine invariants.
 - **[pitfalls.md](pitfalls.md)** — Catalog of recurring failure modes and the proposal audit checklist.
