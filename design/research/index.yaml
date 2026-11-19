@@ -536,10 +536,9 @@ design_process_and_research:
     - core-concept:consequences
     - core-concept:verisimilitude
   - path: research/synthesis/crisis-progression-and-warning-signs.md
-    purpose: Cross-cutting synthesis integrating Phase 1 and Phase 2 crisis extractions
-      with existing empirical bedrock into three progression archetypes (eroding,
-      threshold cliffs, first-contact), seven cross-domain compounding chains, and
-      observable warning windows.
+    purpose: Cross-cutting synthesis integrating 22 empirical extractions into three
+      progression archetypes (eroding, threshold cliffs, first-contact), six cross-domain
+      compounding chains, and observable warning windows.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing

@@ -97,7 +97,7 @@ epistemic_status:
 | Document                                                                                                                                                | Summary                                                                                                                                                          |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Option-Generation Bandwidth, Bailout Selection, and Protective Concessions Across Time Horizons](synthesis/option-generation-and-bailout-bandwidth.md) | Cross-cutting synthesis bridging empirical extractions on option-generation bandwidth, sensorimotor timing, martial yielding, postural recovery, load carriag... |
-| [Crisis Progression Archetypes, Compounding Cascades, and Observable Warning Windows](synthesis/crisis-progression-and-warning-signs.md)                | Cross-cutting synthesis integrating Phase 1 and Phase 2 crisis extractions with existing empirical bedrock into three progression archetypes (eroding, thresh... |
+| [Crisis Progression Archetypes, Compounding Cascades, and Observable Warning Windows](synthesis/crisis-progression-and-warning-signs.md)                | Cross-cutting synthesis integrating 22 empirical extractions into three progression archetypes (eroding, threshold cliffs, first-contact), six cross-domain c... |
 
 ### Empirical Extractions (`extractions/`)
 
