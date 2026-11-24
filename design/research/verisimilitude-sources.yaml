@@ -520,6 +520,192 @@ modeling_armor_weapons_combat:
             type: "empirical literature verification"
             author: "worker_harvester (automated_cli)"
             summary: "Tier 4 experimental archaeology (EXARC Journal Issue 2019/3 Unreviewed Mixed Matters Article, CC BY 4.0); passes 4-Filter Gray Literature Rubric via range telemetry (49 m/s at 50 cm, 15 m range, 72 lb cherry-wood bow), metallographic validation (180-190 HV1), and exact board/leather specifications (9 mm limewood, 2.5 mm fish-glued cow leather, N=2 target-shields)."
+      - type: journal_article
+        title: "Shields and Hide. On the Use of Hide in Germanic Shields of the Iron Age and Viking Age"
+        author: "Rolf Fabricius Warming, René Larsen, Dorte V. P. Sommer, Luise Ørsted Brandt, Xenia Pauli Jensen"
+        year: 2020
+        doi_or_url: "https://doi.org/10.11588/berrgk.2016.0.76641"
+        local_archive: "sources/verisimilitude/warming-2020-shields-and-hide-germanic"
+        epistemic_grade: "primary_academic"
+        publication: "Bericht der Römisch-Germanischen Kommission"
+        description: >
+          Peer-reviewed archaeological science study (Bericht RGK 97, pp. 155-227)
+          applying ZooMS peptide mass fingerprinting, ATR-FTIR, optical microscopy,
+          and hydrothermal shrinkage tests to hide samples from four Northern
+          European Iron Age and Viking Age shields (Borremose, Baunegård, Tira,
+          Birka Bj 850), identifying cattle and sheep/deer hides, untanned
+          parchment-like rawhide vs. deliberate vegetable-tanned leather facings and
+          rims, and tar/cinnabar surface treatments (excludes dynamic impact trials).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Peer-reviewed open-access ZooMS and microanalytical study (Bericht RGK 97) identifying hide species and tanning/parchment treatments on Germanic and Baltic shield finds."
+      - type: journal_article
+        title: "Bronze Age Swordsmanship: New Insights from Experiments and Wear Analysis"
+        author: "Raphael Hermann, Andrea Dolfini, Rachel J. Crellin, Quanyu Wang, Marion Uckelmann"
+        year: 2020
+        doi_or_url: "https://doi.org/10.1007/s10816-020-09451-0"
+        local_archive: "sources/verisimilitude/hermann-2020-bronze-age-combat-experiments"
+        epistemic_grade: "experimental_archaeology"
+        publication: "Journal of Archaeological Method and Theory"
+        description: >
+          Peer-reviewed experimental archaeology and metalwork wear analysis (Vol. 27,
+          pp. 1040-1083) combining 148 controlled weapon tests (CWTs) and actualistic
+          sword-and-buckler tests (AWTs) using cast tin-bronze replica swords (12% Sn,
+          142-180 HV) against wood, leather (Cloonbrin replica), and bronze shields
+          with microscopic wear analysis of 110 British and Italian Middle/Late
+          Bronze Age swords (strictly Bronze Age copper-alloy domain).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Peer-reviewed open-access study (J. Archaeol. Method Theory 27) combining metallographically characterized bronze-weapon/shield trials with wear analysis of 110 prehistoric swords."
+      - type: journal_article
+        title: "Arrows against Linen and Leather Armour"
+        author: "David Jones"
+        year: 2012
+        doi_or_url: ""
+        local_archive: "sources/verisimilitude/jones-2012-arrows-linen-leather-armour"
+        epistemic_grade: "experimental_archaeology"
+        publication: "Journal of the Society of Archer-Antiquaries"
+        description: >
+          Experimental archaeology archery trials (Vol. 55) testing 8 hand-forged
+          mild-steel arrowheads (105-210 VPH, Heads A-H) shot at 9 m from 76 lb
+          self yew and 82 lb composite longbows into straw-bale-backed edge-sewn
+          linen (8-40 layers of 365 g/m2 and 32 layers of 121 g/m2), compressed
+          vegetable-tanned ox-hide soling leather (1 and 3 layers, 5.5 mm / 5.47
+          kg/m2 per layer), and a leather-plus-linen composite (25 mm, 15.7 kg/m2),
+          quantifying penetration depths (mm) and sharp-blade vs. bodkin failure
+          modes (no measured arrow velocities/Joules; excludes cuir bouilli).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Experimental archery report (JSAA Vol. 55) providing multi-replicate (n=6-12) arrow penetration depths across standalone linen, soling leather, and composite swatches without measured kinetic energies."
+      - type: journal_article
+        title: "A Report of the Findings of the Defence Academy Warbow Trials Part 1 Summer 2005"
+        author: "Paul Bourke, David Whetham"
+        year: 2007
+        doi_or_url: "https://doi.org/10.1179/174962607X177436"
+        local_archive: "sources/verisimilitude/bourke-2007-defence-academy-warbow-trials"
+        epistemic_grade: "experimental_archaeology"
+        publication: "Arms & Armour"
+        description: >
+          Experimental ballistics report (Vol. 4, No. 1, pp. 53-81) testing a 140 lb
+          compass yew warbow (75-92 J) and compressed-air cannon (77.1-99.2 J) with
+          long bodkin, short bodkin, and case-hardened lozenge heads against 90 mm
+          35 C Plastalina-backed flat wrought-iron plates (1.15 mm 206 Hv, 1.95-2 mm
+          charcoal-rolled 180 Hv munitions-grade, 3.25 mm 172 Hv) at 0-60 deg
+          obliquity (note: Table 3 rotated OCR is garbled in extracted.txt; tests
+          flat wrought iron only with no primary textile, mail, or shield trials).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Peer-reviewed Defence Academy warbow trial report (Arms & Armour 4(1)) providing wrought-iron plate penetration, obliquity, and air-cannon comparison data; Table 3 rotated OCR is garbled in extracted.txt while prose, Table 4 footnotes, and conclusions are intact."
+      - type: book
+        title: "Reconstructing Ancient Linen Body Armor: Unraveling the Linothorax Mystery"
+        author: "Gregory S. Aldrete, Scott M. Bartell, Alicia Aldrete"
+        year: 2013
+        doi_or_url: ""
+        local_archive: "sources/verisimilitude/aldrete-2013-reconstructing-linen-body-armor"
+        epistemic_grade: "experimental_archaeology"
+        publication: "Johns Hopkins University Press"
+        description: >
+          Catalog entry for Aldrete, Bartell & Aldrete (2013) monograph; however, the
+          local archive (extracted.txt, 179 lines) contains only a 3-page book
+          review by Kevin Rowan de Groote (pp. 114-117) summarizing chapter topics
+          qualitatively (including the spolas leather-jerkin discussion) with zero
+          quantitative experimental data. Must not be cited for numerical
+          linothorax metrics.
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Content mismatch flagged: archived PDF/extracted.txt is Kevin Rowan de Groote's 3-page book review (pp. 114-117) containing zero quantitative experimental data, not the monograph itself."
+      - type: journal_article
+        title: "The Viking Age shields from the ship burial at Gokstad: a re-examination of their construction and function"
+        author: "Rolf Fabricius Warming"
+        year: 2023
+        doi_or_url: "https://doi.org/10.1080/17416124.2023.2187199"
+        local_archive: "sources/verisimilitude/warming-2023-gokstad-shields-construction-function"
+        epistemic_grade: "primary_academic"
+        publication: "Arms & Armour"
+        description: >
+          Peer-reviewed archaeological re-examination (Vol. 20, No. 1, pp. 11-34) of
+          the wooden shield fragments from the c. 900 AD Gokstad ship burial (64
+          shields), documenting plank joinery, dual-zone gentle (6-10 cm from edge,
+          8-9 mm to 5-6 mm) and radical/chamfered (2-3 cm from edge, to 3-4 mm)
+          tapering, handle dimensions (49.7 cm fragment), and rim/longitudinal sewing
+          perforations for skin reinforcement (excludes mechanical impact tests).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Peer-reviewed open-access archaeological study (Arms & Armour 20(1)) establishing Gokstad Viking round-shield tapering geometry, handle mounting, and rim/repair perforation patterns."
+      - type: journal_article
+        title: "Two Twelfth-Century Kite Shields from Szczecin, Poland"
+        author: "Keith Dowen, Lech Marek, Sławomir Słowiński, Anna Uciechowska-Gawron, Elżbieta Myśkow"
+        year: 2019
+        doi_or_url: "https://doi.org/10.1080/17416124.2019.1667049"
+        local_archive: "sources/verisimilitude/dowen-2019-twelfth-century-kite-shields-szczecin"
+        epistemic_grade: "primary_academic"
+        publication: "Arms & Armour"
+        description: >
+          Peer-reviewed archaeological and wood-anatomical study (pp. 1-28) of the
+          only two known surviving 12th-century kite shields (Szczecin, Poland),
+          reporting alder-plank construction (painted shield: 7 planks, ~125 cm x
+          86 cm, 4-8 mm thick; unpainted: 7.5-9 mm thick), bevelled rims, leather
+          arm-strap attachment geometry, pigment analysis, and comparative Burgundian
+          pavise wood-weight calculations (4.84-7.74 kg) (excludes impact testing).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Peer-reviewed archaeological study (Arms & Armour 2019) detailing surviving 12th-century alder kite-shield dimensions, strap/guige mounting, bevelled edges, and comparative pavise mass by timber species."
+      - type: journal_article
+        title: "The Introduction and Use of the Pavise in the Hundred Years War"
+        author: "Kelly DeVries"
+        year: 2007
+        doi_or_url: "https://doi.org/10.1179/174962607X229834"
+        local_archive: "sources/verisimilitude/devries-2007-pavise-hundred-years-war"
+        epistemic_grade: "primary_academic"
+        publication: "Arms & Armour"
+        description: >
+          Peer-reviewed historical study (Vol. 4, No. 2, pp. 93-101) tracing the
+          adoption, tactical deployment, and construction of the pavise from
+          13th-century Italian pavesarii ratios (1:1 to 8:10 per crossbowman) through
+          Crecy (1346) and Hundred Years War siege/field inventories (aspen wood
+          covered with leather, parchment, cloth, and gesso; 5 ft Dijon pavises;
+          propped braces and wall-mounting) (historical/documentary only; excludes
+          ballistic tests).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Peer-reviewed historical synthesis (Arms & Armour 4(2)) documenting medieval pavise materials, pavesarii-to-crossbowman deployment ratios, and siege/field usage across the Hundred Years War."
+      - type: journal_article
+        title: "For gods or men? A reappraisal of the function of European Bronze Age shields"
+        author: "Barry P. C. Molloy"
+        year: 2009
+        doi_or_url: "https://doi.org/10.1017/S0003598X00099348"
+        local_archive: "sources/verisimilitude/molloy-2009-european-bronze-age-shields"
+        epistemic_grade: "experimental_archaeology"
+        publication: "Antiquity"
+        description: >
+          Peer-reviewed experimental archaeology and use-wear study (Vol. 83, pp.
+          1052-1064) comparing a replica Cloonbrin leather shield (3.5-4 mm thick,
+          degrading after ~25 sword strokes, up to 57 mm edge cuts) against three
+          0.9 mm copper-sheet shields (Athenry-Eynsham, Nipperwiese, Yetholm; rolled
+          vs. flat rims, 11-15 mm unrolled edge cuts, 0 through-penetrations by
+          spears or 35 lb bow arrows at 10 m, boss crumpling) alongside Irish Bronze
+          Age shield wear analysis (strictly Bronze Age context).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Peer-reviewed experimental archaeology paper (Antiquity 83) quantifying Bronze Age leather vs. 0.9 mm sheet-copper shield durability, rolled-rim energy dispersion, and boss vulnerability."
 
 ---
 modeling_physical_costs_of_effort:
@@ -891,6 +1077,47 @@ modeling_physical_costs_of_effort:
             type: "empirical literature verification"
             author: "worker_harvester (automated_cli)"
             summary: "Peer-reviewed PubMed Central meta-analysis (Ergonomics 53(1):109-129, PMC2891087) with full Table 2 regression coefficients and Table 3 pairwise joint effect sizes."
+      - type: journal_article
+        title: "An Electromyography Study of Muscular Endurance during the Posterior Shoulder Endurance Test"
+        author: "Neil A. Evans, Emily Dressler, Timothy L. Uhl"
+        year: 2018
+        doi_or_url: "https://doi.org/10.1016/j.jelekin.2018.05.012"
+        local_archive: "sources/verisimilitude/evans-2018-posterior-shoulder-endurance-emg"
+        epistemic_grade: "primary_academic"
+        publication: "Journal of Electromyography and Kinesiology"
+        description: >
+          Peer-reviewed surface EMG and endurance trial (Vol. 41, pp. 132-138;
+          n=55 healthy adults: 31 female at 13 +/- 1 Nm, 24 male at 21 +/- 1 Nm)
+          measuring time to task failure (TTF: 49.2-68.5 s) and initial 20 s
+          median frequency fatigue slopes (MF20) across five posterior shoulder
+          muscles during the prone Posterior Shoulder Endurance Test at 90 deg and
+          135 deg abduction.
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Peer-reviewed clinical biomechanics study (J. Electromyogr. Kinesiol. 41) quantifying prone shoulder horizontal-abduction TTF and EMG median-frequency fatigue slopes at 90 and 135 deg abduction."
+      - type: journal_article
+        title: "The effect of maximum voluntary contraction on endurance times for the shoulder girdle"
+        author: "Arun Garg, Kurt T. Hegmann, B. J. Schwoerer, Jay M. Kapellusch"
+        year: 2002
+        doi_or_url: "https://doi.org/10.1016/S0169-8141(02)00078-1"
+        local_archive: "sources/verisimilitude/garg-2002-shoulder-girdle-endurance-time"
+        epistemic_grade: "primary_academic"
+        publication: "International Journal of Industrial Ergonomics"
+        description: >
+          Peer-reviewed laboratory ergonomics study (Vol. 30, pp. 103-113; n=12
+          females, 5 shoulder flexion postures 30/90 to 150/180, 7 intensity levels
+          5%-90% MVC) quantifying shoulder girdle isometric endurance time, Borg
+          CR-10 RPE, fatigue/pain ratings, and surface EMG, deriving raw and
+          arm-weight-adjusted power-law endurance curves (Time =
+          33.707*(%MVC)^-1.7551, r2=0.88) and demonstrating non-asymptotic fatigue
+          even at 5% MVC.
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Peer-reviewed occupational biomechanics trial (Int. J. Ind. Ergon. 30) establishing posture-dependent shoulder-girdle endurance decay equations and disproving Rohmert's 5%-20% MVC indefinite-hold asymptote."
 
 ---
 modeling_injury_damage_harm:
