@@ -1,0 +1,515 @@
+jaquet-2016-total-mass:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 5–6, 13, Note 14 ([extracted.txt#L448-L2590](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L448-L2590))"
+  quote: "The replica and the arming doublet worn represented 46% of the ... body mass of the subject, which is comparable to the marching loads for infantry units post ... Word War II (Knapik et al. 2004), or to the equipment of a contemporary fireman. ... imposed an added weight of 39.8 kg to the wearer ... the overall weight of the harness, ... arming doublet (incl. mail defences), chausses and shoes (39.8kg)"
+  status: unverified
+
+jaquet-2016-walking-cost:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 10, 13 ([extracted.txt#L801-L1122](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L801-L1122))"
+  quote: "During walking the use of armour led to an on average 66% increase ... in the oxygen consumption for any given speed, with a slightly greater effect at higher ... walking speeds compared to lower walking speeds. ... This harness increased the energy cost of ... locomotion during both walking and running. The average increase amounted to 3.92 ... kcal/min (+66%). ... The energy cost of walking without armour in humans is non-linear with a nadir ... corresponding to the spontaneous speed of walking. By contrast, the energy cost of running is ... near linear. ... The relationship between absolute oxygen uptake (i.e. ... energy expenditure) and speed was shifted upward (upper panel) while the relationships ... overlap after normalisation of oxygen uptake for the sum of body mass and gear (lower ... panel)."
+  status: unverified
+
+jaquet-2016-cost-vs-askew:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 4, 13–15 ([extracted.txt#L294-L1247](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L294-L1247))"
+  quote: "Askew et al. ... (2012) analysed the energy cost of locomotion (Cmet) and kinematics of walking and running ... on a treadmill on four subjects wearing harnesses. They found a Cmet value 2.1 to 2.3 times ... higher for walking, and 1.9 times higher for running when compared with unloaded ... locomotion ... In our subject the 46% increase in mass of the armour led to an on average 66% ... increase in the energy cost of walking. Askew et al. also observed an increase in the cost of ... locomotion in armour greater than expected from the added mass only (110-130%). ... We tentatively explain our ... differing findings to partly result from our experimental conditions with correct fixation of the ... cuisses and poleyns (laced on the arming doublet as opposed to suspended to a modern belt), ... which plays a central role in allowing a good mass distribution over the whole body, provided ... that the arming doublet is correctly tailored. ... average mass of the armour used by Askew et ... al. (35 ± 5kg, representing 44 ± 3% of the individuals' body mass)."
+  status: unverified
+
+jaquet-2016-running-vo2max:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 10, 13, 48 (Figure 2) ([extracted.txt#L1074-L4073](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L1074-L4073))"
+  quote: "During running maximum aerobic capacity was reached at a lower speed ... (10 vs. 12 km/h) while carrying the armour. ... Top panel, absolute oxygen consumption, which reached maximum aerobic capacity in both ... instances (with and without armour), as indicated by line A."
+  status: unverified
+
+jaquet-2016-gait-overall:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 15 ([extracted.txt#L1256-L1263](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L1256-L1263))"
+  quote: "We found that wearing armour had little impact on the most natural human movement, i.e. ... walking. Analysis of gait yielded similar values in and out of armour, as shown in Figure 3 ... (average differential of 2.48°)"
+  status: unverified
+
+jaquet-2016-gait-ankle:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 11, 15, 41 (Table 2) ([extracted.txt#L892-L3449](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L892-L3449))"
+  quote: "contrary to the ROM of the ankle (29.0° ± 1.8° without armour vs. 40.0 ± ... 1.7° with armour, Table 2). ... except for the ankle joint movement with a difference of 11° ... between the two conditions. While wearing armour, an increased ankle dorsiflexion was ... observed during the stance phase of the gait. We think that this change in walking pattern ... could be due to the modification of limb weight and inertia from the added mass with the ... armour leading to an adaptation to the novel limb dynamics. ... this increased ankle dorsiflexion observed could ensure an ... adequate amount of lower limb clearance ... 29.0 (1.8) ... 40.0 (1.7)"
+  status: unverified
+
+jaquet-2016-rom-overall:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 15–16 ([extracted.txt#L1296-L1341](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L1296-L1341))"
+  quote: "For the ROM measure of maximal functional movements, most were constrained by ... the harness (average differential of 19.9°). ... Nevertheless, most of what can be defined as useful ranges of motion for combat situations ... was not limited by the armour."
+  status: unverified
+
+jaquet-2016-corpus-throws:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 11–12, Note 11 ([extracted.txt#L957-L2526](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L957-L2526))"
+  quote: "Overall the historical corpus studied indicates that close to half of all techniques, with all ... weapons concerned (spear, poleaxe, sword, dagger), are meant to throw the opponent to the ... ground (Jaquet 2013b:379-392). ... One of the most copied texts of the corpus contains a dedicated part on how to fight in armour ... while on the ground, but also how to stand up again [11]. However, it reveals that the high ... quality of the harnesses renders inefficient most of the conventional attacks and that the close- ... fighting distance would lead inevitably to wrestling exchanges ... 11. kunst die vnder halden vnd die auf sten Im harnasch zu kampf (Rome, Accademia ... Nazionale dei Lincei e Corsiniana, Cod. 44 A 8, fol. 90r)."
+  status: unverified
+
+jaquet-2016-zero-cuts:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 9 ([extracted.txt#L747-L765](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L747-L765))"
+  quote: "Keeping one hand on the handle and placing the other on the blade allows both precision and ... strength for thrusting actions. All the actions described are performed with this specific grip, ... except for one where both hands are placed on the blade, in order to use the pommel as a ... hammer. There is no account of the use of the weapon with both hands on the grip, wielding ... the sword to strike with the edges. The reason is that the harness renders such handling in ... offensive actions ineffective."
+  status: unverified
+
+browning-2007-foot-4kg-metabolic:
+  source: browning-2007-distal-limb-loading-cost
+  locator: "RESULTS & DISCUSSION — Energetics ([extracted.md#L59-L83](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md#L59-L83))"
+  quote: "Thus, the 4- and 8-kg foot loads increased *I*leg by 49% (3.74 vs 2.52 kg·m−2) and 97% (4.95 vs 2.52 kg·m−2), and in response, the net metabolic rate increased by 25 and 48% compared with the waist-load condition. ... The 36% increase in net metabolic rate with a 4-kg foot load compared with the no-load condition was similar to the approximately 30% increase reported by Rose et al. when their subjects walked with a 4-kg foot load ()."
+  status: unverified
+
+browning-2007-foot-8kg-metabolic:
+  source: browning-2007-distal-limb-loading-cost
+  locator: "RESULTS — Energetics ([extracted.md#L57](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md#L57))"
+  quote: "Walking with 8-kg thigh and foot loads (total load) increased net metabolic rate above the 8-kg waist-load values by 14 (*P* = 0.005) and 48% (*P* < 0.001), respectively."
+  status: unverified
+
+browning-2007-thigh-8kg-metabolic:
+  source: browning-2007-distal-limb-loading-cost
+  locator: "RESULTS & DISCUSSION — Energetics ([extracted.md#L57-L85](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md#L57-L85))"
+  quote: "Walking with 8-kg thigh and foot loads (total load) increased net metabolic rate above the 8-kg waist-load values by 14 (*P* = 0.005) and 48% (*P* < 0.001), respectively. ... The net metabolic rate during walking was similar with the same mass on the thigh or shank (i.e., 8 kg). This unexpected result may be attributable to the way we applied the load to the thigh. We wrapped the lead strips around the circumference of the leg at the approximate center of mass of the thigh. The strips of lead on the medial of the legs may have caused step width and/or lateral leg-swing circumduction to increase. Net metabolic rate increases when step width and lateral leg circumduction are increased (). Net metabolic rate measured with thigh loads may reflect both the addition of the load and frontal-plane alterations in gait."
+  status: unverified
+
+browning-2007-thigh-16kg-metabolic:
+  source: browning-2007-distal-limb-loading-cost
+  locator: "DISCUSSION — Energetics ([extracted.md#L93](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md#L93))"
+  quote: "Our results demonstrate that, compared with more distal locations, loads can be carried on the thighs relatively inexpensively. The 16-kg thigh load represents an approximately 83% increase in the mass of the thighs, assuming that the each thigh is approximately 13% of total body mass (). Expressed as a ratio of thigh mass to body mass, the 16-kg thigh load increased this ratio from 13 to 19.5%, an increase of 50%. Despite these dramatic increases in absolute and relative leg mass, net metabolic rate increased by only 14% compared with the 16-kg waist load trial."
+  status: unverified
+
+browning-2007-ileg-values:
+  source: browning-2007-distal-limb-loading-cost
+  locator: "RESULTS — Energetics, para. 2 ([extracted.md#L59](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md#L59))"
+  quote: "*I*leg was 2.52 ± 0.11, 3.10 ± 0.12, and 3.74 ± 0.15 kg·m−2 (mean ± SE) when the subjects walked with a 4-kg load on the waist (no load), shank, and foot, respectively. *I*leg was 2.52 ± 0.11, 2.82 ± 0.19, 3.70 ± 0.16, and 4.95 ± 0.16 kg·m−2 with an 8-kg load on the waist (no load), thigh, shank, and foot, respectively. Thus, the 4- and 8-kg foot loads increased *I*leg by 49% (3.74 vs 2.52 kg·m−2) and 97% (4.95 vs 2.52 kg·m−2), and in response, the net metabolic rate increased by 25 and 48% compared with the waist-load condition."
+  status: unverified
+
+ricciardi-2008-armor-specs-and-load-ratio:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Methods, Experimental Protocol & Discussion (pp. 818, 822–823) ([extracted.txt#L119-L633](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L119-L633))"
+  quote: "The subjects wore a T-shirt, exercise shorts, socks, and jogging shoes during testing. In addition, subjects wore BA (Pont Blank Body Armor; Pompano Beach, Florida) and Enhanced Small Arms Protective Insert plates (total weight, 10 kg) with a tactical Under Armour T-Shirt (Under Armour, Baltimore, MD) in one of the two sessions. BA was sized for comfort and body habitus per the manufacturer’s recommendations. ... It should also be noted, however, that this metabolic insult occurred with only a 15.7% increase in body weight by wearing the BA. ... the Interceptor Body Armor (Point Blank Body Armor, Pompano Beach, Florida) worn by subjects in this study"
+  status: unverified
+
+ricciardi-2008-treadmill-failure-rates:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Results, Treadmill Testing & Discussion (pp. 819, 822) ([extracted.txt#L277-L588](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L277-L588))"
+  quote: "All 34 subjects whether wearing (BA⫹) or not wearing (BA⫺) BA completed the treadmill testing at the slow pace. In contrast, six (18%) subjects (3 men and 3 women) when in BA⫺ and 14 (42%) subjects (7 men and 7 women) in BA⫹ were unable to complete the treadmill testing at the moderate pace due to volitional fatigue, achieving VO2max and/or limiting dyspnea. ... An unexpected finding was that 14 (41%) of the subjects were unable to complete treadmill testing at the moderate pace when wearing BA."
+  status: unverified
+
+ricciardi-2008-vo2-and-energy-cost:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Results, Table I & Discussion (pp. 819, 822–823) ([extracted.txt#L297-L645](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L297-L645))"
+  quote: "VO2 (mL 䡠 kg⫺1 䡠 min⫺1) 16.8 ⫾ 1.5 18.8 ⫾ 1.7* 34.8 ⫾ 3.9 40.8 ⫾ 5* ... ⴱ, p ⬍ 0.001; values are means ⫾ SD. ... However, as work intensity increased, changes in oxygen uptake were not linear as has been reported by others.7,20 Mean increases in VO2 while wearing the BA were ⬃12 and 17% at the slow and moderate paces, respectively. The increased metabolic cost from wearing BA in the present study is two to three times higher than that reported by Quesada et al.10 in a study on military cadets marching under simulated conditions with a load of 15% of their body weight. ... wearing BA had a large effect on VO2, with effect sizes (␩2) of 0.60 at the slow and 0.75 at the moderate pace. ... Walking at a slow pace increased energy needs by 42 kcal/hour, whereas walking at a moderate or military maneuver-like pace increased energy needs by 126 kcal/hour."
+  status: unverified
+
+ricciardi-2008-blood-lactate-response:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Results, Table II & Discussion (pp. 820, 822–823) ([extracted.txt#L355-L647](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L355-L647))"
+  quote: "Baseline 1.7 ⫾ 0.7 1.7 ⫾ 0.8 0.98 After treadmill testing 4 ⫾ 2.4 6.7 ⫾ 2.6 ⬍0.001 After physical performance 9.5 ⫾ 4.1 8.7 ⫾ 3.4 0.08 ... After treadmill testing, subjects in BA⫹ had significantly higher blood lactate as compared to that in BA⫺ (Table II). No significant differences in lactate levels were found between subjects in BA⫹ and BA⫺ at baseline or after physical performance battery. ... Overall, 79% (27 of 34) of subjects wearing BA had lactate levels above 4 mmol/L upon completion of treadmill testing at a moderate pace. Given this finding, it is likely the majority of the subjects wearing BA were experiencing or about to experience muscle fatigue and reduced physical endurance. These data suggest that military, law enforcement, or homeland security personnel wearing the BA may show early onset of physiological fatigue within as little as 5 to 10 minutes of work at ⬃9 METs. ... Blood lactate levels, which indicate the onset of muscle fatigue and physical activity limitations, were 68% higher when wearing BA."
+  status: unverified
+
+ricciardi-2008-pullups-degradation:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Abstract, Results Table III, & Discussion (pp. 817, 820, 822) ([extracted.txt#L26-L540](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L26-L540))"
+  quote: "under BA⫹, men performed 61% fewer pull-ups ... Pull-ups (repetitions) 17 9.1 ⫾ 5.8 3.6 ⫾ 3.0** ... ⴱⴱ, p ⬍ 0.001; values are means ⫾ SD. ... The ability to perform tasks of upper body strength was markedly compromised by BA: men performed 61% fewer pull-ups"
+  status: unverified
+
+ricciardi-2008-hang-time-degradation:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Abstract, Results Table III, & Discussion (pp. 817, 820, 822) ([extracted.txt#L26-L541](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L26-L541))"
+  quote: "women’s hang time was reduced by 63% ... Hang time (seconds) 17 19.1 ⫾ 15.4 7.0 ⫾ 9.5** ... ⴱⴱ, p ⬍ 0.001; values are means ⫾ SD. ... women’s hang time was reduced by 63% as compared to no BA."
+  status: unverified
+
+ricciardi-2008-stair-stepping-degradation:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Abstract, Results Table III, & Discussion (pp. 817, 820, 822) ([extracted.txt#L27-L543](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L27-L543))"
+  quote: "stair stepping was reduced by 16% for both men and women. ... Stair step test 34 28.7 ⫾ 4.9 24.3 ⫾ 4.4** ... ⴱⴱ, p ⬍ 0.001; values are means ⫾ SD. ... Likewise, lower body strength and endurance, as measured by stair stepping, were reduced by 16% when wearing BA."
+  status: unverified
+
+ricciardi-2008-hand-grip-unaffected:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Results, Physical Performance Battery & Table III (p. 820) ([extracted.txt#L384-L408](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L384-L408))"
+  quote: "No significant differences (significance set at 0.0025) in hand grip strength were noted between subjects in BA⫹ and BA⫺. ... Isometric grip force: 34 37.7 ⫾ 8.2 38.4 ⫾ 8.2* dominant hand (lbs) Isometric grip force: 34 34.9 ⫾ 7.5 35.6 ⫾ 7.6* nondominant hand (lbs) ⴱ, p ⬍ 0.05;"
+  status: unverified
+
+jaquet-2016-biblio:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 1–2 ([extracted.txt#L7-L81](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L7-L81))"
+  quote: "Range of motion and energy cost of locomotion of the late ... medieval armoured fighter: a proof of concept of ... confronting the medieval technical literature with modern ... movement analysis ... Journal:   Historical Methods: A Journal of Quantitative and Interdisciplinary History ... Manuscript ID   VHIM-2015-0022.R1 ... Daniel Jaquet ... Alice Bonnefoy Mazure ... Stéphane Armand ... Caecilia         Charbonnier ... Jean-Luc Ziltener ... Bengt Kayser"
+  status: unverified
+
+jaquet-2016-subject-n1:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 4–5, Note 5 ([extracted.txt#L352-L2406](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L352-L2406))"
+  quote: "We had access to a single subject who was knowledgeable of the studied medieval Fight ... Books and who had trained for several years the various moves and gestures from those ... sources. ... The laboratory-based experiments were performed on a male subject (age 30yrs, height ... 186cm, weight 84kg [5]) ... The experiments involved a single volunteer subject in good health (the first author)"
+  status: unverified
+
+jaquet-2016-calorimetry-protocol:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 6 ([extracted.txt#L498-L529](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L498-L529))"
+  quote: "The subject walked and ran on a motorised treadmill, once wearing shorts and running shoes ... and once in armour (Video 1). Pulmonary gas exchange was measured according to routine ... technique on a breath-by-breath basis with indirect calorimetry (Quark, Cosmed, Italy). The ... device was calibrated before the experiment with gas mixtures of known composition and a ... 3L syringe. After resting measurements standing on the treadmill, the subject started to walk ... at 2km/h for 4min after which the speed was increased by 4min increments of 1 km/h until ... 8km/h, after which incremental steps of 2km/h followed, until voluntary exhaustion. The ... transition from walking to running was spontaneous. Gas exchange was analysed for the last ... 30-60 sec of each step. Oxygen uptake was transformed into kcal/min using a 5kcal/l ... equivalent with no correction for respiratory quotient changes."
+  status: unverified
+
+jaquet-2016-mocap-unarmoured:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 7 ([extracted.txt#L562-L579](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L562-L579))"
+  quote: "The first session, without the full armour, was done with a 3D, 12-camera motion analysis ... system (Vicon MX3+, Oxford Metrics, UK), used to capture full-body motion (Video 5). ... Passive reflective markers were placed directly onto the skin at defined anatomical and ... technical points usually used to define body segments: on the head, arms, pelvis and lower ... limbs according to the Davis et al. (1991) protocol, and on the trunk as described by ... Gutierrez-Farewik et al. (2006)."
+  status: unverified
+
+jaquet-2016-mocap-armoured:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 7 ([extracted.txt#L594-L616](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L594-L616))"
+  quote: "During the session in full armour, the passive reflective markers were placed directly on the ... harness at specific landmarks closest to the defined anatomical and technical points used to ... define body segments in the first session. ... To limit reflection artefacts, the number ... and resolution of cameras of the 3D motion analysis system were increased (24 x MXT40S, ... Vicon, Oxford Metrics, UK). Moreover, an additional filter was used to discard the ... reconstructed markers of incorrect radius."
+  status: unverified
+
+jaquet-2016-rom-protocol:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 7–8 ([extracted.txt#L579-L661](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L579-L661))"
+  quote: "predicted ... mean-squared error (MSE) adaptive filter within the Nexus software, version 1.8.5 (Oxford ... Metrics, UK). Joint kinematics were generated using the dynamic model (Vicon Plug-in-Gait, ... Oxford, UK). ... The subject ... was first asked to walk (barefoot without armour and with specific shoes with armour) at a ... self-selected speed along a 12-meter walkway. Data was collected for at least 5 gait cycles ... and was averaged. The subject was then asked to execute maximal flexion/extension ... movements, adduction/abduction movements and internal/external rotation movements for ... each body joint: ankles, knees, hips, pelvis, shoulders, elbows and wrists (Kapandji 2005). ... Again, data for 5 trials for each movement was collected and averaged ... Matlab 2012a (MathWork, USA) and the ... open-source Biomechanical ToolKit package for MATLAB (Barre/Armand 2014)."
+  status: unverified
+
+jaquet-2016-harness-original:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 25, 44 (Table 5) ([extracted.txt#L2080-L3754](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L2080-L3754))"
+  quote: "The model for the replica is the harness of Frederic I the Victorious, Count Palatine of the ... Rhine (1425-1476) and Prince Elector (1451-1476) (Jaquet 2013b: 297-302). It is kept at the ... Kunsthistorisches Museum in Vienna (inv. n. HJRK A2) and thought to date from 1451. ... three different ... Milanese workshops, most of them belonging to the Missaglia family (Williams 2003:96). ... Height               189 cm (measured on display) ... Weight               32180 gr (measured by museum staff) ... Material             Low carbon steel (ca. 0.2%C) ... (measured on the left cuisse) ... Heat treatment       Some form of quenching (estimated ... on the left cuisse) ... Micro hardness       (average) 226 VPH (measured on the ... left cuisse)"
+  status: unverified
+
+jaquet-2016-harness-replica:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 5, 25–26, 44 (Table 5) ([extracted.txt#L442-L3747](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L442-L3747))"
+  quote: "design that matches the representations of 1470s Paulus Kal’s Fight ... Book (Figure 1). ... We changed the solerets (feet defenses) for a model close to the ones kept in the Royal ... Armories in Leeds (Inv. N. III. 1348) dated from 1450; the gauntlets for a model similar to the ... ones kept in the Churburg Armory (Inv. N. 49) dated from 1475, without the decoration and ... shorter bavette and we decided to make symmetrical elbows’ defenses ... An overall increase of only 6% [20] ... was performed. ... The raw material for the replica was sheets of medium carbon steel (0.3% C). All pieces were ... hand crafted with minimal use of heavy machinery, then put to heat treatment in a modern ... oven and quenched ... Finally the pieces were \"mirror polished\" both by hand and machinery. ... Height ... 192 cm (measured worn) ... 33090       gr (measured      in ... laboratory)"
+  status: unverified
+
+jaquet-2016-helmet-mass:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 14 ([extracted.txt#L1179-L1185](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L1179-L1185))"
+  quote: "For example, the head’s defence used in our experiments was of the great bacinet-type, meant ... for foot combat and weighting 5.9kg, as opposed to a so-called sallet-type specifically meant ... for mounted combat with a mass down to 3kg or less"
+  status: unverified
+
+jaquet-2016-arming-doublet:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 13, 27–28, Note 14 ([extracted.txt#L1067-L2592](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L1067-L2592))"
+  quote: "including the weight of ... the arming doublet with the mail gussets (7kg). ... The third version of this replica worn for the second part of the experiment was realized with ... an inner layer of fustian, a construction layer of cotton, and an outer layer of silk (4 to 6 layers ... in total). Cotton padding was quilted onto the shoulders, the upper part of the torso (front), ... and the waistline. ... The mail voiders for ... armpits were constructed as half sleeves ... The voiders for the pelvis and back of the upper legs were constructed as ... boxer shorts. The raw material for the mail defenses was a replica of mail defenses of iron ... with riveted flat rings of 8mm. diameter ... The mail defenses weighing 4.3 kg (armpit, pelvis ... and back of the upper legs) were re-used for all four versions of the garment ... total weight of ... version 1 to 4 of the arming doublet, including mail defenses, chausse, leather shoes and ... undergarments varied between 6.2 and 6.8 kg ... weight of the undergarments (6.6 kg)"
+  status: unverified
+
+jaquet-2016-field-vs-tourney:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 6, Notes 6 & 14 ([extracted.txt#L462-L2576](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L462-L2576))"
+  quote: "This load ... would correspond to that of a princely harness covering the whole body for normative ... combats – as represented in the Fight Books. It is not representative of other type of armour, ... e.g. field armour or armour worn for campaign, usually weighing up to 5-10 kg less [6]. ... measurements on suits of armour kept at the Wallace Collection (London) ... shows for the 15th c. weights ranging from 19 to 29kg (Capwell 2011). ... armours can weigh between 18kg up to 40kg, see ... Blair (1958:156). The average for a complete harness in the fifteenth century would be ... between 20 to 26kg, as shown by piece-by-piece measurements done on selected objects of ... the Wallace collection."
+  status: unverified
+
+jaquet-2016-gait-knee-hip:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 11, 41 (Table 2) ([extracted.txt#L890-L3449](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L890-L3449))"
+  quote: "Concerning the gait analysis in and out of armour, the ROM for the pelvis, trunk, hip and ... knee were similar ... 58.1 (0.8)        38.8 (1.6) ... 59.0 (1.6)        38.0 (1.3)"
+  status: unverified
+
+jaquet-2016-gait-pelvis-trunk:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 41 (Table 2) ([extracted.txt#L3440-L3449](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L3440-L3449))"
+  quote: "Knee -             Hip - ... Ankle - ... Pelvis - Trunk - ... Flexion/Extensio Flexion/Extensio ... Flexion/Extension ... Tilt      Tilt ... Without ... 29.0 (1.8)             58.1 (0.8)        38.8 (1.6)      2.5 (0.6) 2.6 (0.9) ... With ... 40.0 (1.7)             59.0 (1.6)        38.0 (1.3)      2.9 (0.6) 3.0 (0.7)"
+  status: unverified
+
+jaquet-2016-note17-hip-rot:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 31, Note 17 ([extracted.txt#L2624](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L2624))"
+  quote: "17. Rotation of the left hip with a negative differential of 18.73° (see Table 2)."
+  status: unverified
+
+jaquet-2016-rom-trunk:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 11, 16, 43 (Table 4) ([extracted.txt#L1352-L3612](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L1352-L3612))"
+  quote: "Noteworthy was the great trunk mobility due ... to functional articulation facilitated by tailor-made adjustments of the harness, allowing for ... example the subject to easily stand up from a lying position (Video 6). ... TRUNK ... Bending without armour                                  61.4          0.4         2.3 ... Bending with armour                                     59.1          2.8 ... Rotation without armour                                 80.6          6.9         8.1 ... Rotation with armour                                    72.5          7.9"
+  status: unverified
+
+jaquet-2016-rom-shoulder-flex:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 15–16, 43 (Table 4) ([extracted.txt#L1298-L3618](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L1298-L3618))"
+  quote: "the largest restriction of movement ... found concerned the flexion-extension movement of the arm (highest differential of the test, ... 66.3°), not only due to the armour’s articulation, but also due to the sewn mail defence on the ... arming doublet. However, even if the ROM in armour for this movement could have been ... greater with another type of fixation of the mail defence (estimated at 30°, pointing out one ... weakness of the version of the arming doublet replica used for this experiment), this particular ... movement would not have been useful in combat on the contrary, it would have exposed a ... weakness (the armpit) ... SHOULDER ... Flex without armour                                    128.3          2.6         66.3 ... Flex with armour                                        62.0          2.1"
+  status: unverified
+
+jaquet-2016-rom-shoulder-ext-add:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 9, 31 (Note 16), 43 (Table 4) ([extracted.txt#L778-L3624](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L778-L3624))"
+  quote: "great range of motion for the ... adduction/abduction of the shoulder and flexion/extension of the elbow, the design of the ... harnesses is such that both of these movements are only little constrained (see Table 4). ... 16. Adduction of the shoulder measured at negative differential of 0.46° (see Table 4). ... Ext without armour                                      34.5          3.3         17.7 ... Ext with armour                                         16.8          1.8 ... Add without armour                                      14.3          2.9         -0.5 ... Add with armour                                       14.8            4.2"
+  status: unverified
+
+jaquet-2016-rom-shoulder-abd-rot:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 43 (Table 4) ([extracted.txt#L3625-L3631](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L3625-L3631))"
+  quote: "Abd without armour                                   149.2            1.7        64.9 ... Abd with armour                                       84.3            2.8 ... 129.5 ... RI/RE without armour                                                  2.6 ... RI/RE with armour                                    123.5            2.7"
+  status: unverified
+
+jaquet-2016-rom-elbow:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 16, 43 (Table 4) ([extracted.txt#L1323-L3637](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L1323-L3637))"
+  quote: "In the case of the flexion-extension of the elbow, ... the maximal extension was limited by the riveted elbow’s defence (difference of 36.8°). ... Again, this constraint could actually have been beneficial, since it would prevent damage due ... to a pressure or an armlock (preventing muscle, joint or bone damage, as often described in ... the technical repertoire of the Fight Books). ... ELBOW ... Flex/Ext without armour                              109.1            0.5        36.7 ... Flex/Ext with armour                                  72.4            0.9"
+  status: unverified
+
+jaquet-2016-rom-wrist:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 43 (Table 4) ([extracted.txt#L3640-L3648](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L3640-L3648))"
+  quote: "WRIST ... Flex without armour                                   28.6            1.3        21.4 ... Flex with armour                                      7.2             0.8 ... Ext without armour                                    23.5            2.7        12.1 ... Ext with armour                                       11.4            1.9"
+  status: unverified
+
+jaquet-2016-rom-hip-flex:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 42 (Table 3) ([extracted.txt#L3526-L3531](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L3526-L3531))"
+  quote: "HIP ... Flex/Ext without armour                                98.6           1.6           23.2 ... Flex/Ext with armour                                   75.4           2.3 ... Flex/Ext without armour and with knee flexed           92.8           2.5           20.3 ... Flex/Ext with armour and with knee flexed              72.5           3.1"
+  status: unverified
+
+jaquet-2016-rom-hip-abd-rot:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 42 (Table 3) ([extracted.txt#L3532-L3537](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L3532-L3537))"
+  quote: "Abd/Add without armour                                 59.9           2.9           29.9 ... Abd/Add with armour                                    30.0           1.6 ... RI/ RE without armour                                  25.8           0.7           -1.8 ... RI/ RE with armour                                     27.6           2.0"
+  status: unverified
+
+jaquet-2016-rom-knee:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 42 (Table 3) ([extracted.txt#L3538-L3546](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L3538-L3546))"
+  quote: "KNEE ... Flex/Ext without armour                               129.8           2.4           30.3 ... Flex/Ext witharmour                                    99.5           2.3 ... RI/ RE without armour                                  28.1           2.5            7 ... RI/ RE with armour                                     21.1           2.3"
+  status: unverified
+
+jaquet-2016-rom-ankle:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 42 (Table 3) ([extracted.txt#L3547-L3552](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L3547-L3552))"
+  quote: "ANKLE ... Flex/Ext without armour                                64.2           3.4           -5.5 ... Flex/Ext with armour                                   69.7           1.8"
+  status: unverified
+
+jaquet-2016-corpus-scope:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 5, 18 (Appendix 1) ([extracted.txt#L396-L1545](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L396-L1545))"
+  quote: "single combat in more serious situations such as judicial duel, duel for honour or self- ... defence (Vale 1981:76; Jaquet 2013b: 349-406). Importantly, there is no direct evidence of a ... connection with warfare (Anglo 2000:271; Tlusty 2011:211) or with the training of men-at- ... arms (Jaquet 2013b:407-421; Malszecki 2010). To support our studies and experiments, we ... used a comprehensive corpus of 13 specialized treatises or sections of treatises regarding the ... technical repertoire of fighting on foot in harness, produced in a geographical area from the ... South Rhinelands down to Northern Italy, from the period 1410-1510, represented in 36 ... manuscripts (Appendix 1). ... From the larger corpus of Fight Books encompassing 100 manuscripts and 30 prints dating ... from 1305- ... 1570, we selected all known treatises dealing with armoured fighting techniques ... on foot for the chosen period (1410-1510)."
+  status: unverified
+
+jaquet-2016-shortened-sword:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 8–9 ([extracted.txt#L684-L717](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L684-L717))"
+  quote: "The treatise “Shortened sword from the four guards” is considered an authoritative ... source, being represented in 14 witnesses, first compiled in 1450, and last copied in 1570 [7]. ... This text is composed of 36 paragraphs presenting sequences of movement, referred to as ... “piece” (Stuck). The text is organized by 11 rubrics, partitioning the treatise according to four ... guards’ positions. ... At least 42 different techniques can be distinguished, mainly dealing with ... the handling of the long sword, but also include wrestling techniques (hand-to-hand locks and ... throws, see Video 6)."
+  status: unverified
+
+jaquet-2016-verb-ansetzen:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 39 (Table 1) ([extracted.txt#L3267-L3275](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L3267-L3275))"
+  quote: "Set the point in    Action consisting of placing the ... ansetzen            point in one of the harness’ ... 41 occurrences      weaknesses. This action does ... not necessarily end with a ... penetration of the blade into the ... adverse body."
+  status: unverified
+
+jaquet-2016-verb-stechen:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "pp. 29 (Note 9), 39 (Table 1) ([extracted.txt#L2469-L3289](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L2469-L3289))"
+  quote: "under the face or under the shoulders or in the hollow of the hand ... or on the arms behind the gloves or in the knee hollows or below to the soles of the feet and in ... the joints of the arm and between the legs ... Thrust/stab         Action consisting of pushing the ... stechen/stich       point (or other parts of the ... 26 occurrences ... sword such as the cross) into ... weakness of the harness. This ... verb is used as a noun in 10 ... occurences."
+  status: unverified
+
+jaquet-2016-verb-stossen:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 39 (Table 1) ([extracted.txt#L3320-L3327](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L3320-L3327))"
+  quote: "Push                Action executed with or without ... stossen/drucken/    the sword, mainly in order to ... dringen             throw the adversary or ... 15 occurrences      exercising a lock. dringen is ... used 3 times to mention ... thrusting with the sword."
+  status: unverified
+
+jaquet-2016-verb-schlagen:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 39 (Table 1) ([extracted.txt#L3303-L3319](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L3303-L3319))"
+  quote: "Strike              Action always executed with ... s[ch]lahen/         specific parts of the sword: 9x ... s[ch]lach           with the pommel on the ... 11 occurrences      adversary; 2x with the handle ... under the armpit (as a lance for ... a jouster). ... This verb is used as a noun in 1 ... occurrence."
+  status: unverified
+
+jaquet-2016-verb-pull:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 39 (Table 1) ([extracted.txt#L3336-L3339](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L3336-L3339))"
+  quote: "Pull                Action executed with or without ... anrucken/zeuchen ... the sword, mainly in order to ... 6 occurrences       throw the adversary or ... exercising a lock."
+  status: unverified
+
+jaquet-2016-verb-zucken:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 39 (Table 1) ([extracted.txt#L3292-L3294](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L3292-L3294))"
+  quote: "Retrieve            Action   consisting of pulling ... zucken              back the sword after a defensive ... 2 occurrences       action of the adversary"
+  status: unverified
+
+jaquet-2016-economy-exposure:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 12 ([extracted.txt#L1015-L1044](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L1015-L1044))"
+  quote: "Relevant for this paper is the ... importance of the economy of movement, both for footwork and for using the weapon. This is ... not only connected with the need to limit unnecessary movement to save energy expenditure, ... but also to avoid exposition of weaknesses in the harness located in the joints (armpits, inner ... elbows and wrists are all specific targets to thrust actions) [13]. ... none of the offensive bladed action ... requires an arming motion that goes above the head, implying a full extension of the arm (see ... Table 1)."
+  status: unverified
+
+jaquet-2016-no-impact-test:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 26 (Appendix 2) ([extracted.txt#L2212-L2219](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L2212-L2219))"
+  quote: "However, resistance ... to aggression on the replica is not relevant for our enquiry, but weight and ergonomics of the ... replica are."
+  status: unverified
+
+jaquet-2016-limits-n1:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 16 ([extracted.txt#L1377-L1380](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L1377-L1380))"
+  quote: "The main limitation of our study was the use of data gathered in a single male subject ... carrying one single specimen of harness."
+  status: unverified
+
+jaquet-2016-limits-markers:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 17 ([extracted.txt#L1409-L1421](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L1409-L1421))"
+  quote: "Concerning the movement analysis, our results could be influenced by ... differences in markers’ positions in and out of armour [18]. The markers, because attached to ... the armour, did not exactly represent the movement of the underlying joints – event though ... placed as closely as possible to the corresponding anatomic placement –, but that of the ... armour."
+  status: unverified
+
+jaquet-2016-limits-garment:
+  source: jaquet-2016-armour-locomotion-energy
+  locator: "p. 17 ([extracted.txt#L1429-L1442](../sources/verisimilitude/jaquet-2016-armour-locomotion-energy/extracted.txt#L1429-L1442))"
+  quote: "Finally, any limitations imposed by the garment ... worn under the armour were not quantified separately. For instance, the mechanical ... characteristics of the textile and the mail defences (under the armpit and over the pelvis down ... to the knees) did seem to restrain several of the functional movements of both the lower and ... the upper limbs."
+  status: unverified
+
+browning-2007-protocol-subjects:
+  source: browning-2007-distal-limb-loading-cost
+  locator: "METHODS — Experimental design & Energetic measurements ([extracted.md#L19-L29](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md#L19-L29))"
+  quote: "Five healthy male subjects, (74.16 ± 5.18 kg, 1.82 ± 0.05 m, mean ± SD) volunteered to participate in this experiment. ... Subjects walked on a motorized force-measuring treadmill () at 1.25 m·s−1. Experiments began with a no-load standing trial, followed by a no-load walking trial, then, in random order: sets of foot-, shank-, thigh-, and waist-load trials. ... All trials lasted 7 min to allow for steady-state metabolic measurements. We collected kinematic and EMG data during the fifth minute of each trial. Subjects rested at least 5 min between trials. Because of the duration of the experiment (~6 h per subject) ... For all trials, subjects walked 5 min to reach steady state, and then we calculated the average V˙O2 (mL O2·s−1) and V˙CO2 (mL CO2·s−1) for the subsequent 2 min. We calculated metabolic rate (W·kg−1 body mass) using a standard equation (), and we derived net metabolic rate by subtracting the standing value from the experimental values."
+  status: unverified
+
+browning-2007-loading-apparatus:
+  source: browning-2007-distal-limb-loading-cost
+  locator: "METHODS — Leg and waist loading ([extracted.md#L23-L25](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md#L23-L25))"
+  quote: "We used 2- and 4-kg loads per limb for the foot and shank. ... We used 4- and 8-kg loads per limb for the thigh. ... To allow equal-mass control comparisons, subjects also walked with 4-, 8-, and 16-kg loads wrapped around the waist over a well-padded hip belt. ... Leg loads consisted of 0.125-inch-thick, rectangular strips of lead attached to either the foot, shank, or thigh segments. ... For the foot loads, we wrapped lead around the heel and over the dorsal (top) surface of the subject's shoes and secured them with duct tape (Fig. 1). We positioned the lead strips so that the location of the center of mass of the foot () was not altered. ... For shank loading, we protected the skin by covering the upper shank with athletic prewrap tape, and then we taped the lead strips to the prewrap around the circumference of the shank. ... we positioned the center of the lead strips at that proximal-distal location. Thigh loads were positioned and attached to the thighs in the same manner as the shank loads. For the remainder of the manuscript, we refer to the total load at each location, rather than the load per leg."
+  status: unverified
+
+browning-2007-waist-metabolic:
+  source: browning-2007-distal-limb-loading-cost
+  locator: "RESULTS & DISCUSSION — Energetics ([extracted.md#L57-L83](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md#L57-L83))"
+  quote: "Although the 4-kg waist load did not result in a significant increase in net metabolic rate compared with no-load walking (*P* = 0.078), the 8- and 16-kg waist loads increased net metabolic rate by 14 and 32%, respectively (*P* = 0.002). ... The 16-kg waist load represented an increase of approximately 21% of body mass and increased net metabolic rate by 32% compared with the no-load condition. This increase in net metabolic rate is similar to the approximately 27% predicted by Griffin et al. () for a load of 20% body mass."
+  status: unverified
+
+browning-2007-shank-metabolic:
+  source: browning-2007-distal-limb-loading-cost
+  locator: "RESULTS & DISCUSSION — Energetics ([extracted.md#L57-L87](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md#L57-L87))"
+  quote: "Although average net metabolic rate numerically increased 9% when walking with 8-kg shank versus waist load, it was not a statistically significant difference (*P* = 0.068). ... The relatively small increase (6%) in net metabolic rate between the 4- and 8-kg shank loads was unanticipated. Net metabolic rate increased 8% in the 4-kg shank versus 4-kg waist trials. ... Assuming a linear increase in net metabolic rate with shank loading, one would predict approximately 3 W·kg−1 for the 8-kg shank trial, rather than the 2.85 W·kg−1 we report here."
+  status: unverified
+
+browning-2007-literature-baseline:
+  source: browning-2007-distal-limb-loading-cost
+  locator: "Introduction, para. 1–3 ([extracted.md#L1-L5](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md#L1-L5))"
+  quote: "Gottschall and Kram () estimate that leg swing can account for only about 10% of the net metabolic rate during human walking. ... At normal walking speeds, adding a moderate load via a backpack or around the body's center of mass increases gross metabolic rate in direct proportion to the added mass (i.e., a 20% body weight load results in a 20% increase in metabolic rate) (). When expressed as net metabolic rate (gross − standing) per kilogram of body mass, the increase is greater than proportional to the load. For example, when walking at 1.5 m·s−1, Griffin et al. () report an approximately 30% increase in net metabolic rate with a load of 20% of body mass, whereas Grabowski et al. () report a 98% increase in net metabolic rate with a load of 50% of body mass. ... Rose et al. () have shown that adding just 2 kg to each foot increased the gross metabolic rate by 30%. Royer and Martin () report that net metabolic rate increased 8% when 2.8 kg was added to each proximal shank compared to walking with a similar load at the waist."
+  status: unverified
+
+browning-2007-statistical-limits:
+  source: browning-2007-distal-limb-loading-cost
+  locator: "METHODS — Statistical analysis & DISCUSSION — EMG ([extracted.md#L49-L115](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md#L49-L115))"
+  quote: "we estimated that we would have 80% power to detect a 9% change in gross walking metabolic rate and a 2.7° change in segment elevation angles in our sample of five adults. ... significance was defined as *P* < 0.008 for waist-load comparisons, *P* < 0.017 for thigh-, shank-, and foot-load comparisons, *P* < 0.017 for 4-kg-load comparisons, *P* < 0.008 for 8-kg-load comparisons, and *P* < 0.05 for 16-kg-load comparisons. ... But, subject body mass only ranged from 68 to 77 kg, so the 8-kg load represented 12 and 10.3% of body mass for the lightest and heaviest subjects, respectively. In addition, our experimental design (number of subjects) may not have had sufficient statistical power to resolve all trends in our net muscle moment and EMG data."
+  status: unverified
+
+browning-2007-ileg-scaling:
+  source: browning-2007-distal-limb-loading-cost
+  locator: "DISCUSSION — Energetics, para. 4–5 ([extracted.md#L89-L91](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md#L89-L91))"
+  quote: "As we hypothesized, net metabolic rate during walking was related to *I*leg (*r*2 = 0.43, *P* < 0.001). However, the strength of this correlation is strongly influenced by the 8-kg foot-loading trials. When the data from these trials are removed, the correlation between net metabolic rate and *I*leg is not as strong (*r*2 = 0.24). ... The strong correlation between the net metabolic rate ratio and *I*leg with foot loading (*r*2 = 0.98) suggests that as *I*leg becomes large, *I*leg is a primary determinant of net metabolic rate for walking. ... For example, with thigh and foot loads, a 25% increase in *I*leg results in an approximately 15% increase in net metabolic rate compared with walking with the same load at the waist. The fact that the slopes of the lines in Figure 7B are less than identity also demonstrates that sagittal-plane leg swing and *I*leg ratio are not the only determinants of net metabolic rate during walking."
+  status: unverified
+
+browning-2007-kinematics-conserved:
+  source: browning-2007-distal-limb-loading-cost
+  locator: "RESULTS & DISCUSSION — Kinematics ([extracted.md#L63-L101](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md#L63-L101))"
+  quote: "Temporal stride kinematics did not change with loading, except for the foot loads. Stance represented approximately 62% of the gait cycle time, and double support was approximately 43% of the stance time in the no-load and waist-, thigh-, and shank-load conditions. ... angular leg kinematics did not change during the no-load or the waist-, thigh-, or shank-load trials. ... In our study, segment elevation angles were highly reproducible, and when plotted against each other for a gait cycle, they displayed a planar covariation that was similar for all loading conditions. This finding suggests that foot position was controlled during walking with leg loads and adds support to the theory of kinematic conservation."
+  status: unverified
+
+browning-2007-kinematics-foot:
+  source: browning-2007-distal-limb-loading-cost
+  locator: "RESULTS & DISCUSSION — Kinematics ([extracted.md#L63-L99](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md#L63-L99))"
+  quote: "With foot loading, stride length increased (Table 1), stride frequency decreased, and swing time increased compared with the other trials. Compared with the other load conditions, the 4-kg foot load increased stride length by 6% (*P* = 0.003) and swing time by 9% (*P* = 0.003), whereas the 8-kg foot load increased stride length by 11% (*P* < 0.001) and swing time by 10% (*P* < 0.001). ... The segment elevation angles at toe-off decreased slightly, indicating an increased leg extension during the foot-load conditions compared with the other conditions. Thus, the greater stride length observed with foot loading was a result of the collective combination of decreases in the thigh-, shank-, and foot-segment elevations. ... The 5% decrease in stride rate when walking with a 4-kg foot load is similar to the 6% decrease reported by Holt et al. () using a 4.4-kg foot load."
+  status: unverified
+
+browning-2007-kinetics-stance:
+  source: browning-2007-distal-limb-loading-cost
+  locator: "RESULTS — Kinetics, para. 1 ([extracted.md#L69](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md#L69))"
+  quote: "During the single-stance phase, the sagittal-plane net muscle-moment patterns across the hip, knee, and ankle joints were similar across all loading conditions (Fig. 4). The hip net muscle moments were extensor during early single stance and flexor during late single stance. The 8-kg foot load resulted in a significantly greater peak hip extensor (0.75 vs 0.43 N·m·kg−1, *P* = 0.005) and flexor (0.86 vs 0.44 N·m·kg−1, *P* = 0.003) moments compared with the no-load condition. The peak hip moments during the other loading conditions were not statistically different compared with the no-load walking trial. At the knee, the net muscle moment was extensor throughout most of single stance and tended to be greater for the 16-kg thigh- and waist-loading trails. Peak single-stance knee moments were not significantly different across loading conditions. Ankle net muscle moments were plantarflexor throughout single stance, and peak moments were similar across all loading conditions."
+  status: unverified
+
+browning-2007-kinetics-swing:
+  source: browning-2007-distal-limb-loading-cost
+  locator: "RESULTS — Kinetics, para. 2 ([extracted.md#L71](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md#L71))"
+  quote: "Net muscle moments across the hip, knee, and ankle joints during swing were relatively small in all loading conditions, but these increased with foot loading (Fig. 5). ... Foot loads increased the flexor moment during early swing and, in the case of the 8-kg foot load, resulted in a hip extensor moment in late swing. The peak hip flexor moment increased 34% (*P* = 0.003) and 58% (*P* < 0.001) with 4- and 8-kg foot loads, respectively. ... To arrest knee extension at the end of the swing phase, the knee flexor moment greatly increased with foot loading, with peak flexor moments that were 54% (*P* < 0.001) and 100% (*P* < 0.001) greater with the 4- and 8-kg loads compared with the no-load condition. Although ankle moments were very small, the foot loads resulted in an increased dorsiflexor moment during early swing, presumably to prevent toe drag."
+  status: unverified
+
+browning-2007-kinetics-thigh-shank-gap:
+  source: browning-2007-distal-limb-loading-cost
+  locator: "METHODS — Kinetics & DISCUSSION — Kinetics ([extracted.md#L39-L109](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md#L39-L109))"
+  quote: "We calculated net muscle moments only during the right-leg-stance and swing phases because it was not possible to isolate the right-leg ground reaction forces during double support. ... swing-phase net muscle moments did not change with the other leg-loading conditions, yet there were clear increases in net metabolic rate. ... One possibility is that the changes in mechanics occur primarily during the double-support phase rather than during the single-stance or swing phase. ... Another possibility is that the increase in metabolic rate is caused by changes in frontal-plane mechanics, as mentioned above. It seems likely that the hip abduction moment of the stance leg would be greater while supporting the pelvis and loaded swing leg."
+  status: unverified
+
+browning-2007-emg-swing:
+  source: browning-2007-distal-limb-loading-cost
+  locator: "RESULTS — EMG ([extracted.md#L75-L77](../sources/verisimilitude/browning-2007-distal-limb-loading-cost/extracted.md#L75-L77))"
+  quote: "The temporal characteristics of the muscle activity patterns did not change across loading conditions. ... we analyzed SOL and MG during mid- to late stance (32-52% of stride), RF during late stance (57-62% of stride) and early swing (63-67% of stride), and TA and ST during late swing (90-100% of stride). ... Midstance SOL and MG mEMG were significantly greater with the maximum loads on the waist, thigh, and foot compared with the no-load condition. In addition, MG mEMG increased with 4 kg on the shank compared with the no-load condition (*P* = 0.01). SOL mEMG increased with 4 kg on the foot compared with a similar waist load (*P* = 0.002), whereas MG mEMG did not change significantly (*P* = 0.09). There were no significant differences in SOL or MG mEMG between 8-kg waist versus foot trials (*P* = 0.028 and 0.01, respectively). RF mEMG during late stance increased significantly with the 8-kg foot loads (*P* = 0.005), but there were no other significant differences in RF mEMG during late stance or early swing compared across loads or locations. TA mEMG during late swing only increased significantly with the 8-kg foot loads (*P* = 0.002). There were no other significant differences in TA or ST mEMG during late swing compared across loads or locations."
+  status: unverified
+
+ricciardi-2008-study-design-and-controls:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Methods, Subjects & Experimental Protocol (pp. 817–818) ([extracted.txt#L106-L130](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L106-L130))"
+  quote: "A total of 34 military personnel were recruited to participate in a study on BA by posting fliers around a local military installation. ... A repeated measures design was used with all subjects undergoing two conditions according to a predetermined counterbalanced design to reduce order effects. Subjects participated in two experimental sessions separated by a minimum of 5 days. ... The ambient temperature in the Human Performance Laboratory was 72°F during all testing. Subjects were instructed to eat their usual breakfast or lunch, drink a minimum of 0.5 L of water or sports drinks, and refrain from alcoholic beverages and exercise 24 hours before testing."
+  status: unverified
+
+ricciardi-2008-sample-demographics:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Results (p. 819) ([extracted.txt#L268-L274](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L268-L274))"
+  quote: "The study sample (n ⫽ 34) consisted of 17 men and 17 women, with a mean age of 31.2 (⫾ 4.5) years, and a BMI of 24.5 (⫾ 4.0). Mean percent body fat was 21.8 (⫾ 7.1). The majority were married (62%) and rated their health as good (17%), very good (50%), or excellent (33%). Forty-four percent of subjects wore BA previously during deployments or training exercises."
+  status: unverified
+
+ricciardi-2008-treadmill-protocol:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Methods, Treadmill Testing & Results (pp. 818, 820) ([extracted.txt#L133-L342](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L133-L342))"
+  quote: "Subjects walked on a treadmill (Quinton Medtrack ST65,; Quinton Instruments, Bothell, Washington) for a total of 30 minutes. Following a 5-minute treadmill warm-up at 2.5 mph at 2% grade, subjects walked at a slow pace (2.3 mph [women] and 2.4 mph [men]) at 5% grade for 10 minutes followed by a moderate pace (3.6 mph [women] and 3.8 mph [men]) at 10% grade for 10 minutes. Treadmill testing ended with a 5-minute cool down at 2.5 mph. ... Testing was conducted for 10 minutes at slow and moderate paces or until the point of volitional fatigue and/or limiting dyspnea. Heart rate (Polar Electro Inc., Lake Success, New York), minute ventilation, oxygen uptake (VO2), carbon dioxide, and respiratory exchange ratio were continuously monitored by open circuit spirometry (Cosmed K4 b2; Rome, Italy). Subjects’ VO2 values during the slow and moderate paces were obtained by averaging the last 2 minutes of each of the two 10-minute sessions of treadmill exercise. ... at the lower metabolic workload (4.5 metabolic equivalents (METs)), the additional stress of wearing BA was better tolerated than at the higher metabolic workload (9 METs)."
+  status: unverified
+
+ricciardi-2008-blood-lactate-protocol:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Methods, Blood Analysis (p. 818) ([extracted.txt#L156-L166](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L156-L166))"
+  quote: "A 5-mL blood sample was drawn from the antecubital vein three times during each session: before and after completing treadmill testing and subsequent to completing the physical performance battery. Blood was immediately centrifuged, placed on ice, and analyzed for blood lactate within 2 hours of testing using a YSI Analyzer (model 2700; Yellow Springs Instrument Co., Inc., Yellow Springs, Ohio). Hemoglobin was measured (HemoCue Hb 201⫹ Hemoglobin System; ManthaMed, Mississauga, Ontario) before treadmill testing to ensure that the subjects were not anemic."
+  status: unverified
+
+ricciardi-2008-statistical-threshold:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Methods, Statistical Analysis (p. 819) ([extracted.txt#L251-L255](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L251-L255))"
+  quote: "a paired t test with Bonferroni correction was used to determine mean differences between the variables under two conditions (wearing and not wearing BA). Statistical significance was set at p ⬍ 0.0025 using a Bonferroni correction."
+  status: unverified
+
+ricciardi-2008-heart-rate-and-respiration:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Results, Table I & Text (pp. 819–820) ([extracted.txt#L298-L363](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L298-L363))"
+  quote: "HR (bpm) 107 ⫾ 14.6 118. ⫾ 15.5* 164 ⫾ 16.1 180 ⫾ 13.3* R (VCO2/VO2) 0.87 ⫾ 0.08 0.89 ⫾ 0.06 0.98 ⫾ 0.1 1.1 ⫾ 0.13* RR (breaths/minute) 25 ⫾ 4.4 27.9 ⫾ 4.9* 34 ⫾ 5.9 40.1 ⫾ 6.7* ... In addition to VO2, subjects wearing BA had significantly increased heart rates and respiratory rates at the slow pace and significantly higher heart rates, respiratory rates, and respiratory exchange ratios at the moderate pace as compared with those not wearing BA (p ⬍ 0.001; Table I). ... mean ... increase in heart rate of 16 beats per minute (bpm) under BA⫹ vs. BA⫺ condition."
+  status: unverified
+
+ricciardi-2008-rpe-and-hr-coupling:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Results, Table I & Rating of Perceived Physical Exertion (pp. 819–820) ([extracted.txt#L301-L367](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L301-L367))"
+  quote: "RPE 8.4 ⫾ 1.5 10.4 ⫾ 1.8* 14.3 ⫾ 2.3 16.7 ⫾ 2.1* ... Significant differences (p ⬍ 0.001) in rating of perceived exertion were noted under the two conditions (Table I): subjects in BA⫹ perceived the exertion as higher at both the slow and moderate paces as compared to BA⫺. Perceived physical exertion was rated 2.1 and 2.3 points higher for the slow and moderate paces, respectively, when subjects were wearing BA, as compared to not wearing BA. The effect size (␩2) of BA on perceived physical exertion was 0.70 at the slow pace and 0.75 at the moderate pace. When perceived physical exertion was compared for those subjects who did and did not complete treadmill testing when wearing BA, mean perceived physical exertion was 10.6 ⫾ 1.8 vs. 10.2 ⫾ 1.7 at the slow pace and 15.8 ⫾ 2.0 vs. 17.9 ⫾ 1.7 at the moderate pace, respectively. ... When comparing the slope of the correlations under both conditions, there are no significant differences (Fisher’s z test, p ⫽ 0.7)."
+  status: unverified
+
+ricciardi-2008-performance-battery-protocol:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Methods, Physical Performance Measures (p. 818) ([extracted.txt#L172-L194](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L172-L194))"
+  quote: "The physical performance battery consisted of three tasks: hand grip strength, stair stepping, and pull-ups (men) or hang time (women) using a pull-up bar. ... Hand grip strength was measured using a hand dynamometer (Jamar Hydraulic Hand Dynamometer; Lafayette Instrument, Lafayette, Indiana). Subjects were seated with their elbow flexed at 90 degrees and instructed to squeeze the hand grip as hard as they could. Two measurements were taken from each hand, with a minimum of 1 minute rest between tests and the highest measurement was recorded. ... Before starting the stair step test, subjects stepped up and down 10 times at a slow rate to become familiar with the stepping rhythm and stair platform. Following the practice period, subjects were given a 5-minute rest. Next, the subjects repeated stepping up and down the stair platform with the goal to complete as many steps as possible in 1 minute. The stair rise was 0.25 m, with a run of 0.28 m."
+  status: unverified
+
+ricciardi-2008-pullup-hang-protocol:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Methods, Pull-Ups and Hang Time (p. 819) ([extracted.txt#L203-L215](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L203-L215))"
+  quote: "Male subjects performed as many pull-ups as possible on a standard pull-up bar with their palms facing forward and their chin touching the pole with each repetition. Subjects started the test in the arms extended hanging position and pull-ups were counted each time the subject could lift his chin up to touch the bar (not a timed event). Female subjects performed pull-up bar hang time with their palms facing forward on the pull-up bar, pulling themselves up with arms fully flexed and their chin on the pole. Starting position was with the arms flexed and chin over the bar. The amount of time the subject was able to keep arms fully flexed and chin on the bar was recorded in seconds."
+  status: unverified
+
+ricciardi-2008-anthropometric-predictors:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Results, Table IV (p. 821) ([extracted.txt#L419-L422](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L419-L422))"
+  quote: "Age 0.19 0.97 3.90 0.05 1.21 1.00–1.46 Waist circumference 0.09 0.04 4.61 0.03 1.10 1.01–1.20 Percent body fat 0.14 0.07 4.53 0.03 1.15 1.01–1.30 BMI 0.39 0.16 5.75 0.017 1.47 1.07–2.02"
+  status: unverified
+
+ricciardi-2008-physiological-and-strength-predictors:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Results, Table IV & Logistic Regression Models (pp. 821–822) ([extracted.txt#L424-L496](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L424-L496))"
+  quote: "Heart rate 0.14 0.05 8.22 0.004 1.15 1.04–1.26 Moderate pace Heart rate 0.13 0.05 6.75 0.009 1.14 1.03–1.25 RPE 1.04 0.34 9.45 0.002 2.84 1.46–5.51 Blood lactate 1.90 0.76 6.17 0.01 6.63 1.49–29.50 Physical performance battery Pull-ups ⫺0.45 0.20 5.01 0.03 0.64 0.43–0.95 Hang time ⫺0.15 1.11 1.86 0.08 0.89 0.78–1.02 ... In subjects who completed vs. those who did not complete treadmill testing in BA⫹, the mean heart rate in BA⫺ was 157 ⫾ 15.6 vs. 174 ⫾ 11.0 and rating of perceived exertion 13 ⫾ 1.5 vs. 16 ⫾ 1.8, respectively. If performance on the physical tasks are considered, only pull-ups were significant and explained 48 to 65% of the variance; the sensitivity and specificity were 89 and 75%, respectively. In subjects who completed vs. those who did not complete treadmill testing in BA⫹, the mean number of pull-ups in BA⫺ was 12.5 ⫾ 4.4 vs. 4.3 ⫾ 3.9, respectively."
+  status: unverified
+
+ricciardi-2008-predictor-variance-and-hr-means:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Results, Logistic Regression Models (p. 821) ([extracted.txt#L447-L486](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L447-L486))"
+  quote: "BMI was the best predictor among the physical characteristics and explained 26 to 35% of the variance; it has a sensitivity and specificity of 71 and 70%, respectively. At the slow pace, heart rate was the best predictor of treadmill completion and explained 37 to 50% of the variance; this vari- able had a sensitivity and specificity of 80 and 71%, respec- tively. Subjects who completed treadmill testing as compared to those who did not complete treadmill testing wearing BA had a mean heart rate of 100 ⫾ 13.5 vs. 118 ⫾ 8.4 (beats per minute) at the slow pace in BA⫺, respectively. At the moderate pace, blood lactate was the best predictor; it explained 56 to 75% of the variance and had a sensitivity and specificity of 90 and 92%, respectively. ... At the slow pace, the model was significant (p ⬍ 0.001) and explained 46 to 63% of the variance; this model had a sensitivity and specificity of 89 and 75%, respectively. In subjects who completed treadmill testing vs. those who did not complete treadmill testing in BA⫹, the mean age was 30 ⫾ 5 vs. 33 ⫾ 2.6, respectively. At the moderate pace, the model was significant (p ⬍ 0.001) and explained 56 to 74% of the variance; this model had a sensitivity and specificity of 82 ... and 83%, respectively."
+  status: unverified
+
+ricciardi-2008-multivariate-models-and-cutoffs:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Results, Tables V–VI & Discussion (pp. 821, 823) ([extracted.txt#L440-L624](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L440-L624))"
+  quote: "Slow pace Age 0.30 0.15 4.00 0.05 1.35 1.01–1.81 Heart rate 0.17 0.06 6.86 0.009 1.18 1.04–1.34 Constant ⫺28.15 10.35 7.40 0.007 ... Moderate pace RPE 1.10 0.427 6.68 0.01 3.01 1.31–16.94 Heart rate 0.14 0.07 3.69 0.05 1.15 1.00–1.32 Constant ⫺38.78 15.41 6.33 0.01 ... If their heart rate is above 118, they may be at increased risk for personal injury or reduced work performance while working under conditions of moderate intensity (9 METs) while wearing BA. ... Preventive measures, such as aerobic and strength physical training, to keep an individual’s heart rate below 100 bpm at a sustained normal walking pace (4.5 METs) and below 157 bpm at a moderate walking pace (9 METs) may be the best method to prevent or mitigate physical work performance decrements from wearing BA."
+  status: unverified
+
+ricciardi-2008-domain-limits:
+  source: ricciardi-2008-body-armor-metabolic-demands
+  locator: "Introduction & Discussion (pp. 818, 822–823) ([extracted.txt#L99-L654](../sources/verisimilitude/ricciardi-2008-body-armor-metabolic-demands/extracted.txt#L99-L654))"
+  quote: "the present study was conducted to examine physical work performance, energy cost, and physiological fatigue with and without BA during simulated operations conditions. ... It is important to note that the reductions in work performance in this study were obtained under controlled settings in ideal working conditions (72°F temperature, comfortable clothes, and non- stressful environment) and may not accurately reflect performance decrements with the actual working environment. ... One limitation of the study is that the Interceptor Body Armor (Point Blank Body Armor, Pompano Beach, Florida) worn by subjects in this study is generally limited to use in military personnel and not typically worn by law enforcement and security personnel. Thus, the results may not be generaliz- able to police and security personnel. Second, the study was conducted using a convenience sample which may represent a recruitment bias and potentially limit generalization of results. ... Further studies in the field would be required to ensure these findings will generalize to military deployment related, law enforcement, and homeland security personnel physical duties."
+  status: unverified

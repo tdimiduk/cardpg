@@ -1,0 +1,161 @@
+williams-2011-bibliographic-volume:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "pp. 163, i–ii ([extracted.txt#L11-L467](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L11-L467))"
+  quote: "Further metallographic studies on early armour from Churburg ... A. Williams ... THE ARCHAEOMETALLURGY OF IRON ... Edited by ... and the Authors, 2011"
+  status: unverified
+
+williams-2011-sample-and-era-overview:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "p. 163, Abstract ([extracted.txt#L16-L22](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L16-L22))"
+  quote: "Thirteen elements from ... suits of plate armour made in Milan during the late 14th and early 15th centuries and kept in Churburg Castle have been examined. Out of the late 14th/early 15th century examples, one has been successfully hardened by quenching and three more have had some increase in hardness brought about by attempts at heat-treatment. All of the mid-15th century examples have been hardened by quenching, four out of ... to around 300-400 VPH."
+  status: unverified
+
+williams-2011-methods-apparatus:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "pp. 163–164, Methods of investigation ([extracted.txt#L51-L62](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L51-L62))"
+  quote: "Surface hardness measurements were taken with a Branson-Krautkramer electronic hardness tester. Metallography was carried out in the Wallace ... Collection Conservation Department. Some electron microanalysis was carried out in the Department of Materials Science and Metallurgy, Cam- ... bridge University."
+  status: unverified
+
+williams-2011-scope-and-unmeasured-limits:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "pp. 163–164, Introduction & Methods of investigation ([extracted.txt#L42-L62](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L42-L62))"
+  quote: "The author was allowed to study a large number of these important armours by microscopic examination (Williams 1986). Subsequently, further armours at Churburg have been examined, and the results are published here. ... Surface hardness measurements were taken with a Branson-Krautkramer electronic hardness tester. Metallography was carried out in the Wallace ... Collection Conservation Department. Some electron microanalysis was carried out in the Department of Materials Science and Metallurgy, Cam- ... bridge University."
+  status: unverified
+
+williams-2011-ch13-sem:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "pp. 166–167, Churburg 18 / Churburg 13 ([extracted.txt#L164-L177](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L164-L177))"
+  quote: "A sample from a Milanese helmet (Churburg 13) of c 1365 examined earlier by the author also had a ferritic microstructure of unusual hardness ... (180 VPH), suggesting another quenched low-carbon material (Williams, 2003, 69). Re-examination in an SEM found neither phosphorus nor manganese in the metal matrix: Si 0.18, Ca 0.06, Mn 0, Al 0.39, K 0, S n.d, P 0, Mg n.d (atomic %)."
+  status: unverified
+
+williams-2011-ch18-surface-hardness:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "p. 165, Churburg 18 ([extracted.txt#L98-L100](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L98-L100))"
+  quote: "Surface hardness readings: the backplate varied from 176 to 256 VPH. The plate below the breastplate (fauld) averaged 274 VPH. The armet ranged from 280 (skull) to right cheekpiece 335, left cheekpiece 540 VPH."
+  status: unverified
+
+williams-2011-ch18-armet-cheekpiece:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "p. 165, Churburg 18 (I) ([extracted.txt#L101-L105](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L101-L105))"
+  quote: "I. A sample was detached from inside the left cheekpiece of the armet (visored helmet). The microstructure appears to consists of ferrite and slag only. There is considerable variation in the size of the ferrite grains (Fig. 67: a). Microhardness (Vickers, 100g) range = 174...230; average = 201 VPH."
+  status: unverified
+
+williams-2011-ch18-armet-tail:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "p. 165, Churburg 18 (I) ([extracted.txt#L106-L110](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L106-L110))"
+  quote: "Another sample was detached from a delamination at the tail of the skull. The microstructure consists of ferrite and small areas of irresolvable carbides (perhaps 0.1%C). Its hardness is unexpectedly high. This may have been a low-carbon steel that has been given an attempted hardening (Fig. 67: b)."
+  status: unverified
+
+williams-2011-ch18-breastplate:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "p. 165, Churburg 18 (II) ([extracted.txt#L111-L115](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L111-L115))"
+  quote: "II. A sample was detached from inside the breastplate. The microstructure appears to consist of ferrite and slag only. However, the surface hardness of the breastplate ranges from 280 to 345 VPH, so this seems to have been a steel of varying carbon content that has been given an attempted hardening."
+  status: unverified
+
+williams-2011-ch18-gauntlet:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "p. 165, Churburg 18 (III) ([extracted.txt#L116-L121](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L116-L121))"
+  quote: "III. A sample was detached from the rim of the right gauntlet. The microstructure consists of tempered martensite, some of which is acicular in appearance (so it might in fact be bainite) mixed with grains of ferrite, arranged in bands along the surface, but without visible pearlite (Fig. 68: a). This is a medium-carbon steel which has been hardened by quenching. Microhardness (Vickers, 100g) range = 305-429; average = 365 VPH."
+  status: unverified
+
+williams-2011-ch18-fauld-top:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "p. 165, Churburg 18 (IV.1) ([extracted.txt#L122-L127](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L122-L127))"
+  quote: "IV. A sample was detached from delaminations inside the top fauld plate (plate below the breast) (1) ... 1. The microstructure consists of ferrite and small areas of granular carbides (perhaps 0.1% C). This seems to have been a low-carbon steel that has been given an attempted hardening."
+  status: unverified
+
+williams-2011-ch18-backplate:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "p. 165, Churburg 18 (IV.2) ([extracted.txt#L123-L131](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L123-L131))"
+  quote: "inside the backplate (2) ... 2. The microstructure consists of pearlite and ferrite (perhaps 0.6%C) with very little slag. This is a medium-carbon steel which has not been hardened by quenching (Fig. 68: b). Surface hardness readings: average = 256 VPH."
+  status: unverified
+
+williams-2011-ch18-lower-backplate:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "p. 165, Churburg 18 (IV.3) ([extracted.txt#L123-L132](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L123-L132))"
+  quote: "inside the plate below the backplate (3). ... 3. The microstructure consists of ferrite and slag only."
+  status: unverified
+
+williams-2011-ch18-spaulder:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "pp. 165–166, Churburg 18 (V) ([extracted.txt#L133-L144](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L133-L144))"
+  quote: "V. A sample was detached from a delamination inside the 3rd lame from the bottom of the left spaulder (shoulder defence). The microstruc- ... ture consists of very small-grained ferrite and slag inclusions. But the average surface hardness readings were 210 and 216 VPH, again suggesting a quenched low-carbon material."
+  status: unverified
+
+williams-2011-ch16-skull:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "p. 167, Churburg 16 ([extracted.txt#L184-L201](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L184-L201))"
+  quote: "A bascinet, made up of a one-piece skull and visor. c 1385 ... Total weight 4.09 kg. Surface hardness readings: bascinet skull average = 234 VPH. ... A sample was detached from a delamination inside the skull, near the crown. The microstructure consists of very small-grained ferrite and areas of pearlite as well as slag inclusions (perhaps 0.2% C), see Fig. 70: a. Average microhardness = 202 VPH. Subsequent examination in an SEM found neither phosphorus nor manganese in the metal matrix of the skull: Si 0.25, Ca 0, Mn 0.28, Al 0.47, K 0, S n.d, P 0, Mg 0.18 (atomic %)."
+  status: unverified
+
+williams-2011-ch16-visor:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "p. 167, Churburg 16 ([extracted.txt#L202-L207](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L202-L207))"
+  quote: "The visor, however, has the master-mark of a six-petalled ... so it may not belong to the skull, although they are of similar size and date. Surface hardness readings: bascinet visor average = 223 VPH. A sample was detached from inside the visor near the right hinge. The microstructure consists of ferrite and areas of pearlite (perhaps 0.2% C), see Fig 70: b."
+  status: unverified
+
+williams-2011-ch14-breastplate:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "pp. 167–168, Churburg 16 / Churburg 14 ([extracted.txt#L208-L237](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L208-L237))"
+  quote: "The associated breastplate (Churburg 14), Fig. 71: a, has the master- ... marks of P (Scalini, op.cit., 44) dates it to c 1385) who may have been Petraiulo de Missaglia (weight 2.6 kg). ... Surface hardness readings: breastplate average = 269 VPH. A sample was detached from a delamination inside the breastplate. The microstructure consists of pearlite and ferrite (perhaps 0.6% C), see Fig. 71: b. This is a medium-carbon steel which has not been hardened by quenching. Mi- ... crohardness (Vickers, 100g) = 241 VPH."
+  status: unverified
+
+williams-2011-ch18-provenance-and-weights:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "pp. 164–165, Churburg 18 ([extracted.txt#L66-L97](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L66-L97))"
+  quote: "Churburg 18 (c 1370...1410) ... Scalini dates the helmet to c 1370 and the body armour to 1370...1410. It is not known whether the gauntlets belonged. ... Weights; Breastplate 3.6kg, backplate 3.7kg, armet 3.62kg."
+  status: unverified
+
+williams-2011-avant-ch20-slack-quench:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "pp. 170–171, Discussion and conclusion ([extracted.txt#L321-L349](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L321-L349))"
+  quote: "later armours such as the AVANT armour (formerly at Churburg, CH20; and now in the Glasgow ... Museum and Art Gallery, Kelvingrove; so-called because of an engraved motto), CH 21 and CH59. The AVANT armour was probably made in the workshop of the Corio brothers around 1440. Nine of its components were examined in cross-section, and all but one of them were medium- ... carbon steels which had been hardened by some form of heat treatment. These eight microstructures contained a mixture of martensite, pearlite, and ferrite, and were apparently the products of slack-quenching, to give hardnesses in the range 300...400 VPH. The ninth was made of a low- ... carbon steel which had also been quenched in an attempt to harden it (Williams 1986)."
+  status: unverified
+
+williams-2011-ch21-surface-hardness:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "p. 169, Churburg 21 ([extracted.txt#L246-L266](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L246-L266))"
+  quote: "Churburg 21 ... The armour of Galeazzo d'Arco ... The marks are probably those of the workshop of Tommaso Missaglia. Scalini dates this armour to 1445...50. ... Surface hardness readings: breastplate ranged from 125 to 340 VPH; backplate, average = 336 VPH; left pauldron ranged from 182 to 355 VPH; left vambrace average = 306 VPH."
+  status: unverified
+
+williams-2011-ch21-pauldron:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "pp. 169–170, Churburg 21 (I) ([extracted.txt#L267-L277](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L267-L277))"
+  quote: "I. A sample was detached from the side of the main plate of the left pauldron. The microstructure consists of ferrite and carbides only: this seems to be a quenched low-carbon steel, see Fig. 72: b. Microhardness ... (Vickers, 100g) range = 228...274; average = 244 VPH."
+  status: unverified
+
+williams-2011-ch21-vambrace:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "p. 170, Churburg 21 (II) ([extracted.txt#L278-L284](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L278-L284))"
+  quote: "II. A sample was detached from the wrist end of the left lower vambrace. The microstructure consists of a fairly uniform mix of areas of martensite, somewhat tempered, surrounded by pro eutectoid ferrite (sometimes in a spiny form) and a little pearlite (Fig. 73: a, b). There are very few slag inclusions. This is a medium-carbon steel which has been hardened by quenching. Microhardness (Vickers, 100g) range = 315-393; Average = 355 VPH."
+  status: unverified
+
+williams-2011-ch21-backplate:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "p. 170, Churburg 21 (III) ([extracted.txt#L285-L289](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L285-L289))"
+  quote: "III. A sample was detached from the lower edge of the backplate. The microstructure consists of a network of grains of ferrite, largely equiaxed, mixed with areas of martensite, and an acicular material which may be bainite, but no pearlite (Fig. 73: c). It was not possible to measure the microhardness."
+  status: unverified
+
+williams-2011-ch21-sallet:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "p. 170, Churburg 21 (IV) ([extracted.txt#L290-L297](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L290-L297))"
+  quote: "IV. Sallet (formerly exhibited on Churburg 21). Weight = 2.87kg; surface hardness readings range from 228 to 490, average = 315 VPH. A metallographic examination of this helmet has already been published (Williams, 1986). The microstructure consisted of martensite, nodular pearlite and ferrite with a few slag inclusions (Fig. 73: a). The microhardness (average) = 344 VPH. This is a medium-carbon (around 0.5%C) steel which has been hardened by some form of heat-treatment, probably a slack-quench."
+  status: unverified
+
+williams-2011-ch59-barbuta:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "p. 170, Churburg 59 ([extracted.txt#L301-L311](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L301-L311))"
+  quote: "Churburg 59 ... Barbuta (or 'Venetian' sallet) with the master-mark PR (perhaps that of Provasio di Milano), c 1470 ... A sample was detached from inside the barbuta. The microstructure consists of areas of martensite, somewhat tempered, containing equiaxed grains of ferrite (apparently a lower-carbon area) but no pearlite, see Fig. 74: b. There are very few slag inclusions. The microhardness ranges from 193 to 397 VPH. This is a steel, of variable carbon content, which has been hardened by quenching."
+  status: unverified
+
+williams-2011-ch18-summary:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "p. 166, Churburg 18 ([extracted.txt#L18-L163](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L18-L163))"
+  quote: "Out of the ... elements from this armour, one has been ... quenched to harden it, another three possibly quenched, and one ... not. It may well be that this early armour was produced before any regular control of the raw material had been established, and so hardening was carried out, but with rather unpredictable results."
+  status: unverified
+
+williams-2011-14th-vs-15th-shift:
+  source: williams-2007-churburg-armour-metallurgy
+  locator: "pp. 170–172, Discussion and conclusion ([extracted.txt#L318-L367](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L318-L367))"
+  quote: "The earlier (14th century) components of armour often show some evidence of heat-treatment, although the carbon content was not always high enough for the steel to be ... hardenable. These early examples (CH 18, 16 and 14) may be contrasted with later armours ... By the 15th century the steels available in Milan seem to have been much more consistent in their carbon contents, and the hardening of ar- ... mour (as shown by CH 20, discussed earlier; and 21 and 59, discussed here) was accordingly more successful."
+  status: unverified

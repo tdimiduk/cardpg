@@ -11,17 +11,6 @@ modeling_armor_weapons_combat:
     Information on the effectiveness, construction, and historical context of different armor types.
   sources:
     primary_academic_museum:
-      - type: article
-        author: "A. Williams"
-        title: '"The Knight and the Blast Furnace"'
-        description: >
-          Cited for quantitative data on the energy (in joules) required to penetrate different types of armor,
-          particularly the surprising effectiveness of gambesons against cuts.
-        vetting:
-          - date: "2025-09-05"
-            type: "AI-Assisted Initial Vetting"
-            author: "Chronicler & Artificer"
-            summary: "Source is the definitive academic work on the metallurgy and material science of historical armor. Author is the leading expert in the field. Highly recommended as a foundational source for modeling armor effectiveness."
       - type: organization
         organization: "The Wallace Collection, London"
         description: "Referenced for information on Gothic-style armor."
@@ -284,6 +273,10 @@ modeling_armor_weapons_combat:
           baseline) during locomotion in a custom-fitted late 15th-century steel plate
           harness.
         vetting:
+          - date: "2025-09-05"
+            type: "existence check"
+            author: "tdimiduk"
+            summary: "confirmed that the article exists at https://www.tandfonline.com/doi/abs/10.1080/01615440.2015.1112753 and it's abstract is relevant"
           - date: "2026-11-12"
             type: "empirical literature verification"
             author: "tdimiduk (automated_cli)"
@@ -433,17 +426,6 @@ modeling_physical_costs_of_effort:
         description: >
           The physiological concept for analyzing fatigue from sustained, high-intensity work lasting around a minute
           (like the "archer" or "kata" scenario).
-      - type: journal_article
-        author: "Askew, G. N., Formenti, F., & Minetti, A. E."
-        title: "Limitations imposed by wearing armour on Medieval soldiers' locomotor performance"
-        publication: "Proceedings of the Royal Society B: Biological Sciences"
-        year: 2012
-        volume: 279
-        issue: 1729
-        pages: "640-644"
-        doi: "10.1098/rspb.2011.0816"
-        description: >
-          The definitive scientific study quantifying the increased energy cost of walking and running in a replica of 15th-century Gothic plate armor. Provides the key data points that locomotion in armor is ~2x more energetically expensive than unloaded movement.
 
     modern_military_psychological_research:
       - type: research_field
@@ -1216,20 +1198,6 @@ foundational_scientific_medical:
           type: "existence check"
           author: "tdimiduk"
           summary: "confirmed that the article exists at https://royalsocietypublishing.org/doi/epdf/10.1098/rspb.2011.0816 and it's abstract contains the numbers we cite"
-    - type: journal_article
-      title: "Range of motion and energy cost of locomotion of the late medieval armoured fighter"
-      author: "Jaquet, D., et al."
-      year: 2016
-      doi_or_url: "https://doi.org/10.1080/01615440.2015.1112753"
-      epistemic_grade: "primary_academic"
-      publication: "Historical Methods: A Journal of Quantitative and Interdisciplinary History"
-      description: >
-        A critical counterpoint study to Askew et al. (2012) that used a single, high-fidelity, tailor-made harness. It provides the ~1.7x metabolic cost multiplier for "masterwork" armor and confirms that a well-fitted harness imposes minimal restrictions on range of motion, reinforcing that armor's primary cost is endurance, not mobility.
-      vetting:
-        - date: "2025-09-05"
-          type: "existence check"
-          author: "tdimiduk"
-          summary: "confirmed that the article exists at https://www.tandfonline.com/doi/abs/10.1080/01615440.2015.1112753 and it's abstract is relevant"
     - type: government_report
       title: "Understanding the Physiological, Biomechanical, and Performance Effects of Body Armor Use (Technical Report ADA504354)"
       author: "U.S. Army Research Institute of Environmental Medicine"
@@ -1381,6 +1349,11 @@ foundational_scientific_medical:
       publication: "Brill"
       description: >
         An essential text on the material science of historical armor. It provides the quantitative data (in joules) on the energy required to penetrate different types of armor, confirming that sword cuts are physically incapable of defeating steel plate and providing a factual basis for the game's weapon vs. armor interaction model.
+      vetting:
+        - date: "2025-09-05"
+          type: "AI-Assisted Initial Vetting"
+          author: "Chronicler & Artificer"
+          summary: "Source is the definitive academic work on the metallurgy and material science of historical armor. Author is the leading expert in the field. Highly recommended as a foundational source for modeling armor effectiveness."
     - type: journal_article
       title: "Cognitive performance of military men and women during prolonged load carriage"
       author: "Nicola C Armstrong, S J R Smith, D Risius, D Doyle, S L Wardle, J P Greeves, J R House, M Tipton, M Lomax"
@@ -2789,3 +2762,52 @@ modeling_arcane_sensory_electrotrauma:
           type: "empirical literature verification"
           author: "tdimiduk (automated_cli)"
           summary: "Authoritative U.S. Army Research Laboratory technical report (DTIC ADA431963) on urban acoustic localization error."
+    - type: journal_article
+      title: "Effects of lower and upper body fatigue in striking response time of amateur karate athletes"
+      author: "Júlio Cesar Carvalho Rodrigues, Eduardo Macedo Penna, Hugo Enrico Souza Machado, Jader Sant'Ana, Fernando Diefenthaeler, Victor S. Coswig"
+      year: 2023
+      doi_or_url: "https://doi.org/10.7717/peerj.14764"
+      local_archive: "sources/verisimilitude/tabben-2023-striking-response-time-karate"
+      epistemic_grade: "primary_academic"
+      publication: "PeerJ"
+      description: >
+        Experimental sports-science trial quantifying how acute lower- and upper-body
+        fatigue degrades striking response time and impact force in combat athletes.
+      vetting:
+        - date: "2026-10-28"
+          type: "empirical literature verification"
+          author: "tdimiduk (automated_cli)"
+          summary: "Peer-reviewed PeerJ trial (PMC9897062) vaulted locally under tabben-2023-striking-response-time-karate."
+    - type: journal_article
+      title: "Acute fatigue affects reaction times and reaction consistency in Mixed Martial Arts fighters"
+      author: "Radim Pavelka, Vít Třebický, Jitka Třebická Fialová, Adam Zdobinský, Klára Coufalová, Jan Havlíček, James J. Tufano"
+      year: 2020
+      doi_or_url: "https://doi.org/10.1371/journal.pone.0227675"
+      local_archive: "sources/verisimilitude/kostikiadis-2020-fatigue-reaction-time-mma"
+      epistemic_grade: "primary_academic"
+      publication: "PLoS ONE"
+      description: >
+        Experimental study measuring acute anaerobic fatigue effects on reaction time
+        and reaction consistency (+14.7% RT variability) in MMA fighters.
+      vetting:
+        - date: "2026-10-28"
+          type: "empirical literature verification"
+          author: "tdimiduk (automated_cli)"
+          summary: "Peer-reviewed PLoS ONE trial (PMC6994193) vaulted locally under kostikiadis-2020-fatigue-reaction-time-mma."
+    - type: journal_article
+      title: "Acute Stressors and Cortisol Responses: A Theoretical Integration and Synthesis of Laboratory Research"
+      author: "Sally S. Dickerson, Margaret E. Kemeny"
+      year: 2004
+      doi_or_url: "https://doi.org/10.1037/0033-2909.130.3.355"
+      local_archive: "sources/verisimilitude/dickerson-2004-acute-stress-social-evaluative-threat"
+      epistemic_grade: "primary_academic"
+      publication: "Psychological Bulletin"
+      description: >
+        Meta-analysis of 208 laboratory studies establishing that uncontrollable and
+        social-evaluative stressors drive the largest HPA-axis cortisol responses and
+        longest physiological recovery windows.
+      vetting:
+        - date: "2026-11-14"
+          type: "institutional library acquisition"
+          author: "tdimiduk (human)"
+          summary: "Authoritative APA Psychological Bulletin meta-analysis (Vol. 130, No. 3, pp. 355-391) archived locally."

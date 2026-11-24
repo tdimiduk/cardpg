@@ -1,0 +1,185 @@
+hanlon-2012-bibliographic-identity:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "Title Page & p. 333 ([extracted.txt#L1-L12](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L1-L12))"
+  quote: "Origin of the 44-mm Behind-Armor Blunt Trauma Standard ... by Erin Hanlon and Patrick Gillich ... ARL-RP-390 ... August 2012 ... A reprint from Military Medicine, Vol. 177, pp. 333–339, March 2012."
+  status: unverified
+
+hanlon-2012-prather-1977-ref:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 339, Ref. 21 ([extracted.txt#L839-L841](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L839-L841))"
+  quote: "21. Prather R, Swann C, Hawkins C: Backface Signatures of Soft Body Armors and the Associated Trauma Effects. ARCSL-TR-77055. Aberdeen Proving Ground, MD, Edgewood Arsenal , 1977."
+  status: unverified
+
+hanlon-2012-program-scope:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 333, Introduction; p. 334, The Lightweight Soft Body Armor Program Overview ([extracted.txt#L141-L228](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L141-L228))"
+  quote: "armed as aults on public officials before 1973, the Department of Justice (DOJ) charged the U.S. Army Land Warfare Laboratory and the Wound Ballistic Branch of the U.S. Army Bio-Medical Laboratory to develop a protective garment for everyday wear by these officials. ... This research, part of the Lightweight Soft Body Armor program begun in 1952 ... The NILECJ decided to add police officers to the end user group of this program after police officer deaths in the line of duty increased by 126% from 1966 to 1971 . ... The Biophysics Division at Edgewood Arsenal, part of the Army Wound Ballistics Program, completed the experimental work that led to the development of concealable soft body armor, the BABT deformation limit, and original test methodology that is included in the NIJ 0101 set of standards."
+  status: unverified
+
+hanlon-2012-limit-hard-plate:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 337, Current BABT Standard Use and Limitations & BABT Standard Misuse ([extracted.txt#L631-L656](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L631-L656))"
+  quote: "In military testing, the back-face deformation limit of 44 mm is used in first article testing and lot acceptance testing for both soft body armor and hard plate am1or. In the civilian environment, all personal body armor that is submitted to the   IJ Voluntary Compliance Te ting Program i a es ed u ing thi standard. ... The use of clay and the 44-mm tandard wa intended to be preliminary and was not meant to have the wide pread use it has today. ... The BABT standard i al o being u ed in application for which it wa never intended nor validated. Example include the use of the 44-mm back-face measure to a es hard-b dy armor, body armor for ma ll individual , and impact with rounds other than a .38. Impacted hard-armor plates load the tor o differently than soft body armor, which could create different injury patterns in BABT situation . Therefore, a different evaluation technique may be needed to a ess plate armor."
+  status: unverified
+
+hanlon-2012-limit-pass-fail-no-severity:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 333, Introduction; p. 338, BABT Standard Limitations ([extracted.txt#L178-L678](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L178-L678))"
+  quote: "The initial intent of this evaluation was to provide police departments with a quick and inexpensive way to evaluate soft body armor on-site using a simple criterion that would support a pas /fail evaluation. Both of these requirements significantly limited the testing procedures that could be proposed. ... The 44-mm standard has a number of additional is ues including the lack of a direct correlation to injury. Along with the inability to assess injury level or a probability of injury, the tandard only provides a pass/fail criterion. No additional information can be gleaned from the depth of an impression in clay."
+  status: unverified
+
+hanlon-2012-limit-narrow-ballistic-regime:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 334, Initial Soft Body Armor Research; p. 338, BABT Standard Limitations ([extracted.txt#L274-L689](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L274-L689))"
+  quote: "Additional work was to be performed on a more extensive set of rounds to determine the potential blunt-trauma effects, but the funding was stopped. ... Some of this work was completed, 9-mm and .357 impacts to both goats and clay (unpubl ished data), but was never fully completed or ... because of funding limitations. ... Additionally, the current standard was developed u ing a ingle type of armor with only .38 Special and .22 long rifle rounds traveling with an 800 and 1000 fps impact velocity, re pectively, without validation of other rounds or armor configurations. The original intention was to include higher energy round in the BABT standard development, but these were not included. However, Prather et al 21 ·22 performed a portion of these shots on various backing materials using a .357, 9 mm, and .44 magnum, but the corresponding shots were not performed using the goat model to as e s injury. Additional research would be required to determine the applicability to higher energy rounds."
+  status: unverified
+
+hanlon-2012-program-requirements:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 334, Initial Soft Body Armor Research ([extracted.txt#L264-L269](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L264-L269))"
+  quote: "Resulting garments needed to prevent bullet penetration, limit blunt trauma mortality risk to less than or equal to 10%, and allow an adult male to walk from the site of the shooting. ... These requirements included the assumption that medical attention would be accessed within 1 hour of being shot"
+  status: unverified
+
+hanlon-2012-armor-material:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "pp. 334–335, Initial Soft Body Armor Research ([extracted.txt#L243-L320](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L243-L320))"
+  quote: "The development of lightweight soft body armor was possible due to the invention of the Kevlar fiber by DuPont in 1965. ... most promising material candidates for soft body a1mor, of which Kevlar-29 was the frontrunner, were defined and tested on goats ... goats wearing the 7-ply Kevlar-29 protective garments."
+  status: unverified
+
+hanlon-2012-target-threats:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 334, Initial Soft Body Armor Research ([extracted.txt#L253-L261](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L253-L261))"
+  quote: "The objectives of the program were to develop soft body armor that could stop the most common threats against police officers at that time, which were .38 Special rounds and .22 long handgun rounds. ... These low-energy rounds were chosen, as opposed to a worst-case scenario, to permit the development of lighter-weight soft body armor while still providing protection against the most prevalent threat at the time."
+  status: unverified
+
+hanlon-2012-projectile-velocities:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 334, Initial Soft Body Armor Research; p. 335, Initial BABT Research; p. 338, BABT Standard Limitations ([extracted.txt#L302-L681](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L302-L681))"
+  quote: "Impacts using a .38 caliber bullet with an 800 fps impact velocity were performed on anesthetized, intubated ... goats ... shot with either a .38 Special or a .22 caliber at approximately 800 fps. These te ts were performed during methodology development, and the velocity for .22 caliber hots was increased to 1000 fps for the remaining tests. ... with only .38 Special and .22 long rifle rounds traveling with an 800 and 1000 fps impact velocity, re pectively"
+  status: unverified
+
+hanlon-2012-goat-model-assumption:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 334, Initial Soft Body Armor Research ([extracted.txt#L287-L294](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L287-L294))"
+  quote: "Armored, anesthetized goats were impacted with both the .38 Special and .22 caliber projectiles. Goldfarb et al 17 per- ... fanned follow-up studies using the same goat model and the same caliber projectiles to predict the probability of serious injury and lethality. One of the major assumptions was that the 40- to 50-kg goat model accurately represented a 70-kg man, specifically that a 70-kg man would have no more damage than the goat."
+  status: unverified
+
+hanlon-2012-goat-impact-sites:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "pp. 334–335, Initial Soft Body Armor Research ([extracted.txt#L302-L322](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L302-L322))"
+  quote: "Impacts using a .38 caliber bullet with an 800 fps impact velocity were performed on anesthetized, intubated ... goats wearing the 7-ply Kevlar-29 protective garments. Impacts were performed over the heart, spine, lung, liver, gut, and spleen."
+  status: unverified
+
+hanlon-2012-goat-survival-walk-assumption:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 337, Development of the 44-mm BABT Standard ([extracted.txt#L587-L625](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L587-L625))"
+  quote: "One requirement that wa not explicitly met, allowing an adult ... male to walk away from the site of the shooting, was a umed to be met. This assumption wa made since none of the armored goats died within the 24-hour postimpact window."
+  status: unverified
+
+hanlon-2012-babt-mechanism:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 333, Introduction ([extracted.txt#L160-L174](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L160-L174))"
+  quote: "To defeat a bullet, the soft body armor must dissipate the kinetic energy of the bullet. This energy i dis ipated in many way , including the deformation of the armor, the deformation or fragmentation of the bullet, and the deformation of the underlying body wall. Although the bullet can be effectively stopped from penetrating the body, the energy transfer has the potential to cause erious injury or even death. When the armor defonns and is pushed into the wearer's body, the body wall is forced inward. The nonpenetrating injuries resulting from this energy transfer are termed behind-armor blunt trauma (BABT). ... BABT injuries can also extend to the underlying organs as a result of the rapid acceleration and localized deformation of the thoracic wall."
+  status: unverified
+
+hanlon-2012-unarmored-vs-kevlar-mortality:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 335, Initial Soft Body Armor Research ([extracted.txt#L324-L338](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L324-L338))"
+  quote: "Human mortality was determined by defining the exposed area of vulnerable human organs in four plane (front, back, sides). Although the exposed area was determined on human organs, vulnerable organs were defined as goat organs with damage following impact. It was assumed that the same organs would be vulnerable in humans. The probability of mortality was calculated by multiplying the vulnerable area by a mortality rate that was assigned to the organ based on previous human surgical data. An average of this probability in the four planes was used to define the mortality rates. Human mortality after being shot with a .38 Special was determined to be 7% to 25% when no garment was worn and 1% to 5% when wearing the 7-ply Kev lar-29, indicating a clear improvement when wearing the garment."
+  status: unverified
+
+hanlon-2012-parametric-lethality-model:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 335, Parametric Lethality Model & Model Validation ([extracted.txt#L359-L388](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L359-L388))"
+  quote: "A parametric lethality model for blunt trauma developed by Clare et al 16 in 1975 was used in develop ing assessment techniques for BABT. The model was developed to be species- ... independent to reduce the need for animal testing. To develop the model, existing blunt-trauma data were reviewed and analyzed to assess their usefulness . Because researchers were using the e existing dataset , the input data for the model development wa limited. ... A modified, four-parameter model was determined by Clare et al to be the best fit based on its ability to accurately classify fatalities versus non- ... fatalities. ... The model was validated after determining appropriate limits for three zone : low lethality, mid-lethality, and high lethality. ... Although this model was deemed species- ... independent because of the use of the body mass parameter, it was only validated using the goat."
+  status: unverified
+
+hanlon-2012-thorax-vs-abdomen-validation:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 335, Model Validation ([extracted.txt#L378-L393](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L378-L393))"
+  quote: "The model utilized lethality in all a ses ments of the thorax data from the goat study discus ed previou ly. However, fracture/no-fracture was used for validation of the abdominal model using liver impacts. ... Validation using larger animals was not published, but blunt impacts were performed on steer as a method of validating the model (unpubli hed data)."
+  status: unverified
+
+hanlon-2012-uncorroborated-bfs-to-lethality:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 335, Model Validation ([extracted.txt#L395-L403](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L395-L403))"
+  quote: "Thi s methodology was developed using a specific dataset that did not include BABT impact . Although it uccessfully provided a nonbiologic measure of the BABT effects, !are et al 16 recommended further evaluation in order to use BFS parameters as a measure for armor effectivenes . Specifically, BFS measure need to be correlated to the probability that a specific combination of parameters relating to balli tic impact conditions wil l result in lethal injury. This correlation of BFS measures to BABT injuries still doe not exist."
+  status: unverified
+
+hanlon-2012-gelatin-bfs-baseline:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 335, Initial BABT Research & Backing Material ([extracted.txt#L341-L414](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L341-L414))"
+  quote: "To determine the risk of BABT injury, a standard methodology for measuring back-face signatures (BFS), the maximum deformation of the soft body armor as a re ult of ballistic impact, in oft body armor successes had to be developed. Metker et aJ 20 performed a study to characterize BFS and relate it to tissue damage. Gelatin blocks, 20 % ballistic gelatin, were used in the study to determine the loading rate (impulse) of deformation using high-speed photography. ... Deformation of the gelatin was measured frame-by-frame with a focus on the depth and diameter of deformation. It was determined by Metker et al that BFS could be successfully measured in this way. ... Traditionally, BFS testing used balli tic gelatin a a backing material, 21 but the use of gelatin was very expen ive because of the need for high-speed video to characterize the back-face depth over time."
+  status: unverified
+
+hanlon-2012-impactor-comparison-protocol:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "pp. 335–336, Backing Material & Fig. 2 ([extracted.txt#L429-L518](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L429-L518))"
+  quote: "To find a backing material that fit the needs of the NILECJ, depth and rate of deformation tests were performed. These tests were performed using a 200-g, 80-mm hemispherical impactor at 55 m/s with no vest material over the backing material. ... Deformation- time hi torie of the goat thorax and abdomen were used to compare ... The goat abdomen, goat thorax , 20% gela- ... tin, and two types of clay (Plastilina 1 and 2) were tested to ... model. Plastilina 1 is an oil-ba ed mode ling clay (Sculpture ... Hou e, Skillman NJ), but no details were provided about the ... ~omposition or manufacturer of Plastilina 2. ... Foam ... Undl!fined ro:un b ackine"
+  status: unverified
+
+hanlon-2012-clay-viscoplastic-mismatch:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 336, Backing Material ([extracted.txt#L447-L465](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L447-L465))"
+  quote: "None of the ... materials succes fully mimicked the goat thorax when ... assessing both deformation and time. ... The Roma Plastilina I clay that was elected for use is a ... highly pia tic material that undergoe viscous flow when ... deformed and shows little to no recovery. Roma Pia tilina ... I was found to have the same depth of deformation of the ... thorax, but it reached that depth in a shorter time frame. ... To ... use this model with clay, the 'e ffective rna and effective ... velocity had to be calculated using con ervation of momen- ... tum. When this methodology was used, thee timates of mass ... and velocity were conservative."
+  status: unverified
+
+hanlon-2012-preliminary-5cm-15pct:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 336, Backing Material (left column) ([extracted.txt#L466-L473](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L466-L473))"
+  quote: "The results of this testing were considere.d to be prelimi- ... nary as no lethalitie . were observed for nonpenetrating bullet ... impact on 'armor, and higher ene~gy rounds had yet to be ... evaluated. No solid conclusions were drawn as are ult of a ... limited data et, but the deformation depth was correlated to ... the probability of lethality that was established u ing the ... parametric lethality model, and 15% probability of lethality"
+  status: unverified
+
+hanlon-2012-clay-5cm-no-severity:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 336, Backing Material (right column) ([extracted.txt#L439-L445](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L439-L445))"
+  quote: "wa determined to occur at a penetration depth of 5 em. It ... was determined that Roma Plastilina 1 clay met the NILECJ ... requirements ince it wa readily available, inexpen ive, and ... ea y to use. It was al o determined that Roma Plastilina 1 ... could be correlated to tissue respon e, however, deformation ... in clay were never directly correlated to injury or severity."
+  status: unverified
+
+hanlon-2012-44mm-derivation-accounts:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 336, Development of the 44-mm BABT Standard (right column) ([extracted.txt#L450-L467](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L450-L467))"
+  quote: "There are two different recollections of how the exact maxi- ... mum deformation of 44 mm became the BABT standard. ... Both accounts indicate a relation hip to the average of the ... maximum deformations of shot performed on gelatin with a ... .38 caliber as seen in Figure 3. ... Prather indicates ... th~t the LEAA selected the actual average value, 44 mm, a ... the standard which hould be used ... elsewhere it is stated that Goldfarb ... et a1 recommended 44 mm ba ed on the average, stated as ... 4.74 em, Less one sample standard deviation, .33 em. ... Both ... accounts relied on the same empirical data ets that demon- ... strated a lack of serious injury or death in the goat population ... at a deformation depth."
+  status: unverified
+
+hanlon-2012-44mm-6pct-lethality:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 337, Development of the 44-mm BABT Standard & Fig. 4 ([extracted.txt#L569-L621](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L569-L621))"
+  quote: "Prather et al also related the depth of penetration into goat with probability of lethality (Fig. 4) showing that a 44-mm deformation demon trated a 6% probability of lethality. ... The relationship between goat-thorax deformation and probability of lethality was developed (Fig. 4) using the original blunt impactor data, ... but it doe not relate a deformation in clay to a probability of Jethal - ... ity. ... As stated earlier, the clay response wa not representative of the goat thorax re ponse. ... it was shown that the 44-mm standard deformation in clay provided a 6% probability of lethality, which fell under the initial requirement of less than or equal to 10%. ... Relationship between the natural log of the deformation of goat thorax and the probability of lethalit/3 using the data from the development of the blunt trauma model where unarmored goats were impacted with a blunt impactor."
+  status: unverified
+
+hanlon-2012-tenuous-correlation-chain:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 337, Development of the 44-mm BABT Standard ([extracted.txt#L534-L547](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L534-L547))"
+  quote: "To develop the 44-mm BABT tandard in clay, correlations needed to be made to a e   the probability of lethality. To achieve this correlation, some very tenuou relationship were establi hed. The maximum depth of the BFS in clay backing was compared to the maximum in tantaneous depth created by a blunt projectile in gelatin and determined to be a . uitable ub titute. These correlation · were all ba ed on a single impact per backing material. To correlate clay to lethality, it wa first correlated to gelatin that had been correlated to the ballistic parameter u ing the parat;netric lethality model ... Lethality ver .us nonlethality in goat wa u ed to develop the parametric lethality model and tllat gpat mod~l was determined to be valid for lethality and nonlethality in humans."
+  status: unverified
+
+hanlon-2012-no-direct-injury-relation:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 337, Development of the 44-mm BABT Standard ([extracted.txt#L556-L562](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L556-L562))"
+  quote: "direct relationship to injury wa establi hed for the 44-mm BABT tandard, and only an indirect relationship to nonlethality is evidenced, but it ha been shown to be very effective in practice. Although there i no direct correlation to injury, since 44-mm of deformation became the standard, BABT ha not been responsible for any documented lethal- ... itie ."
+  status: unverified
+
+hanlon-2012-limit-body-mass-sex:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "pp. 337–338, BABT Standard Misuse ([extracted.txt#L656-L670](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L656-L670))"
+  quote: "It was al o indicated by re earchers that the current standard may not be valid for ma ll individuals and women and that further research needed to be performed to addres thi Jimitation. ... The tandard was developed u ing a model that was designed to represent a 70-kg man, and testing ... was not performed to determine the risk of injury for maller men and women. It is pos ible that smaller individuals would be at a higher risk of injury when exposed to the same impact conditions as a larger person. Investigations have been per- ... fanned to assess the differences between male and female injuries, but no definitive differences were reported with relation hip to deformation."
+  status: unverified
+
+hanlon-2012-limit-clay-rheology:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 338, BABT Standard Limitations & Current Research ([extracted.txt#L691-L717](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L691-L717))"
+  quote: "there are also many is ues with the use of clay for the backing material. ... The e include problem with variability in clay response because of handling, thixo- ... tropic effects, and changes in clay formulation since its implementation into the standard is dictated by requirements for it u e in the art community. ... In addition to these efforts, there is re earch underway to develop clay specifically for balli tic testing. Requirements for this development include clay u e at room temperature, con istent batch properties, and a lack of age and temperature dependency."
+  status: unverified
+
+hanlon-2012-limit-field-epidemiology:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 337, Development of the 44-mm BABT Standard; p. 338, Current Research ([extracted.txt#L562-L735](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L562-L735))"
+  quote: "Similar succe   with the tandard has been seen in military application ; however, it is challenging to track these type of data in the field. The lack of field data in military environment also limit epidemiological tudie to assess body-annor effectivene s and BABT injurie . ... This research has been done both through re-creating officer incidents in a laboratory etting with the same armor and ammunition on clay backing ... and comparing the injuries sustained by the officers to the impressions created in the clay. The re-creation that have occurred have been civilian cases because of a lack of military data."
+  status: unverified
+
+hanlon-2012-surrogate-research:
+  source: prather-2012-behind-armor-blunt-trauma
+  locator: "p. 338, Current Research ([extracted.txt#L706-L727](../sources/verisimilitude/prather-2012-behind-armor-blunt-trauma/extracted.txt#L706-L727))"
+  quote: "Some of the direction that researchers have taken in this area are (1) making comparison of cadaveric injury responses to mechanical surrogates,28 (2) developing new mechanical surrogates, and (3) developing both mathematical computer models 6 •29- 31 and finite element model 2 9-34 to assess BABT injury. ... Other attempt to improve the current BABT standard include trying to determine a different backing material to remove variability associated with clay testing, 27 comparing animal injuries with depressions in soap, 35 and asse sing animal injury when the animal i wearing armor."
+  status: unverified

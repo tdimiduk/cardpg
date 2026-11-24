@@ -1,0 +1,251 @@
+turner-2002-tier4-scope-methodology:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Title page; Foreword, pp. 5-6 ([extracted.txt#L1-L216](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L1-L216))"
+  quote: "V5.0 July 22, 2002 ... Dynamics of Hand-Held Impact Weapons Sive De Motu George L Turner Association of Renaissance Martial Arts http://www.thehaca.com ... As it requires nothing but the simplest Newtonian mechanics, or even pre-Newtonian mechanics ... This research makes use of simple high school algebra, but many of the most startling results require no math at all."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-moi-rotational-kinematics:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 1, pp. 12-14 ([extracted.txt#L489-L579](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L489-L579))"
+  quote: "Consider the case of two students whose swords have the correct weight and balance, but with moments of inertia double the historical values. ... in pure rotation, their swords accelerate at half the proper rate. Given the same torque applied to the handles, changing blade orientations through pure rotation will take 41% longer than with a historically accurate sword. ... So where the wrists might see the inertia as doubling, at the elbow it's maybe gone up only about 25%, and at the shoulder maybe 20%. ... 18 lb-ft2 for a standard, single edged, 3.5-lb head, and swung all day by lumberjacks ... Given two swords, which have moments of inertia varying by a factor of two, for the same applied torque the final rotational velocity of the heavier sword is only 71% as fast, but the kinetic energy is unchanged and the momentum is 41% higher. ... As an aside, a fencing foil has a moment of inertia, computed about the finger and thumb, of around 0.65-lb-ft2. Replica two-handed swords, even a fine Italian model, can go at least as high as 18-lb-ft2, while an authentic Swedish true-two handed sword, the five foot long monsters, might come in at around 5.5-lb-ft2. A typical Viking sword might weigh around 2.1 lbs, and also have a moment of inertia of around 2-lb-ft2. A single-handed sword from the 1400's weighing around three pounds will probably come in at around 2.5-lb-ft2."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-static-vs-dynamic-balance:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 1, pp. 7, 9-10, 19 ([extracted.txt#L278-L839](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L278-L839))"
+  quote: "Mass and balance point location are not sufficient to characterize the feel of a hand weapon. ... Pick up a piece of lumber that's four feet in length and swing it around by the middle. Then go pick up a 16-footer and try the same. It weighs four times more, so translations and thrusts are four times slower. ... No, it's sixty four times worse, because inertia is mass multiplied by length squared. ... This chart shows how increasing length increases the mass and moment of inertia about the center of mass of a 1.5-inch (38mm) diameter staff, made of ash or white oak. ... I supplied four simulators to ARMA, each with exactly the same weight and balance point, yet a nearly four-fold difference in moment of inertia."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-radius-of-gyration-two-mass:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 1, pp. 15-16 ([extracted.txt#L595-L663](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L595-L663))"
+  quote: "The moment of inertia of a point mass m about axis O is given as I O = m ⋅ k ... distance from the axis of rotation to the point mass m . This distance k is called the radius of gyration ... split the mass m into two small masses, whose sum is equal to the mass m . Then we can match up the mass, moment of inertia, and balance point. ... I'll use a 4 foot piece of ¾\" aluminum tubing, which weighs 200 grams. ... the tube has a moment of inertia of only 0.025 kg-m2, just slightly more than a fencing foil, which weighs 0.5kg and an ... of about 0.0212 kg-m2, or 0.501 lb-ft2."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-hand-shock-linearity:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 3, pp. 30-33 ([extracted.txt#L1317-L1439](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L1317-L1439))"
+  quote: "FT ⋅ (r − Q ) = FH ⋅ (Q + x) ... Q + x = (ICOM + mx2)/mx ... So the hand shock builds up linearly with distance from the percussion point, and taking r-Q to be the distance you've missed the sweet spot by, the hand forces are to the impact forces as this miss distance is to the distance from your hand to the sweet spot. ... Weapons with a longer effective length (distance from hand to percussion point) are less sensitive to missing the sweet spot than are shorter weapons. ... I have an Austrian heavy cavalry saber from the 1850's. ... Strike an object. If the handle first kicks into your fingers, the impact was out past the percussion point. If the handle kicks back into your palm, then the impact was inside the percussion point. ... Also note that the percussion point of this saber is about two thirds out from the forefinger to the tip. ... If you want hand forces to always be less than 15% of impact forces then on this particular Austrian saber you have a zone of plus or minus 10 cm from the percussion point in which to strike. This gives a 20 cm (5-inch) zone of the blade that meets the given specification."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-axe-mace-vs-sword-cop:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 5, pp. 50-52 ([extracted.txt#L2165-L2250](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L2165-L2250))"
+  quote: "The axe is a Collins Commander, a 3 ½-lb model, which weighs 4-lbs, 10.5oz. The 3½-lb description is a measure of head weight. The edge is 4 5/8\" long, and sweeps up (the upper beard) 3/8\". The center of mass from the top of the head (discounting the upper beard) is 5.875\". The distance from the top of the head to a line centered on the edge is 1.9375\" The distance from center edge to the center of mass is 3.9375\", or 0.328125 feet. The moment of inertia about the center of mass is a tiny 3.24218 lb-ft2 ... This point came out to be ½\" from the fattest part of the handle, as pictured. This is also where the pinky finger of the lower hand holds tight during a swing ... Moving back up the handle about five inches is a point in between the hands. The moment of inertia at this ... point is 18.19 lb-ft2 (0.768 kg-m2). ... For an axe or mace, the percussion point does not coincide with the center of mass, nor does the center of mass coincide with the center of the big heavy part of the weapon. If the weapon is well designed, then the percussion point will coincide with the location of the edge or spikes. ... in a sword the distance x , from the hand to the center of mass, is smaller than the distance Q , from the center of mass to the hand's percussion point. So the set of percussion points relative to your hand is pretty broad. ... But with a mass weapon like an axe, x is quite large while Q is small. ... For the Collin's axe, hitting with the edge's tip will mean your hands feel 8.2% of force of the impact. ... this is also why an axe must have a curved edge. ... A curved axe attacks any such spring unevenly, cutting through it starting in the middle and then moving to the ends."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-pommel-mechanics-sensitivity:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 6, pp. 61-65 ([extracted.txt#L2631-L2895](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L2631-L2895))"
+  quote: "Given a pommel mass of 0.2 to 0.4 kg (7 to 14 ounces), which is probably where most weigh in, the decrease in moment is 87% to 73% of the original values, respectively. But this is bought at a price in weapon mass, which for the 7-ounce and 14-ounce pommels jumps to 118% to 136% of the original mass. ... ∆COM = y(∆m/mNEW) ... ICOM_NEW = ICOM_OLD + ∆m y2 (1 - ∆m/(∆m + mOLD)) ... The pommel has a negligible affect on the moment of inertia about the hand. For the 7-ounce pommel, it went up only 2.6%, and for the 14-ounce pommel, it went up only 5.3%. ... Here is the percussion point range, stated mathematically. ... ≤Q≤∞ ... This sabers actual length from forefinger to tip is 0.946 meters, and the percussion point distance exceeds this length with any pommel greater than 0.40 kg. ... I modified a medieval Del Tin 2151 for better balance ... the result was a percussion point location 5.75 inches past the tip. ... So as x gets small, providing balance, the percussion point is traveling toward the tip, at a rate inverse to the square of x . ... Each solution represents a pair of center of mass locations, which are equally distant from the center point, located between the hand and the hand's percussion point. ... This means that there can't be any center of mass location that will generate percussion points of the desired distance apart, or k ."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-pommel-vs-tang-extension:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 7, pp. 66, 77-81 ([extracted.txt#L2929-L3611](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L2929-L3611))"
+  quote: "We start out with a 1.0 kg blade, with I COM = 0.08 kg-m2. The original COM location is 8 inches, and the handle length is 6 inches. This gives an initial percussion point to forefinger distance of 23.5 inches. Suppose we want to increase this to 36 inches. With a pommel: Extra mass is 0.397 kg, bringing the weapons mass to 139.7% of the original. ... Moment of inertia about the forefinger is only 107.6% of the original. ... With an extended tang, of dimensions 1.0 inches by 1/4 inch: Extra mass is 0.229 kg, bringing the weapons mass to only 122.9% of the original. ... Moment of inertia about the forefinger is 111.61% of the original. ... The added tang extension is 7.12 inches long, making the total handle 13.12 inches. ... Equation for required pommel mass ... Required pommel mass is completely unaffected by linear mass taper of the blade, and only very slightly affected by any type of mass tapering. ... if you linearly taper the last 1/3 of the blade, the blade as a whole has a very non-linear taper, and you'll need to up the pommel mass by about 9%. ... Equation for close (within 10%) estimate of ... required pommel mass ... full taper 1/10 taper no taper ... blade mass 0.750 0.750 0.750 kg ... blade length 1.000 1.000 1.000 m ... COM location 0.333 0.400 0.500 m ... 0.042 0.055 0.063 ... handle length 0.203 0.203 0.203 m ... pommel mass 0.511 0.511 0.511 kg ... 0.146 0.196 0.271 ... Here are the same three blades, but with pommels that were chosen to match the static moment ... It's now a full foot short of the tip. ... its percussion point has shot a foot and a half past the tip of the blade. ... For the sword with 1/10th taper ratio, the pommel has to be within 3% of the correct mass, otherwise the percussion point drifts off the tip or falls back onto the blade. ... full taper 1/10 taper tip taper ... 0.042 0.055 0.047 ... pommel mass 0.511 0.511 0.557 kg ... 0.146 0.196 0.202"
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-pendulum-measurement-methods:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 14, pp. 148-150 ([extracted.txt#L6505-L6601](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L6505-L6601))"
+  quote: "The percussion point location relative to the axis of suspension used in step 2 is given by the ... where g is either 9.8 m/sec2 or 32.2 ft/sec2. ... The sword's moment of inertia about the axis of suspension used above is given by the ... All we're really doing is taking I S = m ⋅ x S ⋅ QO ... using the parallel axis theorem we have ... The textbook formula for the moment of inertia of a straight, thin object about the object's center of mass is ICOM=mL2/12 ... IEND=mL2/3 ... One method to find the percussion point is by hanging the sword vertically by balancing the cross-guard on a pair of nails or rods hangers"
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-tip-inertia-and-staff-fractions:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 8, pp. 96, 98-100 ([extracted.txt#L4238-L4427](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L4238-L4427))"
+  quote: "So figuring out the tip inertia of a proper sword is trivial. It's simply ... the ratio of the balance point distance to the blade length, multiplied by the mass. If you have a 1 kg sword that balances ¼ of the way down the blade, the tip inertia is ¼ kg. ... For example, with my Austrian cavalry saber, the blade tip to forefinger distance is about 43 inches, and the balance point is about 9 inches from the forefinger. This is about 21% of the distance from the forefinger to the blade tip. You might naively think implies quite a bit of tip inertia in a sword that weighs 1.108 kg, or 2.4 lbs. But the actual percussion point is very far from the tip, only 24 inches from the forefinger. ... To actually find the tip inertia, we have to find the percussion point relative to the tip, which is only 4 inches from the sword's center of mass, or 5 inches in front of the forefinger. ... for all untapered staff weapons, the tip inertia is ¼ the mass, and if we hold the staff by the tip, to strike with the point 1/3 back from the other tip, the inertia is ¾ the mass. ... any object has an inertia that's equal to exactly half of its mass at the pair of percussion points that are equidistant from its center of mass, given by the square root of the moment of inertia to mass ratio. ... numerically we find that p = 0.288675 ⋅ L from the center of mass, or p = 21.132485% back from either tip."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-target-mass-dependence:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 9, pp. 117-118 ([extracted.txt#L5218-L5335](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L5218-L5335))"
+  quote: "A 10 kg target has peaks much closer to the sword's center of mass, while 0.1 kg targets keep sloping up as you go off the end of the sword. ... Just because you know the mass of your opponent doesn't mean you know how much of that mass is actually involved in the impact. This is something to be empirically investigated. ... Here is a strike against a more reasonable target, which weighs a bit more than a pound. Here, the whole tip section is inflicting good damage, and the impact point is not very important. ... Here is a chart of a strike against a light target, specifically an inelastic collision with a baseball. ... The sword is only able to dump about half of its total kinetic energy, and a good percentage of that is still going into the kinetic energy of the target, instead of cutting. ... Lighter swords reach this point while still cutting very light targets. Heavier swords retain their optimal impact point at the tip against correspondingly heavier targets."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-target-elasticity-velocity:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 9, pp. 119-121 ([extracted.txt#L5347-L5412](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L5347-L5412))"
+  quote: "However, light steel-on-steel collisions are considered perfectly elastic, or e = 1.0 . As the impact velocity increases, the elasticity of a steel-on-steel collision drops, to somewhere near e = 0.6 , or even lower. ... If the target material is soft steel, it will more easily deform. If it's spring steel, the impact will likely be more elastic. If it's a thin, poorly supported piece of plate, it's more likely to crease or dent. Similar arguments apply to leather armor and quilted gambesons, which at low velocities will just give, unless backed by something hard and heavy, like an anvil. Once you start cutting flesh you start picking up some problems with viscoelasticity. ... All of these subjects need to be examined experimentally, and the data recorded. ... The elasticity is 1.0 for zero closing velocity, and decreases to a value of 0.583 at the tip velocity, which in this case was 51 m/sec. ... If we compared this graph's reference curve of dissipated energy, it's at 84 Joules at the sword's tip. If we used an elasticity of 0.65 the constant elasticity curve would only be 65 Joules at the tip."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-hand-impact-coupling:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 10, pp. 123-127 ([extracted.txt#L5490-L5628](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L5490-L5628))"
+  quote: "As the graph shows, even at significant distances from the percussion point, out near the tip the hand contributes one percent or less to the energy dissipated into the target. ... Only as you start moving the impact point closer to the hand, more than halfway back down the blade, does the hand even approach a one percent contribution to the impact. ... The hand is being modeled as a simple mass of 0.6 kg. I arrived at this figure by taking a 0.4 kg hand, which would be a typical value for someone weighing about 150 lbs, and then adding in the inertia of the forearm ... In this collision the edge velocity at the impact point has been increased by 0.06 meters/second. ... In the case of an impact past the percussion point, our fingers have absorbed energy from the blade, yet also caused the blade to dump more energy into the target."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-vibration-side-vs-edge-modes:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 11, pp. 131-136 ([extracted.txt#L5716-L5971](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L5716-L5971))"
+  quote: "only a couple joules of energy are in the blade, out of hundreds of joules in the swing. ... the amplitude of these oscillations is proportional to the square of the energy they contain. ... With good strikes it will rarely be more than two centimeters. ... only 1% of your real strike's energy is being left in the blade. ... The second harmonic oscillations, side-to-side, are very low frequency. Generally they will be in the 5 to 10 hertz range, though some stiffer blades will be higher, maybe up to 15 hertz or more. ... To constitute shock, you should at least be in the 30-hertz to 100-hertz range, or higher. ... If the second harmonic is in the 5-10 hertz range, the fundamental is in the 2.5 to 5 hertz range. ... If we talk about the third harmonic of oscillation, we're still only going to be in the 10 to 15 hertz range. To cause stinging, you need to get significant energy at least into the 60 hertz range. To do that, we'd have to excite at least the 12th harmonic of oscillation, possibly up to the 20th, or beyond. ... The maximum natural vibration energy contained in the higher harmonic's side-to-side oscillations doubtfully can exceed a tenth of a joule. ... my sparring partner delivered a blow with a ¾ inch diameter piece of rebar, about 4 feet long, with all his might, while I performed a static, horizontal block with my Del Tin 2151 ... The Del Tin flexed past 100 degrees ... Yes, it was violent, and no, there was no sting ... The oscillation frequency was still down in the 3-5 hertz range ... For the side-to-side oscillations, we look at the side-to-side area moment of inertia ... The blade thickness is 3/16\", and its width is 1 ¾\". Interestingly, for this run of the mill cross-section, the edge-to-edge stiffness is 100 times the side-to-side stiffness. ... For a 48\" long blade, the side-to-side frequency is 11.6 Hz, while the edge-to-edge frequency is 116 Hz. ... in this case 1.6 meters. The calculated velocity of the ... side-to-side wave is 18.6 meters per second, and for the edge-to-edge wave the velocity is 186 meters per second. ... these side-to-side oscillations are taking a long time to reach your hand. A very long time, from maybe 0.04 seconds to 0.12 ... seconds ... any oscillation component of hand shock is best explained by the more probable excitation of the edge-to-edge plane's fundamental, second, and ... third harmonics. ... In Del Tins product line, of 23 blades (disregarding 2 outliers, for which the data is suspect, given the standard deviation of the measurements) the node location varied only 9.5% as a function of blade length."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-crossguard-spin-damping:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 13, pp. 146-147 ([extracted.txt#L6432-L6472](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L6432-L6472))"
+  quote: "The cross guard likely makes up 95% or more of the completed sword's moment of inertia about this axis. The pommel and cross guard, taken together, probably account for more than 99% of the moment of inertia. ... Given a sword with a 3/16\" blade thickness, a 1-¾\" blade width, and a mass of 1 kg, the moment of inertia about the spin axis is 0.00008327 kg-m2. This is about 1500 times less than the sword's moment of inertia about the center of mass, when rotated to strike a target. When we factor in distal taper, this amount decreases by about half. One example of a taper from 0.25\" to 0.1\" in thickness, and 1-3/4\" to ¾\" in width, gave a blade mass of 1.29 lbs (0.585 kg) and a moment of inertia of just 0.0000422 kg-m2. A simple cross of ½\" by ¼\" steel, 8\" (20 cm) in span, has a moment of inertia about its center that is over 10 times this amount. But if the cross is cut down to 6 inches, then it only has 4.4 times the moment of inertia of the blade. If made to span 10 inches, it provides 20 times more moment of inertia than the bare blade. ... I tried gripping my 1840's NCO sword, which has a brass hilt, using maille and found that it doesn't work at all. I can't maintain blade orientation even against light taps with a bayonet! I had to tighten an adjustable wrench to the blade to damp the impact induced spin."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-untested-research-gaps:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 15, pp. 151-152 ([extracted.txt#L6625-L6690](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L6625-L6690))"
+  quote: "What is the moment of inertia of authentic swords, broken down by style, period, etc? ... Given a variety of blade edges, what is the function of impact distance to blade-obliquity, in a variety of materials? Basically, if your blade isn't aligned with the impact, how much does it matter? ... What is the curve of impact distance versus the amount that a given cut is drawn back, as a function of the draw angle? How much draw makes a draw cut work? ... How is the benefit of drawing a cut, affected by the target material? Obviously its futile on steel, but of some benefit on flesh. What about leather, mail, linen, etc? ... What is the effect of edge thickness angle on penetration, again in a variety of materials? ... How is the maximum force deliverable in a thrust, a function of blade stiffness, end to end?"
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-single-force-com-rotation:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 2, pp. 20-22 ([extracted.txt#L853-L981](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L853-L981))"
+  quote: "When a single force is applied to an object, the center of mass of the object accelerates according to Newton's law F=ma, even if the force is applied far from the object's center of mass. ... x=ICOM/mQ Q=ICOM/mx Qx=ICOM/m ICOM=Qmx But just make sure you remember the main point. Objects do NOT rotate around their center of mass when a single force is applied. They rotate around their center of mass in the absence of applied force, but not during the application of the force."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-cop-zero-pivot-shock:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 3, pp. 26-29 ([extracted.txt#L1214-L1301](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L1214-L1301))"
+  quote: "We want to know where the least hand shock occurs, so setting FH to zero must mean that the numerator in the previous equation is also zero. ... So we find that for minimal hand shock, the point of impact should be located ... In dynamics this point is called the percussion point, relative to point x. ... In the absense of an applied force, all objects rotate around their center of mass. In short, the percussion point and center of percussion only have physical meaning during the impact."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-uniform-staff-cop:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 5, pp. 43-45 ([extracted.txt#L1941-L1981](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L1941-L1981))"
+  quote: "Percussion point formula for a uniform rod ... Hold the stick by one end. Then ... from the other end. ... The one-third position has a percussion point at the tip. The one-quarter position has a percussion point 1/6 back from the tip. ... An untapered staff has no physical percussion point relative to any grip position in the middle third of the shaft. ... the axis of rotation and the percussion point are completely interchangeable. ... To find the percussion point relative to your hand, apply a rapid move to your hand and observe the corresponding axis of rotation. The location of this axis of rotation is the percussion point relative to your hand."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-tapered-rod-and-staff:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 5, pp. 53-55 ([extracted.txt#L2312-L2409](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L2312-L2409))"
+  quote: "Whenever you taper a weapon, the percussion points move toward the center of mass. ... or only two thirds as much. ... only half as much as the uniform rod ... which is 50% more ... than the straight weapon. ... Percussion point formula for a uniformly tapered rod ... of a uniformly and completely tapering weapon, relative to the heavy end, is exactly in the weapon's center. Relative to the light end, the percussion point is exactly ¾ of the weapon's length. This also tells us that to make the light end of the weapon a percussion point, we must place our hand a fourth of the way up the blade. ... If we uniformly taper a staff, we get only half the moment of inertia of a straight rod, if we have the same mass. ... Percussion point formula for a double tapered staffed ... This also means that if hold the staff very close to the middle, ... from the center, your percussion point becomes the far end of the staff. ... Suppose we had a staff where the mass profile is tapered uniformly to the tip, but where the tip thickness was only one third of the center thickness. This would mean the tips cross sectional area, and thus mass, would be only a ninth of the area and mass in the staff's center. So you might have a staff with a width of 1.5 inches in the center, and half-inch diameter ends. ... So the reasonably tapered version only has 66% of the moment of ... inertia about the center of mass that the straight staff has. The percussion point relative to the end is 11/18 of the staff's length, or 7/18 of the length, when measured from the other end. This means you can place your hand in the area of 40% of the staff's length, and strike with the tip."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-centrifugal-swing-pendulum:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 4, pp. 35-38 ([extracted.txt#L1556-L1672](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L1556-L1672))"
+  quote: "Note that this angle, which your hand travels while the sword comes around, doesn't depend on the initial cocked angle of the sword, nor does it depend on the angular velocity of your hand. ... depends only on the square root of the ratio of ... where again r is the distance from the ... axis of rotation to your hand ... The striking behavior is more sensitive to percussion point changes than swing behavior is. ... Also of note is what happens when Q P stays the same and x gets large, as with a hand axe or mace. ... the larger value for x will make the weapon naturally come around faster than the sword. On the down side the axe or mace will have a very high moment of inertia, so your forearms will be taxed in maneuvering."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-moi-definition-square-law:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 1, pp. 7, 9 ([extracted.txt#L274-L358](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L274-L358))"
+  quote: "The moment of inertia is the rotational equivalent of mass. It measures how hard it is to rotate the sword, and is determined by how mass is distributed throughout the sword and the axis about which the sword is rotated. ... If the last foot of your blade is 1/16\" thicker than an authentic sword, it can increase the moment of inertia by 50%. ... Adding mass anywhere on a weapon will always increase the moment of inertia calculated about any axis. ... In terms of static balancing, if you add 1 kg at 1 meter from the hilt, it's the same as adding 2 kg at ½ meter from the hilt. But for moment of inertia adding 1 kg at 1 meter is the same as adding 4 kg at ½ meter. ... I=∑ mixi2 ... where xi is the distance from the axis to the ith mass."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-parallel-axis-theorem:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 1, pp. 10-11 ([extracted.txt#L413-L447](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L413-L447))"
+  quote: "Given a weapon of mass m , for any point, removed by some distance x from the weapon's center of mass, the all-important moment of inertia at that point is calculated simply as ... Due to the nature the physics, the moment of inertia is always smallest when computed around the weapon's center of mass. ... You can never get between two arbitrary points with the parallel axis theorem. ... you must go from IY to ICOM using ICOM = IY − my2, then go to IX with IX = ICOM + mx2."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-static-moment-cop-relation:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 5, pp. 48-49 ([extracted.txt#L2104-L2138](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L2104-L2138))"
+  quote: "The amount of torque you have to provide is simply ΓSTATIC = g ⋅ m ⋅ x ... the percussion point distance is a linear function of inertia over static torque. ... The moment of inertia about the forefinger, I X ... turns out to be just ... point is at a constant distance from you hand, the moment of inertia is a direct, linear function of the static moment."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-four-parameter-coupling:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 5, pp. 45-46 ([extracted.txt#L2016-L2033](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L2016-L2033))"
+  quote: "If you measure any three of the parameters, then the forth is automatically determined. ... If your percussion point measure is off by a centimeter, it will only affect the results by about 4% (for a .60 meter value of Q ). ... On a reproduction of a particular sword, of the four critical parameters of percussion point, moment of inertia, mass, and balance point, it is physically impossible to have only one of these parameters wrong. Either all are correct, or two or more are in error."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-maneuver-force-and-couple:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 2, pp. 22-25 ([extracted.txt#L990-L1103](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L990-L1103))"
+  quote: "Note that a single force can never rotate the weapon about its center of mass, but a couple can do nothing but rotate it about its center of mass. ... F=mrα Γc = (ICOM – mrx) α"
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-blade-taper-moi-stiffness:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 5, pp. 55, 57-58 ([extracted.txt#L2414-L2548](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L2414-L2548))"
+  quote: "If we make a blade with a mass that tapers uniformly to the tip, where it retains only 25% of the mass at the hilt, then the balance point is 40% of the length from the hilt ... This is still 88% of the moment of inertia of a ... straight, non-tapered blade ... Additionally, extra hilt mass, or mass back in the strong part of the blade, makes the sword much stiffer during defensive use of the sword's flat, meaning much less blade wobble when the opponent's edge hits your flat. ... A blade with pure mass tapering, meaning the tip fades to nothing, has a natural percussion point only halfway down the blade."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-apparent-inertia-derivation:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 8, pp. 86-89, 95 ([extracted.txt#L3751-L4193](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L3751-L4193))"
+  quote: "if you push directly toward the sword's center of mass, as during a thrust, then the sword still seems to have all of it's mass present. ... apparent inertia ... Additionally, as p → ∞ , m PERCEIVED → 0 ... For all complex objects, the apparent inertia at some point on the object is always greater than the actual mass located at that point. ... We can also show that the inertia can never exceed the mass ... This is simply Newton's law F = m ⋅ a , where the mass m has been ... replaced by the moment of inertia about the percussion point, divided by the square of the ... distance to that percussion point."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-pommel-and-taper-apparent-inertia:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 8, pp. 90-94 ([extracted.txt#L3997-L4154](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L3997-L4154))"
+  quote: "Adding mass anywhere on the sword will never decrease the apparent inertia of any other point on the sword. ... Adding mass to the pommel increases the apparent inertia of all points on the blade, except the percussion point relative to the pommel. Amazingly, the blade tip has been \"stiffened\" 30% by a pommel mass that's nowhere near the tip. The 0.5 kg pommel increased I COM by 69%, but since the center of mass has approached the hand, the moment of inertia about the hand has only gone up by 14%, so the increase in apparent inertia at the tip has been twice the increase in moment of inertia about the hand. ... Interestingly, the non-tapered blade, compared to the fully tapered blade, has exactly 85.55% more apparent inertia at the tip, which is the percussion point on these blades. More interestingly, its moment of inertia about the forefinger, which is the other percussion point, is exactly 85.55% higher than on the fully tapered blade."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-ic-and-hand-decoupling:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 4, pp. 39-41 ([extracted.txt#L1766-L1868](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L1766-L1868))"
+  quote: "From some of the many studies of baseball, we learn that the bat doesn't rotate around an axis located anywhere in the hands. It rotates around a point located 0.15 to 0.20 meters inside the knob ... This point is termed the instantaneous center of rotation, or IC ... If you increase your blades linear speed relative to the target, such as striking objects to your side, while running, the IC becomes very distant from your hands. ... Conversely, if you are moving your hands backwards during the strike, the IC moves close to, or even overlaps, the blade. ... Essentially, by striking with the percussion point relative to your hand, you are not, in essence, touching the sword. You've pulled yourself out of the impact equation, and thus can't affect the force of the impact."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-edge-velocity-momentum-ke:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 8, pp. 101, 103-105 ([extracted.txt#L4473-L4602](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L4473-L4602))"
+  quote: "The velocity at any point on the edge can be described by v( x) = vCOM + ω ⋅ x ... The formula for the peak kinetic energy location is given by ... the peak apparent kinetic energy in a swing occurs at the percussion point relative to the instantaneous center of rotation. ... If we add a pommel, the sword's ... center of mass shifts back toward the instantaneous center of rotation, meaning the ratio ... increases, and more so than ... so the peak point moves further out on the blade."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-hands-free-collision-equations:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 9, pp. 106-109 ([extracted.txt#L4662-L4809](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L4662-L4809))"
+  quote: "mSA ⋅ v SI = mSA ⋅ v SF + mT ⋅ vTF . ... The ratio of the separation versus the approach velocity defines the coefficient of restitution of the impact, abbreviated e , which can vary from 0 for perfectly inelastic collisions, to 1 for perfectly elastic collisions. ... v SF = vTF − e ⋅ v SI . ... v SF = vTF − e ⋅ (v SI − vTI ) . ... impulse = mT ⋅ (vTF − vTI ) ... impulse = m SA ⋅ (v SI − v SF ) . ... vCOM _ FINAL = vCOM _ INITIAL − ... In the above equation, mSWORD is the sword's true mass ... The angular velocity of the sword is now trivial to calculate, as it's the difference in velocities divided by the distance between them."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-lost-ke-partitioning:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 9, pp. 111-112, 119 ([extracted.txt#L4933-L5347](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L4933-L5347))"
+  quote: "It's referred to as lost kinetic energy because it's no longer in the form of measurable kinetic energy. It's been transformed into mechanical deformations, tissue damage, or blade damage. The area underneath represents how well the impact propelled the target, which is maximized a bit inward of the maximum damage point. ... In an inelastic collision, the sword and target end up traveling with the same final velocity. What we are doing with the impact, however, is trying to maximize the loss in kinetic energy of the sword and target system. ... In an elastic collision, the initial kinetic energy is retained completely as kinetic energy, leaving no energy left over to cause mechanical deformation of armor, or even tissue trauma."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-closing-velocity-shift:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 9, pp. 113-116 ([extracted.txt#L5028-L5185](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L5028-L5185))"
+  quote: "The angular velocity of the sword is entirely independent of variations in closing velocity, or the linear velocity of the swordsman. However, this closing velocity is added directly to the center of mass velocity, and by previously derived math, this means that the location of the instantaneous center of rotation is directly affected. ... increasing vCOM by ... closing on the target decreases the location for peak kinetic energy. The kinetic energy dissipated in the impact also peaks closer to the blade. ... We've gone from delivering 87 Joules at 0.60 meters up to 122 Joules at 0.42 meters from the COM , an increase of 40%. The peak blade edge energy has gone up from 141 Joules at 0.24 meters to 230 Joules at 0.17 meters from the COM , a 63% increase in energy. But at the tip, the closing impact can only deliver 103 Joules, which is only 84% of the energy delivered at the curve's peak. In the standard impact, the tip could deliver 94% of the energy at the peak. ... A parting impact is much weaker, and the peaks of the curves have shifted toward the tip. In our 10 mph parting shot, the peak kinetic energy is 0.40 meters from the center of mass. The peak in dissipated kinetic energy is now actually at the tip. But even this peak, at 63.5 Joules, is significantly lower that the 87 Joules delivered in the standard impact, just 73% as much. If we struck with the standard location of maximum damage, where the 87 Joules was delivered, we'd only deliver 60 Joules, or 69% as much. ... If we were on a galloping horse and tried to swing down and back at a target ... we'll deliver only 33 Joules. ... The high-speed closing curve looks nothing like the parting curve. It can deliver 229 Joules, at a point 0.26 meters from the center of mass."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-angular-momentum-draw-push:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 4, pp. 38-39 ([extracted.txt#L1692-L1726](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L1692-L1726))"
+  quote: "If at this point your natural biomechanics pulls the sword back toward you, decreasing the swing radius, then by the parallel axis theorem the moment of inertia must decrease. Since in this case, the angular momentum H O = I Oω must be constant, and I O has decreased, then the angular velocity ω must increase. ... the sword's kinetic energy must be increased. ... The conservation of angular momentum does cast doubt on push cuts ... In extending the blade outward during rotation, energy is drained from the blade, which is doing work to the arm during the arms extension."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+turner-2002-polearm-head-placement:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "Ch. 12, pp. 139-144 ([extracted.txt#L6122-L6352](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L6122-L6352))"
+  quote: "If the head were a point mass, it wouldn't affect the percussion point location at all ... This is the pole arm equation. ... FudgeDist HAND = ... moved toward the other end, by the distance FudgeDist HEAD = ... if the pole arm has a long, thin head, like a pole-axe, it has a larger moment of inertia around the head when rotated in the plane of the strike, than if rotated on an axis that passes from one edge of the head to the other. ... put a small rod through the shaft, perpendicular to the head, like the croix of a poleaxe. ... I know that swords base their percussion point on the knuckle of the top hand's index finger. Normal axes, in use today, base it off the bottom hand's pinky location. ... Pole arms use much longer shafts, and should have a good length of shaft existing behind the percussion point. ... So I'll speculate that the top hand stays at the percussion point, but more research and experimentation are called for. ... If the strips are uniform, and run the full length of the shaft, then they don't affect the bare shaft's percussion point locations. ... If the strips don't run the full length of the shaft, then they have a profound effect on the percussion point location"
+  status: unverified
+  epistemic_grade: practitioner_trial

@@ -473,6 +473,69 @@ design_process_and_research:
     - core-concept:injury
     - core-concept:consequences
     - core-concept:verisimilitude
+  - path: research/extractions/plate-armor-metallurgy-and-hardness.md
+    purpose: Vault-bound empirical extraction of Milanese Churburg plate armor (1365-1470)
+      VPH hardness, carbon content, slag/SEM composition, component weights, heat-treatment
+      consistency shifts, and unmeasured thickness/energy boundaries.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - pillar:crafting
+    - core-concept:armor
+    - core-concept:equipment
+    - core-concept:verisimilitude
+  - path: research/extractions/armored-ergonomics-and-joint-rom.md
+    purpose: Vault-bound empirical extraction of 39.8 kg mid-15th-century steel harness
+      ROM restrictions, Fight Book technique distributions, distal lower-limb rotational
+      inertia (I_leg) metabolic penalties, and 10 kg modern torso armor exertion limits.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - pillar:exploration
+    - core-concept:armor
+    - core-concept:encumbrance
+    - core-concept:fatigue
+    - core-concept:movement
+    - core-concept:verisimilitude
+  - path: research/extractions/mail-weave-mechanics.md
+    purpose: Vault-bound empirical extraction of quasi-static (0.05 mm/s) uniaxial tensile
+      strength and 2-ring FEA across butted, riveted, and forge-welded mild-steel mail
+      weaves, ring diameters, wire gauges, and split geometry.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - pillar:crafting
+    - core-concept:armor
+    - core-concept:equipment
+    - core-concept:verisimilitude
+  - path: research/extractions/melee-weapon-impact-kinematics.md
+    purpose: Tier 4 analytical extraction of rigid-body melee weapon mechanics covering
+      Center of Percussion, conjugate pivots, moment of inertia, effective blade mass,
+      ideal collision energy partitioning, flexural vibration, and hilt spin damping.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:equipment
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:verisimilitude
+  - path: research/extractions/behind-armor-blunt-trauma.md
+    purpose: Vault-bound empirical extraction of the 7-ply Kevlar-29 / .38 Special / .22 LR
+      goat-thorax protocol, Roma Plastilina 1 clay 44-mm (6% lethality) BFS standard, and
+      explicit negative-control exclusions for rigid plate and non-handgun regimes.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:armor
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
+    - core-concept:verisimilitude
   factual_bedrock:
   - path: research/verisimilitude-sources.yaml
     purpose: A list of historical and scientific sources used to ground the game in
@@ -508,6 +571,31 @@ design_process_and_research:
     - audience:designer-facing
     - pillar:combat
     - core-concept:armor
+    - core-concept:verisimilitude
+  - path: research/open-threads/armor-protection-and-combat-dynamics-mission.md
+    purpose: Source-first research mission, multi-axis analytical protection-rating
+      schema (rating cells TBD pending extractions), local vault audit, conceptual
+      gap analysis, and staged Stage 2 execution plan for pre-gunpowder armor
+      protection and combat dynamics.
+    tags:
+    - doc-type:meta
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:armor
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:verisimilitude
+  - path: research/open-threads/wound-pathology-and-combat-consequences.md
+    purpose: Follow-on research stub tracking vaulted clinical trauma and
+      pre-antibiotic infection sources, deferred epidural bleeding literature,
+      and Onset 31-100 enrichment of consequences-combat.md.
+    tags:
+    - doc-type:meta
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
     - core-concept:verisimilitude
   orientation:
   - path: research/README.md
