@@ -1,0 +1,185 @@
+riesch-2019-article-provenance:
+  source: riesch-2019-early-medieval-arrowhead-shield-experiments
+  locator: "EXARC Journal 2019/3, header ([extracted.md#L1-L5](../sources/verisimilitude/riesch-2019-early-medieval-arrowhead-shield-experiments/extracted.md#L1-L5))"
+  quote: "The content is published under Creative Commons Attribution 4.0 International license (CC BY 4.0). ... Unreviewed Mixed Matters Article: ... Shooting Experiments with Early Medieval Arrowheads"
+  epistemic_grade: experimental_archaeology
+  status: unverified
+
+riesch-2019-bow-and-telemetry:
+  source: riesch-2019-early-medieval-arrowhead-shield-experiments
+  locator: "Shooting setup ([extracted.md#L21](../sources/verisimilitude/riesch-2019-early-medieval-arrowhead-shield-experiments/extracted.md#L21))"
+  quote: "On the shooting ground a modern longbow made of fibre-reinforced cherry wood was used. The bow had a 72 pound draw weight and accelerated the arrows, which had shafts of pine wood, to a speed of 49 meters per second, measured 50 cm after arrow release. Depending on the design of the iron tips the arrows weighed between 40 and 48 grams. The shooting distance towards the shields was 15 meters."
+  epistemic_grade: experimental_archaeology
+  status: unverified
+
+riesch-2019-target-shields-prep:
+  source: riesch-2019-early-medieval-arrowhead-shield-experiments
+  locator: "Target preparation ([extracted.md#L17](../sources/verisimilitude/riesch-2019-early-medieval-arrowhead-shield-experiments/extracted.md#L17))"
+  quote: "For the shooting tests we had prepared two flat 90 centimetre wide target-shields, made out of 9 mm thick limewood boards. One of them remained uncovered whilst the front of the other was covered with tanned cow leather with a thickness of 2.5mm. The leather was pulled over the periphery of the board and fixed there with small nails. Several layers of fish glue paste ensured a reliable adhesive connection between the limewood and the solid leather."
+  epistemic_grade: experimental_archaeology
+  status: unverified
+
+riesch-2019-metallurgy-validation:
+  source: riesch-2019-early-medieval-arrowhead-shield-experiments
+  locator: "Arrowhead metallurgy ([extracted.md#L19](../sources/verisimilitude/riesch-2019-early-medieval-arrowhead-shield-experiments/extracted.md#L19))"
+  quote: "Before forging, we analysed the metallurgy of two Alemannic arrowheads from the 6th century. They were entrusted to us by the Landesmuseum Württemberg in Stuttgart. One rhombic shaped artefact had an interesting three-layer (sandwich) structure constructed of different sorts of steel (See Figure 3). The core part consisted of mostly ferritic iron with 180 HV1. On the outside there were two slightly harder layers of ferritic/perlitic iron with 190 HV1. ... Because of their similar material and hardness, we expected our tips to show an authentic performance in the tests"
+  epistemic_grade: experimental_archaeology
+  status: unverified
+
+riesch-2019-shaft-woods-historical:
+  source: riesch-2019-early-medieval-arrowhead-shield-experiments
+  locator: "Arrow shaft construction ([extracted.md#L11](../sources/verisimilitude/riesch-2019-early-medieval-arrowhead-shield-experiments/extracted.md#L11))"
+  quote: "Arrow shafts were made of ash, hazel or wayfaring tree wood."
+  epistemic_grade: experimental_archaeology
+  status: unverified
+
+riesch-2019-grain-alignment:
+  source: riesch-2019-early-medieval-arrowhead-shield-experiments
+  locator: "Leather-covered shield results ([extracted.md#L23](../sources/verisimilitude/riesch-2019-early-medieval-arrowhead-shield-experiments/extracted.md#L23))"
+  quote: "The penetration of the two-winged tips oriented along the direction of the grain of wooden boards: eight of ten hits stuck more or less parallel with the grain."
+  epistemic_grade: experimental_archaeology
+  status: unverified
+
+frey-law-2010-overview:
+  source: frey-law-2010-joint-specific-isometric-endurance
+  locator: "Abstract ([extracted.md#L3](../sources/verisimilitude/frey-law-2010-joint-specific-isometric-endurance/extracted.md#L3))"
+  quote: "We performed a systematic literature review of ETs for static contractions, developed joint-specific power and exponential models of the intensity–ET relationships, and compared these models between each joint (ankle, trunk, hand/grip, elbow, knee, and shoulder) and the pooled data (generalised curve). 194 publications were found, representing a total of 369 data points."
+  status: unverified
+
+us-army-2008-upper-extremity-overview:
+  source: us-army-2008-body-armor-effects-ada504354
+  locator: "Section 1.3.1 Upper Extremity Weighting ([extracted.txt#L210-L215](../sources/verisimilitude/us-army-2008-body-armor-effects-ada504354/extracted.txt#L210-L215))"
+  quote: "Soule and Goldman (1969) found that the energy cost of walking with a given mass on the hands is about 1.4 to 1.9 times greater than the cost of the same mass on the torso. Miller and Stamford (1987) reported a 13% increase in energy expenditure per 1.0 kg of added weight."
+  status: unverified
+
+warming-2016-cross-ref:
+  source: design/research/extractions/martial-defensive-yielding-and-shield-triage.md
+  locator: "Executive Summary ([martial-defensive-yielding-and-shield-triage.md#L22-L24](martial-defensive-yielding-and-shield-triage.md#L22-L24))"
+  quote: "shield boards split under direct impact[^warming-2016-passive-cleavage] ... Instead, survival under severe threat relies on active, voluntary defensive concessions—yielding space, weapon line, or tool integrity to avoid fatal bodily trauma[^warming-2016-shield-deflection]"
+  status: unverified
+
+mission-warbow-range:
+  source: design/research/open-threads/armor-protection-and-combat-dynamics-mission.md
+  locator: "Batch 2B.4 ([armor-protection-and-combat-dynamics-mission.md#L440](../open-threads/armor-protection-and-combat-dynamics-mission.md#L440))"
+  quote: "What verified muzzle/impact velocities (`m/s`), projectile/head masses (`g`), kinetic energies (`J`), and impulses (`N·s`) characterize `100–160+ lb` warbows, medieval crossbows (wooden/composite/steel prods), pollaxes/halberds, maces, and 1H/2H sword cuts & thrusts?"
+  status: unverified
+
+riesch-2019-round-shield-archaeology:
+  source: riesch-2019-early-medieval-arrowhead-shield-experiments
+  locator: "Early medieval round shields ([extracted.md#L15](../sources/verisimilitude/riesch-2019-early-medieval-arrowhead-shield-experiments/extracted.md#L15))"
+  quote: "The most frequent defensive weapon in early medieval Western Europe was the round shield. It was made of 6-12 mm thick boards of lime, alder or poplar wood and had diameters up to 90 cm. Constructed either with a flat or a convex shape, these round shields had their maximum thickness in the centre, where a shield-boss was placed to protect the grip that was integrated in an iron brace across the back. Until today, research could not determine whether Merovingian shields were always covered in leather or rawhide or if in some cases (as grave goods) they were left unprotected."
+  epistemic_grade: experimental_archaeology
+  status: unverified
+
+riesch-2019-arrowhead-dimensions:
+  source: riesch-2019-early-medieval-arrowhead-shield-experiments
+  locator: "Arrowhead typology and dimensions ([extracted.md#L9](../sources/verisimilitude/riesch-2019-early-medieval-arrowhead-shield-experiments/extracted.md#L9))"
+  quote: "The average Merovingian arrowhead is between 7 to 11 cm long. It has a flat blade that is between 1 and 2.5 cm wide and 1-2 mm thick. The length of the cutting edges varies between 2 and 3 cm. In contrast, Merovingian arrowheads with barbs mostly have a significant larger width of 3-4 cm and cutting edges of 3-4 cm in length (See Figure 2). The front part of bodkin-arrowheads is approximately 4 cm long. The rectangular diameter tapers from a maximum of 3-4 mm towards the sharp point."
+  epistemic_grade: experimental_archaeology
+  status: unverified
+
+riesch-2019-sockets-and-weights:
+  source: riesch-2019-early-medieval-arrowhead-shield-experiments
+  locator: "Sockets and weights ([extracted.md#L11](../sources/verisimilitude/riesch-2019-early-medieval-arrowhead-shield-experiments/extracted.md#L11))"
+  quote: "Each of these arrowhead types are fitted with a socket that has an opening of about 8-9 mm to integrate the shaft. ... Three winged tips usually have a 3-4 centimetre long thorn that was set into the shaft and secured with a thread made of textile or tendon fibre. The weight of the socketed tips differs between 10-12 grams for mid-sized forms, to over 20 grams for large broadheads. It should be mentioned that the sockets of Merovingian iron arrowheads are generally relatively long, compared for instance with many arrowheads with shorter sockets from late medieval English contexts."
+  epistemic_grade: experimental_archaeology
+  status: unverified
+
+riesch-2019-leather-shield-penetration:
+  source: riesch-2019-early-medieval-arrowhead-shield-experiments
+  locator: "Leather-covered shield results ([extracted.md#L23](../sources/verisimilitude/riesch-2019-early-medieval-arrowhead-shield-experiments/extracted.md#L23))"
+  quote: "The first batch of arrows was shot at the leather covered shield. The standard type arrowheads pierced 5-6 cm through, but the increasing diameter of the socket always prevented better penetration. For the same reason, bodkins with sockets showed no relevant higher efficiency than arrowheads with a narrow blade. The penetration of the two-winged tips oriented along the direction of the grain of wooden boards: eight of ten hits stuck more or less parallel with the grain. The more divergent the angle, the more penetration decreased. The wide broadheads had only 75% efficiency compared with the narrow tips."
+  epistemic_grade: experimental_archaeology
+  status: unverified
+
+riesch-2019-cleavage-and-bare-shield-defeat:
+  source: riesch-2019-early-medieval-arrowhead-shield-experiments
+  locator: "Cleavage and bare shield failure ([extracted.md#L25](../sources/verisimilitude/riesch-2019-early-medieval-arrowhead-shield-experiments/extracted.md#L25))"
+  quote: "Cleaving damaged the composite shield to a similar extent no matter what type of arrowhead hit (about 15 to 30 cm). The firmly glued leather covering however held the construction together relatively well (See Figure 5). The wooden shield with no leather cover broke in two halves when hit both by a bodkin and a massive barbed broadhead. The arrow shafts went 10-11 cm through. In a fight scenario, a round shield like this would probably have provided some protection from distance shots, but otherwise had minimal practical use. Further frontal hits by pointed arrows and subsequent blows by a sword or axe would cause the entire glued wooden structure to collapse, even if a massive shield-boss and a prolonged grip are firmly riveted on to the plates (See Figure 6)."
+  epistemic_grade: experimental_archaeology
+  status: unverified
+
+riesch-2019-tip-role-and-facing-conclusion:
+  source: riesch-2019-early-medieval-arrowhead-shield-experiments
+  locator: "Discussion and conclusions ([extracted.md#L27-L33](../sources/verisimilitude/riesch-2019-early-medieval-arrowhead-shield-experiments/extracted.md#L27-L33))"
+  quote: "Remarkably the bodkins did not penetrate much further than arrowheads with narrow blades. Their true function should have been to pierce metal. ... Broadheads with blades of more than 2.5 cm were primarily hunting weapons ... The tested penetration power of the three-winged arrowheads on the leather covered shield was disappointing. ... Finally, the results of the tests made clear that for combat-use Merovingian shields made of wooden boards (see for example the complete shields from Alemannic archaeological sites like Oberflacht and Trossingen in Southwestern Germany) should originally have had a covering either of tanned leather, rawhide or gut to provide sufficient protection in the field."
+  epistemic_grade: experimental_archaeology
+  status: unverified
+
+frey-law-2010-sample-and-criteria:
+  source: frey-law-2010-joint-specific-isometric-endurance
+  locator: "Sections 2.2 & 3.1 ([extracted.md#L33-L73](../sources/verisimilitude/frey-law-2010-joint-specific-isometric-endurance/extracted.md#L33-L73))"
+  quote: "The inclusion criteria included the following: studies involving healthy, human subjects with a mean reported age between 18–50 years; isometric tasks performed until volitional failure; relative intensity based on maximum voluntary contraction (%MVC); mean maximal endurance time reported; single-joint involvement (per fatigue task); and published in English. Studies were excluded that used: dynamic or intermittent static contractions; electrically stimulated contractions; simultaneous multi-joint testing, functional tasks; a maximum test time limit; or body/limb weight as the primary resistance ... The total sample sizes for each joint ranged from 32 to 875 (Table 1), and mean sample sizes ranged from 10.4 to 22.8 subjects per study. ... The sum of all joint studies is greater than those meeting inclusion criteria (N = 194) due to 15 studies reporting multiple joints."
+  status: unverified
+
+frey-law-2010-intensity-scale:
+  source: frey-law-2010-joint-specific-isometric-endurance
+  locator: "Sections 2.3 & 3.2 ([extracted.md#L37-L109](../sources/verisimilitude/frey-law-2010-joint-specific-isometric-endurance/extracted.md#L37-L109))"
+  quote: "Intensities were recorded as values between 0 (0% MVC) and 1 (100% MVC), where 1 represented maximum voluntary intensity. ... ET = Endurance time (sec)."
+  status: unverified
+
+frey-law-2010-model-fit-hierarchy:
+  source: frey-law-2010-joint-specific-isometric-endurance
+  locator: "Abstract & Section 3.2 ([extracted.md#L3-L77](../sources/verisimilitude/frey-law-2010-joint-specific-isometric-endurance/extracted.md#L3-L77))"
+  quote: "Overall, the ankle was most fatigue-resistant, followed by the trunk, hand/grip, elbow, knee and finally the shoulder was most fatigable. ... Although both exponential and power models were able to predict a large proportion of the variance in experimental data across all models (R2 > 0.67 and 0.75 for the exponential and power functions, respectively), the power function explained a slightly greater portion of the fatigue data variance in all of the 7 models."
+  status: unverified
+
+frey-law-2010-table2-power:
+  source: frey-law-2010-joint-specific-isometric-endurance
+  locator: "Section 3.2, Table 2 (Power) ([extracted.md#L88-L97](../sources/verisimilitude/frey-law-2010-joint-specific-isometric-endurance/extracted.md#L88-L97))"
+  quote: "Power: ET = bo*(MVC) ... | General | 21.92 | –1.98 | 0.814 | ... | Ankle | 34.71 | –2.06 | 0.884 | ... | Trunk | 22.69 | –2.27 | 0.885 | ... | Elbow | 17.98 | –2.21 | 0.915 | ... | Grip | 33.55 | –1.61 | 0.748 | ... | Knee | 19.38 | –1.88 | 0.789 | ... | Shoulder | 14.86 | –1.83 | 0.897 |"
+  status: unverified
+
+frey-law-2010-table2-exp:
+  source: frey-law-2010-joint-specific-isometric-endurance
+  locator: "Section 3.2, Table 2 (Exponential) ([extracted.md#L98-L107](../sources/verisimilitude/frey-law-2010-joint-specific-isometric-endurance/extracted.md#L98-L107))"
+  quote: "Exponential: ET = bo*exp ... | General | 1122.32 | –4.76 | 0.784 | ... | Ankle | 1674.44 | –4.51 | 0.881 | ... | Trunk | 1165.09 | –4.51 | 0.819 | ... | Elbow | 1744.7 | –5.48 | 0.892 | ... | Grip | 808.15 | –4.01 | 0.671 | ... | Knee | 761.01 | –4.38 | 0.772 | ... | Shoulder | 685.46 | –4.97 | 0.877 |"
+  status: unverified
+
+frey-law-2010-table3-shoulder:
+  source: frey-law-2010-joint-specific-isometric-endurance
+  locator: "Section 3.3, Table 3 ([extracted.md#L130-L187](../sources/verisimilitude/frey-law-2010-joint-specific-isometric-endurance/extracted.md#L130-L187))"
+  quote: "2.9 (2.8 to 4.2) ... 2.1 (1.6 to 3.4) ... 2.2 (1.5 to 3.0) ... 1.4 (1.0 to 2.4) ... 1.4 (0.1 to 2.4) ... | Shoulder | ... 3–93% ... 1–100% ... 1–94% ... 16–100% ... 1–72% ... 15–62% |"
+  status: unverified
+
+frey-law-2010-table3-grip-elbow:
+  source: frey-law-2010-joint-specific-isometric-endurance
+  locator: "Section 3.3, Table 3 ([extracted.md#L113-L156](../sources/verisimilitude/frey-law-2010-joint-specific-isometric-endurance/extracted.md#L113-L156))"
+  quote: "The hand/grip model demonstrated a slightly different curvature than the remaining joints (Figure 3), such that it approximated knee, elbow, and trunk models at different intensity levels. ... 0.2 (–0.9 to 3.5) ... 44–100%"
+  status: unverified
+
+frey-law-2010-within-cohort-corroboration:
+  source: frey-law-2010-joint-specific-isometric-endurance
+  locator: "Section 4 Discussion ([extracted.md#L203](../sources/verisimilitude/frey-law-2010-joint-specific-isometric-endurance/extracted.md#L203))"
+  quote: "The shoulder was more fatigable than the trunk (d = 1.8 to 2.0) (Yassierli *et al*. 2007) or grip (d = 1.6) (Alizadehkhaiyat *et al*. 2007)."
+  status: unverified
+
+frey-law-2010-sex-imbalance:
+  source: frey-law-2010-joint-specific-isometric-endurance
+  locator: "Section 4 Discussion ([extracted.md#L215](../sources/verisimilitude/frey-law-2010-joint-specific-isometric-endurance/extracted.md#L215))"
+  quote: "For example, of the 126 fatigue data points for the elbow, 62 involved only men, 2 involved solely women, and 62 were mixed, including both men and women. Thus, the resulting fatigue curves are likely to be influenced to a greater extent by men than women."
+  status: unverified
+
+us-army-2008-hand-vs-wrist:
+  source: us-army-2008-body-armor-effects-ada504354
+  locator: "Section 1.3.1 Upper Extremity Weighting ([extracted.txt#L205-L218](../sources/verisimilitude/us-army-2008-body-armor-effects-ada504354/extracted.txt#L205-L218))"
+  quote: "The effects of load added to the upper extremities on oxygen uptake during walking and running have been researched and it has been shown that adding weight to the upper extremities is not as efficient in terms of energy usage as adding weight to the torso. ... The location of weighting the upper extremity at the hands as compared to the wrist also demonstrated a physiologic difference in energy cost."
+  status: unverified
+
+us-army-2008-extremity-domain-scope:
+  source: us-army-2008-body-armor-effects-ada504354
+  locator: "Section 1.3 Effects of Loads Added to the Extremities ([extracted.txt#L194-L201](../sources/verisimilitude/us-army-2008-body-armor-effects-ada504354/extracted.txt#L194-L201))"
+  quote: "The research done to quantify the effects of body armor on performance is limited, and armor vests, not ballistic protective items for the extremities, have been the focus of the work that has been undertaken. However, some information on the possible effects of extremity armor on performance may be gleaned from studies in which loads have been placed on the upper and the lower extremities."
+  status: unverified
+
+mission-shield-batch-2b3:
+  source: design/research/open-threads/armor-protection-and-combat-dynamics-mission.md
+  locator: "Batch 2B.3 ([armor-protection-and-combat-dynamics-mission.md#L437](../open-threads/armor-protection-and-combat-dynamics-mission.md#L437))"
+  quote: "How do strapped wooden/rawhide/linen-faced shields (heater, kite, _scutum_), bucklers, and pavises perform under warbow arrows, crossbow bolts, axes, and spears, and how many strikes degrade structural integrity before failure?"
+  status: unverified
+
+mission-shield-gap-6:
+  source: design/research/open-threads/armor-protection-and-combat-dynamics-mission.md
+  locator: "Section 3.4, Gap 6 ([armor-protection-and-combat-dynamics-mission.md#L382](../open-threads/armor-protection-and-combat-dynamics-mission.md#L382))"
+  quote: "Multi-sample durability; strapped forearm (heater/kite/_scutum_) vs. center-grip (round/buckler) vs. pavise performance against arrows, bolts, axes, spears, polearms; fatigue/mass tax"
+  status: unverified
