@@ -171,3 +171,90 @@ warner-2015-missing-tables-list:
   locator: "List of Figures & Tables, pp. 6–7; Section 3.1, p. 14 ([extracted.txt#L197-L494](../sources/verisimilitude/stone-2012-chainmail-tensile-strengths/extracted.txt#L197-L494))"
   quote: "3.1   Ring Measurements Diagram ............................               16 ... 3.1   16-gauge Galvanized Mild Steel Ring Dimensions ............         15\n3.2   12-gauge Galvanized Mild Steel Ring Dimensions ............         15\n3.3   14-gauge Galvanized Mild Steel Ring Dimensions ............         16\n3.4   10-gauge Mild Steel Ring Dimensions .....................        .16\n3.5   14-gauge Mild Steel Ring Dimensions .....................        .16\n3.6   14-gauge Riveted Ring Dimensions ........................           16 ... nominally 1/ inch were tested. The dimensional parameters of the 16-gauge wire rings were measured using calipers, and are shown in Table 3.1. Figure 3.1 illustrates the locations of the dimensions taken."
   status: unverified
+
+jones-2022-horse-load-budget:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Estimation of the Carrying Capacity and Load on Cavalry Horses ([extracted.md#L43-L63](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L43-L63))"
+  quote: "For this study a maximum load of 150 kg has therefore been assumed. ... A Connemara pony standing 148 cm high and weighing 450 kg was selected as a model for the mail armour (See Figure 3). ... Calculations indicated that a minimum of 3 m² of material would be required to cover its body, chest, head and neck. ... For a maximum load on the horse of 150 kg and a weight of 122 kg for the rider, his arms and armour and the saddle only 28 kg would remain for the 3 m2 of horse armour."
+  status: unverified
+
+jones-2022-mail-construction-and-linen:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Experimental Materials and Methods; Discussion ([extracted.md#L63-L121](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L63-L121))"
+  quote: "three layers of upholstery linen were taken as a starting point. ... additional tests were conducted with five and eight layers of linen. Tests were also conducted with 24 layers of linen under the mail ... The woven linen used in these tests was medium-weight unbleached upholstery linen, of plain weave and 11 threads per cm in both warp and weft. ... The measured weight was 0.44 kg/m² (13 oz. per square yard). A 0.2×0.2 m square of mail was made by one of the authors, with alternating rows of solid and wedge-riveted mild steel rings. ... The mail was made in the \"four in one\" pattern with each riveted ring passing through four solid rings and *vice versa.* ... In addition to the weight, the 19 mm thickness of linen would add greatly to the thermal load on the horse"
+  status: unverified
+
+jones-2022-shot-protocol:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Experimental Materials and Methods ([extracted.md#L86](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L86))"
+  quote: "Mail and underlying linen were pinned to a polyurethane foam target boss, and shots were made from a range of 9 m. Penetration was measured to the nearest millimetre, from the back of the last linen layer to the tip of the arrow. Ten replicate shots were made for each mail and linen combination. ... After no more than five hits the mail was carefully inspected and all damaged rings were cut out and replaced, maintaining the original pattern of alternating rows of solid and riveted rings. The replacement of a solid ring also required the replacement of the four surrounding riveted rings."
+  status: unverified
+
+jones-2022-bodkin-and-bow-energy:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Experimental Materials and Methods ([extracted.md#L80-L84](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L80-L84))"
+  quote: "The arrowhead (See Figure 2) was a reproduction bodkin point, hand-forged by Hector Cole from 0.6 % carbon steel, hardened and tempered. The overall length was 94 mm, with a blade 9.5 mm wide and 7.6 mm thick at the widest point, an external socket diameter of 9.8 mm and a weight of 18.6 g. ... The arrowhead was mounted on a shaft of ash (*Fraxinius sp.*), 9.5 mm in diameter and 71 cm in length from the base of the nock to the socket. The weight of the complete arrow was 56.1 g. ... The arrow was shot by one of the authors from a longbow of Pacific yew (*Taxus brevifolia*), of 72 lb draw-weight at 27 inches (321 N at 0.69 m) and length 1.9 m between the nocks. This archer, bow and arrow combination delivers a kinetic energy of 37 J (Jones 2020, p. 160)."
+  status: unverified
+
+jones-2022-historical-bow-context:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Archaeological and Historical Background ([extracted.md#L23-L27](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L23-L27))"
+  quote: "A replica of the Waterford (Ireland) bow had a draw-weight of 60 lb (267 N) and shot an arrow with a bodkin point a distance of 173 m ... Thirteenth-century military arrowheads are typically in the range 8 to 10 mm external socket diameter (Halpin 2008, p. 173), which is consistent with bows of no more than about 100 lb (445 N) draw-weight ... Thus, although incomplete, the available evidence suggests that military bows of the thirteenth century were perhaps in the range of 60 to 100 lb (270 to 445 N) draw-weight. In contrast, arrows recovered from the *Mary Rose* (sunk 1545) are typically of 12 to 13 mm diameter at the tip end (Hildred et al. 2011, p.682). ... median draw-weight was in excess of 100 lb and with some bows of 160 lb (712 N) or more (Hildred et al. 2011, pp. 616-618)."
+  status: unverified
+
+jones-2022-linen-padding-baseline:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Archaeological and Historical Background; Estimation of the Carrying Capacity and Load on Cavalry Horses ([extracted.md#L21-L61](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L21-L61))"
+  quote: "In one series of tests, with a bow of 65 lb (289 N) draw weight, a15 mm thickness of compressed woven linen under the mail was needed to prevent penetration exceeding 10 mm (Jones 2020, p. 169). ... Previous experiments showed that woven linen, or woven linen in combination with cotton wadding, gave better protection than leather, woven cotton, or woollen felt (Jones 2020, p.167). On a weight-for-weight basis, woven linen in combination with cotton wadding gave the best protection, but on the basis of thickness of padding woven linen alone was superior."
+  status: unverified
+
+jones-2022-slag-toughness-caveat:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Experimental Materials and Methods ([extracted.md#L71](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L71))"
+  quote: "The reproduction mail is in mild steel, whereas medieval mail was in iron with slag inclusions. The presence of 1% or 2% slag would have reduced the fracture toughness by anything up to a quarter (Williams 2003). It is, therefore, reasonable to suppose that the modern reproduction is no less resistant to arrow shot than the medieval mail"
+  status: unverified
+
+jones-2022-historical-vs-repro-dimensions:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Archaeological and Historical Background; Experimental Materials and Methods & Table 2 ([extracted.md#L17-L76](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L17-L76))"
+  quote: "The mail rings are of approximately 6 mm internal diameter, made of flattened wire approximately 2 mm wide and 0.5 to 1 mm thick. ... the areal density of the mail was estimated to be approximately 6 kg/m². ... four other fourteenth-century mail items in the Royal Armouries collection are of somewhat larger ring internal diameter (7.2 to 8.7 mm) and thicker wire (0.8 to 1.4 mm) (RA 2021, (2,3,4,5)). ... The areal density of the mail was 7.95 kg/m2 when stretched out. ... | Crinet, 14th C (RA 2021, 1) | 6 | 2 | 0.5-1 | 6 | 2 | 0.5-1 | 6 (estimated) |\n| Reproduction (Author’s measurements) | 8.1 | 1.8 | 0.8 | 8.0 | 2.1 | 0.9 | 7.95 |"
+  status: unverified
+
+jones-2022-dynamic-ring-failure:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Results ([extracted.md#L90](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L90))"
+  quote: "The results show very wide variance between individual shots under apparently identical conditions. This is because mail is very heterogeneous on the millimetre scale. The tip of the incoming arrow might first pass through a riveted ring, a solid ring, two overlapping rings, or strike the centre of the flattened wire. ... When the bodkin arrow centred a solid ring it was not usually broken, although one instance of breakage did occur during this series of tests. Solid rings were often severely distorted by the impact, allowing the tip to reach a greater depth of penetration than if they had remained intact. When the arrow centred a riveted ring the usual result was failure of the rivet, with consequent opening out of the ring. The wire of the riveted rings was more slender than the solid rings, and some instances occurred where the rivet remained intact but the ring was broken."
+  status: unverified
+
+jones-2022-broadhead-negation:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Discussion ([extracted.md#L125](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L125))"
+  quote: "Although incomplete, the protection given by mail and three or more layers of linen would be sufficient to negate the use of broad-bladed sharp-edged arrowheads that would otherwise inflict very severe wounds on unarmoured men and horses."
+  status: unverified
+
+jones-2022-table-3-penetration:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Results, Table 3 ([extracted.md#L104-L109](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L104-L109))"
+  quote: "| 3 | No | 10 | 10 | 9 | 5 | 4 | 2 | 0 | 45.2 | 62.2 | 4 | N.A. | |\n| 5 | No | 10 | 10 | 6 | 3 | 1 | 0 | 0 | 35.8 | 39.8 | 8 | 0.0427 | |\n| 5 | Yes | 10 | 10 | 9 | 5 | 3 | 3 | 2 | 44.8 | 62.5 | 4 | ||\n| 8 | No | 10 | 10 | 1 | 0 | 0 | 0 | 0 | 24.8 | 25.5 | 4 | 0.0052 | |\n| 8 | Yes | 10 | 10 | 9 | 5 | 4 | 3 | 0 | 45.0 | 53.3 | 6 | ||\n| 24 | Yes | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 5.6 | 5.75 | 4 | N.A |"
+  status: unverified
+
+jones-2022-wax-effect-significance:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Results; Conclusions ([extracted.md#L94-L131](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L94-L131))"
+  quote: "With five layers of linen, wax increased the mean penetration of the ten shots from 35.8 mm to 44.8 mm. With eight layers of linen wax increased the mean penetration of the ten shots from 24.8 to 45.0 mm. ... With five layers of linen, wax increased the mean penetration from 39.8 to 62.5 mm, and with eight layers from 25.5 to 53.3 mm. The final column gives the results of the two-tailed t-test, applied to the pairs of data sets for penetration by shots that centred riveted rings. This shows that the effect of wax is significant at the 95 % confidence level. ... A thin wax coating on arrowheads significantly enhances penetration through mail and underlying linen, typically increasing the mean depth by more than 20 mm."
+  status: unverified
+
+jones-2022-24-layer-threshold-and-load:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Estimation of the Carrying Capacity and Load on Cavalry Horses; Results; Discussion ([extracted.md#L63-L121](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L63-L121))"
+  quote: "Tests were also conducted with 24 layers of linen under the mail, to determine whether it would be possible to achieve complete protection, i.e. no penetration >9 mm. This criterion was not entirely arbitrary, but was based on the current UK standard for stab-resistant body armour for police and prison officers (Payne, O’Rourke and Malbon 2017). ... With 24 layers of linen under the mail, the waxed arrowhead pierced the final layer on eight out of ten shots, with two shots reaching 12 mm. This combination thus narrowly failed the criterion of no penetration exceeding 9 mm penetration on two out of ten shots. ... The combination of mail and 24 layers of linen would result in 56 kg of horse-armour, bringing the total load on the horse to 178 kg, exceeding the limit by 28 kg. In addition to the weight, the 19 mm thickness of linen would add greatly to the thermal load on the horse"
+  status: unverified
+
+jones-2022-cavalry-wound-implication:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Discussion ([extracted.md#L123](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L123))"
+  quote: "A realistic limit for all-day cavalry operations might be no more than three to eight layers of linen under the mail. With that thickness of padding one would expect almost all shots to exceed 20 mm penetration, at least half of the shots to exceed 40 mm, and some to exceed 60 mm. ... A 12.5 mm wound in the caudal area of the neck could potentially puncture the carotid artery, causing the horse to rapidly bleed to death, whereas those that struck the deep muscles of the hindquarters, crest and shoulders would be less likely to cause fatalities."
+  status: unverified
+
+
+
