@@ -403,6 +403,123 @@ modeling_armor_weapons_combat:
             type: "empirical literature verification"
             author: "tdimiduk"
             summary: "Empirical literature benchmark for Policing in Action: An Interaction-Ethological Study of Conflicts, Violence and De-Escalation."
+      - type: book_chapter
+        title: "Cuir bouilli armour (in Why Leather? The Material and Cultural Dimensions of Leather)"
+        author: "Edward Cheshire"
+        year: 2014
+        doi_or_url: "https://www.sidestone.com/openaccess/9789088902611.pdf"
+        local_archive: "sources/verisimilitude/cheshire-2014-cuir-bouilli-armour"
+        epistemic_grade: "experimental_archaeology"
+        publication: "Why Leather? The Material and Cultural Dimensions of Leather (Sidestone Press, eds. S. Harris, A. J. Veldmeijer)"
+        description: >
+          Experimental archaeology chapter (Ch. 3, pp. 41-76) evaluating rawhide,
+          boiled rawhide (cuir bouilli), hard-faced boiled rawhide, vegetable-tanned
+          leather, boiled leather, wax-impregnated leather, hide-glue-impregnated
+          linen, and multi-layer silk/linen soft armor against ~40-45 J arrows,
+          30-degree oblique impacts, Instron tensile testing, Charpy impact toughness,
+          and Barcol hardness.
+        vetting:
+          - date: "2026-11-23"
+            type: "empirical literature verification"
+            author: "worker_harvester (automated_cli)"
+            summary: "Peer-reviewed experimental archaeology chapter (University of Reading PhD research, Sidestone Press Open Access) providing ballistic, tensile, Charpy impact, and Barcol hardness datasets for hide and textile armors."
+      - type: journal_article
+        title: "The effects of atmospheric moisture on the physical properties of vegetable and chrome tanned calf leathers"
+        author: "Wilmoth D. Evans, Charles L. Critchfield"
+        year: 1933
+        doi_or_url: "https://doi.org/10.6028/jres.011.012"
+        local_archive: "sources/verisimilitude/evans-1933-leather-atmospheric-moisture"
+        epistemic_grade: "governmental_standard"
+        publication: "Bureau of Standards Journal of Research"
+        description: >
+          National Bureau of Standards empirical dataset (Vol. 11, No. 1, RP583, pp.
+          147-162) quantifying moisture sorption, breaking load, tensile strength,
+          stretch, thickness swelling, cross-sectional area expansion, and mold
+          degradation across 0% to 97.1% relative humidity for vegetable-tanned and
+          chrome-tanned calf leathers.
+        vetting:
+          - date: "2026-11-23"
+            type: "empirical literature verification"
+            author: "worker_harvester (automated_cli)"
+            summary: "Primary U.S. National Bureau of Standards empirical testing study; note minor 1933 scan OCR artifact in Table 3 row 9 (superscript footnote 1 merged into 97.1/89.0) verifiable against source PDF."
+      - type: journal_article
+        title: "Evaluation of Mail Horse-Armour"
+        author: "David Jones, Emma Herbert-Davies"
+        year: 2022
+        doi_or_url: "https://exarc.net/ark:/88735/10624"
+        local_archive: "sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests"
+        epistemic_grade: "experimental_archaeology"
+        publication: "EXARC Journal"
+        description: >
+          Peer-reviewed experimental archaeology trials testing 4-in-1 alternating
+          solid and wedge-riveted mild steel mail (7.95 kg/m2) backed by 3, 5, 8, and
+          24 layers of plain-weave linen (0.44 kg/m2) against 37 J longbow M8 bodkin
+          shots (n=10 replicates per condition), quantifying rivet shear vs. solid
+          ring distortion, wax-lubricated penetration, and behind-mail penetration
+          depths (mm).
+        vetting:
+          - date: "2026-11-23"
+            type: "empirical literature verification"
+            author: "worker_harvester (automated_cli)"
+            summary: "Peer-reviewed EXARC Journal article (Issue 2022/1, CC BY 4.0) with n=10 replicates per backing configuration, statistical t-tests, and full Table 2 and Table 3 measurements."
+      - type: journal_article
+        title: "A Study of Lamellar Armour Plates from the Lower Castle of Vilnius"
+        author: "Paulius Bugys"
+        year: 2016
+        doi_or_url: "https://amm.sanok.pl/wp-content/uploads/2019/01/3_Bugys.pdf"
+        local_archive: "sources/verisimilitude/bugys-2016-vilnius-lamellar-armour-plates"
+        epistemic_grade: "primary_academic"
+        publication: "Acta Militaria Mediaevalia"
+        description: >
+          Peer-reviewed archaeological study (Vol. XII, pp. 35-50) examining late
+          14th- to early 15th-century iron lamellar armour plates from the Lower
+          Castle of Vilnius, detailing plate dimensions (68-71 mm x 16-18 mm), ~50%
+          lateral overlap geometry, 4-5 mm lacing/rivet perforations, and riveted wide
+          connecting plates.
+        vetting:
+          - date: "2026-11-23"
+            type: "empirical literature verification"
+            author: "worker_harvester (automated_cli)"
+            summary: "Peer-reviewed open-access archaeology paper in Acta Militaria Mediaevalia XII; provides excavated lamellar dimensions and lacing/overlap structure (excludes dynamic impact trials and uncorroded thickness)."
+      - type: journal_article
+        title: "Lamerie, Coraze, Corazine: Coats of Plates in Italian Archival Sources and Excavations (13th–15th Centuries)"
+        author: "Marco Vignola"
+        year: 2018
+        doi_or_url: "https://amm.sanok.pl/wp-content/uploads/2020/12/06_Vignola_AMM_XIV.pdf"
+        local_archive: "sources/verisimilitude/vignola-2018-italian-coats-of-plates-brigandine"
+        epistemic_grade: "primary_academic"
+        publication: "Acta Militaria Mediaevalia"
+        description: >
+          Peer-reviewed archival and archaeological study (Vol. XIV, pp. 131-152)
+          tracing the evolution of Italian lamerie, coraze, and corazine
+          (brigandines), reporting excavated plate dimensions, rivet head sizes and
+          triangular 3-rivet clusters, canvas/leather lining assemblies, and medieval
+          guild construction standards.
+        vetting:
+          - date: "2026-11-23"
+            type: "empirical literature verification"
+            author: "worker_harvester (automated_cli)"
+            summary: "Peer-reviewed open-access archaeology and archival study in Acta Militaria Mediaevalia XIV; provides excavated coat-of-plates and brigandine dimensions, riveting patterns, and guild standards (excludes dynamic impact trials)."
+      - type: journal_article
+        title: "Shooting Experiments with Early Medieval Arrowheads"
+        author: "Holger Riesch"
+        year: 2019
+        doi_or_url: "https://exarc.net/ark:/88735/10438"
+        local_archive: "sources/verisimilitude/riesch-2019-early-medieval-arrowhead-shield-experiments"
+        epistemic_grade: "experimental_archaeology"
+        publication: "EXARC Journal"
+        description: >
+          Experimental archery range trials (15 m, 72 lb longbow, 49 m/s, 40-48 g
+          arrows) comparing bare 9 mm limewood round shields against 2.5 mm fish-glued
+          cow-leather-faced 9 mm limewood shields, quantifying penetration depth
+          (10-11 cm vs. 5-6 cm), arrowhead tip efficiency, wood-grain cleavage (15-30
+          cm), and single-shot bare-board splitting vs. composite structural
+          retention.
+        vetting:
+          - date: "2026-11-23"
+            type: "empirical literature verification"
+            author: "worker_harvester (automated_cli)"
+            summary: "Tier 4 experimental archaeology (EXARC Journal Issue 2019/3 Unreviewed Mixed Matters Article, CC BY 4.0); passes 4-Filter Gray Literature Rubric via range telemetry (49 m/s at 50 cm, 15 m range, 72 lb cherry-wood bow), metallographic validation (180-190 HV1), and exact board/leather specifications (9 mm limewood, 2.5 mm fish-glued cow leather, N=2 target-shields)."
 
 ---
 modeling_physical_costs_of_effort:
@@ -754,6 +871,26 @@ modeling_physical_costs_of_effort:
             type: "empirical literature verification"
             author: "tdimiduk"
             summary: "Empirical literature benchmark for Heat Stress Control and Heat Casualty Management (TB MED 507 / AFPAM 48-152(I))."
+      - type: journal_article
+        title: "Endurance time is joint-specific: A modelling and meta-analysis investigation"
+        author: "Laura A. Frey Law, Keith G. Avin"
+        year: 2010
+        doi_or_url: "https://doi.org/10.1080/00140130903389068"
+        local_archive: "sources/verisimilitude/frey-law-2010-joint-specific-isometric-endurance"
+        epistemic_grade: "primary_academic"
+        publication: "Ergonomics"
+        description: >
+          Systematic review and meta-analysis (194 publications, 369 task-intensity
+          data points) modeling isometric holding endurance time across relative
+          intensity (%MVC) for shoulder, elbow, hand/grip, trunk, knee, and ankle
+          joints, establishing power-law and exponential decay curves and
+          demonstrating significantly shorter endurance time for the shoulder compared
+          to distal and trunk joints.
+        vetting:
+          - date: "2026-11-23"
+            type: "empirical literature verification"
+            author: "worker_harvester (automated_cli)"
+            summary: "Peer-reviewed PubMed Central meta-analysis (Ergonomics 53(1):109-129, PMC2891087) with full Table 2 regression coefficients and Table 3 pairwise joint effect sizes."
 
 ---
 modeling_injury_damage_harm:
