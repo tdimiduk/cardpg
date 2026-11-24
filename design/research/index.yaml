@@ -474,9 +474,10 @@ design_process_and_research:
     - core-concept:consequences
     - core-concept:verisimilitude
   - path: research/extractions/plate-armor-metallurgy-and-hardness.md
-    purpose: Vault-bound empirical extraction of Milanese Churburg plate armor (1365-1470)
-      VPH hardness, carbon content, slag/SEM composition, component weights, heat-treatment
-      consistency shifts, and unmeasured thickness/energy boundaries.
+    purpose: Vault-bound extraction of Churburg Milanese steel (1365-1470, 300-400
+      VPH) and 75-99 J warbow/cannon defeat on flat wrought iron (1.15-3.25 mm, 172-206
+      Hv). Covers carbon/slag/SEM profiles, component masses, 0-60 deg obliquity,
+      80 J blunt transfer, and quenched-steel penetration gaps.
     tags:
     - doc-type:empirical-extraction
     - audience:designer-facing
@@ -538,10 +539,10 @@ design_process_and_research:
     - core-concept:consequences
     - core-concept:verisimilitude
   - path: research/extractions/textile-and-leather-armor-resistance.md
-    purpose: Vault-bound empirical extraction of rawhide, boiled rawhide (cuir bouilli),
-      hard-faced rawhide, vegetable-tanned/waxed leather, and hide-glue/layered linen
-      and silk armor resistance against 37-40 J arrows, vapor-phase atmospheric moisture
-      (0-97.1% RH) calfskin mechanics, and explicit domain limits.
+    purpose: Vault-bound extraction of rawhide, cuir bouilli, veg-tan/soling leather,
+      and mail-backed or standalone edge-sewn linen against 37-40 J and 76-82 lb arrows.
+      Covers 8-40 linen layers, 1-3 soling leather layers, 0-97.1% RH calfskin mechanics,
+      and linothorax/plate scope boundaries.
     tags:
     - doc-type:empirical-extraction
     - audience:designer-facing
@@ -564,14 +565,15 @@ design_process_and_research:
     - core-concept:equipment
     - core-concept:verisimilitude
   - path: research/extractions/shield-ballistics-and-structural-defeat.md
-    purpose: Vault-bound empirical extraction of 72 lb longbow (49 m/s) arrow ballistics
-      and structural cleavage on bare versus 2.5-mm leather-faced 9 mm limewood round
-      shields, joint-specific isometric endurance decay (shoulder most fatigable),
-      and upper-extremity load carriage cost.
+    purpose: Vault-bound extraction of shield carpentry, hide chemistry, 72 lb arrow
+      cleavage, era-bounded Bronze Age trials, and unilateral shoulder posture/EMG
+      fatigue. Covers Hjortspring, Gokstad, Szczecin kites, pavise weights/deployment,
+      static/prone shoulder endurance, upper-limb load carriage, and warbow/melee gaps.
     tags:
     - doc-type:empirical-extraction
     - audience:designer-facing
     - pillar:combat
+    - pillar:crafting
     - core-concept:armor
     - core-concept:equipment
     - core-concept:fatigue
