@@ -159,3 +159,159 @@ williams-2011-14th-vs-15th-shift:
   locator: "pp. 170–172, Discussion and conclusion ([extracted.txt#L318-L367](../sources/verisimilitude/williams-2007-churburg-armour-metallurgy/extracted.txt#L318-L367))"
   quote: "The earlier (14th century) components of armour often show some evidence of heat-treatment, although the carbon content was not always high enough for the steel to be ... hardenable. These early examples (CH 18, 16 and 14) may be contrasted with later armours ... By the 15th century the steels available in Milan seem to have been much more consistent in their carbon contents, and the hardening of ar- ... mour (as shown by CH 20, discussed earlier; and 21 and 59, discussed here) was accordingly more successful."
   status: unverified
+
+bourke-2007-bibliographic-scope:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 53, 57–58 ([extracted.txt#L5-L222](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L5-L222))"
+  quote: "A report of the findings of the Defence Academy warbow trials Part 1 Summer 2005 Paul Bourke* and David Whetham** ... This project concentrates on plate armour rather than mail for several reasons ... Part 1 of this study will look at plate armour only."
+  status: unverified
+
+bourke-2007-thin-puddle-metallurgy:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 63–65, Fig. 10 & Composition ([extracted.txt#L412-L415](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L412-L415))"
+  quote: "Figure 10 Thin puddle wrought iron* 1.15 mm, good quality Victorian provenance, Vickers hardness: 206 Hi' (max 221, min 191), microstructure: large, irregular grains, slag inclusions. *Iron ore smelted in coke furnace to cast iron, then furnaced and reheated to remove impurities through stirring (about 98% pure iron with slag)"
+  status: unverified
+
+bourke-2007-charcoal-rolled-metallurgy:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 64–65, Fig. 11 & Composition ([extracted.txt#L421-L427](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L421-L427))"
+  quote: "Figure 11 Charcoal-rolled wrought iron 1.95-2 mm*, probably similar to medieval quality, about 99% pure iron with stag. Vickers hardness: 180 Hv (max 187, min 170). Microstructure: fine, regular grain structure with few slag inclusions. ... Carbon content estimated below 0.1%."
+  status: unverified
+
+bourke-2007-thick-puddle-metallurgy:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 64–65, Fig. 12 & Composition ([extracted.txt#L442-L467](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L442-L467))"
+  quote: "Figure 12 Thick puddle wrought iron 3.25 mm. As 1.15 mm plate but of lesser quality (required numerous attempts to get good hardness readings due to inconsistencies), Vickers hardness: 172 Hv (max 182, min 163). Microstructure: large amounts of slag inclusions, the through thickness structure of the material is lamina in its appearance. ... The slag deposits were in general very dirty containing very significant amounts of silicon, phosphorous, calcium, manganese, oxygen (in the form of oxides) and even chlorine."
+  status: unverified
+
+bourke-2007-munitions-vs-milanese:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 69, 72, Discussion & Conclusions ([extracted.txt#L625-L793](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L625-L793))"
+  quote: "the authors also accept the observation made by eminent metallurgist, Alan Williams, who noted that even the best plate tested here is only of munitions-grade 15th century armour and that Milanese suits of this period would have been of substantially better quality, accounting for their popularity (Williams 2006). ... Metallurgical examination of the Victorian iron plate available for modern day testing indicates that it is of poorer quality than medieval plate. Surviving armour in general appears to be somewhat harder than the plate available to test. Char- ... coal-rolled iron plate is a better representation of better quality medieval armour although it would still not compare with the best Milanese armour."
+  status: unverified
+
+bourke-2007-historical-thickness-context:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 56, 70, Table 2 & Penetration tests ([extracted.txt#L155-L690](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L155-L690))"
+  quote: "Research conducted by Williams indicates that breastplates from the period of the later part of the Hundred Years War and the Wars of the Roses were around 2 mm in thickness (Williams 2003: 913-915). ... Table 2 Thickness of Wallace collection artefact A.22 ... Cuisses (thigh) 0.7 Tassets (upper thigh) 0.8 ... the thickest part of a breastplate is likely to be around 2 mm though this is variable (see Table 2 for artefact A.22 in the Wallace collection, no part is thicker than 1.5 mm)."
+  status: unverified
+
+bourke-2007-historical-hardness-context:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "p. 57 ([extracted.txt#L180-L189](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L180-L189))"
+  quote: "research done by Williams on pre-1400 German and Italian armours (Williams 2003: 62-65, 331-332). This research has found armours of somewhat higher hardness, between 130 and 399 Hv, compared with those armours tested by Jones of between 100 and 250 Hv for the period 1400-1550. One of Williams' findings of additional interest is that English armour from the mid to late 1300s is, in general, quite soft, from 108-200 Hv, with the occurrence of the occasional exceptionally hard piece of 290 Hv and 430 Hv (Williams 2003: 731). By the early 1500s, armour appears to be somewhat uniformly harder: Williams lists some of Henry VIII's early armours as ranging from 217 Hv at the bottom end to 295 Hv (Williams 2003: 733-735)."
+  status: unverified
+
+bourke-2007-bow-and-range:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 58–59, 70, 73 ([extracted.txt#L265-L682](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L265-L682))"
+  quote: "Bow: The heavy draw-weight bow used was hickory backed 'compass' yew as opposed to being self yew. ... It has a draw weight of 140 Ib at 32 in and has a strung length of 80 in. This is a well shot bow and has come down from a 'new' weight of 160 Ib. Jones used a bow with a draw weight of 70 Ib at 28 in. ... Current historical opinion, backed up by the Mary Rose findings, support a weight of between 90 and 1501b and a drawlength of around 30 in. Modem bow string materials were used in preference to a more traditional silk/ hemp string. ... At a range of 10 m, the yaw of the arrow due to the 'archers paradox' effect is still strong enough to cause a non-normal impact"
+  status: unverified
+
+bourke-2007-arrow-shafts:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 59–60, 66, 69 ([extracted.txt#L289-L655](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L289-L655))"
+  quote: "Arrow shafts (figure 3 a-c) are 3I.5-in-long aspen, 7 in Turkey pinion fiights, string bound, 1-in horn nock insert ... The heads were made from Victorian iron. The lozenge arrowhead was intentionally hardened using a traditional technique of heating in a pot of bonemeal. ... Once the arrow velocity had been clearly established for each arrow type, the remaining figures were taken as representative rather than reconfirmed at each test. ... The arrowheads were re-attached using an epoxy resin glue which gave a stronger joint and no further sockets were forced open."
+  status: unverified
+
+bourke-2007-head-1:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 55, 61, Table 1 & Fig. 4 ([extracted.txt#L118-L319](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L118-L319))"
+  quote: "Head 1 (Long bodkin) 75** ... **to nearest Joule ... Figure 4 Head I: Long bodkin (similar to 'Type 7'), 71 g, 31.5 in from nock to start of arrow head. Ash shaft; bobtailed (112 in head, 318 in at nock). Vickers hardness: 190-200 Hv (Tip is harder, approx 300 Hv), Head Araldited on."
+  status: unverified
+
+bourke-2007-head-2:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 55, 61, Table 1 & Fig. 5 ([extracted.txt#L119-L327](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L119-L327))"
+  quote: "Head 2 (Short bodkin) 86** ... Figure 5 Head 2: Short bodkin (similar to Type 10), 70 g, 31.5 in from nock to start of arrow head. Vickers hardness: 230-250 Hv, aspen shaft; bobtailed (112 in head, 3/8 in at nock). Arrozvhead attached with hotinelt glue (see text)."
+  status: unverified
+
+bourke-2007-head-3:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 55, 61, Table 1 & Fig. 6 ([extracted.txt#L120-L334](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L120-L334))"
+  quote: "Head 3 (Lozenge) 92** ... Figure 6 Head 3: lozenge, 87 g, 31.5 in from nock to start of airow head. Vickers hardness: 480-500 Hv (hardened in bonemeal), aspen shaft.; bobtailed (112 in head, 318 in at nock). The lozenge head is a long, heavy diamond bodkin. Arrowhead attached with hotmelt glue."
+  status: unverified
+
+bourke-2007-flat-unannealed-plates:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 61–62, Armour ([extracted.txt#L344-L358](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L344-L358))"
+  quote: "TTie initial thicknesses of armour were chosen to refiect those used by Jones, a flat plate is employed as it is somewhat more scientific than shooting at a breastplate (where the angle of impact obliquity can vary wildly making consistency difficult). ... Jones annealed his armour plates. ... all plates tested in this work will be in as supplied condition"
+  status: unverified
+
+bourke-2007-plastalina-backing:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "p. 66, Testing and results ([extracted.txt#L491-L504](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L491-L504))"
+  quote: "The clay backing, Tlastalina', being used in these tests is the closest that can be obtained to a human torso ... The compliance of this clay models that of the rib cage as a whole and has a similar resistance to flesh. Obviously, a strike on bone will not be simulated by this arrangement. ... in this case 35°C, to provide the correct degree of resistance. Therefore, the blocks need to be changed after spending approx an hour outside of the heating oven ... Target plates were mounted on 90 mm depth of Plastalina at 35°C in a wooden, backless frame"
+  status: unverified
+
+bourke-2007-thin-puddle-composition:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 64–65, Composition ([extracted.txt#L435-L454](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L435-L454))"
+  quote: "The overview of the thin puddle iron (figure 13), shows that it is fairly clean and free from significant amounts of slag, the presence of trace amounts of phosphorus can be seen. Investigation of slag deposits has found typical amounts ... of silicon, phosphorus, sulphur and small amounts of manganese. Some small iron oxide deposits were also found at grain boundaries"
+  status: unverified
+
+bourke-2007-115mm-defeat-obliquity:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 66, 70, 73 ([extracted.txt#L513-L829](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L513-L829))"
+  quote: "The shattering of arrow 2 (short bodkin) against the 2-mm plate at 60° was near the end of the day's shoot ... We did not determine whether or not it would have been able to defeat the 1.15 mm plate at 60° ... Against the thinnest plate tested (1.15 mm, i.e. 0.15 mm thicker than the plate Jones used) penetrations were more than double that which Jones recorded (for all heads tested). ... Against thinner plate (^ 1 mm), likely to be found in many areas of a suit of armour, penetrations of 80 mm or so into flesh can be expected with any of the arrowhead types tested. ... The short bodkin (Head 2 / Type 10) performed significantly better than the long bodkin against metal plates ... and demonstrated the ability to punch through to a lethal depth against thinner plate at an oblique angle of at least up to 40°. The lozenge-shaped head penetrated the thinner plate even at an extreme oblique angle of 60°"
+  status: unverified
+
+bourke-2007-2mm-defeat-and-buckling:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 66, 70, 73 ([extracted.txt#L511-L808](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L511-L808))"
+  quote: "Arrow 1 (long bodkin) was the first arrow retired from the test (Table 3) due to repeated damage to the point caused by failure to penetrate. ... The shattering of arrow 2 (short bodkin) against the 2-mm plate at 60° ... Against the medium plate (2 mm, the same as Jones but of significantly better quality charcoal-rolled iron). Head 1 (long bodkin) failed to penetrate unlike Jones's work where 11 mm of penetration was achieved. This is expected to be due to two factors: firstly, the target plate was significantly better than that used by Jones and, secondly; the use of a heavier bow and faster arrow speeds overpowered and buckled the arrow head rather than penetrating the armour. ... Against thicker plate ( ^ 2 mm), likely to be found on the front of the breastplate, penetrations achieved are unlikely to be fatal in their own right"
+  status: unverified
+
+bourke-2007-3mm-arrest:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 70, 73 ([extracted.txt#L685-L810](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L685-L810))"
+  quote: "Against the thickest plate (3 mm) neither Jones' tests nor those detailed in this paper succeeded in penetrating the armour. ... Against thick plate ( ^ 3 mm), likely to be found only on the thickest parts of the breastplate and helmet, penetrations are unlikely."
+  status: unverified
+
+bourke-2007-air-cannon-head2:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "p. 68, Table 4 ([extracted.txt#L567-L583](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L567-L583))"
+  quote: "2 Short bodkin 70 50 L15 87.5 80' ... 2 Short bodkin 70 49.2 L15 84.7 80 ... 2 Short bodkin 70 47.8 2 80 ... 'Fur these and all subsequent shots, absolute max velocity measurement crror = 2.6% ^20 mm less than achieved by the bow although velocity and therefore kinetic energy was higher ^No penetration, bounced out and dulled tip. Bow had same result except managed to penetrate 9 mm"
+  status: unverified
+
+bourke-2007-air-cannon-head3:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "p. 68, Table 4 ([extracted.txt#L571-L588](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L571-L588))"
+  quote: "3 Lozenge 87 42.87 L15 79.9 70 ... 3 Lozenge 87 42.1 L15 77.1 70 ... 3 Lozenge 87 44.4 L15 85.8 90* ... 3 Lozenge 87 43.84 L15 83.6 71 ... 3 Lozenge 87 43.84 2 83.6 12' ... 3 Lozenge 87 43.24 2 81.3 36 ... 3 Lozenge 87 43.24 2 81.3 10' ... 3 Lozenge 87 43.24 2 81.3 10^ ... 3 Lozenge 87 Al.l(} 2 99.2 13' ... •*Suspect result as the arrow struck very close to previous hole in the plastalina clay ^Penetrated 12 mm but bounced out. Bow managed 16 mm and remained in target *Dented plate and bounced off. Not seen as representative as arrow sabots believed to be wearing and leaking air so replaced 'Dented plate and bounced out. Bow managed 16 mm and remained in target"
+  status: unverified
+
+bourke-2007-cannon-square-flight:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "p. 72 ([extracted.txt#L775-L776](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L775-L776))"
+  quote: "all arrows propelled by the air cannon travelled straight and struck the target square (figure 17)."
+  status: unverified
+
+bourke-2007-blunt-trauma-80j:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "p. 71 ([extracted.txt#L708-L717](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L708-L717))"
+  quote: "The Health and Safety Executive lists an impact of 80J as a level of energy sufficient to cause death by blunt trauma (i.e. a non penetrating impact) (Health and Safety Executive 2002). Whilst a breastplate is likely to dissipate this somewhat there is still a good chance of a serious injury from a non-penetrating impact. Against the 2 mm charcoal rolled iron plates there is very little deformation around the impact site indicating that there is relatively little energy absorbed by the impact, rather it is transferred to the breastplate and therefore on to the wearer. This energy is obviously spread over a fair area and the type of padding or undergarment worn may also have a significant effect, however it evidently could potentially still be dangerous."
+  status: unverified
+
+bourke-2007-blunt-knockdown:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 70, 73 ([extracted.txt#L695-L837](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L695-L837))"
+  quote: "a heavily armoured solider brought to the ground by a nonlethal arrow impact in a muddy, chaotic battlefield would find his chances of survival severely impaired. Additionally, the energy carried by the arrows tested is so significant that even a non-penetrating impact in the right place might be sufficient to cause death by blunt trauma due to internal injuries ... war arrows loosed from a heavy bow possess a significant amount of energy and are theoretically capable of killing by blunt trauma alone should enough energy be applied to a critical area."
+  status: unverified
+
+bourke-2007-methodology-caveats:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "p. 69, Metallurgy ([extracted.txt#L616-L618](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L616-L618))"
+  quote: "There was no evidence of spall from the materials tested in this work. However, due to the backing it was not possible to see any spall from the rear face."
+  status: unverified
+
+bourke-2007-ocr-and-cutoff-caveats:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 67, 75 ([extracted.txt#L520-L943](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L520-L943))"
+  quote: "Defence Academy warbow trials 67 ... Comments Kelly DeVries Department of History, Loyola College, Baltimore M D ... I do have a slight"
+  status: unverified
+
+bourke-2007-batch-2b4-deferral:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 55, 69–74, Table 1 & Note 2 ([extracted.txt#L115-L864](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L115-L864))"
+  quote: "Sword/axe* 60-130 1200 Ib 15th century Genoese crossbow^ 100 Longbow arrow* 80 ... Where no glue is present, the socket is more likely to slip up the taper of the shaft, forcing the socket open and taking energy away from the arrow's attempts to pierce and drive through the plate ... A column will have a 'critical buckling load' ... Whilst the air cannon trials replicate the arrow speed to sufficient accuracy it does not replicate a bow propelled arrow in terms of acceleration characteristics, the flex of the arrow is not the same and nor is the axial rotation of the arrow due to the spin stabilisation of the fletchings. ... Williams quotes work by McEwen suggesting a 200-J limit for crossbow bolts"
+  status: unverified
