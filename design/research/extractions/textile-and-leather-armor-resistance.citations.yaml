@@ -1,0 +1,161 @@
+cheshire-2014-apparatus-scope:
+  source: cheshire-2014-cuir-bouilli-armour
+  locator: "pp. 41, 52, 57–58 ([extracted.txt#L1438-L2108](../sources/verisimilitude/cheshire-2014-cuir-bouilli-armour/extracted.txt#L1438-L2108))"
+  quote: "The experiments use merit indices to rank the efficacy of various armour materials, based on the ratio of Depth of Wound/Areal Density (the Areal Density of armour is the mass per unit area; with units of kg per square metre). ... The leather was bovine and vegetable tanned in all cases. The rawhide was also bovine. Some eighty specimens of various materials were employed in the shooting trials ... The equipment for shooting arrows shown in figure 12 comprised an air gun with a barrel of 1½ inch calibre (38 mm) and a length of 6 ft (1.82 m). ... The projectile was in free flight at impact. ... the armour system was backed by several centimeters of plasticine. The mass of the test arrows was about 70 grams and the impact velocity was nominally 36 m per second. ... The target was hit with a kinetic energy of typically 40 joules. This is potentially lethal, although lower than the energy attributed to the longbow of the late 14th and 15th centuries AD, by which time cuir bouilli was becoming obsolete."
+  status: unverified
+
+cheshire-2014-specimen-prep:
+  source: cheshire-2014-cuir-bouilli-armour
+  locator: "pp. 51, 58 ([extracted.txt#L1862-L2110](../sources/verisimilitude/cheshire-2014-cuir-bouilli-armour/extracted.txt#L1862-L2110))"
+  quote: "After shrinkage the specimens measured only about 100 by 75 mm and were intended to be representative of the panels incorporated into a brigandine, as well as larger pieces of armour ... An important part of the armour system was the padding placed immediately behind the armour to reproduce an aketon (a padded garment worn under armour)."
+  status: unverified
+
+evans-1933-apparatus-scope:
+  source: evans-1933-leather-atmospheric-moisture
+  locator: "pp. 147–150 ([extracted.txt#L6-L244](../sources/verisimilitude/evans-1933-leather-atmospheric-moisture/extracted.txt#L6-L244))"
+  quote: "THE effects of atmospheric moisture on the PHYSICAL PROPERTIES OF VEGETABLE AND CHROME TANNED CALF LEATHERS W. D. Evans and C. L. Critchfield ... Data are presented giving the changes in tensile strength, stretch, load at failure, area, thickness, and moisture content with changes in relative humidity for vegetable and chrome-tanned calf leathers. ... One chrome-tanned and one vegetable-tanned calfskin were used in these tests. The skins were commercially tanned and finished. ... The chrome-tanned calfskin was divided into two sides. One of these sides was degreased with petroleum ether. ... skin no. 1 (chrome calf) ... was divided into 5 lots of 17 strips each, and skin no. 2 (vegetable calf) was divided into 9 lots of 13 strips each. ... The bottles and leather were placed in a room kept at a constant temperature of 21° C. At the end of a month ... length, width, and thickness of the strips were again measured. ... After 2 more weeks of conditioning ... the strips broken immediately on a vertical Scott testing machine."
+  status: unverified
+
+jones-2022-apparatus-scope:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Experimental Materials and Methods ([extracted.md#L67-L86](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L67-L86))"
+  quote: "The woven linen used in these tests was medium-weight unbleached upholstery linen, of plain weave and 11 threads per cm in both warp and weft. ... The measured weight was 0.44 kg/m² (13 oz. per square yard). A 0.2×0.2 m square of mail was made by one of the authors, with alternating rows of solid and wedge-riveted mild steel rings. ... The areal density of the mail was 7.95 kg/m2 when stretched out. ... The arrowhead (See Figure 2) was a reproduction bodkin point, hand-forged by Hector Cole from 0.6 % carbon steel, hardened and tempered. ... The weight of the complete arrow was 56.1 g. ... The arrow was shot by one of the authors from a longbow of Pacific yew (*Taxus brevifolia*), of 72 lb draw-weight at 27 inches (321 N at 0.69 m) and length 1.9 m between the nocks. This archer, bow and arrow combination delivers a kinetic energy of 37 J (Jones 2020, p. 160). ... Mail and underlying linen were pinned to a polyurethane foam target boss, and shots were made from a range of 9 m. ... Ten replicate shots were made for each mail and linen combination."
+  status: unverified
+
+cheshire-2014-collagen-shrinkage:
+  source: cheshire-2014-cuir-bouilli-armour
+  locator: "pp. 45–47 ([extracted.txt#L1648-L1692](../sources/verisimilitude/cheshire-2014-cuir-bouilli-armour/extracted.txt#L1648-L1692))"
+  quote: "Ts of the skin from cod, a deep cold water fish, is 400 C, whereas that of bovine skin is about 650 C ... For cowhide this is at about 1450 C ... material containing less than about 22% of water will not shrink at a temperature of 1000 C. ... With this degree of saturation the material shrinks at 560 C. ... the graph shows that leather containing more than about 10% of water will shrink at 1000 C."
+  status: unverified
+
+cheshire-2014-porosity-boiling:
+  source: cheshire-2014-cuir-bouilli-armour
+  locator: "pp. 48–49, 51 ([extracted.txt#L1726-L1845](../sources/verisimilitude/cheshire-2014-cuir-bouilli-armour/extracted.txt#L1726-L1845))"
+  quote: "If a piece of leather is plunged into water it will quickly saturate, but rawhide will only absorb water at a very much slower rate. ... It was observed that when a piece of vegetable tanned leather is plunged into boiling water it promptly floods. ... The material becomes plastic and can readily be moulded to shape, but work must be speedy because once removed from the hot water it rapidly cools and becomes very hard and rigid ... It is hard but brittle and the very poor resistance to impact renders it useless as armour. ... For armour, it is preferable to terminate the process after no longer than about 8 to 15 minutes, depending on the hide thickness, when the material has hardened but not lost much toughness. ... Coating cuir bouilli armour with a drying oil, such as linseed, would limit the ingress of water and reduce the tendency to rot, especially in a humid climate. ... boiling rawhide for a period of more than about half an hour in water does indeed cause progressive deterioration of the product. ... there is not only redistribution of the hydrogen bonds but also hydration of the amide links causing fragmentation of the protein chains."
+  status: unverified
+
+cheshire-2014-material-prep-methods:
+  source: cheshire-2014-cuir-bouilli-armour
+  locator: "p. 52 ([extracted.txt#L1882-L1905](../sources/verisimilitude/cheshire-2014-cuir-bouilli-armour/extracted.txt#L1882-L1905))"
+  quote: "I) Boiled leather Leather panels were typically immersed for one or two minutes in boiling water. ... The tensile strength was less than 5 N/mm2 and it was so brittle that a blow with a hammer shattered it; II) Boiled rawhide The basic technique was the same as for boiled leather (including hide glue) but the immersion times were much longer. The optimum balance of properties was obtained with typically 8 to 12 minutes of immersion; III) Waxed leather Leather was immersed until saturated in bee’s wax melted in a vessel. It was then removed and allowed to cool on a flat surface (the melting point of bee’s wax is 630 C); ... V) Impregnated linen Linen fabric was saturated with a strong concentration of hide glue in boiling water. Several layers were then placed on a flat surface until cold and dry."
+  status: unverified
+
+cheshire-2014-charpy-table-1:
+  source: cheshire-2014-cuir-bouilli-armour
+  locator: "p. 55, Table 1 ([extracted.txt#L1967-L1987](../sources/verisimilitude/cheshire-2014-cuir-bouilli-armour/extracted.txt#L1967-L1987))"
+  quote: "Rawhide 25J Ram’s Horn - Transverse 4J Rams’ Horn – Exterior on impact face. 6J Linen Fabric - Impregnated with hide glue 5J Boiled Leather <1J Boiled Rawhide (28 min) <1J Boiled Rawhide (14 min) <2J Boiled thick Rawhide (time not recorded) 7J Table 1. Relative energy required to fracture various materials in Charpy Impact Test. The boiling of rawhide caused a large reduction in fracture energy, which became worse the longer the material was treated. ... The Charpy results indicated a more severe deterioration of boiled rawhide than seems consistent with other mechanical tests, or the shooting trials. It was observed that rawhide boiled in hide glue typically had a brittle surface layer of glue. This would promote cracks to run through the material and cause failure without absorbing much energy."
+  status: unverified
+
+cheshire-2014-instron-tensile:
+  source: cheshire-2014-cuir-bouilli-armour
+  locator: "p. 55 ([extracted.txt#L1990-L2001](../sources/verisimilitude/cheshire-2014-cuir-bouilli-armour/extracted.txt#L1990-L2001))"
+  quote: "A standard Instrom Test Machine was used for tensile testing of ‘dog bone’ shaped test samples of hide etc. Strain measurements were taken with a Demec mechanical gauge. Figure 10 shows the drastic effect on vegetable tanned leather of being boiled in water. In this sample the tensile strength was reduced from some 23 N/mm2 to 3 N/mm2. Furthermore, the strain at fracture was much reduced, i.e. the material had become far more brittle. Compare figure 10 with figure 11, which shows the stress/strain graphs of rawhide, both boiled and un-boiled. Rawhide deteriorates when boiled, but the change is very much slower than with leather. Even after 38 minutes, rawhide retains over 25% of its original strength and exhibits a yield point, i.e. it is less brittle than boiled leather."
+  status: unverified
+
+cheshire-2014-barcol-table-2:
+  source: cheshire-2014-cuir-bouilli-armour
+  locator: "pp. 55–57, Table 2 ([extracted.txt#L2005-L2052](../sources/verisimilitude/cheshire-2014-cuir-bouilli-armour/extracted.txt#L2005-L2052))"
+  quote: "A Barcol Portable Hardness Tester was employed to compare the hardness of the various specimens. ... a well cured polyester resin such as those widely used to produce fibreglass boat hulls should give a Barcol reading of 40 to 50) ... In general the values are probably too low because the tester should be used on dead-flat surfaces, which was not the case with many samples. ... Leather 0 Leather impregnated with paraffin wax 0 Woven linen impregnated with hide glue 0 Rawhide 0 Boiled leather - external face 5 - 10 Boiled leather - internal face 25 - 30 Ram’s horn - external face 5 - 15 Ram’s horn - internal face 25 - 35 Boiled rawhide 15 - 35 Boiled rawhide faced with marble in hide glue 35 - 40 Boiled rawhide faced with marble and slate in hide glue 30 - 40 Boiled rawhide faced with marble and carborundum 30 - 40 Cured Unsaturated Polyester Resin (reference only) 40 - 50"
+  status: unverified
+
+cheshire-2014-case-harden-and-rate-limit:
+  source: cheshire-2014-cuir-bouilli-armour
+  locator: "p. 57 ([extracted.txt#L2058-L2065](../sources/verisimilitude/cheshire-2014-cuir-bouilli-armour/extracted.txt#L2058-L2065))"
+  quote: "Further complication stemmed from the way in which rawhide initially hardened from the outside surfaces when boiled. After a short boil the rawhide in effect became two different materials, with the relatively tough original core sandwiched between cuir bouilli. ... Also the strain rate resulting from an arrow strike is many times greater than that imposed by a tensile testing machine."
+  status: unverified
+
+cheshire-2014-aketon-work-distance:
+  source: cheshire-2014-cuir-bouilli-armour
+  locator: "pp. 58, 60, 67 ([extracted.txt#L2112-L2386](../sources/verisimilitude/cheshire-2014-cuir-bouilli-armour/extracted.txt#L2112-L2386))"
+  quote: "the average force required to stop a projectile is inversely proportional to the stopping distance (work = force x distance). Thus, for example, the average force required to stop an arrow in 30 mm is only one tenth of that which will stop it in 3 mm. ... Tensile stress has caused cracks to start in this rawhide boiled in hide glue, but the fibrous structure of hide has permitted very little opening of the cracks and the arrow has been stopped with 14 mm projection from the rear face. ... In none of the trial shots at cuir bouilli, hard faced or not, did the arrowhead pass completely through the armour. It either ricocheted or was trapped in the armour, such that it would have been extracted when the armour was removed."
+  status: unverified
+
+cheshire-2014-trial-45-boiled-rawhide:
+  source: cheshire-2014-cuir-bouilli-armour
+  locator: "pp. 61, 63 ([extracted.txt#L2200-L2278](../sources/verisimilitude/cheshire-2014-cuir-bouilli-armour/extracted.txt#L2200-L2278))"
+  quote: "Armour 05-14 is typical of rawhide boiled in a mixture of hide glue and water, for 20 minutes in this case. ... The initial thickness was some 4 mm and after boiling the thickness at the impact site is 7.4 mm, although the edges are slightly thicker. The area of the specimen is now less than half that of the original rawhide. ... The areal density of a piece of armour with a uniform thickness of 7.4 mm would be 8.8 kg/ m2 (the same as iron 1.1 mm thick), while the ‘aketon’ of linen and cotton added a further 7.8 kg/m2. ... In this trial the point of the arrow stopped 19 mm behind the rear face of the rawhide. There was no cut into the underlying plasticine, which is used as a substitute for flesh, but a shallow depression about 12 mm in diameter bore the pattern of the fabric. ... After impact the arrow rapidly slows down as the armour accelerates, until they move together after about 1.6 milliseconds. ... A further shot at the same armour but with a much thinner aketon caused a ‘wound’ 19 mm deep in the plasticine. The greater deceleration resulted in a greater projection from the rear of the hide; 24 cf. 19 mm; the thinner aketon was insufficient to prevent a wound. ... An initial mixture of 200 grams of gelatine per litre of water was used ... The 25 cm square padded ‘aketon’ comprised 0.55 kg/m2 of cotton wool and 24 layers of cotton fabric, weighing 0.415 kg/m2, sandwiched between six layers of linen weighing 0.312 kg/m2. ... compared with 16.5 kg/m2 for trial 45 above."
+  status: unverified
+
+cheshire-2014-trial-78-waxed-leather:
+  source: cheshire-2014-cuir-bouilli-armour
+  locator: "pp. 63, 73 ([extracted.txt#L2271-L2628](../sources/verisimilitude/cheshire-2014-cuir-bouilli-armour/extracted.txt#L2271-L2628))"
+  quote: "Wax impregnated leather – trial 78 Cuir bouilli is sometimes stated in dictionaries etc. to be wax impregnated leather, but a simple experiment demonstrates this to be improbable. If anything, the wax lubricates the arrow as it penetrates. Armour 06-01 was leather impregnated with beeswax. ... The areal density of the armour and padding was 8.5 kg/m2 compared with 16.5 kg/m2 for trial 45 above. Figure 21 shows the arrowhead projecting 88 mm from the rear face of the armour. With statistical correction, to allow for penetration into flesh rather than plasticine, the arrow would have caused a wound over 200 mm deep, if it did not strike bone. ... An arrow hit on boiled leather would shatter the armour and penetrate perhaps 350 mm into flesh, and armour of natural leather or wax filled leather would offer only slightly more protection, with penetration into flesh exceeding 250 mm for the areal densities shown."
+  status: unverified
+
+cheshire-2014-trial-54-soft-armor:
+  source: cheshire-2014-cuir-bouilli-armour
+  locator: "pp. 63, 65 ([extracted.txt#L2285-L2317](../sources/verisimilitude/cheshire-2014-cuir-bouilli-armour/extracted.txt#L2285-L2317))"
+  quote: "Soft armour - trial 54 Armour 07- 06 comprised three layers of heavy linen fabric (0.52 kg/m2) and 44 layers of woven silk (0.2 kg/m2), backed by two layers of cotton wool, to give a total areal density of 11.4 kg/m2. The leaf-shaped arrowhead penetrated about 80 mm from the impact face to cause a wound in the plasticine 65 mm deep. The corrected wound into flesh would probably have been well over 100 mm deep ... Firstly, the arrowhead was 19.8 mm wide but had created a permanent slit only 10 mm wide as it passed through. This is probably because the fibres stretched under the tension of the impact and also slid across each other to admit the blade. Secondly, the silk, which has exceptionally good strain energy absorption properties, gripped the waist of the arrowhead so tightly that it was difficult to extract it."
+  status: unverified
+
+cheshire-2014-trial-58-hard-faced:
+  source: cheshire-2014-cuir-bouilli-armour
+  locator: "pp. 54, 65, 70 ([extracted.txt#L1955-L2491](../sources/verisimilitude/cheshire-2014-cuir-bouilli-armour/extracted.txt#L1955-L2491))"
+  quote: "The arrowhead projects 9 mm from the rear face. ... Hard faced boiled rawhide - trial 58 (set at an angle of 30 degrees to the line of flight) The arrowhead ricocheted off the hard surface (crushed marble in hide glue) leaving only a minor scratch 18 mm long, but the arrowhead was permanently bent sideways by the impact. Anybody wearing this armour would be unharmed ... The arrowhead approaching from the left is bent downwards by the impact, 0.29 milliseconds after the initial contact. A small amount of marble facing is peeling off just below the point of the arrowhead. ... It may be that the hard face does most of the work gripping and stopping the weapon as long as the backing has sufficient tensile strength and toughness to keep the armour substantially intact."
+  status: unverified
+
+cheshire-2014-trial-14-horn:
+  source: cheshire-2014-cuir-bouilli-armour
+  locator: "pp. 65–66 ([extracted.txt#L2327-L2350](../sources/verisimilitude/cheshire-2014-cuir-bouilli-armour/extracted.txt#L2327-L2350))"
+  quote: "Ram’s horn - trial 14 This armour specimen comprised one layer of heavy linen fabric (0.52 kg/m2) over a piece of flattened ram’s horn, behind which were further layers of linen with cotton wool. The horn weighed 15 kg/m2 and the total areal density was 20.82 kg/m2. The armour approximated to a panel of horn worn in a brigandine. ... arrow was stopped effectively, penetrating some 10 mm into the 11.7 mm thick horn. The square section arrowhead was chosen because it had greater resistance to buckling than a leaf-shape, but it was nevertheless permanently bent by the impact. Anyone wearing this armour would have received no penetrating wound"
+  status: unverified
+
+cheshire-2014-merit-indices:
+  source: cheshire-2014-cuir-bouilli-armour
+  locator: "pp. 69–71, 74, Tables 3–4 ([extracted.txt#L2468-L2690](../sources/verisimilitude/cheshire-2014-cuir-bouilli-armour/extracted.txt#L2468-L2690))"
+  quote: "The impregnated linen performed well at a relatively light weight and it would be straightforward to increase the areal density, and hence the protection, by simply adding more layers of linen. ... Merit Indices give some indication of comparative efficacy (table 3). Here the ratio Depth of Wound/Areal Density is used, normalized to give boiled rawhide the numerical value ‘one’ (a low numerical value is ‘good’). ... Material Merit Index Horn 0.2 Hard faced boiled rawhide 0.3 Boiled rawhide (datum) 1.0 Impregnated linen 1.5 Rawhide 2.2 Leather >6 Waxed leather >6 Boiled leather >6 Table 3. Normalised Merit Indices of Non-metallic Armours (calculated from the ratio: Depth of Wound/Areal Density). ... A soldier hit by an arrow while wearing armour of unmodified vegetable tanned leather, wax filled leather or, especially, boiled leather could expect to receive a wound at least six times deeper than if he were clad in boiled rawhide of similar mass. The addition to boiled rawhide of a surface of crushed rock in a hide glue matrix would reduce the wound depth by a further factor of about 3 i.e. by a total factor of 6/0.3 = say 20. ... Hide-based Material Merit Index Hard faced boiled rawhide 0.3 Boiled rawhide (datum) 1.0 Rawhide 2.2 Leather >6 Waxed leather <6 Boiled leather <6 Table 4."
+  status: unverified
+
+evans-1933-leather-composition:
+  source: evans-1933-leather-atmospheric-moisture
+  locator: "pp. 148, 160, Table 1 ([extracted.txt#L98-L793](../sources/verisimilitude/evans-1933-leather-atmospheric-moisture/extracted.txt#L98-L793))"
+  quote: "Hide substance 42.60 68.30 ... CT2O3 5.87 ... Degree of tannage ... 84.30 ... The ability of a leather to adsorb water seems to depend principally on the amount of hide substance in the leather. ... In figure 10 the percent moisture at 10, 20, 30, 40, 50, and 60 percent relative ... of six leathers is plotted against the percent hide substance of the leathers. The result is a series of nearly straight lines passing through the origin. ... Above 60 percent relative humidity the effect of salts becomes too great to be disregarded, particularly in the case of the alum-tanned leather."
+  status: unverified
+
+evans-1933-veg-tan-table-3:
+  source: evans-1933-leather-atmospheric-moisture
+  locator: "pp. 149, 154, Table 3 ([extracted.txt#L195-L516](../sources/verisimilitude/evans-1933-leather-atmospheric-moisture/extracted.txt#L195-L516))"
+  quote: "conditioned in a like manner at humidities of 0, 9, 20, 32.9, 52>, 75.7, 83.8, and 97.1 percent. ... Physical tests on vegetable-tanned calf leather ... 74.7 4,630 16 30 0.00 9 80.3 4,960 17 32 1.39 20 88.3 5,030 18 38 2.03 32.9 92.7 5,210 19 33 2.30 43.5 93.6 5,215 19 34 2.81 52 94.7 5,220 19 34 2.85 75.7 95.6 5,280 21 36 4.60 83.8 99.1 5,290 20 37 6.01 ... 4, 540 21 36 9.63 Leather badly molded. ... The vegetable calf leather at 97 percent relative humidity molded badly. This resulted in a loss in breaking strength which, in com- bination with the greatly increased cross-sectional area, was sufficient to give the leather a tensile strength less than that observed at ... percent relative humidity."
+  status: unverified
+
+evans-1933-ocr-table-3-artifact:
+  source: evans-1933-leather-atmospheric-moisture
+  locator: "p. 154, Table 3 ([extracted.txt#L462-L466](../sources/verisimilitude/evans-1933-leather-atmospheric-moisture/extracted.txt#L462-L466))"
+  quote: "197.1 189.0 i 4, 540 21 36 9.63 Leather badly molded."
+  status: unverified
+
+evans-1933-chrome-table-4:
+  source: evans-1933-leather-atmospheric-moisture
+  locator: "p. 154, Table 4 ([extracted.txt#L468-L505](../sources/verisimilitude/evans-1933-leather-atmospheric-moisture/extracted.txt#L468-L505))"
+  quote: "Table 4. Physical tests on chrome-tanned calf leather A. NORMAL LEATHER ... 52 3,170 19 34 0.00 32.9 77 4,550 25 46 1.55 52 83 4,840 23 46 1.87 75.7 89 5,080 24 48 4.23 97.1 104 5,420 25 50 14.05 B. DEGREASED LEATHER 53 3,250 16 26 0.00 32.9 73 4,070 22 41 3.95 52 79 4,340 23 43 4.74 97.1 108 5,270 25 54 15.87 Due to an error in conditioning which was not noticed until the samples had been broken, the strength and stretch determinations for the degreased chrome calf leather at 75 percent relative humidity were lost."
+  status: unverified
+
+evans-1933-mechanisms-hysteresis-heat:
+  source: evans-1933-leather-atmospheric-moisture
+  locator: "pp. 151–152, 155–162 ([extracted.txt#L312-L870](../sources/verisimilitude/evans-1933-leather-atmospheric-moisture/extracted.txt#L312-L870))"
+  quote: "calfskin molded too badly at the high humid- ... to allow these measure- ments. ... although practically no change in area was observable after 5 days. ... at 100° C. showed a loss in weight of from 0.3 to 0.8 percent. ... Chrome-tanned calf leather was conditioned over saturated salt solutions until equilibrium was attained. This leather was then dried at 100° C. for 24 hours ... The leather never regained its original weight, the application of heat inhibiting the readsorption of water under the same conditions. ... Practically no change in weight was observable from 150 to 200 hours. ... The change in cross-sectional area is quite different from the change in surface area, due to the greater change in thickness with relative humidity as compared with change in length. Since the fibers are oriented more or less parallel to the grain, the probable explanation for this is the greater swelling of the fibers in a direction perpendicular to their length. ... As the moisture content increases, a more equable distribution of the load between the fibers is obtained due to the greater stretch of the leather. This effect becomes greater the greater the moisture content, giving the first sharp rise in the strength-moisture curve, but approaches a limit when the leather has adsorbed from 10 to 15 percent moisture ... As the moisture increases in the leather the fibers swell, bringing one fiber more in contact with another. This would tend to increase the friction between them and at the same time increase the strength of the leather. ... in the case of other animal fibers, it has been shown that an increase in moisture content will cause a decrease in the strength of the fiber."
+  status: unverified
+
+jones-2022-linen-mail-comparison:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Load Estimation & Experimental Materials and Methods ([extracted.md#L61-L121](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L61-L121))"
+  quote: "Previous experiments showed that woven linen, or woven linen in combination with cotton wadding, gave better protection than leather, woven cotton, or woollen felt (Jones 2020, p.167). On a weight-for-weight basis, woven linen in combination with cotton wadding gave the best protection, but on the basis of thickness of padding woven linen alone was superior. ... Tests were also conducted with 24 layers of linen under the mail, to determine whether it would be possible to achieve complete protection, i.e. no penetration >9 mm. ... The woven linen used in these tests was medium-weight unbleached upholstery linen, of plain weave and 11 threads per cm in both warp and weft. It was described by the wholesaler as “12 oz. per square yard” material. The measured weight was 0.44 kg/m² (13 oz. per square yard). ... The reproduction mail is in mild steel, whereas medieval mail was in iron with slag inclusions. The presence of 1% or 2% slag would have reduced the fracture toughness by anything up to a quarter (Williams 2003). ... Crinet, 14th C (RA 2021, 1) | 6 | 2 | 0.5-1 | 6 | 2 | 0.5-1 | 6 (estimated) | | Reproduction (Author’s measurements) | 8.1 | 1.8 | 0.8 | 8.0 | 2.1 | 0.9 | 7.95 | ... The combination of mail and 24 layers of linen would result in 56 kg of horse-armour, bringing the total load on the horse to 178 kg, exceeding the limit by 28 kg. In addition to the weight, the 19 mm thickness of linen would add greatly to the thermal load on the horse"
+  status: unverified
+
+jones-2022-bow-bodkin-context:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Archaeological Background & Experimental Methods ([extracted.md#L21-L84](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L21-L84))"
+  quote: "In one series of tests, with a bow of 65 lb (289 N) draw weight, a15 mm thickness of compressed woven linen under the mail was needed to prevent penetration exceeding 10 mm (Jones 2020, p. 169). ... A replica of the Waterford (Ireland) bow had a draw-weight of 60 lb (267 N) ... the available evidence suggests that military bows of the thirteenth century were perhaps in the range of 60 to 100 lb (270 to 445 N) draw-weight. In contrast, arrows recovered from the *Mary Rose* (sunk 1545) are typically of 12 to 13 mm diameter at the tip end ... the median draw-weight was in excess of 100 lb and with some bows of 160 lb (712 N) or more ... The overall length was 94 mm, with a blade 9.5 mm wide and 7.6 mm thick at the widest point, an external socket diameter of 9.8 mm and a weight of 18.6 g. ... mounted on a shaft of ash (*Fraxinius sp.*), 9.5 mm in diameter and 71 cm in length ... Wax was applied by dipping the point in hot water, wiping the warmed arrowhead on a block of beeswax and then dipping in cold water to cool it. ... The draw-weight of 72 lb corresponds with the low end of the distribution of estimated draw-weights of the sixteenth-century *Mary Rose* bows, but is somewhat more than that of the replica of the thirteenth-century Waterford bow."
+  status: unverified
+
+jones-2022-table-3-penetration:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Results, Table 3 ([extracted.md#L90-L109](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L90-L109))"
+  quote: "When the bodkin arrow centred a solid ring it was not usually broken, although one instance of breakage did occur during this series of tests. Solid rings were often severely distorted by the impact ... When the arrow centred a riveted ring the usual result was failure of the rivet, with consequent opening out of the ring. The wire of the riveted rings was more slender than the solid rings, and some instances occurred where the rivet remained intact but the ring was broken. ... With five layers of linen, wax increased the mean penetration of the ten shots from 35.8 mm to 44.8 mm. With eight layers of linen wax increased the mean penetration of the ten shots from 24.8 to 45.0 mm. ... With five layers of linen, wax increased the mean penetration from 39.8 to 62.5 mm, and with eight layers from 25.5 to 53.3 mm. The final column gives the results of the two-tailed t-test, applied to the pairs of data sets for penetration by shots that centred riveted rings. This shows that the effect of wax is significant at the 95 % confidence level. ... With 24 layers of linen under the mail, the waxed arrowhead pierced the final layer on eight out of ten shots, with two shots reaching 12 mm. This combination thus narrowly failed the criterion of no penetration exceeding 9 mm penetration on two out of ten shots. ... 3 | No | 10 | 10 | 9 | 5 | 4 | 2 | 0 | 45.2 | 62.2 | 4 | N.A. | | | 5 | No | 10 | 10 | 6 | 3 | 1 | 0 | 0 | 35.8 | 39.8 | 8 | 0.0427 | | | 5 | Yes | 10 | 10 | 9 | 5 | 3 | 3 | 2 | 44.8 | 62.5 | 4 | || | 8 | No | 10 | 10 | 1 | 0 | 0 | 0 | 0 | 24.8 | 25.5 | 4 | 0.0052 | | | 8 | Yes | 10 | 10 | 9 | 5 | 4 | 3 | 0 | 45.0 | 53.3 | 6 | || | 24 | Yes | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 5.6 | 5.75 | 4 | N.A"
+  status: unverified
+
+jones-2022-broadhead-negation:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Discussion & Conclusions ([extracted.md#L123-L131](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L123-L131))"
+  quote: "A realistic limit for all-day cavalry operations might be no more than three to eight layers of linen under the mail. With that thickness of padding one would expect almost all shots to exceed 20 mm penetration, at least half of the shots to exceed 40 mm, and some to exceed 60 mm. ... Although incomplete, the protection given by mail and three or more layers of linen would be sufficient to negate the use of broad-bladed sharp-edged arrowheads that would otherwise inflict very severe wounds on unarmoured men and horses. Mail armour might therefore make the difference between a wounded horse and a dead one. ... A thin wax coating on arrowheads significantly enhances penetration through mail and underlying linen, typically increasing the mean depth by more than 20 mm."
+  status: unverified
