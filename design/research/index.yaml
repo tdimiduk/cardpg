@@ -502,7 +502,8 @@ design_process_and_research:
   - path: research/extractions/mail-weave-mechanics.md
     purpose: Vault-bound empirical extraction of quasi-static (0.05 mm/s) uniaxial tensile
       strength and 2-ring FEA across butted, riveted, and forge-welded mild-steel mail
-      weaves, ring diameters, wire gauges, and split geometry.
+      weaves, extended with dynamic 37 J bodkin arrow impact tests on alternating solid
+      and wedge-riveted 4-in-1 mail over 3-24 woven linen layers.
     tags:
     - doc-type:empirical-extraction
     - audience:designer-facing
@@ -535,6 +536,45 @@ design_process_and_research:
     - core-concept:harm
     - core-concept:injury
     - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/extractions/textile-and-leather-armor-resistance.md
+    purpose: Vault-bound empirical extraction of rawhide, boiled rawhide (cuir bouilli),
+      hard-faced rawhide, vegetable-tanned/waxed leather, and hide-glue/layered linen
+      and silk armor resistance against 37-40 J arrows, vapor-phase atmospheric moisture
+      (0-97.1% RH) calfskin mechanics, and explicit domain limits.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - pillar:crafting
+    - core-concept:armor
+    - core-concept:equipment
+    - core-concept:verisimilitude
+  - path: research/extractions/lamellar-and-brigandine-mechanics.md
+    purpose: Vault-bound empirical extraction of late 14th-early 15th-century Vilnius lamellar
+      plate geometry, 50% overlap, lacing, and leather reinforcement alongside 13th-15th-century
+      Italian coat-of-plates and brigandine plate dimensions, 3-layer textile shells,
+      rivet clustering, and dynamic-impact gaps.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - pillar:crafting
+    - core-concept:armor
+    - core-concept:equipment
+    - core-concept:verisimilitude
+  - path: research/extractions/shield-ballistics-and-structural-defeat.md
+    purpose: Vault-bound empirical extraction of 72 lb longbow (49 m/s) arrow ballistics
+      and structural cleavage on bare versus 2.5-mm leather-faced 9 mm limewood round
+      shields, joint-specific isometric endurance decay (shoulder most fatigable),
+      and upper-extremity load carriage cost.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:armor
+    - core-concept:equipment
+    - core-concept:fatigue
     - core-concept:verisimilitude
   factual_bedrock:
   - path: research/verisimilitude-sources.yaml
