@@ -526,9 +526,10 @@ design_process_and_research:
     - core-concept:tempo
     - core-concept:verisimilitude
   - path: research/extractions/behind-armor-blunt-trauma.md
-    purpose: Vault-bound empirical extraction of the 7-ply Kevlar-29 / .38 Special / .22 LR
-      goat-thorax protocol, Roma Plastilina 1 clay 44-mm (6% lethality) BFS standard, and
-      explicit negative-control exclusions for rigid plate and non-handgun regimes.
+    purpose: Vault-bound extraction of soft-Kevlar 44-mm clay BFS negative-control
+      limits, SurHUByx/PMHS rib and lung BABT, and padded/rigid helmet impact attenuation.
+      Covers 4-7 m/s chest deflection, rigid applique coupling reversal, Type I drop
+      endurance, concussive g/rad/s2 limits, and 80 J plate transfer.
     tags:
     - doc-type:empirical-extraction
     - audience:designer-facing
@@ -577,6 +578,36 @@ design_process_and_research:
     - core-concept:armor
     - core-concept:equipment
     - core-concept:fatigue
+    - core-concept:verisimilitude
+  - path: research/extractions/projectile-and-melee-impact-ballistics.md
+    purpose: Vault-bound extraction of spear throwing/thrusting, 1H stab forces, armored
+      hand/kick kinematics, crossbows, torsion artillery, and warbow terminal ballistics.
+      Covers 71-444 J spear impacts, 12-1,120 N stab/thrust forces, 4.0-7.0 m/s Buhurt
+      strikes, 50-77 m/s bolts, 1,200 lb draw specs, 37-99 J arrows, and pollaxe/mace gaps.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:equipment
+    - core-concept:armor
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:verisimilitude
+  - path: research/extractions/helmet-sensory-and-thermal-ergonomics.md
+    purpose: Vault-bound extraction of helmet visual restriction, respirator/chest breathing
+      limits, ear-covered localization loss, and encapsulated armor heat strain. Covers
+      52.5-65.5 deg/lower VAT loss, 2.5% CO2 dead-space, -150 mL FVC, >20 dB HL & 42.6
+      deg azimuth error, 148 dB steel impacts, and 10-60 min EOD9 heat tolerance.
+    tags:
+    - doc-type:empirical-extraction
+    - audience:designer-facing
+    - pillar:combat
+    - pillar:exploration
+    - core-concept:armor
+    - core-concept:equipment
+    - core-concept:perception
+    - core-concept:fatigue
+    - core-concept:hardship
     - core-concept:verisimilitude
   factual_bedrock:
   - path: research/verisimilitude-sources.yaml

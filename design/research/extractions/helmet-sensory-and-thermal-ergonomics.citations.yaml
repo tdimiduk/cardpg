@@ -1,0 +1,239 @@
+ballmann-2021-sample-protocol:
+  source: ballmann-2021-facemask-visor-peripheral-vision
+  locator: "Section 2.1 & 2.4 ([extracted.md#L19-L31](../sources/verisimilitude/ballmann-2021-facemask-visor-peripheral-vision/extracted.md#L19-L31))"
+  quote: "fourteen Division I NCAA male athletes (age = 21.0 yrs ± 1.6, height = 182.1 cm ± 7.1, body mass = 101.1 kg ± 21.4, playing experience = 12.5 yrs ± 2.6) were recruited and volunteered to participate. ... To ensure normal or corrected-to-normal visual acuity, all participants completed a vision screening test using a Snellen eye chart while standing six meters away ... be free from concussions for six months prior ... For each condition in experiment 1 and 2, participants completed a 60 s peripheral visuomotor test on a Dynavision D2 visuomotor board"
+  status: unverified
+
+ballmann-2021-ring-angles:
+  source: ballmann-2021-facemask-visor-peripheral-vision
+  locator: "Section 2.4 ([extracted.md#L31](../sources/verisimilitude/ballmann-2021-facemask-visor-peripheral-vision/extracted.md#L31))"
+  quote: "This resulted in approximate visual angle measurements of: ring 3: 38.2 degrees ± 4.7, ring 4: 52.5 degrees ± 5.3, and ring 5: 65.5 degrees ± 4.6. These were interpreted as inner mid-peripheral (ring 3), outer mid-peripheral (ring 4), and far peripheral (ring 5) regions of peripheral vision [23]."
+  status: unverified
+
+ballmann-2021-exp1-overall:
+  source: ballmann-2021-facemask-visor-peripheral-vision
+  locator: "Section 3.1 ([extracted.md#L41](../sources/verisimilitude/ballmann-2021-facemask-visor-peripheral-vision/extracted.md#L41))"
+  quote: "For the hit score (hits) (Figure 3a), there was a main effect for condition (*p* < 0.001; η2 = 0.341). The average number of hits were higher for BL compared to HL (*p* = 0.004), HM (*p* = 0.001), HH (*p* < 0.001), and HXH (*p* < 0.001). Furthermore, the average number of hits for HL (*p* < 0.001), HM (*p* < 0.001), and HH (*p* = 0.019) was significantly higher than HXH. For the PRT (ms) (Figure 3b), there was also a main effect for condition (*p* < 0.001; η2 = 0.394). The PRT was faster during the BL condition compared to HL (*p* = 0.010), HM (*p* = 0.002), HH (*p* < 0.001), and HXH (*p* < 0.001). Additionally, the PRTs for HL (*p* < 0.001), HM (*p* < 0.001), and HH (*p* = 0.003) were significantly faster than HXH."
+  status: unverified
+
+ballmann-2021-exp1-rings-quadrants:
+  source: ballmann-2021-facemask-visor-peripheral-vision
+  locator: "Section 3.1 ([extracted.md#L43](../sources/verisimilitude/ballmann-2021-facemask-visor-peripheral-vision/extracted.md#L43))"
+  quote: "No significant differences existed between conditions in ring 3. In ring 4, PRT was significantly slower during the HXH condition versus BL (*p* = 0.010) and HL (*p* = 0.049). The ring 5 PRT was significantly slower during HH (*p* = 0.007) and HXH (*p* < 0.001) conditions versus BL. Furthermore, the ring 5 PRT was also slower in the HXH condition versus HL (*p* < 0.001), HM (*p* < 0.001), and HH (*p* = 0.015). ... For the upper quadrants, PRT was significantly slower in the HH (*p* = 0.003) and HXH (*p* < 0.001) conditions versus BL. ... In the lower quadrants, the PRT was slower during HM (*p* = 0.023), HH (*p* < 0.001), and HXH (*p* < 0.001) compared to BL."
+  status: unverified
+
+ballmann-2021-exp2-visors:
+  source: ballmann-2021-facemask-visor-peripheral-vision
+  locator: "Section 2.3, 3.2 & 4 ([extracted.md#L27-L59](../sources/verisimilitude/ballmann-2021-facemask-visor-peripheral-vision/extracted.md#L27-L59))"
+  quote: "For the smoke-tinted visor, visual light transmittance (VLT) was approximately 48% while the VLT for the mirror-tinted visor was approximately 28% as according to the manufacture. The clear visor allowed for near 90%+ VLT. ... The BL hit score was significantly higher than the HO (*p* < 0.001), HCV (*p* < 0.001), HSV (*p* < 0.001), and HMV (*p* < 0.001) conditions. Both the HSV (*p* = 0.011) and HMV (*p* < 0.001) conditions resulted in lower hit scores than HO. Lower hit scores during HMV compared to HCV (*p* = 0.013) were also observed. ... PRT was faster during the BL condition compared to HO (*p* = 0.020), HCV (*p* = 0.013), HSV (*p* < 0.001), and HMV (*p* < 0.001). Moreover, the PRT for the HSV (*p* = 0.014) and HMV (*p* < 0.001) conditions were slower than HO. ... Present data bolster those findings in that the addition of a clear visor did not worsen reaction times or target detection beyond that of wearing a helmet only in all peripheral areas and quadrants."
+  status: unverified
+
+ballmann-2021-exp2-rings-quadrants:
+  source: ballmann-2021-facemask-visor-peripheral-vision
+  locator: "Section 3.2 ([extracted.md#L49](../sources/verisimilitude/ballmann-2021-facemask-visor-peripheral-vision/extracted.md#L49))"
+  quote: "In ring 3, the PRT was lower during the HMV condition versus BL (*p* = 0.004). The HMV PRT was also slower compared to BL (*p* = 0.003) in ring 4. For ring 5, the PRT was slower during the HSV (*p* < 0.001) and HMV (*p* < 0.001) conditions when compared to BL. HMV resulted in slower ring 5 reaction times compared to HO (*p* < 0.001), HCV (*p* < 0.001), and HSV (*p* = 0.044). ... Lower quadrant PRT was also slower during the HMV condition compared to the HO (*p* < 0.001), HCV (*p* = 0.001), and HSV (*p* = 0.003) conditions."
+  status: unverified
+
+ballmann-2021-limitations:
+  source: ballmann-2021-facemask-visor-peripheral-vision
+  locator: "Section 4 ([extracted.md#L61](../sources/verisimilitude/ballmann-2021-facemask-visor-peripheral-vision/extracted.md#L61))"
+  quote: "most competitions will occur outdoors in the presence of UV/sunlight and other environmental factors, while the current data set was in a lumen and temperature consistent indoor space. ... Furthermore, a major drawback with visor usage during gameplay is fogging, scratches, and debris accumulating during overtime, which could not be recapitulated currently."
+  status: unverified
+
+critelli-2021-sample-protocol:
+  source: critelli-2021-facemask-lower-visual-field
+  locator: "Methods & Results ([extracted.md#L19-L81](../sources/verisimilitude/critelli-2021-facemask-lower-visual-field/extracted.md#L19-L81))"
+  quote: "Thirty-three youth hockey players (5 girls, 28 boys) average age 12.03 (SD 1.6) were recruited ... Distance between each LED was 12 mm. ... | Cloth | 26 | ... | Surgical | 6 | ... | Gator | 1 | ... Participants were instructed to keep the helmet mounted laser pointer “as close to the center of a bulls-eye target as possible” ... An interleaved 2AFC adaptive staircase design was used ... white light LEDs turned on for a 200 ms duration. ... Four participants did not demonstrate staircase convergence (indicating incorrect task performance) and one participant had missing data due to technical problems and were not included in the statistical analyses."
+  status: unverified
+
+critelli-2021-vat-loss:
+  source: critelli-2021-facemask-lower-visual-field
+  locator: "Results ([extracted.md#L83](../sources/verisimilitude/critelli-2021-facemask-lower-visual-field/extracted.md#L83))"
+  quote: "The average unmasked visual angle threshold [11.4 degrees (SD 5.9 degrees)] was significantly smaller (closer to the skates) than the masked visual angle threshold [20.3 degrees (SD 8.0 degrees)], [*t*(1, 26) = −6.2515, *p* < 0.0000012, Cohen's *d* = −1.2], as shown in Figure 2. The average hockey stance visual angle was 29.73 degrees (SD 3.79 degrees). Four of the players had visual thresholds that exceeded their hockey stance visual angle."
+  status: unverified
+
+critelli-2021-head-tilt-caveats:
+  source: critelli-2021-facemask-lower-visual-field
+  locator: "Introduction, Methods, Results, Discussion & Limitations ([extracted.md#L11-L105](../sources/verisimilitude/critelli-2021-facemask-lower-visual-field/extracted.md#L11-L105))"
+  quote: "Tilting the head downward reduces the “look ahead” window, effectively shortening the reaction time for contact avoidance ... We created four normally distributed simulation models bootstrapped on the collected empirical data (mean and standard deviation). We ran 10,000 replications for each simulation. ... Six of the nine individuals reported that they had to look down to play the puck when wearing a mask compared to when unmasked. ... The results of the Solver models indicated approximately 20% reduction in the probability that a player would be able to see a puck on their stick blade using peripheral vision if wearing a facemask and standing closer to upright ... While masked we expect the players to be able to see the puck using peripheral vision roughly 96% while in their hockey stance. The probability of seeing the puck when more upright is reduced to about 80%. ... The LEDs represent a stationary target, and thus a player's ability to intercept a moving puck cannot be determined. ... Older youth hockey players or adults may have different results."
+  status: unverified
+
+roberge-2010-protocol:
+  source: roberge-2010-elastomeric-respirator-physiology
+  locator: "Materials and methods ([extracted.md#L23-L30](../sources/verisimilitude/roberge-2010-elastomeric-respirator-physiology/extracted.md#L23-L30))"
+  quote: "Ten HCWs (7 women, 3 men), none of whom had previously used an EAPR, were recruited. Demographic variable means included the following: age, 25.1 years; body weight, 76.0 kg; height, 169.1 cm; and body mass index, 26.4. ... A single model EAPR (North 5500; North Safety, Providence, RI) that incorporates 2 P-100 filters was selected ... All subjects attained fit factors ≥100 (ie, ratio of ambient particles to within-face piece particles), indicating ≤1% leakage ... Subjects were exercised for 1 hour ... (1) 1.7 mph (2.74 km/h) treadmill speed (0% grade) ... and (2) 2.5 mph (4.03 km/h) treadmill speed (0% grade) ... Data were compared to 15-minute control values (no EAPR use) for the same subjects"
+  status: unverified
+
+roberge-2010-deadspace-gases:
+  source: roberge-2010-elastomeric-respirator-physiology
+  locator: "Table 2 & Discussion ([extracted.md#L107-L167](../sources/verisimilitude/roberge-2010-elastomeric-respirator-physiology/extracted.md#L107-L167))"
+  quote: "98.5 (±0.63) ... 98.4 (±0.75) ... Furthermore, at the 2 work rates, the mean mixed inhalation/exhalation respirator dead space oxygen concentrations (17.85%, 17.81%, respectively) and respirator dead space carbon dioxide concentrations (2.50%, 2.47%, respectively) did not meet Occupational Health and Safety Administration ambient workplace standards (ie, <19.5% is considered oxygen deficient; maximum 0.5% carbon dioxide as an 8-hour time weighted average),22 although these standards apply to the workplace, not to respirators. Oxygen saturation was not adversely affected."
+  status: unverified
+
+roberge-2010-ventilation-pattern:
+  source: roberge-2010-elastomeric-respirator-physiology
+  locator: "Table 2 & Discussion ([extracted.md#L104-L165](../sources/verisimilitude/roberge-2010-elastomeric-respirator-physiology/extracted.md#L104-L165))"
+  quote: "22.7 (±4.0)∗27.7 (±7.1) | 904 (±231)†793 (±215) | 20.1 (±4.8) 20.9 (±3.7) ... 23.5 (±4.9)∗27.7 (±8.6) | 947 (±228) 864 (±205) | 21.9 (±6.2) 23.0 (±6.4) ... The study data indicate that the use of an EAPR by healthy HCWs, over 1 hour at work rates associated with the health care environment, was associated with statistically significant decreases in the breathing rate at 1.7 mph (*P* = .02) and 2.5 mph (*P* = .03) that was compensated by a significant increase in the tidal volume at 1.7 mph (*P* = .009) and nonsignificant increase at 2.5 mph (*P* = .14) compared with controls (Table 3). This is not unexpected because all respirators alter breathing patterns, and the increased ventilation associated with the (generally) greater dead space of the EAPR compared with FFRs (eg, N95 FFR, and others) usually employed by HCWs, favors an increase in tidal volume over breathing rate because it is more efficient from an energy standpoint.19"
+  status: unverified
+
+roberge-2010-tcpco2-caveats:
+  source: roberge-2010-elastomeric-respirator-physiology
+  locator: "Discussion ([extracted.md#L167-L173](../sources/verisimilitude/roberge-2010-elastomeric-respirator-physiology/extracted.md#L167-L173))"
+  quote: "Of concern is the finding that mean transcutaneous carbon dioxide levels, averaged over the course of the last 15 minutes of the EAPR use, were elevated (ie, >45 mm Hg) in 4 of 10 subjects at the 1.7-mph work rate (range, 46-56 mm Hg) and 5 of 10 subjects at the 2.5-mph work rate (range, 45.4-62.8 mm Hg), despite the EAPR being equipped with an exhalation valve that presumably allows for a smaller proportion of the exhaled breath (and associated carbon dioxide) to be retained in the respirator dead space (all subjects were asymptomatic of hypercapnia).21 ... we did not perform airway pressure measurements and cannot comment on any physiological effect of the moisture retention. ... Limitations of the current study include the relatively small sample size (n = 10). ... Similarly, transcutaneous carbon dioxide levels are not as precise as arterial measurements"
+  status: unverified
+
+coast-2005-sample-protocol:
+  source: coast-2005-shoulder-pads-pulmonary-function
+  locator: "Key Points & Methods ([extracted.md#L7-L28](../sources/verisimilitude/coast-2005-shoulder-pads-pulmonary-function/extracted.md#L7-L28))"
+  quote: "The shoulder pads used in American football extend to the xyphoid process and may provide a restriction to breathing. ... Twenty-four males participated in this study. The subjects were 20.8 ± 1.6 (mean ± SD) years old with a mean weight of 103.4 ± 19.6 kg (228.2 ± 43.3 lbs) and a mean height of 1.85 ± 0.07 m (72.7 ± 2.8 in). ... In the control (CTRL) condition, the subjects wore no pads. ... In the “pads loose” (PL) condition, the shoulder pads were placed on the shoulders, but not secured by the straps. ... The “pads tight” (PT) condition was performed with the shoulder pads secured by straps. ... secure them to the tightness they would in a game situation."
+  status: unverified
+
+coast-2005-spirometry:
+  source: coast-2005-shoulder-pads-pulmonary-function
+  locator: "Key Points & Results ([extracted.md#L9-L38](../sources/verisimilitude/coast-2005-shoulder-pads-pulmonary-function/extracted.md#L9-L38))"
+  quote: "The results showed that there was a decrease in FVC of approximately 150 ml and a similar decrease in FEV ... The ANOVA revealed a significant difference in FVC across conditions (p < 0.0001). The post hoc test showed that there was a significant difference between the CTRL and PT conditions as well as between the PL and PT conditions, but no difference between CTRL and PL (Figure 1). There was also a difference across conditions for FEV1.0 (p < 0.001). As with FVC, the post hoc test revealed significant differences between the PT and the CTRL and PL conditions, but no difference between the CTRL and PL conditions (Figure 1). Neither the FEV1.0/FVC ratio nor the PEFR were significantly different across the test conditions (p = 1 and p = 0.569, respectively)."
+  status: unverified
+
+coast-2005-energetics-context:
+  source: coast-2005-shoulder-pads-pulmonary-function
+  locator: "Discussion ([extracted.md#L44-L48](../sources/verisimilitude/coast-2005-shoulder-pads-pulmonary-function/extracted.md#L44-L48))"
+  quote: "we were able to show that a restrictive load that decreased FVC by approximately 100 ml, similar to that seen in this study, increased the oxygen uptake by approximately 100 ml·min-1 at a ventilation level of 90 L·min-1, or approximately 20% (Gonzalez, et al., 1999). ... Results from our laboratory (Coast and Cline, 2004) show that restriction causing as little as a 150 ml decrease in FVC resulted in a decrease in maximal oxygen uptake (VO2max) of approximately 5% in a population of healthy but relatively inactive subjects (VO2max range 40.6 - 44.8 ml·kg-1·min-1)."
+  status: unverified
+
+askew-2012-harness-protocol:
+  source: askew-2012-armour-locomotor-performance
+  locator: "Section 2(a) & 3 ([extracted.md#L17-L37](../sources/verisimilitude/askew-2012-armour-locomotor-performance/extracted.md#L17-L37))"
+  quote: "Four male subjects (mean ± s.d., height 175 ± 4 cm, mass 79 ± 10 kg, age 36 ± 4 years), experienced in wearing replica armour, were informed about the research ... Each subject had a suit of custom-made replica armour typical of the mid- to late-fifteenth century. These replica armours were of the following types: English 1470–1480; Milanese mid- to late-fifteenth century; Germanic gothic style late-fifteenth century. The mass of the armour (including arming doublet—a padded garment to which parts of the armour are attached with protective mail gussets) averaged 35 ± 5 kg, representing 44 ± 3% of the individual's body mass. ... (walk 0.5–2.0 m s−1; run 1.7–2. 0 m s−1). ... The net mass-specific metabolic cost of locomotion (calculated from gross metabolic rate minus resting metabolic rate divided by speed and expressed relative to unloaded body mass; *C*met; J kg−1 m−1) in armour was 2.1–2.3 times higher than unloaded walking, and 1.9 times higher than unloaded running (*p* = 0.009; figure 2)."
+  status: unverified
+
+askew-2012-respiratory-limitation:
+  source: askew-2012-armour-locomotor-performance
+  locator: "Section 3 ([extracted.md#L41-L43](../sources/verisimilitude/askew-2012-armour-locomotor-performance/extracted.md#L41-L43))"
+  quote: "However, the increase in *C*met is also higher than would be predicted from experiments in which loads have been added to the feet, shanks, thighs and torso (1.9-fold; electronic supplementary material, discussion) [3,8]: wearing armour appears to incur additional energetic costs. One possibility is that breathing while wearing armour is impaired and, if this is the case, it could limit performance. The high energy demand of locomotion in armour caused ventilation and respiratory frequency to increase dramatically (figure 4), becoming significantly higher than in unloaded conditions at fast walking speeds (*p* < 0.05). In contrast, tidal volume was not significantly different between armoured and unloaded conditions at any speed (*p* > 0.3). ... participants wearing armour sustained these large ventilations at high respiratory frequencies, and small tidal volumes. The breathing pattern observed during locomotion in armour suggests a limitation in inspiratory capacity (i.e. inspiratory reserve volume), and is in agreement with observations reported in subjects with externally applied thoracic restriction [12–15]."
+  status: unverified
+
+seebacher-2022-sample-protocol:
+  source: seebacher-2022-helmet-auditory-localization
+  locator: "Sections 2.1–2.5 ([extracted.md#L47-L71](../sources/verisimilitude/seebacher-2022-helmet-auditory-localization/extracted.md#L47-L71))"
+  quote: "Sound source localization was tested with a circular arrangement of 12 loudspeakers mounted in the horizontal plane at the height of the test person’s head. The loudspeakers were equally spaced (in 30° steps) and had a distance of ~1 m to the test person ... The participants initially recruited for the study were 20 young adults (10 females, 10 males) with normal hearing. ... Of the 20 participants, only 13 could be included in the statistical analysis. Seven were excluded because of unreliable sound location judgements. ... Hence, the final sample consisted of 13 persons (5 males, 8 females) with an average age of 22.5 ± 1.9 years. ... The ski helmet used in this study was of the type Scott Coulter, Model 2016. ... A headrest prevented head movements ... The stimuli were presented at three different sound levels: at 60, 65, and 70 dB SPL. ... Each stimulus was presented 3 times per loudspeaker, yielding a total of 12 stimuli × 3 levels × 3 conditions = 108 presentations."
+  status: unverified
+
+seebacher-2022-pinna-mechanism:
+  source: seebacher-2022-helmet-auditory-localization
+  locator: "Sections 1, 2.3 & 4 ([extracted.md#L13-L113](../sources/verisimilitude/seebacher-2022-helmet-auditory-localization/extracted.md#L13-L113))"
+  quote: "In particular, the perception of a sound’s elevation and the discrimination of front/rear position of a sound rely on pinna cues [14] (Hofman et al., 1998). ... Blauert et al., have shown that stimuli composed of frequencies between about 2.5 and 6 kHz are rated more likely to come from frontal directions even if their true position is elsewhere [11] (Blauert et al., 1997). The weakened perception of these frequencies when wearing a ski helmet, may explain why a large portion of sound localization errors in the ski helmet condition is associated with front-back confusions [15] (Seebacher et al., 2015). ... The small entrances of the horns are selective to frequencies such that only frequencies above 2 kHz (front opening), 2.8 kHz (rear opening), and 7.5 kHz (sideward opening) are amplified. ... In real-life skiing, conditions are very different: nor is the subject sitting quietly, nor are sounds so simplified."
+  status: unverified
+
+seebacher-2022-thresholds-localization:
+  source: seebacher-2022-helmet-auditory-localization
+  locator: "Sections 3.1–3.3 & 4 ([extracted.md#L85-L105](../sources/verisimilitude/seebacher-2022-helmet-auditory-localization/extracted.md#L85-L105))"
+  quote: "The conventional ski helmet induced a slight hearing loss in the high-frequency region, with hearing levels worse than 20 dB HL at frequencies 4, 6, and 8 kHz. ... Repeated Measures ANOVA of hearing thresholds revealed significance for the within-subject factor “test condition” (F = 200.72; *p* < 0.001). ... The effect of the test condition, indicated by partial eta squared, amounted to 0.91. ... Out of 108 stimulus presentations, the median number of front-back confusions were two in the “no helmet” condition, 10 in the “conventional helmet” condition and six in the “modified helmet” condition. ... differences between test conditions “no helmet” and “conventional helmet” (*p* = 0.006) ... The effect of the test condition on front-back confusions indicated by partial eta squared amounted to 0.328. ... The smallest median angular error was observed in the “no ski helmet” condition (24.7°), closely followed from the one in the “modified helmet” condition (25.7°). In the “conventional ski helmet” condition, the median angular error was as large 42.6°. ... while the difference between conditions “no ski helmet” and “conventional ski helmet” was significant (*p* = 0.016) ... The differences were nevertheless small (<10 dB) and were limited to frequencies between 4 and 6 kHz."
+  status: unverified
+
+laroche-2022-sample-protocol:
+  source: laroche-2022-head-hearing-protection-localization
+  locator: "Experiment 1 & 2 Methods ([extracted.md#L51-L239](../sources/verisimilitude/laroche-2022-head-hearing-protection-localization/extracted.md#L51-L239))"
+  quote: "Seventy-two participants (34 women; 38 men) with normal hearing, between the ages of 18 and 39 years old (average age = 24.7; *SD* = 4.0), took part in the first experiment. ... Participants were standing in the middle of a 1 m-radius loudspeaker sphere, with eight loudspeakers (Pyle PDWR30B) arrayed uniformly over 360º ... in a 80-dBA background noise ... The tonal alarm (Grote Model 73030) is composed of a dominant pure tone near 1250 Hz ... whereas the broadband alarm (Brigade Electronics BBS-107 Heavy Duty) has acoustic energy spread over a larger frequency spectrum, mainly from 700 to 4000 Hz ... head and upper body movements were allowed. ... A new group of 72 participants (57 women; 15 men) with normal hearing, between the ages of 18 and 39 years old (average age = 24.0; *SD* = 3.3), took part in the second experiment."
+  status: unverified
+
+laroche-2022-helmet-synthesis:
+  source: laroche-2022-head-hearing-protection-localization
+  locator: "Introduction & Discussion ([extracted.md#L33-L396](../sources/verisimilitude/laroche-2022-head-hearing-protection-localization/extracted.md#L33-L396))"
+  quote: "Abel et al. (2009) studied the effect of an advanced communications earplugs, used in combination with military helmets varying in their degree of ear coverage, on horizontal plane sound localization. Localization ranged from 94% (no helmet) to 80% (helmet completely covering the ears) without hearing protection, and from 83% (no helmet) to 78% (helmet with complete ear coverage) when using the communications earplugs. Increasing coverage of the ears particularly affected front/back localization. Such findings were explained by the gradual loss of high-frequency spectral cues with increasing ear coverage. ... The head protection used in this study (construction safety helmet) did not significantly reduce sound localization performance. Without HPDs, no significant effect of head protection was noted, but when used in combination with passive HPDs (Experiment 1) a 5%–8% drop in percent correct sound localization was noted in some listening conditions"
+  status: unverified
+
+laroche-2022-localization-collapse:
+  source: laroche-2022-head-hearing-protection-localization
+  locator: "Experiment 1 & 2 Results ([extracted.md#L184-L300](../sources/verisimilitude/laroche-2022-head-hearing-protection-localization/extracted.md#L184-L300))"
+  quote: "It should be noted that in both conditions of passive double hearing protection (HPDs and combined head and hearing protection), performance (ranging from 14% to 18%) fell close to chance level (1/8 = 12.5%) for both alarm types. ... Localization performance was generally worse with HPDs than without (except when earplugs are used with the tonal alarm), with differences ranging from 12% to 52%. ... The use of HPDs generally resulted in more frequent front/back confusions (e.g., increase of 4%–7% with earplugs and earmuffs, and 8%–14% with double hearing protection with the broadband alarm). In contrast, the percentage of left/right confusions was generally low (≤2%). It was however higher with the tonal alarm compared to the broadband alarm with earplugs (by 3%–4%) and with earmuffs (by 9%–18%), and rose to about 40% for both alarms when double protection was used. ... Uncovered > Low volume (11%) ... Uncovered > HPD passive mode (24%) ... Uncovered > Low volume (24%)"
+  status: unverified
+
+niosh-2016-impact-peaks:
+  source: niosh-2016-hammer-forge-impact-noise
+  locator: "Introduction & Results (Table 4, pp. 1–2, 13–14) ([extracted.txt#L221-L663](../sources/verisimilitude/niosh-2016-hammer-forge-impact-noise/extracted.txt#L221-L663))"
+  quote: "Forging equipment included 17 pneumatic hammers with capacities ranging from 1 to 5 tons ... The largest hammers, located in the north forge, generated 35,000 pounds of force at the strike surface. ... Maximum peaks during impacts at the hammers were 147–148 dB and averaged 138–143 dB. ... Hammer 5-1       123–148      131–141       138         0.138          0.443         0.8 ... Hammer 10-1      135–148      138–143       141         0.398          0.914         0.9 ... Impact peak rise times at the hammers were about 0.14–0.40 msec. ... Nearly all hammer strikes generated peak noise levels greater than 130 dB, and 37%–80% of noise peaks exceeded 140 dB."
+  status: unverified
+
+niosh-2016-spectrum-ringing:
+  source: niosh-2016-hammer-forge-impact-noise
+  locator: "Results (p. 15) ([extracted.txt#L701-L717](../sources/verisimilitude/niosh-2016-hammer-forge-impact-noise/extracted.txt#L701-L717))"
+  quote: "Additionally, structural ringing of the hammer can be much greater if the hammer strike is off center [Rivin 2007]. The highest noise levels at the hammers were at frequencies at or below 63 Hz, in the frequencies of 250–2,000 Hz, and at frequencies above 8,000 Hz. ... A research study evaluating and predicting ringing noise from forge hammers reported that the major energy content from deceleration of the ram occurred in noise frequencies of 500–1,000 Hz. The study also reported that noise from ringing occurs in the 2,000 Hz octave band [Lam and Hodgson 1993]. The high noise levels at frequencies above 8,000 Hz during hammer operation were likely due to noise from discharging compressed air and spraying the chemical releasing agent"
+  status: unverified
+
+niosh-2016-mannequin-audiograms:
+  source: niosh-2016-hammer-forge-impact-noise
+  locator: "Results (pp. 19–20, 24–27) ([extracted.txt#L832-L1159](../sources/verisimilitude/niosh-2016-hammer-forge-impact-noise/extracted.txt#L832-L1159))"
+  quote: "both hearing protectors provided similar overall noise attenuation of 42–44 dB when properly inserted by the NIOSH researcher into the mannequin. ... which estimated an average attenuation of 28–29 dB for these hearing protectors [Murphy et al. 2011]. ... Peak noise levels measured at hammers 5-4 and 10-2 were 144–146 dB. However, with E-A-R Classic or E-A-Rsoft inserted into the mannequin head, peak noise levels were 116–124 dB under the hearing protection. This 20 dB to 30 dB potential reduction in peak noise ... After screening, the dataset had 4,750 audiograms from 483 workers. ... Our analysis of the audiometric history for the 483 forge employees who had more than one valid audiometric test completed indicated that 395 (82%) had experienced a hearing threshold shift since their baseline audiogram, on the basis of NIOSH hearing threshold shift criteria. ... Overall, 4.6 years elapsed from a normal baseline to a NIOSH hearing threshold shift. ... The highest HTLs were in the 4 kHz and 6 kHz frequencies."
+  status: unverified
+
+stewart-2014-sample-protocol:
+  source: stewart-2014-eod-armor-thermal-tolerance
+  locator: "Methods ([extracted.md#L25-L37](../sources/verisimilitude/stewart-2014-eod-armor-thermal-tolerance/extracted.md#L25-L37))"
+  quote: "Eight healthy physically active, but not heat-acclimated, males ... [age, mean ± standard deviation (SD), 25±6 years, height 180±7 cm, body mass 79±9 kg ... V˙O2max 57±6 ml.kg.min−1]. ... walking on a treadmill, while wearing the EOD protective clothing, in an environmental chamber set to a Wet Bulb Globe Temperature (WBGT) of 21, 30 or 37°C. During each of these laboratory visits the participant completed three treadmill-walking trials of 2.5, 4 and 5.5 km⋅h−1 with a 1% grade. ... with 4.7 km⋅h−1 simulated wind speed and a radiant heat load (two radiant heaters positioned 0.8–1.8 m from the participant). ... participants wore the Med-Eng**™** EOD9 suit and helmet (Allen Vanguard, Ogdensburg, New York, USA). The suit consisted of a jacket, trousers, groin protection and a helmet (33.4 kg)."
+  status: unverified
+
+stewart-2014-tolerance-times:
+  source: stewart-2014-eod-armor-thermal-tolerance
+  locator: "Abstract & Results (Table 2) ([extracted.md#L3-L124](../sources/verisimilitude/stewart-2014-eod-armor-thermal-tolerance/extracted.md#L3-L124))"
+  quote: "Tolerance times ranged from 10–60 minutes and were significantly reduced in the higher walking speeds and environmental conditions. In a total of 15 trials (21%) participants completed 60 minutes of walking; however, this was predominantly at the slower walking speeds in the 21°C WBGT environment. ... | 21 | 2.5 | 57.7 (41.5–60) | ... | 4 | 49.6 (27–60) | ... | 5.5 | 27.6 (14.5–45.5) | ... | 30 | 2.5 | 52.6 (41.5–60) | ... | 4 | 38.4 (24–55) | ... | 5.5 | 20.3 (10–32.5) | ... | 37 | 2.5 | 41.0 (27–60) | ... | 4 | 32.3 (16–50) | ... | 5.5 | 19.1 (10–30.5) | ... Highly significant main effects were observed for environmental condition and speed (P<0.001)."
+  status: unverified
+
+stewart-2014-hr-termination:
+  source: stewart-2014-eod-armor-thermal-tolerance
+  locator: "Abstract, Results & Discussion ([extracted.md#L3-L229](../sources/verisimilitude/stewart-2014-eod-armor-thermal-tolerance/extracted.md#L3-L229))"
+  quote: "Of the remaining 57 trials, 50 were ceased, due to attainment of 90% maximal heart rate. These near maximal heart rates resulted in moderate-high levels of physiological strain in all trials, despite core temperature only reaching 39°C in one of the 72 trials. ... Almost 70% of the trials (50/72) were ceased due to the attainment of the heart rate termination criteria. ... This accounted for an eight minute or 17% decrease in tolerance time between the WBGT30 and 37°C environments (Table 2) ... Sweat rates were on average 1.11 kg.h−1 which is typical of moderate exercise performed in a hot environment [22] (Figure 1). However, values did range up to 2.7 kg.h−1 ... all of the trials in the highest metabolic work rate (5.5 km⋅h−1) were terminated due to excessive heart rate and no individual completed the 60 min of walking at this intensity"
+  status: unverified
+
+sandsund-2024-sample-protocol:
+  source: sandsund-2024-turnout-gear-heat-strain
+  locator: "Subjects & Methods ([extracted.md#L92-L157](../sources/verisimilitude/sandsund-2024-turnout-gear-heat-strain/extracted.md#L92-L157))"
+  quote: "nineteen subjects were included in the results chapter. ... | Age (yr) | 43 ± 8 | 34–59 | ... | Body mass (kg) | 84.6 ± 7.4 | 75.7–107.6 | ... | Total weight with PPE (kg) | 107.6 ± 7.2 | 98.1–129.7 | ... | Estimated HRmax ... 183 ± 5 | 173–189 ... All firefighters used the same flame-retardant woollen shirts and pants (Devold® Spirit, Norway). Nine of the firefighters were selected to also wear a middle layer ... jacket and trousers of two different brands ... In addition, a fire hood/balaclava (Viking), helmet (Rosenbauer or Magma), gloves (Granqvist) and shoes (Haix Fire Hero, Alfa or Kofra) were used. ... masks and carried a self-contained breathing apparatus (SCBA) ... (1) the firefighters moved to “the scene of fire” (stair walk ~2 min), (2) physical work at “the scene of fire” (~15 min) and (3) retreat from “the scene of fire” (stair walk ~5 min)."
+  status: unverified
+
+sandsund-2024-core-rise:
+  source: sandsund-2024-turnout-gear-heat-strain
+  locator: "Results (Table 2) & Discussion ([extracted.md#L258-L432](../sources/verisimilitude/sandsund-2024-turnout-gear-heat-strain/extracted.md#L258-L432))"
+  quote: "Temperatures measured outside the jacket on the chest of each firefighter during the HEAT were, on average, 97 ± 11°C (range: 76 to 119°C) ... 37.5 ± 0.3 ... 38.4 ± 0.4* | 37.8–39.3 | 39.6 ± 0.5† | 38.5–40.2 | 19 ... | HR (bpm) | 92.2 ± 13.7 ... 185.4 ± 12.6* | 154–205 | 190.0 ± 13† | 154–207 | 19 ... The average Tgi increase in HEAT was 0.9 ± 0.3°C with individual values ranging from 0.5 to 1.4°C, with a rate of change at 0.06 ± 0.02°C·min−1 (range: 0.03 to 0.10°C·min−1). ... It took on average 13.5 ± 4.5 min (range: 6.5 to 22.2 min) for Tgi to peak after HEAT ... Ambient temperatures in the test building ranged from 110 to 130°C on the ground floor and between 150 and 272°C on the second floor ... the firefighting activities increased the peak HR to higher than the estimated age-predicted HRmax in 11 firefighters."
+  status: unverified
+
+sandsund-2024-layers-caveats:
+  source: sandsund-2024-turnout-gear-heat-strain
+  locator: "Results & Discussion ([extracted.md#L242-L515](../sources/verisimilitude/sandsund-2024-turnout-gear-heat-strain/extracted.md#L242-L515))"
+  quote: "No significant effects for undergarment layers were detected for any physiological measurements, and data for all participants are reported combined. ... The combination of high ambient temperature and protective clothing in our study led to uncompensable heat stress, where the addition of a middle layer had no measurable effect on physiological strain. ... The fire brigade defined no guidelines for further undressing during recovery, which entailed various degrees of undressing the outer garment. ... Finally, the firefighter’s hydration status was not measured."
+  status: unverified
+
+tb-med-507-armor-vs-cbrn:
+  source: us-army-2022-tb-med-507-heat-stress
+  locator: "Table 3-2 Note 7 (p. 18) & Appendix B-3f (p. 60) ([extracted.txt#L1243-L3554](../sources/verisimilitude/us-army-2022-tb-med-507-heat-stress/extracted.txt#L1243-L3554))"
+  quote: "If wearing heavy protective clothing (CBRN, JSLIST), add 10 ⁰F to WBGT index for easy work and 20 ⁰F to WBGT index for moderate and heavy work. ... Wearing of ballistic protection adds minimally to heat strain independent of the added weight carried, but protective clothing can shorten work times by as much as half."
+  status: unverified
+
+niosh-2016-forge-wbgt:
+  source: niosh-2016-hammer-forge-impact-noise
+  locator: "Results — Heat Stress (p. 33–34, Table 12) ([extracted.txt#L1389-L1412](../sources/verisimilitude/niosh-2016-hammer-forge-impact-noise/extracted.txt#L1389-L1412))"
+  quote: "Most employees said they usually spent about 15 to 20 minutes at the hammer, trim press, or furnace during production runs ... The heat wait periods between production runs typically lasted the same amount of time as production runs. ... South forge 5-4      Second         29         88             87        78        94         109 ... (10 feet from                    (17–46)    (85–97)        (80–93)   (75–81)   (85–100)   (92–123) ... Heat treat           Second         32        101             84        76        100        103 ... department                       (25–46)    (94–113)       (80–87)   (74–78)   (91–106)   (93–109)"
+  status: unverified
+
+deferred-fov-gap:
+  source: design/research/sources/DEFERRED_ACQUISITIONS.md
+  locator: "Johnson (1981) & Zelnick et al. (1994) & Dowler et al. (2009) ([DEFERRED_ACQUISITIONS.md#L175-L1374](../sources/DEFERRED_ACQUISITIONS.md#L175-L1374))"
+  quote: "Johnson (1981) – *Visual Field and Speech Intelligibility in EOD Protective Ensemble* ... Direct horizontal/vertical visual field (`°`) restriction and speech intelligibility degradation inside enclosed protective headgear ... Zelnick, McKay & Lockey (1994) – *Visual field loss while wearing full-face respiratory protection* ... Gold-standard horizontal and vertical perimetry (`°`) visual field loss for enclosed full-face headgear ... Ing, Ing & Ing (2002); Dowler et al. (2009); El-Nimri et al. (2020)"
+  status: unverified
+
+deferred-respiratory-gap:
+  source: design/research/sources/DEFERRED_ACQUISITIONS.md
+  locator: "Caretti et al. (2004) & Gonzalez et al. (1999) & Legg (1988) ([DEFERRED_ACQUISITIONS.md#L210-L1413](../sources/DEFERRED_ACQUISITIONS.md#L210-L1413))"
+  quote: "Caretti, Gardner & Coyne (2004) – *Workplace Breathing Rates: Defining Anticipated Values and Ranges for Respirator Certification Testing* ... Gonzalez et al. (1999) & Legg (1988) – *Chest-Wall Restriction & Body Armor Pulmonary Mechanics* ... Energetics of restrictive breathing (`+20%` respiratory O2 cost at `90 L/min`) and body armor FVC/FEV1.0 decrements (`2–3%`)"
+  status: unverified
+
+deferred-acoustic-gap:
+  source: design/research/sources/DEFERRED_ACQUISITIONS.md
+  locator: "Op 't Eynde et al. (2020), McCombe (2003) & Scharine et al. (2014) ([DEFERRED_ACQUISITIONS.md#L245-L1449](../sources/DEFERRED_ACQUISITIONS.md#L245-L1449))"
+  quote: "Op 't Eynde et al. (2020) – *Primary Blast Overpressure Attenuation in Historical Steel vs. Modern Combat Helmets* ... McCombe (2003) – *Hearing Loss in Motorcyclists: Occupational and Medicolegal Aspects* ... Enclosed full-face helmet low-frequency attenuation limits, `250 Hz` shell resonance, and at-ear sound pressure levels (`90–110 dBA`) ... Scharine et al. (2014); Seebacher et al. (2015); Ruedl et al. (2014); Tudor et al. (2010) – *Military & Ear-Covering Helmet Sound Localization*"
+  status: unverified
+
+deferred-thermal-gap:
+  source: design/research/sources/DEFERRED_ACQUISITIONS.md
+  locator: "McLellan et al. (2013); Larsen et al. (2011); Montain et al. (1994); White et al. (1991) ([DEFERRED_ACQUISITIONS.md#L1486-L1487](../sources/DEFERRED_ACQUISITIONS.md#L1486-L1487))"
+  quote: "McLellan, Daanen & Cheung (2013); Larsen et al. (2011); Montain et al. (1994); White et al. (1991) – *Encapsulated & Armored Heat Strain* ... Comprehensive encapsulated heat-strain physiology, body armor thermal burden, and uncompensable heat-stress tolerance limits"
+  status: unverified

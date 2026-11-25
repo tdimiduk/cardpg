@@ -1,0 +1,336 @@
+milks-2019-apparatus-scope:
+  source: milks-2019-hand-thrown-spear-ballistics
+  locator: "Results & Methods, pp. 2, 5–6 ([extracted.md#L25-L106](../sources/verisimilitude/milks-2019-hand-thrown-spear-ballistics/extracted.md#L25-L106))"
+  quote: "A throwing trial captured data on the external ballistics of replicas of Schöningen Spear II using six male athletes trained in the javelin throw. A total of 120 throws took place with each participant performing 20 throws. One hundred and two throws were aimed at a target at a series of distances and 12 were for maximum distance. ... Release throws and impacts were filmed using two HSV cameras (Fastec TS3 TS3100-S) with resolution at 800 × 600 at 1000 fps ... Two replicas were used, weighing 760 g and 800 g"
+  status: unverified
+
+milks-2019-participants-wind:
+  source: milks-2019-hand-thrown-spear-ballistics
+  locator: "Methods: Setup & Participants, pp. 5–6 ([extracted.md#L100-L116](../sources/verisimilitude/milks-2019-hand-thrown-spear-ballistics/extracted.md#L100-L116))"
+  quote: "The mean air temperature was 3 °C, precipitation was 0.0 mm and wind speed was between 5.3 and 8.9 m/s (19–32 km/h) with no gusts, in a southwesterly direction ... Participants threw towards the northeast, in the direction of the wind, thus the wind provided a tailwind for the throws ... Six males trained in the javelin throw aged 18 to 34 years old took part (Participants 1–6 = P1-P6) ... All participants have received formal coaching in the javelin throw, varying from one to 24 years (mean = 8; SD = 8.3). Self-reported heights ranged from 1.73–1.89 m (mean = 1.82) and body masses ranged from 65–93 kg (mean = 81.7). ... Participants were not permitted a run-up for aimed throws, but up to three steps were allowed to facilitate body position at release."
+  status: unverified
+
+milks-2019-domain-limits:
+  source: milks-2019-hand-thrown-spear-ballistics
+  locator: "Discussion & Methods: Target, pp. 4, 6 ([extracted.md#L84-L110](../sources/verisimilitude/milks-2019-hand-thrown-spear-ballistics/extracted.md#L84-L110))"
+  quote: "The spears used in this experiment have wide diameters in comparison with most complex projectiles, and do not have a stone tip. This study focuses on the external and terminal ballistics of the spears and does not address penetration and wounding capabilities ... A hay bale (105 cm × 55 cm × 50 cm) was placed horizontally on the ground at a series of distances (every 5 metres from 5 to 25 m) from a throwing line for the aimed throws."
+  status: unverified
+
+milks-2019-table1-aimed:
+  source: milks-2019-hand-thrown-spear-ballistics
+  locator: "Results: Table 1 ([extracted.md#L37-L41](../sources/verisimilitude/milks-2019-hand-thrown-spear-ballistics/extracted.md#L37-L41))"
+  quote: "Release velocity (m/s) | 15.85 | 15.80 | 2.087 | 11.8 | 20.11 | 19 | | Impact velocity (m/s) | 16.60 | 16.4 | 2.023 | 13.5 | 21.7 | 21 | | Rate of change in velocity (m/s) | 0.29 | 0.50 | 1.044 | −1.5 | 1.9 | 17 | | Kinetic energy (J) | 107.6 | 104.4 | 26.47 | 71 | 179 | 21 | | Momentum (kg*m/s) | 12.80 | 12.92 | 1.566 | 10 | 17 | 21 |"
+  status: unverified
+
+milks-2019-velocity-gain:
+  source: milks-2019-hand-thrown-spear-ballistics
+  locator: "Results: Velocity ([extracted.md#L50](../sources/verisimilitude/milks-2019-hand-thrown-spear-ballistics/extracted.md#L50))"
+  quote: "The rate of change from release to impact velocities ranged from −1.51 m/s to 1.84 m/s (Table 1). ... Gravitational acceleration (9.81 m/s2) in part explains the increases with acceleration from point of release to impact. Some velocity is gained through gravitational acceleration for all throws including parabolic trajectories because the release height of the spears was >1.5 m while impact velocity was measured at or near ground level"
+  status: unverified
+
+milks-2019-table1-all:
+  source: milks-2019-hand-thrown-spear-ballistics
+  locator: "Results: Table 1 (All throws combined) ([extracted.md#L44-L46](../sources/verisimilitude/milks-2019-hand-thrown-spear-ballistics/extracted.md#L44-L46))"
+  quote: "Impact velocity (m/s) | 17.26 | 16.80 | 4.15 | 12.70 | 33.30 | 31 | | Kinetic energy (J) | 122.50 | 109.99 | 75.276 | 65 | 444 | 31 | | Momentum (kg*m/s) | 13.42 | 12.93 | 3.368 | 10 | 27 | 31 |"
+  status: unverified
+
+milks-2019-distance-outliers:
+  source: milks-2019-hand-thrown-spear-ballistics
+  locator: "Results: Velocity, KE, Distance ([extracted.md#L29-L60](../sources/verisimilitude/milks-2019-hand-thrown-spear-ballistics/extracted.md#L29-L60))"
+  quote: "Of the distance throws that could be analysed, impact velocities ranged from 12.7–33.3 m/s, with the highest velocity relating to a distance throw of 23.2 m, and the spear landing point first. ... Although many of the distance impacts did not fall point first, the highest value of 444 J related to a point-first impact (RE 28). ... Distance throws ranged from 19.4 m to 31.2 m (mean = 26.33 m; SD = 3.981 m)."
+  status: unverified
+
+milks-2019-trajectories:
+  source: milks-2019-hand-thrown-spear-ballistics
+  locator: "Results: Flight trajectories ([extracted.md#L76-L78](../sources/verisimilitude/milks-2019-hand-thrown-spear-ballistics/extracted.md#L76-L78))"
+  quote: "At 5 m distance throws, the angle of release and impact fall within –0.20 and –0.40 radians (rad), corresponding to between −11° and −23° ... At 10 m release angles were near to zero ... The maximum release angle is 0.55 rad, which is a 35° angle, corresponding to a 25 m throw. Impact angles ranged from −0.57 to −0.22 rad, translating to impacts between −33° and −13°. ... Of the 25 suitable target impact videos (including both hits and misses), 84% (n = 21) landed point first, 12% (n = 3) landed rear first and 4% (n = 1) landed flat. ... For the distance throws, spears rarely landed point first (n = 3), typically landing with the proximal (back) of the spear first, which are failed landings."
+  status: unverified
+
+milks-2019-accuracy-table2:
+  source: milks-2019-hand-thrown-spear-ballistics
+  locator: "Results: Distance and accuracy & Table 2 ([extracted.md#L60-L70](../sources/verisimilitude/milks-2019-hand-thrown-spear-ballistics/extracted.md#L60-L70))"
+  quote: "Of the 102 aimed throws, 25 hit the target (25%) (Fig. 4) while 77 (75%) missed entirely. ... 17% of throws were hits at 10 m with the hay bale horizontal on the ground, while 33% resulted in hits when vertical ... The percentage of total hits by participant ranges from 11% to 33% ... | 5 | 7 | 5 | 58 | 12 | | 10* | 9 | 27 | 25 | 36 | | 15 | 6 | 18 | 25 | 24 | | 20 | 3 | 15 | 17 | 18 | | 25 | 0 | 18 | 0 | 18 |"
+  status: unverified
+
+milks-2018-thrust-apparatus:
+  source: milks-2018-wooden-spear-lethal-threshold
+  locator: "Ch. 7.2, pp. 252–259 ([extracted.txt#L8963-L9144](../sources/verisimilitude/milks-2018-wooden-spear-lethal-threshold/extracted.txt#L8963-L9144))"
+  quote: "Replica 1A 2300 ... A custom-made device, fitted between the spear shaft and point, contained a load cell (Kistler; 1-Component Force Sensor 9031A, serial number 490937; maximum range = 60 KN) ... The device weighed 452 g and measured 224 mm in length. ... the replicas’ total masses of 1258 g (SR1) and 1204 g (SR2) ... 11 males volunteered as participants and were recruited from military staff at the Defence Academy of the United Kingdom ... All the volunteers had received training in bayonet use (two-handed thrusting with a sharp weapon) ... high speed video (HSV) camera (1000 fps) ... Thirty-nine thrust events took place"
+  status: unverified
+
+milks-2018-drop-and-carcass-setup:
+  source: milks-2018-wooden-spear-lethal-threshold
+  locator: "Ch. 7.2 & Ch. 8.4, pp. 255, 320–325 ([extracted.txt#L9036-L11305](../sources/verisimilitude/milks-2018-wooden-spear-lethal-threshold/extracted.txt#L9036-L11305))"
+  quote: "A guided free-fall impact test was undertaken for the casts made from the three spear tips used in the trial. A 2 m long, 0.03 m diameter polymeric pipe was used for the impact test. ... Plastiline® added to the bar to create masses of exactly 175 g for each point. The casts were dropped 2.21 m down the tube (including space below the pipe) into a block of Plastiline® sculpting compound (softness 50) with the air temperature at 16º C. Each cast was dropped 10 times ... Thoracic sections (Fig. 8.24) are estimated to have weighed ca. 140 kg, and came from adult semi-feral horses ... two male participants were chosen for spear thrusting, both highly trained in spear use, and in particular in Filipino martial arts. Participant 1 (P1) is a professional martial arts practitioner, and the other (P2) is a military personnel whose experience includes bayonet training ... 11 Thrusting Events (TEs) took place in the thrusting experiment ... 13 Impact Events (IEs) being fired at the target"
+  status: unverified
+
+milks-2018-thrust-velocity-force:
+  source: milks-2018-wooden-spear-lethal-threshold
+  locator: "Ch. 7.2.3, Tables 7.9–7.10, pp. 261–266 ([extracted.txt#L9218-L9351](../sources/verisimilitude/milks-2018-wooden-spear-lethal-threshold/extracted.txt#L9218-L9351))"
+  quote: "Table 7.9. Descriptive Statistics for Impact Velocities (m/s) Mean SD Min Max n 4.65 .748 2.80 6.26 38 ... Peak forces ranged from 362 N - 1120 N, (mean = 661 N; SD = 186.2 N) (Table 7.10). ... Table 7.10. Descriptive statistics for peak forces (N) Mean SD Min Max n 661.4 186.2 362 1120 39 ... Impact velocities did not predict peak force in two-handed spear thrusting, as indicated by a ... regression analysis (R = 0.139) (Fig. 7.28). There was also a poor correlation between peak ... (R = 0.012)"
+  status: unverified
+
+milks-2018-thrust-profiles-dop:
+  source: milks-2018-wooden-spear-lethal-threshold
+  locator: "Ch. 7.2.3, Table 7.8, pp. 260, 263 ([extracted.txt#L9179-L9263](../sources/verisimilitude/milks-2018-wooden-spear-lethal-threshold/extracted.txt#L9179-L9263))"
+  quote: "However, the spear thrusts frequently impacted into the foam ... backing behind the PermaGel ... Table 7.8. Descriptive Statistics for Depth of Penetration (mm) Mean SD Min Max n 119.4 13.0 93 145 39 ... The most typical force profiles (n = 29) have a single peak of force which is followed by a tail as the spear was held in the target (Fig. 7.24). Double peak profiles were more unusual (n = 3), showing two peaks roughly similar in force (Fig. 7.25). A third category were labeled ‘push’ force profiles (n = 7), achieving peak force at the end of the thrust (Fig. 7.26) where a participant pushed their body mass into the target."
+  status: unverified
+
+milks-2018-drop-table:
+  source: milks-2018-wooden-spear-lethal-threshold
+  locator: "Ch. 7.2.3.1, Table 7.7, p. 259 ([extracted.txt#L9158-L9174](../sources/verisimilitude/milks-2018-wooden-spear-lethal-threshold/extracted.txt#L9158-L9174))"
+  quote: "A nonparametric Levene’s test was used to verify the equality of variances in the samples (homogeneity of variance, sig=1.000). ... Table 7.7. Results of impact drop tests ... 1 22.9 0.74 22 24 10 2 23.9 0.74 23 25 10 3 22.8 0.79 22 24 10"
+  status: unverified
+
+milks-2018-carcass-thrusts:
+  source: milks-2018-wooden-spear-lethal-threshold
+  locator: "Ch. 8.4.3 & Ch. 9.4.3.4, pp. 328–334, 364 ([extracted.txt#L11390-L11692](../sources/verisimilitude/milks-2018-wooden-spear-lethal-threshold/extracted.txt#L11390-L11692))"
+  quote: "Table 8.10. Descriptive statistics for thrusting impact velocities (m/s) Mean SD Min Max n 5.579 1.3251 3.52 7.55 7 ... as the spear replicas used in this experiment lacked the relatively heavy force transducer, reducing overall mass by over 50% of the mean of 709 g (n = 4) from this experiment. ... Two TE’s failed to penetrate the target causing no damage (DoP = 0) ... none of the thrusts aiming for the scapula (n = 3) achieved a DoP >150 mm ... Table 8.13. Descriptive statistics for DoP from spear thrusting experiment Mean SD Min Max n 155.18 132.242 0 326 11 ... Bones from the spear thrusting/carcass experiment did not demonstrate any damage from spear impacts. ... the spear would often be felt to slip around the edge of a rib allowing it to be pushed through the muscle tissue and into the thoracic cavity. ... with 45% of the thrusts penetrating >150 mm."
+  status: unverified
+
+milks-2018-thrust-vs-projectile:
+  source: milks-2018-wooden-spear-lethal-threshold
+  locator: "Ch. 7.2.4, p. 268 ([extracted.txt#L9422-L9440](../sources/verisimilitude/milks-2018-wooden-spear-lethal-threshold/extracted.txt#L9422-L9440))"
+  quote: "Regardless of technique and approach, a pushing movement carries on after initial impact in spear thrusting due to momentum of the moving human body and a desire to ‘follow through’ ... Projectiles lose momentum immediately on impact and rely entirely upon the object’s tip design and kinetic energy to penetrate the target. Conversely with penetrating contact weapons, the weapon user responds to the target, potentially carrying on producing momentum after impact ... while firing a spear as a projectile, whether by air cannon or crossbow may mimic impact velocities, it cannot replicate momentum after impact."
+  status: unverified
+
+milks-2018-carcass-throws:
+  source: milks-2018-wooden-spear-lethal-threshold
+  locator: "Ch. 8.4.3, Tables 8.11–8.14, pp. 328–330, 340 ([extracted.txt#L11422-L11693](../sources/verisimilitude/milks-2018-wooden-spear-lethal-threshold/extracted.txt#L11422-L11693))"
+  quote: "Table 8.11. Descriptive statistics for throwing impact velocities (m/s) Mean SD Min Max n 19.179 3.8767 12.25 24.89 13 ... Table 8.12. Descriptive statistics for kinetic energy in spear throwing experiment Mean SD Min Max n 143.1 56.44 56 232 13 ... unlike in the spear thrusting trial, all of the spears penetrated the carcass. ... Table 8.14. Descriptive statistics for DoP from spear throwing experiment Mean SD Min Max n 157.00 72.134 49 284 13 ... As hand-thrown weapons, DoP ranged from 49 to 284 mm and was >150 mm in 62% of the impacts."
+  status: unverified
+
+milks-2018-carcass-bone-wounds:
+  source: milks-2018-wooden-spear-lethal-threshold
+  locator: "Ch. 8.4.3.5, pp. 331–338 ([extracted.txt#L11520-L11658](../sources/verisimilitude/milks-2018-wooden-spear-lethal-threshold/extracted.txt#L11520-L11658))"
+  quote: "They are lenticular, and measure approximately 20-30 mm in length ... Interestingly, the intercostal spacing where the wounds were measured, and the diameter of the spears at the DoP (between 200 and 300 mm) both measure between 20 and 30 mm ... IE 4 with spear replica 2D impacted the scapula at 17 m/s. This failed to puncture or perforate the scapula blade, breaking the spear point ... Replica 1D impacted the fifth rib on the left side (IE 2) at a velocity of 25 m/s and KE of 232 J. This impact just missed the scapula, and penetrated to a depth of 195 mm after shattering the rib. ... Primary damage includes multiple fractures, which can be best described as a butterfly fracture ... An impact to the right scapula (IE 9) at 17.57 m/s resulted in a perforation on the edge of the supraspinous fossa"
+  status: unverified
+
+nolan-2018-scope-trials:
+  source: nolan-2018-stabbing-attack-forces
+  locator: "Methods & Results, lines 45–79 ([extracted.md#L45-L79](../sources/verisimilitude/nolan-2018-stabbing-attack-forces/extracted.md#L45-L79))"
+  quote: "Due to difficulties in undertaking research using human biological material, no human skin or body parts were used for the study. Rather, human skin was substituted with a skin simulant ... Pork leg and pork ribs were also used to provide two different biological, anatomical area models of the human body. ... A cohort of five male and five female volunteers were asked to undertake a series of actions to apply blunt trauma to the dynamometer. ... A second cohort of volunteers, five males and five females, blind to the actions and results of group 1, were asked to stab pork leg and pork ribs. ... Each 3-s period collected 30,000 data points. ... The volunteers were a mixture of male and female with ages ranging between 21 and 52 ... The individuals undertook a total of 3204 stabbing experiments which generated 96,120,000 data points for analysis."
+  status: unverified
+
+nolan-2018-table1-mts:
+  source: nolan-2018-stabbing-attack-forces
+  locator: "Methods & Results: Table 1, lines 49, 90–94 ([extracted.md#L49-L94](../sources/verisimilitude/nolan-2018-stabbing-attack-forces/extracted.md#L49-L94))"
+  quote: "a Materials Testing System (MTS, Hounsfield Test equipment Ltd., Surrey, England) was used to provide the minimal penetration forces required for a sample of five all-purpose (V Sabatier) knives ... five steak knives ... the instrumented knife ... a flat-headed screwdriver and a Phillips-headed screwdriver ... to penetrate pork leg and pork ribs. ... | Sabatier knife | 11.4 | 13.8 | 12.6 | 10.7 | 13.8 | 12.1 | 10.1 | 13.5 | 12.0 | | Steak knife | 18.7 | 20.9 | 19.8 | 40.2 | 47.8 | 41.2 | 38.0 | 47.3 | 41.9 | | Instrumented knife | 12.7 | 13.9 | 13.4 | 25.4 | 25.5 | 25.4 | 28.7 | 32 | 30.9 | | Flat-headed screwdriver | 63.2 | 78.6 | 73.3 | Not achieved | Not achieved | Not achieved | Not achieved | Not achieved | Not achieved | | Phillips-headed screwdriver | 60.0 | 67.6 | 63.4 | 219.5 | 247.3 | 234.3 | Not achieved | Not achieved | Not achieved |"
+  status: unverified
+
+nolan-2018-table2-blunt:
+  source: nolan-2018-stabbing-attack-forces
+  locator: "Results: Blunt trauma & Table 2, lines 98–122 ([extracted.md#L98-L122](../sources/verisimilitude/nolan-2018-stabbing-attack-forces/extracted.md#L98-L122))"
+  quote: "For the results generated from the MTS experiments, the average force required for the all-purpose knife to penetrate all three simulants (Table 1) was less than that required to push a button with a finger and for the steak knife lay somewhere between pushing a button to a single-handed push. ... | Button push | Male | Non-dom | 27.3 | 3.2 | 22.6 | 31.2 | | Dom | 27.0 | 5.6 | 19.3 | 34.6 | || | Female | Non-dom | 23.5 | 4.9 | 15.2 | 27.0 | | | Dom | 27.3 | 6.9 | 17.1 | 35.1 | || | Push | Male | Non-dom | 120.3 | 21.7 | 90.6 | 142.2 | | Dom | 171.6 | 100.3 | 82.2 | 331.7 | || | Both hands | 372.4 | 187.0 | 108.4 | 599.7 | || | Female | Non-dom | 67.7 | 12.4 | 51.3 | 83.1 | | | Dom | 103.8 | 74.9 | 50.3 | 234.6 | || | Both hands | 199.1 | 123.3 | 65.6 | 379.6 | || | Slap | Male | Non-dom | 339.9 | 87.3 | 256.7 | 468.8 | | Dom | 461.5 | 161.3 | 255.1 | 605.8 | || | Female | Non-dom | 220.1 | 111.0 | 78.5 | 367.7 | | | Dom | 239.0 | 95.1 | 103.2 | 355.9 | || | Punch | Male | Non-dom | 607.4 | 105.6 | 483.6 | 751.4 | | Dom | 800.0 | 85.8 | 656.9 | 871.7 | || | Female | Non-dom | 240.6 | 72.5 | 134.6 | 319.1 | | | Dom | 298.3 | 105.4 | 157.7 | 419.8 |"
+  status: unverified
+
+nolan-2018-volunteer-stabbing:
+  source: nolan-2018-stabbing-attack-forces
+  locator: "Results: Stabbing experiment 1 & 2, lines 126–132 ([extracted.md#L126-L132](../sources/verisimilitude/nolan-2018-stabbing-attack-forces/extracted.md#L126-L132))"
+  quote: "When compared to the forces generated to the blunt trauma actions, the mean forces lay somewhere between those generated by a push with one hand and a slap. ... some stabs with the screwdrivers did not penetrate the pork ... For mild force for both the steak and all-purpose knives with both hands, males stabbed at a force above the MTS minimal average penetrative force. Females on the other hand, with both knives, were able to cause penetration with mild force below the minimal average force identified with the MTS."
+  status: unverified
+
+nolan-2018-tissue-bone-thresholds:
+  source: nolan-2018-stabbing-attack-forces
+  locator: "Discussion, lines 140–150 ([extracted.md#L140-L150](../sources/verisimilitude/nolan-2018-stabbing-attack-forces/extracted.md#L140-L150))"
+  quote: "Previous published work suggests that skin penetration typically requires ~ 35–55 N depending upon the weapon involved [12]. ... For a knife to pass through cartilage, it has been reported that this may require 140 N and for the sternum 200 N [6]. ... The data presented in our first stabbing experiments showed that for an unrestrained stab by a man, using their dominant hand, the mean peak force generated was approximately 150 N for pork thigh and considerable less for pork rib. ... female volunteers generated lower forces than the males (approximately half the force generated by a male) ... Sharkey et al. have reported that forces of 4000 N are required to cause a laceration to the scalp [15] by blunt force ... Bolliger et al. have reported that the pocket knives used in their experiments required 906–1198 N to penetrate ribs"
+  status: unverified
+
+mohammadalizadeh-2023-scope-and-drift:
+  source: mohammadalizadeh-2023-armored-combat-kinematics
+  locator: "Ch. 2.4.1 & Ch. 3.1–3.3, pp. 52–53, 61–63 ([extracted.txt#L1457-L1754](../sources/verisimilitude/mohammadalizadeh-2023-armored-combat-kinematics/extracted.txt#L1457-L1754))"
+  quote: "Based on the assembled part the armor’s weight was approximately about 35 kilograms. ... the test was done in three rounds. Each round lasted for 90 seconds, and between each round, a resting time of 45 seconds was allocated to the participants. ... The subject was a 31-year-old male with a height of 179.6 cm. The total body weight of the subject was 89.5 kg ... The MoCap device used for this experiment was XSENS MVN Link, with a sample rate of 240Hz. ... 23 IMU sensors were attached to the suit ... another extra IMU sensor was attached to the sword. ... third round of the main duel, that sensor started to show some minor drifting. The probable cause of this drift might be the direct attachment of the IMU sensor to a metal object, and interruption in the performance of the magnetic sensor. Because of this drifting, it was decided to remove the results of that particular sensor from the experiment's final analysis"
+  status: unverified
+
+mohammadalizadeh-2023-strikes-head-leg:
+  source: mohammadalizadeh-2023-armored-combat-kinematics
+  locator: "Ch. 3.3.2, pp. 70–72 ([extracted.txt#L2000-L2045](../sources/verisimilitude/mohammadalizadeh-2023-armored-combat-kinematics/extracted.txt#L2000-L2045))"
+  quote: "17 times during the first round of the duel - 18 times during the second round of the duel - 19 times during the third round of the duel ... Both Vy and VT are higher for the MO state. The numbers are Vy = 5.5625 (m/s), and VT = 6.5245 (m/s). After that, as the main duel rounds went on, these numbers decreased steadily. For R1, the number decreased dramatically to Vy = 4.0083 (m/s), and VT = 4.3349 (m/s). After that, this decrease followed steadily, and in R2 they dropped to 3.851 (m/s) for Vy and 4.2404 (m/s) for VT . This trend continued in R3 and the numbers went down to Vy = 3.3369 (m/s), and VT = 4.0244 (m/s). ... The average Vy and VT for the MO rounds were 5.5347 (m/s), and 6.352(m/s). After that in R1, these numbers suddenly decreased to Vy = 3.9441 (m/s), and VT = 4.406 (m/s). The amount of Vy and VT continued to decrease gradually in R2 and became 3.5567 (m/s) for Vy , and 4.2756 (m/s) for VT . This tendency carried on in R3 and Vy , and VT went down to 3.4824 (m/s), and 4.1753 (m/s)."
+  status: unverified
+
+mohammadalizadeh-2023-shield-and-kick:
+  source: mohammadalizadeh-2023-armored-combat-kinematics
+  locator: "Ch. 3.3.2, pp. 73–75 ([extracted.txt#L2070-L2133](../sources/verisimilitude/mohammadalizadeh-2023-armored-combat-kinematics/extracted.txt#L2070-L2133))"
+  quote: "The average Vx and VT for MO rounds were 4.5253, and 6.1522 m/s, which decreased to 3.6721, and 4.5055 m/s for the first round of the duel. After that, the amounts for Vx and VT stayed almost the same throughout the other duel rounds. ... The amount of Vz for MO was 1.2503 m/s, which fell to 1.2225 m/s for the first duel round, and after that, it continued to downslide to 1.0072 m/s for the second round, and 0.821 m/s for the third round. ... The highest values for these variables belonged to the MO rounds with Vx = 5.6008 m/s, Vz = 4.0399, and VT = 6.9591 m/s. These numbers decreased dramatically for the R1 for Vx = 4.4808 m/s, and VT = 5.8803. After that, the decreasing trend slightly continued for Vx for R2 and R3. Values of the Vx for R2 and R3 were 4.3509, and 4.2685 m/s. VT on the other hand stayed almost the same for R2 with 5.8044 m/s and suddenly dropped to 4.88 m/s for R3. ... Vz which almost kept its size during the first and second rounds with numbers of 3.9305 m/s for R1, and 3.9039 m/s for R2, instantly dropped to 1.827 m/s for R3. ... The highest amount of ωy belonged to the MO and is 7.1840 rad/s. Then the amount for ωy suddenly dropped to 5.96206 rad/s for the R1. From then on this pattern kept continuing and ωy decreased to 5.74752 rad/s for R2, and 5.53908 rad/s for R3."
+  status: unverified
+
+mohammadalizadeh-2023-fatigue-physiology:
+  source: mohammadalizadeh-2023-armored-combat-kinematics
+  locator: "Ch. 3.2, 3.3.2, 3.4, 3.5 & Ch. 5, pp. 62, 76–80, 93 ([extracted.txt#L1721-L2289](../sources/verisimilitude/mohammadalizadeh-2023-armored-combat-kinematics/extracted.txt#L1721-L2289))"
+  quote: "9 Very Light MO ... 15 Hard (Heavy) R1 ... 19 Extremely Hard R2 ... 20 Maximal Exertion R3 ... The Pz value for the MO rounds was the highest number of all which is 1.06859 m. This number suddenly decreased to 1.05261 m for the R1. After that, it followed a rising pattern and increased to 1.05644 m for R2, and 1.05825 m for R3. ... 2 After Warmup 1.60 3 After the first duel round 4.70 4 After the second duel round 6.90 5 After the third duel round 8.20 ... 2 R1 180 117 3 R2 188 144 4 R3 193 159"
+  status: unverified
+
+dreyer-2026-4filter-guidelines:
+  source: dreyer-2026-experimental-arcuballista-artillery
+  locator: "Guidelines & Introduction, lines 1–79 ([extracted.md#L1-L38](../sources/verisimilitude/dreyer-2026-experimental-arcuballista-artillery/extracted.md#L1-L38))"
+  quote: "The content is published under Creative Commons Attribution 4.0 International license (CC BY 4.0). ... Nevertheless, the range of activities extends far beyond this and is not always carried out professionally (I am thinking of the activities organised as part of the re-enactment). There the results are sometimes disparate, inconsistent and therefore unreliable. ... Guideline 1 | Definition of objectives | Guideline 2 | Evaluation of the source | Guideline 3 | Creation of construction plans, models, templates | Guideline 4 | Determination of construction methods | Guideline 5 | Definition of historical test conditions and fields of application | Guideline 6 | Interdisciplinary evaluation | Guideline 7 | Communication and publication | Guideline 8 | Sustainability and preservation |"
+  status: unverified
+  epistemic_grade: experimental_archaeology
+
+dreyer-2026-torsion-metrics:
+  source: dreyer-2026-experimental-arcuballista-artillery
+  locator: "Case 2: Roman Artillery, lines 128–134 ([extracted.md#L128-L134](../sources/verisimilitude/dreyer-2026-experimental-arcuballista-artillery/extracted.md#L128-L134))"
+  quote: "The late Republican/early Imperial torsion bolt weapon, the *scorpio*, was reconstructed based on the indestructible remains of a find in Ampurias, Spain ... with a weight of 60 kg. ... The model for the second torsion weapon (built in 2022) of the Orșova type (found in Romania on the Danube) weighing 80 kg was later put into use. ... In the tests, 7 x 10 mm (=14 ropes) hemp loops were used in the older *scorpio* with a spring carrier height of 55 cm, and 10 x 8 mm (=20 ropes) loops were used in the later torsion weapon with a spring carrier height of 50 cm. ... The reliable (!) frequency with a trained crew (2-3) is 12 shots (See Video 7) per minute for the *scorpio* and 9 shots (See Video 8) per minute for the younger, without compromising accuracy when preset. The average muzzle velocity of the 125 to 140 g iron-tipped bolts (modelled on the Dura Europos finds in Syria with three wooden fins) is 55 m/s for the Scorpio and 77 m/s for the late antique torsion gun at full extension and, in the latter case, 170 kg pull weight."
+  status: unverified
+  epistemic_grade: experimental_archaeology
+
+dreyer-2026-arcuballista-prep:
+  source: dreyer-2026-experimental-arcuballista-artillery
+  locator: "Case 2: Arcuballistae, lines 181–194 ([extracted.md#L181-L194](../sources/verisimilitude/dreyer-2026-experimental-arcuballista-artillery/extracted.md#L181-L194))"
+  quote: "After establishing the fact that natural sinew and artificial sinew behaved in the exact same way, we could rely on the much cheaper artificial sinew for further experiments. ... The core consisted of two strings (in the aimed length, in our case of 116 cm) which was wrapped with six additional strings, twisted in opposite direction. Draw testing showed that the bow-string could tolerate a draw-weight of 168,5 kg. ... This form of *arcuballista * (See Figure 18) was reconstructed, with lighter pine wood. Anyway, the full wooden corpus is still heavy (3,6 kg), especially top-heavy (3,2 kg). ... The new approach also creates a weapon which is perfectly balanced, which increases the ergonomics (3.2 kg; 2.1 kg front weight in the case of the new oak replica). In the new version, the nut was relinquished and replaced by a simple hook, that is connected to the trigger. This simple change increases the drawing distance of the bow-string by 5 cm"
+  status: unverified
+  epistemic_grade: experimental_archaeology
+
+dreyer-2026-arcuballista-metrics:
+  source: dreyer-2026-experimental-arcuballista-artillery
+  locator: "Case 2: Arcuballistae, line 196 ([extracted.md#L196](../sources/verisimilitude/dreyer-2026-experimental-arcuballista-artillery/extracted.md#L196))"
+  quote: "In comparison to the bow (a Hungarian bow with 56 lbs draw-weight and an accordingly long arrow reached 55 m/s) the ‘traditional’ *arcuballista* (Type I) could reach speeds of 35-42 m/s, even if the wear and tear could be significantly reduced by rounding off the edges of the corpus, like in later medieval crossbows. The newly constructed *arcuballista* (Type II) has almost the same draw-weight of 55,1 lbs. Both weapons can be shot at least 7 times a minute by a semi-trained operator (See Video 10). With the according training, eight shots are possible. The arrow travels with speeds between 50-51 m/s (180-183,6 km/h). This equals the results of the bow used without a wooden corpus – but anyone can do this, not only highly trained archers. This gives the arrow a theoretical reach of 260 m, if fired at an 45° angle."
+  status: unverified
+  epistemic_grade: experimental_archaeology
+
+payne-gallwey-1903-scope-caveats:
+  source: payne-gallwey-1903-crossbow
+  locator: "Ch. III & Ch. V, pp. 15, 22 ([extracted.txt#L1784-L2086](../sources/verisimilitude/payne-gallwey-1903-crossbow/extracted.txt#L1784-L2086))"
+  quote: "inspection and trial of a large number of late fifteenth, and early sixteenth ... Century crossbows. The ranges were in all cases measured by surveyor's chain and not by foot-pace. ... I have never been able to test a crossbow with a composite bow of ... horn, yew, and sinew, but this variety must necessarily have been much ... inferior in power to a crossbow with a thick steel bow. There are few ... weapons with composite bows in existence, and these are in such a dilapidated ... condition that no experiments can be made with them."
+  status: unverified
+
+payne-gallwey-1903-siege-1200lb:
+  source: payne-gallwey-1903-crossbow
+  locator: "Ch. III, pp. 14–15 ([extracted.txt#L1719-L1754](../sources/verisimilitude/payne-gallwey-1903-crossbow/extracted.txt#L1719-L1754))"
+  quote: "THE formidable SIEGE CROSSBow of about 18 lbs. weight ... The steel ... bow is, however, the original one and of as good temper as ever, though it was ... made in Genoa over four hundred years ago. ... The bow is 3 ft. 2 in. long ... Shooting this crossbow from the shoulder, with a bolt 3 oz. in weight and ... 14 in. in length, I have attained a range of 460 yards, and at 60 yards I have ... sent a bolt right through a deal plank ... The total weight required to ... draw the string of its bow 7 in., or from a state of rest to the catch of the lock, is ... 1,200 lbs. or over half a ton ... in the autumn of 1901 I shot ... several bolts with this weapon across the Menai Straits ... The distance achieved by the bolts, according to Ordnance Survey, was ... between 440 and 450 yards."
+  status: unverified
+
+payne-gallwey-1903-military-ranges:
+  source: payne-gallwey-1903-crossbow
+  locator: "Ch. III & Ch. V, pp. 15, 20–21 ([extracted.txt#L1760-L2019](../sources/verisimilitude/payne-gallwey-1903-crossbow/extracted.txt#L1760-L2019))"
+  quote: "The large MILITARY CRossbow with a thick steel bow, which was carried by ... the crossbowman in battle, as at Agincourt for instance, weighed from 15 lbs. to ... 16 lbs. without its windlass. ... Its steel bow was from 2 ft. 7 in. to 2 ft. 8 in. long ... THE ordinary MILITARY CROSSBOW of the fifteenth century, with a thick steel ... bow, was able, if elevated to 45°, to propel its bolt from 370 to 380 yards. ... The so-called point-blank range of a weapon of this description, was ... from 65 to 70 yards. ... If one of these strong military crossbows was aimed horizontally at the ... forehead of a man standing at a distance of 50 yards, the bolt would not strike ... lower than his chin. ... The longest flight I obtained from one of the best and strongest of ... these weapons, originally carried by a crossbowman in battle, was 390 yards.\" ... The shortest flight, from the same bow, was 38o yards."
+  status: unverified
+
+payne-gallwey-1903-sporting-and-bolts:
+  source: payne-gallwey-1903-crossbow
+  locator: "Ch. III–V, pp. 15–19, 22 ([extracted.txt#L1770-L2073](../sources/verisimilitude/payne-gallwey-1903-crossbow/extracted.txt#L1770-L2073))"
+  quote: "The spoRTING crossbow for killing deer by means of an ordinary bolt, ... weighed from 12 lbs. to 14 lbs. without its windlass ... The SMALLER spoRTING crossbow, such as was used in Spain for killing ... deer with a poisoned bolt, and small animals and large birds with an ordinary ... bolt, weighed from 8 lbs. to 9 lbs, without its cranequin. ... Its steel bow was ... from 2 ft. 4 in to 2 ft. 5 in long ... bolts of seasoned yew ... measuring about 12 in. in length ... similar to those to be seen in museums and intended for use in the military ... crossbow which had a strong steel bow. ... The bolts of crossbows were not ... ‘nocked' at their butt-ends like the arrows of a longbow. ... I find that these sporting crossbows send their bolts at furthest 350 yards, ... their average length of flight being from 330 to 340 yards. The point-blank ... range, so called, of a good sporting crossbow, with a steel bow, was from ... 50 to 60 yards ... The extreme range of the SMALLER spoRTING CRossbow (Chapter XXXII), ... which shot a light poisoned bolt, was from 270 to 280 yards."
+  status: unverified
+
+payne-gallwey-1903-spanning-rates:
+  source: payne-gallwey-1903-crossbow
+  locator: "Ch. VI & Ch. XXX, pp. 37, 134 ([extracted.txt#L2832-L6128](../sources/verisimilitude/payne-gallwey-1903-crossbow/extracted.txt#L2832-L6128))"
+  quote: "A military crossbow of the fifteenth century, ... 15 lb. in weight, can be discharged at a mark once in a minute. ... I find that a longbow can be discharged six times at ... a target in the space of one minute. ... a cranequin with the usual handle of 9 in. in ... length, requires its handle knob to be turned round in a complete circle thirty ... times to draw back the bow-string of a crossbow ... This entails the manipulator moving his hand a space of 140 feet, and ... occupies him thirty-five seconds at a fair speed. ... With a windlass, I find that the bow-string of the same crossbow can ... be drawn to the catch of its lock in twelve seconds; also that bolts can ... be discharged from a windlass crossbow at the rate of one a minute, whilst with ... a cranequin crossbow, the rate of discharge is two bolts in three minutes."
+  status: unverified
+
+bourke-2007-table1-crossbow:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 55, 74, Table 1 & Note 2 ([extracted.txt#L112-L868](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L112-L868))"
+  quote: "Table 1 Impact energies Weapon Kinetic energy, J Sword/axe* 60-130 1200 Ib 15th century Genoese crossbow^ 100 Longbow arrow* 80 Head 1 (Long bodkin) 75** Head 2 (Short bodkin) 86** Head 3 (Lozenge) 92** •Williams 2003: 945 **to nearest Joule ... Williams quotes work by McEwen suggesting a 200-J limit for crossbow bolts based on experiments using a modem crossbow (Williams 2003: 919). No data is available for the velocity of the Payne-Gallwey Genoese bow but using the weight data provided and estimating a 50 m/s velocity (similar to our longbow) energy has been calculated by standard formulae."
+  status: unverified
+
+bourke-2007-bow-shafts:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 54, 58–61, 66 ([extracted.txt#L76-L509](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L76-L509))"
+  quote: "A compass bow is one which flexes as one from tip to tip, thereby storing more energy as the entire bow is being loaded, including the area of the hand grip. ... Mary Rose which had an average shaft length of 30 in (76.2 cm). Jones' experimental arrows were also roughly 2/3 of the weight of these arrows ... It has a draw weight of 140 Ib at 32 in and has a strung length of 80 in. This is a well shot bow and has come down from a 'new' weight of 160 Ib. Jones used a bow with a draw weight of 70 Ib at 28 in. ... Current historical opinion, backed up by the Mary Rose findings, support a weight of between 90 and 1501b and a drawlength of around 30 in. ... Arrow shafts (figure 3 a-c) are 3I.5-in-long aspen, 7 in Turkey pinion fiights, string bound, 1-in horn nock insert ... Head I: Long bodkin (similar to 'Type 7'), 71 g ... Head 2: Short bodkin (similar to Type 10), 70 g ... Head 3: lozenge, 87 g ... Once the arrow velocity had been clearly established for each arrow type, the remaining figures were taken as representative rather than reconfirmed at each test."
+  status: unverified
+
+bourke-2007-head-hardness:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 58, 61 ([extracted.txt#L254-L333](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L254-L333))"
+  quote: "Referring to small broadheads, Jones says 'The blade is always hard, typically 350 Vickers Hardness Number' Qones 1992: 112). Practical tests by Starley on period crossbow and arrow heads found levels of hardness ranging from 100-250 Hv (Starley 2000: 178-186). Testing by Bourke, Whetham & Stretton have found hardnesses of 105-158 Hv in a larger, lozenge-shaped medieval arrowhead (Bourke, Whetham, Stretton 2005). ... Vickers hardness: 190-200 Hv (Tip is harder, approx 300 Hv) ... Vickers hardness: 230-250 Hv ... Vickers hardness: 480-500 Hv (hardened in bonemeal)"
+  status: unverified
+
+bourke-2007-buckling-socket:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 58, 69–70 ([extracted.txt#L233-L679](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L233-L679))"
+  quote: "In addition to this, bodkin arrows of a decidedly unfeasible length also exist, for example one is a full 14 cm in length, surely too fragile to achieve penetration through plate armour of any thickness Qones 1992: 113). ... It was observed that, after these impacts, the socket of the arrowhead had opened up and the arrow forced into the head. It was concluded that the hot melt glue (used to allow quick changing of arrowheads) was too soft for purpose. ... The arrowheads were re-attached using an epoxy resin glue which gave a stronger joint and no further sockets were forced open. ... Where no glue is present, the socket is more likely to slip up the taper of the shaft, forcing the socket open and taking energy away from the arrow's attempts to pierce and drive through the plate (Stretton 2006). ... Head 1 (long bodkin) failed to penetrate unlike Jones's work where 11 mm of penetration was achieved. ... Jones' Long bodkin had approx 60% of the kinetic energy (KE) of the long bodkin used in these tests ... A column will have a 'critical buckling load' below which it will not buckle and fail ... Above this load, the column will buckle and as soon as this occurs, the strength of the column is massively reduced"
+  status: unverified
+
+bourke-2007-cannon-yaw:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 68, 70, 72–74 ([extracted.txt#L567-L776](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L567-L776))"
+  quote: "2 Short bodkin 70 50 L15 87.5 ... 2 Short bodkin 70 47.8 2 80 ... 3 Lozenge 87 42.1 L15 77.1 70 ... 99.2 13' ... absolute max velocity measurement crror = 2.6% ... 20 mm less than achieved by the bow although velocity and therefore kinetic energy was higher ... No penetration, bounced out and dulled tip. Bow had same result except managed to penetrate 9 mm ... Penetrated 12 mm but bounced out. Bow managed 16 mm and remained in target ... Dented plate and bounced out. Bow managed 16 mm and remained in target ... At a range of 10 m, the yaw of the arrow due to the 'archers paradox' effect is still strong enough to cause a non-normal impact ... all arrows propelled by the air cannon travelled straight and struck the target square (figure 17)."
+  status: unverified
+
+bourke-2007-ocr-cutoff:
+  source: bourke-2007-defence-academy-warbow-trials
+  locator: "pp. 67, 75 ([extracted.txt#L520-L943](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L520-L943))"
+  quote: "Defence Academy warbow trials 67 ... Comments Kelly DeVries Department of History, Loyola College, Baltimore M D ... I do have a slight"
+  status: unverified
+
+jones-2012-bows-and-shafts:
+  source: jones-2012-arrows-linen-leather-armour
+  locator: "Materials and Equipment, pp. 1–2 ([extracted.txt#L177-L190](../sources/verisimilitude/jones-2012-arrows-linen-leather-armour/extracted.txt#L177-L190))"
+  quote: "The heads were mounted on 29 or 31.5 inch (737 or 800 mm) shafts of birch, ash or American poplar (Liriodendrum tulipifera). ... Two wooden longbows bows were used in this study, both 76 inches (1.93 m) between the nocks and both marked 80 lb at 28 inches. The first was a self bow of American yew (Taxus brevifolia). ... The actual draw weight during the tests was measured to be 76 lb (338 N) at 28 inches (0.71 m). This bow broke before the tests were completed. The second bow had a backing of ash, core of purpleheart (Peltogyne pubescens) and belly of ipê (Tabebuia serratifolia). The actual draw weight was measured to be 82 lb (365 N) at 28 inches, which it retained throughout the tests."
+  status: unverified
+
+jones-2012-head-envelope:
+  source: jones-2012-arrows-linen-leather-armour
+  locator: "Materials and Equipment & Table 1 ([extracted.txt#L122-L507](../sources/verisimilitude/jones-2012-arrows-linen-leather-armour/extracted.txt#L122-L507))"
+  quote: "Mild steel, at 105-210 VPH (Vickers Pyramidal Hardness) ... A 102 50 17 3.3 10.0 22.0 62.8 ... D 64 24 16 2.8 8.6 7.5 49.2 ... G 55 25 23 8.0 10.2 16.0 63.1 H 39 N.A. N.A. N.A. 9.5 6.5 52.8"
+  status: unverified
+
+jones-2012-crowley-ke:
+  source: jones-2012-arrows-linen-leather-armour
+  locator: "Discussion ([extracted.txt#L404-L408](../sources/verisimilitude/jones-2012-arrows-linen-leather-armour/extracted.txt#L404-L408))"
+  quote: "An arrow with a mass of 53.6 grams (similar to those used in this study), when shotfrom a self-yew bow of 150 lb ... at 32 inches, was measured to have kinetic energies of 111 J initially and 64 J at extreme range21. Thus, we might expect arrows to retain somewhat more than half their initial kinetic energy"
+  status: unverified
+
+jones-2012-historical-draws:
+  source: jones-2012-arrows-linen-leather-armour
+  locator: "Materials and Equipment ([extracted.txt#L193-L209](../sources/verisimilitude/jones-2012-arrows-linen-leather-armour/extracted.txt#L193-L209))"
+  quote: "Estimates by computer simulation of four Mary Rose bows indicated 100 to 180 lb (445 to 802 N) draw weights at 30 inches (0.76 m) 13. ... the 10th century longbow excavated from Ballinderry Crannog in Ireland appears to be robust. ... 102 lb when new and 95 lb after some use. ... Replicas of the very similar Viking-age bow excavated at Hedeby ranged in draw weight from 84 to 101 lb (374 to 450 N)15. On the other hand, the complete, probably Anglo-Norman, bow excavated at Waterford from a 12th or 13th century context is remarkably short (1.26 m) and slender ... 45 to 50 lb (200-223 N) for the draw weight"
+  status: unverified
+
+jones-2022-bow-bodkin:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Archaeological and Historical Background, lines 23–27 ([extracted.md#L23-L27](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L23-L27))"
+  quote: "A replica of the Waterford (Ireland) bow had a draw-weight of 60 lb (267 N) and shot an arrow with a bodkin point a distance of 173 m ... Thirteenth-century military arrowheads are typically in the range 8 to 10 mm external socket diameter (Halpin 2008, p. 173), which is consistent with bows of no more than about 100 lb (445 N) draw-weight ... available evidence suggests that military bows of the thirteenth century were perhaps in the range of 60 to 100 lb (270 to 445 N) draw-weight. ... In contrast, arrows recovered from the *Mary Rose* (sunk 1545) are typically of 12 to 13 mm diameter at the tip end (Hildred et al. 2011, p.682). ... median draw-weight was in excess of 100 lb and with some bows of 160 lb (712 N) or more"
+  status: unverified
+
+jones-2022-m8-37j:
+  source: jones-2022-mail-horse-armour-arrow-tests
+  locator: "Experimental Materials, Methods & Results, lines 80–131 ([extracted.md#L80-L131](../sources/verisimilitude/jones-2022-mail-horse-armour-arrow-tests/extracted.md#L80-L131))"
+  quote: "hand-forged by Hector Cole from 0.6 % carbon steel, hardened and tempered. The overall length was 94 mm, with a blade 9.5 mm wide and 7.6 mm thick at the widest point, an external socket diameter of 9.8 mm and a weight of 18.6 g. ... shaft of ash (*Fraxinius sp.*), 9.5 mm in diameter and 71 cm in length from the base of the nock to the socket. The weight of the complete arrow was 56.1 g. ... Pacific yew (*Taxus brevifolia*), of 72 lb draw-weight at 27 inches (321 N at 0.69 m) and length 1.9 m between the nocks. This archer, bow and arrow combination delivers a kinetic energy of 37 J (Jones 2020, p. 160). ... shots were made from a range of 9 m. ... With five layers of linen, wax increased the mean penetration of the ten shots from 35.8 mm to 44.8 mm. With eight layers of linen wax increased the mean penetration of the ten shots from 24.8 to 45.0 mm. ... A thin wax coating on arrowheads significantly enhances penetration through mail and underlying linen, typically increasing the mean depth by more than 20 mm."
+  status: unverified
+
+cheshire-2014-air-gun:
+  source: cheshire-2014-cuir-bouilli-armour
+  locator: "Ch. 3, pp. 57–58 ([extracted.txt#L2075-L2108](../sources/verisimilitude/cheshire-2014-cuir-bouilli-armour/extracted.txt#L2075-L2108))"
+  quote: "The equipment for shooting arrows shown in figure 12 comprised an air gun with a barrel of 1½ inch calibre (38 mm) and a length of 6 ft (1.82 m). ... The flights have been replaced by a light piston seal and a nylon spider at the middle of the shaft keeps the projectile, which has the dimensions of a crossbow bolt rather than an arrow, in the centre of the bore. The shaft is ash and the arrow heads mild steel. ... The mass of the test arrows was about 70 grams and the impact velocity was nominally 36 m per second. These values are based on published information with an allowance for aerodynamic ... drag retardation out to a range of about 150 m (Bergman et al. 1988, 658-670; Richardson 1999, 50-53). The target was hit with a kinetic energy of typically 40 joules. This is potentially lethal, although lower than the energy attributed to the longbow of the late 14th and 15th centuries AD"
+  status: unverified
+
+cheshire-2014-deceleration:
+  source: cheshire-2014-cuir-bouilli-armour
+  locator: "Ch. 3, pp. 58, 61 ([extracted.txt#L2114-L2222](../sources/verisimilitude/cheshire-2014-cuir-bouilli-armour/extracted.txt#L2114-L2222))"
+  quote: "the average force required to stop an arrow in 30 mm is only one tenth of that which will stop it in 3 mm. ... Over eighty shots against armours were conducted ... After impact the arrow rapidly slows down as the armour accelerates, until they move together after about 1.6 milliseconds. Eventually their direction of travel reverses as the aketon rebounds"
+  status: unverified
+
+riesch-2019-heads-and-metallurgy:
+  source: riesch-2019-early-medieval-arrowhead-shield-experiments
+  locator: "Merovingian Arrowheads & Metallography ([extracted.md#L9-L19](../sources/verisimilitude/riesch-2019-early-medieval-arrowhead-shield-experiments/extracted.md#L9-L19))"
+  epistemic_grade: experimental_archaeology
+  quote: "The average Merovingian arrowhead is between 7 to 11 cm long. It has a flat blade that is between 1 and 2.5 cm wide and 1-2 mm thick. The length of the cutting edges varies between 2 and 3 cm. In contrast, Merovingian arrowheads with barbs mostly have a significant larger width of 3-4 cm and cutting edges of 3-4 cm in length (See Figure 2). The front part of bodkin-arrowheads is approximately 4 cm long. The rectangular diameter tapers from a maximum of 3-4 mm towards the sharp point. ... Each of these arrowhead types are fitted with a socket that has an opening of about 8-9 mm to integrate the shaft. Arrow shafts were made of ash, hazel or wayfaring tree wood. ... Three winged tips usually have a 3-4 centimetre long thorn ... The weight of the socketed tips differs between 10-12 grams for mid-sized forms, to over 20 grams for large broadheads. ... One rhombic shaped artefact had an interesting three-layer (sandwich) structure constructed of different sorts of steel (See Figure 3). The core part consisted of mostly ferritic iron with 180 HV1. On the outside there were two slightly harder layers of ferritic/perlitic iron with 190 HV1."
+  status: unverified
+
+riesch-2019-bow-and-velocity:
+  source: riesch-2019-early-medieval-arrowhead-shield-experiments
+  locator: "Experimental Setup & Shield Targets ([extracted.md#L17-L21](../sources/verisimilitude/riesch-2019-early-medieval-arrowhead-shield-experiments/extracted.md#L17-L21))"
+  epistemic_grade: experimental_archaeology
+  quote: "two flat 90 centimetre wide target-shields, made out of 9 mm thick limewood boards. One of them remained uncovered whilst the front of the other was covered with tanned cow leather with a thickness of 2.5mm. ... On the shooting ground a modern longbow made of fibre-reinforced cherry wood was used. The bow had a 72 pound draw weight and accelerated the arrows, which had shafts of pine wood, to a speed of 49 meters per second, measured 50 cm after arrow release. Depending on the design of the iron tips the arrows weighed between 40 and 48 grams. The shooting distance towards the shields was 15 meters."
+  status: unverified
+
+riesch-2019-shield-penetration:
+  source: riesch-2019-early-medieval-arrowhead-shield-experiments
+  locator: "Shield Penetration & Broadhead Efficiency ([extracted.md#L23-L25](../sources/verisimilitude/riesch-2019-early-medieval-arrowhead-shield-experiments/extracted.md#L23-L25))"
+  epistemic_grade: experimental_archaeology
+  quote: "The standard type arrowheads pierced 5-6 cm through, but the increasing diameter of the socket always prevented better penetration. For the same reason, bodkins with sockets showed no relevant higher efficiency than arrowheads with a narrow blade. ... eight of ten hits stuck more or less parallel with the grain. ... The wide broadheads had only 75% efficiency compared with the narrow tips. ... The wooden shield with no leather cover broke in two halves when hit both by a bodkin and a massive barbed broadhead. The arrow shafts went 10-11 cm through."
+  status: unverified
+
+turner-2002-polearm-theory:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "pp. 142–143 ([extracted.txt#L6284-L6314](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L6284-L6314))"
+  quote: "As an aside, if the pole arm has a long, thin head, like a pole-axe, it has a larger moment of inertia around the head when rotated in the plane of the strike, than if rotated on an axis that passes from one edge of the head to the other. This can slightly throw off the percussion point determination ... Pole-arms might be used similarly, in which case the percussion point, relative to the head, gives the bottom hand location. ... So I’ll speculate that the top hand stays at the percussion point, but more research and experimentation are called for."
+  status: unverified
+
+turner-2002-untested-cutting:
+  source: turner-2002-sword-dynamics-impact-mechanics
+  locator: "p. 152 ([extracted.txt#L6681-L6690](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L6681-L6690))"
+  quote: "Given a variety of blade edges, what is the function of impact distance to blade-obliquity, in a variety of materials? Basically, if your blade isn’t aligned with the impact, how much does it matter? ... What is the curve of impact distance versus the amount that a given cut is drawn back, as a function of the draw angle? How much draw makes a draw cut work? ... What is the effect of edge thickness angle on penetration, again in a variety of materials? ... How is the maximum force deliverable in a thrust, a function of blade stiffness, end to end?"
+  status: unverified

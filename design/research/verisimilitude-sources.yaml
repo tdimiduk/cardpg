@@ -706,6 +706,124 @@ modeling_armor_weapons_combat:
             type: "empirical literature verification"
             author: "tdimiduk (human)"
             summary: "Peer-reviewed experimental archaeology paper (Antiquity 83) quantifying Bronze Age leather vs. 0.9 mm sheet-copper shield durability, rolled-rim energy dispersion, and boss vulnerability."
+      - type: journal_article
+        title: "External ballistics of Pleistocene hand-thrown spears: experimental performance data and implications for human evolution"
+        author: "Annemieke Milks, David Parker, Matt Pope"
+        year: 2019
+        doi_or_url: "https://doi.org/10.1038/s41598-018-37904-w"
+        local_archive: "sources/verisimilitude/milks-2019-hand-thrown-spear-ballistics"
+        epistemic_grade: "primary_academic"
+        publication: "Scientific Reports"
+        description: >
+          High-speed video (1000 fps) external ballistics experiment (n=6 trained
+          javelin athletes, 120 throws with 760 g and 800 g untipped wooden spears
+          across 5-25 m and distance trials), quantifying release and impact
+          velocities (11.8-33.3 m/s), aimed impact kinetic energies (71-179 J, mean
+          107.6 J; 65-444 J all throws), momentum (10-17 kg*m/s), trajectories, and
+          hit probabilities by distance.
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Peer-reviewed open-access experimental ballistics dataset (Sci. Rep. 9:820, PMC6347593) quantifying human hand-thrown untipped spear velocity, kinetic energy, momentum, and distance accuracy."
+      - type: journal_article
+        title: "Forces generated in stabbing attacks: an evaluation of the utility of the mild, moderate and severe scale"
+        author: "G. Nolan, S. V. Hainsworth, G. N. Rutty"
+        year: 2018
+        doi_or_url: "https://doi.org/10.1007/s00414-017-1702-7"
+        local_archive: "sources/verisimilitude/nolan-2018-stabbing-attack-forces"
+        epistemic_grade: "primary_academic"
+        publication: "International Journal of Legal Medicine"
+        description: >
+          Forensic biomechanics study (3,204 instrumented dynamometer stabbing and
+          blunt-force trials across adult male and female volunteers using knives and
+          screwdrivers into skin simulant, pork thigh, and pork ribs, plus MTS
+          tip/edge penetration baselines), quantifying minimal and peak forces (N) for
+          stabbing, punch, slap, push, and bone/tissue penetration.
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Peer-reviewed open-access forensic biomechanics dataset (Int. J. Legal Med. 132:229-236, PMC5748396) with complete Table 1 and Table 2 force measurements."
+      - type: thesis
+        title: "Motion and physiology analysis of the Medieval Combat Sport"
+        author: "Mojtaba Mohammadalizadeh"
+        year: 2023
+        doi_or_url: "https://lutpub.lut.fi/bitstream/handle/10024/165268/Thesis_%20Mohammadalizadeh__Mojtaba.pdf?sequence=1&isAllowed=y"
+        local_archive: "sources/verisimilitude/mohammadalizadeh-2023-armored-combat-kinematics"
+        epistemic_grade: "primary_academic"
+        publication: "LUT University"
+        description: >
+          Master's thesis (103 pp.) instrumenting an armored medieval-combat athlete
+          (~35 kg armor) with a 240 Hz XSENS MVN Link 23-IMU suit across fresh
+          maximum-output strikes and three 90 s duel rounds, quantifying hand, shield-
+          hand, and kicking velocities (4.02-6.96 m/s) and round-to-round fatigue
+          decay (note: sword-mounted IMU drifted near metal armor and was excluded, so
+          speeds represent hand/wrist kinematics rather than distal blade-tip impact
+          energy).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Open-access LUT University MSc thesis (CC BY 4.0) providing 240 Hz full-body IMU strike-hand, shield-hand, and kick velocities in ~35 kg plate armor across maximum output and fatigued 90 s bouts."
+      - type: journal_article
+        title: "Basics of Theoretical Foundations in Historic Experimental Studies in the Sense of Practicability"
+        author: "Boris Dreyer"
+        year: 2026
+        doi_or_url: "https://exarc.net/ark:/88735/10858"
+        local_archive: "sources/verisimilitude/dreyer-2026-experimental-arcuballista-artillery"
+        epistemic_grade: "experimental_archaeology"
+        publication: "EXARC Journal"
+        description: >
+          Experimental archaeology report (Issue 2026/3, CC BY 4.0) documenting
+          instrumented 1:1 replicas of a 55.1 lb Gaulish arcuballista (35-51 m/s bolt
+          velocities, 7-8 shots/min, 260 m theoretical 45-degree range), a 56 lb
+          Hungarian composite bow (55 m/s), and Roman torsion artillery (Ampurias
+          scorpio and Orsova torsion gun shooting 125-140 g iron-tipped bolts at 55-77
+          m/s at 170 kg pull weight, 9-12 shots/min).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Tier 4 experimental archaeology paper (EXARC Journal 2026/3) passing 4-Filter Protocol: instrumented velocity/pull-weight measurements on 1:1 non-commercial academic replicas (FAU Erlangen-Nurnberg)."
+      - type: thesis
+        title: "Lethal Threshold: The Evolutionary Implications of Middle Pleistocene Wooden Spears"
+        author: "Annemieke Grace Milks"
+        year: 2018
+        doi_or_url: "https://discovery.ucl.ac.uk/id/eprint/10045809/"
+        local_archive: "sources/verisimilitude/milks-2018-wooden-spear-lethal-threshold"
+        epistemic_grade: "primary_academic"
+        publication: "University College London (UCL Discovery)"
+        description: >
+          PhD thesis (455 pp.) combining human spear-thrusting performance trials with
+          bayonet-trained military personnel (impact velocity 2.80-6.26 m/s, peak
+          axial force 362-1,120 N into PermaGel), trained athlete spear-throwing
+          ballistics (11.8-33.3 m/s, 65-444 J), and drop-tower/terminal penetration
+          experiments with untipped wooden spears.
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Open-access UCL PhD thesis providing primary human spear-thrusting velocity and axial force measurements alongside thrown-spear external and terminal ballistics."
+      - type: book
+        title: "The Crossbow, Mediaeval and Modern, Military and Sporting: Its Construction, History and Management"
+        author: "Ralph Payne-Gallwey"
+        year: 1903
+        doi_or_url: "https://archive.org/details/TheCrossbowMediaevalAndModern"
+        local_archive: "sources/verisimilitude/payne-gallwey-1903-crossbow"
+        epistemic_grade: "historical_treatise"
+        publication: "Longmans, Green, and Co."
+        description: >
+          Historical monograph and experimental treatise documenting construction,
+          prod materials (wood, horn-sinew composite, steel), spanning mechanisms
+          (goat's-foot lever, windlass, cranequin), draw weights, bolt dimensions and
+          weights, and measured shooting ranges of medieval and early modern European
+          crossbows and Turkish bows.
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Public-domain Internet Archive scan and OCR text PDF of Payne-Gallwey (1903), foundational historical reference on medieval crossbow mechanics, bolt weights, and range trials."
 
 ---
 modeling_physical_costs_of_effort:
@@ -1118,6 +1236,182 @@ modeling_physical_costs_of_effort:
             type: "empirical literature verification"
             author: "tdimiduk (human)"
             summary: "Peer-reviewed occupational biomechanics trial (Int. J. Ind. Ergon. 30) establishing posture-dependent shoulder-girdle endurance decay equations and disproving Rohmert's 5%-20% MVC indefinite-hold asymptote."
+      - type: report
+        title: "Evaluation of Impact and Continuous Noise Exposure, Hearing Loss, Heat Stress, and Whole Body Vibration at a Hammer Forge Company"
+        author: "Scott E. Brueck, Judith Eisenberg, Edward Zechmann, William J. Murphy, Thais C. Morata, Edward Krieg"
+        year: 2016
+        doi_or_url: "https://www.cdc.gov/niosh/hhe/reports/pdfs/2007-0075-3251.pdf"
+        local_archive: "sources/verisimilitude/niosh-2016-hammer-forge-impact-noise"
+        epistemic_grade: "governmental_standard"
+        publication: "NIOSH Health Hazard Evaluation Report No. 2007-0075-3251"
+        description: >
+          CDC/NIOSH 100 kHz impulse noise telemetry, ISL acoustic mannequin head
+          attenuation testing, audiogram screening (n=4,750), and forge WBGT heat-
+          stress evaluation, quantifying steel-on-steel hammer forging impact peaks
+          (147-148 dB SPL, 0.138-0.398 ms rise times, 2,000 Hz structural ringing),
+          hearing-protection peak attenuation (20-30 dB), and thermal work exposure
+          (80-93 F WBGT).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Peer-reviewed/governmental CDC NIOSH HHE field report (No. 2007-0075-3251) quantifying steel-on-steel acoustic impulse spectra, mannequin attenuation, and industrial heat stress."
+      - type: journal_article
+        title: "Physiological Tolerance Times while Wearing Explosive Ordnance Disposal Protective Clothing in Simulated Environmental Extremes"
+        author: "Ian B. Stewart, Kelly L. Stewart, Charles J. Worringham, Joseph T. Costello"
+        year: 2014
+        doi_or_url: "https://doi.org/10.1371/journal.pone.0083740"
+        local_archive: "sources/verisimilitude/stewart-2014-eod-armor-thermal-tolerance"
+        epistemic_grade: "primary_academic"
+        publication: "PLoS ONE"
+        description: >
+          Randomized controlled crossover chamber trial (n=8 males, 72 trials under
+          ASTM F2668-07) wearing a 33.4 kg encapsulated Med-Eng EOD9 suit and helmet
+          across 21, 30, and 37 C WBGT at 2.5, 4.0, and 5.5 km/h walking speeds,
+          quantifying tolerance times (10-60 min), sweat rates (mean 1.11 kg/h, up to
+          2.7 kg/h), cardiovascular termination (90% HRmax in 69.4% of trials), and
+          core temperature trajectories.
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Peer-reviewed open-access environmental physiology chamber trial (PLoS ONE 9(2):e83740, PMC3931617) quantifying encapsulated heavy-armor physiological tolerance times and cardiovascular vs. thermal termination limits."
+      - type: journal_article
+        title: "Improving Spatial Hearing when Wearing Ski Helmets in Order to Increase Safety on Ski Slopes"
+        author: "Josef Seebacher, Markus Posch, Philipp Zelger, Elena Pocecco, Martin Burtscher, Patrick G. Zorowka, Gerhard Ruedl"
+        year: 2022
+        doi_or_url: "https://doi.org/10.3390/ijerph192315905"
+        local_archive: "sources/verisimilitude/seebacher-2022-helmet-auditory-localization"
+        epistemic_grade: "primary_academic"
+        publication: "International Journal of Environmental Research and Public Health"
+        description: >
+          Anechoic-chamber repeated-measures crossover experiment (12-speaker
+          360-degree array at 60/65/70 dB SPL, n=13 analyzed) comparing bare head
+          against ear-covering ski helmet and acoustically open prototype, quantifying
+          >20 dB HL threshold degradation at 4-8 kHz, RMS azimuthal localization error
+          increase (24.7 deg to 42.6 deg), and 5x front-back confusion rate increase
+          (2/108 to 10/108).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Peer-reviewed open-access psychoacoustics experiment (IJERPH 19(23):15905, PMC9740411) quantifying ear-covering helmet high-frequency attenuation and spatial localization loss."
+      - type: journal_article
+        title: "Protective Football Headgear and Peripheral Visuomotor Ability in NCAA Football Athletes: The Role of Facemasks and Visors"
+        author: "Christopher G. Ballmann, Austin C. Covington, Ronald A. Miller, Rebecca R. Rogers"
+        year: 2021
+        doi_or_url: "https://doi.org/10.3390/jfmk6020034"
+        local_archive: "sources/verisimilitude/ballmann-2021-facemask-visor-peripheral-vision"
+        epistemic_grade: "primary_academic"
+        publication: "Journal of Functional Morphology and Kinesiology"
+        description: >
+          Randomized repeated-measures crossover Dynavision D2 study (n=14 NCAA
+          Division I players) quantifying peripheral visuomotor target hits and
+          reaction times across outer rings (38.2, 52.5, 65.5 deg) and quadrants under
+          barehead, facemask cages (light/medium/heavy/extra-heavy), and tinted visors
+          (90%+ clear, 48% smoke, 28% mirror VLT).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Peer-reviewed open-access visuomotor crossover trial (JFMK 6(2):34, PMC8167592) quantifying facial bar and visor tint degradation of peripheral visual reaction time and lower-quadrant hits."
+      - type: journal_article
+        title: "Heat strain in professional firefighters: physiological responses to a simulated smoke dive in extremely hot environments and the subsequent recovery phase"
+        author: "Mariann Sandsund, Elisabeth Aamodt, Julie Renberg"
+        year: 2024
+        doi_or_url: "https://doi.org/10.2486/indhealth.2023-0151"
+        local_archive: "sources/verisimilitude/sandsund-2024-turnout-gear-heat-strain"
+        epistemic_grade: "primary_academic"
+        publication: "Industrial Health"
+        description: >
+          Standardized live-fire/smoke-dive drill (n=19 professional firefighters in
+          low-permeability insulated turnout gear, balaclava, helmet, SCBA, and gloves
+          at 110-272 C ambient) with telemetric gastrointestinal core-temperature
+          pills and skin thermistors, quantifying uncompensable core temperature rise
+          rate (3.6 C/hr mean, range 1.8-6.0 C/hr), post-exertion thermal overshoot
+          (peak 39.6 +/- 0.5 C at 13.5 min recovery), and near-maximal heart rates
+          (185-190 bpm).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Peer-reviewed open-access occupational heat-strain study (Ind. Health 62(5):312-324, PMC11462405) quantifying encapsulated core temperature rise rate (C/hr) and post-exertion thermal overshoot."
+      - type: journal_article
+        title: "Reusable elastomeric air-purifying respirators: Physiologic impact on health care workers"
+        author: "Raymond J. Roberge, Aitor Coca, W. Jon Williams, Jeffrey B. Powell, Andrew J. Palmiero"
+        year: 2010
+        doi_or_url: "https://doi.org/10.1016/j.ajic.2009.11.006"
+        local_archive: "sources/verisimilitude/roberge-2010-elastomeric-respirator-physiology"
+        epistemic_grade: "primary_academic"
+        publication: "American Journal of Infection Control"
+        description: >
+          NIOSH NPPTL controlled 1-hour laboratory trial (n=10 subjects walking at 1.7
+          and 2.5 mph) measuring enclosed-facepiece dead-space gas concentrations
+          (2.47-2.50% CO2, 17.81-17.85% O2), reduced breathing frequency compensated
+          by higher tidal volume, and elevated transcutaneous PCO2 (>45 mmHg in 40-50%
+          of subjects).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Peer-reviewed open-access NIOSH respiratory physiology trial (Am. J. Infect. Control 38(5):380-386, PMC7115335) quantifying enclosed-facepiece CO2/O2 dead space and hypercapnic ventilatory shifts."
+      - type: journal_article
+        title: "Effect of Hearing and Head Protection on the Localization of Tonal and Broadband Reverse Alarms"
+        author: "Chantal Laroche, Christian Giguere, Veronique Vaillancourt, Kathleen Marleau, Marie-France Cadieux, Karine Giguere, Yves Saint-Vincent, Hugues Nelisse"
+        year: 2022
+        doi_or_url: "https://doi.org/10.1177/0018720821992223"
+        local_archive: "sources/verisimilitude/laroche-2022-head-hearing-protection-localization"
+        epistemic_grade: "primary_academic"
+        publication: "Human Factors"
+        description: >
+          Two-experiment sound localization study (n=72 per experiment, 8-speaker
+          360-degree array in 80 dBA diffuse noise) testing open-ear helmets, hearing
+          protection devices, and double protection, quantifying localization
+          degradation (-12% to -52%), front-back confusion increases (+4% to +14%),
+          and collapse to 14-18% under double protection, while synthesizing Abel et
+          al. (2009) military ear-covering helmet localization (94% to 80%).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Peer-reviewed open-access human factors acoustics trial (Hum. Factors 64(7):1176-1195, PMC9574903) quantifying headgear and ear-occlusion sound localization degradation."
+      - type: journal_article
+        title: "Facemasks Block Lower Visual Field in Youth Ice Hockey"
+        author: "Kaitlyn Critelli, Vassilis Demiris, Brooke N. Klatt, Benjamin Crane, Eric R. Anson"
+        year: 2021
+        doi_or_url: "https://doi.org/10.3389/fspor.2021.787182"
+        local_archive: "sources/verisimilitude/critelli-2021-facemask-lower-visual-field"
+        epistemic_grade: "primary_academic"
+        publication: "Frontiers in Sports and Active Living"
+        description: >
+          Adaptive 2AFC LED visual-field staircase trial (n=27 analyzed youth
+          athletes) measuring inferior visual angle threshold (VAT) degradation from
+          face-covering masks (11.4 +/- 5.9 deg unmasked to 20.3 +/- 8.0 deg masked,
+          ~8.9 deg lower-field loss, ~20% peripheral visibility reduction).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Peer-reviewed open-access visual-field psychophysics study (Front. Sports Act. Living 3:787182, PMC8685261) ingested via Frontiers OA full-text HTML quantifying lower visual-field angle loss."
+      - type: journal_article
+        title: "The Effect of Football Shoulder Pads on Pulmonary Function"
+        author: "J. Richard Coast, Jessica L. Baronas, Colleen Morris, K. Sean Willeford"
+        year: 2005
+        doi_or_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3899652/"
+        local_archive: "sources/verisimilitude/coast-2005-shoulder-pads-pulmonary-function"
+        epistemic_grade: "primary_academic"
+        publication: "Journal of Sports Science and Medicine"
+        description: >
+          Repeated-measures spirometry study (n=24) evaluating rigid upper-body
+          shoulder pads extending to the xiphoid process, quantifying ~150 mL
+          reductions in FVC and FEV1.0 (p<0.001) with unchanged FEV1.0/FVC and PEFR,
+          and synthesizing oxygen-cost penalties of chest-wall restriction (+20%
+          respiratory O2 cost at 90 L/min VE; ~5% VO2max reduction).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Peer-reviewed open-access respiratory mechanics trial (J. Sports Sci. Med. 4(4):367-371, PMC3899652) quantifying rigid upper-torso armor spirometric restriction."
 
 ---
 modeling_injury_damage_harm:
@@ -1457,6 +1751,140 @@ modeling_injury_damage_harm:
             type: "empirical literature verification"
             author: "tdimiduk"
             summary: "Empirical literature benchmark for Snake Bite in South Asia: A Review."
+      - type: journal_article
+        title: "Experimental and numerical replication of blunt ballistic impact on a male thorax surrogate: study of rib fractures and lung injuries predictions"
+        author: "Lucas Dancerel-Bourlon, Martin Chaufer, Christophe Bracq, Pascal Delille, Nicolas Bourdet, Remy Willinger, Caroline Deck, Franck Lauro, Christophe Robbe"
+        year: 2025
+        doi_or_url: "https://doi.org/10.3389/fbioe.2025.1704069"
+        local_archive: "sources/verisimilitude/dancerel-bourlon-2025-thorax-babt-rib-lung"
+        epistemic_grade: "primary_academic"
+        publication: "Frontiers in Bioengineering and Biotechnology"
+        description: >
+          Experimental and finite-element replication of 18 experimental (SurHUByx)
+          and 15 numerical (SurHUByx FEM) behind-armor blunt trauma thoracic impacts
+          scaled to a 50th-percentile male (77 kg, 1.78 m), quantifying rib fracture
+          risk (44.84% at 44 mm BFD; 50% at 46.38 mm BFD or 0.21-0.30% rib strain) and
+          lung injury risk (52.45% at 44 mm BFD; 50% at 43.19 mm BFD or 0.248 MPa/ms)
+          against the NIJ clay baseline.
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Peer-reviewed open-access BABT biomechanics study (Front. Bioeng. Biotechnol. 13:1704069, PMC12711741) calibrating human thoracic surrogate rib-fracture and lung-injury risk curves against 44 mm BFD."
+      - type: journal_article
+        title: "Incorporation of CPR Data into ATD Chest Impact Response Requirements"
+        author: "Matthew R. Maltese, Robert J. Rupp, Jonathan S. Rupp, Kristy B. Arbogast"
+        year: 2010
+        doi_or_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3242555/"
+        local_archive: "sources/verisimilitude/maltese-2010-pmhs-thorax-high-mass-impact"
+        epistemic_grade: "primary_academic"
+        publication: "Annals of Advances in Automotive Medicine"
+        description: >
+          Thoracic biomechanics study contrasting high-mass low-velocity PMHS sternal
+          hub impact corridors (23.4 kg at 6.7 m/s, ~525 J, 50-70 mm deflection,
+          1,000-3,500 N dynamic force) against quasi-static CPR loading (0.25 m/s,
+          38-51 mm, 100-600 N), quantifying thoracic viscoelastic rate dependence,
+          inertial masking, and age-related chest stiffness (20-yr-old vs. 63-yr-old).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Peer-reviewed open-access PMHS thoracic impact corridor study (Ann. Adv. Automot. Med. 54:119-130, PMC3242555) quantifying high-mass low-velocity vs. quasi-static chest deflection and force-rate sensitivity."
+      - type: journal_article
+        title: "Dynamic Response Due to Behind Helmet Blunt Trauma Measured with a Human Head Surrogate"
+        author: "Candice J. Freitas, James T. Mathis, Nicole Scott, Richard P. Bigger, Joseph MacKiewicz"
+        year: 2014
+        doi_or_url: "https://doi.org/10.7150/ijms.8079"
+        local_archive: "sources/verisimilitude/freitas-2014-behind-helmet-blunt-trauma"
+        epistemic_grade: "primary_academic"
+        publication: "International Journal of Medical Sciences"
+        description: >
+          Experimental head-surrogate study (>70 instrumented tests on refreshed
+          human-cranium HHS with Hybrid III neck, LWH para-aramid helmet with 7-pad
+          vs. 5-pad liners and 5 mm vs. 7 mm B4C rigid ceramic appliques), quantifying
+          HIC severity thresholds, cranial fracture strain (>-0.4%), intracranial
+          pressure, and padding-vs-rigid-plate coupling reversal.
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Peer-reviewed open-access cranial BABT study (Int. J. Med. Sci. 11(5):409-425, PMC3970092) quantifying HIC/strain skull fracture limits and soft-shell vs. rigid-applique padding coupling mechanics."
+      - type: journal_article
+        title: "Evaluation of the Fall Protection of Type I Industrial Helmets"
+        author: "John Z. Wu, Christopher S. Pan, Bryan M. Cobb, Ashley Moorehead, Tsui-Ying Kau, Brad M. Wimer"
+        year: 2022
+        doi_or_url: "https://doi.org/10.1007/s10439-022-02922-3"
+        local_archive: "sources/verisimilitude/wu-2022-suspension-vs-foam-helmet-attenuation"
+        epistemic_grade: "primary_academic"
+        publication: "Annals of Biomedical Engineering"
+        description: >
+          NIOSH drop-impact study (N=200 Hybrid III headform tests at 4 m/s from 1.5 m
+          onto plywood and concrete) directly comparing barehead (314-507 g, HIC15
+          745-2201) against rigid-shell web-suspension-only helmets (138-197 g, HIC15
+          566-644, 16-68% AIS 3 risk) and suspension-plus-foam helmets (69-75 g, HIC15
+          211-339, 3-28% AIS 3 risk).
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Peer-reviewed open-access NIOSH impact biomechanics study (Ann. Biomed. Eng., PMC9885975) quantifying barehead vs. suspension-only vs. padded-liner head acceleration and HIC15 attenuation."
+      - type: journal_article
+        title: "Evaluation of the shock absorption performance of construction helmets under repeated top impacts"
+        author: "John Z. Wu, Christopher S. Pan, Brad M. Wimer"
+        year: 2019
+        doi_or_url: "https://doi.org/10.1016/j.engfailanal.2018.10.015"
+        local_archive: "sources/verisimilitude/wu-2019-helmet-repeated-impact-degradation"
+        epistemic_grade: "primary_academic"
+        publication: "Engineering Failure Analysis"
+        description: >
+          NIOSH repeated-impact drop testing (N=80 drops with 3.6 kg impactor from
+          0.30-2.03 m, 2.4-6.3 m/s, 10.6-71.7 J) on Type I helmets, quantifying
+          transmitted force (2.53 +/- 0.025 kN at 54.4 J vs. 4.45 kN ceiling) and
+          identifying a 43.1 J endurance threshold above which n>=4-5 blows cause
+          cumulative structural degradation.
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Peer-reviewed open-access NIOSH repeated-impact failure study (Eng. Fail. Anal. 96:330-339, PMC6760905) establishing helmet repeated-impact endurance limits."
+      - type: journal_article
+        title: "Biomechanical Perspectives on Concussion in Sport"
+        author: "Steven Rowson, Jonathan G. Beckwith, Jeffrey J. Chu, David S. Leonard, Richard M. Greenwald, Stefan M. Duma"
+        year: 2016
+        doi_or_url: "https://doi.org/10.1097/JSA.0000000000000121"
+        local_archive: "sources/verisimilitude/rowson-2016-rotational-linear-concussion-padding"
+        epistemic_grade: "primary_academic"
+        publication: "Sports Medicine and Arthroscopy Review"
+        description: >
+          Biomechanical concussion synthesis establishing linear acceleration (g) and
+          rotational acceleration (rad/s^2) concussion baselines across sports and
+          impact reconstruction datasets (98-105 g, 4,030-6,432 rad/s^2; baseball mask
+          26-42 g / 1,974-5,266 rad/s^2) and explaining why 2-3x thicker compliant
+          padding attenuates both low- and high-energy impacts without bottoming out.
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Peer-reviewed open-access sports biomechanics review (Sports Med. Arthrosc. Rev., PMC4975525) quantifying linear/rotational concussion thresholds and helmet liner thickness-compliance mechanics."
+      - type: journal_article
+        title: "A new biomechanical FE model for blunt thoracic impact"
+        author: "Martin Chaufer, Remy Delille, Benoit Bourel, Christophe Marechal, Franck Lauro, Olivier Mauzac, Sebastien Roth"
+        year: 2023
+        doi_or_url: "https://doi.org/10.3389/fbioe.2023.1152508"
+        local_archive: "sources/verisimilitude/chaufer-2023-surhubyx-fem-thorax-babt"
+        epistemic_grade: "primary_academic"
+        publication: "Frontiers in Bioengineering and Biotechnology"
+        description: >
+          Finite-element thoracic model (SurHUByx FEM) calibrated against Bir et al.
+          (2004) N=13 PMHS blunt ballistic impact corridors across three impactor
+          mass-velocity regimes (140 g at 20 m/s = 28 J, 140 g at 40 m/s = 112 J, and
+          30 g at 60 m/s = 54 J), validating sternal displacement-time and force-time
+          corridors.
+        vetting:
+          - date: "2026-11-24"
+            type: "empirical literature verification"
+            author: "worker_archivist_1"
+            summary: "Peer-reviewed open-access FE validation study (Front. Bioeng. Biotechnol. 11:1152508, PMC10073536) ingested via Frontiers OA full-text HTML documenting Bir et al. (2004) PMHS thoracic blunt-impact corridors."
 
 ---
 weaponry_and_armaments:
