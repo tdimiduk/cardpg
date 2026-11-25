@@ -2,8 +2,6 @@
 
 module Frontend.Game.SidebarRight where
 
-import Control.Monad.Fix (MonadFix)
-
 import Data.List (find)
 import Data.Map qualified as Map
 import Data.Text qualified as T

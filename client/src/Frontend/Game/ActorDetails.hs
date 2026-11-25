@@ -5,7 +5,6 @@ module Frontend.Game.ActorDetails
   ( actorDetailsWidget
   ) where
 
-import Control.Monad.Fix (MonadFix)
 import Reflex.Dom.Core hiding (button)
 import Prelude hiding (filter, id, map)
 

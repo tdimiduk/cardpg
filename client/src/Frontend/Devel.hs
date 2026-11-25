@@ -16,7 +16,6 @@ import Network.Wai (Application, pathInfo, requestMethod, responseLBS)
 import Network.Wai.Application.Static (defaultWebAppSettings, staticApp)
 import Network.Wai.Handler.Warp (run)
 import Network.WebSockets (defaultConnectionOptions)
-import Data.Maybe (fromMaybe)
 import Reflex.Dom.Core
 import System.Environment (lookupEnv)
 import WaiAppStatic.Types (MaxAge (NoMaxAge), ssMaxAge)

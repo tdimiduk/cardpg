@@ -104,22 +104,31 @@ parseRole roleStr
       RolePlayer (ActorId rId)
   | otherwise = RoleUnassigned
 
+data ClientData = ClientData
+  { id :: UUID
+  , name :: Maybe Text
+  , role :: ClientRole
+  }
+
+clientProfileData :: (Applicative m, Prerender t m) => m (Dynamic t (Maybe ClientData))
+clientProfileData = prerender (pure Nothing) $ liftJSM $ do
+  mCid <- loadOrCreateClientId
+  mName <- localStorageGet "cardpg_client_name"
+  role <- maybe RoleUnassigned parseRole <$> localStorageGet "cardpg_client_role"
+
+  case mCid of
+    Nothing -> return Nothing
+    Just clientId -> return $ Just $ ClientData clientId mName role
+
 appWidget :: (MonadWidget t m, Prerender t m) => T.Text -> m ()
 appWidget wsBaseUrl = do
-  profileDyn <- prerender (pure Nothing) $ liftJSM $ do
-    mCid <- loadOrCreateClientId
-    mName <- localStorageGet "cardpg_client_name"
-    role <- maybe RoleUnassigned parseRole <$> localStorageGet "cardpg_client_role"
-
-    case mCid of
-      Nothing -> return Nothing
-      Just clientId -> return $ Just (clientId, mName, role)
-
+  profileDyn <- clientProfileData
   pb <- getPostBuild
+
   let clientReadyEvt = fmapMaybe id $ leftmost [current profileDyn <@ pb, updated profileDyn]
-  _ <- widgetHold (divS (S.p S.S4 <> S.textCenter <> S.text S.Gray 5) (text "Loading Profile...")) $ ffor clientReadyEvt $ \(clientId, mName, initialRole) -> do
+  _ <- widgetHold (divS (S.p S.S4 <> S.textCenter <> S.text S.Gray 5) (text "Loading Profile...")) $ ffor clientReadyEvt $ \clientData -> do
     (identityUpdateEvt, triggerIdentityUpdate) <- newTriggerEvent
-    identityDyn <- holdDyn (fmap (,initialRole) mName) identityUpdateEvt
+    identityDyn <- holdDyn (fmap (,clientData.role) clientData.name) identityUpdateEvt
 
     (openEvt, triggerOpen) <- newTriggerEvent
 
@@ -135,7 +144,7 @@ appWidget wsBaseUrl = do
               RolePlayer (ActorId uuid) -> "player:" <> UUID.toText uuid
         localStorageSet "cardpg_client_role" roleStr
 
-    rec let wsUrl = wsBaseUrl <> "?clientId=" <> T.pack (show clientId)
+    rec let wsUrl = wsBaseUrl <> "?clientId=" <> T.pack (show clientData.id)
             reqsEncoded = fmap (map (decodeUtf8 . BL.toStrict . encode)) taggedReqs
         (wsOpenEvt, pushEvt, taggedResps) <- connectWebSocket wsUrl reqsEncoded
 
@@ -143,7 +152,10 @@ appWidget wsBaseUrl = do
 
         (_, requests) <-
           runRequesterT
-            (runGameT sessionState (appMainWidget mName initialRole triggerIdentityUpdate openEvt identityDyn))
+            ( runGameT
+                sessionState
+                (appMainWidget clientData.name clientData.role triggerIdentityUpdate openEvt identityDyn)
+            )
             responses
         (taggedReqs, responses) <- tagRequests requests taggedResps
 

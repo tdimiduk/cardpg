@@ -3,7 +3,6 @@ module Frontend.Util where
 import Control.Monad.Fix (MonadFix)
 import Data.Map qualified as Map
 import Data.Set qualified as Set
-import Data.Text (Text)
 import Reflex.Dom.Core
 
 -- | widgetHold that automatically flattens inner events.
