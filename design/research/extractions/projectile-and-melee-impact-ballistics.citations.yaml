@@ -326,11 +326,13 @@ riesch-2019-shield-penetration:
 turner-2002-polearm-theory:
   source: turner-2002-sword-dynamics-impact-mechanics
   locator: "pp. 142–143 ([extracted.txt#L6284-L6314](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L6284-L6314))"
+  epistemic_grade: practitioner_trial
   quote: "As an aside, if the pole arm has a long, thin head, like a pole-axe, it has a larger moment of inertia around the head when rotated in the plane of the strike, than if rotated on an axis that passes from one edge of the head to the other. This can slightly throw off the percussion point determination ... Pole-arms might be used similarly, in which case the percussion point, relative to the head, gives the bottom hand location. ... So I’ll speculate that the top hand stays at the percussion point, but more research and experimentation are called for."
   status: unverified
 
 turner-2002-untested-cutting:
   source: turner-2002-sword-dynamics-impact-mechanics
   locator: "p. 152 ([extracted.txt#L6681-L6690](../sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics/extracted.txt#L6681-L6690))"
+  epistemic_grade: practitioner_trial
   quote: "Given a variety of blade edges, what is the function of impact distance to blade-obliquity, in a variety of materials? Basically, if your blade isn’t aligned with the impact, how much does it matter? ... What is the curve of impact distance versus the amount that a given cut is drawn back, as a function of the draw angle? How much draw makes a draw cut work? ... What is the effect of edge thickness angle on penetration, again in a variety of materials? ... How is the maximum force deliverable in a thrust, a function of blade stiffness, end to end?"
   status: unverified

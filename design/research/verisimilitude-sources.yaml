@@ -322,7 +322,7 @@ modeling_armor_weapons_combat:
         year: 2002
         doi_or_url: "http://web.tf.uni-kiel.de/matwis/amat/iss/kap_c/articles/2002_turner_sword_dynamics.pdf"
         local_archive: "sources/verisimilitude/turner-2002-sword-dynamics-impact-mechanics"
-        epistemic_grade: "secondary_academic"
+        epistemic_grade: "practitioner_trial"
         publication: "Association for Renaissance Martial Arts (ARMA)"
         description: >
           Rigid-body Newtonian dynamical treatise deriving weapon moment of inertia,
