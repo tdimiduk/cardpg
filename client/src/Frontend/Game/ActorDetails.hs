@@ -16,7 +16,7 @@ import Frontend.Game.ActorDetails.Assets (equippedWidget, traitsWidget)
 import Frontend.Game.ActorDetails.Consequences (consequencesWidget)
 import Frontend.Game.ActorDetails.Deck (deckWidget)
 import Frontend.Game.ActorDetails.Stats (statsWidget)
-import Frontend.Game.Class (GameWidget, MonadGame)
+import Frontend.Game.Class (GameWidget)
 import Frontend.Util (dynE)
 
 import Frontend.Style.Common

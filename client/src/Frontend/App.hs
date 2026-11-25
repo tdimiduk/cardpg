@@ -25,6 +25,7 @@ import Data.UUID.Types qualified as UUID
 import Frontend.Editor (editorWidget)
 import Frontend.Style.DSL qualified as S
 import Frontend.Util (widgetHoldE)
+import Language.Javascript.JSaddle (JSM, eval, fromJSVal, jsg, liftJSM, valToText, (#))
 import Reflex.Dom.Core hiding (button)
 import Reflex.Dom.GadtApi.WebSocket (TaggedResponse, tagRequests)
 
@@ -40,6 +41,9 @@ import Core.State
   , MapMode (..)
   , identifiedLookup
   )
+
+import Frontend.LocalStorage
+
 import Frontend.Game.ChronometerBar (chronometerBarWidget)
 import Frontend.Game.Class
 import Frontend.Game.Defense (DefenseAction (..), DefenseTarget (..))
@@ -48,7 +52,6 @@ import Frontend.Game.ExplorationBoard (explorationBoardWidget)
 import Frontend.Game.Hand (handWidget)
 import Frontend.Game.MapBoard (mapBoardWidget)
 import Frontend.Game.VigilanceTableau (vigilanceTableauWidget)
-import Language.Javascript.JSaddle (JSM, eval, fromJSVal, jsg, liftJSM, valToText, (#))
 
 import Frontend.Game.Planning (StagingState)
 import Frontend.Game.Sidebar (ViewMode (..), sidebarWidget)
@@ -91,23 +94,6 @@ loadOrCreateClientId :: JSM (Maybe UUID)
 loadOrCreateClientId = do
   cidVal <- eval getOrCreateClientIdJs
   UUID.fromText <$> valToText cidVal
-
--- | Reads a non-empty value from browser @localStorage@, returning 'Nothing'
--- if the key is absent or empty.
-localStorageGet :: Text -> JSM (Maybe Text)
-localStorageGet key = do
-  val <- jsg ("localStorage" :: Text) # ("getItem" :: Text) $ [key]
-  mfilter (not . T.null) <$> fromJSVal val
-
--- | Writes a key-value pair to browser @localStorage@.
-localStorageSet :: Text -> Text -> JSM ()
-localStorageSet key val =
-  void $ jsg ("localStorage" :: Text) # ("setItem" :: Text) $ [key, val]
-
--- | Removes a key from browser @localStorage@.
-localStorageRemove :: Text -> JSM ()
-localStorageRemove key =
-  void $ jsg ("localStorage" :: Text) # ("removeItem" :: Text) $ [key]
 
 -- | Parses a serialized 'ClientRole' stored in @localStorage@.
 parseRole :: Text -> ClientRole

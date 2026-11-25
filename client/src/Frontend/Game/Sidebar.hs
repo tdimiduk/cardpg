@@ -4,7 +4,6 @@
 module Frontend.Game.Sidebar where
 
 import Api.Types (ClientRole (..))
-import Control.Monad.Fix (MonadFix)
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Core.Primitives (ActorId (..))
 import Core.State (ActorState (..), MapMode (..))
