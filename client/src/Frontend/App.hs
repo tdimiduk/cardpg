@@ -9,6 +9,7 @@
 module Frontend.App (appWidget, headWidget, uiWidget) where
 
 import Control.Lens ((&), (.~))
+import Control.Monad (mfilter)
 import Control.Monad.Fix (MonadFix)
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Aeson (eitherDecode, encode)
@@ -47,7 +48,7 @@ import Frontend.Game.ExplorationBoard (explorationBoardWidget)
 import Frontend.Game.Hand (handWidget)
 import Frontend.Game.MapBoard (mapBoardWidget)
 import Frontend.Game.VigilanceTableau (vigilanceTableauWidget)
-import Language.Javascript.JSaddle (eval, liftJSM, valToText)
+import Language.Javascript.JSaddle (JSM, eval, fromJSVal, jsg, liftJSM, valToText, (#))
 
 import Frontend.Game.Planning (StagingState)
 import Frontend.Game.Sidebar (ViewMode (..), sidebarWidget)
@@ -65,46 +66,68 @@ appRoot = S.flexRow <> S.hScreen <> S.bgTransparent <> S.text1 <> S.overflowHidd
 mainContent :: Style
 mainContent = S.flexCol <> S.flex1 <> S.relative <> S.bgTransparent <> S.css "min-w-0" "min-width" "0"
 
+-- | JavaScript snippet that retrieves the persistent browser client UUID from
+-- @localStorage@ (@cardpg_client_id@), generating and storing a new UUID v4
+-- (using @crypto.randomUUID()@ with a @Math.random()@ fallback for non-secure
+-- contexts) if one does not already exist.
+getOrCreateClientIdJs :: String
+getOrCreateClientIdJs =
+  "(function() { \
+  \ var id = localStorage.getItem('cardpg_client_id'); \
+  \ if (!id) { \
+  \   id = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : \
+  \     'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) { \
+  \       var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8); \
+  \       return v.toString(16); \
+  \     }); \
+  \   localStorage.setItem('cardpg_client_id', id); \
+  \ } \
+  \ return id; \
+  \})()"
+
+-- | Loads the persistent client UUID from browser @localStorage@, generating
+-- and storing a new one if absent.
+loadOrCreateClientId :: JSM (Maybe UUID)
+loadOrCreateClientId = do
+  cidVal <- eval getOrCreateClientIdJs
+  UUID.fromText <$> valToText cidVal
+
+-- | Reads a non-empty value from browser @localStorage@, returning 'Nothing'
+-- if the key is absent or empty.
+localStorageGet :: Text -> JSM (Maybe Text)
+localStorageGet key = do
+  val <- jsg ("localStorage" :: Text) # ("getItem" :: Text) $ [key]
+  mfilter (not . T.null) <$> fromJSVal val
+
+-- | Writes a key-value pair to browser @localStorage@.
+localStorageSet :: Text -> Text -> JSM ()
+localStorageSet key val =
+  void $ jsg ("localStorage" :: Text) # ("setItem" :: Text) $ [key, val]
+
+-- | Removes a key from browser @localStorage@.
+localStorageRemove :: Text -> JSM ()
+localStorageRemove key =
+  void $ jsg ("localStorage" :: Text) # ("removeItem" :: Text) $ [key]
+
+-- | Parses a serialized 'ClientRole' stored in @localStorage@.
+parseRole :: Text -> ClientRole
+parseRole roleStr
+  | roleStr == "GM" = RoleGM
+  | Just uuidText <- T.stripPrefix "player:" roleStr
+  , Just rId <- UUID.fromText uuidText =
+      RolePlayer (ActorId rId)
+  | otherwise = RoleUnassigned
+
 appWidget :: (MonadWidget t m, Prerender t m) => T.Text -> m ()
 appWidget wsBaseUrl = do
   profileDyn <- prerender (pure Nothing) $ liftJSM $ do
-    cidVal <-
-      eval
-        ( "(function() { \
-          \ var id = localStorage.getItem('cardpg_client_id'); \
-          \ if (!id) { \
-          \   id = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : \
-          \     'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) { \
-          \       var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8); \
-          \       return v.toString(16); \
-          \     }); \
-          \   localStorage.setItem('cardpg_client_id', id); \
-          \ } \
-          \ return id; \
-          \})()"
-            :: String
-        )
-    cidStr <- valToText cidVal
-
-    nameVal <- eval ("localStorage.getItem('cardpg_client_name') || ''" :: String)
-    nameStr <- valToText nameVal
-
-    roleVal <- eval ("localStorage.getItem('cardpg_client_role') || ''" :: String)
-    roleStr <- valToText roleVal
-
-    let mCid = UUID.fromText cidStr
-        role =
-          if
-            | roleStr == "GM" -> RoleGM
-            | "player:" `T.isPrefixOf` roleStr ->
-                case UUID.fromText (T.drop 7 roleStr) of
-                  Just rId -> RolePlayer (ActorId rId)
-                  Nothing -> RoleUnassigned
-            | otherwise -> RoleUnassigned
+    mCid <- loadOrCreateClientId
+    mName <- localStorageGet "cardpg_client_name"
+    role <- maybe RoleUnassigned parseRole <$> localStorageGet "cardpg_client_role"
 
     case mCid of
       Nothing -> return Nothing
-      Just clientId -> return $ Just (clientId, if T.null nameStr then Nothing else Just nameStr, role)
+      Just clientId -> return $ Just (clientId, mName, role)
 
   pb <- getPostBuild
   let clientReadyEvt = fmapMaybe id $ leftmost [current profileDyn <@ pb, updated profileDyn]
@@ -116,17 +139,15 @@ appWidget wsBaseUrl = do
 
     performEvent_ $ ffor (updated identityDyn) $ \case
       Nothing -> liftJSM $ do
-        _ <- eval ("localStorage.removeItem('cardpg_client_name')" :: String)
-        _ <- eval ("localStorage.removeItem('cardpg_client_role')" :: String)
-        pure ()
+        localStorageRemove "cardpg_client_name"
+        localStorageRemove "cardpg_client_role"
       Just (name, role) -> liftJSM $ do
-        _ <- eval ("localStorage.setItem('cardpg_client_name', " <> show name <> ")" :: String)
+        localStorageSet "cardpg_client_name" name
         let roleStr = case role of
               RoleGM -> "GM"
               RoleUnassigned -> "unassigned"
-              RolePlayer (ActorId uuid) -> "player:" <> show uuid
-        _ <- eval ("localStorage.setItem('cardpg_client_role', " <> show roleStr <> ")" :: String)
-        pure ()
+              RolePlayer (ActorId uuid) -> "player:" <> UUID.toText uuid
+        localStorageSet "cardpg_client_role" roleStr
 
     rec let wsUrl = wsBaseUrl <> "?clientId=" <> T.pack (show clientId)
             reqsEncoded = fmap (map (decodeUtf8 . BL.toStrict . encode)) taggedReqs
