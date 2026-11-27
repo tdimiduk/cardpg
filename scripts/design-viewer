@@ -34,7 +34,7 @@ NEEDS_BUILD=0
 if [ -z "$BIN" ] || [ ! -x "$BIN" ]; then
   NEEDS_BUILD=1
 else
-  if [ -n "$(find "$ROOT_DIR/tools-hs/src" "$ROOT_DIR/tools-hs/app/design-viewer" "$ROOT_DIR/tools-hs/tools-hs.cabal" "$ROOT_DIR/core/src" "$ROOT_DIR/core/core.cabal" \( -name "*.hs" -o -name "*.cabal" \) -newer "$BIN" -print -quit 2>/dev/null)" ]; then
+  if [ -n "$(find "$ROOT_DIR/tools-hs/src" "$ROOT_DIR/tools-hs/app/design-viewer" "$ROOT_DIR/tools-hs/assets" "$ROOT_DIR/tools-hs/tools-hs.cabal" "$ROOT_DIR/core/src" "$ROOT_DIR/core/core.cabal" \( -name "*.hs" -o -name "*.cabal" -o -name "*.css" -o -name "*.js" \) -newer "$BIN" -print -quit 2>/dev/null)" ]; then
     NEEDS_BUILD=1
   fi
 fi

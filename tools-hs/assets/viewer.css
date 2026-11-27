@@ -218,10 +218,17 @@ a:hover {
   padding: 2rem 2.5rem 5rem;
   min-width: 0;
 }
-.markdown-body,
 .overview-page {
   max-width: 920px;
   margin: 0 auto;
+}
+.markdown-body {
+  width: 100%;
+}
+.markdown-body > :not(.table-wrap) {
+  max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
 }
 .markdown-body h1 {
   font-size: 1.9rem;
@@ -309,6 +316,12 @@ h4:hover .heading-anchor {
   background: var(--surface);
   box-shadow: var(--shadow);
 }
+.markdown-body > .table-wrap {
+  width: fit-content;
+  min-width: min(920px, 100%);
+  max-width: 100%;
+  margin: 1.25rem auto;
+}
 .table-wrap table {
   width: 100%;
   border-collapse: collapse;
@@ -323,7 +336,7 @@ h4:hover .heading-anchor {
   text-align: left;
   padding: 0.65rem 0.85rem;
   border-bottom: 2px solid var(--border);
-  white-space: nowrap;
+  vertical-align: bottom;
 }
 .table-wrap td {
   padding: 0.6rem 0.85rem;
