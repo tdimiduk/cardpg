@@ -718,10 +718,10 @@ design_process_and_research:
     - core-concept:consequences
     - core-concept:verisimilitude
   - path: research/synthesis/armor-protection-and-combat-dynamics.md
-    purpose: Cross-cutting Stage 2D synthesis integrating vaulted Stage 2A/2B empirical
-      extractions on pre-gunpowder worn armor (textile/hide, mail, lamellar/brigandine,
-      plate), active shield classes, impact ballistics, behind-armor blunt trauma,
-      ergonomics, thermal/sensory load, and combat outcome-to-clinical coupling.
+    purpose: Cross-cutting synthesis integrating vaulted empirical extractions on
+      pre-gunpowder worn armor (textile/hide, mail, lamellar/brigandine, plate),
+      active shields, impact ballistics, behind-armor blunt trauma, ergonomics,
+      thermal/sensory load, and Casual Realism combat design constraints.
     tags:
     - doc-type:research-synthesis
     - audience:designer-facing
@@ -736,4 +736,21 @@ design_process_and_research:
     - core-concept:tempo
     - core-concept:consequences
     - core-concept:casual-realism
+    - core-concept:verisimilitude
+  - path: research/synthesis/armor-protection-reference-matrices.md
+    purpose: Companion reference matrices and 0-10 ordinal tier rubric backing
+      armor-protection-and-combat-dynamics.md, detailing passive armor classes,
+      attack modality matrices, active shield archetypes, and clinical consequence
+      coupling.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:armor
+    - core-concept:equipment
+    - core-concept:encumbrance
+    - core-concept:fatigue
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:consequences
     - core-concept:verisimilitude
