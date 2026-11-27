@@ -93,12 +93,6 @@ warming-2016-boss-trial6:
   quote: "The round shield ... The final thickness of the boards measured 8 mm, tapering down to 6 mm towards the edges. ... A hand-forged shield boss of iron (type R564) ... made from pigskin and had a thickness of 1 mm. The rawhide edge, measuring 3 cm in width ... The final product weighed 3.9 kg and measured 89 cm in diameter ... The sharp sword is a handcrafted and fully-functional, single-edged JP type B sword ... The attacker, who held the sword in the right hand ... Damage: Nil. Other observations: The sword only came in contact with the shield boss which deflected the attack so effectively that it severely twisted the sword arm of the attacker and interrupted the momentum of the strike."
   status: unverified
 
-plate-80j-blunt-transfer:
-  source: design/research/extractions/plate-armor-metallurgy-and-hardness.md
-  locator: "Section 6.3 ([plate-armor-metallurgy-and-hardness.md#L121-L122](../extractions/plate-armor-metallurgy-and-hardness.md#L121-L122))"
-  quote: "The UK Health and Safety Executive (2002) lists a non-penetrating impact of `80 J` as sufficient to cause death by blunt trauma ... Against the `2 mm` charcoal-rolled iron plates, very little deformation appeared around the impact site, indicating relatively little energy was absorbed locally and instead was transferred through the plate to the wearer (`75–92 J` arrow energies), although distributed over an area and significantly affected by padding or undergarments worn ... Even non-lethal arrow impacts can knock down an armored soldier on a muddy battlefield or cause internal blunt-trauma lethality if sufficient energy strikes a critical area"
-  status: unverified
-
 plate-churburg-metallurgy-shift:
   source: design/research/extractions/plate-armor-metallurgy-and-hardness.md
   locator: "Sections 1, 2, 4 ([plate-armor-metallurgy-and-hardness.md#L16-L61](../extractions/plate-armor-metallurgy-and-hardness.md#L16-L61))"
@@ -264,8 +258,8 @@ plate-historical-thickness-hardness:
 
 plate-metallurgy-empirical-gaps:
   source: design/research/extractions/plate-armor-metallurgy-and-hardness.md
-  locator: "Sections 1, 7 ([plate-armor-metallurgy-and-hardness.md#L8-L137](../extractions/plate-armor-metallurgy-and-hardness.md#L8-L137))"
-  quote: "the study measures **zero** plate thickness distributions (`mm`), **zero** penetration energy curves (`J`), and **zero** oblique deflection angles ... Neither Williams (2011) nor Bourke & Whetham (2007) provides ballistic or melee penetration energy curves (`J`) against hardened Milanese steel plates (`300–400 VPH`) ... Flat target plates omit three-dimensional breastplate/helmet curvature effects on glancing deflection ... and comparative `100–200 J` crossbow bolts and `60–130 J` sword/axe/polearm impacts remain un-trialed against characterized wrought-iron or hardened steel plate ... Plastalina clay (`90 mm` at `35°C`) omits skeletal/rib-bone response and leaves unmeasured how specific undergarments/padding attenuate non-perforating `75–92 J` plate energy transfer relative to the `80 J` HSE threshold"
+  locator: "Sections 1, 7 ([plate-armor-metallurgy-and-hardness.md#L8-L136](../extractions/plate-armor-metallurgy-and-hardness.md#L8-L136))"
+  quote: "the study measures **zero** plate thickness distributions (`mm`), **zero** penetration energy curves (`J`), and **zero** oblique deflection angles ... Neither Williams (2011) nor Bourke & Whetham (2007) provides ballistic or melee penetration energy curves (`J`) against hardened Milanese steel plates (`300–400 VPH`) ... Flat target plates omit three-dimensional breastplate/helmet curvature effects on glancing deflection ... and comparative `100–200 J` crossbow bolts and `60–130 J` sword/axe/polearm impacts remain un-trialed against characterized wrought-iron or hardened steel plate ... Plastalina clay (`90 mm` at `35°C`) omits skeletal/rib-bone response and leaves behind-plate blunt trauma with undergarments/padding unmeasured"
   status: unverified
 
 helmet-respiratory-restriction:

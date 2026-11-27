@@ -286,18 +286,6 @@ bourke-2007-cannon-square-flight:
   quote: "all arrows propelled by the air cannon travelled straight and struck the target square (figure 17)."
   status: unverified
 
-bourke-2007-blunt-trauma-80j:
-  source: bourke-2007-defence-academy-warbow-trials
-  locator: "p. 71 ([extracted.txt#L708-L717](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L708-L717))"
-  quote: "The Health and Safety Executive lists an impact of 80J as a level of energy sufficient to cause death by blunt trauma (i.e. a non penetrating impact) (Health and Safety Executive 2002). Whilst a breastplate is likely to dissipate this somewhat there is still a good chance of a serious injury from a non-penetrating impact. Against the 2 mm charcoal rolled iron plates there is very little deformation around the impact site indicating that there is relatively little energy absorbed by the impact, rather it is transferred to the breastplate and therefore on to the wearer. This energy is obviously spread over a fair area and the type of padding or undergarment worn may also have a significant effect, however it evidently could potentially still be dangerous."
-  status: unverified
-
-bourke-2007-blunt-knockdown:
-  source: bourke-2007-defence-academy-warbow-trials
-  locator: "pp. 70, 73 ([extracted.txt#L695-L837](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L695-L837))"
-  quote: "a heavily armoured solider brought to the ground by a nonlethal arrow impact in a muddy, chaotic battlefield would find his chances of survival severely impaired. Additionally, the energy carried by the arrows tested is so significant that even a non-penetrating impact in the right place might be sufficient to cause death by blunt trauma due to internal injuries ... war arrows loosed from a heavy bow possess a significant amount of energy and are theoretically capable of killing by blunt trauma alone should enough energy be applied to a critical area."
-  status: unverified
-
 bourke-2007-methodology-caveats:
   source: bourke-2007-defence-academy-warbow-trials
   locator: "p. 69, Metallurgy ([extracted.txt#L616-L618](../sources/verisimilitude/bourke-2007-defence-academy-warbow-trials/extracted.txt#L616-L618))"
