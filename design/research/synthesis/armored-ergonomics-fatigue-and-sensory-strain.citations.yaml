@@ -1,0 +1,129 @@
+# Citations for Armored Ergonomics, Fatigue, and Sensory Strain Synthesis
+# All entries cite design/research/extractions/*.md
+# Status: unverified (awaiting human vetting)
+
+tempo-point-of-no-return-and-pivots:
+  source: design/research/extractions/combat-timelines-and-tempos.md
+  locator: "Sections 3 & 5 ([combat-timelines-and-tempos.md#L69-L116](../extractions/combat-timelines-and-tempos.md#L69-L116))"
+  quote: "once an impending ballistic movement reaches ~200 ms prior to muscle onset, voluntary motor cancellation is biologically impossible; the movement executes inevitably. ... adding mass to the feet is **4 to 6 times more energetically costly** than adding the equivalent mass to the torso."
+  status: unverified
+
+duel-bioenergetics-bind-fatigue:
+  source: design/research/extractions/dynamics-of-duel.md
+  locator: "Sections 1, 3–4 ([dynamics-of-duel.md#L42-L127](../extractions/dynamics-of-duel.md#L42-L127))"
+  quote: "**Sabre Fencing** | **1.7 ± 0.4 s** ... **16.0 ± 3.0 s** ... **Foil Fencing** | **5.8 ± 2.5 s** ... **15.1 ± 3.7 s** ... **Épée Fencing** | **17.9 ± 3.1 s** ... **15.5 ± 5.5 s** ... **Punching (P): 1.48 ± 0.35 s to 1.74 ± 0.32 s** ... Phototransduction across retinal photoreceptors requires **~50 ms** under photopic (light) conditions. ... mechanical transduction by cutaneous mechanoreceptors (Pacinian and Meissner's corpuscles) and muscle spindle proprioceptors requires only **~2 ms**. ... visual reaction time degrades significantly, introducing a latency penalty of **+14.7 to +29.1 ms** (+7.1% to +14.1%, $p < 0.001$). ... premotor simple visual reaction time ... increases by only **1.5%** ... +4.03 ms ... response variability degrades by **14.7%** ($p < 0.001$) ... punching RT degrades by **10.5% to 11.4%** ($p < 0.001, d = 1.0\\text{–}1.1$) ... kicking response time by **7.5% to 14.3%** ... terminal impact force collapses catastrophically—collapsing by up to 70% under exhaustive striking protocols (e.g., peak roundhouse impact dropping from 43 ± 27 g to 13 ± 10 g, $p < 0.01$)."
+  status: unverified
+
+ergonomics-jaquet-harness-specs-locomotion:
+  source: design/research/extractions/armored-ergonomics-and-joint-rom.md
+  locator: "Executive Summary & Section 1, Table 1 ([armored-ergonomics-and-joint-rom.md#L19-L39](../extractions/armored-ergonomics-and-joint-rom.md#L19-L39))"
+  quote: "In a `n = 1` experimental trial, a bespoke `39.8 kg` (`46%` body mass) mid-15th-century steel foot-combat harness laced to a tailored arming doublet increased walking energy cost by `+66%` (`+3.92 kcal/min`) and lowered peak aerobic running speed from `12` to `10 km/h` ... `32,180 g` (`32.18 kg`) steel mass; `~0.2% C` quenched (`226 VPH` left cuisse) ... `33,090 g` (`33.09 kg`) `0.3% C` medium-carbon steel, oven-quenched, mirror-polished ... Great bacinet (foot combat): `5.9 kg` | Mounted/warfare sallet weighs down to `3 kg` or less ... `6.2–6.8 kg` across versions 1–4 ... includes `4.3 kg` `8 mm` riveted iron mail | Version 3: 4–6 layers (fustian/cotton/silk) quilted at shoulders, upper front torso, waist; armpit half-sleeves & boxer-short voiders; laced plates ... 15th-c. harnesses span `18–40 kg` (Wallace Coll. `19–29 kg`, avg `20–26 kg`) | Foot-combat tourney harness is not representative of field/campaign armor, which typically weighs `5–10 kg` less ... Lower excess cost attributed to lacing cuisses/poleyns directly onto a tailored arming doublet rather than belt suspension"
+  status: unverified
+
+ergonomics-askew-locomotor-respiratory:
+  source: design/research/extractions/martial-defensive-yielding-and-shield-triage.md
+  locator: "Sections 1, 4 ([martial-defensive-yielding-and-shield-triage.md#L40-L93](../extractions/martial-defensive-yielding-and-shield-triage.md#L40-L93))"
+  quote: "35 ± 5 kg (44 ± 3% of body mass ... Replica 15th-century steel plate harness with doublet and mail gussets ... 2.1–2.3× walking / 1.9× running metabolic cost; +63% limb swing power ... Rigid plate constrains inspiratory reserve; forces rapid shallow breathing"
+  status: unverified
+
+ergonomics-browning-distal-limb-inertia:
+  source: design/research/extractions/armored-ergonomics-and-joint-rom.md
+  locator: "Executive Summary & Section 2, Table 5 ([armored-ergonomics-and-joint-rom.md#L21-L114](../extractions/armored-ergonomics-and-joint-rom.md#L21-L114))"
+  quote: "Controlled segmental loading (`N = 5`, `1.25 m/s` level walking) demonstrates that distal lower-limb mass drives disproportionate metabolic surcharges via rotational inertia ($I_{\\text{leg}}$): placing `8 kg` (`4 kg/foot`) on the feet increased $I_{\\text{leg}}$ by `+97%` and raised net metabolic rate by `+48%` over an equal `8 kg` waist load (`+25%` at `4 kg` foot, `+49%` $I_{\\text{leg}}$), whereas `8 kg` and `16 kg` thigh loads increased net metabolic rate by only `+14%` over equal waist loads ... **Shank — `4 kg`** ... `+8%` ... **Shank — `8 kg`** ... `+9%` (NS, `P = 0.068`)"
+  status: unverified
+
+ergonomics-jaquet-gait-rom:
+  source: design/research/extractions/armored-ergonomics-and-joint-rom.md
+  locator: "Section 1, Tables 2–3 ([armored-ergonomics-and-joint-rom.md#L46-L75](../extractions/armored-ergonomics-and-joint-rom.md#L46-L75))"
+  quote: "`2.48°` average | Natural walking minimally impeded except at the ankle ... `+11.0°` in armour ... `-18.73°` differential ... averaging `19.9°` restriction overall across maximal functional movements ... **Trunk — Bending** ... `2.3°` (`-3.7%`) | Tailored articulation preserves trunk mobility (e.g., standing up from supine) ... **Shoulder — Flexion** | `128.3 (2.6)` | `62.0 (2.1)` | `66.3°` (`-51.7%`) | Largest restriction; plate articulation + mail sewn on doublet (`~30°` estimated from mail fixation); overhead lift exposes armpit ... **Shoulder — Extension** ... `17.7°` (`-51.3%`) ... **Shoulder — Abduction** ... `64.9°` (`-43.5%`) ... **Elbow — Flexion / Extension** | `109.1 (0.5)` | `72.4 (0.9)` | `36.7°` (`-33.6%` ... Maximal extension blocked by riveted couter, preventing hyperextension from armlocks ... **Wrist — Flexion** ... `21.4°` (`-74.8%`) ... **Wrist — Extension** ... `12.1°` (`-51.5%`) ... **Hip — Flex/Ext (knee straight)** ... `23.2°` (`-23.5%`) ... **Hip — Abduction / Adduction** ... `29.9°` (`-49.9%`) ... **Knee — Flexion / Extension** ... `30.3°` (`-23.3%`)"
+  status: unverified
+
+ergonomics-jaquet-fight-book-corpus:
+  source: design/research/extractions/armored-ergonomics-and-joint-rom.md
+  locator: "Section 1, Table 4 ([armored-ergonomics-and-joint-rom.md#L83-L93](../extractions/armored-ergonomics-and-joint-rom.md#L83-L93))"
+  quote: "`13` specialized treatises / sections across `36` manuscripts (`1410–1510` ... `\"Close to half of all techniques\"` across all weapons (`spear, poleaxe, sword, dagger`) | Throws opponent to the ground because harness defeats conventional strikes and close distance leads to wrestling ... `42` distinct techniques ... `0` accounts | Zero techniques hold both hands on the grip to cut with edges ... `41` occurrences | Placing the point into a harness weakness ... `26` verb occurrences (`+10` noun occurrences) | Pushing point or cross into weaknesses (face, under shoulders, hollow of hand, behind gloves, elbow/knee joints, soles of feet, between legs) ... `15` occurrences | With or without the sword, mainly to throw adversary or apply a lock ... `9×` with pommel, `2×` with handle under armpit as a lance, `0×` with blade edges ... `0` overhead full-arm-extension bladed actions (Source Table 1) | Limits unnecessary energy expenditure and avoids exposing joint weaknesses (armpits, inner elbows, wrists)"
+  status: unverified
+
+ergonomics-ricciardi-torso-vest-strain:
+  source: design/research/extractions/armored-ergonomics-and-joint-rom.md
+  locator: "Executive Summary & Section 3, Tables 8–9 ([armored-ergonomics-and-joint-rom.md#L21-L168](../extractions/armored-ergonomics-and-joint-rom.md#L21-L168))"
+  quote: "a `10 kg` (`15.7%` body weight) modern torso ballistic vest (`N = 34` crossover trial) increased walking $\\dot{V}\\text{O}_2$ by `~12%` at `~4.5 METs` and `~17%` at `~9 METs`, more than doubled moderate-pace treadmill termination (`42%` vs. `18%`), elevated post-treadmill blood lactate by `68%`, and degraded pull-ups (`-61%`), hang time (`-63%`), and stair stepping (`-16%`) without impairing static hand grip (`p > 0.0025`) ... `79%` (`27/34`) exceeded `4.0 mmol/L` in `BA+`, indicating fatigue onset within `5–10 min` at `~9 METs`"
+  status: unverified
+
+yielding-fechtbuch-shield-tactics:
+  source: design/research/extractions/martial-defensive-yielding-and-shield-triage.md
+  locator: "Sections 1–4 ([martial-defensive-yielding-and-shield-triage.md#L37-L91](../extractions/martial-defensive-yielding-and-shield-triage.md#L37-L91))"
+  quote: "Auditory: 161.3 ms; Tactile: 192.3 ms; Visual: 206.9 ms ... ~500 ms (uniform across modalities) ... Zero latency cost under divided attention (pre-attentive processing) ... Armored half-sword grip | Weapon reach & two-handed strike velocity | Mechanical leverage to break thrusts and force blade crossings | Shortens weapon effective reach to gauntleted middle blade ... Transition to narrow play (_stretto_) | Blade cutting capacity | Bypasses armor deflection by locking joints (_chiave forte_) or throwing ... Linear backward retreat (\"flying back\") ... 0% defensive preservation once place is won ... +30% metabolic cost; 15% reduced mechanical efficiency ... Broken distance perceptual collapse ... Defensive success drops to <1% (cannot defend 1 blow in 100) ... Tip withstands \"nothing\" (`niente`); middle withstands \"less\" (`meno`) ... Direct impact of heavy pommel to unprotected facial plane | Cuirass and skull-cap provide zero protection to face ... Manual elevation of articulated helmet visor | Rigid frontal deflection breached via facial void | Direct thrust penetration into unprotected facial anatomy ... Exposes unarmored rear voids: armpit, coif base, buttocks, knee back ... Visual detection latency slows by +14.7 to 29.1 ms (+7.1% to 14.1%)"
+  status: unverified
+
+lamellar-vilnius-geometry-overlap:
+  source: design/research/extractions/lamellar-and-brigandine-mechanics.md
+  locator: "Section 2, Table 1 ([lamellar-and-brigandine-mechanics.md#L30-L37](../extractions/lamellar-and-brigandine-mechanics.md#L30-L37))"
+  quote: "**Narrow Ordinary Plates** (plain/scalloped) | `68–70 × 16–18` (scalloped set) | `1–2` (rarely `3`) holes per side; usually `1` hidden central hole (2 in 2 variants) | Double-overlapping rows (`~50%` lateral overlap) ... **Medium-Width & Wide Ordinary Plates** | `27–32` wide (medium scalloped) ... **Lateral Plates (Rounded / Rectangular)** | `65 × 71` (6 rounded ornamented); `55 × 57` (4 rectangular) ... **L-Shaped Lateral Plates** ... Contoured specifically to sit **under the armpit** to maximize arm range of motion ... Across interlinked narrow ordinary plates, each plate almost universally **overlapped its neighbor by exactly half** (`50%`) ... reinforcing the laced horizontal rows with an **additional leather strap bent along both sides** (hiding the lacing, matching iconographic horizontal bands) produced armour resistant to intensive wear and blows ... Larger chiselled auxiliary holes (**`4–5 mm`** diameter, with deformed edges) indicate field repair lacing, plate recycling, or riveting to a leather base ... plates with **embossed hemispherical protuberances** withstood weapon shocks better than flat plates"
+  status: unverified
+
+brigandine-italian-architecture-evolution:
+  source: design/research/extractions/lamellar-and-brigandine-mechanics.md
+  locator: "Sections 1, 3.1, 3.2, Table 2 ([lamellar-and-brigandine-mechanics.md#L45-L64](../extractions/lamellar-and-brigandine-mechanics.md#L45-L64))"
+  quote: "earliest archival reference (`1237`) records a knight under Ezzelino da Romano wearing a `lameria` **over a mail shirt (`panceria`)**, attributing the adoption of plated torso defences to the diffusion of crossbows requiring stronger protection over vital organs ... **three-layer textile shell**: outer yellow silk, intermediate uncoloured linen canvas, and internal red-dyed linen of the same quality ... `447` **`corazine discoperte`** stored at Pavia castle (`1478`) were uncovered brigandines lacking an upper high-quality cloth layer, while a `1471` Milanese contract for `2,000` `corazine` (`150/month`) specified three munition sizes (`small`, `medium`, `large`) ... three protection grades—normal, **`de media proba`** (half-proof, `60` of `160`), and **`de proba`** (full proof, for captain and scribe)—though Vignola notes surviving records do not reveal whether proofing used heat treatment, thicker plates, or another toughening method ... decay of the outer fabric caused the defence to lose structural functionality and collapse into loose plates ... regulated re-riveting old plates onto **brand new canvases** (**`clavare de novo`**) ... **large patches of mail are stitched to the outer back layers** to cover inter-plate gaps ... `5–7 cm`** (`50–70 mm`) long side on average ... `85 × 60 mm` and `95 × 65 mm` ... **`~34 cm`** (`~340 mm`) long massive backplate | Round large-headed iron rivets **`1.3–1.4 cm`** (`13–14 mm`) wide ... **`28.4 cm` H × `31.1 cm` W** backplate (`284 × 311 mm`) | **`0.4–0.5 cm`** (`4–5 mm`) rivets in tight sequence ... **`3`-rivet triangular clusters**"
+  status: unverified
+
+ballistics-stab-forces-buhurt-kinematics:
+  source: design/research/extractions/projectile-and-melee-impact-ballistics.md
+  locator: "Sections 3.1–3.2 ([projectile-and-melee-impact-ballistics.md#L21-L76](../extractions/projectile-and-melee-impact-ballistics.md#L21-L76))"
+  quote: "kinematics of `n = 1` armored (`~35 kg` Buhurt harness) `31`-year-old male ... **V Sabatier all-purpose knife (MTS)** | `12.6` (`11.4–13.8`) skin simulant; `12.1` (`10.7–13.8`) pork leg; `12.0` (`10.1–13.5`) pork rib ... **Chef Aid steak knife (MTS)** | `19.8` (`18.7–20.9`) skin simulant; `41.2` (`40.2–47.8`) pork leg; `41.9` (`38.0–47.3`) pork rib ... **Screwdrivers (MTS: flat / Phillips)** | Flat: `73.3` skin (`Not achieved` leg/rib); Phillips: `63.4` skin, `234.3` leg (`Not achieved` rib) ... **Volunteer blunt hand actions** (`M` / `F`, `N`) ... 1H push `120.3–171.6` / `67.7–103.8`; 2H push `372.4` / `199.1`; slap `339.9–461.5` / `220.1–239.0`; punch `607.4–800.0` / `240.6–298.3` ... M max punch `871.7 N` ... Skin `~35–55 N`; cartilage `140 N`; sternum `200 N`; M unrestrained thigh mean `~150 N` (F `~half`); pocket-knife rib `906–1,198 N`; blunt scalp laceration `4,000 N` ... **Sword swing to head (Right Hand)** | `VT = 6.5245` (`Vy = 5.5625`) | `4.3349` ... `4.2404` ... `4.0244` ... `-38.3%` drop MO→R3; sword-tip IMU excluded due to magnetic drift ... **Sword swing to leg (Right Hand)** | `VT = 6.352` ... `4.1753` ... `-34.3%` MO→R3 ... **Shield hook to head (Left Hand)** | `VT = 6.1522` ... `4.5055` ... `Vz = 0.821` ... **Front kick to abdomen (Right Foot)** | `VT = 6.9591` ... `4.88` ... Borg RPE `9 → 15 → 19 → 20`, lactate `1.60 → 8.20 mmol/L`, HR up to `193 bpm`"
+  status: unverified
+
+balance-step-clinch-concussion:
+  source: design/research/extractions/postural-perturbation-and-balance-recovery.md
+  locator: "Sections 1–4 ([postural-perturbation-and-balance-recovery.md#L38-L101](../extractions/postural-perturbation-and-balance-recovery.md#L38-L101))"
+  quote: "Shortest spinal feedback reflex latency; kinematically isolates feedforward central set from feedback corrections ... negative value marks failure of ankle/hip strategies ... liftoff occurs within 260–350 ms, followed by a ballistically invariant swing phase of 180–200 ms ... Successful single-step recoveries achieve a 3.7-fold higher Margin of Stability at touchdown ... horizontal braking impulses (34–40 N·s) ... isometric clinching (lasting 4.06 ± 2.27 s on average, and escalating to 22.9% of combat interactions under heavyweight fatigue) ... 30.8% of individuals who successfully adapt to a single-step recovery subsequently revert to multiple-step stumble failures under cumulative neuromuscular or cognitive burden ... Somatosensory: 40% impaired; Visual: 30% impaired; Vestibular: >20% impaired ... Persists up to 28 days post-injury ... Return to baseline by Day 3 to 5 post-concussion ... Impairments persist 3 to 5 days on average; up to 10 days"
+  status: unverified
+
+shield-shoulder-endurance-hand-load:
+  source: design/research/extractions/shield-ballistics-and-structural-defeat.md
+  locator: "Sections 4.1–4.4 ([shield-ballistics-and-structural-defeat.md#L95-L139](../extractions/shield-ballistics-and-structural-defeat.md#L95-L139))"
+  quote: "Across **194** studies (**369** task-intensity data points ... ranked the **shoulder as the most fatigable joint** (`ankle` > `trunk` > `hand/grip` & `elbow` > `knee` > `shoulder`) ... **Shoulder** _(most fatigable)_ | `14.86` | `-1.83` | `0.897` ... `16–100%` MVC | `2.2 (1.5 to 3.0)` ... arm-weight-adjusted (via Clauser segmental torque): `Time = 33.707*(%MVC)^(-1.7551)` (`R² = 0.8824`) ... Endurance decreased as flexion rose `30° -> 120°`, then recovered at `150/180` (`30/90 > 60/90 > 90/120 ≈ 120/150`; `150/180` longest at `45–90% MVC`) ... `>15 min` at `5% MVC`: `10/12` in `30/90`, `2/12` in `60/90`, and only `1/12` in `120/150` and `150/180` ... fatigue continues even at `5% MVC` without an indefinite plateau ... **Females (`N = 31`, `13 ± 1 Nm` / `1.36–1.59 kg`)** | `90°`: `58.1 ± 2.4 s` vs. `135°`: `49.2 ± 2.5 s` (`p = 0.016`) ... **Males (`N = 24`, `21 ± 1 Nm` / `2.05–2.5 kg`)** | `90°`: `68.5 ± 2.8 s` vs. `135°`: `59.6 ± 2.4 s` (`p = 0.019`); `~9 s` longer at `90°` across both sexes ... `1.4 to 1.9 times` greater energy cost for a given mass carried on the hands vs. the torso ... `+13%` energy expenditure per `1.0 kg` added to upper extremities"
+  status: unverified
+
+shield-empirical-gaps:
+  source: design/research/extractions/shield-ballistics-and-structural-defeat.md
+  locator: "Section 5 ([shield-ballistics-and-structural-defeat.md#L147-L150](../extractions/shield-ballistics-and-structural-defeat.md#L147-L150))"
+  quote: "Zero experimental impact/penetration thresholds for strapped forearm shields (kite, heater, curved _scutum_), bucklers, or medieval pavises against `100–160+ lb` warbows, crossbows, axes, and spears ... Quantitative strike-count curves (hits to plank delamination, rim/strap/rivet shear, boss detachment, or collapse) for Iron Age and medieval wooden plank shields ... Quantitative `%` loss in cut/puncture/cleavage resistance and dimensional stiffness when untanned rawhide or tanned leather shield facings are wetted or soaked ... Upright unilateral shield-guarding TTF across multi-kilogram strapped/center-grip shields (`guige` offloaded or unassisted) under intermittent guard shifts and repeated impact shock"
+  status: unverified
+
+helmet-respiratory-restriction:
+  source: design/research/extractions/helmet-sensory-and-thermal-ergonomics.md
+  locator: "Section 2, Table 2 ([helmet-sensory-and-thermal-ergonomics.md#L48-L50](../extractions/helmet-sensory-and-thermal-ergonomics.md#L48-L50))"
+  quote: "Dead-space $\\text{CO}_2$ `2.50%` (`1.7 mph`) & `2.47%` (`2.5 mph`); dead-space $\\text{O}_2$ `17.85%` & `17.81%` (`SaO2` `98.4–98.5%` unchanged); breathing rate dropped (`27.7 -> 22.7/min`, `P = 0.02`; `27.7 -> 23.5/min`, `P = 0.03`) while tidal volume rose (`793 -> 904 mL`, `P = 0.009` at `1.7 mph`) ... final `15-min` `tcPCO2 > 45 mmHg` in `4/10` (`46–56 mmHg`) at `1.7 mph` and `5/10` (`45.4–62.8 mmHg`) at `2.5 mph` ... `PT` lowered `FVC` by `~150 mL` (`p < 0.0001`) and `FEV1.0` (`p < 0.001`) vs. `CTRL`/`PL` ... prior lab mechanics link `-100 mL` `FVC` to `+100 mL/min` (`~20%`) $\\text{O}_2$ cost at `90 L/min` $\\dot{V}_E$ and `-150 mL` `FVC` to `~5%` $\\dot{V}\\text{O}_{2\\max}$ drop ... respiratory frequency rose significantly at fast walk (`p < 0.05`) while tidal volume stayed unchanged (`p > 0.3`)"
+  status: unverified
+
+helmet-encapsulated-thermal-strain:
+  source: design/research/extractions/helmet-sensory-and-thermal-ergonomics.md
+  locator: "Section 4, Table 4 ([helmet-sensory-and-thermal-ergonomics.md#L76-L77](../extractions/helmet-sensory-and-thermal-ergonomics.md#L76-L77))"
+  quote: "**`33.4 kg` Med-Eng `EOD9` suit + helmet at `21`, `30`, `37 °C` WBGT** ... Tolerance `10–60 min` (`P < 0.001`: `57.7 / 49.6 / 27.6 min` at `21 °C`; `52.6 / 38.4 / 20.3 min` at `30 °C`; `41.0 / 32.3 / 19.1 min` at `37 °C`); only `15/72` (`21%`) finished `60 min`; sweat rate averaged `1.11 kg/h` (up to `2.7 kg/h`) | `50/72` (`69.4%`) trials ended at `> 90% HRmax` (including all `5.5 km/h` runs) vs. `1/72` at `39 °C` core ceiling (`Tc` `37.1–39.0 °C`) ... Core `Tgi` rose `+0.9 ± 0.3 °C` (`37.5 -> 38.4 °C`) at `0.06 ± 0.02 °C/min` (`3.6 °C/hr`; range `0.03–0.10 °C/min` = `1.8–6.0 °C/hr`), then overshot post-heat to `39.6 ± 0.5 °C` (`38.5–40.2 °C`) at `13.5 ± 4.5 min`; `HR` hit `185.4 -> 190.0 bpm`"
+  status: unverified
+
+heat-hyperthermic-dehydration-thresholds:
+  source: design/research/extractions/exertional-heat-illness-progression.md
+  locator: "Sections 1–3 ([exertional-heat-illness-progression.md#L31-L65](../extractions/exertional-heat-illness-progression.md#L31-L65))"
+  quote: "evaporative cooling accounts for 100% of heat loss when $T_{\\text{air}} > T_{\\text{skin}}$ and ceases only when RH `> 90%` AND $T_{\\text{air}} > 95^\\circ\\text{F}$ ($35^\\circ\\text{C}$) ... Vapor-impermeable protective clothing (CBRN/JSLIST) adds `+10 °F` WBGT for Easy work and `+20 °F` WBGT for Moderate/Heavy work, shortening work times by up to `50%` ... ballistic armor adds minimally to thermal strain independent of the added carried mass ... Heat (`Cat >= 4`) slows performance `> 10%` alone and `> 20%` with `-4%` body weight loss, **doubles the load-carriage penalty** ... Each `1%` body mass loss adds `~0.36 °F` core temperature and `~5 bpm` heart rate; impairment begins at `-2%` and becomes severe at `-4%` ... **Moderate Hyperthermia (`+1 °C` $\\Delta T_{\\text{core}}$)** ... `0%` significant decrement across simple motor, arithmetic, combined math-motor, and visuomotor tracking in both euhydrated (`EUH`) and `2%` body-mass-loss (`DEH`) states (`P > 0.05`) ... **High Hyperthermia (`+2 °C` $\\Delta T_{\\text{core}}$)** | `39.3 ± 0.1 °C` (`EUH`) vs. `39.2 ± 0.1 °C` (`DEH`, USG `1.020`) ... `EUH`: simple pinch `-2.5 ± 1.0%`, complex visuomotor tracking `-10.5 ± 3.3%`, cognition spared; `DEH` (`2%` BML): simple pinch `-4.2 ± 1.0%`, arithmetic `-4 ± 1%` (`> 2×` errors), combined math+pinch `-9.0 ± 3.3%`, visuomotor tracking `-16.2 ± 3.9%` ... Often rectal `> 40 °C` (`> 104 °F`)"
+  status: unverified
+
+helmet-visual-restriction:
+  source: design/research/extractions/helmet-sensory-and-thermal-ergonomics.md
+  locator: "Section 1, Table 1 ([helmet-sensory-and-thermal-ergonomics.md#L34-L36](../extractions/helmet-sensory-and-thermal-ergonomics.md#L34-L36))"
+  quote: "Rings `3` (`38.2° ± 4.7°`), `4` (`52.5° ± 5.3°`), `5` (`65.5° ± 4.6°`) ... All masks cut `60 s` hits (`p <= 0.004`, $\\eta^2 = 0.341$) and slowed PRT (`p <= 0.010`, $\\eta^2 = 0.394$) vs. bare head (`BL`) ... Ring `3` spared; `HXH` slowed Ring `4` (`p = 0.010` vs. `BL`) and Ring `5` (`p < 0.001` vs. `BL`/`HL`/`HM`); lower-quadrant PRT slowed from `HM` (`p = 0.023`) to `HH`/`HXH` (`p < 0.001`) ... Clear (`near 90%+ VLT`, `HCV`), smoke (`~48% VLT`, `HSV`), mirror (`~28% VLT`, `HMV`) ... Clear visor (`HCV`) added zero hit or PRT loss vs. `HO` ... `HSV` (`p = 0.011–0.014`) & `HMV` (`p < 0.001`) slowed PRT and reduced hits vs. `HO` ... Unmasked lower visual angle threshold (`VAT`) `11.4° ± 5.9°` shifted outward to `20.3° ± 8.0°` masked (`~8.9°` loss; `t(1, 26) = −6.2515, p < 0.0000012, d = −1.2`) | Upright peripheral target visibility fell `~20%` (`~96%` crouched stance vs. `~80%` upright in `10,000`-rep model), forcing downward head tilt (`6/9` mask users)"
+  status: unverified
+
+helmet-acoustic-attenuation-and-impacts:
+  source: design/research/extractions/helmet-sensory-and-thermal-ergonomics.md
+  locator: "Section 3, Table 3 ([helmet-sensory-and-thermal-ergonomics.md#L62-L64](../extractions/helmet-sensory-and-thermal-ergonomics.md#L62-L64))"
+  quote: "Conventional ear pads induced `> 20 dB HL` loss at `4, 6, and 8 kHz` (`F = 200.72, p < 0.001`, $\\eta_p^2 = 0.91$), raised median RMS azimuthal error from `24.7°` to `42.6°` (`p = 0.016`), and increased median front-back confusions `5×` (`2/108 -> 10/108`, `p = 0.006`, $\\eta_p^2 = 0.328$) ... Open-ear safety helmet alone had no significant effect ... passive HPDs cut localization `-12%` to `-52%`, and double protection collapsed accuracy to `14%–18%` (`12.5%` chance) with `~40%` left-right errors; cited `Abel et al. (2009)` military helmet dropped horizontal localization `94% -> 80%` with complete ear coverage ... Peak SPL reached `147–148 dB` (averages `138–143 dB`; `37%–80%` of strikes `> 140 dB`), `0.138–0.398 ms` rise time, `0.443–0.914 ms` A-duration ... `500–1,000 Hz` deceleration + `2,000 Hz` metal ringing ... `82%` (`395/483`) developed NIOSH `>= 15 dB` shift in mean `4.6 yr`"
+  status: unverified
+
+helmet-sensory-thermal-gaps:
+  source: design/research/extractions/helmet-sensory-and-thermal-ergonomics.md
+  locator: "Section 5 ([helmet-sensory-and-thermal-ergonomics.md#L86-L89](../extractions/helmet-sensory-and-thermal-ergonomics.md#L86-L89))"
+  quote: "Zero `±°` horizontal/vertical perimetry maps of medieval ocularia slits or solid steel visors ... Zero dead-space $\\text{CO}_2$ or inspiratory-resistance trials inside enclosed metal helmets at combat ventilation (`>= 90 L/min`) ... Zero direct in-ear `dB SPL` telemetry inside a struck medieval steel helmet shell ... Zero controlled chamber `°C/hr` and tolerance trials for articulated steel plate over quilted linen gambeson"
+  status: unverified
