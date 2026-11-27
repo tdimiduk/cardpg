@@ -68,22 +68,10 @@ textile-linen-broadhead-sharpness-obliquity:
   quote: "Edge sharpness governed broadhead penetration: blunt Head A bounced on `4/6` shots against `16 × 365 g/m²` linen (`2/6` penetrated `52` and `30 mm`), whereas sharpened A penetrated `12/12` shots to `217 ± 49 mm` into straw ... Sharpened broad-bladed heads defeated up to `40 × 365 g/m²` linen (`27 mm` compressed, `14.6 kg/m²`; Head C `254 ± 31 mm` from Bow 2), with Head C significantly deeper than A/B/D (`99%` confidence on `32 × 365`: `258 ± 33 mm`) and invariant to both `45°` impact obliquity (`259 ± 32 mm`) and alternating `45°` weave bias (`268 ± 48 mm`)"
   status: unverified
 
-rawhide-charpy-barcol-vs-leather:
-  source: design/research/extractions/textile-and-leather-armor-resistance.md
-  locator: "Section 2, Table 1 ([textile-and-leather-armor-resistance.md#L35-L40](../extractions/textile-and-leather-armor-resistance.md#L35-L40))"
-  quote: "**Natural rawhide** | `25 J` | Baseline curve; retains `>25%` strength & yield point after `38 min` boil | `0` (below tester scale) ... **Boiled rawhide (short/thick)** | `<2 J` (`14 min`); `7 J` (thick, time unrecorded) ... `15–35` ... **Hard-faced boiled rawhide (crushed rock in hide glue)** | _(Not Charpy-tested)_ | — | `35–40` (marble); `30–40` (marble + slate or carborundum) ... **Vegetable-tanned leather (natural / waxed)** | — | `~23 N/mm²` (natural leather `08-12a`) | `0` (natural and paraffin-waxed; beeswax m.p. `63°C`) ... **Boiled leather (`1–2 min`)** | `<1 J` | `3 N/mm²` (`<5 N/mm²`; severely reduced fracture strain)"
-  status: unverified
-
 cuir-bouilli-40j-trials:
   source: design/research/extractions/textile-and-leather-armor-resistance.md
   locator: "Section 3 & Table 2 ([textile-and-leather-armor-resistance.md#L18-L61](../extractions/textile-and-leather-armor-resistance.md#L18-L61))"
   quote: "`~100 × 75 mm` post-shrinkage ... Ballistic Arrow Trials (`~40 J`, `36 m/s`, `~70 g`) & Merit Indices (Cheshire 2014) ... In no trial against boiled rawhide (unfaced or hard-faced) did an arrowhead pass completely through: projectiles either ricocheted or stayed gripped in the hide so removal of the armor extracted the head ... **Ram's horn (Trial 14)** | `11.7 mm` horn (`15 kg/m²`) ... Stopped `~10 mm` into `11.7 mm` horn (`0` rear projection); square head permanently bent | `0.2` ... **Hard-faced boiled rawhide (Trial 58 & Fig. 8)** | Boiled rawhide + crushed marble in hide glue | **`30°` oblique** (Trial 58) ... **Ricochet** at `0.29 ms`, arrowhead bent sideways, `18 mm` scratch & minor peeling, `0` injury (`30°`); `9 mm` rear projection (Fig. 8) | `0.3` (`~20×` shallower wound than leather) ... **Boiled rawhide (Trial 45, `05-14`; `20 min` in `200 g/L` gelatine)** | `4 mm → 7.4 mm` (`<50%` area); `8.8 kg/m²` hide + `7.8 kg/m²` aketon = `16.5 kg/m²` | Thick aketon (`0.55 kg/m²` cotton wool, `24` cotton + `6` linen layers) + plasticine vs. thin aketon | `1.6 ms` deceleration/rebound: **`19 mm`** rear projection with **`0` plasticine cut** (`12 mm` fabric dent); **thin aketon**: `24 mm` projection, `19 mm` plasticine wound ... `1.0` (datum) ... **Unboiled bovine rawhide** ... `2.2` ... **Wax-impregnated leather (Trial 78, `06-01`)** ... Beeswax lubricated penetration: **`88 mm`** rear projection (`>200 mm` flesh est.; summary `>250 mm`) | `>6` ... Boiled leather shattered (`~350 mm` flesh est.); natural leather yielded (`>250 mm` flesh est.)"
-  status: unverified
-
-textile-leather-boiling-kinetics:
-  source: design/research/extractions/textile-and-leather-armor-resistance.md
-  locator: "Section 2 ([textile-and-leather-armor-resistance.md#L28-L29](../extractions/textile-and-leather-armor-resistance.md#L28-L29))"
-  quote: "Saturated bovine collagen shrinks at `~56–65°C` (`65°C` wet skin; `56°C` at `62%` water saturation) vs. `~145°C` when vacuum-dried (`0%` water); at `100°C`, unmodified rawhide does not shrink below `22%` water content, whereas vegetable-tanned leather shrinks above `10%` water ... vegetable-tanned leather floods almost instantaneously in boiling water (`1–2 min`), turning black and cooling into an impact-brittle solid (`<5 N/mm²` tensile strength, shattering under a hammer) ... optimal boiling (`100°C`, in water or hide-glue gel) lasts `8–12 min` (`8–15 min` depending on thickness), whereas `>30 min` (`~half an hour`) leaches protein and fragments amide chains into a degraded, rubbery-then-brittle product"
   status: unverified
 
 soling-leather-82lb-trials:
