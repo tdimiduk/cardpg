@@ -25,6 +25,11 @@ Extract empirical parameters (forces, Joules, METs, latencies, recovery curves, 
        quote: "<exact verbatim excerpt copied character-for-character from extracted.*>"
        status: unverified
      ```
-3. **Verbatim Quote Fidelity:** Copy quotes character-for-character from `extracted.md` or `extracted.txt` (using `...` only to omit intervening words in the same passage) so `./scripts/audit-citations` passes with zero errors. Do not invent or infer unstated metrics.
+3. **Verbatim Quote & Context Fidelity:** Copy quotes character-for-character from `extracted.md` or `extracted.txt` so `./scripts/audit-citations` passes with zero errors, while preserving the passage's actual scope and meaning:
+   - Never use `...` to elide qualifiers, negations, experimental conditions, sample bounds, or "cited from prior work" framing.
+   - Distinguish the paper's own measured findings from background literature it merely cites or critiques.
+   - When the primary paper borrows a threshold or model from a different physical regime (e.g., firearms -> melee, high-velocity -> low-velocity), explicitly flag that regime boundary in the `Experimental / Physical Context` column rather than presenting it as direct measurement.
+   - Label the evidentiary register (e.g., instrumented lab trial, theoretical model, historical treatise aphorism, practitioner trial) whenever non-experimental heuristics appear alongside measured data.
+   - Do not invent or infer unstated metrics.
 4. **Domain Purity:** Keep output strictly non-mechanical—never mention game names, card mechanics, action colors, deck systems, or tabletop procedures.
 5. **Epistemic Integrity:** Always set `status: unverified` (and include `epistemic_grade: practitioner_trial` when extracting from Tier 4 practitioner sources). Never mark citations as vetted.
