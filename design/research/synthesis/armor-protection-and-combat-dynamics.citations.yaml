@@ -1,0 +1,464 @@
+# Citations for Stage 2D Pre-Gunpowder Armor Protection & Combat Dynamics Synthesis
+# All entries cite design/research/extractions/*.md (plus consequence registries and vaulted warming-2016 primary source for Trial 6 boss deflection)
+# Status: unverified (awaiting human vetting)
+
+# --- Class 1 & 2: Textile / Gambeson, Rawhide / Cuir Bouilli, & Leather ---
+
+textile-jack-ordinance-ceiling:
+  source: design/research/extractions/textile-and-leather-armor-resistance.md
+  locator: "Section 6 ([textile-and-leather-armor-resistance.md#L103](../extractions/textile-and-leather-armor-resistance.md#L103))"
+  quote: "A 15th-century French ordinance of Charles V (reg. 1461–1483) specifies jacks of `25` or `30` layers of worn, moderately unravelled linen plus `1` red deer skin (_cerf_, _Cervus elaphus_) at minimum ... `30` layers of `365 g/m²` linen compressed to `21 mm` (impracticably stiff for sleeves) whereas `30` layers of `121 g/m²` shirt-weight linen compressed to a supple `6 mm` ... the practical upper limits tested were `~16 kg/m²` (vs. `2 mm` steel plate at `15.7 kg/m²`) and `~25 mm` compressed thickness"
+  status: unverified
+
+textile-soft-armor-40j:
+  source: design/research/extractions/textile-and-leather-armor-resistance.md
+  locator: "Section 3, Table 2 ([textile-and-leather-armor-resistance.md#L50-L59](../extractions/textile-and-leather-armor-resistance.md#L50-L59))"
+  quote: "Representative Arrow-Impact Trials & Normalized Merit Indices (Cheshire 2014, `~40 J` Bolts) ... `3` heavy linen (`0.52 kg/m²`) + `44` woven silk (`0.2 kg/m²`) + `2` cotton wool = `11.4 kg/m²` | `2` cotton wool layers + plasticine | `~80 mm` total penetration (`65 mm` plasticine wound; `>100 mm` corrected flesh); `19.8 mm` head left `10 mm` slit and was tightly gripped by silk"
+  status: unverified
+
+textile-hide-glue-linen-40j:
+  source: design/research/extractions/textile-and-leather-armor-resistance.md
+  locator: "Section 2, Table 1 & Section 3, Table 2 ([textile-and-leather-armor-resistance.md#L41-L57](../extractions/textile-and-leather-armor-resistance.md#L41-L57))"
+  quote: "**Hide-glue-impregnated woven linen** | `5 J` | — | `0` (below tester scale) ... Ballistic Arrow Trials (`~40 J`, `36 m/s`, `~70 g`) & Merit Indices (Cheshire 2014) ... **Hide-glue-impregnated linen** | Multi-layer linen saturated in boiling hide glue | Aketon + plasticine | Fiber-reinforced composite reduced arrow wounding at light mass; protection scales with added layers | `1.5`"
+  status: unverified
+
+textile-linen-broadhead-sharpness-obliquity:
+  source: design/research/extractions/textile-and-leather-armor-resistance.md
+  locator: "Section 6 ([textile-and-leather-armor-resistance.md#L118](../extractions/textile-and-leather-armor-resistance.md#L118))"
+  quote: "Edge sharpness governed broadhead penetration: blunt Head A bounced on `4/6` shots against `16 × 365 g/m²` linen (`2/6` penetrated `52` and `30 mm`), whereas sharpened A penetrated `12/12` shots to `217 ± 49 mm` into straw ... Sharpened broad-bladed heads defeated up to `40 × 365 g/m²` linen (`27 mm` compressed, `14.6 kg/m²`; Head C `254 ± 31 mm` from Bow 2), with Head C significantly deeper than A/B/D (`99%` confidence on `32 × 365`: `258 ± 33 mm`) and invariant to both `45°` impact obliquity (`259 ± 32 mm`) and alternating `45°` weave bias (`268 ± 48 mm`)"
+  status: unverified
+
+textile-linen-fine-shirt-weight:
+  source: design/research/extractions/textile-and-leather-armor-resistance.md
+  locator: "Section 6, Table 6 ([textile-and-leather-armor-resistance.md#L132](../extractions/textile-and-leather-armor-resistance.md#L132))"
+  quote: "**C** | `32 × 121` | `6/6` | `424` | `54` | Fine Irish shirt-weight linen (`21 threads/cm`)"
+  status: unverified
+
+textile-linen-bodkin-arrest:
+  source: design/research/extractions/textile-and-leather-armor-resistance.md
+  locator: "Section 6 & Table 6 ([textile-and-leather-armor-resistance.md#L135-L146](../extractions/textile-and-leather-armor-resistance.md#L135-L146))"
+  quote: "**E** | `8 × 365` | `6/6` | `146` | `119` | `82 lb` Bow 2; `2/6` past socket ... **E** | `16 × 365` | `11/11` | `62` | `3` | Stopped at socket (`0` bouncers) ... **E** | `32 × 365` | `6/6` | `28` | `4` | Stopped at socket ... **F** | `16 × 365` | `0/10` | `N.A.` | — | All `10/10` bounced back ... **G** | `16 × 365` | `1/10` | `N.A.` | — | First shot `120 mm`; `9/10` bounced ... **H** | `16 × 365` | `2/10` | `N.A.` | — | `8/10` bounced; two shots `2 mm` ... bladeless or narrow/blunt heads either bounced (`F`, `H`, and low-entry/thick-rib `G`) or stalled at the socket (`E`, never passing the socket at `≥16 × 365 g/m²`)"
+  status: unverified
+
+textile-leather-linen-composite:
+  source: design/research/extractions/textile-and-leather-armor-resistance.md
+  locator: "Section 6 ([textile-and-leather-armor-resistance.md#L147](../extractions/textile-and-leather-armor-resistance.md#L147))"
+  quote: "On `1` leather + `28` layers `365 g/m²` linen (`25 mm`, `15.7 kg/m²`), `C` pierced its entire blade (`38.5 ± 7.1 mm` at `0°`, `38.2 ± 9.4 mm` at `45°` as the arrow swung inward on impact—sufficient to reach lungs, heart, liver, spleen, kidney, and femoral artery), whereas `E` reached `15.7 ± 5.5 mm`"
+  status: unverified
+
+textile-aketon-work-distance:
+  source: design/research/extractions/textile-and-leather-armor-resistance.md
+  locator: "Section 3 ([textile-and-leather-armor-resistance.md#L48](../extractions/textile-and-leather-armor-resistance.md#L48))"
+  quote: "Increasing stopping distance across underlying aketon padding reduces average deceleration force inversely ($W = F \\times d$; e.g., `30 mm` vs. `3 mm` cuts force to `1/10`)"
+  status: unverified
+
+textile-leather-boiling-kinetics:
+  source: design/research/extractions/textile-and-leather-armor-resistance.md
+  locator: "Section 2 ([textile-and-leather-armor-resistance.md#L28-L29](../extractions/textile-and-leather-armor-resistance.md#L28-L29))"
+  quote: "Saturated bovine collagen shrinks at `~56–65°C` (`65°C` wet skin; `56°C` at `62%` water saturation) vs. `~145°C` when vacuum-dried (`0%` water); at `100°C`, unmodified rawhide does not shrink below `22%` water content, whereas vegetable-tanned leather shrinks above `10%` water ... vegetable-tanned leather floods almost instantaneously in boiling water (`1–2 min`), turning black and cooling into an impact-brittle solid (`<5 N/mm²` tensile strength, shattering under a hammer) ... optimal boiling (`100°C`, in water or hide-glue gel) lasts `8–12 min` (`8–15 min` depending on thickness), whereas `>30 min` (`~half an hour`) leaches protein and fragments amide chains into a degraded, rubbery-then-brittle product"
+  status: unverified
+
+rawhide-charpy-barcol-vs-leather:
+  source: design/research/extractions/textile-and-leather-armor-resistance.md
+  locator: "Section 2, Table 1 ([textile-and-leather-armor-resistance.md#L35-L40](../extractions/textile-and-leather-armor-resistance.md#L35-L40))"
+  quote: "**Natural rawhide** | `25 J` | Baseline curve; retains `>25%` strength & yield point after `38 min` boil | `0` (below tester scale) ... **Boiled rawhide (short/thick)** | `<2 J` (`14 min`); `7 J` (thick, time unrecorded) ... `15–35` ... **Hard-faced boiled rawhide (crushed rock in hide glue)** | _(Not Charpy-tested)_ | — | `35–40` (marble); `30–40` (marble + slate or carborundum) ... **Vegetable-tanned leather (natural / waxed)** | — | `~23 N/mm²` (natural leather `08-12a`) | `0` (natural and paraffin-waxed; beeswax m.p. `63°C`) ... **Boiled leather (`1–2 min`)** | `<1 J` | `3 N/mm²` (`<5 N/mm²`; severely reduced fracture strain)"
+  status: unverified
+
+cuir-bouilli-40j-trials:
+  source: design/research/extractions/textile-and-leather-armor-resistance.md
+  locator: "Section 3 & Table 2 ([textile-and-leather-armor-resistance.md#L18-L61](../extractions/textile-and-leather-armor-resistance.md#L18-L61))"
+  quote: "`~100 × 75 mm` post-shrinkage ... Ballistic Arrow Trials (`~40 J`, `36 m/s`, `~70 g`) & Merit Indices (Cheshire 2014) ... In no trial against boiled rawhide (unfaced or hard-faced) did an arrowhead pass completely through: projectiles either ricocheted or stayed gripped in the hide so removal of the armor extracted the head ... **Ram's horn (Trial 14)** | `11.7 mm` horn (`15 kg/m²`) ... Stopped `~10 mm` into `11.7 mm` horn (`0` rear projection); square head permanently bent | `0.2` ... **Hard-faced boiled rawhide (Trial 58 & Fig. 8)** | Boiled rawhide + crushed marble in hide glue | **`30°` oblique** (Trial 58) ... **Ricochet** at `0.29 ms`, arrowhead bent sideways, `18 mm` scratch & minor peeling, `0` injury (`30°`); `9 mm` rear projection (Fig. 8) | `0.3` (`~20×` shallower wound than leather) ... **Boiled rawhide (Trial 45, `05-14`; `20 min` in `200 g/L` gelatine)** | `4 mm → 7.4 mm` (`<50%` area); `8.8 kg/m²` hide + `7.8 kg/m²` aketon = `16.5 kg/m²` | Thick aketon (`0.55 kg/m²` cotton wool, `24` cotton + `6` linen layers) + plasticine vs. thin aketon | `1.6 ms` deceleration/rebound: **`19 mm`** rear projection with **`0` plasticine cut** (`12 mm` fabric dent); **thin aketon**: `24 mm` projection, `19 mm` plasticine wound ... `1.0` (datum) ... **Unboiled bovine rawhide** ... `2.2` ... **Wax-impregnated leather (Trial 78, `06-01`)** ... Beeswax lubricated penetration: **`88 mm`** rear projection (`>200 mm` flesh est.; summary `>250 mm`) | `>6` ... Boiled leather shattered (`~350 mm` flesh est.); natural leather yielded (`>250 mm` flesh est.)"
+  status: unverified
+
+soling-leather-82lb-trials:
+  source: design/research/extractions/textile-and-leather-armor-resistance.md
+  locator: "Section 6 & Table 7 ([textile-and-leather-armor-resistance.md#L147-L149](../extractions/textile-and-leather-armor-resistance.md#L147-L149))"
+  quote: "Roller-compressed veg-tan ox-hide soling leather (`5.5 mm`, `5.47 kg/m²`) was penetrated `6/6` at `1` layer by all tested heads (`103–171 mm`), including Tudor bodkin `F` (`121 ± 36 mm`) which had bounced `0/10` off `16 × 365` linen ... At `3` layers (`16.4 kg/m²`, heavier than `2 mm` steel), head performance **inverted** relative to linen: narrow Type 7 bodkin `E` penetrated significantly deeper (`28 ± 7 mm`) than broad sharp blade `C` (`16 ± 3 mm`, `p < 0.05`), though both depths remain hazardous to shallow organs (`<20 mm` for liver, femoral artery, and spleen) ... Shots striking `<25 mm` from an edge or prior shot hole cracked to the edge and penetrated deeper by relieving shaft friction ... intact leather gripped shafts tightly enough to snap Head B off on extraction ... Roller-Compressed Veg-Tan Ox-Hide Soling Leather & Composite Penetration (`82 lb` Bow 2, Straw-Bale Depth, Jones 2012 Table 3)"
+  status: unverified
+
+leather-humidity-mold-degradation:
+  source: design/research/extractions/textile-and-leather-armor-resistance.md
+  locator: "Section 4 & Table 3 ([textile-and-leather-armor-resistance.md#L67-L77](../extractions/textile-and-leather-armor-resistance.md#L67-L77))"
+  quote: "Equilibration in still air took `150–200 h` (`>5 d` for area stability), with fiber swelling occurring predominantly perpendicular to grain ... At `97.1%` RH, vegetable-tanned calfskin **molded badly**, reversing prior gains so breaking load and tensile strength fell **below** the `0%` RH dry baseline ... `0%` → `9%` → `20%` | `74.7` → `80.3` → `88.3` | `4,630` → `4,960` → `5,030` ... `75.7%` → `83.8%` | `95.6` → `99.1` | `5,280` → `5,290` ... `4.60%` → `6.01%` ... `97.1%` _(badly molded)_ | `89.0` ... `4,540` ... `+9.63%`"
+  status: unverified
+
+textile-leather-empirical-gaps:
+  source: design/research/extractions/textile-and-leather-armor-resistance.md
+  locator: "Section 7 ([textile-and-leather-armor-resistance.md#L172-L175](../extractions/textile-and-leather-armor-resistance.md#L172-L175))"
+  quote: "Standalone quilted linen/wool/stuffed gambeson layer counts, stitch densities, and thicknesses (`mm`) required to defeat 1H/2H sword cuts, axe blows, or dagger/rondel/spear thrusts (`J`, `N`) ... Measured-velocity (`m/s`) and kinetic-energy (`J`) defeat curves, ricochet angles, and penetration depths for `>80 J` warbows and medieval crossbows against standalone multi-layer textile or _cuir bouilli_ ... Liquid-water saturation vs. dry cut/puncture thresholds (`J`, `N`) and _cuir bouilli_ flexural/bending stiffness (`MPa`) degradation curves across wetting/drying cycles ... Full-size articulated cuirass/limb-guard structural buckling, biological behind-armor blunt trauma under soft/hide armor, straw-vs.-tissue/plasticine calibration, and slag-bearing medieval iron mail backing equivalence"
+  status: unverified
+
+# --- Class 3: Mail (Maille) ---
+
+mail-quasi-static-closure-mechanics:
+  source: design/research/extractions/mail-weave-mechanics.md
+  locator: "Sections 1–2, Table 1 ([mail-weave-mechanics.md#L18-L32](../extractions/mail-weave-mechanics.md#L18-L32))"
+  quote: "pulled uniaxially at **`0.05 mm/s`** until breaking into two pieces (`n = 3` trials averaged per sample type ... Specimens used modern **AISI 1018 mild steel** (`0.05–0.3%` carbon by weight; `E = 205 GPa`, `σ_y = 283 MPa`, `σ_UTS = 365 MPa`) ... **Butted** ... Baseline (`1×`) ... `~41 N/mm` in 12G D2 2-ring FEA ... Load carried on one side of ring only (negligible stress on split side); fails by unbending/slippage ... **Riveted** | 14G, 1 purchased size (D2 in Table 8.1 / D3 in Fig. 3.3c; `0.7 mm` rivet) | `~2.5×` butted at 14G (`≥2×` general rule) | `234.9 N` (`240 N` rounded in Sec. 8.3 ... Both sides of o-shape share load to yield; rivet remains weak point and fails shortly after yield ... **Forge-Welded** ... `≥1.5×` riveted & `≥2×` butted overall; `~4×` butted at 14G; `~12×` butted at 12G | `2527.1–4266.6 N` (`~3000 N` order in Sec. 8.3; weld-quality scatter)"
+  status: unverified
+
+mail-weave-topology-diameter-split:
+  source: design/research/extractions/mail-weave-mechanics.md
+  locator: "Sections 3–5 ([mail-weave-mechanics.md#L40-L107](../extractions/mail-weave-mechanics.md#L40-L107))"
+  quote: "Across 16-gauge galvanized butted weaves, yield and maximum forces scaled directly with the number of rings passing through each ring (`N_linked`), with an overall average scaling error of **`10.66 [±] 5.67%`** ... outer boundary rows link to only `2` rings per ring and propagate during sheet tearing, matching simple `2`-link chain strength (`2.90902%` yield difference); folding the sheet into a closed cylinder (**box weave**) eliminates the `2`-link edge and doubles tensile strength ... Increasing internal ring diameter (`D1 → D4`) decreased yield force, maximum force, and effective elastic modulus across butted chains/boxes (12G/14G) and welded chains (10G/14G), with inverse-diameter scaling yielding an overall error of **`14.63 [±] 5.61%`** ... Rotating a `0.3 mm` butted split across `90°`, `0°`, and `180°` ... varying yield force by **`33.31%`** (`0°` vs. `90°`) and **`19.05%`** (`180°` vs. `90°`) ... while yield force decreased linearly at **`-100 N/mm`** of gap width"
+  status: unverified
+
+mail-historical-vs-repro-dimensions:
+  source: design/research/extractions/mail-weave-mechanics.md
+  locator: "Section 7.1 & Table 8 ([mail-weave-mechanics.md#L134-L146](../extractions/mail-weave-mechanics.md#L134-L146))"
+  quote: "citing Williams (2003), `1–2%` slag reduces fracture toughness by up to **`25%`**, making the modern mild steel reproduction no less resistant than historical iron mail ... **14th-c. Lombard Crinet (`RA 2021, 1`)** | Riveted | `6` | `2` | `0.5–1` | `6` (estimated) ... **4 Other 14th-c. RA Items (`RA 2021, 2–5`)** | — | `7.2–8.7` | — | `0.8–1.4` ... **Reproduction 4-in-1 Mail (Mild Steel, 2022)** | Riveted | `8.1` | `1.8` | `0.8` | `7.95` (stretched) ... **Reproduction 4-in-1 Mail (Mild Steel, 2022)** | Solid | `8.0` | `2.1` | `0.9` | `7.95` (stretched)"
+  status: unverified
+
+mail-dynamic-37j-bodkin-broadhead:
+  source: design/research/extractions/mail-weave-mechanics.md
+  locator: "Sections 7.1–7.3, Table 9 ([mail-weave-mechanics.md#L132-L165](../extractions/mail-weave-mechanics.md#L132-L165))"
+  quote: "`11 threads/cm` warp and weft; `0.44 kg/m²`; `24` layers = `19 mm` ... where replacing one solid ring required replacing `4` surrounding riveted rings ... `72 lb` at `27 in` (`321 N` at `0.69 m`)** Pacific yew longbow (`1.9 m`), delivering **`37 J`** kinetic energy ... Prior testing cited by the authors found `15 mm` of compressed woven linen under mail prevented `>10 mm` penetration from a `65 lb (289 N)` bow ... Centered **solid rings** were usually not broken (though **1 breakage** occurred) but suffered **severe distortion**, permitting deeper tip travel than intact rings; centered **riveted rings** usually failed by **rivet failure with ring opening**, though some instances broke the more slender riveted wire while leaving the rivet intact ... Mail paired with **`≥3` layers of linen** (`~1.32 kg/m²` textile) was sufficient to negate broad-bladed sharp-edged arrowheads that would inflict severe cutting wounds on unarmoured targets ... Linen Layers (`0.44 kg/m²` each) | Beeswax Coat | `≥10 mm` | `≥20 mm` | `≥30 mm` | `≥40 mm` | `≥50 mm` | `≥60 mm` | `≥70 mm` | Mean All (`mm`) | Mean Riveted (`mm`) ... **3** | No | `10` | `10` | `9` | `5` | `4` | `2` | `0` | `45.2` | `62.2` ... **5** | No | `10` | `10` | `6` | `3` | `1` | `0` | `0` | `35.8` | `39.8` ... **5** | Yes | `10` | `10` | `9` | `5` | `3` | `3` | `2` | `44.8` | `62.5` ... **8** | No | `10` | `10` | `1` | `0` | `0` | `0` | `0` | `24.8` | `25.5` ... **8** | Yes | `10` | `10` | `9` | `5` | `4` | `3` | `0` | `45.0` | `53.3` ... **24 (`19 mm`)** | Yes | `2` | `0` | `0` | `0` | `0` | `0` | `0` | `5.6` | `5.75` ... (`p = 0.0427`, 5 layers) and **`25.5 → 53.3 mm`** (`p = 0.0052`, 8 layers; >`20 mm` mean increase overall) ... Even **24 linen layers (`19 mm`)** under mail allowed waxed bodkins to pierce the final layer on `8/10` shots, with `2/10` shots reaching **`12 mm`**—narrowly failing the `≤9 mm` UK police stab-resistant benchmark while pushing horse armour mass to `56 kg` ... Within a realistic all-day cavalry padding range (`3–8` layers), almost all shots exceeded `20 mm`, at least half exceeded `40 mm` (under waxed or 3-layer conditions), and some exceeded `60 mm` (where even a `12.5 mm` caudal neck wound could puncture the carotid artery)"
+  status: unverified
+
+mail-empirical-gaps:
+  source: design/research/extractions/mail-weave-mechanics.md
+  locator: "Section 8 ([mail-weave-mechanics.md#L171-L173](../extractions/mail-weave-mechanics.md#L171-L173))"
+  quote: "Vaulted tests end at a `37 J` (`72 lb`) longbow M8 bodkin shot at `9 m`, leaving zero vaulted dynamic impact data for higher-energy _Mary Rose_-class warbows (`>100 lb` median to `160 lb / 712 N+`, exceeding the `37 J` test bow), crossbow quarrels/bolts, spears/lances, rondel daggers, or sword cuts and thrusts against riveted+solid mail over padded gambeson ... no direct dynamic impact dataset in the vault compares historical slag-bearing wrought iron or case-hardened/quenched steel rings head-to-head against mild steel ... Jones & Herbert-Davies (2022) measured penetration depth into a polyurethane foam target boss rather than soft-tissue/rib blunt impulse beneath unperforated mail+padding, and tested perpendicular `9 m` shots without varying oblique angle of incidence"
+  status: unverified
+
+# --- Class 4: Lamellar / Brigandine / Coat-of-Plates ---
+
+lamellar-vilnius-geometry-overlap:
+  source: design/research/extractions/lamellar-and-brigandine-mechanics.md
+  locator: "Section 2, Table 1 ([lamellar-and-brigandine-mechanics.md#L30-L37](../extractions/lamellar-and-brigandine-mechanics.md#L30-L37))"
+  quote: "**Narrow Ordinary Plates** (plain/scalloped) | `68–70 × 16–18` (scalloped set) | `1–2` (rarely `3`) holes per side; usually `1` hidden central hole (2 in 2 variants) | Double-overlapping rows (`~50%` lateral overlap) ... **Medium-Width & Wide Ordinary Plates** | `27–32` wide (medium scalloped) ... **Lateral Plates (Rounded / Rectangular)** | `65 × 71` (6 rounded ornamented); `55 × 57` (4 rectangular) ... **L-Shaped Lateral Plates** ... Contoured specifically to sit **under the armpit** to maximize arm range of motion ... Across interlinked narrow ordinary plates, each plate almost universally **overlapped its neighbor by exactly half** (`50%`) ... reinforcing the laced horizontal rows with an **additional leather strap bent along both sides** (hiding the lacing, matching iconographic horizontal bands) produced armour resistant to intensive wear and blows ... Larger chiselled auxiliary holes (**`4–5 mm`** diameter, with deformed edges) indicate field repair lacing, plate recycling, or riveting to a leather base ... plates with **embossed hemispherical protuberances** withstood weapon shocks better than flat plates"
+  status: unverified
+
+brigandine-italian-architecture-evolution:
+  source: design/research/extractions/lamellar-and-brigandine-mechanics.md
+  locator: "Sections 1, 3.1, 3.2, Table 2 ([lamellar-and-brigandine-mechanics.md#L45-L64](../extractions/lamellar-and-brigandine-mechanics.md#L45-L64))"
+  quote: "earliest archival reference (`1237`) records a knight under Ezzelino da Romano wearing a `lameria` **over a mail shirt (`panceria`)**, attributing the adoption of plated torso defences to the diffusion of crossbows requiring stronger protection over vital organs ... **three-layer textile shell**: outer yellow silk, intermediate uncoloured linen canvas, and internal red-dyed linen of the same quality ... `447` **`corazine discoperte`** stored at Pavia castle (`1478`) were uncovered brigandines lacking an upper high-quality cloth layer, while a `1471` Milanese contract for `2,000` `corazine` (`150/month`) specified three munition sizes (`small`, `medium`, `large`) ... three protection grades—normal, **`de media proba`** (half-proof, `60` of `160`), and **`de proba`** (full proof, for captain and scribe)—though Vignola notes surviving records do not reveal whether proofing used heat treatment, thicker plates, or another toughening method ... decay of the outer fabric caused the defence to lose structural functionality and collapse into loose plates ... regulated re-riveting old plates onto **brand new canvases** (**`clavare de novo`**) ... **large patches of mail are stitched to the outer back layers** to cover inter-plate gaps ... `5–7 cm`** (`50–70 mm`) long side on average ... `85 × 60 mm` and `95 × 65 mm` ... **`~34 cm`** (`~340 mm`) long massive backplate | Round large-headed iron rivets **`1.3–1.4 cm`** (`13–14 mm`) wide ... **`28.4 cm` H × `31.1 cm` W** backplate (`284 × 311 mm`) | **`0.4–0.5 cm`** (`4–5 mm`) rivets in tight sequence ... **`3`-rivet triangular clusters**"
+  status: unverified
+
+lamellar-brigandine-empirical-gaps:
+  source: design/research/extractions/lamellar-and-brigandine-mechanics.md
+  locator: "Section 4 ([lamellar-and-brigandine-mechanics.md#L71-L73](../extractions/lamellar-and-brigandine-mechanics.md#L71-L73))"
+  quote: "Neither vaulted source provides instrumented dynamic impact thresholds (`J`), perforation curves, or behind-armor blunt trauma data for cuts, thrusts, warbow arrows, or crossbow bolts striking lamellar, coat-of-plates, or brigandine assemblies ... Neither study reports quantitative tensile or shear failure forces (`N`) for leather lacing straps, plate-to-plate rivets, or brigandine rivets anchored in canvas/leather shells ... Neither Bugys (2016) nor Vignola (2018) provides original uncorroded plate thickness (`mm`) or Vickers hardness (`VPH`) distributions"
+  status: unverified
+
+# --- Classes 5 & 6: Partial Plate & Full Plate Harness ---
+
+plate-churburg-metallurgy-shift:
+  source: design/research/extractions/plate-armor-metallurgy-and-hardness.md
+  locator: "Sections 1, 2, 4 ([plate-armor-metallurgy-and-hardness.md#L27-L72](../extractions/plate-armor-metallurgy-and-hardness.md#L27-L72))"
+  quote: "Churburg Milanese Armor Elements (c. 1365–1470) ... **CH 13** (c. 1365) ... 180 ... **CH 18** (c. 1370) ... 540 (L cheekpiece) | 174–230 (avg 201) ... **CH 16** (c. 1385) | Bascinet visor, inside near R hinge (6-petal mark) | Avg 223 ... **CH 21** (1445–1450) | I: Left pauldron, side of main plate ... 228–274 (avg 244) ... **CH 21** (formerly exhibited) | IV: Sallet (Williams 1986) | 228–490 (avg 315) ... **CH 59** (c. 1470) | Barbuta ('Venetian' sallet), inside (mark `PR`) ... 193–397 ... Across late 14th/early 15th-century elements, only 1 was successfully hardened by quenching (CH 18 right gauntlet, tempered martensite/bainite, 305–429 VPH, avg 365 VPH) while 3 showed modest hardness gains from attempted heat-treatment of low-carbon steel ... Even medium-carbon (~0.6% C) plates in CH 18 backplate (256 VPH surface avg) and CH 14 breastplate (269 VPH surface avg / 241 VPH microhardness) were left unquenched in pearlite-ferrite states ... All mid-15th-century examples were hardened by quenching, with 4 of 5 reaching ~300–400 VPH ... In CH 20 / AVANT (c. 1440), 8 of 9 cross-sectioned components were medium-carbon steels slack-quenched to 300–400 VPH (martensite, pearlite, and ferrite) and the 9th was a quenched low-carbon steel ... CH 21 sallet, ~0.5% C, avg 344 VPH, surface up to 490 VPH; vambrace avg 355 VPH, range 315–393 VPH; CH 59 range 193–397 VPH ... Surface readings diverged substantially from detached interior samples in heterogeneous early plates—such as CH 18 armet left cheekpiece (540 VPH surface vs. 174–230 VPH ferrite/slag interior) ... Slag inclusions were prominent in unhardened/low-carbon 14th-century plates ... whereas mid-15th-century quenched plates (CH 21 vambrace, CH 21 sallet, CH 59 barbuta) contained very few slag inclusions"
+  status: unverified
+
+plate-churburg-component-masses:
+  source: design/research/extractions/plate-armor-metallurgy-and-hardness.md
+  locator: "Section 3, Table 2 ([plate-armor-metallurgy-and-hardness.md#L59-L64](../extractions/plate-armor-metallurgy-and-hardness.md#L59-L64))"
+  quote: "**CH 18** (c. 1370–1410) | Breastplate | 3.6 ... **CH 18** (c. 1370–1410) | Backplate | 3.7 ... **CH 18** (c. 1370) | Armet | 3.62 ... **CH 16** (c. 1385) | Bascinet (total) | 4.09 ... **CH 14** (c. 1385) | Breastplate | 2.6 ... **CH 21** (formerly exhibited) | Sallet | 2.87"
+  status: unverified
+
+plate-historical-thickness-hardness:
+  source: design/research/extractions/plate-armor-metallurgy-and-hardness.md
+  locator: "Section 1 ([plate-armor-metallurgy-and-hardness.md#L21](../extractions/plate-armor-metallurgy-and-hardness.md#L21))"
+  quote: "Bourke and Whetham cite Williams (2003) reporting Hundred Years War / Wars of the Roses breastplate front thicknesses around `2 mm`, Wallace Collection harness `A.22` (Jones 1995) measuring `0.7 mm` at cuisses and `0.8 mm` at legs/tassets with no part thicker than `1.5 mm`, and historical hardness ranges of `130–399 Hv` (pre-1400 German/Italian, Williams 2003), `108–200 Hv` (mid-to-late 14th-c. English, occasional `290` and `430 Hv`), `100–250 Hv` (`1400–1550`, Jones), and `217–295 Hv` (early Henry VIII armors)"
+  status: unverified
+
+plate-wrought-iron-warbow-defeat:
+  source: design/research/extractions/plate-armor-metallurgy-and-hardness.md
+  locator: "Sections 1, 6.1–6.2, Tables 4–5 ([plate-armor-metallurgy-and-hardness.md#L20-L113](../extractions/plate-armor-metallurgy-and-hardness.md#L20-L113))"
+  quote: "**flat, unannealed Victorian wrought-iron plates** (`1.15 mm` at `206 Hv`, `1.95–2 mm` `<0.1% C` charcoal-rolled iron at `180 Hv`, and `3.25 mm` dirty-slag puddle iron at `172 Hv`) ... even their best `2 mm` charcoal-rolled plate represents only **munitions-grade 15th-century armor**, whereas Milanese suits of the same period ... were of substantially better quality ... `140 lb at 32 in` ... **Head 1 (Long bodkin / \"Type 7\"):** `71 g` ... `190–200 Hv` body / `~300 Hv` tip, **`75 J`** ... **Head 2 (Short bodkin / \"Type 10\"):** `70 g` ... `230–250 Hv`, **`86 J`** ... **Head 3 (Lozenge diamond bodkin):** `87 g` ... `480–500 Hv`, **`92 J`** ... At `0°`, Head 2 from the `140 lb` warbow achieved `100 mm` (`20 mm` deeper than the `87.5 J` air-cannon shot) ... Head 2 (`86 J`) penetrated to lethal depth at oblique angles at least up to `40°` (shattering on `2 mm` at `60°` before testing `1.15 mm` at `60°`), and Head 3 (`92 J` lozenge) penetrated `1.15 mm` plate even at `60°` obliquity ... Head 1 (`75 J` long bodkin) failed to penetrate `2 mm` plate due to plate quality and slender-column buckling ... At `0°`, Head 2 (`86 J`) penetrated `9 mm` via warbow (vs. bouncing off in the `80 J` cannon shot) and later shattered against `2 mm` plate at `60°` ... Head 3 (`92 J`) penetrated `16 mm` via warbow and remained in the target (vs. `10–13 mm` bounce-outs in `81.3–99.2 J` cannon shots) ... Against `~2 mm` breastplate-thickness iron, penetrations achieved were unlikely to be fatal in their own right ... **`3.25 mm` Thick Puddle Plate (`172 Hv`):** Stopped all tested arrowheads (`0 mm` penetration: neither Jones's 1992 trials nor Bourke & Whetham's `140 lb` warbow succeeded in penetrating `3 mm` plate)"
+  status: unverified
+
+plate-80j-blunt-transfer:
+  source: design/research/extractions/plate-armor-metallurgy-and-hardness.md
+  locator: "Section 6.3 ([plate-armor-metallurgy-and-hardness.md#L132-L133](../extractions/plate-armor-metallurgy-and-hardness.md#L132-L133))"
+  quote: "The UK Health and Safety Executive (2002) lists a non-penetrating impact of `80 J` as sufficient to cause death by blunt trauma ... Against the `2 mm` charcoal-rolled iron plates, very little deformation appeared around the impact site, indicating relatively little energy was absorbed locally and instead was transferred through the plate to the wearer (`75–92 J` arrow energies), although distributed over an area and significantly affected by padding or undergarments worn ... Even non-lethal arrow impacts can knock down an armored soldier on a muddy battlefield or cause internal blunt-trauma lethality if sufficient energy strikes a critical area"
+  status: unverified
+
+plate-metallurgy-empirical-gaps:
+  source: design/research/extractions/plate-armor-metallurgy-and-hardness.md
+  locator: "Sections 1, 7 ([plate-armor-metallurgy-and-hardness.md#L19-L148](../extractions/plate-armor-metallurgy-and-hardness.md#L19-L148))"
+  quote: "the study measures **zero** plate thickness distributions (`mm`), **zero** penetration energy curves (`J`), and **zero** oblique deflection angles ... Neither Williams (2011) nor Bourke & Whetham (2007) provides ballistic or melee penetration energy curves (`J`) against hardened Milanese steel plates (`300–400 VPH`) ... Flat target plates omit three-dimensional breastplate/helmet curvature effects on glancing deflection ... and comparative `100–200 J` crossbow bolts and `60–130 J` sword/axe/polearm impacts remain un-trialed against characterized wrought-iron or hardened steel plate ... Plastalina clay (`90 mm` at `35°C`) omits skeletal/rib-bone response and leaves unmeasured how specific undergarments/padding attenuate non-perforating `75–92 J` plate energy transfer relative to the `80 J` HSE threshold"
+  status: unverified
+
+# --- Armored Ergonomics & Joint ROM ---
+
+ergonomics-jaquet-harness-specs-locomotion:
+  source: design/research/extractions/armored-ergonomics-and-joint-rom.md
+  locator: "Executive Summary & Section 1, Table 1 ([armored-ergonomics-and-joint-rom.md#L19-L39](../extractions/armored-ergonomics-and-joint-rom.md#L19-L39))"
+  quote: "In a `n = 1` experimental trial, a bespoke `39.8 kg` (`46%` body mass) mid-15th-century steel foot-combat harness laced to a tailored arming doublet increased walking energy cost by `+66%` (`+3.92 kcal/min`) and lowered peak aerobic running speed from `12` to `10 km/h` ... `32,180 g` (`32.18 kg`) steel mass; `~0.2% C` quenched (`226 VPH` left cuisse) ... `33,090 g` (`33.09 kg`) `0.3% C` medium-carbon steel, oven-quenched, mirror-polished ... Great bacinet (foot combat): `5.9 kg` | Mounted/warfare sallet weighs down to `3 kg` or less ... `6.2–6.8 kg` across versions 1–4 ... includes `4.3 kg` `8 mm` riveted iron mail | Version 3: 4–6 layers (fustian/cotton/silk) quilted at shoulders, upper front torso, waist; armpit half-sleeves & boxer-short voiders; laced plates ... 15th-c. harnesses span `18–40 kg` (Wallace Coll. `19–29 kg`, avg `20–26 kg`) | Foot-combat tourney harness is not representative of field/campaign armor, which typically weighs `5–10 kg` less ... Lower excess cost attributed to lacing cuisses/poleyns directly onto a tailored arming doublet rather than belt suspension"
+  status: unverified
+
+ergonomics-jaquet-gait-rom:
+  source: design/research/extractions/armored-ergonomics-and-joint-rom.md
+  locator: "Section 1, Tables 2–3 ([armored-ergonomics-and-joint-rom.md#L46-L75](../extractions/armored-ergonomics-and-joint-rom.md#L46-L75))"
+  quote: "`2.48°` average | Natural walking minimally impeded except at the ankle ... `+11.0°` in armour ... `-18.73°` differential ... averaging `19.9°` restriction overall across maximal functional movements ... **Trunk — Bending** ... `2.3°` (`-3.7%`) | Tailored articulation preserves trunk mobility (e.g., standing up from supine) ... **Shoulder — Flexion** | `128.3 (2.6)` | `62.0 (2.1)` | `66.3°` (`-51.7%`) | Largest restriction; plate articulation + mail sewn on doublet (`~30°` estimated from mail fixation); overhead lift exposes armpit ... **Shoulder — Extension** ... `17.7°` (`-51.3%`) ... **Shoulder — Abduction** ... `64.9°` (`-43.5%`) ... **Elbow — Flexion / Extension** | `109.1 (0.5)` | `72.4 (0.9)` | `36.7°` (`-33.6%` ... Maximal extension blocked by riveted couter, preventing hyperextension from armlocks ... **Wrist — Flexion** ... `21.4°` (`-74.8%`) ... **Wrist — Extension** ... `12.1°` (`-51.5%`) ... **Hip — Flex/Ext (knee straight)** ... `23.2°` (`-23.5%`) ... **Hip — Abduction / Adduction** ... `29.9°` (`-49.9%`) ... **Knee — Flexion / Extension** ... `30.3°` (`-23.3%`)"
+  status: unverified
+
+ergonomics-jaquet-fight-book-corpus:
+  source: design/research/extractions/armored-ergonomics-and-joint-rom.md
+  locator: "Section 1, Table 4 ([armored-ergonomics-and-joint-rom.md#L83-L93](../extractions/armored-ergonomics-and-joint-rom.md#L83-L93))"
+  quote: "`13` specialized treatises / sections across `36` manuscripts (`1410–1510` ... `\"Close to half of all techniques\"` across all weapons (`spear, poleaxe, sword, dagger`) | Throws opponent to the ground because harness defeats conventional strikes and close distance leads to wrestling ... `42` distinct techniques ... `0` accounts | Zero techniques hold both hands on the grip to cut with edges ... `41` occurrences | Placing the point into a harness weakness ... `26` verb occurrences (`+10` noun occurrences) | Pushing point or cross into weaknesses (face, under shoulders, hollow of hand, behind gloves, elbow/knee joints, soles of feet, between legs) ... `15` occurrences | With or without the sword, mainly to throw adversary or apply a lock ... `9×` with pommel, `2×` with handle under armpit as a lance, `0×` with blade edges ... `0` overhead full-arm-extension bladed actions (Source Table 1) | Limits unnecessary energy expenditure and avoids exposing joint weaknesses (armpits, inner elbows, wrists)"
+  status: unverified
+
+ergonomics-browning-distal-limb-inertia:
+  source: design/research/extractions/armored-ergonomics-and-joint-rom.md
+  locator: "Executive Summary & Section 2, Table 5 ([armored-ergonomics-and-joint-rom.md#L21-L114](../extractions/armored-ergonomics-and-joint-rom.md#L21-L114))"
+  quote: "Controlled segmental loading (`N = 5`, `1.25 m/s` level walking) demonstrates that distal lower-limb mass drives disproportionate metabolic surcharges via rotational inertia ($I_{\\text{leg}}$): placing `8 kg` (`4 kg/foot`) on the feet increased $I_{\\text{leg}}$ by `+97%` and raised net metabolic rate by `+48%` over an equal `8 kg` waist load (`+25%` at `4 kg` foot, `+49%` $I_{\\text{leg}}$), whereas `8 kg` and `16 kg` thigh loads increased net metabolic rate by only `+14%` over equal waist loads ... **Shank — `4 kg`** ... `+8%` ... **Shank — `8 kg`** ... `+9%` (NS, `P = 0.068`)"
+  status: unverified
+
+ergonomics-ricciardi-torso-vest-strain:
+  source: design/research/extractions/armored-ergonomics-and-joint-rom.md
+  locator: "Executive Summary & Section 3, Tables 8–9 ([armored-ergonomics-and-joint-rom.md#L21-L168](../extractions/armored-ergonomics-and-joint-rom.md#L21-L168))"
+  quote: "a `10 kg` (`15.7%` body weight) modern torso ballistic vest (`N = 34` crossover trial) increased walking $\\dot{V}\\text{O}_2$ by `~12%` at `~4.5 METs` and `~17%` at `~9 METs`, more than doubled moderate-pace treadmill termination (`42%` vs. `18%`), elevated post-treadmill blood lactate by `68%`, and degraded pull-ups (`-61%`), hang time (`-63%`), and stair stepping (`-16%`) without impairing static hand grip (`p > 0.0025`) ... `79%` (`27/34`) exceeded `4.0 mmol/L` in `BA+`, indicating fatigue onset within `5–10 min` at `~9 METs`"
+  status: unverified
+
+ergonomics-askew-locomotor-respiratory:
+  source: design/research/extractions/martial-defensive-yielding-and-shield-triage.md
+  locator: "Sections 1, 4 ([martial-defensive-yielding-and-shield-triage.md#L40-L93](../extractions/martial-defensive-yielding-and-shield-triage.md#L40-L93))"
+  quote: "35 ± 5 kg (44 ± 3% of body mass ... Replica 15th-century steel plate harness with doublet and mail gussets ... 2.1–2.3× walking / 1.9× running metabolic cost; +63% limb swing power ... Rigid plate constrains inspiratory reserve; forces rapid shallow breathing"
+  status: unverified
+
+# --- Class 7: Shields & Upper-Limb Endurance ---
+
+shield-riesch-72lb-arrow-trials:
+  source: design/research/extractions/shield-ballistics-and-structural-defeat.md
+  locator: "Section 2.1, Tables 1, 2A, 2B ([shield-ballistics-and-structural-defeat.md#L25-L49](../extractions/shield-ballistics-and-structural-defeat.md#L25-L49))"
+  quote: "Reports bow draw (`72 lb`), arrow weight (`40–48 g`), speed (`49 m/s`), range (`15 m`) ... `6–12 mm` thick lime, alder, or poplar boards; up to `90 cm` diameter; flat or convex | Maximum thickness in center beneath iron shield-boss protecting grip on iron back brace ... **Bare `9 mm` limewood (`90 cm`, uncovered)** | Bodkin + massive barbed broadhead (`40–48 g`, `49 m/s`) | `10–11 cm` shaft penetration through board | **Broke in two halves**; minimal melee utility beyond distance shots, as further arrows plus sword/axe blows collapse glued board even with riveted boss ... **Composite `9 mm` limewood + `2.5 mm` fish-glued cow leather** | Standard narrow two-winged (`8 of 10` hits parallel to grain) | `5–6 cm` penetration; arrested by widening `8–9 mm` socket ... Cleaving damage **`~15–30 cm`** across all tip types, yet fish-glued leather held construction together ... wide broadhead: **`75%`** efficiency"
+  epistemic_grade: experimental_archaeology
+  status: unverified
+
+shield-carpentry-tapering-kite-pavise:
+  source: design/research/extractions/shield-ballistics-and-structural-defeat.md
+  locator: "Sections 2.2, 2.4 ([shield-ballistics-and-structural-defeat.md#L56-L74](../extractions/shield-ballistics-and-structural-defeat.md#L56-L74))"
+  quote: "Single layer of `~5–8` butted planks, max `~1 cm` thick, `~80+ cm` diameter; Roman Iron Age mostly alder (`Alnus`), Viking Age mainly pine/spruce (`Pinus sylvestris`) ... single-layer plank assembly remained dominant over rare laminated shields (`3`-ply Dura Europos _scutum_; `1050–1100` Trondheim `2`-ply) through the late Middle Ages ... **Gokstad round shields** (`c. AD 900–905`) | `~90–92 cm` diam (_Eske 5_ & _22_, assuming `~10 cm` centre hole); `8–9 mm` board thickness; _Eske 32_ handle `49.7 × 1.8–2.3 cm`, `7–13 mm` thick ... gentle (`6–10 cm` from edge) `8–9 mm -> 5–6 mm` cuts peripheral rotational inertia; radical (`2–3 cm`) `-> 3–4 mm` ... **Szczecin kite shields** (`late 12th c.`) | Painted (`125 × 86 cm` est., `7` alder planks, `0.4–0.8 cm` thick); unpainted (`97 cm` surviving, est. `5` alder planks, `0.75–0.9 cm` thick); flat, un-doweled right-angle planks | `5 cm` tanned-leather left arm-strap (`10.1 / 9.7 cm` rivet pairs) set low (`~50 cm` below top) away from lance-targeted zones; unpainted holes for arm strap, _guige_, and static prop post/spear | Only 2 surviving 12th-c. kite shields; Seedorf's `1.5 cm` figure includes parchment/gesso/paint, not wood alone ... **15th-c. Burgundian pavise (`KZ 386`) wood-mass sensitivity** | Identical geometry modeled across wood species: poplar `4.84 kg` (actual), spruce `5.05 kg`, lime `5.70 kg`, alder `5.91 kg`, beech `7.74 kg` | Single-layer plank construction with species choice altering total shield mass by `+60%` (`4.84` vs. `7.74 kg`) ... `1417` Dijon order: `100` pavises each `5 ft` high; `1365` French mandate specifies `aspen` ... covered with leather, parchment, woven cloth & gesso | Large rectangular shield held in hands, slung on back, or propped by a wooden/iron brace; Talhoffer (`1467`) devotes `4` sections to offensive pavise fighting ... `14th-c.` Florence `1:1` and `8:10` _pavesarii_-to-crossbowman ratios ... Unshielded Genoese crossbowmen routed by English longbows at Crécy (`1346`) when pavises remained in baggage carts"
+  status: unverified
+
+shield-hide-facing-chemistry:
+  source: design/research/extractions/shield-ballistics-and-structural-defeat.md
+  locator: "Section 2.3 ([shield-ballistics-and-structural-defeat.md#L65-L67](../extractions/shield-ballistics-and-structural-defeat.md#L65-L67))"
+  quote: "`≥107 of 148` Anglo-Saxon shields had hide traces (`1–2 mm` typical; Edix Hill `<1` to `~4 mm`; Boss Hall `1.0–1.5 mm`); Baunegård & Birka `Bj 850` `~1 mm`/side (+ `~2 mm` `Bj 850` rim; total `~0.7 cm` organic rim on `0.4 cm` tapered spruce) | Bilateral hide sandwich counters drying-shrinkage warping across wooden planks ... `5 of 6` samples cattle ... _Birka Bj 850 facing_ sheep/deer ... Stretched untanned rawhide forms a dense, stiff parchment-like grain harder to cut/penetrate than unhardened veg-tanned leather ... Untanned rawhide resists cuts best unless softened by oils/fats (which restore flexibility/water-resistance at lower cut/stab resistance), but swells/warps when wet unless pitched/tarred; soft tanned rim may let an opponent's blade stick"
+  status: unverified
+
+shield-bronze-age-controls:
+  source: design/research/extractions/shield-ballistics-and-structural-defeat.md
+  locator: "Section 3 ([shield-ballistics-and-structural-defeat.md#L80-L86](../extractions/shield-ballistics-and-structural-defeat.md#L80-L86))"
+  quote: "exclusively to European Middle–Late Bronze Age shield morphologies (corrugated boiled/waxed leather, carved solid alder, and thin `0.6–1.5 mm` copper-alloy sheet) tested against `12%` tin-bronze blades (`142–180 HV`), bronze spears, and a `35 lb` bow ... replica: `3.5–4 mm` boiled/waxed leather | After `~25` right-handed bronze sword strokes to upper-right quadrant, leather degraded and bent back onto user's arm; oblique parries lightly incised face; square edge blows cut up to `57 mm`; stabbing pierced face ... Originals: small `~300 mm` (`0.8–1.5 mm`, `~1 kg`) ... `N = 3` replicas: `0.9 mm` pure copper (`320`, `378`, `710 mm`) ... flat-rim (`320 mm`) edge cut `11–15 mm` non-terminally; **rolled rims** prevented cutting by dispersing energy into denting/further rolling; spear thrusts/throws never passed through to threaten user; `35 lb` bow at `10 m` gave `0` through-penetrations; **boss** suffered worst denting/crumpling"
+  status: unverified
+
+shield-shoulder-endurance-hand-load:
+  source: design/research/extractions/shield-ballistics-and-structural-defeat.md
+  locator: "Sections 4.1–4.4 ([shield-ballistics-and-structural-defeat.md#L95-L139](../extractions/shield-ballistics-and-structural-defeat.md#L95-L139))"
+  quote: "Across **194** studies (**369** task-intensity data points ... ranked the **shoulder as the most fatigable joint** (`ankle` > `trunk` > `hand/grip` & `elbow` > `knee` > `shoulder`) ... **Shoulder** _(most fatigable)_ | `14.86` | `-1.83` | `0.897` ... `16–100%` MVC | `2.2 (1.5 to 3.0)` ... arm-weight-adjusted (via Clauser segmental torque): `Time = 33.707*(%MVC)^(-1.7551)` (`R² = 0.8824`) ... Endurance decreased as flexion rose `30° -> 120°`, then recovered at `150/180` (`30/90 > 60/90 > 90/120 ≈ 120/150`; `150/180` longest at `45–90% MVC`) ... `>15 min` at `5% MVC`: `10/12` in `30/90`, `2/12` in `60/90`, and only `1/12` in `120/150` and `150/180` ... fatigue continues even at `5% MVC` without an indefinite plateau ... **Females (`N = 31`, `13 ± 1 Nm` / `1.36–1.59 kg`)** | `90°`: `58.1 ± 2.4 s` vs. `135°`: `49.2 ± 2.5 s` (`p = 0.016`) ... **Males (`N = 24`, `21 ± 1 Nm` / `2.05–2.5 kg`)** | `90°`: `68.5 ± 2.8 s` vs. `135°`: `59.6 ± 2.4 s` (`p = 0.019`); `~9 s` longer at `90°` across both sexes ... `1.4 to 1.9 times` greater energy cost for a given mass carried on the hands vs. the torso ... `+13%` energy expenditure per `1.0 kg` added to upper extremities"
+  status: unverified
+
+shield-warming-2016-active-vs-passive:
+  source: design/research/extractions/martial-defensive-yielding-and-shield-triage.md
+  locator: "Sections 1, 2, 3 ([martial-defensive-yielding-and-shield-triage.md#L42-L74](../extractions/martial-defensive-yielding-and-shield-triage.md#L42-L74))"
+  quote: "Moving feet: knockdown flat to ground ... Parrying high-momentum polearm strike while feet move vs. planted static ... Twists attacker's weapon arm and halts momentum ... 4.4 cm deep cut; rawhide rim severed; inner plank splintered in 2 places"
+  status: unverified
+
+warming-2016-boss-trial6:
+  source: warming-2016-shield-experimental-archaeology
+  locator: "Equipment & Trial 6 ([extracted.txt#L112-L381](../sources/verisimilitude/warming-2016-shield-experimental-archaeology/extracted.txt#L112-L381))"
+  quote: "The round shield ... The final thickness of the boards measured 8 mm, tapering down to 6 mm towards the edges. ... A hand-forged shield boss of iron (type R564) ... made from pigskin and had a thickness of 1 mm. The rawhide edge, measuring 3 cm in width ... The final product weighed 3.9 kg and measured 89 cm in diameter ... The sharp sword is a handcrafted and fully-functional, single-edged JP type B sword ... The attacker, who held the sword in the right hand ... Damage: Nil. Other observations: The sword only came in contact with the shield boss which deflected the attack so effectively that it severely twisted the sword arm of the attacker and interrupted the momentum of the strike."
+  status: unverified
+
+shield-empirical-gaps:
+  source: design/research/extractions/shield-ballistics-and-structural-defeat.md
+  locator: "Section 5 ([shield-ballistics-and-structural-defeat.md#L147-L150](../extractions/shield-ballistics-and-structural-defeat.md#L147-L150))"
+  quote: "Zero experimental impact/penetration thresholds for strapped forearm shields (kite, heater, curved _scutum_), bucklers, or medieval pavises against `100–160+ lb` warbows, crossbows, axes, and spears ... Quantitative strike-count curves (hits to plank delamination, rim/strap/rivet shear, boss detachment, or collapse) for Iron Age and medieval wooden plank shields ... Quantitative `%` loss in cut/puncture/cleavage resistance and dimensional stiffness when untanned rawhide or tanned leather shield facings are wetted or soaked ... Upright unilateral shield-guarding TTF across multi-kilogram strapped/center-grip shields (`guige` offloaded or unassisted) under intermittent guard shifts and repeated impact shock"
+  status: unverified
+
+# --- Weapon Ballistics & Melee Impact Kinematics ---
+
+melee-kinematics-cop-lost-ke-restitution:
+  source: design/research/extractions/melee-weapon-impact-kinematics.md
+  locator: "Sections 1, 4–7 ([melee-weapon-impact-kinematics.md#L18-L122](../extractions/melee-weapon-impact-kinematics.md#L18-L122))"
+  quote: "Turner conducts **zero** controlled empirical tests of material penetration, blade-edge cutting mechanics, thrust buckling, armor deflection, oblique edge incidence, draw-cut angles across steel/flesh/leather/mail/linen, museum weapon MOI population statistics, or real target effective mass ($m_T$) and impact restitution ($e(v)$) ... When forefinger CoP lies at the tip, tip apparent mass equals total mass times balance-to-length ratio (e.g., `1 kg` sword balancing at `L/4` has `0.25 kg` tip inertia) ... $m_T = 10\\text{ kg}$: peak near COM/IC CoP; $m_T = 1\\text{ kg}$: peak `87 J` @ `0.60 m` (tip `94%` ... Heavier targets pull optimal lost-KE impact inward toward COM (creating high hand shock on swords); lighter targets push optimal impact toward the tip ... `+10 mph` closing: `122 J` (`+40%`) @ `0.42 m` ... `-10 mph` parting: `63.5 J` (`73%`) at tip ... Light steel-on-steel $e = 1.0$, dropping to $e \\le 0.6$ at higher speeds ... soft/thin unsupported plate dents, whereas leather, quilted gambesons, and viscoelastic flesh yield at low speeds unless struck fast or backed ... Pulling the sword inward at peak $\\omega$ lowers $I_O$, increasing $\\omega$ and KE via work against centrifugal force; extending outward (\"push cut\") drains blade energy into the arm ... $\\frac{F_H}{F_T} = \\frac{r - Q}{Q + x}$ | Hand reaction scales linearly with CoP miss distance ... flat rebar block `>100°` flex (`~1%` swing energy; `<0.1 J` higher harmonics) with zero sting ... Cross-guard supplies `≥95%` (cross + pommel `>99%`) of axial spin MOI; maille/metal-palmed gauntlets drop grip friction (observed on 1840s brass-hilted NCO sword), requiring long/end-weighted cross-guards to damp spin ... High $x$ aligns axes/maces faster via centrifugal pendulum swing, but raises forearm maneuvering MOI and concentrates hand shock per unit miss; curved axe edges avoid flat bounce"
+  epistemic_grade: practitioner_trial
+  status: unverified
+
+ballistics-spear-throw-and-thrust:
+  source: design/research/extractions/projectile-and-melee-impact-ballistics.md
+  locator: "Sections 2.1–2.2 ([projectile-and-melee-impact-ballistics.md#L41-L52](../extractions/projectile-and-melee-impact-ballistics.md#L41-L52))"
+  quote: "**Aimed kinetic energy (`J`) & momentum (`kg·m/s`)** | `107.6 ± 26.47 J` (`104.4`); `12.80 ± 1.566 kg·m/s` (`12.92`) | `71–179 J`; `10–17 kg·m/s` (`n = 21`) ... **All throws combined (`m/s`, `J`, `kg·m/s`)** | `17.26 ± 4.15 m/s`; `122.50 ± 75.276 J`; `13.42 ± 3.368 kg·m/s` | `12.70–33.30 m/s`; `65–444 J`; `10–27 kg·m/s` (`n = 31`) ... **Aimed hit rate (`105 × 55 × 50 cm` hay bale)** | `25%` overall (`25/102` ... `5 m`: `58%` (`7/12`); `10 m`: `25%` (`9/36`); `15 m`: `25%` (`6/24`); `20 m`: `17%` (`3/18`); `25 m`: `0%` (`0/18`) ... **Military 2H spear thrusts into PermaGel™** (`n = 11`, `39` thrusts) | `2.80–6.26 m/s` (mean `4.65 ± 0.748`, `n = 38`); peak force `362–1,120 N` (mean `661.4 ± 186.2`, `n = 39`) | `93–145 mm` ... **Expert 2H thrusts on adult horse thorax** (`n = 2`, `11` thrusts) | `3.52–7.55 m/s` (mean `5.579 ± 1.3251 m/s`, `n = 7`); `~709 g` spears (no load cell) | `0–326 mm` ... Zero bone damage; slipped around ribs into `20–30 mm` intercostal gaps; stopped by scapula (`n = 3` `≤150 mm`); thrusting adds post-impact body-mass follow-through ... **Air-cannon spear throws on horse thorax** (`13` impacts) | `12.25–24.89 m/s` ... `56–232 J` (mean `143.1 ± 56.44 J`) | `49–284 mm` ... Rib butterfly fracture (`25 m/s`, `232 J`, `195 mm` DoP); supraspinous perforation (`17.57 m/s`); tip broke on scapula (`17.3–18.1 m/s`)"
+  status: unverified
+
+ballistics-stab-forces-buhurt-kinematics:
+  source: design/research/extractions/projectile-and-melee-impact-ballistics.md
+  locator: "Sections 3.1–3.2 ([projectile-and-melee-impact-ballistics.md#L21-L76](../extractions/projectile-and-melee-impact-ballistics.md#L21-L76))"
+  quote: "kinematics of `n = 1` armored (`~35 kg` Buhurt harness) `31`-year-old male ... **V Sabatier all-purpose knife (MTS)** | `12.6` (`11.4–13.8`) skin simulant; `12.1` (`10.7–13.8`) pork leg; `12.0` (`10.1–13.5`) pork rib ... **Chef Aid steak knife (MTS)** | `19.8` (`18.7–20.9`) skin simulant; `41.2` (`40.2–47.8`) pork leg; `41.9` (`38.0–47.3`) pork rib ... **Screwdrivers (MTS: flat / Phillips)** | Flat: `73.3` skin (`Not achieved` leg/rib); Phillips: `63.4` skin, `234.3` leg (`Not achieved` rib) ... **Volunteer blunt hand actions** (`M` / `F`, `N`) ... 1H push `120.3–171.6` / `67.7–103.8`; 2H push `372.4` / `199.1`; slap `339.9–461.5` / `220.1–239.0`; punch `607.4–800.0` / `240.6–298.3` ... M max punch `871.7 N` ... Skin `~35–55 N`; cartilage `140 N`; sternum `200 N`; M unrestrained thigh mean `~150 N` (F `~half`); pocket-knife rib `906–1,198 N`; blunt scalp laceration `4,000 N` ... **Sword swing to head (Right Hand)** | `VT = 6.5245` (`Vy = 5.5625`) | `4.3349` ... `4.2404` ... `4.0244` ... `-38.3%` drop MO→R3; sword-tip IMU excluded due to magnetic drift ... **Sword swing to leg (Right Hand)** | `VT = 6.352` ... `4.1753` ... `-34.3%` MO→R3 ... **Shield hook to head (Left Hand)** | `VT = 6.1522` ... `4.5055` ... `Vz = 0.821` ... **Front kick to abdomen (Right Foot)** | `VT = 6.9591` ... `4.88` ... Borg RPE `9 → 15 → 19 → 20`, lactate `1.60 → 8.20 mmol/L`, HR up to `193 bpm`"
+  status: unverified
+
+ballistics-crossbows-nonchronographed:
+  source: design/research/extractions/projectile-and-melee-impact-ballistics.md
+  locator: "Sections 4.2, 5.1 ([projectile-and-melee-impact-ballistics.md#L95-L108](../extractions/projectile-and-melee-impact-ballistics.md#L95-L108))"
+  quote: "**15th-c. Genoese siege crossbow** (Nuremberg) | `~18 lb` weapon; `3 ft 2 in` steel bow (`1 in` thick at center) | `1,200 lb` (`>0.5 ton`) deadweight pull over `7 in` stroke; `3 oz` (`14 in`) bolt | `460 yd` (`440–450 yd` Ordnance Survey across Menai Straits); pierced deal plank at `60 yd` | No velocity (`m/s`) or `J` measured ... **15th-c. military windlass crossbow** | `15–16 lb` without windlass ... `370–380 yd` at `45°` ... `65–70 yd` \"point-blank\" ... Windlass draws in `12 s`, `1 bolt/min` (vs. `6 arrows/min` aimed longbow) ... **16th-c. deer sporting crossbow** | `12–14 lb` (windlass) or `10–12 lb` (cranequin) ... `330–340 yd` avg (`350 yd` max) ... Cranequin (`9 in` handle, `30` turns / `140 ft` hand travel) draws in `35 s`, `2 bolts / 3 min` ... Sword/axe `60–130 J`; Longbow arrow `80 J` (Williams 2003); `1200 lb` Genoese crossbow `100 J` (est. from Payne-Gallwey mass & assumed `50 m/s`); modern crossbow limit `200 J` (McEwen)"
+  status: unverified
+
+ballistics-dreyer-arcuballista-torsion:
+  source: design/research/extractions/projectile-and-melee-impact-ballistics.md
+  locator: "Section 4.1 ([projectile-and-melee-impact-ballistics.md#L87-L89](../extractions/projectile-and-melee-impact-ballistics.md#L87-L89))"
+  quote: "Type II: `55.1 lb` draw, `3.2 kg` oak (`2.1 kg` front), `50–51 m/s` (`180–183.6 km/h`), `7–8` shots/min, `260 m` (`45°` theoretical) ... `56 lb` draw weight, `55 m/s` arrow velocity ... _Scorpio_ (`60 kg`, `55 cm` spring): `55 m/s`, `12` shots/min (`2–3` crew); Orșova (`80 kg`, `50 cm` spring, `170 kg` pull): `77 m/s`, `9` shots/min; `125–140 g` three-finned iron-tipped bolts ... calculated impact KEs from `125–140 g` at `55–77 m/s` correspond to `~189–415 J`, though source reports velocity/mass separately"
+  epistemic_grade: experimental_archaeology
+  status: unverified
+
+ballistics-warbow-crowley-yaw-buckling:
+  source: design/research/extractions/projectile-and-melee-impact-ballistics.md
+  locator: "Sections 5.1–5.2 ([projectile-and-melee-impact-ballistics.md#L111-L120](../extractions/projectile-and-melee-impact-ballistics.md#L111-L120))"
+  quote: "Head 1 (`75 J`) buckled on `2 mm` plate where Jones (`~60%` KE) penetrated `11 mm` | Exceeding slender column's critical buckling load collapses penetration (`14 cm` bodkins unfeasible) ... At `10 m`, bow arrows still yawed yet penetrated deeper (`100 mm` on `1.15 mm` vs. `80 mm` at `87.5 J` cannon; `9–16 mm` on `2 mm` vs. `0 mm` at `80 J` & `10–13 mm` bounce-out at `81.3–99.2 J`) ... cites Crowley (`150 lb at 32 in`, `53.6 g` arrow): **`111 J` initial → `64 J` extreme range** (`>50%` retained) ... _Mary Rose_ (`100–180 lb` / `445–802 N` at `30 in`) ... Earlier medieval bows spanned `~45–102 lb` vs. `100–180 lb` 16th-c. _Mary Rose_ warbows ... **`37 J`** at `9 m`; beeswaxed tips increased mean mail+linen penetration by `>20 mm` (`35.8 → 44.8 mm` at `5` layers, `24.8 → 45.0 mm` at `8` layers)"
+  status: unverified
+
+ballistics-empirical-gaps:
+  source: design/research/extractions/projectile-and-melee-impact-ballistics.md
+  locator: "Section 6 ([projectile-and-melee-impact-ballistics.md#L131-L134](../extractions/projectile-and-melee-impact-ballistics.md#L131-L134))"
+  quote: "Chronographed muzzle and impact velocities (`m/s`), bolt masses (`g`), KEs (`J`), and impulses (`N·s`) across spanned `300–1,200+ lb` steel and composite crossbows ... Multi-bow (`100–160+ lb`) Doppler/optical chronographs measuring shot-to-shot velocity SD, drag coefficients (`Cd`), yaw damping, and KE retention from `0 m` to `200+ m` ... Instrumented high-speed motion capture and force-plate trials measuring strike velocity (`m/s`), impact energy (`J`), delivered impulse (`N·s`), and hammer/spike/blade contact footprint for two-handed polearms, axes, maces, and warhammers ... Synchronized blade-tip optical kinematics (`m/s`, `rad/s`), high-speed edge-alignment tracking, and instrumented target force/impulse (`J`, `N·s`) across 1H and 2H cut and thrust strikes"
+  status: unverified
+
+# --- Behind-Armor Blunt Trauma (BABT) ---
+
+babt-soft-kevlar-clay-negative-control:
+  source: design/research/extractions/behind-armor-blunt-trauma.md
+  locator: "Sections 1, 3–5 ([behind-armor-blunt-trauma.md#L19-L74](../extractions/behind-armor-blunt-trauma.md#L19-L74))"
+  quote: "explicitly **unvalidated** for rigid/hard armor plates, injury-severity grading, or unvalidated weapon/projectile regimes ... `7-ply Kevlar-29` garments on goats (`Goldfarb et al.` 1975) ... `.38` / `.38 Special` at `800 fps` ... `.22` / `.22` LR at `~800 fps` initially, increased to `1000 fps` ... `40- to 50-kg` goats ... Unarmored mortality estimated at `7% to 25%` vs. `1% to 5%` when wearing `7-ply Kevlar-29` ... Hanlon & Gillich explicitly state that _\"This correlation of BFS measures to BABT injuries still does not exist.\"_ ... `Roma Plastilina 1` undergoes viscous plastic flow with little-to-no recovery and reached the same maximum depth in a **shorter time frame** than goat thorax ... `44 mm` corresponded to **`6%` probability of lethality** (`≤ 10%` criterion) ... _\"Impacted hard-armor plates load the torso differently than soft body armor, which could create different injury patterns in BABT situations.\"_ ... _\"No additional information can be gleaned from the depth of an impression in clay.\"_"
+  status: unverified
+
+babt-surhubyx-44mm-rib-lung-risk:
+  source: design/research/extractions/behind-armor-blunt-trauma.md
+  locator: "Section 6, Table 6 ([behind-armor-blunt-trauma.md#L93-L103](../extractions/behind-armor-blunt-trauma.md#L93-L103))"
+  quote: "scaled via BMI to a 50th-percentile male (`77 kg`, `1.78 m`) ... `44 mm` _Roma Plastilina_ No. 1 standard maps to `34 mm` goat thoracic intrusion (`4%` lethality in Clare et al. 1975), and identify a \"double peak\" pressure trace in which the first short peak arises from the projectile-armor shock wave and the second longer peak arises from deformed armor-target interaction ... `0.30%` (`0.22%–0.39%`, Weibull) ... `46.38 mm` (log-logistic) | **`44.84%`** (`23.53%–66.53%`) at `44 mm` BFD; Bustamante & Cronin (2024) `50%` rib fracture at `40.7 mm` ... `0.21%` (`0.12%–0.31%`, Weibull) ... `43.19 mm` (log-logistic) | **`52.45%`** (`18.06%–74.21%`) at `44 mm` BFD; McMahon et al. (2025) `58.55%` liver injury at `44 mm` ... `0.248 MPa/ms` (`0.186–0.342 MPa/ms`)"
+  status: unverified
+
+babt-pmhs-hub-cpr-age-cartilage:
+  source: design/research/extractions/behind-armor-blunt-trauma.md
+  locator: "Sections 7–8, Tables 7–8 ([behind-armor-blunt-trauma.md#L109-L129](../extractions/behind-armor-blunt-trauma.md#L109-L129))"
+  quote: "dynamic loading (`4–7 m/s`) generates `1,000–3,500 N` vs. `100–600 N` during quasi-static CPR (`0.25 m/s` ... **Adult PMHS blunt hub (`23.4 kg` impactor, `4–7 m/s`)** | `50–70 mm` sternal deflection (`Lobdell et al. 1973`, `n = 8`); `1,000–3,500 N` dynamic chest force (`Kent et al. 2009`); rib fractures frequent in adults (rare in children) ... `38–51 mm` adult sternal target ... `AM5020`: `Fel15 = 280 N`, `kt = 8.2 N/mm`; `AM5063`: `Fel15 = 183 N`, `kt = 5.5 N/mm` ... `3–4×` drop from middle to elderly age ... costal cartilage cannot be merged into bone material because cartilage provides a critical mechanical dampening effect ... trabecular bone `E = 1800 MPa` (fracture plastic strain `0.03`), cortical bone `E = 9374 MPa` (fracture plastic strain `0.02`), cartilage `E = 50 MPa`"
+  status: unverified
+
+babt-helmet-coupling-reversal-hic:
+  source: design/research/extractions/behind-armor-blunt-trauma.md
+  locator: "Section 9, Table 9 ([behind-armor-blunt-trauma.md#L136-L144](../extractions/behind-armor-blunt-trauma.md#L136-L144))"
+  quote: "helmet pads are designed for `3–4.3 m/s` (`10–14 ft/s`) blunt impacts and that the `16.0 mm` (`0.63-in`) _Roma Plastilina_ clay helmet BFS limit lacks any established injury correlation ... cranial fracturing occurred when dynamic compressive peak strain exceeded `-0.4%`, while `HIC` (`15 ms` vertical `z`-axis) mapped to `<519` (`AIS 1`, minor), `520–899` (`AIS 2`, moderate, `<1 h` unconsciousness, simple linear fracture), and `>1860` (`AIS 6`, unsalvageable) ... `7-pad`: `0` fractures, `0.090 MPa` (`13 psig`) ICP, `-0.13%` strain; `5-pad` front: `9/38` (`24%`) moderate linear fractures, `0.255 MPa` (`37 psig`, `2.85×` higher) ICP, `-0.21%` (`1.64×` higher) strain ... `14/20` (`70%`) critical dislocated/fragmented fractures (`>0.35 MPa` / `50 psig` ICP): all `7-pad` `5 mm` `7.62×39` and all `7.62×51`; `5-pad` `5 mm` `7.62×39` yielded only **minor** surface fractures (`2.8×` lower mean ICP, `24%` lower strain; `57%` lower strain in `7.62×51`) | **Coupling reversal:** at high rifle KE, the pad cannot respond fast enough to spread load laterally and instead intimately couples rigid shell/applique deflection directly into the cranium ... Increasing ceramic applique from `5 mm` to `7 mm` reduced peak ICP by **`7×`** (none/minor injuries `<0.31 MPa` / `45 psig`)"
+  status: unverified
+
+babt-helmet-liner-endurance-concussion:
+  source: design/research/extractions/behind-armor-blunt-trauma.md
+  locator: "Sections 10–12, Tables 10–11 ([behind-armor-blunt-trauma.md#L150-L180](../extractions/behind-armor-blunt-trauma.md#L150-L180))"
+  quote: "`N = 200` `1.5 m` (`5 ft`, `~4 m/s`) back-of-head manikin drop tests ... chin-strap use (`p = 0.1044` for `HIC`) and suspension tightness (`p = 0.1360` for `HIC`) showed no statistically significant overall effect ... **Barehead control (`n = 8`)** | `411 G` overall (`314 G` plywood / `507 G` concrete) | `1473` overall (`745` plywood / `2201` concrete) | Plywood: `59%` / `20%`; Concrete: `>99%` / `>99%` ... **Web-belt suspension only (`Basic` A / B, `n = 96`)** | `197 G` (`Basic A`) / `138 G` (`Basic B`) | `644` (`Basic A`) / `566` (`Basic B`) | Plywood: `27%` / `6%` (A), `16%` / `3%` (B); Concrete: `68%` / `26%` (A), `62%` / `22%` (B) ... **Suspension + foam liner (`Advanced` A / B, `n = 96`)** | `69 G` (`Advanced A`) / `75 G` (`Advanced B`) | `211` (`Advanced A`) / `339` (`Advanced B`) | Plywood: `3%` / `0.5%` (A), `4%` / `0.8%` (B); Concrete: `10%` / `2%` (A), `28%` / `6%` (B) ... dropped a `3.6 kg` aluminum impactor onto a basic Type I suspension-belt construction helmet ... `1.22 m` (`43.1 J` potential energy) defines an **endurance limit**: `10` blows at `≤1.22 m` caused only `~5%` peak-force drift (`2.53` to `2.66 kN`), whereas above `1.52 m` (`h = 1.52 m`), transmitted force stayed stable for `n ≤ 3` blows, rose sharply at `n ≥ 4`, and exceeded `4.45 kN` by `n ≥ 5`—with **zero visible damage** to shell or suspension from fiber breakage, shell-anchor microcracks, and suspension-belt stiffening ... (`2×` higher rotational velocity required without direct contact; `0/400` fatal road-user brain injuries without head impact) ... `98 ± 28 g` linear; `6,432 ± 1,813 rad/s²` rotational ... `105 ± 27 g` linear; `5,022 ± 1,791 rad/s²` rotational ... `43 ± 12 g` linear; `4,030 ± 1,435 rad/s²` rotational ... `2–3×` thicker padding (football vs. hockey) lowers concussion risk by staying compliant across low and high energy; thinner padding must be stiffer"
+  status: unverified
+
+babt-empirical-gaps:
+  source: design/research/extractions/behind-armor-blunt-trauma.md
+  locator: "Section 14, Table 13 ([behind-armor-blunt-trauma.md#L204-L206](../extractions/behind-armor-blunt-trauma.md#L204-L206))"
+  quote: "Zero vaulted drop-tower or headform tests on forged mild-steel or heat-treated steel helmets over padded arming caps or leather suspension liners ... Zero biological or biofidelic thoracic surrogate tests (`SurHUByx`, PMHS) behind historical riveted mail + quilted linen/wool or rigid steel cuirass under melee or warbow strikes ... Primary SAE / journal papers for `VCmax = 1.0 m/s` calibration (Lau & Viano 1986), Kroell et al. (1971, 1974), and Bir et al. (2004) remain paywalled and unvaulted"
+  status: unverified
+
+# --- Helmet Sensory, Acoustic & Thermal Ergonomics ---
+
+helmet-visual-restriction:
+  source: design/research/extractions/helmet-sensory-and-thermal-ergonomics.md
+  locator: "Section 1, Table 1 ([helmet-sensory-and-thermal-ergonomics.md#L34-L36](../extractions/helmet-sensory-and-thermal-ergonomics.md#L34-L36))"
+  quote: "Rings `3` (`38.2° ± 4.7°`), `4` (`52.5° ± 5.3°`), `5` (`65.5° ± 4.6°`) ... All masks cut `60 s` hits (`p <= 0.004`, $\\eta^2 = 0.341$) and slowed PRT (`p <= 0.010`, $\\eta^2 = 0.394$) vs. bare head (`BL`) ... Ring `3` spared; `HXH` slowed Ring `4` (`p = 0.010` vs. `BL`) and Ring `5` (`p < 0.001` vs. `BL`/`HL`/`HM`); lower-quadrant PRT slowed from `HM` (`p = 0.023`) to `HH`/`HXH` (`p < 0.001`) ... Clear (`near 90%+ VLT`, `HCV`), smoke (`~48% VLT`, `HSV`), mirror (`~28% VLT`, `HMV`) ... Clear visor (`HCV`) added zero hit or PRT loss vs. `HO` ... `HSV` (`p = 0.011–0.014`) & `HMV` (`p < 0.001`) slowed PRT and reduced hits vs. `HO` ... Unmasked lower visual angle threshold (`VAT`) `11.4° ± 5.9°` shifted outward to `20.3° ± 8.0°` masked (`~8.9°` loss; `t(1, 26) = −6.2515, p < 0.0000012, d = −1.2`) | Upright peripheral target visibility fell `~20%` (`~96%` crouched stance vs. `~80%` upright in `10,000`-rep model), forcing downward head tilt (`6/9` mask users)"
+  status: unverified
+
+helmet-respiratory-restriction:
+  source: design/research/extractions/helmet-sensory-and-thermal-ergonomics.md
+  locator: "Section 2, Table 2 ([helmet-sensory-and-thermal-ergonomics.md#L48-L50](../extractions/helmet-sensory-and-thermal-ergonomics.md#L48-L50))"
+  quote: "Dead-space $\\text{CO}_2$ `2.50%` (`1.7 mph`) & `2.47%` (`2.5 mph`); dead-space $\\text{O}_2$ `17.85%` & `17.81%` (`SaO2` `98.4–98.5%` unchanged); breathing rate dropped (`27.7 -> 22.7/min`, `P = 0.02`; `27.7 -> 23.5/min`, `P = 0.03`) while tidal volume rose (`793 -> 904 mL`, `P = 0.009` at `1.7 mph`) ... final `15-min` `tcPCO2 > 45 mmHg` in `4/10` (`46–56 mmHg`) at `1.7 mph` and `5/10` (`45.4–62.8 mmHg`) at `2.5 mph` ... `PT` lowered `FVC` by `~150 mL` (`p < 0.0001`) and `FEV1.0` (`p < 0.001`) vs. `CTRL`/`PL` ... prior lab mechanics link `-100 mL` `FVC` to `+100 mL/min` (`~20%`) $\\text{O}_2$ cost at `90 L/min` $\\dot{V}_E$ and `-150 mL` `FVC` to `~5%` $\\dot{V}\\text{O}_{2\\max}$ drop ... respiratory frequency rose significantly at fast walk (`p < 0.05`) while tidal volume stayed unchanged (`p > 0.3`)"
+  status: unverified
+
+helmet-acoustic-attenuation-and-impacts:
+  source: design/research/extractions/helmet-sensory-and-thermal-ergonomics.md
+  locator: "Section 3, Table 3 ([helmet-sensory-and-thermal-ergonomics.md#L62-L64](../extractions/helmet-sensory-and-thermal-ergonomics.md#L62-L64))"
+  quote: "Conventional ear pads induced `> 20 dB HL` loss at `4, 6, and 8 kHz` (`F = 200.72, p < 0.001`, $\\eta_p^2 = 0.91$), raised median RMS azimuthal error from `24.7°` to `42.6°` (`p = 0.016`), and increased median front-back confusions `5×` (`2/108 -> 10/108`, `p = 0.006`, $\\eta_p^2 = 0.328$) ... Open-ear safety helmet alone had no significant effect ... passive HPDs cut localization `-12%` to `-52%`, and double protection collapsed accuracy to `14%–18%` (`12.5%` chance) with `~40%` left-right errors; cited `Abel et al. (2009)` military helmet dropped horizontal localization `94% -> 80%` with complete ear coverage ... Peak SPL reached `147–148 dB` (averages `138–143 dB`; `37%–80%` of strikes `> 140 dB`), `0.138–0.398 ms` rise time, `0.443–0.914 ms` A-duration ... `500–1,000 Hz` deceleration + `2,000 Hz` metal ringing ... `82%` (`395/483`) developed NIOSH `>= 15 dB` shift in mean `4.6 yr`"
+  status: unverified
+
+helmet-encapsulated-thermal-strain:
+  source: design/research/extractions/helmet-sensory-and-thermal-ergonomics.md
+  locator: "Section 4, Table 4 ([helmet-sensory-and-thermal-ergonomics.md#L76-L77](../extractions/helmet-sensory-and-thermal-ergonomics.md#L76-L77))"
+  quote: "**`33.4 kg` Med-Eng `EOD9` suit + helmet at `21`, `30`, `37 °C` WBGT** ... Tolerance `10–60 min` (`P < 0.001`: `57.7 / 49.6 / 27.6 min` at `21 °C`; `52.6 / 38.4 / 20.3 min` at `30 °C`; `41.0 / 32.3 / 19.1 min` at `37 °C`); only `15/72` (`21%`) finished `60 min`; sweat rate averaged `1.11 kg/h` (up to `2.7 kg/h`) | `50/72` (`69.4%`) trials ended at `> 90% HRmax` (including all `5.5 km/h` runs) vs. `1/72` at `39 °C` core ceiling (`Tc` `37.1–39.0 °C`) ... Core `Tgi` rose `+0.9 ± 0.3 °C` (`37.5 -> 38.4 °C`) at `0.06 ± 0.02 °C/min` (`3.6 °C/hr`; range `0.03–0.10 °C/min` = `1.8–6.0 °C/hr`), then overshot post-heat to `39.6 ± 0.5 °C` (`38.5–40.2 °C`) at `13.5 ± 4.5 min`; `HR` hit `185.4 -> 190.0 bpm`"
+  status: unverified
+
+helmet-sensory-thermal-gaps:
+  source: design/research/extractions/helmet-sensory-and-thermal-ergonomics.md
+  locator: "Section 5 ([helmet-sensory-and-thermal-ergonomics.md#L86-L89](../extractions/helmet-sensory-and-thermal-ergonomics.md#L86-L89))"
+  quote: "Zero `±°` horizontal/vertical perimetry maps of medieval ocularia slits or solid steel visors ... Zero dead-space $\\text{CO}_2$ or inspiratory-resistance trials inside enclosed metal helmets at combat ventilation (`>= 90 L/min`) ... Zero direct in-ear `dB SPL` telemetry inside a struck medieval steel helmet shell ... Zero controlled chamber `°C/hr` and tolerance trials for articulated steel plate over quilted linen gambeson"
+  status: unverified
+
+# --- Complementary Combat Timing, Tactics, Balance, Heat & Clinical Coupling ---
+
+heat-hyperthermic-dehydration-thresholds:
+  source: design/research/extractions/exertional-heat-illness-progression.md
+  locator: "Sections 1–3 ([exertional-heat-illness-progression.md#L31-L65](../extractions/exertional-heat-illness-progression.md#L31-L65))"
+  quote: "evaporative cooling accounts for 100% of heat loss when $T_{\\text{air}} > T_{\\text{skin}}$ and ceases only when RH `> 90%` AND $T_{\\text{air}} > 95^\\circ\\text{F}$ ($35^\\circ\\text{C}$) ... Vapor-impermeable protective clothing (CBRN/JSLIST) adds `+10 °F` WBGT for Easy work and `+20 °F` WBGT for Moderate/Heavy work, shortening work times by up to `50%` ... ballistic armor adds minimally to thermal strain independent of the added carried mass ... Heat (`Cat >= 4`) slows performance `> 10%` alone and `> 20%` with `-4%` body weight loss, **doubles the load-carriage penalty** ... Each `1%` body mass loss adds `~0.36 °F` core temperature and `~5 bpm` heart rate; impairment begins at `-2%` and becomes severe at `-4%` ... **Moderate Hyperthermia (`+1 °C` $\\Delta T_{\\text{core}}$)** ... `0%` significant decrement across simple motor, arithmetic, combined math-motor, and visuomotor tracking in both euhydrated (`EUH`) and `2%` body-mass-loss (`DEH`) states (`P > 0.05`) ... **High Hyperthermia (`+2 °C` $\\Delta T_{\\text{core}}$)** | `39.3 ± 0.1 °C` (`EUH`) vs. `39.2 ± 0.1 °C` (`DEH`, USG `1.020`) ... `EUH`: simple pinch `-2.5 ± 1.0%`, complex visuomotor tracking `-10.5 ± 3.3%`, cognition spared; `DEH` (`2%` BML): simple pinch `-4.2 ± 1.0%`, arithmetic `-4 ± 1%` (`> 2×` errors), combined math+pinch `-9.0 ± 3.3%`, visuomotor tracking `-16.2 ± 3.9%` ... Often rectal `> 40 °C` (`> 104 °F`)"
+  status: unverified
+
+tempo-point-of-no-return-and-pivots:
+  source: design/research/extractions/combat-timelines-and-tempos.md
+  locator: "Sections 3 & 5 ([combat-timelines-and-tempos.md#L69-L116](../extractions/combat-timelines-and-tempos.md#L69-L116))"
+  quote: "once an impending ballistic movement reaches ~200 ms prior to muscle onset, voluntary motor cancellation is biologically impossible; the movement executes inevitably. ... adding mass to the feet is **4 to 6 times more energetically costly** than adding the equivalent mass to the torso."
+  status: unverified
+
+spacing-lunge-explosive-window:
+  source: design/research/extractions/combat-spacing-and-reach.md
+  locator: "Section 2 ([combat-spacing-and-reach.md#L32-L33](../extractions/combat-spacing-and-reach.md#L32-L33))"
+  quote: "maximize lunge distance and sword velocity ($2.90 \\pm 0.30\\text{ m/s}$ vs. $2.52 \\pm 0.29\\text{ m/s}$ in novices) ... Explosive force development concentrates in the first 200–300 ms of a lunge ... heavier weapon mass slows peak center-of-mass ($1.72$ vs. $1.92\\text{ m/s}$), weapon ($2.49$ vs. $2.91\\text{ m/s}$), and front-foot ($4.10$ vs. $4.56\\text{ m/s}$) lunge velocities"
+  status: unverified
+
+duel-bioenergetics-bind-fatigue:
+  source: design/research/extractions/dynamics-of-duel.md
+  locator: "Sections 1, 3–4 ([dynamics-of-duel.md#L42-L127](../extractions/dynamics-of-duel.md#L42-L127))"
+  quote: "**Sabre Fencing** | **1.7 ± 0.4 s** ... **16.0 ± 3.0 s** ... **Foil Fencing** | **5.8 ± 2.5 s** ... **15.1 ± 3.7 s** ... **Épée Fencing** | **17.9 ± 3.1 s** ... **15.5 ± 5.5 s** ... **Punching (P): 1.48 ± 0.35 s to 1.74 ± 0.32 s** ... Phototransduction across retinal photoreceptors requires **~50 ms** under photopic (light) conditions. ... mechanical transduction by cutaneous mechanoreceptors (Pacinian and Meissner's corpuscles) and muscle spindle proprioceptors requires only **~2 ms**. ... visual reaction time degrades significantly, introducing a latency penalty of **+14.7 to +29.1 ms** (+7.1% to +14.1%, $p < 0.001$). ... premotor simple visual reaction time ... increases by only **1.5%** ... +4.03 ms ... response variability degrades by **14.7%** ($p < 0.001$) ... punching RT degrades by **10.5% to 11.4%** ($p < 0.001, d = 1.0\\text{–}1.1$) ... kicking response time by **7.5% to 14.3%** ... terminal impact force collapses catastrophically—collapsing by up to 70% under exhaustive striking protocols (e.g., peak roundhouse impact dropping from 43 ± 27 g to 13 ± 10 g, $p < 0.01$)."
+  status: unverified
+
+yielding-fechtbuch-shield-tactics:
+  source: design/research/extractions/martial-defensive-yielding-and-shield-triage.md
+  locator: "Sections 1–4 ([martial-defensive-yielding-and-shield-triage.md#L37-L91](../extractions/martial-defensive-yielding-and-shield-triage.md#L37-L91))"
+  quote: "Auditory: 161.3 ms; Tactile: 192.3 ms; Visual: 206.9 ms ... ~500 ms (uniform across modalities) ... Zero latency cost under divided attention (pre-attentive processing) ... Armored half-sword grip | Weapon reach & two-handed strike velocity | Mechanical leverage to break thrusts and force blade crossings | Shortens weapon effective reach to gauntleted middle blade ... Transition to narrow play (_stretto_) | Blade cutting capacity | Bypasses armor deflection by locking joints (_chiave forte_) or throwing ... Linear backward retreat (\"flying back\") ... 0% defensive preservation once place is won ... +30% metabolic cost; 15% reduced mechanical efficiency ... Broken distance perceptual collapse ... Defensive success drops to <1% (cannot defend 1 blow in 100) ... Tip withstands \"nothing\" (`niente`); middle withstands \"less\" (`meno`) ... Direct impact of heavy pommel to unprotected facial plane | Cuirass and skull-cap provide zero protection to face ... Manual elevation of articulated helmet visor | Rigid frontal deflection breached via facial void | Direct thrust penetration into unprotected facial anatomy ... Exposes unarmored rear voids: armpit, coif base, buttocks, knee back ... Visual detection latency slows by +14.7 to 29.1 ms (+7.1% to 14.1%)"
+  status: unverified
+
+balance-step-clinch-concussion:
+  source: design/research/extractions/postural-perturbation-and-balance-recovery.md
+  locator: "Sections 1–4 ([postural-perturbation-and-balance-recovery.md#L38-L101](../extractions/postural-perturbation-and-balance-recovery.md#L38-L101))"
+  quote: "Shortest spinal feedback reflex latency; kinematically isolates feedforward central set from feedback corrections ... negative value marks failure of ankle/hip strategies ... liftoff occurs within 260–350 ms, followed by a ballistically invariant swing phase of 180–200 ms ... Successful single-step recoveries achieve a 3.7-fold higher Margin of Stability at touchdown ... horizontal braking impulses (34–40 N·s) ... isometric clinching (lasting 4.06 ± 2.27 s on average, and escalating to 22.9% of combat interactions under heavyweight fatigue) ... 30.8% of individuals who successfully adapt to a single-step recovery subsequently revert to multiple-step stumble failures under cumulative neuromuscular or cognitive burden ... Somatosensory: 40% impaired; Visual: 30% impaired; Vestibular: >20% impaired ... Persists up to 28 days post-injury ... Return to baseline by Day 3 to 5 post-concussion ... Impairments persist 3 to 5 days on average; up to 10 days"
+  status: unverified
+
+incapacitation-strikes-hemorrhage-thorax-skull:
+  source: design/research/extractions/violent-assault-cues-and-rapid-incapacitation.md
+  locator: "Sections 1–5 ([violent-assault-cues-and-rapid-incapacitation.md#L21-L87](../extractions/violent-assault-cues-and-rapid-incapacitation.md#L21-L87))"
+  quote: "offensive karate techniques filmed at ~2 m sparing distance (40–45° viewing angle) spanned 13–20 frames at 33 ms/frame (**430–660 ms** total duration) ... video choice RT (**552 ms** vs. **657 ms** ... temporal occlusion at frame 7 (**96%** vs. **80%** accuracy ... `~300–400 ms` (real block) ... muscular effort during escape can elevate cardiac output up to **4×** baseline ... Case 3: Right subclavian artery (knife wound) | `40%` EBV (proximal aortic proximity) | `6 s` (full motion) to `24 s` (immobilised) ... Case 1: Left superior thyroid artery | `40%` blood loss | `70 s` lower bound (full motion); `167 s` baseline; `1–10 min` medico-legal agony time ... Case 2: Right axillary vessels (glass laceration) | `1.9 L` (`40%` EBV) | Ambulated ... Case 4: Left femoral artery (thigh gunshot) | Deep femoral transection | `20 min` elapsed ... `≈ 6.8 s` (`5–10 s` range) | Loss of consciousness | Occlusion of carotid arteries ... `62 s` (beginning) to `157 s` (ending) ... Central thoracic column injuries (heart, great vessels, pulmonary hilum; **~9%** of casualties) are generally fatal on the battlefield ... `~20%` pneumothorax incidence ... `≥1 L` pleural blood ... `1st/2nd` rib: `20–30%` major vascular risk; `>3` ribs: visceral/mortality marker ... `10–15%` major chest trauma (`≥2` fractures in `≥3` consecutive ribs) ... CXR infiltrate develops over `24–48 h` ... esophageal spillage `>24 h` causes mediastinal contamination and sepsis ... orbital roof, temporal squama, and cribriform plate ... quasi-static parietal penetration requires **980–1,334 N** for a `200–297 mm²` impactor, penetration thresholds for thin sharp objects (knives, glass) and rounded handgun bullets remain unknown ... depressed spallation leaves patient **usually conscious** acutely with delayed hematoma/hydrocephalus risk ... `150–400 g` helmet limits; `HIC 700` (`5%` risk) / `1,400` (`50%` risk) ... Frontal favors acute subdural hematoma; lateral lowers angular threshold and favors DAI"
+  status: unverified
+
+trauma-triage-atls-ligament-whiplash:
+  source: design/research/extractions/battlefield-trauma-triage-and-functional-persistence.md
+  locator: "Sections 1, 3–4 ([battlefield-trauma-triage-and-functional-persistence.md#L33-L99](../extractions/battlefield-trauma-triage-and-functional-persistence.md#L33-L99))"
+  quote: "~5,000 mL (~7% body weight in 70 kg adult) | Physiological baseline for hypovolemic shock calculations ... 1,000 mL to 2,000 mL sequestration ... ≤15% blood volume loss (≤750 mL) ... 15% to 30% volume loss (750–1,500 mL) | Heart rate 100–120 BPM ... 30% to 40% volume loss (1,500–2,000 mL) | Decompensated shock; marked hypotension, heart rate >120 BPM, altered mental status ... >40% volume loss (>2,000 mL) ... Extremity hemorrhage: 9%; tension pneumothorax: 5%; airway: 1% ... 85% anterior displacement resistance abolished ... ~2× latency (~100% prolongation) post-tear | Doubling of hamstring contraction latency directly produces mechanical giving way (\"soft legs\") ... 70% loss rate (7 of 10 patients lose P27 potential) ... ~25% chronic WAD; ~25% new chronic pain ... ~50% of casualties remain symptomatic at 1 year"
+  status: unverified
+
+sia-blunting-vs-windup:
+  source: design/research/extractions/stress-induced-analgesia.md
+  locator: "Executive Summary, Sections 2.1–2.3, 3.2 ([stress-induced-analgesia.md#L29-L150](../extractions/stress-induced-analgesia.md#L29-L150))"
+  quote: "SIA suppresses _subjective pain perception_, but provides **zero structural fortification to tissues**. ... Initial pain rating significantly blunted: $b = -3.43, p < 0.001$ ($b = -5.92, p < 0.001$ in high stress reactors) ... **Zero effect on summation slope:** $b = 0.12, \\text{SE} = 0.17, p = 0.50$ ... Following acute stress exposure, antinociception remains robust and statistically elevated through 40 minutes post-crisis. ... automated hardware cut-off at **500 grams**. ... studying severely wounded soldiers in World War II, who displayed minimal pain"
+  status: unverified
+
+consequence-database-brackets:
+  source: design/research/consequences/consequence-database.md
+  locator: "Calibration Brackets & Decade-Density Distribution ([consequence-database.md#L47-L141](../consequences/consequence-database.md#L47-L141))"
+  quote: "**1–10 (Minor)**: Mild distraction or nuisance pain. Easily ignored under adrenaline; minor stance shifts or temporary disorientation ... **11–30 (Moderate)**: Sharp/throbbing pain; partial impairment of a limb or sensory organ, noticeable bleeding ... **31–60 (Severe)**: Excruciating pain requiring muscle guarding; full impairment of a limb or sensory organ, simple bone fracture, moderate concussion ... **61–90 (Critical)**: Shock-inducing trauma; life-threatening internal organ damage, severe hemorrhaging, or systemic collapse/unconsciousness ... **91–100 (Fatal)**: Instant death or permanent total incapacitation ... **1–10 (Trivial)**: Resolves naturally in seconds to minutes ... **11–30 (Minor)**: Resolves in hours to 1 week ... **31–60 (Moderate)**: Resolves in 1 week to 2 months ... **61–90 (Major)**: Resolves in 2 months to 1 year ... **91–100 (Permanent)**: Permanent, irreversible tissue loss ... **31–40** | 0 ... **91–100** | 0"
+  status: unverified
+
+consequences-combat-baseline-rows:
+  source: design/research/consequences/consequences-combat.md
+  locator: "Melee, Ranged, and Tactical Combat Consequences ([consequences-combat.md#L31-L34](../consequences/consequences-combat.md#L31-L34))"
+  quote: "**Stance Disrupted** | Physical, Balance ... 5 | - ... 3 ... **Ringing Ears (Tinnitus)** | Sensory, Head ... 22 | - ... 18 ... **Stiff Neck** | Physical, Torso ... 28 | 45 ... 32 ... **Dazed (Mild Concussion)** | Cognitive, Sensory ... 20 | - ... 15"
+  status: unverified
+
+consequences-logistics-wear-brackets:
+  source: design/research/consequences/consequences-logistics.md
+  locator: "Domain-Specific Calibration Brackets ([consequences-logistics.md#L30-L53](../consequences/consequences-logistics.md#L30-L53))"
+  quote: "**1–10 (Minor)**: Minor wear and tear, loose buckles ... **11–30 (Moderate)**: Noticeable equipment damage ... **31–60 (Severe)**: Major tool/carriage breakdown ... **61–90 (Critical)**: Catastrophic logistical failure ... **Loose Strap** | Equipment, Wear ... 4 | - ... 2 ... **Rusty Buckles / Gear** | Equipment, Wear ... 22 | 45 ... 18"
+  status: unverified
+
+tempo-bioenergetic-windows-rof:
+  source: design/research/extractions/combat-timelines-and-tempos.md
+  locator: "Section 4 ([combat-timelines-and-tempos.md#L84-L85](../extractions/combat-timelines-and-tempos.md#L84-L85))"
+  quote: "10–12 un-aimed arrows/min. ... constrain firing rate to <2 bolts/min."
+  status: unverified

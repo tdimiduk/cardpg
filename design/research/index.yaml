@@ -445,8 +445,8 @@ design_process_and_research:
     - core-concept:consequences
     - core-concept:verisimilitude
   - path: research/extractions/exertional-heat-illness-progression.md
-    purpose: Vault-bound empirical extraction of exertional heat strain (CHS vs.
-      UCHS), WBGT work-rest ceilings, protective gear multipliers, hyperthermic cognitive-motor
+    purpose: Vault-bound empirical extraction of exertional heat strain (CHS vs. UCHS),
+      WBGT work-rest ceilings, protective gear multipliers, hyperthermic cognitive-motor
       loss, cooling kinetics, and multi-week organ recovery.
     tags:
     - doc-type:empirical-extraction
@@ -501,10 +501,10 @@ design_process_and_research:
     - core-concept:movement
     - core-concept:verisimilitude
   - path: research/extractions/mail-weave-mechanics.md
-    purpose: Vault-bound empirical extraction of quasi-static (0.05 mm/s) uniaxial tensile
-      strength and 2-ring FEA across butted, riveted, and forge-welded mild-steel mail
-      weaves, extended with dynamic 37 J bodkin arrow impact tests on alternating solid
-      and wedge-riveted 4-in-1 mail over 3-24 woven linen layers.
+    purpose: Vault-bound empirical extraction of quasi-static (0.05 mm/s) uniaxial
+      tensile strength and 2-ring FEA across butted, riveted, and forge-welded mild-steel
+      mail weaves, extended with dynamic 37 J bodkin arrow impact tests on alternating
+      solid and wedge-riveted 4-in-1 mail over 3-24 woven linen layers.
     tags:
     - doc-type:empirical-extraction
     - audience:designer-facing
@@ -553,10 +553,10 @@ design_process_and_research:
     - core-concept:equipment
     - core-concept:verisimilitude
   - path: research/extractions/lamellar-and-brigandine-mechanics.md
-    purpose: Vault-bound empirical extraction of late 14th-early 15th-century Vilnius lamellar
-      plate geometry, 50% overlap, lacing, and leather reinforcement alongside 13th-15th-century
-      Italian coat-of-plates and brigandine plate dimensions, 3-layer textile shells,
-      rivet clustering, and dynamic-impact gaps.
+    purpose: Vault-bound empirical extraction of late 14th-early 15th-century Vilnius
+      lamellar plate geometry, 50% overlap, lacing, and leather reinforcement alongside
+      13th-15th-century Italian coat-of-plates and brigandine plate dimensions, 3-layer
+      textile shells, rivet clustering, and dynamic-impact gaps.
     tags:
     - doc-type:empirical-extraction
     - audience:designer-facing
@@ -569,7 +569,8 @@ design_process_and_research:
     purpose: Vault-bound extraction of shield carpentry, hide chemistry, 72 lb arrow
       cleavage, era-bounded Bronze Age trials, and unilateral shoulder posture/EMG
       fatigue. Covers Hjortspring, Gokstad, Szczecin kites, pavise weights/deployment,
-      static/prone shoulder endurance, upper-limb load carriage, and warbow/melee gaps.
+      static/prone shoulder endurance, upper-limb load carriage, and warbow/melee
+      gaps.
     tags:
     - doc-type:empirical-extraction
     - audience:designer-facing
@@ -583,7 +584,8 @@ design_process_and_research:
     purpose: Vault-bound extraction of spear throwing/thrusting, 1H stab forces, armored
       hand/kick kinematics, crossbows, torsion artillery, and warbow terminal ballistics.
       Covers 71-444 J spear impacts, 12-1,120 N stab/thrust forces, 4.0-7.0 m/s Buhurt
-      strikes, 50-77 m/s bolts, 1,200 lb draw specs, 37-99 J arrows, and pollaxe/mace gaps.
+      strikes, 50-77 m/s bolts, 1,200 lb draw specs, 37-99 J arrows, and pollaxe/mace
+      gaps.
     tags:
     - doc-type:empirical-extraction
     - audience:designer-facing
@@ -594,10 +596,11 @@ design_process_and_research:
     - core-concept:injury
     - core-concept:verisimilitude
   - path: research/extractions/helmet-sensory-and-thermal-ergonomics.md
-    purpose: Vault-bound extraction of helmet visual restriction, respirator/chest breathing
-      limits, ear-covered localization loss, and encapsulated armor heat strain. Covers
-      52.5-65.5 deg/lower VAT loss, 2.5% CO2 dead-space, -150 mL FVC, >20 dB HL & 42.6
-      deg azimuth error, 148 dB steel impacts, and 10-60 min EOD9 heat tolerance.
+    purpose: Vault-bound extraction of helmet visual restriction, respirator/chest
+      breathing limits, ear-covered localization loss, and encapsulated armor heat
+      strain. Covers 52.5-65.5 deg/lower VAT loss, 2.5% CO2 dead-space, -150 mL FVC,
+      >20 dB HL & 42.6 deg azimuth error, 148 dB steel impacts, and 10-60 min EOD9
+      heat tolerance.
     tags:
     - doc-type:empirical-extraction
     - audience:designer-facing
@@ -648,8 +651,8 @@ design_process_and_research:
   - path: research/open-threads/armor-protection-and-combat-dynamics-mission.md
     purpose: Source-first research mission, multi-axis analytical protection-rating
       schema (rating cells TBD pending extractions), local vault audit, conceptual
-      gap analysis, and staged Stage 2 execution plan for pre-gunpowder armor
-      protection and combat dynamics.
+      gap analysis, and staged Stage 2 execution plan for pre-gunpowder armor protection
+      and combat dynamics.
     tags:
     - doc-type:meta
     - audience:designer-facing
@@ -659,9 +662,9 @@ design_process_and_research:
     - core-concept:injury
     - core-concept:verisimilitude
   - path: research/open-threads/wound-pathology-and-combat-consequences.md
-    purpose: Follow-on research stub tracking vaulted clinical trauma and
-      pre-antibiotic infection sources, deferred epidural bleeding literature,
-      and Onset 31-100 enrichment of consequences-combat.md.
+    purpose: Follow-on research stub tracking vaulted clinical trauma and pre-antibiotic
+      infection sources, deferred epidural bleeding literature, and Onset 31-100 enrichment
+      of consequences-combat.md.
     tags:
     - doc-type:meta
     - audience:designer-facing
@@ -713,4 +716,24 @@ design_process_and_research:
     - core-concept:harm
     - core-concept:injury
     - core-concept:consequences
+    - core-concept:verisimilitude
+  - path: research/synthesis/armor-protection-and-combat-dynamics.md
+    purpose: Cross-cutting Stage 2D synthesis integrating vaulted Stage 2A/2B empirical
+      extractions on pre-gunpowder worn armor (textile/hide, mail, lamellar/brigandine,
+      plate), active shield classes, impact ballistics, behind-armor blunt trauma,
+      ergonomics, thermal/sensory load, and combat outcome-to-clinical coupling.
+    tags:
+    - doc-type:research-synthesis
+    - audience:designer-facing
+    - pillar:combat
+    - core-concept:armor
+    - core-concept:equipment
+    - core-concept:encumbrance
+    - core-concept:fatigue
+    - core-concept:harm
+    - core-concept:injury
+    - core-concept:pacing
+    - core-concept:tempo
+    - core-concept:consequences
+    - core-concept:casual-realism
     - core-concept:verisimilitude

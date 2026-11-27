@@ -98,6 +98,7 @@ epistemic_status:
 | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Option-Generation Bandwidth, Bailout Selection, and Protective Concessions Across Time Horizons](synthesis/option-generation-and-bailout-bandwidth.md) | Cross-cutting synthesis bridging empirical extractions on option-generation bandwidth, sensorimotor timing, martial yielding, postural recovery, load carriag... |
 | [Crisis Progression Archetypes, Compounding Cascades, and Observable Warning Windows](synthesis/crisis-progression-and-warning-signs.md)                | Cross-cutting synthesis integrating 22 empirical extractions into three progression archetypes (eroding, threshold cliffs, first-contact), six cross-domain c... |
+| [Pre-Gunpowder Armor Protection and Combat Dynamics](synthesis/armor-protection-and-combat-dynamics.md)                                                 | Cross-cutting Stage 2D synthesis integrating vaulted Stage 2A/2B empirical extractions on pre-gunpowder worn armor (textile/hide, mail, lamellar/brigandine, ... |
 
 ### Empirical Extractions (`extractions/`)
 
