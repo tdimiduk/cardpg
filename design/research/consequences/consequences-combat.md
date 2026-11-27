@@ -1,21 +1,3 @@
----
-title: "Combat Consequence Database"
-doc_type: "synthesis"
-track: "verisimilitude"
-origin: "Gemini 2.5 Pro"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 4 Hydrogen (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "NEEDS SOURCE CHECK (no .citations.yaml sidecar): Consequence rows lack structured [^id] inline citations and a paired .citations.yaml sidecar for machine-verified quote checking. Stripped ungrounded legacy-report rows; retained entries grounded in dynamics-of-duel, postural-perturbation-and-balance-recovery, battlefield-trauma-triage-and-functional-persistence, NIOSH impulse noise criteria, and StatPearls cervical whiplash biomechanics."
-related_files:
-  - "design/research/consequences/consequence-database.md"
-  - "design/research/extractions/dynamics-of-duel.md"
-  - "design/research/extractions/postural-perturbation-and-balance-recovery.md"
-  - "design/research/extractions/battlefield-trauma-triage-and-functional-persistence.md"
-  - "design/research/verisimilitude-sources.yaml"
----
-
 # Combat Consequence Database
 
 This file serves as a structured, rules-independent database of physical injuries, tactical disruptions, and combat-related trauma for **caRdPG**, grounded in clinical medicine, biomechanics, and historical research.

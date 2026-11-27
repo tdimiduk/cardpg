@@ -1,13 +1,3 @@
----
-title: "Benchmark Scenario: The Sunken Aqueduct & The Vault of Echoes"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Benchmark Scenario: The Sunken Aqueduct & The Vault of Echoes
 
 ## Scenario Overview

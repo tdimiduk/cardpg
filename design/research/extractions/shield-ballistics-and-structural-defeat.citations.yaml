@@ -54,13 +54,13 @@ us-army-2008-upper-extremity-overview:
 
 warming-2016-cross-ref:
   source: design/research/extractions/martial-defensive-yielding-and-shield-triage.md
-  locator: "Executive Summary ([martial-defensive-yielding-and-shield-triage.md#L22-L24](martial-defensive-yielding-and-shield-triage.md#L22-L24))"
+  locator: "Executive Summary ([martial-defensive-yielding-and-shield-triage.md#L5-L7](martial-defensive-yielding-and-shield-triage.md#L5-L7))"
   quote: "shield boards split under direct impact[^warming-2016-passive-cleavage] ... Instead, survival under severe threat relies on active, voluntary defensive concessions—yielding space, weapon line, or tool integrity to avoid fatal bodily trauma[^warming-2016-shield-deflection]"
   status: unverified
 
 mission-warbow-range:
   source: design/research/open-threads/armor-protection-and-combat-dynamics-mission.md
-  locator: "Batch 2B.4 ([armor-protection-and-combat-dynamics-mission.md#L440](../open-threads/armor-protection-and-combat-dynamics-mission.md#L440))"
+  locator: "Batch 2B.4 ([armor-protection-and-combat-dynamics-mission.md#L418](../open-threads/armor-protection-and-combat-dynamics-mission.md#L418))"
   quote: "What verified muzzle/impact velocities (`m/s`), projectile/head masses (`g`), kinetic energies (`J`), and impulses (`N·s`) characterize `100–160+ lb` warbows, medieval crossbows (wooden/composite/steel prods), pollaxes/halberds, maces, and 1H/2H sword cuts & thrusts?"
   status: unverified
 
@@ -174,13 +174,13 @@ us-army-2008-extremity-domain-scope:
 
 mission-shield-batch-2b3:
   source: design/research/open-threads/armor-protection-and-combat-dynamics-mission.md
-  locator: "Batch 2B.3 ([armor-protection-and-combat-dynamics-mission.md#L437](../open-threads/armor-protection-and-combat-dynamics-mission.md#L437))"
+  locator: "Batch 2B.3 ([armor-protection-and-combat-dynamics-mission.md#L415](../open-threads/armor-protection-and-combat-dynamics-mission.md#L415))"
   quote: "How do strapped wooden/rawhide/linen-faced shields (heater, kite, _scutum_), bucklers, and pavises perform under warbow arrows, crossbow bolts, axes, and spears, and how many strikes degrade structural integrity before failure?"
   status: unverified
 
 mission-shield-gap-6:
   source: design/research/open-threads/armor-protection-and-combat-dynamics-mission.md
-  locator: "Section 3.4, Gap 6 ([armor-protection-and-combat-dynamics-mission.md#L382](../open-threads/armor-protection-and-combat-dynamics-mission.md#L382))"
+  locator: "Section 3.4, Gap 6 ([armor-protection-and-combat-dynamics-mission.md#L360](../open-threads/armor-protection-and-combat-dynamics-mission.md#L360))"
   quote: "Multi-sample durability; strapped forearm (heater/kite/_scutum_) vs. center-grip (round/buckler) vs. pavise performance against arrows, bolts, axes, spears, polearms; fatigue/mass tax"
   status: unverified
 

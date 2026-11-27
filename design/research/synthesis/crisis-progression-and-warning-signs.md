@@ -1,15 +1,3 @@
----
-title: "Crisis Progression Archetypes, Compounding Cascades, and Observable Warning Windows"
-doc_type: "synthesis"
-track: "verisimilitude"
-origin: "Antigravity"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Antigravity"
-  vetted_by_human: false
-  vetting_notes: "Cross-cutting synthesis integrating 22 empirical extractions across wilderness medicine, vertical grip physiology, fire engineering, standoff/confrontation sequencing, small-group cohesion, violent assault pathology, wildlife/envenomation, exertional heat physiology, trauma triage, SIA, cognitive overload, command panic, exertion hardship, load strain, cold-water immersion, subterranean gases, hydration kinetics, interpersonal face-work, combat bioenergetics, balance perturbation, martial yielding, and option-generation bandwidth. Post-pruning structural cleanup: reorganized Type II/III bullets by domain, tied climbing grip ischemia to Chain A falls, narrowed Chain D to interpersonal face-threat/street escalation, split acute C2 overload from chronic unit attrition in Section 3, and qualified preclinical SIA timing."
----
-
 # Crisis Progression Archetypes, Compounding Cascades, and Observable Warning Windows
 
 This synthesis integrates empirical findings across wilderness medicine, vertical physiology, compartment fire engineering, crisis negotiation, small-group sociology, violent assault ethology and forensic pathology, wildlife conflict and clinical envenomation, exertional heat physiology, trauma medicine, human factors, and combat biomechanics to establish **how real-world crises escalate, compound across systems, and telegraph—or withhold—actionable warning signs**. It is written as a rules-agnostic reference for any grounded tabletop design seeking realistic hazard pacing, failure cascades, and actor bailout agency.

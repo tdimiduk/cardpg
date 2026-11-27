@@ -26,21 +26,17 @@ Always uphold and cross-reference the project's foundational design documents:
    - **Do not confuse physical verisimilitude with narrative tone:** Physical research defines how the world's machinery functions, not what the world's emotional mood must be. Focus on harsh survival when that _is_ the explicit plot (e.g., blizzards, desert treks, collapsed mines); let wonder and beauty shine where appropriate; include dastardly foes when clear opposition drives momentum; and treat protagonists as competent, courageous heroes rather than fragile, bumbling victims.
 5. **Conflict Resolution ("Flag & Investigate"):**
    - **Always Flag Conflicts:** When an agent notices a tension between research and a design precept or game mechanic, proactively report it.
-   - **Differentiate by Confidence:**
-     - _High Confidence / Human-Vetted:_ Game design must adapt or explicitly justify a conscious stylization (Casual Realism).
-     - _Low Confidence / Unvetted AI Draft:_ Do not ignore the research, but do not break game mechanics to conform to an unverified claim.
+   - **Differentiate by Grounding:**
+     - _Vaulted / Audited Empirical Extraction:_ Game design must adapt or explicitly justify a conscious stylization (Casual Realism).
+     - _Unverified / Speculative Draft:_ Do not ignore the research, but do not break game mechanics to conform to an unverified claim.
    - **Trigger Investigation:** Follow [`.agent/skills/empirical_research/SKILL.md`](file:///home/tdimiduk/cardpg/cardpg/.agent/skills/empirical_research/SKILL.md) to trace primary sources and replace speculative drafts with verified facts.
 6. **Fetch-to-Sources Archival Policy:**
    - Whenever an agent fetches or reads a remote document, web essay, academic paper, or dataset to inform research or design, the agent **must immediately archive a clean copy** into `design/research/sources/`.
    - **Local-First Verification:** Before fetching external sources, check `local_archive` entries in `design/research/verisimilitude-sources.yaml` and `design/research/ludology-sources.yaml` to reuse existing vault bundles.
    - **Canonical Tooling & Architecture:** See `design/research/sources/README.md` for bundle specifications, catalog registration options, and canonical `./scripts/archive-source ingest` CLI syntax. Never write manual notes or unverified text into `design/research/sources/`.
-7. **Human Vetting Invariant (`vetted_by_human`):**
-   - **Never Set to True:** AI agents must **never** flip `vetted_by_human` to `true` (or assign a human reviewer string). Only human designers have the authority to mark a document as vetted by a human.
-   - **Must Reset to False on Substantial Edits:** Whenever an agent makes substantial edits, structural rewrites, or conceptual additions to any document (including documents previously vetted by a human), the agent **must flip `vetted_by_human` back to `false`** and summarize the alterations in `vetting_notes` for human re-review.
-8. **Design Index & Epistemic Frontmatter Invariant:**
-   - **Frontmatter Required:** Any new or relocated markdown document under `design/` must contain valid epistemic frontmatter (`title`, `doc_type`, `track`, `origin`, `epistemic_status`).
+7. **Design Index Invariant:**
    - **Index Registration:** All files under `design/` must be registered in `design/index.yaml` or its appropriate sub-index.
-   - **Automated Sync:** Before concluding changes that add, move, or rename files in `design/`, run `cabal run tools-hs:exe:audit-index -- --fix` (or `audit-index --fix`) to automatically scaffold frontmatter and synchronize index registries. (This invariant is also strictly enforced at commit-time via git pre-commit hooks).
+   - **Automated Sync:** Before concluding changes that add, move, or rename files in `design/`, run `cabal run tools-hs:exe:audit-index -- --fix` (or `audit-index --fix`) to synchronize index registries and README tables of contents. (This invariant is also strictly enforced at commit-time via git pre-commit hooks).
 
 ## 3. Specialized Workflows & Rules Verification
 

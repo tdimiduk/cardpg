@@ -1,19 +1,3 @@
----
-title: "Hydration, Fluid Deficit Kinetics, and Clinical Dehydration Grading"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 4 Hydrogen (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "Grounded in StatPearls clinical pathophysiology (Singh & Tripathi 2023), military nutritional physiology (CMNR 1994), logistics benchmarks (Roth 1999), Piil et al. (2018) 2% BML + hyperthermia cognitive-motor crossover data, Castellani et al. (2009) ~3% BML temperate vs. cold performance trial, and StatPearls cold diuresis (Crist & Patel 2023). Circular legacy report links replaced; normothermic <2% RT studies (Ganio 2011; Nuccio 2017) and 2-5% hot/altitude aerobic curves (Sawka 2015) tracked in DEFERRED_ACQUISITIONS.md."
-related_files:
-  - "design/research/extractions/hardship-and-exertion.md"
-  - "design/research/consequences/consequences-exploration.md"
-  - "design/research/extractions/cold-water-immersion-and-hypothermia.md"
----
-
 # Hydration, Fluid Deficit Kinetics, and Clinical Dehydration Grading
 
 ## Executive Summary: Physiological Fluid Balance and Compartmental Dynamics

@@ -1,25 +1,3 @@
----
-title: "Literature Note: How OSR Teaches Us That Exploration Is Logistics"
-doc_type: "literature-note"
-track: "ludology"
-source:
-  title: "How OSR Teaches Us That Exploration Is Logistics"
-  author: "The RPG Gazette"
-  url: "https://therpggazette.wordpress.com/2026/09/11/how-osr-teaches-us-that-exploration-is-logistics/"
-  published_date: "2026-09-11"
-origin: "Gemini 3.8 Flash (Antigravity)"
-epistemic_status:
-  confidence: "high"
-  vetted_by_human: false
-  vetting_notes: "Initial analysis linking OSR logistics theory to CardPG card economy and consequence design."
-related_files:
-  - "design/philosophy/guiding-principles.md"
-  - "design/philosophy/design-precepts.md"
-  - "design/research/consequences/consequences-logistics.md"
-  - "design/research/consequences/consequences-exploration.md"
-  - "design/rules/modules/clocks-and-fronts.md"
----
-
 # Literature Note: How OSR Teaches Us That Exploration Is Logistics
 
 ## 1. Source Overview

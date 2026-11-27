@@ -1,14 +1,3 @@
----
-title: "Armored Ergonomics, Fatigue, and Sensory Strain"
-doc_type: "synthesis"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "medium"
-  vetted_by_human: false
-  vetting_notes: "Genre-portable synthesis split from armor-protection-and-combat-dynamics.md to give armor-induced metabolic load, distal limb inertia, joint ROM restriction, armored combat strike-velocity decay, unilateral shield shoulder fatigue, respiratory restriction, encapsulated thermal collapse, and visual/acoustic occlusion a dedicated home. Unvaulted regimes remain explicitly marked TBD."
----
-
 # Armored Ergonomics, Fatigue, and Sensory Strain
 
 This synthesis integrates empirical findings on armored load carriage, distal limb inertia, joint range-of-motion (ROM) restriction, armored combat exertion and strike-velocity decay, unilateral shield shoulder fatigue, thoracic/helmet respiratory restriction, encapsulated thermal collapse, and visual/acoustic occlusion into a **rules-independent Casual Realism foundation** for the physiological costs of wearing armor and carrying shields.

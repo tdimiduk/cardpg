@@ -1,15 +1,3 @@
----
-title: "Option-Generation Bandwidth, Bailout Selection, and Protective Concessions Across Time Horizons"
-doc_type: "synthesis"
-track: "verisimilitude"
-origin: "Gemini 4 Argon (Antigravity)"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Antigravity"
-  vetted_by_human: false
-  vetting_notes: "Cross-cutting research synthesis bridging empirical extractions on option-generation bandwidth, sensorimotor timing, martial yielding, postural recovery, load carriage, and social face-work to Casual Realism design principles for defender agency and failure concessions. Migrated inline extraction links to paired .citations.yaml sidecar."
----
-
 # Option-Generation Bandwidth, Bailout Selection, and Protective Concessions Across Time Horizons
 
 ## 1. The Core Design Question

@@ -1,13 +1,3 @@
----
-title: "Brief: Inline Card Art Rendering & Embedding Pipeline"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: medium
-  vetted_by_human: false
----
-
 # Brief: Inline Card Art Rendering & Embedding Pipeline
 
 ## Objective

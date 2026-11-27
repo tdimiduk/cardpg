@@ -1,20 +1,3 @@
----
-title: "Open Research Thread: Pre-Antibiotic Wound Pathology & Combat Consequences"
-doc_type: "meta"
-track: "verisimilitude"
-origin: "Collaborative"
-epistemic_status:
-  confidence: "medium"
-  vetted_by_human: false
-  vetting_notes: "Follow-on research stub spun out from armor-protection-and-combat-dynamics-mission.md so Stage 2A stays focused on armor protection, shields, BABT, and weapon impact."
-related_files:
-  - "design/research/open-threads/armor-protection-and-combat-dynamics-mission.md"
-  - "design/research/consequences/consequence-database.md"
-  - "design/research/consequences/consequences-combat.md"
-  - "design/research/sources/DEFERRED_ACQUISITIONS.md"
-  - "design/research/verisimilitude-sources.yaml"
----
-
 # Open Research Thread: Pre-Antibiotic Wound Pathology & Combat Consequences
 
 This follow-on track covers post-breach clinical trauma progression, pre-antibiotic wound infection, joint/bone injury pathology, and populating the `Onset 31–100` tiers of [`consequences-combat.md`](../consequences/consequences-combat.md) (currently holding 4 baseline rows in `Onset 5–28`). It is tracked separately from [`armor-protection-and-combat-dynamics-mission.md`](armor-protection-and-combat-dynamics-mission.md) so the armor research runs stay focused on material defeat, shields, behind-armor blunt trauma, and combat dynamics.

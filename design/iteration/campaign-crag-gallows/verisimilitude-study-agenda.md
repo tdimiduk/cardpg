@@ -1,13 +1,3 @@
----
-title: "Research Agenda: Verisimilitude & Empirical Grounding of the Time Economy"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: true
----
-
 # Research Agenda: Verisimilitude & Empirical Grounding of the Time Economy
 
 This document establishes the structured agenda for empirical research and mathematical modeling to calibrate the **Time Economy** of _The Delve of Crag-Gallows_ and future exploration campaigns in _caRdPG_.

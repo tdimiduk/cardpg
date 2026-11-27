@@ -1,20 +1,3 @@
----
-title: "Design Brief: Crisis Round Duration and Phrase Cadence"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
-  vetting_notes: "Revised following empirical audit of psychophysics literature (White 2017) and synthesis on predictive sensorimotor synchronization limits (Repp 2005), ATP-PCr energetics, and deck cycle calibration."
-related_files:
-  - "design/rules/core-rules.md"
-  - "design/philosophy/design-precepts.md"
-  - "design/research/extractions/action-duration-and-perceptual-present.md"
-  - "design/research/extractions/combat-timelines-and-tempos.md"
-  - "design/research/extractions/dynamics-of-duel.md"
----
-
 # Design Brief: Crisis Round Duration and Phrase Cadence
 
 ## Purpose of this Working Session Track

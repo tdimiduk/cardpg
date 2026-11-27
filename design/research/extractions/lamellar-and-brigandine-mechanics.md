@@ -1,14 +1,3 @@
----
-title: "Lamellar, Coat-of-Plates, and Brigandine Mechanics"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "medium"
-  vetted_by_human: false
-  vetting_notes: "Extracted from Paulius Bugys (2016) on Vilnius Lower Castle 14th-early 15th c. lamellar plates (bugys-2016-vilnius-lamellar-armour-plates) and Marco Vignola (2018) on 13th-15th c. Italian archival and excavated coats of plates and brigandines (vignola-2018-italian-coats-of-plates-brigandine). Documents plate dimensions, ~50% lamellar overlap, lacing/rivet hole geometry, 3-layer textile shells, guild re-riveting standards, and explicit dynamic-impact/thickness empirical gaps."
----
-
 # Lamellar, Coat-of-Plates, and Brigandine Mechanics
 
 ## 1. Source Scope, Architectural Definitions & Domain Boundaries

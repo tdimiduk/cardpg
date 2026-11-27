@@ -1,21 +1,3 @@
----
-title: "Exploration Consequence Database"
-doc_type: "synthesis"
-track: "verisimilitude"
-origin: "Gemini 2.5 Pro"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 4 Hydrogen (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "NEEDS SOURCE CHECK (no .citations.yaml sidecar): Consequence rows lack structured [^id] inline citations and a paired .citations.yaml sidecar for machine-verified quote checking. Stripped ungrounded legacy-report rows; retained entries re-anchored to verified syntheses (cold-water-immersion-and-hypothermia, hydration-and-fluid-deficit-kinetics, load-strain-and-terrain-bailout-mechanics, hardship-and-exertion)."
-related_files:
-  - "design/research/consequences/consequence-database.md"
-  - "design/research/extractions/hardship-and-exertion.md"
-  - "design/research/extractions/hydration-and-fluid-deficit-kinetics.md"
-  - "design/research/extractions/cold-water-immersion-and-hypothermia.md"
-  - "design/research/extractions/load-strain-and-terrain-bailout-mechanics.md"
----
-
 # Exploration Consequence Database
 
 This file serves as a structured, rules-independent database of environmental hazards, travel-related hardship, and traversal injuries for **caRdPG**, grounded in clinical medicine, physical sciences, and wilderness research.

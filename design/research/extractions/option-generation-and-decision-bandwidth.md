@@ -1,19 +1,3 @@
----
-title: "Option-Generation Bandwidth, Take-the-First Heuristics, and Perceptual-Cognitive Decision Making"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "Gemini 4 Argon (Antigravity)"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 4 Argon (empirical_synthesizer)"
-  vetted_by_human: false
-  vetting_notes: "Vault-bound empirical extraction of real-time option-generation volume, serial option quality decay, Take-the-First (TTF) heuristics across occlusion and deliberation windows, RPD serial evaluation, perceptual cue clustering, action-capability scaling, and decision-reinvestment under pressure (Gründel et al. 2013; Ashford et al. 2021; Breton 2005)."
-related_files:
-  - "design/research/extractions/cognitive-overload-and-task-shedding-under-stress.md"
-  - "design/research/extractions/action-duration-and-perceptual-present.md"
-  - "design/research/synthesis/option-generation-and-bailout-bandwidth.md"
----
-
 # Option-Generation Bandwidth, Take-the-First Heuristics, and Perceptual-Cognitive Decision Making
 
 ## 1. Option-Generation Volume & Serial Quality Decay

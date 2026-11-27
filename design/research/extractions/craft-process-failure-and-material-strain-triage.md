@@ -1,18 +1,3 @@
----
-title: "Craft Process Failure, Material Strain Triage & Workshop Trauma Mechanics"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 3.8 Flash (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "Grounded in historical craft mechanics of timber selection, wheel dishing, axle-bed shock absorption, and vehicle maintenance (Sturt 1923); hemp cordage tensile scaling, tarring chemistry, and structural core failure (Chapman 1868); leather tensile preparation, punch geometry, chape mechanics, and field repairs (Hasluck 1904); NIOSH epidemiological criteria for forceful repetition and tenosynovitis (Bernard 1997); shear strain mechanics and stratum spinosum cleavage in friction blister formation (Rushton & Richie 2024); Jackson's thermal burn zones, depth classifications, and re-epithelialization kinetics (Walker & Zito 2023); alveolar cytokine latency and resolution kinetics in metal fume fever (StatPearls 2023); arc welding UV irradiance, permissible exposure limits, and photokeratitis kinetics (Takahashi et al. 2020); and digital ischemia tolerances, replantation sequences, and functional recovery kinetics (StatPearls 2023)."
-related_files:
-  - "design/research/extractions/martial-defensive-yielding-and-shield-triage.md"
-  - "design/research/consequences/consequences-crafting.md"
----
-
 # Craft Process Failure, Material Strain Triage & Workshop Trauma Mechanics
 
 ## Executive Summary

@@ -1,13 +1,3 @@
----
-title: "Rules Module: Selective Commitment"
-doc_type: rules
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Rules Module: Selective Commitment
 
 In the core rules, committing your [[Vigilance]] pool to a [[General Action]] is an all-or-nothing choice: you either resolve the task using only deck flips (Casual Attempt), or pick up your entire [[Vigilance]] pool and flush all unplayed cards upon resolution (Committed Effort).

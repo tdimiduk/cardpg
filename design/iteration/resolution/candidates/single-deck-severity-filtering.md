@@ -1,13 +1,3 @@
----
-title: "Candidate Seed: Single-Deck Consequence Filtering vs. Multi-Tier Decks"
-doc_type: "iteration"
-track: "ludology"
-origin: "AI drafted"
-epistemic_status:
-  confidence: "speculative"
-  vetted_by_human: false
----
-
 # Candidate Seed: Single-Deck Consequence Filtering vs. Multi-Tier Decks
 
 ## 1. The Asset & Ergonomic Tension

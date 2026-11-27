@@ -1,20 +1,3 @@
----
-title: "Arcane & Alchemical Consequence Database"
-doc_type: "synthesis"
-track: "verisimilitude"
-origin: "Gemini 2.5 Pro"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 4 Hydrogen (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "NEEDS SOURCE CHECK (no .citations.yaml sidecar): Consequence rows lack structured [^id] inline citations and a paired .citations.yaml sidecar for machine-verified quote checking. Stripped ungrounded legacy-report rows; Pyric Backdraft re-anchored to craft-process-failure-and-material-strain-triage (Walker & Zito 2023); remaining 5 entries grounded in vaulted thermodynamics, neurotoxicology, acoustic trauma, heterotopic ossification, and vestibular spatial disorientation."
-related_files:
-  - "design/research/consequences/consequence-database.md"
-  - "design/research/consequences/consequences-combat.md"
-  - "design/research/extractions/craft-process-failure-and-material-strain-triage.md"
-  - "design/research/verisimilitude-sources.yaml"
----
-
 # Arcane & Alchemical Consequence Database
 
 This file serves as a structured, rules-independent database of magical backdrafts, alchemical toxicity, elemental exposure, and runic failures for **caRdPG**, grounded in thermodynamic principles, chemical toxicity, and cognitive psychology.

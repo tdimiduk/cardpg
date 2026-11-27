@@ -1,20 +1,3 @@
----
-title: "Design Brief: Action Stack Accumulation for Extended Actions"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
-  vetting_notes: "Proposes an authoring framework for multi-round Crisis Time actions via progressive Action Stack accumulation, strictly respecting the 10x Rule of Core Complexity."
-related_files:
-  - "design/rules/core-rules.md"
-  - "design/philosophy/design-precepts.md"
-  - "design/authoring/card-schemas-and-syntax.md"
-  - "design/iteration/crisis-round-duration-and-phrase-cadence-brief.md"
-  - "design/research/theory/readings/temporal-spatial-card-mechanisms.md"
----
-
 # Design Brief: Action Stack Accumulation for Extended Actions
 
 ## Purpose of this Working Session Track

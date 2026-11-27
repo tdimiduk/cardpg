@@ -1,14 +1,3 @@
----
-title: "Post-Mortem: Relative Stack Size vs. Defender Impact"
-doc_type: "iteration"
-track: "ludology"
-status: "retired"
-origin: "AI drafted"
-epistemic_status:
-  confidence: "high"
-  vetted_by_human: false
----
-
 # Post-Mortem: Relative Stack Size vs. Defender Impact
 
 ## Status: Retired / Cautionary Note

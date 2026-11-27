@@ -1,19 +1,3 @@
----
-title: "Candidate Proposal: Declared Intent & Structured Concessions"
-doc_type: "iteration"
-track: "ludology"
-origin: "collaborative"
-epistemic_status:
-  confidence: "medium"
-  vetted_by_human: false
-  vetting_notes: "Refactored proposal to state-of-the-art candidate: dual-track negotiation via Crisis Time Combat Maneuvers ('Yield or Resist') and Adventuring Time Structured Stakes ('Measured Bargain' vs. 'Strained Push' with Narrative Concessions), detailing core concepts, expected play dynamics, and known concerns/investigation areas."
-related_files:
-  - "design/iteration/resolution/open-design-space.md"
-  - "design/iteration/resolution/constraints.md"
-  - "design/iteration/resolution/pitfalls.md"
-  - "design/iteration/resolution/candidates/resilience-and-tag-escalation/README.md"
----
-
 # Candidate Proposal: Declared Intent & Structured Concessions
 
 ## Executive Summary

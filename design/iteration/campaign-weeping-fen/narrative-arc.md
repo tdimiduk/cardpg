@@ -1,13 +1,3 @@
----
-title: "Narrative Arc: The Outlaw of Weeping Fen"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Narrative Arc: The Outlaw of Weeping Fen
 
 This document details the story outline, dramatis personae, faction motives, and act-by-act narrative structure for **"The Outlaw of Weeping Fen"**. Grounded in our **Grounded Heroism** design philosophy, it focuses on human-scale drama, tactical competence, atmospheric dynamic range, and earned moral victory without falling into cynical despair or cartoon villainy.

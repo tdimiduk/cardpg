@@ -1,13 +1,3 @@
----
-title: "Design Brief: Macro Structure, Session Cadence, and Campaign Roadmap"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: medium
-  vetted_by_human: false
----
-
 # Design Brief: Macro Structure, Session Cadence, and Campaign Roadmap
 
 ## Purpose of this Working Session Track

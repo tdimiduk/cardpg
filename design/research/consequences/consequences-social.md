@@ -1,18 +1,3 @@
----
-title: "Social Consequence Database"
-doc_type: "synthesis"
-track: "verisimilitude"
-origin: "Gemini 2.5 Pro"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 4 Hydrogen (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "NEEDS SOURCE CHECK (partial .citations.yaml sidecar): Only 'Example: Public Humiliation' uses structured [^id] sidecar citations (with status: unverified); the remaining 7 consequence rows still need [^id] inline citations and sidecar entries. All 8 consequence items grounded in neurobiology of stress, functional social pain neuroimaging, emergency psychiatry, medieval English common law outlawry jurisprudence, and Goffman's microsociological corrective face-work interchange. Refined 'Example: Public Humiliation' onset/peak (21-40 min from stressor onset) and recovery tail (>60 min post-stressor termination) against Dickerson & Kemeny (2004) meta-analytic effect sizes and Allen et al. (2014/2017)."
-related_files:
-  - "design/research/consequences/consequence-database.md"
-  - "design/research/verisimilitude-sources.yaml"
----
-
 # Social Consequence Database
 
 This file serves as a structured, rules-independent database of social fallout, reputational damage, and psychological/cognitive stress states for **caRdPG**, grounded in historical sociology, interpersonal relations, and psychological dynamics.

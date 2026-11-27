@@ -1,20 +1,3 @@
----
-title: "Logistics & Equipment Consequence Database"
-doc_type: "synthesis"
-track: "verisimilitude"
-origin: "Gemini 2.5 Pro"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 4 Hydrogen (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "NEEDS SOURCE CHECK (no .citations.yaml sidecar): Consequence rows lack structured [^id] inline citations and a paired .citations.yaml sidecar for machine-verified quote checking. Stripped ungrounded legacy-report rows; retained 8 vaulted-source items and linked craft-process-failure-and-material-strain-triage and load-strain-and-terrain-bailout-mechanics."
-related_files:
-  - "design/research/consequences/consequence-database.md"
-  - "design/research/extractions/craft-process-failure-and-material-strain-triage.md"
-  - "design/research/extractions/load-strain-and-terrain-bailout-mechanics.md"
-  - "design/research/verisimilitude-sources.yaml"
----
-
 # Logistics & Equipment Consequence Database
 
 This file serves as a structured, rules-independent database of equipment wear, transport breakdowns, supply contamination, and pack animal injuries for **caRdPG**, grounded in historical transportation, animal husbandry, metallurgy, and material science.

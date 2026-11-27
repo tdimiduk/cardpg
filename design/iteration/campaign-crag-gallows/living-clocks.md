@@ -1,13 +1,3 @@
----
-title: "Living Clocks: Simulating Time & Ecology in Crag-Gallows"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Living Clocks: Simulating Time & Ecology in Crag-Gallows
 
 In _caRdPG_, clock decks are not artificial doomsday countdowns. They are procedural engines of verisimilitude that allow an environment to react dynamically to player choices without requiring a Game Master.

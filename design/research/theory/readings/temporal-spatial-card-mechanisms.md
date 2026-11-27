@@ -1,26 +1,3 @@
----
-title: "Literature Note: Granular Tempos, Non-Interrupt Spatial Engagement, and Physical Card Action Tracking"
-doc_type: "literature-note"
-track: "ludology"
-origin: "Gemini 3.8 Flash (Antigravity)"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 3.8 Flash (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "Comparative ludological analysis of tabletop RPGs, wargames, and tactical card systems modeling short time intervals (1-3s), non-interrupt spatial control, and zero-token multi-round card tracking."
-related_files:
-  - "design/iteration/crisis-round-duration-and-phrase-cadence-brief.md"
-  - "design/iteration/movement-area-control-and-reach-priority-brief.md"
-  - "design/iteration/action-stack-accumulation-for-extended-actions-brief.md"
-  - "design/research/extractions/combat-timelines-and-tempos.md"
-  - "design/research/extractions/combat-spacing-and-reach.md"
-  - "design/research/extractions/postural-perturbation-and-balance-recovery.md"
-  - "design/research/extractions/martial-defensive-yielding-and-shield-triage.md"
-  - "design/research/extractions/movement-interception-and-kinematics.md"
-  - "design/rules/core-rules.md"
-  - "design/rules/modules/selective-commitment.md"
----
-
 # Literature Note: Granular Tempos, Non-Interrupt Spatial Engagement, and Physical Card Action Tracking
 
 ## Executive Summary

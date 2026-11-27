@@ -1,15 +1,3 @@
----
-title: "Small-Group Cohesion Breakdown, Peer Contagion, and Acute Threat Flight Behavior"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "Antigravity Topic Worker 1.5"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Antigravity (empirical_synthesizer)"
-  vetted_by_human: false
-  vetting_notes: "Vault-bound empirical extraction of small-unit cohesion attrition, operational morale shocks, social heterogeneity, peer desertion contagion, officer legitimacy/deterrence (Costa & Kahn 2001), and emergency evacuation social influence and pre-movement latency (Kinateder & Warren 2016)."
----
-
 # Small-Group Cohesion Breakdown, Peer Contagion, and Acute Threat Flight Behavior
 
 ## 1. Small-Unit Attrition, Operational Defeat, and Peer Contagion

@@ -1,13 +1,3 @@
----
-title: "Gameplay Traces & Empirical Benchmarks"
-doc_type: meta
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Gameplay Traces & Empirical Benchmarks
 
 This directory houses the project's empirical testing suite: benchmark scenarios and narrative stress-test traces for validating resolution mechanics, stamina systems, and consequence economies.

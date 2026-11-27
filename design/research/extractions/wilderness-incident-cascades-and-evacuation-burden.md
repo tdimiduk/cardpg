@@ -1,19 +1,3 @@
----
-title: "Wilderness Incident Cascades, Mountain Rescue Mortality Time-Courses, and Field Casualty Evacuation Burden"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "Antigravity (empirical_synthesizer)"
-epistemic_status:
-  confidence: "high"
-  audited_by: "empirical_synthesizer"
-  vetted_by_human: false
-  vetting_notes: "Vault-bound empirical extraction covering mountain rescue fatality rates, cause-of-death distributions, trauma-to-hypothermia cascades, twilight/solo/hazardous-terrain co-occurrence, prehospital survival time cutoffs, and single-rescuer casualty emergency evacuation physiological load and strength determinants (Oshiro & Murakami 2022; Mussalo, Kyröläinen, & Vaara 2024/2025)."
-related_files:
-  - "design/research/extractions/cold-water-immersion-and-hypothermia.md"
-  - "design/research/extractions/load-strain-and-terrain-bailout-mechanics.md"
-  - "design/research/extractions/hydration-and-fluid-deficit-kinetics.md"
----
-
 # Wilderness Incident Cascades and Field Casualty Evacuation Burden
 
 ## 1. Mountain Rescue Mortality & Cause-of-Death Distributions

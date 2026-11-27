@@ -1,13 +1,3 @@
----
-title: "Campaign Dimensions: Curating the Experience"
-doc_type: philosophy
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Campaign Dimensions: Curating the Experience
 
 This document outlines the philosophy and practical calibration of **Campaign Dimensions** in _caRdPG_. The core engine operates on an invariant, physically grounded substrate, but campaigns can vary widely in feel, stakes, and complexity. Rather than locking the game into a single genre, the engine spans a multi-dimensional design space governed by three independent **dimensions of variation**:

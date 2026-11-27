@@ -1,30 +1,3 @@
----
-title: "Consequence Database Hub"
-doc_type: "synthesis"
-track: "verisimilitude"
-origin: "Gemini 2.5 Pro"
-epistemic_status:
-  confidence: "medium"
-  audited_by: "Gemini 4 Hydrogen (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "NEEDS SOURCE CHECK (no .citations.yaml sidecar): Hub and calibration registry lacking structured .citations.yaml coverage (and domain databases aside from partial consequences-social.md lack sidecars). Removed retired physical-harm-and-trauma.md reference, linked active domain syntheses, and updated decade-density table after stripping ungrounded legacy-report consequence rows."
-related_files:
-  - "design/research/consequences/consequences-combat.md"
-  - "design/research/consequences/consequences-exploration.md"
-  - "design/research/consequences/consequences-social.md"
-  - "design/research/consequences/consequences-crafting.md"
-  - "design/research/consequences/consequences-arcane.md"
-  - "design/research/consequences/consequences-logistics.md"
-  - "design/research/extractions/battlefield-trauma-triage-and-functional-persistence.md"
-  - "design/research/extractions/cold-water-immersion-and-hypothermia.md"
-  - "design/research/extractions/hydration-and-fluid-deficit-kinetics.md"
-  - "design/research/extractions/load-strain-and-terrain-bailout-mechanics.md"
-  - "design/research/extractions/postural-perturbation-and-balance-recovery.md"
-  - "design/research/extractions/craft-process-failure-and-material-strain-triage.md"
-  - "design/research/extractions/hardship-and-exertion.md"
-  - "design/research/extractions/dynamics-of-duel.md"
----
-
 # Consequence Database Hub
 
 This file serves as the central hub and calibration guide for the structured, rules-independent databases of physical, cognitive, environmental, and social stress states for **caRdPG**, grounded in clinical medicine, biomechanics, wilderness survival, and historical research.

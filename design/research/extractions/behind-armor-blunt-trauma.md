@@ -1,14 +1,3 @@
----
-title: "Behind-Armor Blunt Trauma (BABT) Baseline & Negative Control"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "high"
-  vetted_by_human: false
-  vetting_notes: "Extended in place for Stage 2B Run 2B-2 (Batch 2B.5), preserving all 31 Hanlon & Gillich (2012) negative-control citations intact while adding vaulted primary biomechanics from Dancerel-Bourlon et al. (2025, PMC12711741), Maltese et al. (2010, PMC3242555), Chaufer et al. (2023, PMC10073536, with Sec. 2.5 trafilatura truncation caveat), Freitas et al. (2014, PMC3970092), Wu et al. (2022, PMC9885975), Wu et al. (2019, PMC6760905), and Rowson et al. (2016, PMC4975525), plus cross-vault contrasts with Bourke & Whetham (2007), Young et al. (2015, slug finan-2015), and Mohan & Mohan (2010, slug ramasamy-2016), and explicit Open Empirical Gaps."
----
-
 # Behind-Armor Blunt Trauma (BABT) Baseline & Negative Control
 
 ## 1. Source Attribution, Vault Slug Divergence & Negative-Control Role

@@ -1,14 +1,3 @@
----
-title: "Post-Mortem: Standalone Tag Escalation"
-doc_type: iteration
-track: ludology
-status: retired
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Post-Mortem: Standalone Tag Escalation
 
 ## Status: Retired / Non-Viable

@@ -1,20 +1,3 @@
----
-title: "Movement Interception, Kinematics, and Close-Proximity Engagement"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "medium-low"
-  audited_by: "Gemini 3.8 Flash (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "NEEDS SOURCE CHECK (no .citations.yaml sidecar): Older synthesis lacking structured machine-verified quotes; candidate for retirement/replacement depending on alignment with vaulted sources. Unverified armor penetration (80-180 J gambeson, 120-250 J maille) and armored sprint/movement multiplier (+25-40%, 5.0-6.5 m/s) claims have been quarantined in favor of verified Stage 2A/2B extractions (armored-ergonomics-and-joint-rom.md, textile-and-leather-armor-resistance.md, mail-weave-mechanics.md)."
-related_files:
-  - "design/research/extractions/postural-perturbation-and-balance-recovery.md"
-  - "design/research/extractions/martial-defensive-yielding-and-shield-triage.md"
-  - "design/research/extractions/combat-spacing-and-reach.md"
-  - "design/iteration/movement-area-control-and-reach-priority-brief.md"
----
-
 # The Biomechanics, Kinematics, and Spatial Geometry of Movement Interception
 
 ## Executive Summary: Biomechanical Baseline of Close-Proximity Interception

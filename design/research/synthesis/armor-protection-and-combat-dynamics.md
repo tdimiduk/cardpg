@@ -1,14 +1,3 @@
----
-title: "Armor Protection and Combat Dynamics"
-doc_type: "synthesis"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "medium"
-  vetted_by_human: false
-  vetting_notes: "Genre-portable synthesis built from vaulted empirical extractions on armor metallurgy, textile/hide, mail, lamellar/brigandine, shields, weapon kinematics, BABT, and clinical trauma. Split reference lookup tables into armor-protection-reference-matrices.md and armored fatigue/ergonomics/sensory strain into armored-ergonomics-fatigue-and-sensory-strain.md; institutional-library cells (Williams 2003) and unvaulted regimes remain explicitly marked TBD."
----
-
 # Armor Protection and Combat Dynamics
 
 This synthesis integrates empirical findings on armor metallurgy, textile and hide mechanics, mail weaves, lamellar/brigandine construction, active shields, weapon impact kinematics, behind-armor blunt trauma (BABT), and clinical trauma timelines into a **rules-independent Casual Realism foundation** for grounded combat design.

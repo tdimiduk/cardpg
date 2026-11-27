@@ -1,14 +1,3 @@
----
-title: "Armor Protection Reference Matrices"
-doc_type: "synthesis"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "medium"
-  vetted_by_human: false
-  vetting_notes: "Companion ordinal tier rubric and multi-axis lookup tables split from armor-protection-and-combat-dynamics.md. Institutional-library cells (Williams 2003 quenched-steel penetration curves, zone mm gradients, oblique ricochet angles) and unvaulted weapon/shield/BABT regimes are explicitly marked TBD."
----
-
 # Armor Protection Reference Matrices
 
 This companion reference holds the `0–10` ordinal tier rubric, attack quality / injury severity coupling definitions, and the full 5-component multi-axis protection lookup tables (Tables 1–4) backing [armor-protection-and-combat-dynamics.md](armor-protection-and-combat-dynamics.md). Read the main synthesis first for narrative takeaways and genre-portable Casual Realism design constraints.

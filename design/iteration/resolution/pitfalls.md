@@ -1,13 +1,3 @@
----
-title: "Resolution System Pitfalls & Anti-Patterns"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Resolution System Pitfalls & Anti-Patterns
 
 ## Document Purpose

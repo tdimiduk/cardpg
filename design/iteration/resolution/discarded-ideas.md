@@ -1,13 +1,3 @@
----
-title: "Resolution Mechanics: Discarded Ideas Clearinghouse"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Resolution Mechanics: Discarded Ideas Clearinghouse
 
 ## Document Purpose

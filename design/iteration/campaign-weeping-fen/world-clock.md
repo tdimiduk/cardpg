@@ -1,13 +1,3 @@
----
-title: "World Clock: Pacing and Time in the Weeping Fen"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # World Clock: Pacing and Time in the Weeping Fen
 
 This document outlines the design and card catalog concepts for the **World Clock Deck** in _The Outlaw of Weeping Fen_. In _caRdPG_, the World Clock is not an artificial doomsday countdown, but a living engine of verisimilitude: it makes the world reactive, gives time tangible mechanical weight, and ensures that tactical resting and delays have genuine, observable consequences under our **Grounded Heroism** philosophy.

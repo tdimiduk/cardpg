@@ -1,13 +1,3 @@
----
-title: "Challenges & Encounters: The Weeping Fen"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Challenges & Encounters: The Weeping Fen
 
 This document sketches the primary locations, non-combat challenges, and tactical combats in **"The Outlaw of Weeping Fen"** at a high level. Rather than fixing rigid stats, it defines the narrative stakes, physical environment, tactical dilemmas, and the mechanical virtues each encounter is designed to test under our **Grounded Heroism** philosophy.

@@ -1,20 +1,3 @@
----
-title: "Martial Defensive Yielding and Shield Triage"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 3.8 Flash (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "Grounded in experimental archaeology of shield degradation and active deflection (Warming 2016), chronometric analysis of weapon combat exchanges and work-to-rest pacing (Wylde et al. 2023), divided attention latencies across tactile and visual-auditory modalities (Hanson et al. 2009), energetic costs and biomechanics of locomotion in plate harness (Askew et al. 2012), retro-locomotion mechanics (Cavagna et al. 2011), and historical European martial treatises on defensive footwork, traverse indirection, active covers, and armored leverage (Silver 1599, Fiore dei Liberi 1409)."
-related_files:
-  - "design/research/extractions/combat-timelines-and-tempos.md"
-  - "design/research/extractions/combat-spacing-and-reach.md"
-  - "design/research/extractions/movement-interception-and-kinematics.md"
-  - "design/research/extractions/stress-induced-analgesia.md"
----
-
 # Martial Defensive Yielding and Shield Triage
 
 ## Executive Summary

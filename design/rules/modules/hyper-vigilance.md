@@ -1,13 +1,3 @@
----
-title: "Rules Module: Hyper-Vigilance"
-doc_type: rules
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Rules Module: Hyper-Vigilance
 
 In the core rules, characters maintain **[[Vigilance]]** as a pool of 0 to 4 cards, representing disciplined, sustainable readiness on the road and on watch, paid roughly every in-game hour.

@@ -1,19 +1,3 @@
----
-title: "Dangerous Wildlife Encounters and Acute Envenomation"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "medium"
-  audited_by: "Antigravity"
-  vetted_by_human: false
-  vetting_notes: "Grounded in Bombieri et al. (2019, Scientific Reports, n=664 global brown bear attacks) and Alirol et al. (2010, PLoS Neglected Tropical Diseases, South Asian viperid and elapid snakebite clinical review). Note that bombieri-2019-brown-bear-attacks does not tabulate exact meter-band encounter distances or survival percentages for playing dead vs. fighting back, and alirol-2010-snake-bite-south-asia covers snakebite rather than arthropod envenomation."
-related_files:
-  - "design/research/extractions/wilderness-incident-cascades-and-evacuation-burden.md"
-  - "design/research/extractions/battlefield-trauma-triage-and-functional-persistence.md"
-  - "design/research/extractions/acute-panic-and-command-cohesion-breakdown.md"
----
-
 # Dangerous Wildlife Encounters and Acute Envenomation
 
 This extraction documents empirical human–wildlife conflict epidemiology for brown bear (_Ursus arctos_) attacks[^bombieri-2019-brown-bear-attacks-dataset-scope-2000-2015] and clinical timelines for viperid hemotoxic and elapid neurotoxic snakebite envenomation[^alirol-2010-snake-bite-south-asia-viperid-pathology][^alirol-2010-snake-bite-south-asia-descending-paralysis].

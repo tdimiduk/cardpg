@@ -1,13 +1,3 @@
----
-title: "Scenario Workshop: The Outlaw of Weeping Fen"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: medium
-  vetted_by_human: false
----
-
 # Scenario Workshop: The Outlaw of Weeping Fen
 
 This directory contains the active design sketch and structural outline for **"The Outlaw of Weeping Fen"**, a short, complete campaign scenario designed as a primary development benchmark for _caRdPG_. Its purpose is to guide the implementation of both rules and engine code by modeling a full, multi-scene adventure—connecting overland travel, exploration, non-combat challenges, tactical combat, and downtime recovery in our default **Grounded Heroism** setting.

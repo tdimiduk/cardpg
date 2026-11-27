@@ -1,14 +1,3 @@
----
-title: "Mail Weave Mechanics"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "high"
-  vetted_by_human: false
-  vetting_notes: "Preserves Antonia J. N. Warner (2015) quasi-static (0.05 mm/s) unbacked mild-steel tensile/FEA baseline (vaulted under stone-2012-chainmail-tensile-strengths); extended with David Jones & Emma Herbert-Davies (2022) dynamic 37 J M8 bodkin impact tests on alternating solid + wedge-riveted 4-in-1 mild-steel mail over 3/5/8/24 woven linen layers (jones-2022-mail-horse-armour-arrow-tests), plus explicit empirical gaps (>37 J / crossbow / melee modalities, wrought-iron vs. mild-steel equivalence, behind-mail BABT/obliquity)."
----
-
 # Mail Weave Mechanics
 
 ## 1. Source Attribution, Apparatus & Applicability Boundaries

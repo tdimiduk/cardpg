@@ -1,13 +1,3 @@
----
-title: "Resolution System Design Constraints & Evaluation Criteria"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Resolution System Design Constraints & Evaluation Criteria
 
 ## Document Purpose

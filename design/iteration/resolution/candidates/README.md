@@ -1,13 +1,3 @@
----
-title: "Candidate Resolution Mechanics Catalog"
-doc_type: meta
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Candidate Resolution Mechanics Catalog
 
 This directory houses proposed candidate resolution mechanics, alternative architectures, and active mechanical exploration suites for **caRdPG**.

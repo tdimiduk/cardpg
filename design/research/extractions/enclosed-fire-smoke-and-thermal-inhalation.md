@@ -1,17 +1,3 @@
----
-title: "Enclosed-Compartment Fire Smoke Obscuration, Gas Toxicity, and Airway Thermal Trauma"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Antigravity (empirical_synthesizer)"
-  vetted_by_human: false
-  vetting_notes: "Vault-bound empirical extraction of enclosed-compartment smoke obscuration, convected-heat and asphyxiant-gas (CO, HCN) Fractional Effective Dose (FED = 0.3) untenability timelines (Bukowski et al. 2008), and upper-airway thermal edema, chemical tracheobronchitis, bronchoscopic grading, and CO/HCN intoxication pathophysiology (Dries & Endorf 2013)."
-related_files:
-  - "design/research/extractions/subterranean-gases-and-blackdamp-toxicity.md"
----
-
 # Enclosed-Compartment Fire Smoke Obscuration, Gas Toxicity, and Airway Thermal Trauma
 
 ## 1. Compartment Smoke Obscuration & Spatial Spread

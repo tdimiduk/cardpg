@@ -20,7 +20,6 @@ module Design.Bundle
   ) where
 
 import Control.Applicative ((<|>))
-import Data.Aeson (Value (..))
 import Data.List (isPrefixOf, isSuffixOf, sort, stripPrefix)
 import Data.Map.Strict qualified as Map
 import Data.Maybe (fromMaybe)
@@ -29,9 +28,8 @@ import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Text.IO qualified as TIO
 import Data.Time (defaultTimeLocale, formatTime, getCurrentTime)
-import Design.Frontmatter (extractFrontmatterText, parseFrontmatter)
 import Design.Index (IndexData (..), loadAllIndexData)
-import Design.Types (Frontmatter (..), IndexItem (..))
+import Design.Types (IndexItem (..))
 import System.Directory (createDirectoryIfMissing, doesFileExist)
 import System.FilePath (normalise, takeDirectory, takeExtension, (</>))
 
@@ -179,7 +177,7 @@ data BundleSummary = BundleSummary
   }
   deriving stock (Show, Eq)
 
--- | Look up index or frontmatter description for a file
+-- | Look up index description for a file, falling back to leading heading/comment
 lookupFileMetadata :: FilePath -> Text -> IndexData -> Text
 lookupFileMetadata relP fileContent idxData =
   let norm = cleanPath relP
@@ -197,31 +195,11 @@ lookupFileMetadata relP fileContent idxData =
           , not (T.null (T.strip n)) ->
               T.strip n
         _ ->
-          -- 2. Fall back to frontmatter if Markdown
-          case extractFrontmatterText fileContent of
-            Right (Just (fmRaw, _)) ->
-              case parseFrontmatter fmRaw of
-                Right (fm, _) ->
-                  fromMaybe
-                    "(No description in index or frontmatter)"
-                    (extractFrontmatterSummary fm)
-                Left _ -> "(Frontmatter parse error)"
-            _ ->
-              -- 3. Fall back to first non-empty comment or default
-              fromMaybe
-                "(No description provided)"
-                (extractLeadingComment fileContent)
+          -- 2. Fall back to first non-empty heading/comment or default
+          fromMaybe
+            "(No description provided)"
+            (extractLeadingComment fileContent)
   where
-    extractFrontmatterSummary :: Frontmatter -> Maybe Text
-    extractFrontmatterSummary fm =
-      fm.purpose
-        <|> fm.description
-        <|> ( case Map.lookup ("summary" :: Text) fm.rawMap of
-                Just (String s) | not (T.null (T.strip s)) -> Just (T.strip s)
-                _ -> Nothing
-            )
-        <|> (if not (T.null (T.strip fm.title)) then Just (T.strip fm.title) else Nothing)
-
     extractLeadingComment :: Text -> Maybe Text
     extractLeadingComment txt =
       let ls = filter (not . T.null . T.strip) (T.lines txt)

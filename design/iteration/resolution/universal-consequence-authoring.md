@@ -1,13 +1,3 @@
----
-title: "Universal Guide to Writing Consequence & Condition Cards"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Universal Guide to Writing Consequence & Condition Cards
 
 A comprehensive reference manual and style guide for designers and AI agents authoring Consequence and Condition Cards for **caRdPG**.

@@ -1,15 +1,3 @@
----
-title: "Real-World Violent Encounter Cues and Rapid Incapacitation Kinetics"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "medium"
-  audited_by: "Gemini (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "Grounded in vaulted peer-reviewed studies on karate anticipation/reaction kinetics (Mori et al. 2002), arterial haemorrhage survival intervals (Marrone et al. 2023), thoracic trauma pathology (Mohan & Mohan 2010), cranial impact/penetration biomechanics (Young et al. 2015), arterial strangulation occlusion kinetics (Carter et al. 2024), and Batch 6 real-world video/CCTV violent assault studies (Bruggeman et al. 2026; Sunde 2025)."
----
-
 # Real-World Violent Encounter Cues and Rapid Incapacitation Kinetics
 
 Empirical biomechanics, reaction-time testing, and forensic pathology establish that offensive strikes complete within **430–660 ms**[^mori-2002-karate-reaction-time-video-stimulus-timing], arterial carotid occlusion causes unconsciousness in **5–10 s** (mean **6.8 s**)[^stapczynski-2024-strangulation-occlusion-kinetics-loc-carotid], and major proximal arterial transection (right subclavian artery) can produce lethal hypovolaemic shock in **6–24 s**[^de-giorgio-2023-haemorrhage-survival-times-case3-subclavian-6-24s].

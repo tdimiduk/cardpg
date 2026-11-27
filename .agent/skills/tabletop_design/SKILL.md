@@ -54,10 +54,9 @@ Before finalizing any mechanics or rules module under `design/rules/` or `design
 2. **Ergonomics & Exploits:** Degenerate combos/loops (infinite draw/discard, stall tactics, action economy breaks), tracking/memory overhead, analysis-paralysis choke points, and VTT-first playability with plausible paths to physical streamlining.
 3. **Physical Plausibility:** Cause-and-effect grounding against `design/research/extractions/` and `design/research/synthesis/` using the Verisimilitude Audit Rubric in `.agent/standards/empirical_research_standards.md` (flag Gross Violations; respect Casual Realism).
 
-### Epistemic & Index Synchronization Rule (All Modes)
+### Index Synchronization Rule (All Modes)
 
-- **Human Vetting Reset:** Whenever substantial edits are made to any document under `design/`, reset `vetted_by_human: false` in its YAML frontmatter and summarize changes in `vetting_notes`. Never set `vetted_by_human: true`.
-- **Index Sync:** If execution creates, renames, archives, or deletes files under `design/`, run `cabal run tools-hs:exe:audit-index -- --fix` (or `./scripts/audit-index --fix`) to synchronize `index.yaml` registries and epistemic frontmatter.
+- **Index Sync:** If execution creates, renames, archives, or deletes files under `design/`, run `cabal run tools-hs:exe:audit-index -- --fix` (or `./scripts/audit-index --fix`) to synchronize `index.yaml` registries.
 
 ---
 

@@ -1,13 +1,3 @@
----
-title: "Rules Module: Narrative Actions"
-doc_type: rules
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: medium
-  vetted_by_human: false
----
-
 # Rules Module: Narrative Actions
 
 This module provides rules for resolving improvised, freeform actions during [[Crisis Time]]. While printed Action cards represent your character's trained maneuvers and prepared tactical openings, Narrative Actions allow players to improvise creative solutions, take advantage of the environment, or act when they lack a specific Action card in hand.

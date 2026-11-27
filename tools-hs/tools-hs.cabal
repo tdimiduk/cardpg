@@ -27,7 +27,6 @@ library
     Design.Audit
     Design.Bundle
     Design.Citations
-    Design.Frontmatter
     Design.Glossary
     Design.Index
     Design.Prettier

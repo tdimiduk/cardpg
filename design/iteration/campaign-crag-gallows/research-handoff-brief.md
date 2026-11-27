@@ -1,13 +1,3 @@
----
-title: "Research Brief: Physiological & Cognitive Timelines of Vigilance, Guard, and Acute Recovery"
-doc_type: iteration
-track: verisimilitude
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: true
----
-
 # Research Brief: Physiological & Cognitive Timelines of Vigilance, Guard, and Acute Recovery
 
 ## Persona & Mission

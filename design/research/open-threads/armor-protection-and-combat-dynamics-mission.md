@@ -1,25 +1,3 @@
----
-title: "Research Mission: Pre-Gunpowder Armor Protection, Combat Dynamics & Stage 2 Blueprint"
-doc_type: "meta"
-track: "verisimilitude"
-origin: "Collaborative"
-epistemic_status:
-  confidence: "medium"
-  vetted_by_human: false
-  vetting_notes: "Cleaned Stage 1 research mission, positive multi-axis protection-rating schema (cells TBD pending Stage 2 extractions), local vault audit, and staged Stage 2A / 2B+2D execution blueprint."
-related_files:
-  - "design/research/open-threads/armor-penetration-and-ergonomics.md"
-  - "design/research/open-threads/wound-pathology-and-combat-consequences.md"
-  - "design/research/verisimilitude-sources.yaml"
-  - "design/research/sources/DEFERRED_ACQUISITIONS.md"
-  - "design/research/consequences/consequence-database.md"
-  - "design/research/consequences/consequences-combat.md"
-  - "design/research/consequences/consequences-logistics.md"
-  - "design/research/extractions/martial-defensive-yielding-and-shield-triage.md"
-  - "design/research/synthesis/option-generation-and-bailout-bandwidth.md"
-  - "design/research/synthesis/crisis-progression-and-warning-signs.md"
----
-
 # Research Mission: Pre-Gunpowder Armor Protection, Combat Dynamics & Stage 2 Blueprint
 
 > **Epistemic Status & Scope:** This is a source-first research mission, analytical rating blueprint, and local vault audit. Empirical rating cells remain `TBD` until populated from verified Stage 2 extractions, and all target questions remain strictly reality-grounded and rules-independent.

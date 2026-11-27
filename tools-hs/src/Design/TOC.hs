@@ -3,7 +3,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Design.TOC
-  ( getItemTitle
+  ( extractMarkdownTitle
+  , getItemTitle
   , cleanDesc
   , makeMarkdownTable
   , generateRootToc
@@ -20,17 +21,28 @@ import Data.Aeson.KeyMap qualified as KM
 import Data.Char (toUpper)
 import Data.List (isPrefixOf, isSuffixOf, nub, partition)
 import Data.Map.Strict qualified as Map
-import Data.Maybe (fromMaybe)
+import Data.Maybe (fromMaybe, listToMaybe)
 import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Text.IO qualified as TIO
 import Data.Vector qualified as V
-import Design.Frontmatter (extractFrontmatterText, parseFrontmatter)
 import Design.Index (loadIndexValue)
 import Design.Prettier (runPrettier)
 import Design.Types
 import System.Directory (doesFileExist)
 import System.FilePath (splitDirectories, takeBaseName, takeDirectory, takeFileName, (</>))
+
+-- | Extract the first level-1 markdown heading (# Title) from a document
+extractMarkdownTitle :: Text -> Maybe Text
+extractMarkdownTitle content =
+  listToMaybe
+    [ t
+    | l <- T.lines content
+    , let s = T.strip l
+    , "# " `T.isPrefixOf` s
+    , let t = T.strip (T.drop 2 s)
+    , not (T.null t)
+    ]
 
 -- | Clean and truncate descriptions for tables
 cleanDesc :: Text -> Int -> Text
@@ -71,12 +83,9 @@ getItemTitle designRoot item = do
               if exists
                 then do
                   content <- TIO.readFile absPath
-                  case extractFrontmatterText content of
-                    Right (Just (fmLang, _)) ->
-                      case parseFrontmatter fmLang of
-                        Right (fm, _) | not (T.null fm.title) -> pure fm.title
-                        _ -> checkReadmeOrFallback p absPath
-                    _ -> checkReadmeOrFallback p absPath
+                  case extractMarkdownTitle content of
+                    Just t -> pure t
+                    Nothing -> checkReadmeOrFallback p absPath
                 else pure $ deriveTitleFromPath p
         Nothing ->
           case item.components of
@@ -99,12 +108,7 @@ getItemTitle designRoot item = do
           if rExists
             then do
               rContent <- TIO.readFile readmePath
-              case extractFrontmatterText rContent of
-                Right (Just (fmLang, _)) ->
-                  case parseFrontmatter fmLang of
-                    Right (fm, _) | not (T.null fm.title) -> pure fm.title
-                    _ -> pure $ deriveTitleFromPath p
-                _ -> pure $ deriveTitleFromPath p
+              pure $ fromMaybe (deriveTitleFromPath p) (extractMarkdownTitle rContent)
             else pure $ deriveTitleFromPath p
         else pure $ deriveTitleFromPath p
 

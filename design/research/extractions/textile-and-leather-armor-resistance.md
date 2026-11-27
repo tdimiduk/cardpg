@@ -1,14 +1,3 @@
----
-title: "Textile, Rawhide, and Leather Armor Resistance"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "high"
-  vetted_by_human: false
-  vetting_notes: "Extracted from Edward Cheshire (2014) Ch. 3 (cheshire-2014-cuir-bouilli-armour), W. D. Evans & C. L. Critchfield (1933) RP583 (evans-1933-leather-atmospheric-moisture), David Jones & Emma Herbert-Davies (2022) EXARC 2022/1 (jones-2022-mail-horse-armour-arrow-tests), and Stage 2B Run 2B-1 enrichment from David Jones (2012) JSAA Vol. 55 (jones-2012-arrows-linen-leather-armour), plus scope boundary notes for aldrete-2013-reconstructing-linen-body-armor (3-page book review, zero quantitative data) and bourke-2007-defence-academy-warbow-trials (plate-only trials). All 27 prior citations preserved; all new entries marked status: unverified."
----
-
 # Textile, Rawhide, and Leather Armor Resistance
 
 ## 1. Source Attribution, Apparatus & Applicability Boundaries

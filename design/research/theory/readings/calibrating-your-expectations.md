@@ -1,27 +1,3 @@
----
-title: "Literature Note: Calibrating Your Expectations"
-doc_type: "literature-note"
-track: "ludology"
-source:
-  title: "D&D: Calibrating Your Expectations"
-  author: "Justin Alexander (The Alexandrian)"
-  url: "https://thealexandrian.net/wordpress/587/roleplaying-games/dd-calibrating-your-expectations"
-  published_date: "2007-03-13"
-origin: "Gemini 3.8 Flash (Antigravity)"
-epistemic_status:
-  confidence: "high"
-  vetted_by_human: false
-  vetting_notes: "Initial draft in review. Sections 3 and 4 updated to reflect scale-invariance, numerical card advancement, and macro-scale decks."
-related_files:
-  - "design/philosophy/guiding-principles.md"
-  - "design/philosophy/design-precepts.md"
-  - "design/philosophy/campaign-dimensions.md"
-  - "design/methodology/paradigm-shifts.md"
-  - "design/rules/gamemaster-guide.md"
-  - "design/research/theory/readings/exploration-is-logistics.md"
-  - "design/research/ludology-sources.yaml"
----
-
 # Literature Note: Calibrating Your Expectations
 
 ## 1. Source Overview

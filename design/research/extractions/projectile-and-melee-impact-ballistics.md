@@ -1,14 +1,3 @@
----
-title: "Projectile and Melee Impact Ballistics"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "high"
-  vetted_by_human: false
-  vetting_notes: "Stage 2B Run 2B-2 (Batch 2B.4) domain-pure extraction across 6 newly vaulted and 5 existing vaulted sources covering hand-thrown/thrust spear ballistics, stabbing attack forces, armored hand/foot strike kinematics, experimental arcuballista/torsion artillery, historical crossbow specifications, warbow/arrowhead terminal ballistics, and pneumatic bolt proxies, with explicit Open Empirical Gaps."
----
-
 # Projectile and Melee Impact Ballistics
 
 ## 1. Source Attribution, Evidentiary Hierarchy & Applicability Boundaries

@@ -1,13 +1,3 @@
----
-title: "Software Requirements: Time Economy, Living Clocks, and Modular Decks"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: true
----
-
 # Software Requirements: Time Economy, Living Clocks, and Modular Decks
 
 This checklist details the architectural and functional software requirements for supporting the **Grounded Time Economy**, **Living Clock Decks**, and **Location/Travel Decks** within the _caRdPG_ digital tabletop platform.

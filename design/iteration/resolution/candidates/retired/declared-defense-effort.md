@@ -1,14 +1,3 @@
----
-title: "Post-Mortem: Declared Defense Effort"
-doc_type: iteration
-track: ludology
-status: retired
-origin: AI drafted from Anh's proposal
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Post-Mortem: Declared Defense Effort
 
 ## Status: Retired / Cautionary Note

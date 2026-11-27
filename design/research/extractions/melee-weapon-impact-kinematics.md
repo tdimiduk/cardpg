@@ -1,14 +1,3 @@
----
-title: "Melee Weapon Impact Kinematics"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "medium"
-  vetted_by_human: false
-  vetting_notes: "Tier 4 theoretical/analytical rigid-body mechanics extraction from George L. Turner (2002), 'Dynamics of Hand-Held Impact Weapons: Sive De Motu' (turner-2002-sword-dynamics-impact-mechanics). Covers CoP and conjugate pivots, moment of inertia, effective blade mass, ideal 1-D collision lost KE, vibration modes vs. hand shock, hilt spin damping, and swords vs. axes/maces/polearms, with zero controlled material-penetration, cutting, or armor-deflection tests."
----
-
 # Melee Weapon Impact Kinematics
 
 ## 1. Source Attribution, Tier 4 Methodology & Domain Boundaries

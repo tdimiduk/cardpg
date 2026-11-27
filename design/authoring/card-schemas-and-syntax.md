@@ -1,13 +1,3 @@
----
-title: "Authoring Guide: Card Schemas and Mini-DSL Syntax"
-doc_type: guide
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: medium-low
-  vetted_by_human: false
----
-
 # Authoring Guide: Card Schemas and Mini-DSL Syntax
 
 This document is the authoritative technical reference for the data schemas, YAML layouts, and Mini-DSL grammar used to author game cards in **caRdPG**.

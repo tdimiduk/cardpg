@@ -1,23 +1,3 @@
----
-title: "Combat Timelines and Tempos"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized (upgraded from legacy report)"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 3.8 Flash (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "Grounded in peer-reviewed biomechanics, locomotor energetics, and experimental archaeology: medieval armor locomotion costs and limb inertia (Askew 2012; US Army 2008), elite javelin throwing kinematics (Campos 2004), ancient and medieval projectile weapon delivery rates and ranges (Harrison 2006), motor point-of-no-return neurobiology (Schultze-Kraft 2016), and glycogen/phosphagen exercise metabolism (Murray 2018)."
-related_files:
-  - "design/research/extractions/action-duration-and-perceptual-present.md"
-  - "design/research/extractions/combat-spacing-and-reach.md"
-  - "design/research/extractions/movement-interception-and-kinematics.md"
-  - "design/research/extractions/postural-perturbation-and-balance-recovery.md"
-  - "design/research/extractions/martial-defensive-yielding-and-shield-triage.md"
-  - "design/research/extractions/dynamics-of-duel.md"
-  - "design/research/extractions/hardship-and-exertion.md"
----
-
 # Combat Timelines and Tempos
 
 ## Executive Summary: Physical Chronometry of Combat

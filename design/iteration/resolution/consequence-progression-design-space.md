@@ -1,20 +1,3 @@
----
-title: "Design Brief: Consequence Progression and Non-Linear Cliffs"
-doc_type: "iteration"
-track: "ludology"
-origin: "AI drafted"
-epistemic_status:
-  confidence: "high"
-  vetted_by_human: false
-  vetting_notes: "Design space exploration translating design/research/synthesis/crisis-progression-and-warning-signs.md into consequence progression axes, aligned with guiding-principles.md. Stripped Section 3 (Empirical Research Gaps) after evaluating proposed investigations and distilling viable follow-ups into scratch/distill/."
-related_files:
-  - "design/research/synthesis/crisis-progression-and-warning-signs.md"
-  - "design/philosophy/guiding-principles.md"
-  - "design/philosophy/design-precepts.md"
-  - "design/iteration/resolution/open-design-space.md"
-  - "design/iteration/resolution/constraints.md"
----
-
 # Design Brief: Consequence Progression and Non-Linear Cliffs
 
 ## Purpose of This Document

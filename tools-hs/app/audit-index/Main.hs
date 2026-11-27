@@ -29,9 +29,8 @@ import System.Directory (getCurrentDirectory)
 import System.Exit (exitFailure, exitSuccess)
 import System.FilePath (splitDirectories, (</>))
 
-data CliArgs = CliArgs
-  { strict :: Bool
-  , fix :: Bool
+newtype CliArgs = CliArgs
+  { fix :: Bool
   }
   deriving stock (Show, Eq)
 
@@ -39,13 +38,9 @@ cliParser :: Parser CliArgs
 cliParser =
   CliArgs
     <$> switch
-      ( long "strict"
-          <> help "Treat missing frontmatter in required directories as a fatal error."
-      )
-    <*> switch
       ( long "fix"
           <> help
-            "Automatically scaffold frontmatter and register unindexed markdown files in the appropriate index."
+            "Automatically register unindexed markdown files and sync aggregated tags, README TOCs, and the keyword glossary."
       )
 
 main :: IO ()
@@ -55,7 +50,7 @@ main = do
       ( info
           (cliParser <**> helper)
           ( fullDesc
-              <> progDesc "Audit CardPG design index synchronization and frontmatter validation."
+              <> progDesc "Audit CardPG design index synchronization."
               <> header "audit-index - CardPG design registry verification"
           )
       )
@@ -69,14 +64,13 @@ main = do
   res <-
     runAudit
       AuditOptions
-        { strict = args.strict
-        , fix = args.fix
+        { fix = args.fix
         , repoRoot = repoRoot
         , designRoot = designRoot
         }
 
   -- Print Audit Results
-  putStrLn "--- Design Index & Frontmatter Audit ---\n"
+  putStrLn "--- Design Index Audit ---\n"
 
   -- 1. Missing from disk
   if not (Set.null res.missingFromDisk)
@@ -123,62 +117,7 @@ main = do
         putStrLn $ "  - " ++ f
     else putStrLn "[OK] All .citations.yaml sidecars are paired with a markdown document."
 
-  -- 4. Schema errors
-  if not (Map.null res.schemaErrors)
-    then do
-      putStrLn $
-        "\n[SCHEMA ERRORS] Frontmatter schema violations (" ++ show (Map.size res.schemaErrors) ++ "):"
-      forM_ (sort (Map.toList res.schemaErrors)) $ \(f, errs) -> do
-        putStrLn $ "  - " ++ f ++ ":"
-        forM_ errs $ \e ->
-          putStrLn $ "      * " ++ e
-    else
-      putStrLn $
-        "[OK] Frontmatter schema valid across all " ++ show res.frontmatterChecked ++ " documented files."
-
-  -- 5. Alignment errors
-  if not (Map.null res.alignmentErrors)
-    then do
-      putStrLn $
-        "\n[ALIGNMENT ERRORS] Frontmatter vs. index mismatches ("
-          ++ show (Map.size res.alignmentErrors)
-          ++ "):"
-      forM_ (sort (Map.toList res.alignmentErrors)) $ \(f, errs) -> do
-        putStrLn $ "  - " ++ f ++ ":"
-        forM_ errs $ \e ->
-          putStrLn $ "      * " ++ e
-    else putStrLn "[OK] Metadata alignment verified between frontmatter and index."
-
-  -- 6. Dead links
-  if not (Map.null res.deadLinkErrors)
-    then do
-      putStrLn $
-        "\n[DEAD LINKS] Invalid links in related_files (" ++ show (Map.size res.deadLinkErrors) ++ "):"
-      forM_ (sort (Map.toList res.deadLinkErrors)) $ \(f, errs) -> do
-        putStrLn $ "  - " ++ f ++ ":"
-        forM_ errs $ \e ->
-          putStrLn $ "      * " ++ e
-    else putStrLn "[OK] All related_files references exist on disk."
-
-  -- 7. Missing frontmatter
-  if not (null res.missingFrontmatter)
-    then do
-      if args.strict
-        then
-          putStrLn $
-            "\n[STRICT ERROR] Files missing required frontmatter ("
-              ++ show (length res.missingFrontmatter)
-              ++ "):"
-        else
-          putStrLn $
-            "\n[PENDING WP2 BACKFILL] Active synthesis files awaiting epistemic frontmatter ("
-              ++ show (length res.missingFrontmatter)
-              ++ "):"
-      forM_ (sort res.missingFrontmatter) $ \f ->
-        putStrLn $ "  - " ++ f
-    else putStrLn "[OK] All required directories contain epistemic frontmatter."
-
-  -- 8. Tag rollups
+  -- 4. Tag rollups
   if not (null res.tagErrors)
     then do
       putStrLn $
@@ -190,7 +129,7 @@ main = do
       putStrLn "  Run 'audit-index --fix' to update."
     else putStrLn "[OK] Sub-index aggregated tags verified."
 
-  -- 9. TOC errors
+  -- 5. TOC errors
   if not (Map.null res.tocErrors)
     then do
       putStrLn $
@@ -200,7 +139,7 @@ main = do
       putStrLn "  Run 'audit-index --fix' to synchronize README maps."
     else putStrLn "[OK] All directory README tables of contents are up to date."
 
-  -- 10. Keyword Glossary sync
+  -- 6. Keyword Glossary sync
   case res.glossaryError of
     Just err -> do
       putStrLn $ "\n[GLOSSARY ERROR] " ++ err
@@ -213,5 +152,5 @@ main = do
       putStrLn "FAIL: Discrepancies detected. Please correct the errors above."
       exitFailure
     else do
-      putStrLn "PASS: Index and frontmatter synchronization checks passed."
+      putStrLn "PASS: Index synchronization checks passed."
       exitSuccess

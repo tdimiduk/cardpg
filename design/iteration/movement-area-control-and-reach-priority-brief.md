@@ -1,22 +1,3 @@
----
-title: "Design Brief: Movement, Area Control, and Reach Priority in Simultaneous Crisis Time"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
-  vetting_notes: "Grounded in empirical kinematics of movement interception, sports collision dynamics, and Liechtenauer/Fiore fencing treatises."
-related_files:
-  - "design/rules/core-rules.md"
-  - "design/philosophy/design-precepts.md"
-  - "design/research/extractions/movement-interception-and-kinematics.md"
-  - "design/research/extractions/combat-spacing-and-reach.md"
-  - "design/research/extractions/postural-perturbation-and-balance-recovery.md"
-  - "design/research/extractions/martial-defensive-yielding-and-shield-triage.md"
-  - "design/research/theory/readings/temporal-spatial-card-mechanisms.md"
----
-
 # Design Brief: Movement, Area Control, and Reach Priority in Simultaneous Crisis Time
 
 ## Purpose of this Working Session Track

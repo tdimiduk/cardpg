@@ -1,27 +1,3 @@
----
-title: "Carrying Capacity & Logistics: Empirical Benchmarks & Formula Stress-Testing"
-doc_type: iteration
-track: ludology
-origin: Collaborative
-epistemic_status:
-  confidence: medium
-  vetted_by_human: false
-  vetting_notes: "Empirically calibrated benchmark dataset for weapons, armor, containers, delving gear, trade goods, and pack creatures, updated to reflect settled Unified Worn Load and Bounded Frame & Physique (12/15/18) model."
-related_files:
-  - "design/iteration/carrying-capacity-proposal.md"
-  - "design/research/extractions/load-carriage-and-pack-biomechanics.md"
-  - "design/research/extractions/armored-ergonomics-and-joint-rom.md"
-  - "design/research/synthesis/armor-protection-and-combat-dynamics.md"
-  - "design/research/open-threads/armor-penetration-and-ergonomics.md"
-  - "design/research/extractions/martial-defensive-yielding-and-shield-triage.md"
-  - "design/research/extractions/hardship-and-exertion.md"
-  - "design/research/consequences/consequences-logistics.md"
-  - "design/research/extractions/combat-spacing-and-reach.md"
-  - "design/research/extractions/combat-timelines-and-tempos.md"
-  - "design/authoring/advancement-and-progression.md"
-  - "design/research/theory/readings/calibrating-your-expectations.md"
----
-
 # Carrying Capacity & Logistics: Empirical Benchmarks & Formula Stress-Testing
 
 This document provides a comprehensive, empirically grounded benchmark dataset for the **Carrying Capacity & Logistics Module** outlined in [`carrying-capacity-proposal.md`](file:///home/tdimiduk/cardpg/cardpg/design/iteration/carrying-capacity-proposal.md). It compiles physical masses, geometric awkwardness values, container transformations, animal suspension limits, and archetype loadout simulations.

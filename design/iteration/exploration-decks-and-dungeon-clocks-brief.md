@@ -1,13 +1,3 @@
----
-title: "Design Brief: Exploration Procedures, Dungeon Clocks, and Location Decks"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: medium
-  vetted_by_human: false
----
-
 # Design Brief: Exploration Procedures, Dungeon Clocks, and Location Decks
 
 ## Purpose of this Working Session Track

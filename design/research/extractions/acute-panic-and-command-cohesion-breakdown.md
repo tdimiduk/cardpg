@@ -1,17 +1,3 @@
----
-title: "Acute Panic and Command Cohesion Breakdown"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "Gemini 3.8 Flash (Antigravity)"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 3.8 Flash (empirical_synthesizer)"
-  vetted_by_human: false
-  vetting_notes: "Vault-bound empirical synthesis integrating 6 vaulted sources on acoustic trauma ceilings, temporary threshold shift kinetics, tinnitus neuroauditory interference, emergency panic pathophysiology, team coordination breakdown, explicit request surges, anticipation ratio collapse, and multi-echelon C2 intent propagation/resynchronization. Individual cognitive overload, task shedding, and C-OODA loop truncation are isolated in cognitive-overload-and-task-shedding-under-stress.md."
-related_files:
-  - "design/research/extractions/interpersonal-face-work-and-trust-repair.md"
----
-
 # Acute Panic and Command Cohesion Breakdown
 
 ## 1. Acoustic, Autonomic & Temporal Threat Thresholds to Group Coordination

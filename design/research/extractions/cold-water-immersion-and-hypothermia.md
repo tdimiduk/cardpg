@@ -1,20 +1,3 @@
----
-title: "Cold Water Immersion and Hypothermia Kinetics"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "medium"
-  audited_by: "Gemini 4 Hydrogen (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "Grounded in vaulted clinical and physiological sources (Shattock & Tipton 2012 on cold shock and autonomic conflict; Crist & Patel / StatPearls 2023 on hypothermia staging, shivering cessation, cold diuresis, and rewarming hazards; Taylor et al. 2021 on pre-hypothermic cognitive decline and post-immersion afterdrop). Quantitative 1-10-1 peripheral neuromuscular swim-failure and core cooling rates remain explicitly flagged pending acquisition of Giesbrecht (2000) in DEFERRED_ACQUISITIONS.md."
-related_files:
-  - "design/research/extractions/hardship-and-exertion.md"
-  - "design/research/extractions/cognitive-overload-and-task-shedding-under-stress.md"
-  - "design/research/extractions/hydration-and-fluid-deficit-kinetics.md"
-  - "design/research/consequences/consequences-exploration.md"
----
-
 # Cold Water Immersion and Hypothermia Kinetics
 
 This synthesis provides empirical physiological benchmarks for accidental cold-water immersion ($<15^\circ\text{C}$ / $59^\circ\text{F}$)[^shattock-2012-autonomic-conflict-cold-water-threshold] and systemic hypothermia ($<35^\circ\text{C}$)[^statpearls-2023-hypothermia-definition-threshold], distinguishing rapid respiratory/cardiac and neuromuscular incapacitation from slower systemic core cooling.

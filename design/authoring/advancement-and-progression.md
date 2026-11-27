@@ -1,24 +1,3 @@
----
-title: "Advancement and Progression: Emerging Patterns and Design Heuristics"
-doc_type: guide
-track: ludology
-origin: Collaborative
-epistemic_status:
-  confidence: medium
-  vetted_by_human: true
-purpose: "Emerging design heuristics and exploratory patterns for authoring character advancement, equipment progression, and logistical evolution in caRdPG."
-tags:
-  - doc-type:guide
-  - audience:designer-facing
-  - core-concept:advancement
-  - core-concept:fatigue
-  - core-concept:pacing
-  - core-concept:time-accounting
-  - pillar:exploration
-  - pillar:combat
-  - pillar:downtime
----
-
 # Advancement and Progression: Emerging Patterns and Design Heuristics
 
 This document explores how character capability, equipment, and adventuring tools grow over the course of play in _caRdPG_.

@@ -1,14 +1,3 @@
----
-title: "Post-Mortem: Remainder & Capped-Draw Incremental Impact"
-doc_type: iteration
-track: ludology
-status: retired
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Post-Mortem: Remainder & Capped-Draw Incremental Impact
 
 ## Status: Retired / Non-Viable

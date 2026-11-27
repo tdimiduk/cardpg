@@ -19,7 +19,7 @@ The audit script recursively parses the root index and all declared sub-indexes.
 
 ### 1. Automated Sync (`--fix`)
 
-The easiest way to synchronize unindexed markdown files and scaffold missing epistemic frontmatter is using the `--fix` flag:
+The easiest way to synchronize unindexed markdown files is using the `--fix` flag:
 
 ```bash
 cabal run tools-hs:exe:audit-index -- --fix
@@ -30,10 +30,10 @@ audit-index --fix
 This command will:
 
 1. Detect unindexed `.md` files in `design/`.
-2. Scaffold valid epistemic frontmatter (title, doc_type, track, origin, epistemic_status) if missing.
-3. Automatically derive the document's ID, purpose, and canonical tags.
-4. Insert the entry into the appropriate sub-index (`research/index.yaml`, `iteration/index.yaml`, or `index.yaml`).
-5. Re-run the audit to verify that all constraints and schema alignments pass.
+2. Automatically derive the document's title, purpose, and canonical tags from its path and markdown content.
+3. Insert the entry into the appropriate sub-index (`research/index.yaml`, `iteration/index.yaml`, or `index.yaml`).
+4. Sync aggregated tags, README tables of contents, and the keyword glossary.
+5. Re-run the audit to verify that all constraints pass.
 
 ---
 
@@ -49,16 +49,17 @@ audit-index
 
 Options:
 
-- `--strict`: Treats missing epistemic frontmatter in required directories as fatal errors.
-- `--fix`: Automatically scaffolds frontmatter and auto-registers unindexed documents.
+- `--fix`: Automatically registers unindexed markdown documents and syncs aggregated tags, README TOCs, and the keyword glossary.
 
 Discrepancies are reported under:
 
 - `[MISSING]`: Files registered in the index that do not exist on disk.
+- `[UNTRACKED IN GIT]`: Files registered in the index that are not tracked by git.
 - `[UNINDEXED]`: Files present in `design/` not yet registered in an index.
-- `[SCHEMA ERRORS]`: Violations of epistemic frontmatter schema.
-- `[ALIGNMENT ERRORS]`: Frontmatter title or doc_type mismatches with the index entry.
-- `[DEAD LINKS]`: Broken file references in `related_files`.
+- `[ORPHAN SIDECARS]`: `.citations.yaml` files lacking a paired `.md` document.
+- `[TAG ROLLUP ERRORS]`: Sub-index `aggregated_tags` out of date.
+- `[TOC ERRORS]`: README tables of contents out of date.
+- `[GLOSSARY ERROR]`: Keyword glossary out of sync with generated Haskell definitions.
 
 ---
 
@@ -82,7 +83,7 @@ If you prefer to manually craft an entry or place it in a specialized section:
    - `path`: Relative path from the `design/` root directory (or URL for remote resources).
    - `purpose`: One-sentence explanation of the document's design role.
    - `tags`: Category labels (e.g., `doc-type:research-synthesis`, `audience:designer-facing`).
-   - `name` (optional): Only needed for external resources (e.g., Google Sheets) or special titles; local documents derive their titles directly from their frontmatter or file path.
+   - `name` (optional): Only needed for external resources (e.g., Google Sheets) or special titles; local documents derive their titles directly from their `# H1` heading or file path.
 
 ---
 
@@ -92,7 +93,7 @@ Index integrity is automatically enforced prior to every commit via `git-hooks.n
 When any file under `design/` is modified or staged:
 
 - The pre-commit hook runs `audit-index` (built via Nix from `tools-hs`).
-- Any unindexed files, broken links, or frontmatter schema violations will block the commit.
+- Any unindexed files, missing files, or out-of-date TOCs will block the commit.
 - You can also trigger this verification manually anytime alongside code formatting via:
   ```bash
   ./scripts/format

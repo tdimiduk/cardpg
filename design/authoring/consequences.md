@@ -1,13 +1,3 @@
----
-title: "Authoring Guide: Consequences and Status Conditions"
-doc_type: guide
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: medium
-  vetted_by_human: false
----
-
 # Authoring Guide: Consequences and Status Conditions
 
 This guide provides high-level design principles and practical instructions for authoring complications, injuries, physical strains, and status cards in **caRdPG**.

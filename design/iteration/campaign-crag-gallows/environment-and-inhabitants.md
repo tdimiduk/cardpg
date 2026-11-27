@@ -1,13 +1,3 @@
----
-title: "Environment & Inhabitants: The Delve of Crag-Gallows"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Environment & Inhabitants: The Delve of Crag-Gallows
 
 This document defines the worldbuilding, location layout, creature ecosystems, and environmental hazards of **The Delve of Crag-Gallows**. Designed as a procedural sandbox with minimal GM adjudication, every zone is articulated with clear physical features, natural inhabitant goals, and organic opportunities for each Color of Action.

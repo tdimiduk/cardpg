@@ -1,14 +1,3 @@
----
-title: "Post-Mortem: Push Your Luck & Consequence Buy-Off"
-doc_type: iteration
-track: ludology
-status: retired
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Post-Mortem: Push Your Luck & Consequence Buy-Off
 
 ## Status: Retired / Cautionary Note

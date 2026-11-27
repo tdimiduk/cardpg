@@ -1,17 +1,3 @@
----
-title: "Multi-Deck Integration & Resilience Resolution"
-doc_type: "iteration"
-track: "ludology"
-origin: "Gemini 3.8 Flash (Antigravity)"
-epistemic_status:
-  confidence: "high"
-  vetted_by_human: false
-related_files:
-  - "design/architecture/consequence-ecosystem.md"
-  - "design/iteration/resolution/candidates/resilience-and-tag-escalation/core-rules-patch.md"
-  - "design/iteration/resolution/candidates/resilience-and-tag-escalation/guide-to-writing-consequences.md"
----
-
 # Multi-Deck Integration & Resilience Resolution
 
 This document details how the **Resilience & Tag Escalation** resolution candidate integrates with the broader **[Multi-Deck Consequence Ecosystem](../../../architecture/consequence-ecosystem.md)**.

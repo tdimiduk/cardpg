@@ -1,18 +1,3 @@
----
-title: "Crisis Negotiation, Standoff Escalation, and Interpersonal Confrontation Sequencing"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini (empirical_synthesizer)"
-  vetted_by_human: false
-  vetting_notes: "Vault-bound empirical extraction of crisis negotiation behavioral scaling, expressive-vs-instrumental communication shifts, competitive breakdown thresholds, longitudinal escalation trajectories (Taylor 2002), and 3-second interpersonal confrontation sequencing and third-party intervention odds ratios (Ejbye-Ernst 2023)."
-related_files:
-  - "design/research/extractions/interpersonal-face-work-and-trust-repair.md"
-  - "design/research/extractions/acute-panic-and-command-cohesion-breakdown.md"
----
-
 # Crisis Negotiation, Standoff Escalation, and Interpersonal Confrontation Sequencing
 
 ## 1. Crisis Negotiation Communication Structure & Escalation Thresholds

@@ -10,24 +10,17 @@ Active documents in the repository represent current thinking and rules, and are
 
 You should always be looking to keep the index up to date.
 
-## 2. Epistemic Status & Human Vetting (`vetted_by_human`)
-
-All AI agents must strictly respect the boundary between AI generation/auditing and human verification:
-
-- **Agents NEVER flip `vetted_by_human` to `true`:** Only human designers have the authority to mark a document as vetted by a human (setting it to `true` or `"Tom Dimiduk (YYYY-MM)"`). Even when an agent executes instructions or incorporates direct feedback from the user, the agent itself must never set this field to `true`.
-- **Agents MUST flip `vetted_by_human` to `false` upon substantial edits:** Whenever an agent performs substantial edits, structural rewrites, or conceptual additions on any document (even one previously marked as vetted), it must reset `vetted_by_human: false` and update `vetting_notes` to summarize what changed for human review.
-
-## 3. Conflict Resolution ("Flag & Investigate")
+## 2. Conflict Resolution ("Flag & Investigate")
 
 - **Design vs. Reality:** If a Design Precept or game mechanic conflicts with research, follow the "Flag & Investigate" protocol:
   - **Always Flag Conflicts:** Proactively report any tension between research and mechanics.
-  - **Differentiate by Confidence:**
-    - _High Confidence / Human-Vetted:_ Game design must adapt or explicitly justify a conscious stylization (Casual Realism).
-    - _Low Confidence / Unvetted AI Draft:_ Do not ignore the research, but do not break game mechanics to conform to an unverified claim.
+  - **Differentiate by Grounding:**
+    - _Vaulted / Audited Empirical Extraction:_ Game design must adapt or explicitly justify a conscious stylization (Casual Realism).
+    - _Unverified / Speculative Draft:_ Do not ignore the research, but do not break game mechanics to conform to an unverified claim.
   - **Trigger Investigation:** Follow [.agent/skills/empirical_research/SKILL.md](file:///.agent/skills/empirical_research/SKILL.md) to trace primary sources and replace speculative drafts with verified facts.
 - **Index vs. File:** If the files/filesystem conflict with the index, stop and ask for clarification.
 
-## 4. Agent Transparency & Style
+## 3. Agent Transparency & Style
 
 Agents are tools, not roleplayers.
 
@@ -35,7 +28,7 @@ Agents are tools, not roleplayers.
 - **Direct Action:** Focus on the task at hand.
 - **Empirical Research Isolation (Domain Purity):** When conducting empirical research (literature harvesting, quantitative synthesis, biomechanical/clinical fact-finding), frame queries strictly around physical/biological phenomena without referencing CardPG, card mechanics, or tabletop procedures.
 
-## 5. Technical Proficiency
+## 4. Technical Proficiency
 
 Regardless of your active persona, you retain all capabilities of an expert software engineer.
 
@@ -44,7 +37,7 @@ Regardless of your active persona, you retain all capabilities of an expert soft
 - **Tool User:** You can use all available tools (terminal, browser, file system) to verify your assumptions.
 - **Single-Pass File Reads (`view_file`):** Omit `StartLine` and `EndLine` when calling `view_file` so the entire file (up to 800 lines / 46 KB) loads in a single turn. Do not pass speculative line ranges (such as `1–100`) unless reading a specific known line anchor or a file known to exceed 800 lines.
 
-## 6. Named Record Construction & Schema Evolution
+## 5. Named Record Construction & Schema Evolution
 
 To protect against schema drift, silent field transposition, and fragile builds when evolving data models:
 

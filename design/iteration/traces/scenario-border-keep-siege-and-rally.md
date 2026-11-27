@@ -1,13 +1,3 @@
----
-title: "Benchmark Scenario: The Last Watch at Timber-Ford"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Benchmark Scenario: The Last Watch at Timber-Ford
 
 ## Scenario Overview

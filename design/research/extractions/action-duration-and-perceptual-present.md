@@ -1,19 +1,3 @@
----
-title: "Action Duration, the Perceptual Present, and Motor Control"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 3.8 Flash (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "Grounded in peer-reviewed psychophysics, cognitive neuroscience, and motor control: discrete perceptual time slices (Herzog 2016), sensorimotor synchronization limits (Repp 2005), motor point-of-no-return EEG studies (Schultze-Kraft 2016), micro-temporal order thresholds (Pöppel 2009; Wittmann 2011), empirical critique of multi-second clock constructs (White 2017), and psychophysical time dilation testing (Stetson & Eagleman 2007)."
-related_files:
-  - "design/research/extractions/combat-timelines-and-tempos.md"
-  - "design/research/extractions/dynamics-of-duel.md"
-  - "design/iteration/crisis-round-duration-and-phrase-cadence-brief.md"
----
-
 # Action Duration, the Perceptual Present, and Motor Control
 
 ## Executive Summary: Chronometric Architecture of Human Action

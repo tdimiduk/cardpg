@@ -1,14 +1,3 @@
----
-title: "Narrative Baseline: Grounded Heroism"
-doc_type: philosophy
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
-  vetting_notes: "Trimmed setting-specific regional archetypes, lore, and prescriptive conflict/faction taxonomies to keep document strictly focused on narrative/tonal framing, adventure lifecycle, and scenario evaluation."
----
-
 # Narrative Baseline: Grounded Heroism
 
 This document is the authoritative scenario-authoring guide and narrative baseline for _caRdPG_'s flagship mode: **Grounded Heroism**. When designing scenarios, encounters, adventure hooks, or campaign arcs—whether as a human GM or an AI collaborative partner—this guide provides the generative building blocks, structural lifecycle, and evaluation rubric needed to author compelling, tonally coherent content.

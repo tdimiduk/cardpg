@@ -11,21 +11,16 @@ module Design.Audit
 
 import Control.Exception (SomeException, try)
 import Control.Monad (forM, unless)
+import Data.Char (toUpper)
 import Data.List (isPrefixOf, isSuffixOf, sort)
 import Data.Map.Strict (Map)
 import Data.Map.Strict qualified as Map
-import Data.Maybe (catMaybes, isJust)
+import Data.Maybe (catMaybes, fromMaybe, isJust)
 import Data.Set (Set)
 import Data.Set qualified as Set
+import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Text.IO qualified as TIO
-import Design.Frontmatter
-  ( extractFirstParagraph
-  , extractFrontmatterText
-  , parseFrontmatter
-  , scaffoldFrontmatter
-  , validateFrontmatterSchema
-  )
 import Design.Glossary
   ( glossaryHaskellRelPath
   , glossaryMarkdownRelPath
@@ -38,9 +33,9 @@ import Design.Index
   , resolveIndexTarget
   , syncAggregatedTags
   )
-import Design.Prettier (runPrettier)
 import Design.TOC
-  ( generateArchiveToc
+  ( extractMarkdownTitle
+  , generateArchiveToc
   , generateIterationToc
   , generateResearchToc
   , generateRootToc
@@ -55,14 +50,15 @@ import System.Directory
 import System.Exit (ExitCode (ExitSuccess), exitFailure)
 import System.FilePath
   ( makeRelative
-  , takeDirectory
+  , splitDirectories
+  , takeBaseName
+  , takeFileName
   , (</>)
   )
 import System.Process (CreateProcess (..), proc, readCreateProcessWithExitCode)
 
 data AuditOptions = AuditOptions
-  { strict :: Bool
-  , fix :: Bool
+  { fix :: Bool
   , repoRoot :: FilePath
   , designRoot :: FilePath
   }
@@ -74,14 +70,9 @@ data AuditResult = AuditResult
   , untrackedInGit :: Set FilePath
   , unindexedInRepo :: Set FilePath
   , orphanSidecars :: Set FilePath
-  , schemaErrors :: Map FilePath [String]
-  , alignmentErrors :: Map FilePath [String]
-  , deadLinkErrors :: Map FilePath [String]
-  , missingFrontmatter :: [FilePath]
   , tagErrors :: [String]
   , tocErrors :: Map FilePath String
   , glossaryError :: Maybe String
-  , frontmatterChecked :: Int
   }
   deriving stock (Show, Eq)
 
@@ -173,7 +164,7 @@ runAudit opts = do
       initUnindexed = Set.difference initDocFiles initIndexInDesign
 
   -- 1. If fix is requested, auto-index unindexed files
-  (idxData, repoFiles, indexInDesign, unindexedInRepo, missingFromDisk) <-
+  (_idxData, repoFiles, indexInDesign, unindexedInRepo, missingFromDisk) <-
     if opts.fix && not (Set.null initUnindexed)
       then do
         putStrLn $ "--- Auto-indexing " ++ show (Set.size initUnindexed) ++ " unindexed file(s) ---\n"
@@ -198,15 +189,10 @@ runAudit opts = do
           then Set.difference (Set.difference indexInDesign repoFiles) missingFromDisk
           else Set.empty
 
-  -- 2. Audit frontmatter across all repo markdown files
-  let mdFiles = [f | f <- Set.toList docFiles, ".md" `isSuffixOf` f]
-  (fmChecked, schemaErrs, alignErrs, deadLinkErrs, missingFm) <-
-    auditMarkdownFiles opts.repoRoot opts.designRoot idxData.entriesByPath mdFiles
-
-  -- 3. Audit and optionally sync aggregated tags
+  -- 2. Audit and optionally sync aggregated tags
   (tagErrs, _) <- syncAggregatedTags opts.designRoot rootIndexAbs opts.fix
 
-  -- 4. Audit and optionally update README tables of contents
+  -- 3. Audit and optionally update README tables of contents
   let tocGenerators =
         [ ("README.md", generateRootToc)
         , ("iteration/README.md", generateIterationToc)
@@ -222,7 +208,7 @@ runAudit opts = do
       Right () -> pure Nothing
   let tocErrs = Map.fromList (catMaybes tocResults)
 
-  -- Check Keyword Glossary sync
+  -- 4. Check Keyword Glossary sync
   let mdGlossaryPath = opts.designRoot </> glossaryMarkdownRelPath
       hsGlossaryPath = opts.repoRoot </> glossaryHaskellRelPath
   (glossaryRes, _) <- updateOrVerifyGlossary mdGlossaryPath hsGlossaryPath opts.fix
@@ -235,10 +221,6 @@ runAudit opts = do
           || not (Set.null untrackedInGit)
           || not (Set.null unindexedInRepo)
           || not (Set.null orphanSidecars)
-          || not (Map.null schemaErrs)
-          || not (Map.null alignErrs)
-          || not (Map.null deadLinkErrs)
-          || (opts.strict && not (null missingFm))
           || not (null tagErrs)
           || not (Map.null tocErrs)
           || isJust glossaryErr
@@ -250,14 +232,9 @@ runAudit opts = do
       , untrackedInGit = untrackedInGit
       , unindexedInRepo = unindexedInRepo
       , orphanSidecars = orphanSidecars
-      , schemaErrors = schemaErrs
-      , alignmentErrors = alignErrs
-      , deadLinkErrors = deadLinkErrs
-      , missingFrontmatter = missingFm
       , tagErrors = tagErrs
       , tocErrors = tocErrs
       , glossaryError = glossaryErr
-      , frontmatterChecked = fmChecked
       }
   where
     normaliseRel = map (\c -> if c == '\\' then '/' else c)
@@ -274,185 +251,112 @@ autoIndexFiles designRoot unindexed = do
       else do
         let absPath = designRoot </> relPath
         content <- TIO.readFile absPath
-        (fm, fmErrors) <- case extractFrontmatterText content of
-          Left err -> do
-            putStrLn $ "[SKIP] Cannot auto-index '" ++ relPath ++ "': frontmatter error: " ++ err
-            pure (Nothing, [err])
-          Right Nothing -> do
-            let (scaffolded, newContent) = scaffoldFrontmatter relPath content
-            TIO.writeFile absPath newContent
-            runPrettier [absPath]
-            putStrLn $ "[FIX] Scaffolding epistemic frontmatter in '" ++ relPath ++ "'"
-            pure (Just scaffolded, [])
-          Right (Just (fmLang, _)) -> do
-            case parseFrontmatter fmLang of
-              Left err -> do
-                putStrLn $ "[SKIP] Cannot auto-index '" ++ relPath ++ "': YAML error: " ++ err
-                pure (Nothing, [err])
-              Right (parsed, errs) -> pure (Just parsed, errs)
+        let docType = inferDocTypeFromPath relPath
+            title = fromMaybe (humanizeTitle (takeBaseName relPath)) (extractMarkdownTitle content)
+            (targetIdxRel, sectionKeys) = resolveIndexTarget relPath docType
+            targetIdxAbs = designRoot </> targetIdxRel
+            firstPara = extractFirstParagraph content
+            purposeText =
+              if not (T.null firstPara)
+                then firstPara
+                else "Documentation and design specifications for " <> title <> "."
 
-        case fm of
-          Nothing -> pure False
-          Just f -> do
-            let schemaErrs = fmErrors ++ validateFrontmatterSchema f
-            if not (null schemaErrs)
-              then do
-                putStrLn $ "[SKIP] Frontmatter schema errors in '" ++ relPath ++ "': " ++ show schemaErrs
-                pure False
-              else do
-                let docType = f.docType
-                    (targetIdxRel, sectionKeys) = resolveIndexTarget relPath docType
-                    targetIdxAbs = designRoot </> targetIdxRel
-
-                -- Purpose from frontmatter or first paragraph
-                let purposeText = case f.purpose of
-                      Just p | not (T.null p) -> p
-                      _ -> case f.description of
-                        Just d | not (T.null d) -> d
-                        _ ->
-                          let p = extractFirstParagraph content
-                           in if not (T.null p)
-                                then p
-                                else "Documentation and design specifications for " <> f.title <> "."
-
-                -- Tags derivation
-                let isModule = "rules/modules/" `isPrefixOf` relPath || docType == "module"
-                    dtTag = if isModule then "doc-type:module" else docTypeCanonicalTag docType
-                    audienceTag =
-                      if "rules/" `isPrefixOf` relPath
-                        then "audience:player-facing"
-                        else "audience:designer-facing"
-                    extraGmTag =
-                      [ "audience:gm-facing"
-                      | "rules/" `isPrefixOf` relPath
-                      , "rules/modules/" `isPrefixOf` relPath
-                          || "gamemaster" `isPrefixOf` relPath
-                          || "gm" `isPrefixOf` relPath
-                      ]
-                    allTags = [dtTag, audienceTag] ++ extraGmTag ++ f.tags
-
-                let entry =
-                      IndexItem
-                        { path = Just relPath
-                        , name = Nothing
-                        , purpose = Just purposeText
-                        , tags = allTags
-                        , sourceType = Nothing
-                        , itemType = Nothing
-                        , aggregatedTags = Nothing
-                        , components = Nothing
-                        , sheets = Nothing
-                        , rawFields = Map.empty
-                        }
-
-                insRes <- insertEntryIntoIndex targetIdxAbs sectionKeys entry
-                case insRes of
-                  Left err -> do
-                    putStrLn $ "[ERROR] Failed to insert '" ++ relPath ++ "' into " ++ targetIdxRel ++ ": " ++ err
-                    pure False
-                  Right () -> do
-                    putStrLn $
-                      "[FIX] Auto-indexed '"
-                        ++ relPath
-                        ++ "' -> "
-                        ++ targetIdxRel
-                        ++ " ["
-                        ++ T.unpack (T.intercalate "." sectionKeys)
-                        ++ "]"
-                    pure True
-  pure $ length (filter id results)
-
--- | Validate markdown frontmatter, schema, alignment, and links
-auditMarkdownFiles
-  :: FilePath
-  -> FilePath
-  -> Map FilePath IndexItem
-  -> [FilePath]
-  -> IO (Int, Map FilePath [String], Map FilePath [String], Map FilePath [String], [FilePath])
-auditMarkdownFiles repoRoot designRoot entriesByPath mdFiles = do
-  results <- forM (sort mdFiles) $ \relPath -> do
-    let absPath = designRoot </> relPath
-        isReqDir = any (`isPrefixOf` relPath) frontmatterRequiredDirs
-    content <- TIO.readFile absPath
-    case extractFrontmatterText content of
-      Left err -> pure (0, Just (relPath, [err]), Nothing, Nothing, [])
-      Right Nothing ->
-        pure (0, Nothing, Nothing, Nothing, [relPath | isReqDir])
-      Right (Just (fmLang, _)) -> do
-        case parseFrontmatter fmLang of
-          Left parseErr ->
-            pure (1, Just (relPath, [parseErr]), Nothing, Nothing, [])
-          Right (fm, errs) -> do
-            let schemaErrs = errs ++ validateFrontmatterSchema fm
-                mEntry = Map.lookup relPath entriesByPath
-                alignErrs = validateMetadataAlignment fm mEntry
-            deadLinks <- validateRelatedFiles repoRoot designRoot absPath fm
-            pure
-              ( 1
-              , if null schemaErrs then Nothing else Just (relPath, schemaErrs)
-              , if null alignErrs then Nothing else Just (relPath, alignErrs)
-              , if null deadLinks then Nothing else Just (relPath, deadLinks)
-              , []
-              )
-
-  let totalChecked = sum [c | (c, _, _, _, _) <- results]
-      sErrs = Map.fromList [item | (_, Just item, _, _, _) <- results]
-      aErrs = Map.fromList [item | (_, _, Just item, _, _) <- results]
-      dErrs = Map.fromList [item | (_, _, _, Just item, _) <- results]
-      missingFm = concat [m | (_, _, _, _, m) <- results]
-
-  pure (totalChecked, sErrs, aErrs, dErrs, missingFm)
-
--- | Validate title and doc_type against index entry
-validateMetadataAlignment :: Frontmatter -> Maybe IndexItem -> [String]
-validateMetadataAlignment fm mEntry = case mEntry of
-  Nothing -> []
-  Just entry ->
-    let fmTitle = T.toLower (T.strip fm.title)
-        entryName = maybe "" (T.toLower . T.strip) entry.name
-        titleMismatch =
-          [ "Title mismatch: frontmatter '"
-              ++ T.unpack fm.title
-              ++ "' != index entry name '"
-              ++ maybe "" T.unpack entry.name
-              ++ "'"
-          | not (T.null fmTitle) && not (T.null entryName) && fmTitle /= entryName
-          ]
-        docTypeMismatch =
-          if T.null fm.docType
-            then []
-            else
-              let dtStr = T.toLower (T.strip fm.docType)
-                  entryType = maybe "" (T.toLower . T.strip) entry.itemType
-                  entryTags = map (T.toLower . T.strip) entry.tags
-                  allowed = docTypeCompatibility dtStr
-                  matched =
-                    (not (T.null entryType) && entryType `Set.member` allowed)
-                      || any (`Set.member` allowed) entryTags
-               in [ "Document type mismatch: frontmatter doc_type '"
-                      ++ T.unpack fm.docType
-                      ++ "' does not align with index tags '"
-                      ++ show entry.tags
-                      ++ "'"
-                  | not matched
-                  ]
-     in titleMismatch ++ docTypeMismatch
-
--- | Validate paths declared in related_files
-validateRelatedFiles :: FilePath -> FilePath -> FilePath -> Frontmatter -> IO [String]
-validateRelatedFiles repoRoot designRoot absFilePath fm =
-  case fm.relatedFiles of
-    Nothing -> pure []
-    Just links -> do
-      errs <- forM links $ \relLink -> do
-        let candidates =
-              [ repoRoot </> relLink
-              , designRoot </> relLink
-              , takeDirectory absFilePath </> relLink
+            isModule = "rules/modules/" `isPrefixOf` relPath || docType == "module"
+            dtTag = if isModule then "doc-type:module" else docTypeCanonicalTag docType
+            audienceTag =
+              if "rules/" `isPrefixOf` relPath
+                then "audience:player-facing"
+                else "audience:designer-facing"
+            extraGmTag =
+              [ "audience:gm-facing"
+              | "rules/" `isPrefixOf` relPath
+              , "rules/modules/" `isPrefixOf` relPath
+                  || "gamemaster" `isPrefixOf` relPath
+                  || "gm" `isPrefixOf` relPath
               ]
-        existsList <- mapM doesFileExist candidates
-        dirList <- mapM doesDirectoryExist candidates
-        if or (existsList ++ dirList)
-          then pure Nothing
-          else pure $ Just $ "Dead link in related_files: '" ++ relLink ++ "' not found on disk"
-      pure (catMaybes errs)
+            allTags = [dtTag, audienceTag] ++ extraGmTag
+
+            entry =
+              IndexItem
+                { path = Just relPath
+                , name = Nothing
+                , purpose = Just purposeText
+                , tags = allTags
+                , sourceType = Nothing
+                , itemType = Nothing
+                , aggregatedTags = Nothing
+                , components = Nothing
+                , sheets = Nothing
+                , rawFields = Map.empty
+                }
+
+        insRes <- insertEntryIntoIndex targetIdxAbs sectionKeys entry
+        case insRes of
+          Left err -> do
+            putStrLn $ "[ERROR] Failed to insert '" ++ relPath ++ "' into " ++ targetIdxRel ++ ": " ++ err
+            pure False
+          Right () -> do
+            putStrLn $
+              "[FIX] Auto-indexed '"
+                ++ relPath
+                ++ "' -> "
+                ++ targetIdxRel
+                ++ " ["
+                ++ T.unpack (T.intercalate "." sectionKeys)
+                ++ "]"
+            pure True
+  pure $ length (filter id results)
+  where
+    inferDocTypeFromPath :: FilePath -> Text
+    inferDocTypeFromPath p = case splitDirectories p of
+      ("research" : "extractions" : _) -> "extraction"
+      ("research" : "synthesis" : _) ->
+        if takeFileName p == "_overview.md" then "overview" else "synthesis"
+      ("research" : "consequences" : _) -> "synthesis"
+      ("research" : "theory" : "readings" : _) -> "literature-note"
+      ("research" : "reports" : _) -> "report"
+      ("rules" : _) -> "rules"
+      ("iteration" : _) -> "iteration"
+      ("philosophy" : _) -> "meta"
+      _ -> "iteration"
+
+    humanizeTitle :: String -> Text
+    humanizeTitle s =
+      let replaced = map (\c -> if c == '-' || c == '_' then ' ' else c) s
+          wordsList = words replaced
+          cap (c : cs) = toUpper c : cs
+          cap [] = []
+       in T.pack (unwords (map cap wordsList))
+
+-- | Extract first prose paragraph from markdown content
+extractFirstParagraph :: Text -> Text
+extractFirstParagraph content =
+  let linesList = T.lines content
+      isSpecialLine l =
+        let s = T.strip l
+         in T.isPrefixOf "#" s
+              || T.isPrefixOf "|" s
+              || T.isPrefixOf "```" s
+              || T.isPrefixOf ">" s
+              || T.isPrefixOf "**Context Date:" s
+              || T.isPrefixOf "**Related Design Brief:" s
+      gather [] acc = acc
+      gather (l : ls) acc
+        | T.null (T.strip l) = if null acc then gather ls [] else acc
+        | isSpecialLine l = if null acc then gather ls [] else acc
+        | otherwise = gather ls (acc ++ [T.strip l])
+      para = T.unwords (gather linesList [])
+   in if T.null para
+        then ""
+        else truncateClean para
+  where
+    truncateClean :: Text -> Text
+    truncateClean txt
+      | T.length txt <= 200 = txt
+      | otherwise =
+          let searchSpan = T.drop 60 (T.take 250 txt)
+           in case T.breakOn ". " searchSpan of
+                (beforeDot, afterDot)
+                  | not (T.null afterDot) ->
+                      T.take 60 txt <> beforeDot <> "."
+                _ -> T.take 197 txt <> "..."

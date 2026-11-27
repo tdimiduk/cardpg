@@ -1,13 +1,3 @@
----
-title: "Core Resolution Mechanics: Open Design Space"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Core Resolution Mechanics: Open Design Space
 
 ## Document Purpose & AI Collaboration Rules

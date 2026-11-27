@@ -1,14 +1,3 @@
----
-title: "Shield Ballistics, Structural Defeat, and Upper-Limb Endurance"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "high"
-  vetted_by_human: false
-  vetting_notes: "Enriched in place across 11 vaulted sources while preserving all 24 original citations: Holger Riesch (2019, Tier 4 experimental archaeology), Warming et al. (2020, Iron/Viking Age shield hide ZooMS & chemistry), Warming (2023, Gokstad shield carpentry), Dowen et al. (2019, 12th-c. Szczecin kite shields & comparative pavise masses), DeVries (2007, Hundred Years War pavise deployment), Molloy (2009) & Hermann et al. (2020) (era-bounded Bronze Age shield trials & MWA), Frey Law & Avin (2010, Tier 1 isometric endurance), Garg et al. (2002, posture-resolved shoulder endurance), Evans et al. (2018, prone PSET EMG/TTF), and Hasselquist et al. (2008, upper-extremity load carriage), with cross-reference to martial-defensive-yielding-and-shield-triage.md and narrowed open gaps."
----
-
 # Shield Ballistics, Structural Defeat, and Upper-Limb Endurance
 
 ## 1. Source Attribution, Evidentiary Tiers & 4-Filter Qualification

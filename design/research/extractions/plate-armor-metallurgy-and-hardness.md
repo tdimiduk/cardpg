@@ -1,14 +1,3 @@
----
-title: "Plate Armor Metallurgy and Hardness"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "high"
-  vetted_by_human: false
-  vetting_notes: "Stage 2A extracted Alan Williams (2011), 'Further metallographic studies on early armour from Churburg' (vaulted under slug williams-2007-churburg-armour-metallurgy). Stage 2B Run 2B-1 enriched with Paul Bourke & David Whetham (2007), 'A report of the findings of the Defence Academy warbow trials Part 1 Summer 2005' (bourke-2007-defence-academy-warbow-trials), adding dynamic warbow/air-cannon defeat data against flat munitions-grade wrought iron while strictly partitioning wrought iron from quenched Milanese steel and documenting Table 3 OCR and p. 75 cutoff caveats."
----
-
 # Plate Armor Metallurgy and Hardness
 
 ## 1. Source Attribution, Material Partition & Applicability Boundaries

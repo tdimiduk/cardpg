@@ -1,15 +1,3 @@
----
-title: "Climbing Forearm Flexor Fatigue and Harness Suspension Intolerance"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "Antigravity (empirical_synthesizer)"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Antigravity (empirical_synthesizer)"
-  vetted_by_human: false
-  vetting_notes: "Vault-bound empirical extraction of climbing forearm flexor ischemic fatigue and endurance decay (Feldmann et al. 2020) and harness suspension intolerance, neurocardiogenic syncope latencies, organ/nerve compression timelines, and prolonged suspension morbidity (Rauch et al. 2023). Explicitly notes unharvested gaps for dynamic fall-factor arrest forces (kN) and free-fall height trauma curves (m)."
----
-
 # Climbing Forearm Flexor Fatigue and Harness Suspension Intolerance
 
 ## 1. Forearm Flexor Ischemic Fatigue & Grip-Force Endurance Decay

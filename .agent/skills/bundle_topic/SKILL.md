@@ -65,9 +65,8 @@ When the user returns from the web session and pastes the proposal into `design/
 2. **Apply Surgical Edits**:
    - Use edit tools to update canonical files under `design/rules/`, `data/cards/`, or `design/iteration/`.
    - Maintain documentation integrity and preserve unrelated existing text.
-3. **Index & Metadata Updates**:
+3. **Index Updates**:
    - If a new document or iteration folder was created, add its entry and tags to the nearest `index.yaml`.
-   - Update frontmatter epistemic status if transitioning from exploration to review.
 4. **Verification & Formatting**:
    - Run `./scripts/format`
    - Run `./scripts/audit-index`

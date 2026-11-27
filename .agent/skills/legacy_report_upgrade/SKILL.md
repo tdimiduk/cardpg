@@ -120,7 +120,7 @@ Execute strictly one batch at a time. Never launch multiple batches in parallel 
 - **Restricted Output & Context Isolation:** All raw text processing stays within the subagent's isolated context; it returns **only** structured table rows paired 1:1 with verbatim quote footnotes (`status: unverified`). Never ask it to write free-form narrative prose or unanchored summaries.
 - Inspect existing living extraction in `design/research/extractions/<topic>.md` (or create if new).
 - **Micro-Slicing (<20–30 lines per edit):** Integrate structured table rows and GFM footnote blocks in small, surgical slices. Every factual claim, metric, or table row in the extraction must carry a `[^slug-concept]` footnote.
-- **Epistemic Invariant:** Ensure `vetted_by_human: false` on substantial edits and keep all footnote statuses as `status: unverified`. Never claim human vetting.
+- **Citation Invariant:** Keep all new/modified footnote statuses as `status: unverified`. Never claim human vetting.
 
 ### 3. Immediate Machine Citation Verification Gate
 
@@ -206,7 +206,7 @@ git grep -n "reports/<slug>" design/
 
 Update each link:
 
-- In `design/research/extractions/*.md` and `design/research/synthesis/*.md`: Update `.citations.yaml` sidecars (and any uncited `related_files` or inline links where applicable) to point to the new/updated living extraction or synthesis.
+- In `design/research/extractions/*.md` and `design/research/synthesis/*.md`: Update `.citations.yaml` sidecars and inline links where applicable to point to the new/updated living extraction or synthesis.
 - In `design/iteration/*.md` or `design/rules/*.md`: Repoint links to the living extraction or synthesis.
 
 ### 3. Update Catalogs & Verify Index

@@ -1,13 +1,3 @@
----
-title: "Benchmark Scenario: The Harbor Charter & The Cobblestone Ambush"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Benchmark Scenario: The Harbor Charter & The Cobblestone Ambush
 
 ## Scenario Overview

@@ -1,13 +1,3 @@
----
-title: "Scenario Workshop: The Delve of Crag-Gallows"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Scenario Workshop: The Delve of Crag-Gallows
 
 This directory contains the structural outline, worldbuilding, and living environment design for **"The Delve of Crag-Gallows"**, a low-fantasy, procedural dungeon and wilderness crawl.

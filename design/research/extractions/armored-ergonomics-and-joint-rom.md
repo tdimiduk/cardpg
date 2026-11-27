@@ -1,17 +1,3 @@
----
-title: "Armored Ergonomics and Joint Range-of-Motion"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "high"
-  vetted_by_human: false
-  vetting_notes: "Grounded in Tier 1 experimental biomechanics, respirometry, and Fight Book corpus analysis of a tailored mid-15th-century 39.8 kg steel foot-combat harness (Jaquet et al. 2016), controlled segmental lower-limb lead loading at 1.25 m/s (Browning et al. 2007), and crossover metabolic/strength-endurance trials of a 10 kg modern torso ballistic vest (Ricciardi, Deuster & Talbot 2008)."
-related_files:
-  - "design/research/extractions/martial-defensive-yielding-and-shield-triage.md"
-  - "design/research/extractions/load-carriage-and-pack-biomechanics.md"
----
-
 # Armored Ergonomics and Joint Range-of-Motion
 
 ## Executive Summary

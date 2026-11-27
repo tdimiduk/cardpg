@@ -1,101 +1,101 @@
 option-generation-option-count:
   source: design/research/extractions/option-generation-and-decision-bandwidth.md
-  locator: "Section 1 ([option-generation-and-decision-bandwidth.md#L25-L26](../extractions/option-generation-and-decision-bandwidth.md#L25-L26))"
+  locator: "Section 1 ([option-generation-and-decision-bandwidth.md#L9-L10](../extractions/option-generation-and-decision-bandwidth.md#L9-L10))"
   quote: "Low-skilled players: $2.0 \\pm 0.3$ options; High-skilled players: $2.1 \\pm 0.3$ options ... High-skilled coaches: $2.3 \\pm 0.4$ options; Low-skilled coaches: $2.5 \\pm 0.4$ options"
   status: unverified
 
 option-generation-ttf-serial:
   source: design/research/extractions/option-generation-and-decision-bandwidth.md
-  locator: "Section 1 ([option-generation-and-decision-bandwidth.md#L21-L28](../extractions/option-generation-and-decision-bandwidth.md#L21-L28))"
+  locator: "Section 1 ([option-generation-and-decision-bandwidth.md#L5-L12](../extractions/option-generation-and-decision-bandwidth.md#L5-L12))"
   quote: "performers generate a small number of realistic options serially in decreasing order of quality and retain their initial intuitive choice in the vast majority of trials ... $0.7 \\pm 0.2$ to $0.8 \\pm 0.2$ (70%–80% retention of first option"
   status: unverified
 
 option-generation-quality-decay-windows:
   source: design/research/extractions/option-generation-and-decision-bandwidth.md
-  locator: "Sections 1–2 ([option-generation-and-decision-bandwidth.md#L27-L40](../extractions/option-generation-and-decision-bandwidth.md#L27-L40))"
+  locator: "Sections 1–2 ([option-generation-and-decision-bandwidth.md#L11-L24](../extractions/option-generation-and-decision-bandwidth.md#L11-L24))"
   quote: "First choice quality: $7.2 \\pm 1.0$ to $7.6 \\pm 0.6$ (out of 10); Mean quality of all generated options: $6.2 \\pm 0.6$ to $6.7 \\pm 0.4$ ... Subsequent options generated after the first intuitive candidate drop ~0.9–1.0 points in expert rating ... Empirical manipulations of occlusion timing ($0\\text{–}400\\text{ ms}$), post-occlusion pause duration ($7.5\\text{ s}$ vs. $30\\text{ s}$), and scene structure ... \"Less-is-more\" Take-the-First heuristic holds across both $7.5\\text{ s}$ and $30\\text{ s}$ windows"
   status: unverified
 
 option-generation-cue-clustering:
   source: design/research/extractions/option-generation-and-decision-bandwidth.md
-  locator: "Section 3 ([option-generation-and-decision-bandwidth.md#L50-L52](../extractions/option-generation-and-decision-bandwidth.md#L50-L52))"
+  locator: "Section 3 ([option-generation-and-decision-bandwidth.md#L34-L36](../extractions/option-generation-and-decision-bandwidth.md#L34-L36))"
   quote: "Skilled performers cluster local cues into global patterns (e.g., defensive line width vs. individual gaps) and scale fixation counts to opponent density ... Action selection scales directly to the actor's physical speed and skill relative to the gap"
   status: unverified
 
 option-generation-scene-structure-latency:
   source: design/research/extractions/option-generation-and-decision-bandwidth.md
-  locator: "Section 2 ([option-generation-and-decision-bandwidth.md#L42](../extractions/option-generation-and-decision-bandwidth.md#L42))"
+  locator: "Section 2 ([option-generation-and-decision-bandwidth.md#L26](../extractions/option-generation-and-decision-bandwidth.md#L26))"
   quote: "High structure: $4,766\\text{–}5,473\\text{ ms}$; Medium structure: $4,605\\text{–}6,111\\text{ ms}$; Low structure: $7,305\\text{–}10,061\\text{ ms}$"
   status: unverified
 
 action-duration-motor-point-no-return:
   source: design/research/extractions/action-duration-and-perceptual-present.md
-  locator: "Section 1 ([action-duration-and-perceptual-present.md#L27-L55](../extractions/action-duration-and-perceptual-present.md#L27-L55))"
+  locator: "Section 1 ([action-duration-and-perceptual-present.md#L11-L39](../extractions/action-duration-and-perceptual-present.md#L11-L39))"
   quote: "the ~200 ms readiness potential threshold beyond which motor cancellation is biologically impossible ... Discrete conscious rendering of visual features ... Voluntary closed-loop reprogramming / target switch ... Predictive motor synchronization ceiling"
   status: unverified
 
 martial-yielding-tactile-bind:
   source: design/research/extractions/martial-defensive-yielding-and-shield-triage.md
-  locator: "Sections 1–2 ([martial-defensive-yielding-and-shield-triage.md#L37-L57](../extractions/martial-defensive-yielding-and-shield-triage.md#L37-L57))"
+  locator: "Sections 1–2 ([martial-defensive-yielding-and-shield-triage.md#L20-L40](../extractions/martial-defensive-yielding-and-shield-triage.md#L20-L40))"
   quote: "Tactile: 192.3 ms ... Choice reaction time baseline ... ~500 ms (uniform across modalities) ... Tactile bind interception ... Zero latency cost under divided attention (pre-attentive processing)"
   status: unverified
 
 martial-yielding-concessions-cleavage:
   source: design/research/extractions/martial-defensive-yielding-and-shield-triage.md
-  locator: "Sections 2–3 ([martial-defensive-yielding-and-shield-triage.md#L55-L74](../extractions/martial-defensive-yielding-and-shield-triage.md#L55-L74))"
+  locator: "Sections 2–3 ([martial-defensive-yielding-and-shield-triage.md#L38-L57](../extractions/martial-defensive-yielding-and-shield-triage.md#L38-L57))"
   quote: "Circular traverse footwork ... Gardant Ward displacement ... Intercepts head, face, and body attacks within 2–4 inches displacement ... Transition to narrow play (_stretto_) ... Passive shield board cleavage ... 4.4 cm deep cut; rawhide rim severed"
   status: unverified
 
 martial-yielding-plate-harness:
   source: design/research/extractions/martial-defensive-yielding-and-shield-triage.md
-  locator: "Sections 1–4 ([martial-defensive-yielding-and-shield-triage.md#L40-L92](../extractions/martial-defensive-yielding-and-shield-triage.md#L40-L92))"
+  locator: "Sections 1–4 ([martial-defensive-yielding-and-shield-triage.md#L23-L75](../extractions/martial-defensive-yielding-and-shield-triage.md#L23-L75))"
   quote: "Field harness burden ... 35 ± 5 kg ... Armored sprint / evasive maneuver ... 2.1–2.3× walking"
   status: unverified
 
 postural-recovery-step-and-clinch:
   source: design/research/extractions/postural-perturbation-and-balance-recovery.md
-  locator: "Section 2 ([postural-perturbation-and-balance-recovery.md#L46-L48](../extractions/postural-perturbation-and-balance-recovery.md#L46-L48))"
+  locator: "Section 2 ([postural-perturbation-and-balance-recovery.md#L31-L33](../extractions/postural-perturbation-and-balance-recovery.md#L31-L33))"
   quote: "completing touchdown within 450–520 ms ... isometric clinching (lasting 4.06 ± 2.27 s on average, and escalating to 22.9% of combat interactions under heavyweight fatigue)"
   status: unverified
 
 postural-recovery-fatigue-reversion:
   source: design/research/extractions/postural-perturbation-and-balance-recovery.md
-  locator: "Sections 2–3 ([postural-perturbation-and-balance-recovery.md#L67-L83](../extractions/postural-perturbation-and-balance-recovery.md#L67-L83))"
+  locator: "Sections 2–3 ([postural-perturbation-and-balance-recovery.md#L52-L68](../extractions/postural-perturbation-and-balance-recovery.md#L52-L68))"
   quote: "30.8% of individuals who successfully adapt to a single-step recovery subsequently revert to multiple-step stumble failures ... degrades striking and defensive reaction times by 7.5–14.3% in kicking and 10.5–11.4% in punching"
   status: unverified
 
 load-strain-uneven-terrain-and-bailout:
   source: design/research/extractions/load-strain-and-terrain-bailout-mechanics.md
-  locator: "Sections 1–2 ([load-strain-and-terrain-bailout-mechanics.md#L27-L53](../extractions/load-strain-and-terrain-bailout-mechanics.md#L27-L53))"
+  locator: "Sections 1–2 ([load-strain-and-terrain-bailout-mechanics.md#L11-L37](../extractions/load-strain-and-terrain-bailout-mechanics.md#L11-L37))"
   quote: "Net metabolic rate increased by 28% ... Positive hip work +62% ... Mean step length decreased by 3.7% ... Maximum effective leg length immediately after heel-strike reduced by ~2.4% ... Step width significantly increased on rock vs. level ground ... commanders deployed unburdened troops (_expediti_) for tactical engagements ... Bundled equipment (_vasa_) mounted on carrying forks (_furcae_)"
   status: unverified
 
 face-work-rituals-and-cortisol:
   source: design/research/extractions/interpersonal-face-work-and-trust-repair.md
-  locator: "Sections 2–3 ([interpersonal-face-work-and-trust-repair.md#L48-L69](../extractions/interpersonal-face-work-and-trust-repair.md#L48-L69))"
+  locator: "Sections 2–3 ([interpersonal-face-work-and-trust-repair.md#L33-L54](../extractions/interpersonal-face-work-and-trust-repair.md#L33-L54))"
   quote: "avoidance practices ... mutual tactful blindness (studied nonobservance) ... four-phase corrective interchange: Move 1 (Challenge), Move 2 (Offering: redefinition, penance, or expiation), Move 3 (Acceptance), and Move 4 (Thanks) ... offering a unilateral promise yields an immediate recovery dividend (+0.579 surge in cooperation probability), whereas a concurrent apology adds negligible independent value ... acute social-evaluative threat drives a 2- to 3-fold salivary cortisol surge"
   status: unverified
 
 craft-triage-wheels-and-stitching:
   source: design/research/extractions/craft-process-failure-and-material-strain-triage.md
-  locator: "Section 2 ([craft-process-failure-and-material-strain-triage.md#L70-L72](../extractions/craft-process-failure-and-material-strain-triage.md#L70-L72))"
+  locator: "Section 2 ([craft-process-failure-and-material-strain-triage.md#L55-L57](../extractions/craft-process-failure-and-material-strain-triage.md#L55-L57))"
   quote: "trading transit time to saturate dried woodwork, swell the felloes, and lock the loose tyre hoops firmly in place ... rapid single-thread \"spotting\" stitches (`/ / /`), which run unidirectional forward to secure straps without back-stitching"
   status: unverified
 
 trauma-triage-cuf-and-tourniquet:
   source: design/research/extractions/battlefield-trauma-triage-and-functional-persistence.md
-  locator: "Section 2 ([battlefield-trauma-triage-and-functional-persistence.md#L56-L57](../extractions/battlefield-trauma-triage-and-functional-persistence.md#L56-L57))"
+  locator: "Section 2 ([battlefield-trauma-triage-and-functional-persistence.md#L40-L41](../extractions/battlefield-trauma-triage-and-functional-persistence.md#L40-L41))"
   quote: "All complex medical interventions prohibited (strictly 2 allowed) ... Tourniquet application for massive hemorrhage and recovery position for airway obstruction ... Pre-Shock Tourniquet Occlusion ... Temporary limb ischemia tolerated ... Maximum survival benefit achieved when applied prior to the onset of hemorrhagic shock"
   status: unverified
 
 cognitive-overload-task-shedding:
   source: design/research/extractions/cognitive-overload-and-task-shedding-under-stress.md
-  locator: "Section 2 ([cognitive-overload-and-task-shedding-under-stress.md#L46](../extractions/cognitive-overload-and-task-shedding-under-stress.md#L46))"
+  locator: "Section 2 ([cognitive-overload-and-task-shedding-under-stress.md#L30](../extractions/cognitive-overload-and-task-shedding-under-stress.md#L30))"
   quote: "3-tier sequential shedding order: 1) \"can do\" dropped first, 2) \"should do\" dropped second, 3) \"must do\" (critical flight tasks) dropped last"
   status: unverified
 
 cognitive-overload-load-panic-sleep:
   source: design/research/extractions/cognitive-overload-and-task-shedding-under-stress.md
-  locator: "Sections 1, 3, & 4 ([cognitive-overload-and-task-shedding-under-stress.md#L31-L78](../extractions/cognitive-overload-and-task-shedding-under-stress.md#L31-L78))"
+  locator: "Sections 1, 3, & 4 ([cognitive-overload-and-task-shedding-under-stress.md#L15-L62](../extractions/cognitive-overload-and-task-shedding-under-stress.md#L15-L62))"
   quote: "Carried mass $\\ge 40\\text{ kg}$: significant vigilance decrement ... carried mass $\\ge 61\\text{ kg}$: impaired target detection and memory recall ... Easterbrook attentional narrowing under arousal ... Recursive cycling through previously sampled options regardless of outcome failure ... 0% degradation (tight shot clustering) at fixed targets after 90 h wakefulness; drops below 10% of baseline when shooting unpredictable pop-up targets ... total cessation of situation map updating and target preplanning at ~24 h"
   status: unverified

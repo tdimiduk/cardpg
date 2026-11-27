@@ -1,13 +1,3 @@
----
-title: "Authoring Guide: Locations, Travel, and Clock Cards"
-doc_type: guide
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Authoring Guide: Locations, Travel, and Clock Cards
 
 This document formalizes the data schemas, mechanical conventions, and card anatomy for **Location Cards**, **Travel Cards**, and **Clock Cards** in _caRdPG_.

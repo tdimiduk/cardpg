@@ -1,19 +1,3 @@
----
-title: "Battlefield Trauma Triage and Functional Persistence"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized from peer-reviewed literature"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 3.8 Flash (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "Grounded in peer-reviewed clinical trauma protocols (Tien et al. 2011 / Can J Surg PMC3255140, StatPearls Hemorrhagic Shock 2023), biomechanical studies (Wang et al. 2022 / Comput Math Methods Med PMC9683955, StatPearls Whiplash 2023), and stress-induced analgesia trials (Matre et al. 2022 / Pain Rep PMC8826964, Marques et al. 2024 / Biomedicines PMC10813752)."
-related_files:
-  - "design/research/extractions/stress-induced-analgesia.md"
-  - "design/research/extractions/martial-defensive-yielding-and-shield-triage.md"
-  - "design/research/extractions/postural-perturbation-and-balance-recovery.md"
----
-
 # Battlefield Trauma Triage and Functional Persistence
 
 ## Executive Summary

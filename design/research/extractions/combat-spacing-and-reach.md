@@ -1,17 +1,3 @@
----
-title: "Combat Spacing and Reach"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "Gemini 2.5 Pro"
-epistemic_status:
-  confidence: "medium"
-  audited_by: "Gemini 4 Hydrogen (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "Grounded in vaulted fencing lunge biomechanics (Chen et al. 2017), experimental archaeology on active shield deflection vs. passive cleavage (Warming 2016), and armored locomotor energetics (Askew et al. 2012). Historical German fencing measures (Zufechten, Krieg, Ringen am Schwert) and approximate weapon-reach geometry remain medium-confidence taxonomic baselines pending primary Fechtbuch archival."
-related_files:
-  - "design/research/extractions/combat-timelines-and-tempos.md"
----
-
 # Combat Spacing and Reach
 
 This document synthesizes empirical biomechanics and historical fencing distance frameworks to model static and dynamic engagement envelopes, reach geometry, and equipment-driven mobility constraints in close-quarters armed combat. For interception chord math and momentum collision dynamics, see [Movement Interception, Kinematics, and Close-Proximity Engagement](file:///home/tdimiduk/cardpg/cardpg/design/research/extractions/movement-interception-and-kinematics.md); for shield failure and active deflection mechanics, see [Martial Defensive Yielding and Shield Triage](file:///home/tdimiduk/cardpg/cardpg/design/research/extractions/martial-defensive-yielding-and-shield-triage.md).

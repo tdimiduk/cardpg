@@ -1,19 +1,3 @@
----
-title: "Load Strain, Terrain Perturbation, and Locomotor Bailout Mechanics"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "Gemini 3.8 Flash (Antigravity)"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 3.8 Flash (empirical_synthesizer)"
-  vetted_by_human: false
-  vetting_notes: "Vault-bound empirical synthesis integrating 8 vaulted sources on uneven terrain energetics, loose rock margins of stability, backpack load scaling, hip-belt load transfer, asymmetric carriage lumbar shear, Roman pack jettisoning, ankle inversion trauma, and military stress fracture kinetics."
-related_files:
-  - "design/research/extractions/load-carriage-and-pack-biomechanics.md"
-  - "design/research/extractions/hardship-and-exertion.md"
-  - "design/research/consequences/consequences-logistics.md"
----
-
 # Load Strain, Terrain Perturbation, and Locomotor Bailout Mechanics
 
 This synthesis establishes the empirical and biomechanical parameters governing human locomotion under heavy carried loads and destabilizing terrain. It quantifies metabolic scaling, joint power escalation, lateral stability boundaries on uneven or loose rock surfaces, voluntary bailout/unburdening mitigations, and the pathological thresholds of acute joint and skeletal failure.

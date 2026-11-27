@@ -1,25 +1,3 @@
----
-title: "Design Proposal: Carrying Capacity, Load, and Pack Architecture"
-doc_type: iteration
-track: ludology
-origin: Collaborative
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
-  vetting_notes: "Settled carrying capacity module architecture: Unified Worn Load for armor, single unified Zero-Indexed Burden formula, and bounded Frame & Physique (12/15/18) anchored at character creation."
-related_files:
-  - "design/rules/core-rules.md"
-  - "design/iteration/carrying-capacity-benchmarks.md"
-  - "design/authoring/advancement-and-progression.md"
-  - "design/research/extractions/load-carriage-and-pack-biomechanics.md"
-  - "design/research/open-threads/armor-penetration-and-ergonomics.md"
-  - "design/research/extractions/combat-timelines-and-tempos.md"
-  - "design/research/extractions/hardship-and-exertion.md"
-  - "design/research/consequences/consequences-logistics.md"
-  - "design/research/theory/readings/exploration-is-logistics.md"
-  - "design/research/theory/readings/calibrating-your-expectations.md"
----
-
 # Design Proposal: Carrying Capacity, Load, and Pack Architecture
 
 This document outlines the core architecture for the **Carrying Capacity & Logistics Module** in _caRdPG_. It introduces a physics-grounded model for item encumbrance (`Weight` and `Awkwardness` compiling into `Load`), a character scaling model (**Bounded `Frame & Physique`** determining `Load Increment`), a unified **`Worn Load`** model for armor, and a Fatigue Cycle rule (**`Averaged Burden`**) that rewards realistic tactical choices—like dropping packs in combat—without enabling timing exploits.

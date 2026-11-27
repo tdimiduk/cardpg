@@ -1,419 +1,419 @@
 hardship-glycogen-alimentary-debt:
   source: design/research/extractions/hardship-and-exertion.md
-  locator: "Sections 1–3 ([hardship-and-exertion.md#L46-L106](../extractions/hardship-and-exertion.md#L46-L106))"
+  locator: "Sections 1–3 ([hardship-and-exertion.md#L16-L76](../extractions/hardship-and-exertion.md#L16-L76))"
   quote: "Heavy load carriage burns $500\\text{–}800\\ \\text{kcal/hr}$ ... At intensities $>65\\% ... skeletal muscle and liver glycogen reserves are exhausted within **2 to 3 hours** ... Human endurance over multi-day operations is bounded by a metabolic ceiling of **$\\approx 2.5\\times \\text{Basal Metabolic Rate (BMR)}$** ($\\approx 4,500\\ \\text{kcal/day}$ for a 75 kg individual ... Daily workloads exceeding this ceiling create an unrecoverable catabolic debt ... 2–3 hours ... Intramuscular glycogen $<20\\ \\text{mmol/kg}$"
   status: unverified
 
 hydration-class-progression-and-absorption:
   source: design/research/extractions/hydration-and-fluid-deficit-kinetics.md
-  locator: "Sections 1 & 4 ([hydration-and-fluid-deficit-kinetics.md#L73-L253](../extractions/hydration-and-fluid-deficit-kinetics.md#L73-L253))"
+  locator: "Sections 1 & 4 ([hydration-and-fluid-deficit-kinetics.md#L57-L237](../extractions/hydration-and-fluid-deficit-kinetics.md#L57-L237))"
   quote: "**Mild (Class I)** ... **1.0 – 2.0%** ... **Moderate (Class II)** ... **3.0 – 5.0%** ... **Severe (Class III)** ... **6.0 – 9.0%** ... **Critical / Shock (Class IV)** ... **$\\ge 10.0\\%$** ... resting heart rate upward by **3 to 5 bpm per 1% of body mass lost** ... Oral Rehydration ... 0.80 – 1.20 L/h"
   status: unverified
 
 hardship-overuse-microtrauma:
   source: design/research/extractions/hardship-and-exertion.md
-  locator: "Sections 1–2 ([hardship-and-exertion.md#L52-L94](../extractions/hardship-and-exertion.md#L52-L94))"
+  locator: "Sections 1–2 ([hardship-and-exertion.md#L22-L64](../extractions/hardship-and-exertion.md#L22-L64))"
   quote: "Pathologies like friction blisters, stress fractures, and trench foot accumulate through cyclic microtrauma ... cyclic bone microcracks outpace osteoblast remodeling to form cortical stress fractures ... 1–4 hours of marching ... 14–22h (immersion) to 1–3 days (damp boots at 0–15°C)"
   status: unverified
 
 cognitive-vigilance-and-sleep-debt:
   source: design/research/extractions/cognitive-overload-and-task-shedding-under-stress.md
-  locator: "Sections 1 & 4 ([cognitive-overload-and-task-shedding-under-stress.md#L37-L101](../extractions/cognitive-overload-and-task-shedding-under-stress.md#L37-L101))"
+  locator: "Sections 1 & 4 ([cognitive-overload-and-task-shedding-under-stress.md#L21-L85](../extractions/cognitive-overload-and-task-shedding-under-stress.md#L21-L85))"
   quote: "25% decline in useful mental work per successive 24 h awake ... 15% decrease in target detection performance within 30 minutes ... Deficits accumulate across 14 consecutive nights of 4 h and 6 h time in bed (TIB) to levels equivalent to 1, 2, and 3 nights (24–72 h) of acute total sleep loss ... Subjective sleepiness ratings plateau after the first few days"
   status: unverified
 
 small-group-attrition-hazards:
   source: design/research/extractions/small-group-cohesion-and-panic-rout.md
-  locator: "Section 1 ([small-group-cohesion-and-panic-rout.md#L25-L41](../extractions/small-group-cohesion-and-panic-rout.md#L25-L41))"
+  locator: "Section 1 ([small-group-cohesion-and-panic-rout.md#L13-L29](../extractions/small-group-cohesion-and-panic-rout.md#L13-L29))"
   quote: "Desertion $\\text{HR} = 1.036\\text{–}1.037$ ... AWOL $\\text{HR} = 1.068\\text{–}1.069$ ... $+3.6\\%\\text{–}3.7\\%$ desertion and $+6.8\\%\\text{–}6.9\\%$ AWOL hazard per $+1\\text{ pp}$ half-year company death rate ... Occupational frag.: Desertion $\\text{HR} = 3.428$"
   status: unverified
 
 face-work-chronic-stress-remodeling:
   source: design/research/extractions/interpersonal-face-work-and-trust-repair.md
-  locator: "Section 4 ([interpersonal-face-work-and-trust-repair.md#L97](../extractions/interpersonal-face-work-and-trust-repair.md#L97))"
+  locator: "Section 4 ([interpersonal-face-work-and-trust-repair.md#L82](../extractions/interpersonal-face-work-and-trust-repair.md#L82))"
   quote: "Over weeks to months, unmitigated chronic social stress shifts allostasis into allostatic load and overload ... pyramidal neurons in hippocampal Ammon's horn undergo dendritic shrinkage ... neurons in the basolateral amygdala exhibit dendritic expansion ... In the medial prefrontal cortex, dendritic retraction induces cognitive inflexibility"
   status: unverified
 
 heat-chs-work-rest-and-acclimatization:
   source: design/research/extractions/exertional-heat-illness-progression.md
-  locator: "Sections 1–4 ([exertional-heat-illness-progression.md#L28-L94](../extractions/exertional-heat-illness-progression.md#L28-L94))"
+  locator: "Sections 1–4 ([exertional-heat-illness-progression.md#L11-L77](../extractions/exertional-heat-illness-progression.md#L11-L77))"
   quote: "CHS: heat gain = heat loss (elevated steady-state $T_{\\text{core}}$) ... Partial adaptation in `72 h`, optimal in `~10 days`; lowers $T_{\\text{core}}$ `~2 °F` and HR `~40 bpm` ... lost `< 1 month` ... `40/20 min` ... `10/50 min` ... Vapor-impermeable protective clothing (CBRN/JSLIST) adds `+10 °F` WBGT for Easy work and `+20 °F` WBGT for Moderate/Heavy work, shortening work times by up to `50%` ... Each `1%` body mass loss adds `~0.36 °F` core temperature and `~5 bpm` heart rate ... AST/ALT/LDH peak at `3–4 d` ... serial ALT/AST remain elevated `> 14 d` post-EHS ... CK modest `< 24 h`, peaks at `5–7 d` ... Multi-Week EHS Recovery (`n = 2,529`) ... Serial biomarkers elevated `> 14 d`"
   status: unverified
 
 wildlife-viperid-necrosis-renal:
   source: design/research/extractions/dangerous-wildlife-encounters-and-envenomation.md
-  locator: "Section 2 ([dangerous-wildlife-encounters-and-envenomation.md#L76-L80](../extractions/dangerous-wildlife-encounters-and-envenomation.md#L76-L80))"
+  locator: "Section 2 ([dangerous-wildlife-encounters-and-envenomation.md#L60-L64](../extractions/dangerous-wildlife-encounters-and-envenomation.md#L60-L64))"
   quote: "Russell's viper (_Daboia russelii_) clinical profile ... acute renal failure ... Necrosis may require surgery/skin grafts"
   status: unverified
 
 climbing-grip-ischemia-and-ttf:
   source: design/research/extractions/climbing-fatigue-fall-impact-and-belay-failure.md
-  locator: "Section 1 ([climbing-fatigue-fall-impact-and-belay-failure.md#L21-L26](../extractions/climbing-fatigue-fall-impact-and-belay-failure.md#L21-L26))"
+  locator: "Section 1 ([climbing-fatigue-fall-impact-and-belay-failure.md#L9-L14](../extractions/climbing-fatigue-fall-impact-and-belay-failure.md#L9-L14))"
   quote: "$23\\text{ mm}$ wooden rung depth ... BW: $21.6 \\pm 6.4\\%$; BW $+20\\%$: $24.0 \\pm 7.0\\%$ ... Time to minimum oxygenation ... BW: $66.9 \\pm 20.8\\text{ s}$; BW $+20\\%$: $39.7 \\pm 12.8\\text{ s}$; BW $-20\\%$: $67.5 \\pm 33.1\\text{ s}$ ... Time to task failure ... BW: $77.5 \\pm 27.8\\text{ s}$; BW $+20\\%$: $47.7 \\pm 12.4\\text{ s}$; BW $-20\\%$: $106.4 \\pm 24.5\\text{ s}$"
   status: unverified
 
 postural-mos-step-and-reversion:
   source: design/research/extractions/postural-perturbation-and-balance-recovery.md
-  locator: "Sections 1–2 ([postural-perturbation-and-balance-recovery.md#L39-L67](../extractions/postural-perturbation-and-balance-recovery.md#L39-L67))"
+  locator: "Sections 1–2 ([postural-perturbation-and-balance-recovery.md#L24-L52](../extractions/postural-perturbation-and-balance-recovery.md#L24-L52))"
   quote: "$\\text{MoS}_{\\text{onset}} = -0.04$ to $-0.05\\text{ FL}$ ... completing touchdown within 450–520 ms ... 30.8% of individuals who successfully adapt to a single-step recovery subsequently revert to multiple-step stumble failures"
   status: unverified
 
 duel-anaerobic-variability-surge:
   source: design/research/extractions/dynamics-of-duel.md
-  locator: "Sections 4–6 ([dynamics-of-duel.md#L118-L173](../extractions/dynamics-of-duel.md#L118-L173))"
+  locator: "Sections 4–6 ([dynamics-of-duel.md#L101-L156](../extractions/dynamics-of-duel.md#L101-L156))"
   quote: "response variability degrades by **14.7%** ... Fatigue causes a 14.7% surge in response variability (inconsistency) and collapses terminal impact by up to 70%."
   status: unverified
 
 postural-clinch-fatigue-rate:
   source: design/research/extractions/postural-perturbation-and-balance-recovery.md
-  locator: "Section 2 ([postural-perturbation-and-balance-recovery.md#L48](../extractions/postural-perturbation-and-balance-recovery.md#L48))"
+  locator: "Section 2 ([postural-perturbation-and-balance-recovery.md#L33](../extractions/postural-perturbation-and-balance-recovery.md#L33))"
   quote: "escalating to 22.9% of combat interactions under heavyweight fatigue"
   status: unverified
 
 fire-smoldering-flaming-untenability:
   source: design/research/extractions/enclosed-fire-smoke-and-thermal-inhalation.md
-  locator: "Sections 1–3 ([enclosed-fire-smoke-and-thermal-inhalation.md#L21-L54](../extractions/enclosed-fire-smoke-and-thermal-inhalation.md#L21-L54))"
+  locator: "Sections 1–3 ([enclosed-fire-smoke-and-thermal-inhalation.md#L7-L40](../extractions/enclosed-fire-smoke-and-thermal-inhalation.md#L7-L40))"
   quote: "Optical density $\\ge 0.25\\text{ m}^{-1}$ ... Burn-room untenability at `128 s` ... `163 s` (ISO heat, SDC09) ... incapacitation threshold `FED = 0.3` ... $T \\ge 88\\ ^\\circ\\text{C}$ ... Smoldering: $\\le 2\\text{–}3\\ ^\\circ\\text{C}$ rise ... Minimum tenability: `236 s` (smoke) ... Convected heat `FED = 0.3` ... `308 s` (bedroom 1); Gas `FED = 0.3`: `326 s` (upstairs hallway), `352 s` (bedroom 1) ... Mattress smoldering transitioned to flaming at `55 min` (Test 4), `99 min` (Test 6)"
   status: unverified
 
 fire-delayed-airway-edema:
   source: design/research/extractions/enclosed-fire-smoke-and-thermal-inhalation.md
-  locator: "Section 4 ([enclosed-fire-smoke-and-thermal-inhalation.md#L65-L68](../extractions/enclosed-fire-smoke-and-thermal-inhalation.md#L65-L68))"
+  locator: "Section 4 ([enclosed-fire-smoke-and-thermal-inhalation.md#L51-L54](../extractions/enclosed-fire-smoke-and-thermal-inhalation.md#L51-L54))"
   quote: "Massive swelling of tongue, epiglottis, and aryepiglottic folds develops over hours during fluid resuscitation; initial evaluation poorly predicts delayed obstruction ... Respiratory failure onset `12–48 hours` post-exposure"
   status: unverified
 
 trauma-class3-shock-and-hypothermia:
   source: design/research/extractions/battlefield-trauma-triage-and-functional-persistence.md
-  locator: "Section 1 ([battlefield-trauma-triage-and-functional-persistence.md#L37-L44](../extractions/battlefield-trauma-triage-and-functional-persistence.md#L37-L44))"
+  locator: "Section 1 ([battlefield-trauma-triage-and-functional-persistence.md#L21-L28](../extractions/battlefield-trauma-triage-and-functional-persistence.md#L21-L28))"
   quote: "30% to 40% volume loss (1,500–2,000 mL) ... Decompensated shock ... Core body temperature < 34 °C ... Compounding coagulopathy"
   status: unverified
 
 cold-water-shivering-cessation:
   source: design/research/extractions/cold-water-immersion-and-hypothermia.md
-  locator: "Section 3 ([cold-water-immersion-and-hypothermia.md#L68](../extractions/cold-water-immersion-and-hypothermia.md#L68))"
+  locator: "Section 3 ([cold-water-immersion-and-hypothermia.md#L51](../extractions/cold-water-immersion-and-hypothermia.md#L51))"
   quote: "Shivering ceases at **$30\\text{–}32^\\circ\\text{C}$**"
   status: unverified
 
 assault-policing-force-and-forward-panic:
   source: design/research/extractions/violent-assault-cues-and-rapid-incapacitation.md
-  locator: "Sections 6–7 ([violent-assault-cues-and-rapid-incapacitation.md#L100-L115](../extractions/violent-assault-cues-and-rapid-incapacitation.md#L100-L115))"
+  locator: "Sections 6–7 ([violent-assault-cues-and-rapid-incapacitation.md#L88-L103](../extractions/violent-assault-cues-and-rapid-incapacitation.md#L88-L103))"
   quote: "`<2 s` lag ... fewer non-fighters (`0.19`, SD `0.21`) than non-bursts (`0.49`, SD `0.26`; `AUC = 0.774`) ... stumbling/falling triggers \"forward panic\" bursts ... Only compliance ... `OR = 0.03` ... Bad attitude ... `OR = 4.3` ... Non-compliance ... `OR = 11.6` ... Aggression / crime (personal-space incursion, threatening gestures, weapons, violence) ... `OR = 26.4`"
   status: unverified
 
 face-work-deception-trust-deficit:
   source: design/research/extractions/interpersonal-face-work-and-trust-repair.md
-  locator: "Section 4 ([interpersonal-face-work-and-trust-repair.md#L93](../extractions/interpersonal-face-work-and-trust-repair.md#L93))"
+  locator: "Section 4 ([interpersonal-face-work-and-trust-repair.md#L78](../extractions/interpersonal-face-work-and-trust-repair.md#L78))"
   quote: "active deception inflicts an enduring -0.37 penalty on long-term passing probability ... trust never fully recovers even after multiple cooperative rounds and apologies"
   status: unverified
 
 heat-uchs-and-ehs-cliff:
   source: design/research/extractions/exertional-heat-illness-progression.md
-  locator: "Sections 1, 3, & 5 ([exertional-heat-illness-progression.md#L29-L92](../extractions/exertional-heat-illness-progression.md#L29-L92))"
+  locator: "Sections 1, 3, & 5 ([exertional-heat-illness-progression.md#L12-L75](../extractions/exertional-heat-illness-progression.md#L12-L75))"
   quote: "high-risk events `> 800 W` ... `21 min` to potentially lethal core temperature ... ceases only when RH `> 90%` AND $T_{\\text{air}} > 95^\\circ\\text{F}$ ($35^\\circ\\text{C}$) ... `0%` significant decrement ... `39.3 ± 0.1 °C` (`EUH`) vs. `39.2 ± 0.1 °C` (`DEH` ... visuomotor tracking `-16.2 ± 3.9%` ... Often rectal `> 40 °C` (`> 104 °F`) ... delirium, seizures, coma ... `> 30%` mortality with hypotension ... permanent nerve injury in `20–30%` of survivors ... `~45%` of HS patients ... Acute oliguric renal failure in `25–35%`"
   status: unverified
 
 wildlife-elapid-neurotoxic-paralysis:
   source: design/research/extractions/dangerous-wildlife-encounters-and-envenomation.md
-  locator: "Section 2 ([dangerous-wildlife-encounters-and-envenomation.md#L91](../extractions/dangerous-wildlife-encounters-and-envenomation.md#L91))"
+  locator: "Section 2 ([dangerous-wildlife-encounters-and-envenomation.md#L75](../extractions/dangerous-wildlife-encounters-and-envenomation.md#L75))"
   quote: "48%–64% of _B. caeruleus_ victims required mechanical ventilation; 77%–100% untreated case fatality"
   status: unverified
 
 assault-arterial-exsanguination-timelines:
   source: design/research/extractions/violent-assault-cues-and-rapid-incapacitation.md
-  locator: "Section 2 ([violent-assault-cues-and-rapid-incapacitation.md#L35-L44](../extractions/violent-assault-cues-and-rapid-incapacitation.md#L35-L44))"
+  locator: "Section 2 ([violent-assault-cues-and-rapid-incapacitation.md#L23-L32](../extractions/violent-assault-cues-and-rapid-incapacitation.md#L23-L32))"
   quote: "muscular effort during escape can elevate cardiac output up to **4×** baseline ... `30–40%` (III) ... `6 s` (full motion) to `24 s` (immobilised) ... `20 min` elapsed"
   status: unverified
 
 gas-knockdown-o2-h2s:
   source: design/research/extractions/subterranean-gases-and-blackdamp-toxicity.md
-  locator: "Sections 1–2 ([subterranean-gases-and-blackdamp-toxicity.md#L27-L47](../extractions/subterranean-gases-and-blackdamp-toxicity.md#L27-L47))"
+  locator: "Sections 1–2 ([subterranean-gases-and-blackdamp-toxicity.md#L13-L33](../extractions/subterranean-gases-and-blackdamp-toxicity.md#L13-L33))"
   quote: "**1–2 breath knockdown** & death at **700–1000 ppm** ... Inhaling air containing less than 1–2% $O_2$ ... causes **loss of consciousness within ~40–50 seconds** with no prior warning symptom ... oxygen already in the lungs is rapidly washed out"
   status: unverified
 
 cold-water-autonomic-conflict:
   source: design/research/extractions/cold-water-immersion-and-hypothermia.md
-  locator: "Sections 1–2 ([cold-water-immersion-and-hypothermia.md#L26-L47](../extractions/cold-water-immersion-and-hypothermia.md#L26-L47))"
+  locator: "Sections 1–2 ([cold-water-immersion-and-hypothermia.md#L9-L30](../extractions/cold-water-immersion-and-hypothermia.md#L9-L30))"
   quote: "67% of cold-water drownings occur in strong swimmers ... cold-shock autonomic conflict ... triggers cardiac arrhythmias ... in **62–82%** of healthy subjects, with **81%** occurring within **10 s** of breath-hold release"
   status: unverified
 
 panic-acoustic-ceiling:
   source: design/research/extractions/acute-panic-and-command-cohesion-breakdown.md
-  locator: "Section 1 ([acute-panic-and-command-cohesion-breakdown.md#L21](../extractions/acute-panic-and-command-cohesion-breakdown.md#L21))"
+  locator: "Section 1 ([acute-panic-and-command-cohesion-breakdown.md#L7](../extractions/acute-panic-and-command-cohesion-breakdown.md#L7))"
   quote: "140 dBA (<0.1 s allowable duration) / 140 dB peak SPL"
   status: unverified
 
 assault-strangulation-strike-and-impact:
   source: design/research/extractions/violent-assault-cues-and-rapid-incapacitation.md
-  locator: "Sections 1 & 3–5 ([violent-assault-cues-and-rapid-incapacitation.md#L21-L88](../extractions/violent-assault-cues-and-rapid-incapacitation.md#L21-L88))"
+  locator: "Sections 1 & 3–5 ([violent-assault-cues-and-rapid-incapacitation.md#L9-L76](../extractions/violent-assault-cues-and-rapid-incapacitation.md#L9-L76))"
   quote: "**430–660 ms** total duration ... **552 ms** vs. **657 ms** ... `~300–400 ms` (real block) ... `5–10 s` to unconsciousness ... `≈ 6.8 s` ... `11–17 s` range ... `62 s` (beginning) to `157 s` (ending) ... Central thoracic column injuries ... **~9%** of casualties ... unless midbrain struck ... `>1,000 g` (`<1–7 ms`) ... `50%` immediate apnea"
   status: unverified
 
 martial-yielding-broken-distance-cleavage:
   source: design/research/extractions/martial-defensive-yielding-and-shield-triage.md
-  locator: "Section 3 ([martial-defensive-yielding-and-shield-triage.md#L74-L75](../extractions/martial-defensive-yielding-and-shield-triage.md#L74-L75))"
+  locator: "Section 3 ([martial-defensive-yielding-and-shield-triage.md#L57-L58](../extractions/martial-defensive-yielding-and-shield-triage.md#L57-L58))"
   quote: "4.4 cm deep cut; rawhide rim severed ... Distance breached; hand velocity > eye tracking speed ... Defensive success drops to <1%"
   status: unverified
 
 option-generation-subsecond-occlusion:
   source: design/research/extractions/option-generation-and-decision-bandwidth.md
-  locator: "Section 2 ([option-generation-and-decision-bandwidth.md#L39](../extractions/option-generation-and-decision-bandwidth.md#L39))"
+  locator: "Section 2 ([option-generation-and-decision-bandwidth.md#L23](../extractions/option-generation-and-decision-bandwidth.md#L23))"
   quote: "Sub-second temporal occlusion ($0\\text{–}400\\text{ ms}$) ... $0\\text{ ms}$, $200\\text{ ms}$, and $400\\text{ ms}$ occlusion trials"
   status: unverified
 
 panic-unheralded-paroxysm:
   source: design/research/extractions/acute-panic-and-command-cohesion-breakdown.md
-  locator: "Section 4 ([acute-panic-and-command-cohesion-breakdown.md#L65](../extractions/acute-panic-and-command-cohesion-breakdown.md#L65))"
+  locator: "Section 4 ([acute-panic-and-command-cohesion-breakdown.md#L51](../extractions/acute-panic-and-command-cohesion-breakdown.md#L51))"
   quote: "Peak reached within minutes; unheralded paroxysm"
   status: unverified
 
 wilderness-avalanche-and-cardiac-lethality:
   source: design/research/extractions/wilderness-incident-cascades-and-evacuation-burden.md
-  locator: "Sections 1 & 3 ([wilderness-incident-cascades-and-evacuation-burden.md#L26-L51](../extractions/wilderness-incident-cascades-and-evacuation-burden.md#L26-L51))"
+  locator: "Sections 1 & 3 ([wilderness-incident-cascades-and-evacuation-burden.md#L10-L35](../extractions/wilderness-incident-cascades-and-evacuation-burden.md#L10-L35))"
   quote: "Asphyxia 84.6% (22/26) ... 0% alive at rescue team arrival ... Cardiac: 0% alive at $> 1\\text{ h}$"
   status: unverified
 
 wildlife-bear-attacks-and-painless-krait:
   source: design/research/extractions/dangerous-wildlife-encounters-and-envenomation.md
-  locator: "Sections 1–2 ([dangerous-wildlife-encounters-and-envenomation.md#L31-L88](../extractions/dangerous-wildlife-encounters-and-envenomation.md#L31-L88))"
+  locator: "Sections 1–2 ([dangerous-wildlife-encounters-and-envenomation.md#L15-L72](../extractions/dangerous-wildlife-encounters-and-envenomation.md#L15-L72))"
   quote: "14.3% fatal (n = 95) ... Global attack outcomes across n = 663 ... East 32.0% (52 deaths) ... Female with cubs encounter ... 47% (n = 137) ... Sudden close-distance encounter ... 20% (n = 59) ... Solitary victim proportion ... 63% alone ... kraits/sea snakes: usually no local signs, virtually painless"
   status: unverified
 
 load-strain-uneven-terrain-work:
   source: design/research/extractions/load-strain-and-terrain-bailout-mechanics.md
-  locator: "Section 1 ([load-strain-and-terrain-bailout-mechanics.md#L27-L30](../extractions/load-strain-and-terrain-bailout-mechanics.md#L27-L30))"
+  locator: "Section 1 ([load-strain-and-terrain-bailout-mechanics.md#L11-L14](../extractions/load-strain-and-terrain-bailout-mechanics.md#L11-L14))"
   quote: "Net metabolic rate increased by 28% ... Positive hip work +62%"
   status: unverified
 
 trauma-ligament-proprioceptive-failure:
   source: design/research/extractions/battlefield-trauma-triage-and-functional-persistence.md
-  locator: "Section 4 ([battlefield-trauma-triage-and-functional-persistence.md#L79-L80](../extractions/battlefield-trauma-triage-and-functional-persistence.md#L79-L80))"
+  locator: "Section 4 ([battlefield-trauma-triage-and-functional-persistence.md#L63-L64](../extractions/battlefield-trauma-triage-and-functional-persistence.md#L63-L64))"
   quote: "85% anterior displacement resistance abolished ... ~2× latency (~100% prolongation) post-tear"
   status: unverified
 
 hardship-ligament-mechanoreceptors:
   source: design/research/extractions/hardship-and-exertion.md
-  locator: "Section 1 ([hardship-and-exertion.md#L40](../extractions/hardship-and-exertion.md#L40))"
+  locator: "Section 1 ([hardship-and-exertion.md#L10](../extractions/hardship-and-exertion.md#L10))"
   quote: "Ligament tears (e.g., ankle or knee sprains) destroy embedded mechanoreceptors ... loss of afferent sensory signaling doubles reflexive stabilization latency"
   status: unverified
 
 wilderness-fall-trauma-profile:
   source: design/research/extractions/wilderness-incident-cascades-and-evacuation-burden.md
-  locator: "Sections 1–2 ([wilderness-incident-cascades-and-evacuation-burden.md#L27-L40](../extractions/wilderness-incident-cascades-and-evacuation-burden.md#L27-L40))"
+  locator: "Sections 1–2 ([wilderness-incident-cascades-and-evacuation-burden.md#L11-L24](../extractions/wilderness-incident-cascades-and-evacuation-burden.md#L11-L24))"
   quote: "TBI 36.4% (98/269; 7.1% alive), multiple injuries 35.7% (96/269; 2.1% alive) ... Fall 94% (222/236) ... hazardous snow/rock/ice in trauma 59.2% ... trauma 48.3% (130/269)"
   status: unverified
 
 wilderness-secondary-hypothermia-no-rewarm:
   source: design/research/extractions/wilderness-incident-cascades-and-evacuation-burden.md
-  locator: "Sections 2–3 ([wilderness-incident-cascades-and-evacuation-burden.md#L36-L53](../extractions/wilderness-incident-cascades-and-evacuation-burden.md#L36-L53))"
+  locator: "Sections 2–3 ([wilderness-incident-cascades-and-evacuation-burden.md#L20-L37](../extractions/wilderness-incident-cascades-and-evacuation-burden.md#L20-L37))"
   quote: "17.5% (14/81) secondary to trauma ... zero trauma casualties received active rewarming"
   status: unverified
 
 wilderness-evacuation-strain-and-oht:
   source: design/research/extractions/wilderness-incident-cascades-and-evacuation-burden.md
-  locator: "Sections 3–5 ([wilderness-incident-cascades-and-evacuation-burden.md#L51-L78](../extractions/wilderness-incident-cascades-and-evacuation-burden.md#L51-L78))"
+  locator: "Sections 3–5 ([wilderness-incident-cascades-and-evacuation-burden.md#L35-L62](../extractions/wilderness-incident-cascades-and-evacuation-burden.md#L35-L62))"
   quote: "trauma: 0% alive at $> 6\\text{ h}$ ... $\\ge 83\\%$ of trauma deaths $> 60\\text{ min}$ to rescue; mountain OHT mean $117.4 \\pm 142.9\\text{ min}$ ... casualty mannequin $80.2\\text{ kg}$ ... 48 m total ... $87 \\pm 32\\text{ s}$ ... Peak HR $184 \\pm 6\\text{ bpm}$ ... 5-min post: $9.4 \\pm 2.7\\text{ mmol/L}$ ... immediate post: $17 \\pm 1$ ... AC $r = -0.78$"
   status: unverified
 
 climbing-grip-offload-reperfusion:
   source: design/research/extractions/climbing-fatigue-fall-impact-and-belay-failure.md
-  locator: "Section 1 ([climbing-fatigue-fall-impact-and-belay-failure.md#L26-L30](../extractions/climbing-fatigue-fall-impact-and-belay-failure.md#L26-L30))"
+  locator: "Section 1 ([climbing-fatigue-fall-impact-and-belay-failure.md#L14-L18](../extractions/climbing-fatigue-fall-impact-and-belay-failure.md#L14-L18))"
   quote: "BW $-40\\%$: $311.5 \\pm 209.0\\text{ s}$ ... Partial muscle reperfusion"
   status: unverified
 
 option-generation-scene-change-latency:
   source: design/research/extractions/option-generation-and-decision-bandwidth.md
-  locator: "Section 2 ([option-generation-and-decision-bandwidth.md#L42](../extractions/option-generation-and-decision-bandwidth.md#L42))"
+  locator: "Section 2 ([option-generation-and-decision-bandwidth.md#L26](../extractions/option-generation-and-decision-bandwidth.md#L26))"
   quote: "Detecting critical spatial changes in unstructured scenes requires $+3.1\\text{ to }+3.3\\text{ s}$ longer than in structured formations"
   status: unverified
 
 fire-co-hcn-and-mortality:
   source: design/research/extractions/enclosed-fire-smoke-and-thermal-inhalation.md
-  locator: "Sections 3–6 ([enclosed-fire-smoke-and-thermal-inhalation.md#L53-L98](../extractions/enclosed-fire-smoke-and-thermal-inhalation.md#L53-L98))"
+  locator: "Sections 3–6 ([enclosed-fire-smoke-and-thermal-inhalation.md#L39-L84](../extractions/enclosed-fire-smoke-and-thermal-inhalation.md#L39-L84))"
   quote: "`60 ppm` maximum `HCN` ... `SO2`, `NO2`, `NH3`, `Cl2` ... toxic aldehydes ... surfactant loss ... `27.6%` mortality with inhalation injury vs. `13.9%` without ... `200×` greater affinity for hemoglobin than $\\text{O}_2$ ... `40%` cognitive sequelae ... Inhaled hydrogen cyanide inhibits cytochrome oxidase"
   status: unverified
 
 hydration-thermal-compounding:
   source: design/research/extractions/hydration-and-fluid-deficit-kinetics.md
-  locator: "Section 3 ([hydration-and-fluid-deficit-kinetics.md#L214](../extractions/hydration-and-fluid-deficit-kinetics.md#L214))"
+  locator: "Section 3 ([hydration-and-fluid-deficit-kinetics.md#L198](../extractions/hydration-and-fluid-deficit-kinetics.md#L198))"
   quote: "`20 °C` temperate air at `~3%` BML, or `+1 °C` $T_{\\text{core}}$ moderate heat at `2%` BML ... remain statistically preserved ... **2% BML coincides with hyperthermia (`+2 °C` $T_{\\text{core}}$, ~39.2 °C)** ... mental arithmetic drops **`-4 ± 1%`** with **more than double the error rate** ... complex visuomotor tracking drops **`-16.2 ± 3.9%`**"
   status: unverified
 
 cognitive-load-sleep-and-cold-apathy:
   source: design/research/extractions/cognitive-overload-and-task-shedding-under-stress.md
-  locator: "Sections 1, 3, & 4 ([cognitive-overload-and-task-shedding-under-stress.md#L34-L99](../extractions/cognitive-overload-and-task-shedding-under-stress.md#L34-L99))"
+  locator: "Sections 1, 3, & 4 ([cognitive-overload-and-task-shedding-under-stress.md#L18-L83](../extractions/cognitive-overload-and-task-shedding-under-stress.md#L18-L83))"
   quote: "Impairment in 15 of 18 experimental settings (83.3%) before accidental hypothermia is established (core body temperature maintained >35.0 °C) ... total cessation of situation map updating and target preplanning at ~24 h ... complete loss of orientation and spatial situational grasp (\"where front was\") after 48+ h ... accuracy ranged 69%–89% ... Visual Go/No-Go task ... Behavioral lapses range from 0.5 s to > 10 s"
   status: unverified
 
 hardship-load-nback-decline:
   source: design/research/extractions/hardship-and-exertion.md
-  locator: "Section 1 ([hardship-and-exertion.md#L43](../extractions/hardship-and-exertion.md#L43))"
+  locator: "Section 1 ([hardship-and-exertion.md#L13](../extractions/hardship-and-exertion.md#L13))"
   quote: "under 40–61 kg loads, working memory accuracy on $n$-back tests fell from 98% down to 62% over 3 hours, and vigilance/inhibition on Go/No Go tasks degraded substantially."
   status: unverified
 
 wilderness-hypothermia-delayed-callout:
   source: design/research/extractions/wilderness-incident-cascades-and-evacuation-burden.md
-  locator: "Section 2 ([wilderness-incident-cascades-and-evacuation-burden.md#L37-L38](../extractions/wilderness-incident-cascades-and-evacuation-burden.md#L37-L38))"
+  locator: "Section 2 ([wilderness-incident-cascades-and-evacuation-burden.md#L21-L22](../extractions/wilderness-incident-cascades-and-evacuation-burden.md#L21-L22))"
   quote: "59.7% (46/77) of callouts initiated off-site ... self-callout 5.2% (4/77) ... Stage $\\ge 2$ hypothermia impairs consciousness and judgment ... callout peak 17:00; 49% (40/81) between 17:00–06:00"
   status: unverified
 
 face-work-cortisol-and-deception-cost:
   source: design/research/extractions/interpersonal-face-work-and-trust-repair.md
-  locator: "Sections 1 & 3 ([interpersonal-face-work-and-trust-repair.md#L30-L71](../extractions/interpersonal-face-work-and-trust-repair.md#L30-L71))"
+  locator: "Sections 1 & 3 ([interpersonal-face-work-and-trust-repair.md#L15-L56](../extractions/interpersonal-face-work-and-trust-repair.md#L15-L56))"
   quote: "148–222 ms baseline response latency delay (\"lie-effect\") and an error rate elevation of 4.37–4.76% ... acute shamefacedness ... 2- to 3-fold salivary cortisol surge peaking at 20–30 minutes ... impairs executive working memory manipulation ... response latency delays inflate to +239 ms ($p < 0.01$) and error rates spike to 5.27%"
   status: unverified
 
 standoff-bystander-intervention-decay:
   source: design/research/extractions/crisis-negotiation-and-standoff-escalation.md
-  locator: "Section 2 ([crisis-negotiation-and-standoff-escalation.md#L57-L68](../extractions/crisis-negotiation-and-standoff-escalation.md#L57-L68))"
+  locator: "Section 2 ([crisis-negotiation-and-standoff-escalation.md#L42-L53](../extractions/crisis-negotiation-and-standoff-escalation.md#L42-L53))"
   quote: "Face moved within a few centimeters ... Aggressive gestures ... $\\text{OR} = 0.815$ ns ... $\\text{OR} = 1.716$ ns ... Pooled physically forceful intervention ... $\\text{OR} = 0.416$ ... Direct physical suppression decays rapidly beyond $3\\text{ s}$"
   status: unverified
 
 panic-team-comms-and-anticipation:
   source: design/research/extractions/acute-panic-and-command-cohesion-breakdown.md
-  locator: "Section 2 ([acute-panic-and-command-cohesion-breakdown.md#L36-L41](../extractions/acute-panic-and-command-cohesion-breakdown.md#L36-L41))"
+  locator: "Section 2 ([acute-panic-and-command-cohesion-breakdown.md#L22-L27](../extractions/acute-panic-and-command-cohesion-breakdown.md#L22-L27))"
   quote: "+32.4% surge ... +47.7% surge ... 2.09 $\\rightarrow$ 1.45 ... Upward surge to leader: +3.5% vs +58.0%"
   status: unverified
 
 small-group-desertion-contagion:
   source: design/research/extractions/small-group-cohesion-and-panic-rout.md
-  locator: "Section 1 ([small-group-cohesion-and-panic-rout.md#L29](../extractions/small-group-cohesion-and-panic-rout.md#L29))"
+  locator: "Section 1 ([small-group-cohesion-and-panic-rout.md#L17](../extractions/small-group-cohesion-and-panic-rout.md#L17))"
   quote: "Time-varying fraction of company deserting significantly increases individual desertion hazard; absorbs company death rate into insignificance"
   status: unverified
 
 assault-policing-tiers-and-confinement:
   source: design/research/extractions/violent-assault-cues-and-rapid-incapacitation.md
-  locator: "Sections 6–7 ([violent-assault-cues-and-rapid-incapacitation.md#L94-L117](../extractions/violent-assault-cues-and-rapid-incapacitation.md#L94-L117))"
+  locator: "Sections 6–7 ([violent-assault-cues-and-rapid-incapacitation.md#L82-L105](../extractions/violent-assault-cues-and-rapid-incapacitation.md#L82-L105))"
   quote: "coding of **42** real-world unarmed street-fight videos ... Larger group dominated all decisive outcomes except `1` ... Spatial/bodily control `43.6%`; arrest w/o pain `23.0%` ... ticket inspectors confined space in `19%` of `>1,200` encounters"
   status: unverified
 
 heat-load-vehicle-multipliers:
   source: design/research/extractions/exertional-heat-illness-progression.md
-  locator: "Section 2 ([exertional-heat-illness-progression.md#L50-L51](../extractions/exertional-heat-illness-progression.md#L50-L51))"
+  locator: "Section 2 ([exertional-heat-illness-progression.md#L33-L34](../extractions/exertional-heat-illness-progression.md#L33-L34))"
   quote: "Armored vehicle interiors commonly reach `125 °F` (up to `140 °F` mid-day) ... Heat (`Cat >= 4`) ... **doubles the load-carriage penalty**, and slows a `180 min` 12-mi march to `360 min` at `> 100 °F`"
   status: unverified
 
 heat-fluid-ceiling-and-ehs-spiral:
   source: design/research/extractions/exertional-heat-illness-progression.md
-  locator: "Sections 1–3 ([exertional-heat-illness-progression.md#L31-L65](../extractions/exertional-heat-illness-progression.md#L31-L65))"
+  locator: "Sections 1–3 ([exertional-heat-illness-progression.md#L14-L48](../extractions/exertional-heat-illness-progression.md#L14-L48))"
   quote: "Peak sweating `> 2 qt/h` ... Each `1%` body mass loss adds `~0.36 °F` core temperature and `~5 bpm` heart rate ... `> 2%` sharply elevates HS susceptibility ... Gastric emptying caps safe intake at `<= 1.5 qt/h` ... Heat Exhaustion (HE) ... Exertional Heat Injury (EHI) ... Often rectal `> 40 °C` (`> 104 °F`) ... delirium, seizures, coma ... `> 30%` mortality with hypotension"
   status: unverified
 
 heat-cooling-delay-and-organ-cascade:
   source: design/research/extractions/exertional-heat-illness-progression.md
-  locator: "Sections 1 & 4–5 ([exertional-heat-illness-progression.md#L33-L94](../extractions/exertional-heat-illness-progression.md#L33-L94))"
+  locator: "Sections 1 & 4–5 ([exertional-heat-illness-progression.md#L16-L77](../extractions/exertional-heat-illness-progression.md#L16-L77))"
   quote: "peripheral MAD: Axillary `4.26 °F`, Oral `2.62 °F`, Temporal `2.55 °F`, Tympanic `1.77 °F`, Forehead `1.37 °F` (max error `> 8 °F`) ... Never delay cooling to obtain rectal temperature ... `< 39.0 °C` within `30 min` ... GI mucosal ischemia, hemorrhage, and endotoxemia `< 72 h` ... ARDS in `10%` ... Day 30 (`n = 5`)"
   status: unverified
 
 wildlife-bite-site-distribution:
   source: design/research/extractions/dangerous-wildlife-encounters-and-envenomation.md
-  locator: "Section 2 ([dangerous-wildlife-encounters-and-envenomation.md#L66](../extractions/dangerous-wildlife-encounters-and-envenomation.md#L66))"
+  locator: "Section 2 ([dangerous-wildlife-encounters-and-envenomation.md#L50](../extractions/dangerous-wildlife-encounters-and-envenomation.md#L50))"
   quote: "60%–80% on foot, ankle, or leg"
   status: unverified
 
 wildlife-dry-bites-delay-first-aid:
   source: design/research/extractions/dangerous-wildlife-encounters-and-envenomation.md
-  locator: "Section 2 ([dangerous-wildlife-encounters-and-envenomation.md#L64-L99](../extractions/dangerous-wildlife-encounters-and-envenomation.md#L64-L99))"
+  locator: "Section 2 ([dangerous-wildlife-encounters-and-envenomation.md#L48-L83](../extractions/dangerous-wildlife-encounters-and-envenomation.md#L48-L83))"
   quote: "90% non-envenomed ... 60%–80% non-envenomed ... 77% haemostatic disturbances ... Within 30 minutes of bite ... >=60% reach clinic within 6 h ... >24 h in remote rainy-season areas ... >50% harmful first aid ... tourniquets 90% (Nepal) to 98% (Bangladesh); incisions 20%–28%"
   status: unverified
 
 wildlife-antivenom-mismatch-and-vent-gap:
   source: design/research/extractions/dangerous-wildlife-encounters-and-envenomation.md
-  locator: "Section 2 ([dangerous-wildlife-encounters-and-envenomation.md#L78-L104](../extractions/dangerous-wildlife-encounters-and-envenomation.md#L78-L104))"
+  locator: "Section 2 ([dangerous-wildlife-encounters-and-envenomation.md#L62-L88](../extractions/dangerous-wildlife-encounters-and-envenomation.md#L62-L88))"
   quote: "Frequently misidentified as _E. carinatus_ in Kerala ... fails to reverse established krait paralysis ... Up to 80% experience anaphylactoid, pyrogenic, or late serum sickness reactions ... only 1 of 42 (2.4%) requiring ventilation intubated in northwest India"
   status: unverified
 
 fire-closed-door-corridor-delay:
   source: design/research/extractions/enclosed-fire-smoke-and-thermal-inhalation.md
-  locator: "Section 1 ([enclosed-fire-smoke-and-thermal-inhalation.md#L21-L26](../extractions/enclosed-fire-smoke-and-thermal-inhalation.md#L21-L26))"
+  locator: "Section 1 ([enclosed-fire-smoke-and-thermal-inhalation.md#L7-L12](../extractions/enclosed-fire-smoke-and-thermal-inhalation.md#L7-L12))"
   quote: "`1.5 m` above floor ... outside hallway at `1067 s` (smoke, SDC09) and `1922 s` (smoke, SDC36)"
   status: unverified
 
 gas-warning-cues-and-co-500ppm:
   source: design/research/extractions/subterranean-gases-and-blackdamp-toxicity.md
-  locator: "Sections 1–3 ([subterranean-gases-and-blackdamp-toxicity.md#L27-L80](../extractions/subterranean-gases-and-blackdamp-toxicity.md#L27-L80))"
+  locator: "Sections 1–3 ([subterranean-gases-and-blackdamp-toxicity.md#L13-L66](../extractions/subterranean-gases-and-blackdamp-toxicity.md#L13-L66))"
   quote: "Rotten-egg odor at **0.01–1.5 ppm** ... NIOSH IDLH & olfactory paralysis **100–150 ppm** ... **500 ppm (0.05%)** fatal within **3 h** ... Upright tallow candles extinguish at **$17.6\\%\\ O_2$**, and horizontal spread-wick candles extinguish at **$17.1\\%\\ O_2$** ... Increasing $CO_2$ deepens breathing at **3–4%**, causes distinct panting and frontal headache at **6%** ... **>30 ppm** ... Odor shifts to sweet or sickeningly sweet"
   status: unverified
 
 cold-water-immersion-30min-55pct:
   source: design/research/extractions/cold-water-immersion-and-hypothermia.md
-  locator: "Sections 1–2 ([cold-water-immersion-and-hypothermia.md#L26-L47](../extractions/cold-water-immersion-and-hypothermia.md#L26-L47))"
+  locator: "Sections 1–2 ([cold-water-immersion-and-hypothermia.md#L9-L30](../extractions/cold-water-immersion-and-hypothermia.md#L9-L30))"
   quote: "immersion durations under 30 minutes are generally too short for dangerous levels of hypothermia ... 55% occur within 3 m of a safe haven ... versus ~2% during head-out free breathing"
   status: unverified
 
 duel-tactile-bind-2ms:
   source: design/research/extractions/dynamics-of-duel.md
-  locator: "Sections 1 & 4 ([dynamics-of-duel.md#L24-L87](../extractions/dynamics-of-duel.md#L24-L87))"
+  locator: "Sections 1 & 4 ([dynamics-of-duel.md#L7-L70](../extractions/dynamics-of-duel.md#L7-L70))"
   quote: "pre-attentive 2 ms mechanoreceptor channel ... mechanical transduction by cutaneous mechanoreceptors ... requires only **~2 ms**"
   status: unverified
 
 standoff-integrative-cues:
   source: design/research/extractions/crisis-negotiation-and-standoff-escalation.md
-  locator: "Section 1 ([crisis-negotiation-and-standoff-escalation.md#L29-L31](../extractions/crisis-negotiation-and-standoff-escalation.md#L29-L31))"
+  locator: "Section 1 ([crisis-negotiation-and-standoff-escalation.md#L14-L16](../extractions/crisis-negotiation-and-standoff-escalation.md#L14-L16))"
   quote: "safety guarantees (_\"nobody will hurt you\"_) ... Shared-problem empathy, character reassurance"
   status: unverified
 
 panic-leader-status-pushes:
   source: design/research/extractions/acute-panic-and-command-cohesion-breakdown.md
-  locator: "Section 2 ([acute-panic-and-command-cohesion-breakdown.md#L39](../extractions/acute-panic-and-command-cohesion-breakdown.md#L39))"
+  locator: "Section 2 ([acute-panic-and-command-cohesion-breakdown.md#L25](../extractions/acute-panic-and-command-cohesion-breakdown.md#L25))"
   quote: "high-performing watch officers push 1.24 proactive transfers/min vs 0.78 for lower performers"
   status: unverified
 
 assault-turmoil-and-obstacle-delays:
   source: design/research/extractions/violent-assault-cues-and-rapid-incapacitation.md
-  locator: "Section 6 ([violent-assault-cues-and-rapid-incapacitation.md#L94-L101](../extractions/violent-assault-cues-and-rapid-incapacitation.md#L94-L101))"
+  locator: "Section 6 ([violent-assault-cues-and-rapid-incapacitation.md#L82-L89](../extractions/violent-assault-cues-and-rapid-incapacitation.md#L82-L89))"
   quote: "observable pre-attack **turmoil** preceded all collective violence except **1** ... Fighting gestures, removing jackets/vests, pulling up pants, pointing ... `11/59` groups exceeded `2 s` lag ... obstacle-limited access"
   status: unverified
 
 wildlife-group-deterrence-and-20wbct:
   source: design/research/extractions/dangerous-wildlife-encounters-and-envenomation.md
-  locator: "Sections 1–2 ([dangerous-wildlife-encounters-and-envenomation.md#L52-L90](../extractions/dangerous-wildlife-encounters-and-envenomation.md#L52-L90))"
+  locator: "Sections 1–2 ([dangerous-wildlife-encounters-and-envenomation.md#L36-L74](../extractions/dangerous-wildlife-encounters-and-envenomation.md#L36-L74))"
   quote: "Larger groups detected/avoided more; bears more likely to flee than attack groups ... 92% local swelling ... 20-minute whole blood clotting test (20WBCT) ... Bilateral ptosis -> inability to protrude tongue, dysarthria/dysphagia"
   status: unverified
 
 heat-eamc-cwi-and-iced-sheets:
   source: design/research/extractions/exertional-heat-illness-progression.md
-  locator: "Sections 2–4 ([exertional-heat-illness-progression.md#L51-L76](../extractions/exertional-heat-illness-progression.md#L51-L76))"
+  locator: "Sections 2–4 ([exertional-heat-illness-progression.md#L34-L59](../extractions/exertional-heat-illness-progression.md#L34-L59))"
   quote: "Starting at `0600` cuts heat storage `~20%` ... fasciculations (`~2–3 min` ... `0.13–0.19 °C/min` ... Stop CWI at `38.6–39.0 °C` ... re-wet/replace `≤ 3–5 min`; **leaving sheets `> 6 min` without re-icing causes `~50–75 W` heat gain**"
   status: unverified
 
 sia-structural-fracture-40min:
   source: design/research/extractions/stress-induced-analgesia.md
-  locator: "Sections 1 & 3 ([stress-induced-analgesia.md#L29-L84](../extractions/stress-induced-analgesia.md#L29-L84))"
+  locator: "Sections 1 & 3 ([stress-induced-analgesia.md#L12-L67](../extractions/stress-induced-analgesia.md#L12-L67))"
   quote: "SIA suppresses _subjective pain perception_, but provides **zero structural fortification to tissues** ... Mechanical threshold significantly elevated for $\\ge 40\\text{ min}$"
   status: unverified
 
 assault-occult-chest-spallation-blustering:
   source: design/research/extractions/violent-assault-cues-and-rapid-incapacitation.md
-  locator: "Sections 4–6 ([violent-assault-cues-and-rapid-incapacitation.md#L64-L99](../extractions/violent-assault-cues-and-rapid-incapacitation.md#L64-L99))"
+  locator: "Sections 4–6 ([violent-assault-cues-and-rapid-incapacitation.md#L52-L87](../extractions/violent-assault-cues-and-rapid-incapacitation.md#L52-L87))"
   quote: "Normal breath sounds do not exclude severe intrathoracic injury ... Up to `2/3` tracheobronchial injuries missed initially ... depressed spallation leaves patient **usually conscious** acutely ... Non-violent synchrony frequently represented deceptive blustering/aggrandizing"
   status: unverified
 
 option-generation-2pt1-options:
   source: design/research/extractions/option-generation-and-decision-bandwidth.md
-  locator: "Section 1 ([option-generation-and-decision-bandwidth.md#L25](../extractions/option-generation-and-decision-bandwidth.md#L25))"
+  locator: "Section 1 ([option-generation-and-decision-bandwidth.md#L9](../extractions/option-generation-and-decision-bandwidth.md#L9))"
   quote: "Low-skilled players: $2.0 \\pm 0.3$ options; High-skilled players: $2.1 \\pm 0.3$ options"
   status: unverified
 
 trauma-cuf-treatment-prohibition:
   source: design/research/extractions/battlefield-trauma-triage-and-functional-persistence.md
-  locator: "Section 2 ([battlefield-trauma-triage-and-functional-persistence.md#L56](../extractions/battlefield-trauma-triage-and-functional-persistence.md#L56))"
+  locator: "Section 2 ([battlefield-trauma-triage-and-functional-persistence.md#L40](../extractions/battlefield-trauma-triage-and-functional-persistence.md#L40))"
   quote: "All complex medical interventions prohibited (strictly 2 allowed)"
   status: unverified
 
 wildlife-pressure-immob-fasciotomy:
   source: design/research/extractions/dangerous-wildlife-encounters-and-envenomation.md
-  locator: "Section 2 ([dangerous-wildlife-encounters-and-envenomation.md#L79-L100](../extractions/dangerous-wildlife-encounters-and-envenomation.md#L79-L100))"
+  locator: "Section 2 ([dangerous-wildlife-encounters-and-envenomation.md#L63-L84](../extractions/dangerous-wildlife-encounters-and-envenomation.md#L63-L84))"
   quote: "Fasciotomy rarely justified and disastrous before coagulation restoration ... Pressure-immobilization contraindication ... Contraindicated for viper and cobra bites"
   status: unverified
 
 heat-nsaid-contraindication:
   source: design/research/extractions/exertional-heat-illness-progression.md
-  locator: "Section 4 ([exertional-heat-illness-progression.md#L79](../extractions/exertional-heat-illness-progression.md#L79))"
+  locator: "Section 4 ([exertional-heat-illness-progression.md#L62](../extractions/exertional-heat-illness-progression.md#L62))"
   quote: "**NSAIDs (aspirin, indomethacin) contraindicated**"
   status: unverified
 
 cold-water-rewarming-gentle-handling:
   source: design/research/extractions/cold-water-immersion-and-hypothermia.md
-  locator: "Section 4 ([cold-water-immersion-and-hypothermia.md#L78](../extractions/cold-water-immersion-and-hypothermia.md#L78))"
+  locator: "Section 4 ([cold-water-immersion-and-hypothermia.md#L61](../extractions/cold-water-immersion-and-hypothermia.md#L61))"
   quote: "Victims in moderate or severe hypothermia must be handled gently because rough movement can precipitate fatal arrhythmias ... rapid peripheral vasodilation from extremity warming in severe hypothermia can trigger hemodynamic instability"
   status: unverified

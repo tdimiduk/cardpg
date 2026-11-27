@@ -1,13 +1,3 @@
----
-title: "The Consequence Ecosystem: Multi-Deck Library, Active Decks & Verisimilitude"
-doc_type: "architecture"
-track: "ludology"
-origin: "Gemini 3.8 Flash (Antigravity)"
-epistemic_status:
-  confidence: "high"
-  vetted_by_human: false
----
-
 # The Consequence Ecosystem: Multi-Deck Library, Active Decks & Verisimilitude
 
 ## 1. Executive Summary: The "Card-Table Rolemaster" Vision

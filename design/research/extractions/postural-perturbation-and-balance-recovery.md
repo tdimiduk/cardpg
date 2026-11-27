@@ -1,18 +1,3 @@
----
-title: "Postural Perturbation, Loss of Equilibrium & Dynamic Recovery Mechanics"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 3.8 Flash (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "Grounded in experimental biomechanics of perturbation-evoked compensatory stepping and dynamic stability (Carty et al. 2012, Hasegawa et al. 2021), unexpected slip kinematics and lower-limb corrective moments (Cham & Redfern 2005), tactical pacing and combat phase transitions (Miarka et al. 2020), clinching dynamics under fatigue (Martusciello et al. 2025), lower-extremity neuromuscular fatigue degradation of reaction time (Tabben et al. 2023), and acute through chronic post-concussive postural instability, center-of-mass sway, and cognitive-motor dual-task interference (McLeod & Register-Mihalik 2014, Patejak et al. 2021)."
-related_files:
-  - "design/research/extractions/movement-interception-and-kinematics.md"
-  - "design/research/extractions/martial-defensive-yielding-and-shield-triage.md"
----
-
 # Postural Perturbation, Loss of Equilibrium & Dynamic Recovery Mechanics
 
 ## Executive Summary

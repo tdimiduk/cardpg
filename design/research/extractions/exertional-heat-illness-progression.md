@@ -1,20 +1,3 @@
----
-title: "Exertional Heat Illness Progression, Thermal Strain Multipliers, Cooling Kinetics, and End-Organ Damage"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Antigravity"
-  vetted_by_human: false
-  vetting_notes: "Grounded in vaulted clinical consensus (Liu et al. 2020), military heat stress doctrine (U.S. Army / Air Force TB MED 507, 2022), and controlled hyperthermic cognitive-motor laboratory trials (Piil et al. 2018)."
-related_files:
-  - "design/research/extractions/hydration-and-fluid-deficit-kinetics.md"
-  - "design/research/extractions/hardship-and-exertion.md"
-  - "design/research/extractions/cold-water-immersion-and-hypothermia.md"
-  - "design/research/extractions/cognitive-overload-and-task-shedding-under-stress.md"
----
-
 # Exertional Heat Illness Progression, Thermal Strain Multipliers, Cooling Kinetics, and End-Organ Damage
 
 Exertional heat illness spans an overlapping clinical continuum—from heat exhaustion (HE) and exertional heat injury (EHI) with vital organ damage to life-threatening exertional heat stroke (EHS) characterized by severe hyperthermia (often $>40^\circ\text{C}$ / $>104^\circ\text{F}$) and profound central nervous system (CNS) dysfunction—all driven by an imbalance between metabolic heat production and environmental heat dissipation[^liu-2020-heat-stroke-expert-consensus-hs-definition][^us-army-2022-tb-med-507-heat-stress-ehi-spectrum-overlap][^us-army-2022-tb-med-507-heat-stress-ehs-cns-and-temp-threshold].

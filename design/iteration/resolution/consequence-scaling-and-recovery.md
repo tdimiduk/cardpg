@@ -1,13 +1,3 @@
----
-title: "Design Brief: Consequence Scaling, Progression, and Recovery Economics"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: medium
-  vetted_by_human: false
----
-
 # Design Brief: Consequence Scaling, Progression, and Recovery Economics
 
 ## Purpose of this Working Session Track

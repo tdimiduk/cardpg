@@ -1,20 +1,3 @@
----
-title: "Stress-Induced Analgesia and Acute Trauma Dissociation"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized from peer-reviewed literature"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 3.8 Flash (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "Grounded in peer-reviewed clinical trials (Matre et al. 2022 / Pain Rep PMC8826964) and neuropharmacological assays (Marques et al. 2024 / Biomedicines PMC10813752)."
-related_files:
-  - "design/research/extractions/dynamics-of-duel.md"
-  - "design/research/extractions/battlefield-trauma-triage-and-functional-persistence.md"
-  - "design/research/extractions/martial-defensive-yielding-and-shield-triage.md"
-  - "design/research/consequences/consequences-combat.md"
----
-
 # Stress-Induced Analgesia and Acute Trauma Dissociation
 
 ## Executive Summary & The Evolutionary Paradox

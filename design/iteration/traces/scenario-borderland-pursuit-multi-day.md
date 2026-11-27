@@ -1,13 +1,3 @@
----
-title: "Benchmark Scenario: Three Days on the Ash-Hound Trail"
-doc_type: iteration
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Benchmark Scenario: Three Days on the Ash-Hound Trail
 
 ## Scenario Overview

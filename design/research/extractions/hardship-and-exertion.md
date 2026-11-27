@@ -1,33 +1,3 @@
----
-title: "Hardship and Exertion"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "Synthesized from empirical reports"
-epistemic_status:
-  confidence: "medium"
-  audited_by: "Gemini 4 Hydrogen (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "NEEDS SOURCE CHECK (no .citations.yaml sidecar): Older synthesis lacking structured machine-verified quotes; candidate for retirement/replacement depending on alignment with vaulted sources. Previously removed legacy report backlinks, deleted unanchored Anterior Shoulder Dislocation and Sepsis rows, re-anchored Droning to cognitive-overload-and-task-shedding-under-stress.md, and aligned Dehydration Kinetics Spectrum to hydration-and-fluid-deficit-kinetics.md."
-related_files:
-  - "design/research/consequences/consequences-exploration.md"
-  - "design/research/extractions/cold-water-immersion-and-hypothermia.md"
-  - "design/research/extractions/hydration-and-fluid-deficit-kinetics.md"
-  - "design/research/extractions/load-strain-and-terrain-bailout-mechanics.md"
-  - "design/research/extractions/cognitive-overload-and-task-shedding-under-stress.md"
-vault_sources:
-  - "design/research/sources/verisimilitude/drain-2023-cognitive-performance-load-carriage"
-  - "design/research/sources/verisimilitude/mattacola-2002-rehabilitation-ankle-sprain-instability"
-  - "design/research/sources/verisimilitude/wang-2022-knee-ligament-proprioceptive-recovery"
-  - "design/research/sources/verisimilitude/sharma-2019-stress-fractures-military-recruits"
-  - "design/research/sources/verisimilitude/zafren-2021-nonfreezing-cold-injury-trench-foot"
-  - "design/research/sources/verisimilitude/murray-2018-fundamentals-glycogen-metabolism"
-  - "design/research/sources/verisimilitude/thurber-2019-alimentary-limit-human-endurance"
-  - "design/research/sources/verisimilitude/tornero-aguilera-2022-central-peripheral-fatigue-review"
-  - "design/research/sources/verisimilitude/the-2021-brief-history-of-shigella"
-  - "design/research/sources/verisimilitude/statpearls-2023-adult-dehydration-pathophysiology"
-  - "design/research/sources/verisimilitude/rushton-2024-friction-blister-causation"
----
-
 # Hardship and Exertion
 
 This synthesis establishes the empirical and physiological baseline for functional degradation caused by load carriage, acute joint trauma, overuse kinetics, metabolic exhaustion, and environmental deprivation in austere settings. It documents the physical timescales, metabolic thresholds, tissue recovery curves, and observable capability losses that govern human performance under duress.

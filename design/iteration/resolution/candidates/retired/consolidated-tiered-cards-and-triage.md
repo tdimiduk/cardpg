@@ -1,14 +1,3 @@
----
-title: "Post-Mortem: Consolidated 3-Tier Cards & Pip Escalation"
-doc_type: iteration
-track: ludology
-status: retired
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Post-Mortem: Consolidated 3-Tier Cards, Pip Tracks & Post-Combat Triage
 
 ## Status: Retired / Non-Viable

@@ -1,20 +1,3 @@
----
-title: "Dynamics of the Duel"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized (upgraded from legacy report)"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 3.8 Flash (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "Grounded in peer-reviewed combat sports chronometry and bioenergetics (Wylde et al. 2023 / PLOS One PMC10234521; Miarka et al. 2020 / Frontiers in Psychology; Martusciello et al. 2025 / Sports PMC12197034), exercise metabolism (Murray 2018), acute neuromuscular fatigue kinematics (Pavelka et al. 2020 / PLOS ONE PMC6994193; Rodrigues et al. 2023 / PeerJ PMC9897062), sensorimotor and haptic psychophysics (Hanson et al. 2009 / NeuroReport PMC3364445), and post-concussion postural instability kinematics (Valovich McLeod & Snyder 2014 / J Athl Train PMC4137680; Patejak et al. 2021 / IJSPT PMC8486395)."
-related_files:
-  - "design/research/extractions/combat-timelines-and-tempos.md"
-  - "design/research/extractions/combat-spacing-and-reach.md"
-  - "design/research/extractions/action-duration-and-perceptual-present.md"
-  - "design/research/extractions/hardship-and-exertion.md"
----
-
 # Dynamics of the Duel
 
 ## Executive Summary

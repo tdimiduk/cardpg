@@ -1,19 +1,3 @@
----
-title: "Crafting and Labor Consequence Database"
-doc_type: "synthesis"
-track: "verisimilitude"
-origin: "Gemini 2.5 Pro"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 3.8 Flash (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "NEEDS SOURCE CHECK (no .citations.yaml sidecar): Consequence rows lack structured [^id] inline citations and a paired .citations.yaml sidecar for machine-verified quote checking. All 10 consequence items grounded in empirical clinical burn management, occupational biomechanics, toxicology, and blast injury literature."
-related_files:
-  - "design/research/consequences/consequence-database.md"
-  - "design/research/extractions/hardship-and-exertion.md"
-  - "design/research/verisimilitude-sources.yaml"
----
-
 # Crafting and Labor Consequence Database
 
 This file serves as a structured, rules-independent database of workplace accidents, industrial hazards, downtime exhaustion, and material-handling strain for **caRdPG**, grounded in historical metallurgy, chemical toxicology, and biomechanical ergonomics.

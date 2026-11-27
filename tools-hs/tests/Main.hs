@@ -66,7 +66,6 @@ import Design.Citations
   , splitSourceLines
   , updateDocumentLocatorsInFile
   )
-import Design.Frontmatter
 import Design.Glossary
   ( generateGlossaryHaskellSource
   , parseGlossaryEntries
@@ -74,7 +73,6 @@ import Design.Glossary
   )
 import Design.Index
 import Design.TOC
-import Design.Types
 import KeywordMod hiding (main)
 import ManageCards
 import System.Directory
@@ -99,8 +97,6 @@ tests =
     , test_chunking
     , test_normalization
     , test_renaming
-    , test_frontmatter
-    , test_scaffolding
     , test_indexOps
     , test_tocNormalization
     , test_cardManagement
@@ -243,78 +239,6 @@ test_renaming =
             (newContent, count) = renameContent "OldKw" "NewKw" content
         assertEqual "Changes" 1 count
         assertEqual "Result" "Use [[NewKw]] and [[NewKw]] and [[NewKw]]." newContent
-    ]
-
-test_frontmatter :: TestTree
-test_frontmatter =
-  testGroup
-    "Frontmatter Parsing & Schema"
-    [ testCase "Extracts valid frontmatter and body" $ do
-        let sample =
-              "---\ntitle: Test Doc\ndoc_type: rules\ntrack: ludology\norigin: Human authored\nepistemic_status:\n  confidence: high\n  vetted_by_human: true\n---\n\n# Body heading\nBody text."
-        case extractFrontmatterText sample of
-          Left err -> assertFailure err
-          Right Nothing -> assertFailure "Expected frontmatter"
-          Right (Just (yamlText, bodyText)) -> do
-            assertBool "Body contains heading" ("# Body heading" `T.isInfixOf` bodyText)
-            case parseFrontmatter yamlText of
-              Left err -> assertFailure err
-              Right (fm, errs) -> do
-                assertEqual "Schema errors" [] errs
-                assertEqual "Title" "Test Doc" fm.title
-                assertEqual "DocType" "rules" fm.docType
-                assertEqual "Track" (Just Ludology) fm.track
-                assertEqual "Origin" (Just "Human authored") fm.origin
-                case fm.epistemicStatus of
-                  Nothing -> assertFailure "Expected epistemicStatus"
-                  Just es -> do
-                    assertEqual "Confidence" High es.confidence
-                    assertEqual "Vetted" (VettedBool True) es.vettedByHuman
-    , testCase "Catches obsolete 'status' in epistemic_status" $ do
-        let sampleYaml =
-              "title: Obsolete Test\ndoc_type: rules\ntrack: ludology\norigin: test\nepistemic_status:\n  status: active\n  confidence: high\n  vetted_by_human: true\n"
-        case parseFrontmatter sampleYaml of
-          Left err -> assertFailure err
-          Right (_, errs) -> do
-            assertBool "Contains obsolete status error" (any ("Obsolete field 'status'" `isInfixOfStr`) errs)
-    , testCase "Catches invalid confidence tier" $ do
-        let sampleYaml =
-              "title: Bad Conf\ndoc_type: rules\ntrack: ludology\norigin: test\nepistemic_status:\n  confidence: ultra-high\n  vetted_by_human: true\n"
-        case parseFrontmatter sampleYaml of
-          Left err -> assertFailure err
-          Right (_, errs) -> do
-            assertBool "Contains invalid confidence error" (any ("Invalid 'confidence'" `isInfixOfStr`) errs)
-    ]
-  where
-    isInfixOfStr needle haystack = needle `T.isInfixOf` T.pack haystack
-
-test_scaffolding :: TestTree
-test_scaffolding =
-  testGroup
-    "Frontmatter Scaffolding"
-    [ testCase "Scaffolds synthesis doc under research/synthesis" $ do
-        let content = "# Dynamic Injury Mechanics\n\nFirst paragraph of text."
-            (fm, newContent) = scaffoldFrontmatter "research/synthesis/injury-mechanics.md" content
-        assertEqual "Title from heading" "Dynamic Injury Mechanics" fm.title
-        assertEqual "DocType" "synthesis" fm.docType
-        assertEqual "Track" (Just Verisimilitude) fm.track
-        assertBool "Contains --- fence" ("---\n" `T.isPrefixOf` newContent)
-        assertBool "Contains body" ("First paragraph" `T.isInfixOf` newContent)
-    , testCase "Scaffolds extraction doc under research/extractions" $ do
-        let content = "# Dynamic Injury Mechanics\n\nFirst paragraph of text."
-            (fm, _) = scaffoldFrontmatter "research/extractions/injury-mechanics.md" content
-        assertEqual "DocType" "extraction" fm.docType
-        assertEqual "Track" (Just Verisimilitude) fm.track
-    , testCase "Scaffolds overview doc for _overview.md under research/synthesis" $ do
-        let content = "# Combat Overview\n\nDomain overview."
-            (fm, _) = scaffoldFrontmatter "research/synthesis/combat/_overview.md" content
-        assertEqual "DocType" "overview" fm.docType
-        assertEqual "Track" (Just Verisimilitude) fm.track
-    , testCase "Scaffolds synthesis doc under research/consequences" $ do
-        let content = "# Combat Consequences\n\nConsequence table."
-            (fm, _) = scaffoldFrontmatter "research/consequences/consequences-combat.md" content
-        assertEqual "DocType" "synthesis" fm.docType
-        assertEqual "Track" (Just Verisimilitude) fm.track
     ]
 
 test_indexOps :: TestTree
@@ -1248,36 +1172,19 @@ test_citations =
             TIO.writeFile (rulesDir </> "keyword-glossary.md") "# Keyword Glossary\n"
             TIO.writeFile
               (synDir </> "topic.md")
-              ( T.unlines
-                  [ "---"
-                  , "title: \"Topic\""
-                  , "doc_type: \"synthesis\""
-                  , "track: \"verisimilitude\""
-                  , "origin: \"AI synthesized\""
-                  , "epistemic_status:"
-                  , "  confidence: \"high\""
-                  , "  audited_by: \"test\""
-                  , "  vetted_by_human: false"
-                  , "  vetting_notes: \"test\""
-                  , "---"
-                  , ""
-                  , "# Topic"
-                  ]
-              )
+              "# Topic\n"
             TIO.writeFile (synDir </> "topic.citations.yaml") "{}\n"
             _ <-
               DA.runAudit
                 DA.AuditOptions
-                  { strict = False
-                  , fix = True
+                  { fix = True
                   , repoRoot = root
                   , designRoot = designRoot
                   }
             resClean <-
               DA.runAudit
                 DA.AuditOptions
-                  { strict = False
-                  , fix = False
+                  { fix = False
                   , repoRoot = root
                   , designRoot = designRoot
                   }
@@ -1288,8 +1195,7 @@ test_citations =
             resOrphan <-
               DA.runAudit
                 DA.AuditOptions
-                  { strict = False
-                  , fix = False
+                  { fix = False
                   , repoRoot = root
                   , designRoot = designRoot
                   }

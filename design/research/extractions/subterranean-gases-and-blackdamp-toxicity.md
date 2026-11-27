@@ -1,17 +1,3 @@
----
-title: "Subterranean Gases and Blackdamp Toxicity"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 4 Hydrogen (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "Grounded in Haldane (1895/1896) mine toxicology experiments for blackdamp, firedamp, CO, lamp extinction (17.1–17.6% O2), and acute hypoxic syncope (40–50 s at <1–2% O2), paired with MSHA (2008) Module 2 mine rescue gas limits (O2, CO2, CH4, CO, H2S) and OSHA (2026) H2S ppm dose-response, olfactory paralysis (>=100 ppm), NIOSH REL/IDLH, and knockdown timelines."
-related_files:
-  - "design/research/consequences/consequences-exploration.md"
----
-
 # Subterranean Gases and Blackdamp Toxicity
 
 This synthesis provides physical, chemical, and physiological benchmarks for atmospheric hazards in unventilated subterranean structures, mines, and confined underground spaces.

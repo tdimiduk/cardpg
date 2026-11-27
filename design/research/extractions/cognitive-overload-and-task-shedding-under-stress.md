@@ -1,19 +1,3 @@
----
-title: "Cognitive Overload, Task Shedding, and Error Breakdown Under Stress"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "Gemini 3.8 Flash (Antigravity)"
-epistemic_status:
-  confidence: "high"
-  audited_by: "Gemini 3.8 Flash (empirical_synthesizer)"
-  vetted_by_human: false
-  vetting_notes: "Vault-bound empirical synthesis integrating 9 vaulted sources on Easterbrook attentional narrowing, Sperandio ATC strategy shifts, Raby & Wickens hierarchical task shedding, Breton C-OODA/RPD decision loops, HFACS unsafe acts error taxonomy, 75-year vigilance decrement kinetics, continuous combat sleep deprivation throughput loss, chronic sleep restriction dose-response, load carriage cognitive dual-task conflict, and cold exposure executive dysfunction."
-related_files:
-  - "design/research/extractions/action-duration-and-perceptual-present.md"
-  - "design/research/consequences/consequences-combat.md"
-  - "design/research/consequences/consequences-exploration.md"
----
-
 # Cognitive Overload, Task Shedding, and Error Breakdown Under Stress
 
 This synthesis establishes the empirical boundaries governing human cognitive capacity, intentional load-shedding concessions, and involuntary error breakdown under acute time pressure, continuous mental workload, sleep debt, physical carriage strain, and environmental cold stress.

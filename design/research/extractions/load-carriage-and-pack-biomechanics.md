@@ -1,27 +1,3 @@
----
-title: "Load Carriage, Rigging Biomechanics, and Transport Energetics"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "Gemini 4 Argon (Antigravity)"
-epistemic_status:
-  confidence: "medium"
-  audited_by: "Gemini 4 Hydrogen (Antigravity)"
-  vetted_by_human: false
-  vetting_notes: "NEEDS SOURCE CHECK (no .citations.yaml sidecar): Older synthesis lacking structured machine-verified quotes; candidate for retirement/replacement depending on alignment with vaulted sources. Synthesizes vaulted empirical military, biomechanical, historical, and veterinary studies on load carriage energetics (LCDA model), hip-belt pelvic force transfer, hand/shoulder awkwardness lever arms, Roman sarcina/furca mechanics, and equid/donkey carrying thresholds."
-related_files:
-  - "design/research/extractions/hardship-and-exertion.md"
-  - "design/research/extractions/load-strain-and-terrain-bailout-mechanics.md"
-  - "design/research/consequences/consequences-logistics.md"
-  - "design/research/open-threads/armor-penetration-and-ergonomics.md"
-vault_sources:
-  - "design/research/sources/verisimilitude/looney-2022-modeling-metabolic-costs-backpacking"
-  - "design/research/sources/verisimilitude/oberhofer-2018-backpack-weight-hip-belt-biomechanics"
-  - "design/research/sources/verisimilitude/liu-2023-bag-carrying-styles-lumbar-biomechanics"
-  - "design/research/sources/verisimilitude/bukhari-2021-mounted-load-carrying-equids-review"
-  - "design/research/sources/verisimilitude/us-army-2008-body-armor-effects-ada504354"
-  - "design/research/sources/verisimilitude/roth-1999-logistics-roman-army"
----
-
 # Load Carriage, Rigging Biomechanics, and Transport Energetics
 
 This synthesis establishes the empirical and biomechanical baseline for human and quadrupedal load carriage, suspension rigging (pack frames, hip belts, yokes, and hand-carried loads), and metabolic expenditure across load-to-body-mass ratios.

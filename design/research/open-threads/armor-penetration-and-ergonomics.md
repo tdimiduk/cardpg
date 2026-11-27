@@ -1,17 +1,3 @@
----
-title: "Open Research Thread: Armor Penetration, Metallurgy & Ergonomics"
-doc_type: "meta"
-track: "verisimilitude"
-origin: "Collaborative"
-epistemic_status:
-  confidence: "medium-low"
-  vetted_by_human: false
-  vetting_notes: "Open research thread and physical library reading checklist created prior to retiring legacy armor.md and armor_effectiveness/report.md."
-related_files:
-  - "design/research/verisimilitude-sources.yaml"
-  - "design/research/extractions/load-carriage-and-pack-biomechanics.md"
----
-
 # Open Research Thread: Armor Penetration, Metallurgy & Ergonomics
 
 This note tracks the open empirical gaps left by retiring the legacy unvaulted `armor.md` synthesis and `armor_effectiveness` / `metabolic-cost-of-armor` reports, so a future synthesis can be built cleanly from vaulted primary sources without keeping speculative/forum-backed files in `synthesis/`.

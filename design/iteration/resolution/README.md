@@ -1,13 +1,3 @@
----
-title: "Core Resolution Mechanics Workshop"
-doc_type: meta
-track: ludology
-origin: AI drafted
-epistemic_status:
-  confidence: high
-  vetted_by_human: false
----
-
 # Core Resolution Mechanics Workshop
 
 This directory is the dedicated workshop for designing, evaluating, and stress-testing candidate **Core Resolution Mechanics** in _caRdPG_.

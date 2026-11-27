@@ -1,18 +1,3 @@
----
-title: "Helmet Sensory Restriction, Acoustic Attenuation, and Encapsulated Armor Thermal Ergonomics"
-doc_type: "extraction"
-track: "verisimilitude"
-origin: "AI synthesized"
-epistemic_status:
-  confidence: "high"
-  vetted_by_human: false
-  vetting_notes: "Initial extraction across four Batch 2B.6 sub-domains from nine vaulted Tier 1/2 open-access sources (Ballmann et al. 2021, Critelli et al. 2021, Roberge et al. 2010, Coast et al. 2005, Seebacher et al. 2022, Laroche et al. 2022, NIOSH HHE 2007-0075-3251 / Brueck et al. 2016, Stewart et al. 2014, Sandsund et al. 2024) plus vaulted baselines."
-related_files:
-  - "design/research/extractions/armored-ergonomics-and-joint-rom.md"
-  - "design/research/extractions/exertional-heat-illness-progression.md"
-  - "design/research/extractions/acute-panic-and-command-cohesion-breakdown.md"
----
-
 # Helmet Sensory Restriction, Acoustic Attenuation, and Encapsulated Armor Thermal Ergonomics
 
 ## Executive Summary
