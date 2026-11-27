@@ -216,24 +216,36 @@ niosh-2016-forge-wbgt:
 
 deferred-fov-gap:
   source: design/research/sources/DEFERRED_ACQUISITIONS.md
-  locator: "Johnson (1981) & Zelnick et al. (1994) & Dowler et al. (2009) ([DEFERRED_ACQUISITIONS.md#L175-L1374](../sources/DEFERRED_ACQUISITIONS.md#L175-L1374))"
+  locator: "Johnson (1981) & Zelnick et al. (1994) & Dowler et al. (2009) ([DEFERRED_ACQUISITIONS.md#L65-L1191](../sources/DEFERRED_ACQUISITIONS.md#L65-L1191))"
   quote: "Johnson (1981) – *Visual Field and Speech Intelligibility in EOD Protective Ensemble* ... Direct horizontal/vertical visual field (`°`) restriction and speech intelligibility degradation inside enclosed protective headgear ... Zelnick, McKay & Lockey (1994) – *Visual field loss while wearing full-face respiratory protection* ... Gold-standard horizontal and vertical perimetry (`°`) visual field loss for enclosed full-face headgear ... Ing, Ing & Ing (2002); Dowler et al. (2009); El-Nimri et al. (2020)"
   status: unverified
 
 deferred-respiratory-gap:
   source: design/research/sources/DEFERRED_ACQUISITIONS.md
-  locator: "Caretti et al. (2004) & Gonzalez et al. (1999) & Legg (1988) ([DEFERRED_ACQUISITIONS.md#L210-L1413](../sources/DEFERRED_ACQUISITIONS.md#L210-L1413))"
+  locator: "Caretti et al. (2004) & Gonzalez et al. (1999) & Legg (1988) ([DEFERRED_ACQUISITIONS.md#L100-L1230](../sources/DEFERRED_ACQUISITIONS.md#L100-L1230))"
   quote: "Caretti, Gardner & Coyne (2004) – *Workplace Breathing Rates: Defining Anticipated Values and Ranges for Respirator Certification Testing* ... Gonzalez et al. (1999) & Legg (1988) – *Chest-Wall Restriction & Body Armor Pulmonary Mechanics* ... Energetics of restrictive breathing (`+20%` respiratory O2 cost at `90 L/min`) and body armor FVC/FEV1.0 decrements (`2–3%`)"
+  status: unverified
+
+mccombe-2003-vault-pending:
+  source: design/research/sources/verisimilitude/mccombe-2003-helmet-wind-noise-resonance/metadata.yaml
+  locator: "Archived vault metadata ([metadata.yaml#L2-L9](../sources/verisimilitude/mccombe-2003-helmet-wind-noise-resonance/metadata.yaml#L2-L9))"
+  quote: "id: mccombe-2003-helmet-wind-noise-resonance ... title: 'Hearing loss in motorcyclists: occupational and medicolegal aspects' ... Andrew W. McCombe ... year: 2003 ... pmc_id: PMC539364"
+  status: unverified
+
+opt-eynde-2020-vault-pending:
+  source: design/research/sources/verisimilitude/opt-eynde-2020-steel-helmets-blast/metadata.yaml
+  locator: "Archived vault metadata ([metadata.yaml#L2-L11](../sources/verisimilitude/opt-eynde-2020-steel-helmets-blast/metadata.yaml#L2-L11))"
+  quote: "id: opt-eynde-2020-steel-helmets-blast ... title: Primary blast overpressure and historical steel helmets ... Joost Op 't Eynde ... year: 2020 ... pmc_id: PMC7018002"
   status: unverified
 
 deferred-acoustic-gap:
   source: design/research/sources/DEFERRED_ACQUISITIONS.md
-  locator: "Op 't Eynde et al. (2020), McCombe (2003) & Scharine et al. (2014) ([DEFERRED_ACQUISITIONS.md#L245-L1449](../sources/DEFERRED_ACQUISITIONS.md#L245-L1449))"
-  quote: "Op 't Eynde et al. (2020) – *Primary Blast Overpressure Attenuation in Historical Steel vs. Modern Combat Helmets* ... McCombe (2003) – *Hearing Loss in Motorcyclists: Occupational and Medicolegal Aspects* ... Enclosed full-face helmet low-frequency attenuation limits, `250 Hz` shell resonance, and at-ear sound pressure levels (`90–110 dBA`) ... Scharine et al. (2014); Seebacher et al. (2015); Ruedl et al. (2014); Tudor et al. (2010) – *Military & Ear-Covering Helmet Sound Localization*"
+  locator: "Scharine et al. (2014); Seebacher et al. (2015); Ruedl et al. (2014); Tudor et al. (2010) ([DEFERRED_ACQUISITIONS.md#L1266-L1267](../sources/DEFERRED_ACQUISITIONS.md#L1266-L1267))"
+  quote: "Scharine et al. (2014); Seebacher et al. (2015); Ruedl et al. (2014); Tudor et al. (2010) – *Military & Ear-Covering Helmet Sound Localization* ... Sound localization error and `3–6 kHz` attenuation across ACH vs. ear-covering PASGT military helmets and ski helmets"
   status: unverified
 
 deferred-thermal-gap:
   source: design/research/sources/DEFERRED_ACQUISITIONS.md
-  locator: "McLellan et al. (2013); Larsen et al. (2011); Montain et al. (1994); White et al. (1991) ([DEFERRED_ACQUISITIONS.md#L1486-L1487](../sources/DEFERRED_ACQUISITIONS.md#L1486-L1487))"
+  locator: "McLellan et al. (2013); Larsen et al. (2011); Montain et al. (1994); White et al. (1991) ([DEFERRED_ACQUISITIONS.md#L1303-L1304](../sources/DEFERRED_ACQUISITIONS.md#L1303-L1304))"
   quote: "McLellan, Daanen & Cheung (2013); Larsen et al. (2011); Montain et al. (1994); White et al. (1991) – *Encapsulated & Armored Heat Strain* ... Comprehensive encapsulated heat-strain physiology, body armor thermal burden, and uncompensable heat-stress tolerance limits"
   status: unverified
