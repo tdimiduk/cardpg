@@ -12,7 +12,7 @@ This rule file applies to all agent activities within the `design/` directory an
 
 Always uphold and cross-reference the project's foundational design documents:
 
-1. **Index as Source of Truth:** Check `design/index.yaml` to navigate the design directory structure. Active documents are authoritative and updated in place; Git history and the `archive/` directory preserve historical context.
+1. **Living Documents:** Active documents under `design/` are authoritative and updated in place; Git history and `design/archive/` preserve historical context.
 2. **Core Philosophy:** Adhere strictly to `design/philosophy/design-precepts.md`, `design/philosophy/guiding-principles.md`, `design/philosophy/campaign-dimensions.md`, and `design/philosophy/narrative-baseline.md`:
    - _Dynamic Range Across All Axes_ (In scenario, adventure, and campaign design, maintain full-spectrum dynamic range across tone, wonder, morality, and stakes. Avoid both the **Grimdark Collapse**—reducing realism to a monotone slog of mud, rot, and infection—and the **Ubiquitous Grandeur Trap**—erasing consequence with effortless magic. Groundedness is the anchor of cause-and-effect, not an aesthetic filter).
    - _Default to Success at a Cost_ (Action outcomes focus on trade-offs rather than flat failure).
@@ -34,9 +34,8 @@ Always uphold and cross-reference the project's foundational design documents:
    - Whenever an agent fetches or reads a remote document, web essay, academic paper, or dataset to inform research or design, the agent **must immediately archive a clean copy** into `design/research/sources/`.
    - **Local-First Verification:** Before fetching external sources, check `local_archive` entries in `design/research/verisimilitude-sources.yaml` and `design/research/ludology-sources.yaml` to reuse existing vault bundles.
    - **Canonical Tooling & Architecture:** See `design/research/sources/README.md` for bundle specifications, catalog registration options, and canonical `./scripts/archive-source ingest` CLI syntax. Never write manual notes or unverified text into `design/research/sources/`.
-7. **Design Index Invariant:**
-   - **Index Registration:** All files under `design/` must be registered in `design/index.yaml` or its appropriate sub-index.
-   - **Automated Sync:** Before concluding changes that add, move, or rename files in `design/`, run `cabal run tools-hs:exe:audit-index -- --fix` (or `audit-index --fix`) to synchronize index registries and README tables of contents. (This invariant is also strictly enforced at commit-time via git pre-commit hooks).
+7. **Design Consistency Checks:**
+   - Before concluding changes that modify `design/rules/keyword-glossary.md` or add/remove `.citations.yaml` sidecars, run `./scripts/audit-index` (or `./scripts/audit-index --fix` to regenerate the keyword glossary). This check is also enforced at commit-time via git pre-commit hooks.
 
 ## 3. Specialized Workflows & Rules Verification
 

@@ -16,7 +16,6 @@ Before executing, load the core standards and design precepts:
 - `view_file <workspace_root>/.agent/standards/standards.md`
 - `view_file <workspace_root>/.agent/standards/systems_design_standards.md`
 - `design/philosophy/design-precepts.md`
-- Check `design/index.yaml` for matching domain context.
 - **Authoritative Code/Data SSOTs:** When authoring, referencing, or auditing cards, statuses (`Fatigue`, `Injury`), consequences, or Mini-DSL rules, consult [`Core.Card`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Card.hs), [`Core.Rules`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Rules.hs), [`data/cards/`](file:///home/tdimiduk/cardpg/cardpg/data/cards/), and [`design/authoring/card-schemas-and-syntax.md`](file:///home/tdimiduk/cardpg/cardpg/design/authoring/card-schemas-and-syntax.md). Never invent parallel mock YAML schemas.
 
 ### Core Design Patterns
@@ -53,10 +52,6 @@ Before finalizing any mechanics or rules module under `design/rules/` or `design
 1. **Systems & Math:** Probability curves, deck attrition rates, card economy balance, 10x Rule of Core Complexity, and SSOT schema conformance (`Core.Card`, `Core.Rules`, `data/cards/`, `design/authoring/card-schemas-and-syntax.md`).
 2. **Ergonomics & Exploits:** Degenerate combos/loops (infinite draw/discard, stall tactics, action economy breaks), tracking/memory overhead, analysis-paralysis choke points, and VTT-first playability with plausible paths to physical streamlining.
 3. **Physical Plausibility:** Cause-and-effect grounding against `design/research/extractions/` and `design/research/synthesis/` using the Verisimilitude Audit Rubric in `.agent/standards/empirical_research_standards.md` (flag Gross Violations; respect Casual Realism).
-
-### Index Synchronization Rule (All Modes)
-
-- **Index Sync:** If execution creates, renames, archives, or deletes files under `design/`, run `cabal run tools-hs:exe:audit-index -- --fix` (or `./scripts/audit-index --fix`) to synchronize `index.yaml` registries.
 
 ---
 
@@ -109,4 +104,3 @@ After adding or updating consequences:
    - Validate that all consequence rows conform to the 10-column schema.
    - Verify that all tags match the canonical tag taxonomy defined in `design/research/consequences/consequence-database.md`.
    - Recalculate and auto-inject the updated decade-density summary table back into the database hub file.
-2. **Index Sync:** Run `cabal run tools-hs:exe:audit-index -- --fix` (or `./scripts/audit-index --fix`) if any new files were created.

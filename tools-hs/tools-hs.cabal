@@ -28,10 +28,7 @@ library
     Design.Bundle
     Design.Citations
     Design.Glossary
-    Design.Index
     Design.Prettier
-    Design.TOC
-    Design.Types
     KeywordMod
     ManageCards
     ManageCards.Audit

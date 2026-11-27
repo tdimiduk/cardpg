@@ -58,7 +58,7 @@ When drafting or updating the file, obey these five hard constraints:
 ## Step 3: Write or Retire (`distill-<topic>.md` or `plan-<topic>.md`)
 
 > [!NOTE]
-> `scratch/` is outside `design/` and git-ignored by the main project, while `scratch/distill/` contains its own standalone git repository. Files here never trigger `audit-index` errors, require no YAML cataloging, and do not pollute main project history.
+> `scratch/` is outside `design/` and git-ignored by the main project, while `scratch/distill/` contains its own standalone git repository. Files here do not pollute main project history.
 
 If zero open questions, zero candidate guidelines, and zero remaining action items or execution threads remain, invoke **`ask_question`** (blocking) asking whether to retire the file now (`git -C scratch/distill rm <filename>.md && git -C scratch/distill commit --only <filename>.md -m "distill: retire <topic>"`) or keep it on disk. Never leave retirement as a passive plain-text question.
 

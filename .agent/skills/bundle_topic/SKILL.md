@@ -1,6 +1,6 @@
 ---
 name: bundle_topic
-description: Select relevant design/rules/data files via index.yaml, generate a self-contained bundle for web/external discussion, and apply the return proposal back to the repository.
+description: Select relevant design/rules/data files, generate a self-contained bundle for web/external discussion, and apply the return proposal back to the repository.
 ---
 
 # Topic Context Bundler & Web Discussion Handoff (`/bundle_topic`)
@@ -11,14 +11,9 @@ This skill manages the round-trip between Antigravity (local codebase curation a
 
 ## Phase 1: Exporting Context for Web Discussion
 
-### Step 1: Index-Driven File Selection
+### Step 1: Topic-Driven File Selection
 
-Read the lightweight index files to locate all documents related to the user's topic:
-
-- `design/index.yaml`
-- `design/iteration/index.yaml` (and any relevant subdirectory `index.yaml`)
-- `design/research/index.yaml`
-- `data/cards/_manifest.yaml`
+Scan the relevant directories (`design/rules/`, `design/philosophy/`, `design/iteration/`, `design/research/synthesis/`, `design/research/extractions/`, and `data/cards/_manifest.yaml`) to locate all documents related to the user's topic.
 
 Select a focused set of 5–15 files across four buckets:
 
@@ -65,10 +60,8 @@ When the user returns from the web session and pastes the proposal into `design/
 2. **Apply Surgical Edits**:
    - Use edit tools to update canonical files under `design/rules/`, `data/cards/`, or `design/iteration/`.
    - Maintain documentation integrity and preserve unrelated existing text.
-3. **Index Updates**:
-   - If a new document or iteration folder was created, add its entry and tags to the nearest `index.yaml`.
-4. **Verification & Formatting**:
+3. **Verification & Formatting**:
    - Run `./scripts/format`
    - Run `./scripts/audit-index`
    - Run `cabal test tools-hs-test` (and `cabal test core-test` if engine code was touched).
-5. **Summarize**: Present the diffs and verification results cleanly to the user.
+4. **Summarize**: Present the diffs and verification results cleanly to the user.

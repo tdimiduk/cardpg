@@ -25,7 +25,7 @@ This directory contains various utility scripts and tools for development, datab
   ```bash
   cabal run tools-hs:exe:audit-consequences
   ```
-- **`audit-index`**: Audits and verifies design index consistency, citation sidecar pairing, aggregated tags, keyword glossary sync, and README tables of contents.
+- **`audit-index`**: Audits and verifies citation sidecar pairing (`.citations.yaml` ↔ `.md`) and keyword glossary codegen sync.
   ```bash
   cabal run tools-hs:exe:audit-index [--fix]
   ```

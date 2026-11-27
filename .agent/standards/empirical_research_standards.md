@@ -140,7 +140,7 @@ When acquiring new literature, prioritize automated access through open reposito
 Before designing a new rule, subsystem, or module, agents assess whether the system has adequate factual bedrock:
 
 1. **Inventory Operational Assumptions:** What physical interactions, materials, environmental stresses, or physiological limits does this mechanic touch?
-2. **Cross-Reference Existing Vault:** Scan `design/research/index.yaml` and `verisimilitude-sources.yaml`. Does an existing extraction, synthesis, or vaulted source supply empirical numbers?
+2. **Cross-Reference Existing Vault:** Scan `design/research/extractions/`, `design/research/synthesis/`, and `verisimilitude-sources.yaml`. Does an existing extraction, synthesis, or vaulted source supply empirical numbers?
 3. **Isolate Factual Gaps:** Formulate precise, quantitative research questions:
    - What are the physical thresholds? (e.g., at what temperature does hypothermia impair dexterity?)
    - What are the timescales? (e.g., how long does it take for a draft horse to recover from muscle strain?)
@@ -223,7 +223,7 @@ All quotes are mechanically verified against primary vault text (or cited repo f
 ./scripts/audit-citations design/research/extractions/<topic>.md -u
 ```
 
-`audit-citations` recursively scans `design/research/extractions/`, `design/research/synthesis/`, and `design/research/consequences/` (plus `design/research/theory/readings/` under `--all`), normalizes typographic differences (curly quotes, dashes, whitespace, line wraps), verifies that every segment in a quote appears in proper sequence within the source text, writes `#Lstart-Lend` anchors into `<topic>.citations.yaml` (or inline blocks) under `-u`, and enforces strict 1:1 referential integrity (every `[^id]` in `.md` must resolve to `.citations.yaml` or an inline definition, and every key in `.citations.yaml` must be referenced in `.md`). Paired `*.citations.yaml` files are automatically exempted from `design/research/index.yaml` registration by `./scripts/audit-index`, which also fails if an orphan `.citations.yaml` lacks a `.md` partner.
+`audit-citations` recursively scans `design/research/extractions/`, `design/research/synthesis/`, and `design/research/consequences/` (plus `design/research/theory/readings/` under `--all`), normalizes typographic differences (curly quotes, dashes, whitespace, line wraps), verifies that every segment in a quote appears in proper sequence within the source text, writes `#Lstart-Lend` anchors into `<topic>.citations.yaml` (or inline blocks) under `-u`, and enforces strict 1:1 referential integrity (every `[^id]` in `.md` must resolve to `.citations.yaml` or an inline definition, and every key in `.citations.yaml` must be referenced in `.md`). `./scripts/audit-index` also checks that no orphan `.citations.yaml` sidecar lacks a `.md` partner.
 
 ### E. The Vault-Bound Extraction Protocol (Zero-Unanchored-Prose)
 

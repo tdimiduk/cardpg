@@ -19,8 +19,7 @@ module Design.Bundle
   , createBundle
   ) where
 
-import Control.Applicative ((<|>))
-import Data.List (isPrefixOf, isSuffixOf, sort, stripPrefix)
+import Data.List (isPrefixOf, isSuffixOf, sort)
 import Data.Map.Strict qualified as Map
 import Data.Maybe (fromMaybe)
 import Data.Set qualified as Set
@@ -28,8 +27,7 @@ import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Text.IO qualified as TIO
 import Data.Time (defaultTimeLocale, formatTime, getCurrentTime)
-import Design.Index (IndexData (..), loadAllIndexData)
-import Design.Types (IndexItem (..))
+import Design.Audit (getRepoFiles)
 import System.Directory (createDirectoryIfMissing, doesFileExist)
 import System.FilePath (normalise, takeDirectory, takeExtension, (</>))
 
@@ -177,46 +175,24 @@ data BundleSummary = BundleSummary
   }
   deriving stock (Show, Eq)
 
--- | Look up index description for a file, falling back to leading heading/comment
-lookupFileMetadata :: FilePath -> Text -> IndexData -> Text
-lookupFileMetadata relP fileContent idxData =
-  let norm = cleanPath relP
-      strippedDesign = fromMaybe norm (stripPrefix "design/" norm)
-      -- 1. Try index lookup under both full and design-stripped paths
-      mIndexItem =
-        Map.lookup norm idxData.entriesByPath
-          <|> Map.lookup strippedDesign idxData.entriesByPath
-   in case mIndexItem of
-        Just item
-          | Just p <- item.purpose
-          , not (T.null (T.strip p)) ->
-              T.strip p
-          | Just n <- item.name
-          , not (T.null (T.strip n)) ->
-              T.strip n
-        _ ->
-          -- 2. Fall back to first non-empty heading/comment or default
-          fromMaybe
-            "(No description provided)"
-            (extractLeadingComment fileContent)
-  where
-    extractLeadingComment :: Text -> Maybe Text
-    extractLeadingComment txt =
-      let ls = filter (not . T.null . T.strip) (T.lines txt)
-       in case ls of
-            (firstLine : _)
-              | "# " `T.isPrefixOf` T.stripStart firstLine ->
-                  Just (T.strip (T.drop 2 (T.stripStart firstLine)))
-              | "-- |" `T.isPrefixOf` T.stripStart firstLine ->
-                  Just (T.strip (T.drop 4 (T.stripStart firstLine)))
-            _ -> Nothing
+-- | Extract leading heading or Haddock comment from file content
+extractLeadingTitle :: Text -> Maybe Text
+extractLeadingTitle txt =
+  let ls = filter (not . T.null . T.strip) (T.lines txt)
+   in case ls of
+        (firstLine : _)
+          | "# " `T.isPrefixOf` T.stripStart firstLine ->
+              Just (T.strip (T.drop 2 (T.stripStart firstLine)))
+          | "-- |" `T.isPrefixOf` T.stripStart firstLine ->
+              Just (T.strip (T.drop 4 (T.stripStart firstLine)))
+        _ -> Nothing
 
--- | Build a FileBundleEntry from disk content and repository index
-buildFileBundleEntry :: FilePath -> Text -> IndexData -> FileBundleEntry
-buildFileBundleEntry rawP fileContent idxData =
+-- | Build a FileBundleEntry from disk content
+buildFileBundleEntry :: FilePath -> Text -> FileBundleEntry
+buildFileBundleEntry rawP fileContent =
   let p = cleanPath rawP
       tier = classifyAuthority p
-      desc = lookupFileMetadata p fileContent idxData
+      desc = fromMaybe "(No description provided)" (extractLeadingTitle fileContent)
       lCount = length (T.lines fileContent)
       cCount = T.length fileContent
       tokens = cCount `div` 4
@@ -234,19 +210,10 @@ buildFileBundleEntry rawP fileContent idxData =
         , langTag = lang
         }
 
--- | Extract canonical landscape documents that are NOT in the bundled files
-extractLandscapeEntries :: [FilePath] -> IndexData -> [LandscapeEntry]
-extractLandscapeEntries inputFiles idxData =
+-- | Scan design/ for canonical landscape documents that are NOT in the bundled files
+extractLandscapeEntries :: FilePath -> [FilePath] -> IO [LandscapeEntry]
+extractLandscapeEntries designDir inputFiles = do
   let bundled = Set.fromList (map cleanPath inputFiles)
-      toRepo p =
-        let norm = cleanPath p
-         in if
-              | "../" `isPrefixOf` norm -> drop 3 norm
-              | "design/" `isPrefixOf` norm -> norm
-              | "data/" `isPrefixOf` norm -> norm
-              | "core/" `isPrefixOf` norm -> norm
-              | ".agent/" `isPrefixOf` norm -> norm
-              | otherwise -> "design/" </> norm
       isEligibleTier t =
         t
           `elem` [ CanonicalRule
@@ -257,27 +224,33 @@ extractLandscapeEntries inputFiles idxData =
                  , CanonicalCardYaml
                  ]
       isIgnoredPath p =
-        "index.yaml" `isSuffixOf` p
-          || "README.md" `isSuffixOf` p
-          || "http://" `isPrefixOf` p
-          || "https://" `isPrefixOf` p
-      rawEntries =
-        [ LandscapeEntry
-            { relPath = repoP
-            , authorityTier = tier
-            , description = T.strip desc
-            }
-        | (idxP, item) <- Map.toList idxData.entriesByPath
-        , let repoP = toRepo idxP
+        "README.md" `isSuffixOf` p
+          || not (".md" `isSuffixOf` p)
+  (repoFiles, _) <- getRepoFiles designDir
+  let candidates =
+        [ (relDesign, repoP, tier)
+        | relDesign <- Set.toList repoFiles
+        , let repoP = cleanPath ("design" </> relDesign)
         , not (isIgnoredPath repoP)
-        , not (cleanPath repoP `Set.member` bundled)
+        , not (repoP `Set.member` bundled)
         , let tier = classifyAuthority repoP
         , isEligibleTier tier
-        , let desc = fromMaybe "" (item.purpose <|> item.name)
-        , not (T.null (T.strip desc))
         ]
-      nubByPath = Map.elems (Map.fromList [(e.relPath, e) | e <- rawEntries])
-   in sort nubByPath
+  entries <-
+    mapM
+      ( \(relDesign, repoP, tier) -> do
+          txt <- TIO.readFile (designDir </> relDesign)
+          let desc = fromMaybe (T.pack repoP) (extractLeadingTitle txt)
+          pure
+            LandscapeEntry
+              { relPath = repoP
+              , authorityTier = tier
+              , description = desc
+              }
+      )
+      candidates
+  let nubByPath = Map.elems (Map.fromList [(e.relPath, e) | e <- entries])
+  pure (sort nubByPath)
 
 -- | Render the full markdown bundle text from configuration, entries, and landscape
 renderBundle :: BundleConfig -> Text -> [FileBundleEntry] -> [LandscapeEntry] -> Text
@@ -439,22 +412,18 @@ createBundle repoRoot cfg = do
   if not (null missingFiles)
     then pure (Left missingFiles)
     else do
-      -- 2. Load indexes from design/
+      -- 2. Read file contents and build entries
       let designDir = repoRoot </> "design"
-          rootIdx = designDir </> "index.yaml"
-      idxData <- loadAllIndexData designDir rootIdx
-
-      -- 3. Read file contents and build entries
       entries <-
         mapM
           ( \p -> do
               txt <- TIO.readFile (repoRoot </> p)
-              pure $ buildFileBundleEntry p txt idxData
+              pure $ buildFileBundleEntry p txt
           )
           cfg.inputFiles
 
-      -- 4. Extract unbundled canonical landscape entries
-      let landscape = extractLandscapeEntries cfg.inputFiles idxData
+      -- 3. Extract unbundled canonical landscape entries from design/
+      landscape <- extractLandscapeEntries designDir cfg.inputFiles
 
       -- 5. Determine timestamp
       timeStr <- case cfg.timestamp of

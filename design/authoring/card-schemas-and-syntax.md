@@ -414,7 +414,3 @@ To ensure authoring consistency and prevent parser drift:
 
 1. **Parser & Schema Tests:** Run `cabal test core` to run the 100+ automated test suite across all card files in [`data/cards/`](file:///home/tdimiduk/cardpg/cardpg/data/cards/) and modules in [`data/modules/`](file:///home/tdimiduk/cardpg/cardpg/data/modules/).
 2. **README Examples Test:** [`core/tests/ReadmeExamplesTest.hs`](file:///home/tdimiduk/cardpg/cardpg/core/tests/ReadmeExamplesTest.hs) extracts and parses code snippets to enforce valid DSL grammar.
-3. **Index Synchronization:** After creating or moving authoring documents, run:
-   ```bash
-   cabal run tools-hs:exe:audit-index -- --fix
-   ```

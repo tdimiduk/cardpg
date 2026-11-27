@@ -56,7 +56,7 @@ Before fetching any literature, inspect `design/research/reports/<slug>/report.m
 
    - Target Extraction: `design/research/extractions/<topic>.md` (plus `design/research/synthesis/<topic>.md` if cross-cutting design mapping is also needed)
    - Legacy Report: `design/research/reports/<slug>/`
-   - Living Catalogs: `design/research/verisimilitude-sources.yaml`, `design/research/index.yaml`
+   - Living Catalogs: `design/research/verisimilitude-sources.yaml`
 
    ## 2. Execution Threads
 
@@ -75,13 +75,12 @@ Before fetching any literature, inspect `design/research/reports/<slug>/report.m
 
    ### Thread N: Epistemic Delta, Link Repointing & Retirement
 
-   **Scope:** Final delta review, backlink updates, index update, `git rm` legacy report.
+   **Scope:** Final delta review, backlink updates, `git rm` legacy report.
 
    1. Compile Epistemic Delta table and active game mechanics impacts.
    2. Repoint all backlinks (`git grep -n "reports/<slug>"`).
-   3. Update `design/research/index.yaml` and `design/research/README.md`.
-   4. `./scripts/audit-index`
-   5. `git rm -r design/research/reports/<slug>` and commit.
+   3. `./scripts/audit-index`
+   4. `git rm -r design/research/reports/<slug>` and commit.
 
    ## 3. Verification Plan
 
@@ -209,11 +208,9 @@ Update each link:
 - In `design/research/extractions/*.md` and `design/research/synthesis/*.md`: Update `.citations.yaml` sidecars and inline links where applicable to point to the new/updated living extraction or synthesis.
 - In `design/iteration/*.md` or `design/rules/*.md`: Repoint links to the living extraction or synthesis.
 
-### 3. Update Catalogs & Verify Index
+### 3. Verify Consistency
 
-- In `design/research/index.yaml`: Remove the legacy report entry under `research_reports` or mark it superseded. Ensure the living extraction (and synthesis, if any) is fully registered.
-- In `design/research/README.md`: Remove the report from the active empirical reports table, or move to `Retired Reports (Superseded)`.
-- Verify catalog integrity:
+- Verify sidecar pairing and glossary sync:
   ```bash
   ./scripts/audit-index
   ```

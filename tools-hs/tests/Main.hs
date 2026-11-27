@@ -71,8 +71,6 @@ import Design.Glossary
   , parseGlossaryEntries
   , validateGlossaryReferences
   )
-import Design.Index
-import Design.TOC
 import KeywordMod hiding (main)
 import ManageCards
 import System.Directory
@@ -97,8 +95,6 @@ tests =
     , test_chunking
     , test_normalization
     , test_renaming
-    , test_indexOps
-    , test_tocNormalization
     , test_cardManagement
     , test_bundler
     , test_citations
@@ -239,60 +235,6 @@ test_renaming =
             (newContent, count) = renameContent "OldKw" "NewKw" content
         assertEqual "Changes" 1 count
         assertEqual "Result" "Use [[NewKw]] and [[NewKw]] and [[NewKw]]." newContent
-    ]
-
-test_indexOps :: TestTree
-test_indexOps =
-  testGroup
-    "Index Operations"
-    [ testCase "Extracts leading comment header" $ do
-        let yamlContent = "# Header line 1\n# Header line 2\n\nroot_key:\n  child: value\n"
-            (header, rest) = extractHeaderComments yamlContent
-        assertEqual "Header comments" "# Header line 1\n# Header line 2\n\n" header
-        assertEqual "Rest" "root_key:\n  child: value\n" rest
-    , testCase "Resolves index target based on path" $ do
-        assertEqual
-          "extractions target"
-          ("research/index.yaml", ["design_process_and_research", "empirical_extractions"])
-          (resolveIndexTarget "research/extractions/foo.md" "extraction")
-        assertEqual
-          "synthesis target"
-          ("research/index.yaml", ["design_process_and_research", "research_synthesis"])
-          (resolveIndexTarget "research/synthesis/foo.md" "synthesis")
-        assertEqual
-          "consequences target"
-          ("research/index.yaml", ["design_process_and_research", "consequence_databases"])
-          (resolveIndexTarget "research/consequences/consequences-combat.md" "synthesis")
-        assertEqual
-          "readings target"
-          ("research/index.yaml", ["design_process_and_research", "design_theory_and_readings"])
-          (resolveIndexTarget "research/theory/readings/bar.md" "literature-note")
-        assertEqual
-          "iteration target"
-          ("iteration/index.yaml", ["active_design_exploration", "ideation_and_sketches"])
-          (resolveIndexTarget "iteration/sketch.md" "iteration")
-        assertEqual
-          "module target"
-          ("index.yaml", ["game_system_and_rules", "modules"])
-          (resolveIndexTarget "rules/modules/mod.md" "module")
-    ]
-
-test_tocNormalization :: TestTree
-test_tocNormalization =
-  testGroup
-    "TOC Normalization"
-    [ testCase "Normalizes table separators and synced footers" $ do
-        let block1 =
-              "<!-- BEGIN AUTO-TOC -->\n| Col1 | Col2 |\n| :--- | :--- |\n| A | B |\n\n_Last synced from `design/index.yaml` via `tools/audit_index.py`._\n<!-- END AUTO-TOC -->"
-            block2 =
-              "<!-- BEGIN AUTO-TOC -->\n| Col1 | Col2 |\n| :--- | :--- |\n| A | B |\n\n*Last synced from `design/index.yaml` via `audit-index`.*\n<!-- END AUTO-TOC -->"
-        assertEqual "Normalized equality" (normalizeMarkdownBlock block1) (normalizeMarkdownBlock block2)
-    , testCase "Normalizes escaped markdown asterisks and underscores in cells" $ do
-        let block1 =
-              "<!-- BEGIN AUTO-TOC -->\n| Document | Summary |\n| :--- | :--- |\n| [Doc](doc.md) | \\*\\*Bold\\*\\* and \\_under\\_ |\n\n_Last synced from `design/index.yaml` via `audit-index`._\n<!-- END AUTO-TOC -->"
-            block2 =
-              "<!-- BEGIN AUTO-TOC -->\n| Document | Summary |\n| :--- | :--- |\n| [Doc](doc.md) | **Bold** and _under_ |\n\n_Last synced from `design/index.yaml` via `audit-index`._\n<!-- END AUTO-TOC -->"
-        assertEqual "Normalized equality" (normalizeMarkdownBlock block1) (normalizeMarkdownBlock block2)
     ]
 
 test_cardManagement :: TestTree
@@ -1123,7 +1065,7 @@ test_citations =
                 r2.locatorUpdatesNeeded @?= 0
                 r2.locatorUpdatesWritten @?= 0
               _ -> assertFailure "Expected 1 document result on second run"
-    , testCase "Design.Audit exempts paired .citations.yaml sidecars and catches orphan sidecars" $ do
+    , testCase "Design.Audit verifies paired .citations.yaml sidecars and catches orphan sidecars" $ do
         sysTmp <- getTemporaryDirectory
         let tmpRoot = sysTmp </> "cardpg-audit-sidecar-test"
         bracket
@@ -1133,46 +1075,12 @@ test_citations =
             let designRoot = root </> "design"
                 synDir = designRoot </> "research" </> "synthesis"
                 rulesDir = designRoot </> "rules"
-                iterDir = designRoot </> "iteration"
-                archDir = designRoot </> "archive"
                 genDir = root </> "core" </> "src" </> "Core" </> "Glossary"
             createDirectoryIfMissing True synDir
             createDirectoryIfMissing True rulesDir
-            createDirectoryIfMissing True iterDir
-            createDirectoryIfMissing True archDir
             createDirectoryIfMissing True genDir
-            TIO.writeFile
-              (designRoot </> "index.yaml")
-              ( T.unlines
-                  [ "design_process_and_research:"
-                  , "  research_synthesis:"
-                  , "    - path: research/synthesis/topic.md"
-                  , "      name: \"Topic\""
-                  , "      tags: [doc-type:research-synthesis]"
-                  , "game_system_and_rules:"
-                  , "  - path: rules/keyword-glossary.md"
-                  , "    name: \"Keyword Glossary\""
-                  , "    tags: [doc-type:rules]"
-                  , "documentation:"
-                  , "  - path: README.md"
-                  , "    name: \"Root README\""
-                  , "  - path: iteration/README.md"
-                  , "    name: \"Iteration README\""
-                  , "  - path: research/README.md"
-                  , "    name: \"Research README\""
-                  , "  - path: archive/README.md"
-                  , "    name: \"Archive README\""
-                  ]
-              )
-            let emptyToc = "<!-- BEGIN AUTO-TOC -->\n<!-- END AUTO-TOC -->\n"
-            TIO.writeFile (designRoot </> "README.md") emptyToc
-            TIO.writeFile (iterDir </> "README.md") emptyToc
-            TIO.writeFile (designRoot </> "research" </> "README.md") emptyToc
-            TIO.writeFile (archDir </> "README.md") emptyToc
             TIO.writeFile (rulesDir </> "keyword-glossary.md") "# Keyword Glossary\n"
-            TIO.writeFile
-              (synDir </> "topic.md")
-              "# Topic\n"
+            TIO.writeFile (synDir </> "topic.md") "# Topic\n"
             TIO.writeFile (synDir </> "topic.citations.yaml") "{}\n"
             _ <-
               DA.runAudit
@@ -1188,7 +1096,6 @@ test_citations =
                   , repoRoot = root
                   , designRoot = designRoot
                   }
-            resClean.unindexedInRepo @?= Set.empty
             resClean.orphanSidecars @?= Set.empty
             resClean.hasFatalError @?= False
             TIO.writeFile (synDir </> "orphan.citations.yaml") "{}\n"
@@ -1199,7 +1106,6 @@ test_citations =
                   , repoRoot = root
                   , designRoot = designRoot
                   }
-            resOrphan.unindexedInRepo @?= Set.empty
             resOrphan.orphanSidecars @?= Set.singleton "research/synthesis/orphan.citations.yaml"
             resOrphan.hasFatalError @?= True
     ]

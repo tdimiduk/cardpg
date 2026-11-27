@@ -6,10 +6,8 @@
 module AuditConsequences (main) where
 
 import Control.Monad (forM, forM_, unless, when)
-import Data.Aeson
-import Data.Aeson.Types (parseEither)
 import Data.Char (toUpper)
-import Data.List (intercalate, isPrefixOf, isSuffixOf)
+import Data.List (intercalate, isPrefixOf, isSuffixOf, sortOn)
 import Data.Map.Strict (Map)
 import Data.Map.Strict qualified as Map
 import Data.Maybe (fromMaybe, listToMaybe)
@@ -18,10 +16,8 @@ import Data.Set qualified as Set
 import Data.Text (Text)
 import Data.Text qualified as Text
 import Data.Text.IO qualified as Text
-import Data.Yaml (ParseException, decodeFileEither)
 import Design.Prettier (runPrettier)
-import Design.Types (IndexItem (..))
-import System.Directory (doesFileExist)
+import System.Directory (doesDirectoryExist, doesFileExist, listDirectory)
 import System.Exit (exitFailure)
 import System.FilePath (takeFileName, (</>))
 import Text.Read (readMaybe)
@@ -54,28 +50,26 @@ data LintError = LintError
 -- Main entry point
 main :: IO ()
 main = do
-  let indexYamlPath = "design/research/index.yaml"
-      hubPath = "design/research/consequences/consequence-database.md"
+  let consequencesDir = "design/research/consequences"
+      hubPath = consequencesDir </> "consequence-database.md"
 
-  -- 1. Discover consequence files
-  indexExists <- doesFileExist indexYamlPath
-  unless indexExists $ do
+  -- 1. Discover consequence files directly from design/research/consequences/
+  dirExists <- doesDirectoryExist consequencesDir
+  unless dirExists $ do
     putStrLn $
       "[ERROR] "
-        ++ indexYamlPath
+        ++ consequencesDir
         ++ " does not exist. Make sure you run the script from the repository root."
     exitFailure
 
-  yamlResult <- decodeFileEither indexYamlPath :: IO (Either ParseException Value)
-  paths <- case yamlResult of
-    Left err -> do
-      putStrLn $ "[ERROR] Failed to parse index.yaml: " ++ show err
-      exitFailure
-    Right val -> case extractConsequencePaths val of
-      Left err -> do
-        putStrLn $ "[ERROR] Failed to extract consequence paths from index.yaml: " ++ err
-        exitFailure
-      Right ps -> return ps
+  entries <- listDirectory consequencesDir
+  let paths =
+        sortOn
+          domainSortKey
+          [ consequencesDir </> f
+          | f <- entries
+          , "consequences-" `isPrefixOf` f && ".md" `isSuffixOf` f
+          ]
 
   -- 2. Extract canonical tags from the database hub
   hubExists <- doesFileExist hubPath
@@ -88,16 +82,9 @@ main = do
   putStrLn $ "Loaded " ++ show (Set.size canonicalTags) ++ " canonical tags from taxonomy."
 
   -- 3. Parse and lint each file
-  results <- forM paths $ \relPath -> do
-    let fullPath = "design" </> relPath
-    exists <- doesFileExist fullPath
-    if not exists
-      then
-        return
-          (Left [LintError fullPath 0 "FileMissing" "Consequence file listed in index.yaml not found on disk."])
-      else do
-        fileContent <- Text.readFile fullPath
-        return $ parseConsequenceFile fullPath fileContent canonicalTags
+  results <- forM paths $ \fullPath -> do
+    fileContent <- Text.readFile fullPath
+    return $ parseConsequenceFile fullPath fileContent canonicalTags
 
   let (errorsList, consequencesList) = partitionResults results
       allErrors = concat errorsList
@@ -130,20 +117,16 @@ main = do
           putStrLn $ "[OK] Live decade-density summary table successfully updated in " ++ hubPath
 
 -- Helpers
-extractConsequencePaths :: Value -> Either String [FilePath]
-extractConsequencePaths = parseEither parseIndex
-  where
-    parseIndex = withObject "root" $ \obj -> do
-      dp <- obj .: "design_process_and_research"
-      cd <- dp .:? "consequence_databases" .!= []
-      rs <- dp .:? "research_synthesis" .!= []
-      (items :: [IndexItem]) <- mapM parseJSON (cd ++ rs)
-      let paths = [p | item <- items, Just p <- [item.path], isConsequencesFile p]
-      return paths
-
-    isConsequencesFile path =
-      let filename = takeFileName path
-       in "consequences-" `isPrefixOf` filename && ".md" `isSuffixOf` filename
+domainSortKey :: FilePath -> (Int, FilePath)
+domainSortKey fp =
+  case takeFileName fp of
+    "consequences-combat.md" -> (0, fp)
+    "consequences-exploration.md" -> (1, fp)
+    "consequences-social.md" -> (2, fp)
+    "consequences-crafting.md" -> (3, fp)
+    "consequences-arcane.md" -> (4, fp)
+    "consequences-logistics.md" -> (5, fp)
+    _ -> (6, fp)
 
 extractCanonicalTags :: Text -> Set Text
 extractCanonicalTags content =
