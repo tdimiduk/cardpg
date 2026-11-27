@@ -824,6 +824,38 @@ modeling_armor_weapons_combat:
             type: "empirical literature verification"
             author: "worker_archivist_1"
             summary: "Public-domain Internet Archive scan and OCR text PDF of Payne-Gallwey (1903), foundational historical reference on medieval crossbow mechanics, bolt weights, and range trials."
+      - type: journal_article
+        title: "Impact energy of everyday items used for assault"
+        author: "Lea Siegenthaler, Fabian D. Sprenger, Beat P. Kneubuehl, Christian Jackowski"
+        year: 2018
+        doi_or_url: "https://doi.org/10.1007/s00414-017-1689-0"
+        local_archive: "sources/verisimilitude/siegenthaler-2018-everyday-assault-impact-energy"
+        epistemic_grade: "primary_academic"
+        publication: "International Journal of Legal Medicine"
+        description: >
+          Quantitative empirical reference for Impact energy of everyday items used
+          for assault.
+        vetting:
+          - date: "2026-11-25"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Empirical literature benchmark for Impact energy of everyday items used for assault."
+      - type: thesis
+        title: "The Technological Development of the Bow and the Crossbow in the Later Middle Ages"
+        author: "Stuart Ellis-Gorman"
+        year: 2016
+        doi_or_url: "https://www.tara.tcd.ie/handle/2262/77603"
+        local_archive: "sources/verisimilitude/gorman-2016-medieval-bow-and-crossbow"
+        epistemic_grade: "primary_academic"
+        publication: "Trinity College Dublin"
+        description: >
+          Quantitative empirical reference for The Technological Development of the
+          Bow and the Crossbow in the Later Middle Ages.
+        vetting:
+          - date: "2026-11-25"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Empirical literature benchmark for The Technological Development of the Bow and the Crossbow in the Later Middle Ages."
 
 ---
 modeling_physical_costs_of_effort:
@@ -1412,6 +1444,22 @@ modeling_physical_costs_of_effort:
             type: "empirical literature verification"
             author: "worker_archivist_1"
             summary: "Peer-reviewed open-access respiratory mechanics trial (J. Sports Sci. Med. 4(4):367-371, PMC3899652) quantifying rigid upper-torso armor spirometric restriction."
+      - type: journal_article
+        title: "Hearing loss in motorcyclists: occupational and medicolegal aspects"
+        author: "Andrew W. McCombe"
+        year: 2003
+        doi_or_url: "https://doi.org/10.1258/jrsm.96.1.7"
+        local_archive: "sources/verisimilitude/mccombe-2003-helmet-wind-noise-resonance"
+        epistemic_grade: "primary_academic"
+        publication: "Journal of the Royal Society of Medicine"
+        description: >
+          Quantitative empirical reference for Hearing loss in motorcyclists:
+          occupational and medicolegal aspects.
+        vetting:
+          - date: "2026-11-26"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Empirical literature benchmark for Hearing loss in motorcyclists: occupational and medicolegal aspects."
 
 ---
 modeling_injury_damage_harm:
@@ -1885,6 +1933,38 @@ modeling_injury_damage_harm:
             type: "empirical literature verification"
             author: "worker_archivist_1"
             summary: "Peer-reviewed open-access FE validation study (Front. Bioeng. Biotechnol. 11:1152508, PMC10073536) ingested via Frontiers OA full-text HTML documenting Bir et al. (2004) PMHS thoracic blunt-impact corridors."
+      - type: journal_article
+        title: "Primary blast overpressure and historical steel helmets"
+        author: "Joost Op 't Eynde, Allen W. Yu, Christopher P. Eckersley, Cameron R. Bass"
+        year: 2020
+        doi_or_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7018002/"
+        local_archive: "sources/verisimilitude/opt-eynde-2020-steel-helmets-blast"
+        epistemic_grade: "primary_academic"
+        publication: "PLoS ONE"
+        description: >
+          Quantitative empirical reference for Primary blast overpressure and
+          historical steel helmets.
+        vetting:
+          - date: "2026-11-25"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Empirical literature benchmark for Primary blast overpressure and historical steel helmets."
+      - type: report
+        title: "Review of Department of Defense Test Protocols for Combat Helmets"
+        author: "National Research Council"
+        year: 2014
+        doi_or_url: "https://www.ncbi.nlm.nih.gov/books/NBK224908/"
+        local_archive: "sources/verisimilitude/nrc-2014-combat-helmet-test-protocols"
+        epistemic_grade: "governmental_standard"
+        publication: "National Academies Press"
+        description: >
+          Quantitative empirical reference for Review of Department of Defense Test
+          Protocols for Combat Helmets.
+        vetting:
+          - date: "2026-11-26"
+            type: "empirical literature verification"
+            author: "tdimiduk (human)"
+            summary: "Empirical literature benchmark for Review of Department of Defense Test Protocols for Combat Helmets."
 
 ---
 weaponry_and_armaments:
