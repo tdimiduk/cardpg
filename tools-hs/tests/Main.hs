@@ -50,6 +50,7 @@ import Design.Citations
   , buildLocatorLink
   , buildNormalizedSource
   , decolumnizeLines
+  , extractLineRange
   , extractMarkdownCitationRefs
   , extractMarkdownCitationRefsWithLines
   , formatLocator
@@ -61,6 +62,7 @@ import Design.Citations
   , parseMarkdownFootnotes
   , parseSidecarCitations
   , relativePathTo
+  , setCitationStatus
   , sidecarPathFor
   , splitQuoteSegments
   , splitSourceLines
@@ -71,6 +73,14 @@ import Design.Glossary
   , parseGlossaryEntries
   , validateGlossaryReferences
   )
+import Design.Markdown
+  ( CitationRenderInfo (..)
+  , MarkdownRenderConfig (..)
+  , RenderedMarkdown (..)
+  , defaultRenderConfig
+  , renderMarkdown
+  )
+import Design.Viewer (rewriteRelativeDocLink)
 import KeywordMod hiding (main)
 import ManageCards
 import System.Directory
@@ -98,6 +108,7 @@ tests =
     , test_cardManagement
     , test_bundler
     , test_citations
+    , test_designViewer
     ]
 
 sampleMarkdown :: Text
@@ -1108,4 +1119,132 @@ test_citations =
                   }
             resOrphan.orphanSidecars @?= Set.singleton "research/synthesis/orphan.citations.yaml"
             resOrphan.hasFatalError @?= True
+    ]
+
+test_designViewer :: TestTree
+test_designViewer =
+  testGroup
+    "Design Viewer & Markdown Renderer"
+    [ testCase "extractLineRange parses single and multi-line #L anchors" $ do
+        extractLineRange "Intro, p. 244 ([extracted.md#L9](../sources/x/extracted.md#L9))"
+          @?= Just (9, 9)
+        extractLineRange "Section 4.1 ([extracted.txt#L112-L114](../sources/x/extracted.txt#L112-L114))"
+          @?= Just (112, 114)
+        extractLineRange "p. 42 without anchor" @?= Nothing
+    , testCase "setCitationStatus updates sidecar and inline status surgically" $ do
+        sysTmp <- getTemporaryDirectory
+        let tmpRoot = sysTmp </> "cardpg-vet-status-test"
+        bracket
+          (removePathForcibly tmpRoot >> createDirectoryIfMissing True tmpRoot >> pure tmpRoot)
+          removePathForcibly
+          $ \root -> do
+            let docPath = root </> "sample.md"
+                scPath = root </> "sample.citations.yaml"
+            TIO.writeFile
+              docPath
+              ( T.unlines
+                  [ "# Sample"
+                  , ""
+                  , "Sidecar claim[^s1] and inline claim[^i1]."
+                  , ""
+                  , "[^i1]:"
+                  , "    source: inline-src"
+                  , "    quote: \"Inline quote\""
+                  , "    status: unverified"
+                  ]
+              )
+            TIO.writeFile
+              scPath
+              ( T.unlines
+                  [ "# Keep this comment"
+                  , "s1:"
+                  , "  source: sidecar-src"
+                  , "  locator: \"p. 1\""
+                  , "  quote: \"Sidecar quote\""
+                  , "  status: unverified"
+                  ]
+              )
+            resSc <- setCitationStatus docPath "s1" "[vetted: alice 2026-11-27]"
+            resSc @?= Right scPath
+            scContent <- TIO.readFile scPath
+            assertBool "Preserves comment" ("# Keep this comment" `T.isInfixOf` scContent)
+            case parseSidecarCitations scPath scContent of
+              Left err -> assertFailure (T.unpack err)
+              Right [fn] -> do
+                isVetted fn @?= True
+                fn.status @?= "[vetted: alice 2026-11-27]"
+              Right other -> assertFailure ("Expected 1 sidecar entry, got " ++ show (length other))
+
+            resInl <- setCitationStatus docPath "i1" "[vetted: alice 2026-11-27]"
+            resInl @?= Right docPath
+            mdAfter <- TIO.readFile docPath
+            case parseMarkdownFootnotes docPath mdAfter of
+              [fn] -> isVetted fn @?= True
+              other -> assertFailure ("Expected 1 inline footnote, got " ++ show (length other))
+
+            resUnv <- setCitationStatus docPath "s1" "unverified"
+            resUnv @?= Right scPath
+            scAfterUnv <- TIO.readFile scPath
+            case parseSidecarCitations scPath scAfterUnv of
+              Right [fn] -> isVetted fn @?= False
+              other -> assertFailure ("Expected unverified sidecar entry, got " ++ show other)
+    , testCase "renderMarkdown renders GFM tables, citation badges, wikilinks, and math" $ do
+        let citeMap =
+              Map.fromList
+                [ ("c1", CitationRenderInfo 1 True "[vetted: alice 2026-11-27]" "[1] c1")
+                , ("c2", CitationRenderInfo 2 False "unverified" "[2] c2")
+                ]
+            cfg =
+              defaultRenderConfig
+                { citations = citeMap
+                , resolveLink = ("/doc/" <>)
+                }
+            md =
+              T.unlines
+                [ "# Title"
+                , ""
+                , "Burst $\\le 15\\text{ s}$ with [[Vigilance]] and [Rules](core-rules.md).[^c1][^c2][^missing]"
+                , ""
+                , "| Metric | Value |"
+                , "| :--- | ---: |"
+                , "| **Power** | $2.1\\times$ |"
+                , ""
+                , "[^c1]:"
+                , "    source: hidden-inline-def"
+                ]
+            rendered = renderMarkdown cfg md
+        assertBool "Renders heading with slug" ("<h1 id=\"title\">" `T.isInfixOf` rendered.renderedHtml)
+        assertBool "Renders inline math" ("≤ 15 s" `T.isInfixOf` rendered.renderedHtml)
+        assertBool "Renders wikilink" ("class=\"wikilink\"" `T.isInfixOf` rendered.renderedHtml)
+        assertBool
+          "Rewrites relative link"
+          ("href=\"/doc/core-rules.md\"" `T.isInfixOf` rendered.renderedHtml)
+        assertBool
+          "Renders vetted badge"
+          ("class=\"cite-badge cite-vetted\" data-cite-id=\"c1\"" `T.isInfixOf` rendered.renderedHtml)
+        assertBool
+          "Renders unverified badge"
+          ("class=\"cite-badge cite-unverified\" data-cite-id=\"c2\"" `T.isInfixOf` rendered.renderedHtml)
+        assertBool
+          "Renders missing badge"
+          ("class=\"cite-badge cite-missing\" data-cite-id=\"missing\"" `T.isInfixOf` rendered.renderedHtml)
+        assertBool
+          "Renders GFM table"
+          ( "<table>" `T.isInfixOf` rendered.renderedHtml
+              && "style=\"text-align:right\"" `T.isInfixOf` rendered.renderedHtml
+          )
+        assertBool
+          "Skips inline footnote def from body"
+          (not ("hidden-inline-def" `T.isInfixOf` rendered.renderedHtml))
+    , testCase "rewriteRelativeDocLink routes design md to /doc and vault sources to /source" $ do
+        let repo = "/repo"
+            doc = "/repo/design/research/extractions/combat.md"
+        rewriteRelativeDocLink repo doc "../synthesis/pacing.md#sec-1"
+          @?= "/doc/design/research/synthesis/pacing.md#sec-1"
+        rewriteRelativeDocLink repo doc "../sources/verisimilitude/slug/extracted.md#L9"
+          @?= "/source/design/research/sources/verisimilitude/slug/extracted.md#L9"
+        rewriteRelativeDocLink repo doc "https://example.com"
+          @?= "https://example.com"
+        rewriteRelativeDocLink repo doc "#local-heading"
+          @?= "#local-heading"
     ]

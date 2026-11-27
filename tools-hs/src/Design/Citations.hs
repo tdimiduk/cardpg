@@ -33,6 +33,13 @@ module Design.Citations
   , matchQuoteInSource
   , updateDocumentLocatorsInFile
   , updateSidecarLocatorsInFile
+  , ResolvedCitationSource (..)
+  , extractLineRange
+  , resolveCitationSource
+  , loadAllDocumentCitations
+  , updateSidecarStatusInFile
+  , updateDocumentStatusInFile
+  , setCitationStatus
   , auditDocument
   , auditDocuments
   ) where
@@ -1585,3 +1592,298 @@ auditDocuments opts docs = go (sort docs) Map.empty []
     go (d : ds) cache acc = do
       (res, cache') <- auditDocument opts d cache
       go ds cache' (res : acc)
+
+-- ---------------------------------------------------------------------------
+-- Source Resolution, Line Extraction, & Status Vetting Helpers
+-- ---------------------------------------------------------------------------
+
+data ResolvedCitationSource = ResolvedCitationSource
+  { resolvedPath :: !FilePath
+  , startLine :: !(Maybe Int)
+  , endLine :: !(Maybe Int)
+  }
+  deriving stock (Show, Eq)
+
+-- | Extract the first #Lstart(-Lend) anchor from a locator string.
+extractLineRange :: Text -> Maybe (Int, Int)
+extractLineRange = go
+  where
+    go t = case T.breakOn "#L" t of
+      (_, rest)
+        | T.null rest -> Nothing
+        | otherwise ->
+            let afterL = T.drop 2 rest
+                (startDigits, afterStart) = T.span isDigit afterL
+             in if T.null startDigits
+                  then go afterL
+                  else
+                    let s = read (T.unpack startDigits) :: Int
+                     in case T.stripPrefix "-L" afterStart of
+                          Just afterDash ->
+                            let (endDigits, _) = T.span isDigit afterDash
+                             in if T.null endDigits
+                                  then Just (s, s)
+                                  else Just (s, read (T.unpack endDigits) :: Int)
+                          Nothing -> Just (s, s)
+
+-- | Resolve a citation's source file path and (start, end) line range.
+resolveCitationSource
+  :: FilePath -> FilePath -> FilePath -> CitationFootnote -> IO (Maybe ResolvedCitationSource)
+resolveCitationSource repoRoot sourcesRoot docPath fn =
+  case fn.source of
+    Nothing -> pure Nothing
+    Just slug -> do
+      mPath <-
+        if isFilePathSource slug
+          then do
+            res <- resolveInternalSourcePath repoRoot docPath slug
+            pure $ case res of
+              Right p -> Just p
+              Left _ -> Nothing
+          else do
+            mBundle <- findSourceBundle sourcesRoot slug
+            case mBundle of
+              Nothing -> pure Nothing
+              Just bDir -> fmap fst <$> readSourceExtractedText bDir
+      case mPath of
+        Nothing -> pure Nothing
+        Just srcPath -> do
+          case fn.locator >>= extractLineRange of
+            Just (s, e) ->
+              pure $
+                Just
+                  ResolvedCitationSource
+                    { resolvedPath = srcPath
+                    , startLine = Just s
+                    , endLine = Just e
+                    }
+            Nothing -> do
+              -- Fall back to matching the verbatim quote if no #L anchor is recorded yet
+              (mStart, mEnd) <- case fn.quote of
+                Nothing -> pure (Nothing, Nothing)
+                Just qt -> do
+                  bytes <- BS.readFile srcPath
+                  let srcTxt = TE.decodeUtf8With lenientDecode bytes
+                      prep = mkPreparedSource (takeDirectory srcPath) srcPath srcTxt
+                  pure $ case fst (matchQuoteInSource qt prep) of
+                    Right pair -> pair
+                    Left _ -> (Nothing, Nothing)
+              pure $
+                Just
+                  ResolvedCitationSource
+                    { resolvedPath = srcPath
+                    , startLine = mStart
+                    , endLine = mEnd
+                    }
+
+-- | Load both inline and sidecar citations for a Markdown document.
+-- The Bool tag is True for sidecar citations and False for inline footnotes.
+loadAllDocumentCitations :: FilePath -> IO (Either Text [(Bool, CitationFootnote)])
+loadAllDocumentCitations docPath = do
+  exists <- doesFileExist docPath
+  if not exists
+    then pure (Left ("Document not found: " <> T.pack docPath))
+    else do
+      bytes <- BS.readFile docPath
+      let mdContent = TE.decodeUtf8With lenientDecode bytes
+          inlineFns = parseMarkdownFootnotes docPath mdContent
+          scPath = sidecarPathFor docPath
+      hasSc <- doesFileExist scPath
+      if hasSc
+        then do
+          scBytes <- BS.readFile scPath
+          let scContent = TE.decodeUtf8With lenientDecode scBytes
+          case parseSidecarCitations scPath scContent of
+            Left err -> pure (Left err)
+            Right scFns -> pure (Right (map (True,) scFns ++ map (False,) inlineFns))
+        else pure (Right (map (False,) inlineFns))
+
+formatYamlStatusValue :: Text -> Text
+formatYamlStatusValue raw =
+  let trimmed = T.strip raw
+   in if T.all (\c -> isAsciiAlphaNum c || c == '_' || c == '-') trimmed && not (T.null trimmed)
+        then trimmed
+        else "\"" <> escapeYamlDoubleQuoted trimmed <> "\""
+
+-- | Surgically update the `status:` field for a single citation in a `.citations.yaml` sidecar.
+updateSidecarStatusInFile :: FilePath -> Text -> Text -> IO Bool
+updateSidecarStatusInFile sidecarPath targetId newStatus = do
+  exists <- doesFileExist sidecarPath
+  if not exists
+    then pure False
+    else do
+      bytes <- BS.readFile sidecarPath
+      let content = TE.decodeUtf8With lenientDecode bytes
+          rawLines = T.splitOn "\n" (normalizeNewlines content)
+          vec0 = V.fromList rawLines
+          (updatedVec, changed) = applyStatusUpdate vec0 0
+      if changed
+        then do
+          let newContent = T.intercalate "\n" (V.toList updatedVec)
+          BS.writeFile sidecarPath (TE.encodeUtf8 newContent)
+          pure True
+        else pure False
+  where
+    isYamlChildLine :: Text -> Bool
+    isYamlChildLine line =
+      T.null (T.strip line)
+        || "#" `T.isPrefixOf` T.stripStart line
+        || " " `T.isPrefixOf` line
+        || "\t" `T.isPrefixOf` line
+
+    findYamlBlockEnd :: V.Vector Text -> Int -> Int
+    findYamlBlockEnd vec idx
+      | idx >= V.length vec = idx
+      | isYamlChildLine (vec V.! idx) = findYamlBlockEnd vec (idx + 1)
+      | otherwise = idx
+
+    findFieldIndent :: V.Vector Text -> Int -> Int -> Maybe Text
+    findFieldIndent vec j endI
+      | j >= endI = Nothing
+      | T.null (T.strip line) || "#" `T.isPrefixOf` T.stripStart line =
+          findFieldIndent vec (j + 1) endI
+      | otherwise = Just (T.takeWhile (\c -> c == ' ' || c == '\t') line)
+      where
+        line = vec V.! j
+
+    matchFieldAtIndent :: Text -> Text -> Text -> Bool
+    matchFieldAtIndent targetIndent key line =
+      case T.stripPrefix targetIndent line of
+        Just afterIndent ->
+          case T.stripPrefix key afterIndent of
+            Just rest -> T.null rest || isSpace (T.head rest)
+            Nothing -> False
+        Nothing -> False
+
+    findStatusIdx :: V.Vector Text -> Int -> Int -> Text -> Maybe Int
+    findStatusIdx vec j endI fieldIndent
+      | j >= endI = Nothing
+      | matchFieldAtIndent fieldIndent "status:" (vec V.! j) = Just j
+      | otherwise = findStatusIdx vec (j + 1) endI fieldIndent
+
+    findLastContentIdx :: V.Vector Text -> Int -> Int -> Int
+    findLastContentIdx vec startI idx
+      | idx <= startI = startI
+      | T.null (T.strip (vec V.! (idx - 1))) = findLastContentIdx vec startI (idx - 1)
+      | otherwise = idx
+
+    insertAt :: Int -> a -> V.Vector a -> V.Vector a
+    insertAt idx x v =
+      let (before, after) = V.splitAt idx v
+       in before V.++ V.singleton x V.++ after
+
+    applyStatusUpdate :: V.Vector Text -> Int -> (V.Vector Text, Bool)
+    applyStatusUpdate vec i
+      | i >= V.length vec = (vec, False)
+      | Just fnId <- parseTopKeyName (vec V.! i)
+      , fnId == targetId =
+          let startI = i + 1
+              endI = findYamlBlockEnd vec startI
+              statusVal = formatYamlStatusValue newStatus
+           in case findFieldIndent vec startI endI of
+                Nothing -> (vec, False)
+                Just fieldIndent ->
+                  let newLine = fieldIndent <> "status: " <> statusVal
+                   in case findStatusIdx vec startI endI fieldIndent of
+                        Just stIdx -> (vec V.// [(stIdx, newLine)], True)
+                        Nothing ->
+                          let insIdx = findLastContentIdx vec startI endI
+                           in (insertAt insIdx newLine vec, True)
+      | otherwise = applyStatusUpdate vec (i + 1)
+
+-- | Surgically update the `status:` field for an inline `[^id]:` footnote in a Markdown file.
+updateDocumentStatusInFile :: FilePath -> Text -> Text -> IO Bool
+updateDocumentStatusInFile docPath targetId newStatus = do
+  exists <- doesFileExist docPath
+  if not exists
+    then pure False
+    else do
+      bytes <- BS.readFile docPath
+      let content = TE.decodeUtf8With lenientDecode bytes
+          rawLines = T.splitOn "\n" (normalizeNewlines content)
+          vec0 = V.fromList rawLines
+          (updatedVec, changed) = applyStatusUpdate vec0 0
+      if changed
+        then do
+          let newContent = T.intercalate "\n" (V.toList updatedVec)
+          BS.writeFile docPath (TE.encodeUtf8 newContent)
+          pure True
+        else pure False
+  where
+    isContinuationBlockLine :: V.Vector Text -> Int -> Maybe Bool
+    isContinuationBlockLine vec idx
+      | idx >= V.length vec = Nothing
+      | T.null (T.strip line) =
+          if idx + 1 < V.length vec
+            && ( "    " `T.isPrefixOf` (vec V.! (idx + 1))
+                   || "\t" `T.isPrefixOf` (vec V.! (idx + 1))
+               )
+            then Just True
+            else Nothing
+      | "    " `T.isPrefixOf` line || "\t" `T.isPrefixOf` line || "  " `T.isPrefixOf` line =
+          Just True
+      | otherwise = Nothing
+      where
+        line = vec V.! idx
+
+    findBlockEnd :: V.Vector Text -> Int -> Int
+    findBlockEnd vec idx = case isContinuationBlockLine vec idx of
+      Just True -> findBlockEnd vec (idx + 1)
+      _ -> idx
+
+    findStatusField :: V.Vector Text -> Int -> Int -> Maybe (Int, Text)
+    findStatusField vec j endI
+      | j >= endI = Nothing
+      | Just indent <- parseMaybe (pIndentedKey "status:") (vec V.! j) = Just (j, indent)
+      | otherwise = findStatusField vec (j + 1) endI
+
+    findAnyIndent :: V.Vector Text -> Int -> Int -> Text
+    findAnyIndent vec j endI
+      | j >= endI = "    "
+      | T.null (T.strip (vec V.! j)) = findAnyIndent vec (j + 1) endI
+      | otherwise = T.takeWhile (\c -> c == ' ' || c == '\t') (vec V.! j)
+
+    insertAt :: Int -> a -> V.Vector a -> V.Vector a
+    insertAt idx x v =
+      let (before, after) = V.splitAt idx v
+       in before V.++ V.singleton x V.++ after
+
+    applyStatusUpdate :: V.Vector Text -> Int -> (V.Vector Text, Bool)
+    applyStatusUpdate vec i
+      | i >= V.length vec = (vec, False)
+      | Just fnId <- parseMaybe pFootnoteIdPrefix (vec V.! i)
+      , fnId == targetId =
+          let startI = i + 1
+              endI = findBlockEnd vec startI
+              statusVal = formatYamlStatusValue newStatus
+           in case findStatusField vec startI endI of
+                Just (stIdx, indent) ->
+                  let newLine = indent <> "status: " <> statusVal
+                   in (vec V.// [(stIdx, newLine)], True)
+                Nothing ->
+                  let indent = findAnyIndent vec startI endI
+                      newLine = indent <> "status: " <> statusVal
+                   in (insertAt endI newLine vec, True)
+      | otherwise = applyStatusUpdate vec (i + 1)
+
+-- | Update citation status in either the document's `.citations.yaml` sidecar or inline footnote.
+setCitationStatus :: FilePath -> Text -> Text -> IO (Either Text FilePath)
+setCitationStatus docPath fnId newStatus = do
+  let scPath = sidecarPathFor docPath
+  updatedSidecar <- updateSidecarStatusInFile scPath fnId newStatus
+  if updatedSidecar
+    then pure (Right scPath)
+    else do
+      updatedDoc <- updateDocumentStatusInFile docPath fnId newStatus
+      if updatedDoc
+        then pure (Right docPath)
+        else
+          pure
+            ( Left
+                ( "Citation '"
+                    <> fnId
+                    <> "' not found in "
+                    <> T.pack (takeFileName docPath)
+                    <> " or its .citations.yaml sidecar"
+                )
+            )

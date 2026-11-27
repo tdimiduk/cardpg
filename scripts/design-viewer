@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -e
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+find_binary() {
+  local ghc_ver=""
+  if command -v ghc &>/dev/null; then
+    ghc_ver=$(ghc --numeric-version 2>/dev/null || true)
+  fi
+
+  shopt -s nullglob
+  local candidates=()
+  if [ -n "$ghc_ver" ]; then
+    candidates=("$ROOT_DIR"/dist-newstyle/build/*/ghc-"$ghc_ver"/tools-hs-*/x/design-viewer/build/design-viewer/design-viewer)
+  fi
+
+  if [ ${#candidates[@]} -eq 0 ]; then
+    candidates=("$ROOT_DIR"/dist-newstyle/build/*/ghc-*/tools-hs-*/x/design-viewer/build/design-viewer/design-viewer)
+  fi
+
+  local newest=""
+  for c in "${candidates[@]}"; do
+    if [ -z "$newest" ] || [ "$c" -nt "$newest" ]; then
+      newest="$c"
+    fi
+  done
+  echo "$newest"
+}
+
+BIN=$(find_binary)
+NEEDS_BUILD=0
+
+if [ -z "$BIN" ] || [ ! -x "$BIN" ]; then
+  NEEDS_BUILD=1
+else
+  if [ -n "$(find "$ROOT_DIR/tools-hs/src" "$ROOT_DIR/tools-hs/app/design-viewer" "$ROOT_DIR/tools-hs/tools-hs.cabal" "$ROOT_DIR/core/src" "$ROOT_DIR/core/core.cabal" \( -name "*.hs" -o -name "*.cabal" \) -newer "$BIN" -print -quit 2>/dev/null)" ]; then
+    NEEDS_BUILD=1
+  fi
+fi
+
+if [ "$NEEDS_BUILD" -eq 1 ]; then
+  echo "Building design-viewer..." >&2
+  (cd "$ROOT_DIR" && cabal build -v0 tools-hs:exe:design-viewer)
+  BIN=$(find_binary)
+  if [ -z "$BIN" ] || [ ! -x "$BIN" ]; then
+    echo "Error: Failed to find built design-viewer binary." >&2
+    exit 1
+  fi
+  touch "$BIN"
+fi
+
+exec "$BIN" "$@"

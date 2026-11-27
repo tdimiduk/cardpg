@@ -1,9 +1,12 @@
-cabal-version: 3.0
-name:          tools-hs
-version:       0.1.0.0
-synopsis:      Design and development tools for caRdPG
-license:       BSD-3-Clause
-build-type:    Simple
+cabal-version:      3.0
+name:               tools-hs
+version:            0.1.0.0
+synopsis:           Design and development tools for caRdPG
+license:            BSD-3-Clause
+build-type:         Simple
+extra-source-files:
+  assets/*.css
+  assets/*.js
 
 common project-config
   default-language:   GHC2021
@@ -28,7 +31,9 @@ library
     Design.Bundle
     Design.Citations
     Design.Glossary
+    Design.Markdown
     Design.Prettier
+    Design.Viewer
     KeywordMod
     ManageCards
     ManageCards.Audit
@@ -46,15 +51,20 @@ library
     , containers
     , core
     , directory
+    , file-embed
     , filepath
     , generic-lens
+    , http-types
     , lens
+    , lucid2
     , megaparsec
     , optparse-applicative
     , process
     , text
     , time
     , vector
+    , wai
+    , warp
     , yaml
 
 executable audit-consequences
@@ -116,6 +126,19 @@ executable manage-cards
 executable bundle-topic
   import:         project-config
   hs-source-dirs: app/bundle-topic
+  main-is:        Main.hs
+  ghc-options:    -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+    , base
+    , directory
+    , filepath
+    , optparse-applicative
+    , text
+    , tools-hs
+
+executable design-viewer
+  import:         project-config
+  hs-source-dirs: app/design-viewer
   main-is:        Main.hs
   ghc-options:    -threaded -rtsopts -with-rtsopts=-N
   build-depends:
