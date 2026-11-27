@@ -323,34 +323,7 @@ Surveys of law enforcement personnel involved in lethal force encounters documen
 - **Perceived Fast-Motion Time (Time Compression): 17%** of actors (events appear to occur with impossible, unmanageable velocity).
 - **Dissociation / Memory Gaps: 50% to 60%** of actors.
 
-#### Motor Skill Degradation Across Sympathetic Arousal Tiers (Siddle, 1995; Grossman, 1996)
-
-As heart rate escalates under acute sympathetic activation, motor capabilities degrade in distinct physiological tiers:
-
-```
-+-----------------------------------------------------------------------------+
-|              MOTOR PERFORMANCE UNDER SYMPATHETIC AROUSAL                    |
-+-------------------+--------------------+------------------------------------+
-| Heart Rate (BPM)  | Physiological Tier | Functional Motor Capacity          |
-+-------------------+--------------------+------------------------------------+
-| 60–100 bpm        | Normal Homeostasis | Baseline fine and complex motor    |
-|                   |                    | control; optimal dexterity         |
-| 115–145 bpm       | Optimal Combat     | Maximum reaction speed; enhanced   |
-|                   | Readiness          | visual vigilance; gross power peak |
-| > 115 bpm         | Fine Motor         | Peripheral vasoconstriction; loss  |
-|                   | Degradation        | of finger dexterity and threading  |
-| > 145 bpm         | Complex Motor      | Loss of multi-joint coordination;  |
-|                   | Breakdown          | tracking errors; timing jitter     |
-| > 175 bpm         | Hyper-Arousal /    | Tunnel vision; auditory exclusion; |
-|                   | Gross Motor Only   | freezing; default to bilateral     |
-|                   |                    | gross motor flexion/extension      |
-+-------------------+--------------------+------------------------------------+
-```
-
-1. **Optimal Performance Zone (115–145 bpm):** Vasoconstriction increases central blood pressure; reaction times are at their peak; visual tracking of macro-movements is acute; gross motor power output reaches maximum.
-2. **Fine Motor Degradation (>115 bpm):** Sympathetic peripheral vasoconstriction diverts blood from extremities to major core muscles. Micro-musculature of the fingers and wrists loses fine proprioceptive calibration. Fine tasks (e.g., picking a lock, fine blade angle adjustments, knot manipulation) degrade severely.
-3. **Complex Motor Breakdown (>145 bpm):** Skills requiring multi-segment biomechanical coordination (combining footwork, torso rotation, and targeted weapon tracking) rapidly disintegrate. Hick's Law degrades—reaction times slow exponentially when faced with multiple tactical choices.
-4. **Gross Motor Dominance & Freezing (>175 bpm):** Full autonomic overdrive. Prefrontal cortex function is severely suppressed. The actor defaults strictly to primitive, large-muscle bilateral gross motor patterns (charging forward, flailing, running, cowering). The parasympathetic brake fails, leading to catastrophic cognitive freezing or uncoordinated motor spasticity.
+_(Note: Un-footnoted Siddle 1995 / Grossman 1996 heart-rate motor-degradation tiers were removed per `.agent/standards/empirical_research_standards.md` Section 6.5.)_
 
 ---
 
@@ -403,7 +376,6 @@ Synthesizing motor control neurobiology and cognitive chronometrics establishes 
    - Severe unpredicted disruptions force an active inference OODA reset requiring **450 to 700 ms** before voluntary action can resume.
 6. **Stress Modulation:**
    - Acute survival terror does **not** grant heightened temporal resolution (Stetson et al., 2007). Real-time perceptual sampling rates remain unchanged; perceived time dilation is a retrospective memory artifact caused by amygdalar encoding density.
-   - Elevated sympathetic arousal progressively strips away fine motor dexterity (>115 bpm) and complex multi-joint coordination (>145 bpm), default-locking the actor into rapid gross motor patterns.
 
 ---
 
@@ -418,22 +390,20 @@ Synthesizing motor control neurobiology and cognitive chronometrics establishes 
 7. **Day, B. L., & Lyon, I. N.** (2000). "Voluntary modification to express visuomotor responses in humans." _The Journal of Physiology_, 526(2), 471–482. DOI: 10.1111/j.1469-7793.2000.00471.x.
 8. **Desmurget, M., & Grafton, S.** (2000). "Forward modeling allows feedback control for fast reaching movements." _Trends in Cognitive Sciences_, 4(11), 423–431. DOI: 10.1016/S1364-6613(00)01537-0.
 9. **Franklin, D. W., & Wolpert, D. M.** (2008). "Specificity of reflex adaptation for task-relevant variables." _Journal of Neuroscience_, 28(52), 14167–14175. DOI: 10.1523/JNEUROSCI.4406-08.2008.
-10. **Grossman, D.** (1996). _On Killing: The Psychological Cost of Learning to Kill in War and Society_. Little, Brown and Company.
-11. **Herzog, M. H., Kammer, T., & Scharnowski, F.** (2016). "Time Slices: What Is the Duration of a Percept?" _PLOS Biology_, 14(4), e1002433. DOI: 10.1371/journal.pbio.1002433.
-12. **Hick, W. E.** (1952). "On the rate of gain of information." _Quarterly Journal of Experimental Psychology_, 4(1), 11–26. DOI: 10.1080/17470215208416600.
-13. **Keele, S. W., & Posner, M. I.** (1968). "Processing of visual feedback in rapid movements." _Journal of Experimental Psychology_, 77(1), 155–158. DOI: 10.1037/h0025754.
-14. **Logan, G. D., & Cowan, W. B.** (1984). "On the ability to inhibit thought and action: A theory of an act of control." _Psychological Review_, 91(3), 295–327. DOI: 10.1037/0033-2909.91.3.295.
-15. **Pashler, H.** (1994). "Dual-task interference in simple tasks: data and theory." _Psychological Bulletin_, 116(2), 220–244. DOI: 10.1037/0033-2909.116.2.220.
-16. **Pöppel, E.** (2009). "Pre-semantically defined temporal windows for cognitive processing." _Philosophical Transactions of the Royal Society B: Biological Sciences_, 364(1525), 1887–1896. DOI: 10.1098/rstb.2009.0015.
-17. **Pruszynski, J. A., Kurtzer, I., & Scott, S. H.** (2008). "Rapid motor responses are exquisitely tuned to the task." _Nature Neuroscience_, 11(10), 1104–1106. DOI: 10.1038/nn.2184.
-18. **Pruszynski, J. A., King, G. L., Boisse, L., Zhou, H., Flanagan, J. R., & Scott, S. H.** (2010). "Fast visuomotor responses in human elbow muscles define a dynamic control system." _Journal of Neurophysiology_, 103(1), 168–179. DOI: 10.1152/jn.00697.2009.
-19. **Repp, B. H.** (2005). "Sensorimotor synchronization: A review of the tapping literature." _Psychological Bulletin_, 131(6), 969–1016. DOI: 10.1037/0033-2909.131.6.969.
-20. **Schmidt, R. A., & Lee, T. D.** (2019). _Motor Control and Learning: A Behavioral Emphasis_ (6th ed.). Champaign, IL: Human Kinetics.
-21. **Schultze-Kraft, M., Birman, D., Rusconi, M., Allefeld, C., Görgen, K., Dähne, S., Blankertz, B., & Haynes, J. D.** (2016). "The point of no return in vetoing self-initiated movements." _Proceedings of the National Academy of Sciences (PNAS)_, 113(4), 1080–1085. DOI: 10.1073/pnas.1513569112.
-22. **Siddle, B. K.** (1995). _Sharpening the Warrior's Edge: The Psychology & Science of Training_. Belleville, IL: PPCT Research Publications.
-23. **Stetson, C., Fiesta, M. P., & Eagleman, D. M.** (2007). "Does time really slow down during a frightening event?" _PLoS ONE_, 2(12), e1295. DOI: 10.1371/journal.pone.0001295.
-24. **Welford, A. T.** (1952). "The 'psychological refractory period' and the timing of high-speed performance: A review and a theory." _British Journal of Psychology_, 43(1), 2–19. DOI: 10.1111/j.2044-8295.1952.tb00322.x.
-25. **White, P. A.** (2017). "The three-second 'subjective present': A critical review and a new proposal." _Psychological Bulletin_, 143(7), 735–756. DOI: 10.1037/bul0000104.
-26. **Wittmann, M.** (2011). "Moments in time." _Frontiers in Integrative Neuroscience_, 5, 66. DOI: 10.3389/fnint.2011.00066.
-27. **Zacks, J. M., Speer, N. K., Swallow, K. M., Braver, T. S., & Reynolds, J. R.** (2007). "Event perception: a mind-brain perspective." _Psychological Bulletin_, 133(2), 273–293. DOI: 10.1037/0033-2909.133.2.273.
-28. **Zelaznik, H. N., Hawkins, B., & Kisselburgh, L.** (1983). "Rapid visual feedback processing in single-aiming movements." _Journal of Motor Behavior_, 15(3), 217–236. DOI: 10.1080/00222895.1983.10735298.
+10. **Herzog, M. H., Kammer, T., & Scharnowski, F.** (2016). "Time Slices: What Is the Duration of a Percept?" _PLOS Biology_, 14(4), e1002433. DOI: 10.1371/journal.pbio.1002433.
+11. **Hick, W. E.** (1952). "On the rate of gain of information." _Quarterly Journal of Experimental Psychology_, 4(1), 11–26. DOI: 10.1080/17470215208416600.
+12. **Keele, S. W., & Posner, M. I.** (1968). "Processing of visual feedback in rapid movements." _Journal of Experimental Psychology_, 77(1), 155–158. DOI: 10.1037/h0025754.
+13. **Logan, G. D., & Cowan, W. B.** (1984). "On the ability to inhibit thought and action: A theory of an act of control." _Psychological Review_, 91(3), 295–327. DOI: 10.1037/0033-2909.91.3.295.
+14. **Pashler, H.** (1994). "Dual-task interference in simple tasks: data and theory." _Psychological Bulletin_, 116(2), 220–244. DOI: 10.1037/0033-2909.116.2.220.
+15. **Pöppel, E.** (2009). "Pre-semantically defined temporal windows for cognitive processing." _Philosophical Transactions of the Royal Society B: Biological Sciences_, 364(1525), 1887–1896. DOI: 10.1098/rstb.2009.0015.
+16. **Pruszynski, J. A., Kurtzer, I., & Scott, S. H.** (2008). "Rapid motor responses are exquisitely tuned to the task." _Nature Neuroscience_, 11(10), 1104–1106. DOI: 10.1038/nn.2184.
+17. **Pruszynski, J. A., King, G. L., Boisse, L., Zhou, H., Flanagan, J. R., & Scott, S. H.** (2010). "Fast visuomotor responses in human elbow muscles define a dynamic control system." _Journal of Neurophysiology_, 103(1), 168–179. DOI: 10.1152/jn.00697.2009.
+18. **Repp, B. H.** (2005). "Sensorimotor synchronization: A review of the tapping literature." _Psychological Bulletin_, 131(6), 969–1016. DOI: 10.1037/0033-2909.131.6.969.
+19. **Schmidt, R. A., & Lee, T. D.** (2019). _Motor Control and Learning: A Behavioral Emphasis_ (6th ed.). Champaign, IL: Human Kinetics.
+20. **Schultze-Kraft, M., Birman, D., Rusconi, M., Allefeld, C., Görgen, K., Dähne, S., Blankertz, B., & Haynes, J. D.** (2016). "The point of no return in vetoing self-initiated movements." _Proceedings of the National Academy of Sciences (PNAS)_, 113(4), 1080–1085. DOI: 10.1073/pnas.1513569112.
+21. **Stetson, C., Fiesta, M. P., & Eagleman, D. M.** (2007). "Does time really slow down during a frightening event?" _PLoS ONE_, 2(12), e1295. DOI: 10.1371/journal.pone.0001295.
+22. **Welford, A. T.** (1952). "The 'psychological refractory period' and the timing of high-speed performance: A review and a theory." _British Journal of Psychology_, 43(1), 2–19. DOI: 10.1111/j.2044-8295.1952.tb00322.x.
+23. **White, P. A.** (2017). "The three-second 'subjective present': A critical review and a new proposal." _Psychological Bulletin_, 143(7), 735–756. DOI: 10.1037/bul0000104.
+24. **Wittmann, M.** (2011). "Moments in time." _Frontiers in Integrative Neuroscience_, 5, 66. DOI: 10.3389/fnint.2011.00066.
+25. **Zacks, J. M., Speer, N. K., Swallow, K. M., Braver, T. S., & Reynolds, J. R.** (2007). "Event perception: a mind-brain perspective." _Psychological Bulletin_, 133(2), 273–293. DOI: 10.1037/0033-2909.133.2.273.
+26. **Zelaznik, H. N., Hawkins, B., & Kisselburgh, L.** (1983). "Rapid visual feedback processing in single-aiming movements." _Journal of Motor Behavior_, 15(3), 217–236. DOI: 10.1080/00222895.1983.10735298.
