@@ -254,7 +254,7 @@
               p.tools-hs
             ];
 
-            withHoogle = false;
+            withHoogle = true;
 
             # Tools built with the project's GHC
             tools = {
@@ -336,7 +336,7 @@
               fi
 
               echo ""
-              echo "Available commands: gen-types, deploy-prod, run-client, root-ghcjs, hoogle"
+              echo "Available commands: gen-types, deploy-prod, run-client, root-ghcjs, hoogle-server"
 
               # Playwright Configuration
               ${pkgs.lib.optionalString pkgs.stdenv.isLinux ''
