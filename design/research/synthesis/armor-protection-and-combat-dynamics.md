@@ -1,17 +1,17 @@
 ---
-title: "Pre-Gunpowder Armor Protection and Combat Dynamics"
+title: "Armor Protection and Combat Dynamics"
 doc_type: "synthesis"
 track: "verisimilitude"
 origin: "AI synthesized"
 epistemic_status:
   confidence: "medium"
   vetted_by_human: false
-  vetting_notes: "Genre-portable synthesis built from vaulted empirical extractions on pre-gunpowder armor metallurgy, textile/hide, mail, lamellar/brigandine, shields, weapon kinematics, BABT, ergonomics, and clinical trauma. Split reference lookup tables and ordinal tier rubric into companion armor-protection-reference-matrices.md; institutional-library cells (Williams 2003) and unvaulted regimes remain explicitly marked TBD."
+  vetting_notes: "Genre-portable synthesis built from vaulted empirical extractions on armor metallurgy, textile/hide, mail, lamellar/brigandine, shields, weapon kinematics, BABT, ergonomics, and clinical trauma. Split reference lookup tables and ordinal tier rubric into companion armor-protection-reference-matrices.md; institutional-library cells (Williams 2003) and unvaulted regimes remain explicitly marked TBD."
 ---
 
-# Pre-Gunpowder Armor Protection and Combat Dynamics
+# Armor Protection and Combat Dynamics
 
-This synthesis integrates empirical findings on pre-gunpowder armor metallurgy, textile and hide mechanics, mail weaves, lamellar/brigandine construction, active shields, weapon impact kinematics, behind-armor blunt trauma (BABT), armored ergonomics, and clinical trauma timelines into a **rules-independent Casual Realism foundation** for grounded combat design. Gunpowder firearms and modern synthetic/ceramic ballistic vests are excluded as direct armor models.
+This synthesis integrates empirical findings on armor metallurgy, textile and hide mechanics, mail weaves, lamellar/brigandine construction, active shields, weapon impact kinematics, behind-armor blunt trauma (BABT), armored ergonomics, and clinical trauma timelines into a **rules-independent Casual Realism foundation** for grounded combat design.
 
 > **Reference Lookup Tables:** For the full `0–10` ordinal tier rubric, `Band A/B/C` attack quality definitions, and multi-axis lookup matrices (passive armor classes × attack modalities, active shield archetypes, and clinical consequence coupling), see [armor-protection-reference-matrices.md](armor-protection-reference-matrices.md).
 
@@ -19,7 +19,7 @@ This synthesis integrates empirical findings on pre-gunpowder armor metallurgy, 
 
 ## 1. Passive Worn Armor vs. Active Shields
 
-Pre-gunpowder protection operates through two physically distinct mechanisms that cannot be collapsed into a single additive resistance value:
+Worn armor and shields operate through two physically distinct mechanisms that cannot be collapsed into a single additive resistance value:
 
 1. **Passive Worn Armor (Classes 1–6):** Forms a posture-independent anatomical shell (divided into **Main Surface**, **Articulated Seam/Voider**, and **Open Void** zones) that continues to intercept threats even inside the `~200 ms` motor point of no return where voluntary cancellation is biologically impossible[^tempo-point-of-no-return-and-pivots], across visual occlusion, or during multi-threat overload[^duel-bioenergetics-bind-fatigue]. Its trade-off is continuous whole-body locomotor, respiratory, joint-ROM, sensory, and thermal burden[^ergonomics-jaquet-harness-specs-locomotion][^helmet-visual-restriction][^helmet-encapsulated-thermal-strain].
 2. **Active Shield Interception (Class 7: 7a–7e):** Forms a directional, mobile spatial plane held outside the body envelope. Experimental archaeology demonstrates that **active angling** against incoming cuts deflects blows off the iron shield boss with zero shield damage while twisting the striker's arm, whereas **passive shield presentation** suffers deep rim cleavage (`4.4 cm` cut, severed rawhide rim, `2`-place plank splintering)[^shield-warming-2016-active-vs-passive][^warming-2016-boss-trial6]. Shields impose unilateral shoulder isometric fatigue (`1.4–1.9×` torso walking cost for hand mass; shoulder is the most fatigable joint)[^shield-shoulder-endurance-hand-load] and forward visual occlusion, while failing outside their instantaneous intercept arc or inside `<200–400 ms` reaction floors[^tempo-point-of-no-return-and-pivots][^incapacitation-strikes-hemorrhage-thorax-skull].
