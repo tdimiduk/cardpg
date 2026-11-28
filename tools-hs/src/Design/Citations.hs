@@ -105,6 +105,7 @@ data CitationFootnote = CitationFootnote
   , source :: !(Maybe Text)
   , locator :: !(Maybe Text)
   , quote :: !(Maybe Text)
+  , epistemicGrade :: !(Maybe Text)
   , status :: !Text
   }
   deriving stock (Show, Eq)
@@ -716,6 +717,7 @@ parseSidecarCitations sidecarPath rawContent =
               let src = KM.lookup "source" obj >>= valueToNonEmptyString
                   loc = KM.lookup "locator" obj >>= valueToLocatorText
                   qt = KM.lookup "quote" obj >>= valueToNonEmptyString
+                  eg = KM.lookup "epistemic_grade" obj >>= valueToLocatorText
                   st = fromMaybe "unverified" (KM.lookup "status" obj >>= valueToLocatorText)
                in Right
                     CitationFootnote
@@ -725,6 +727,7 @@ parseSidecarCitations sidecarPath rawContent =
                       , source = src
                       , locator = loc
                       , quote = qt
+                      , epistemicGrade = eg
                       , status = st
                       }
             _ ->
@@ -897,6 +900,7 @@ buildFootnoteFromBlock docPath ln fnId blockLines =
         , source = finalSrc
         , locator = finalLoc
         , quote = finalQt
+        , epistemicGrade = Nothing
         , status = finalSt
         }
   where
@@ -1338,6 +1342,7 @@ auditDocument opts docPath initCache = do
                   , source = Nothing
                   , locator = Nothing
                   , quote = Nothing
+                  , epistemicGrade = Nothing
                   , status = "unverified"
                   }
             , errorMsg = err
@@ -1358,6 +1363,7 @@ auditDocument opts docPath initCache = do
                       , source = Nothing
                       , locator = Nothing
                       , quote = Nothing
+                      , epistemicGrade = Nothing
                       , status = "unverified"
                       }
                 , errorMsg =

@@ -8,7 +8,7 @@ Human action and perception are neither continuous analog streams nor arbitrary 
 
 1. **The Micro-Temporal / Sampling Tier (20–50 ms):** Governed by local cortical synchronization in the gamma band (~30–40 Hz), defining the discrete threshold for temporal order and sensory fusion (Pöppel, 2009; Wittmann, 2011).
 2. **The Sensorimotor Correction Tier (90–150 ms):** Bounded by automatic, subcortical visual and somatosensory feedback loops that steer limb trajectories ("auto-pilot") without voluntary goal modification (Day & Lyon, 2000).
-3. **The Ballistic Execution & Point of No Return Tier (150–250 ms):** Pure feed-forward motor programs (triphasic EMG; Schmidt & Lee, 2019) and the ~200 ms readiness potential threshold beyond which motor cancellation is biologically impossible (Schultze-Kraft et al., 2016).
+3. **The Ballistic Execution & Initiation Point of No Return Tier (150–250 ms):** Pure feed-forward motor programs (triphasic EMG; Schmidt & Lee, 2019) and the ~200 ms pre-EMG readiness potential threshold beyond which movement _initiation_ cannot be cancelled in a seated `N = 10` foot-pedal task, though unfolding movements can still be altered or aborted after EMG onset (Schultze-Kraft et al., 2016).
 4. **The Perceptual "Time Slice" (~300–400 ms):** Unconscious accumulation of sensory features rendered into conscious awareness in discrete epochs (Herzog et al., 2016).
 5. **The Voluntary Reprogramming & Choice Tier (300–500 ms):** Visual feedback integration, Hick's law choice selection, and motor re-planning (Carlton, 1992).
 6. **The Predictive Motor Synchronization Ceiling (~1.8 s):** The upper temporal boundary for automatic, anticipatory sensorimotor entrainment (Repp, 2005). Beyond ~1.8 seconds, the internal predictive model breaks down, and motor responses degrade into reactive feedback control.
@@ -29,7 +29,7 @@ Human action and perception are neither continuous analog streams nor arbitrary 
 | 90–140 ms            | Subcortical Loops  | Fast automatic visuomotor correction ("auto-pilot")    |
 | 100–150 ms           | Cortical Relay     | Visual transmission to V1 / Dorsal-Ventral streams     |
 | 150–250 ms           | Ballistic Program  | Duration of pure feed-forward strike (jab, cut)        |
-| 200 ms               | Readiness Potential| Motor Point of No Return (cancellation impossible)     |
+| 200 ms               | Readiness Potential| Initiation Point of No Return (seated foot-pedal; post-EMG alteration still possible) |
 | 200–250 ms           | Frontal-Basal Gang | Stop-Signal Reaction Time (covert motor inhibition)    |
 | 250–400 ms           | Hick-Hyman Law     | Choice Reaction Time in high-entropy combat contexts   |
 | 300–400 ms           | Perceptual Slice   | Discrete conscious rendering of visual features (Herzog)|
@@ -163,11 +163,11 @@ Quantitative biomechanical analysis demonstrates the compressed duration of high
 Can an actor abort a movement once it has been prepared?
 
 - **Stop-Signal Reaction Time (SSRT):** Logan & Cowan (1984) established the independent horse-race model between a "go" process and a "stop" process. In human adults, the covert time required to cancel an initiated motor response is **200 to 250 ms**.
-- **The Physical Point of No Return (Schultze-Kraft et al., PNAS 2016):**
-  - Using real-time EEG brain-computer interfaces (BCIs), researchers monitored the readiness potential (Bereitschaftspotential) generated in the supplementary motor area as subjects prepared self-initiated movements.
+- **The Initiation Point of No Return (Schultze-Kraft et al., PNAS 2016):**
+  - Using real-time EEG brain-computer interfaces (BCIs), researchers monitored the readiness potential (Bereitschaftspotential) in a seated `N = 10` self-paced foot-pedal press task ("when/whether" choices, not "what" choices).
   - Subjects were challenged with a sudden visual stop signal while their readiness potential was already peaking.
-  - **The Empirical Threshold:** The point of no return occurs approximately **200 ms before movement (EMG) onset**.[^schultze-kraft-2016-point-of-no-return]
-  - If the stop signal appeared more than 200 ms before movement, the brain successfully vetoed the action. If the signal arrived within the final 200 ms, the motor command had already crossed into subcortical/spinal execution; the movement occurred involuntarily, even while the subject consciously attempted to stop.
+  - **The Empirical Threshold:** The point of no return for **movement initiation** occurs approximately **200 ms before movement (EMG) onset**.[^schultze-kraft-2016-point-of-no-return]
+  - If the stop signal appeared more than 200 ms before EMG onset, subjects could cancel initiation. If the signal arrived within the final 200 ms before EMG onset, subjects could not avoid initiating movement—**however, the authors explicitly note that even after EMG onset, unfolding movements can still be altered or aborted** before a second, later completion point of no return (transfer to full-body armed weapon strikes is unmeasured).
 
 ---
 
@@ -343,7 +343,7 @@ Synthesizing motor control neurobiology and cognitive chronometrics establishes 
 
 1. **Ballistic Commitment and the Point of No Return:**
    - Fast explosive sub-movements (150–250 ms, such as a jab, cut, or initial lunge) are discharged via open-loop, triphasic EMG motor programs.
-   - The neurological **Point of No Return occurs ~200 ms before EMG onset** (Schultze-Kraft et al., 2016). Once the readiness potential crosses this threshold, the command cannot be vetoed; it executes ballistically regardless of sensory changes.
+   - In a seated `N = 10` foot-pedal task, the neurological **Point of No Return for movement initiation occurs ~200 ms before EMG onset** (Schultze-Kraft et al., 2016), though unfolding movements can still be altered or aborted after EMG onset (mid-swing armed strike cancellation remains unmeasured).
 2. **Closed-Loop Feedback Latencies:**
    - Involuntary, subcortical visuomotor adjustments ("auto-pilot") can steer limb trajectory within **90 to 140 ms** (Day & Lyon, 2000), but cannot cancel the action or switch tactical goals.
    - Conscious voluntary reprogramming (aborting an attack, reacting to an unexpected parry, or re-aiming) requires **300 to 500 ms** (Carlton, 1992).

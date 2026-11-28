@@ -38,7 +38,7 @@ wittmann-2011-moments-in-time:
 schultze-kraft-2016-point-of-no-return:
   source: schultze-kraft-2016-point-of-no-return-vetoing
   locator: "Discussion, p. 1083 ([extracted.md#L55](../sources/verisimilitude/schultze-kraft-2016-point-of-no-return-vetoing/extracted.md#L55))"
-  quote: "several aspects of our data suggest that subjects were able to cancel an upcoming movement until a point of no return was reached around 200 ms before movement onset. If the stop signal occurs later than 200 ms before EMG onset, the subject cannot avoid moving."
+  quote: "several aspects of our data suggest that subjects were able to cancel an upcoming movement until a point of no return was reached around 200 ms before movement onset. If the stop signal occurs later than 200 ms before EMG onset, the subject cannot avoid moving. However, up until a second point of no return is reached (after movement onset), participants can still avoid completing the movement."
   status: unverified
 
 stetson-2007-time-dilation:

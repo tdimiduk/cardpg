@@ -39,6 +39,27 @@ import Design.Bundle
   , computeDynamicFence
   , renderBundle
   )
+import Design.CitationTrace
+  ( AuditBucket (..)
+  , CitationUsage (..)
+  , Hop2Resolution (..)
+  , HopResolution (..)
+  , LineWindow (..)
+  , PlanOptions (..)
+  , TraceOptions (..)
+  , collectPrimaryWindows
+  , defaultPlanOptions
+  , defaultTraceOptions
+  , mergeWindows
+  , planAuditBuckets
+  , planDocumentBuckets
+  , renderManifest
+  , renderPlan
+  , renderSlices
+  , scanCitationIdsInRange
+  , scanCitationUsages
+  , traceCitations
+  )
 import Design.Citations
   ( CitationAuditOptions (..)
   , CitationFailure (..)
@@ -108,6 +129,7 @@ tests =
     , test_cardManagement
     , test_bundler
     , test_citations
+    , test_citationTrace
     , test_designViewer
     ]
 
@@ -1119,6 +1141,305 @@ test_citations =
                   }
             resOrphan.orphanSidecars @?= Set.singleton "research/synthesis/orphan.citations.yaml"
             resOrphan.hasFatalError @?= True
+    ]
+
+test_citationTrace :: TestTree
+test_citationTrace =
+  testGroup
+    "Citation Trace CLI"
+    [ testCase
+        "Scans multi-line usages, ATX headings, and co-cited neighbors while skipping frontmatter/code"
+        $ do
+          let md =
+                T.unlines
+                  [ "---"
+                  , "title: \"Armor Dynamics\""
+                  , "notes: \"Ignore [^fm-ignore]\""
+                  , "---"
+                  , ""
+                  , "# Armor Dynamics"
+                  , ""
+                  , "## 1. Shield Mechanics"
+                  , ""
+                  , "Active deflection[^a][^b] beats static[^a] and ignores `[^inline-code]`."
+                  , ""
+                  , "```markdown"
+                  , "Ignore fenced[^fence-ignore]"
+                  , "```"
+                  , ""
+                  , "## 2. Blunt Trauma"
+                  , ""
+                  , "Second mention[^a] with new neighbor[^c]."
+                  ]
+              usages = scanCitationUsages md
+          Map.keysSet usages @?= Set.fromList ["a", "b", "c"]
+          case Map.lookup "a" usages of
+            Nothing -> assertFailure "Expected usage for 'a'"
+            Just u -> do
+              u.citingLines @?= [10, 18]
+              u.sectionHeading @?= Just "## 1. Shield Mechanics"
+              u.coCitedIds @?= ["b", "c"]
+          case Map.lookup "b" usages of
+            Nothing -> assertFailure "Expected usage for 'b'"
+            Just u -> do
+              u.citingLines @?= [10]
+              u.sectionHeading @?= Just "## 1. Shield Mechanics"
+              u.coCitedIds @?= ["a"]
+          case Map.lookup "c" usages of
+            Nothing -> assertFailure "Expected usage for 'c'"
+            Just u -> do
+              u.citingLines @?= [18]
+              u.sectionHeading @?= Just "## 2. Blunt Trauma"
+              u.coCitedIds @?= ["a"]
+    , testCase "Slices 1-based ranges for sub-citation extraction" $ do
+        let extMd =
+              T.unlines
+                [ "# Extraction"
+                , "Line 2[^sub1]"
+                , "Line 3[^sub2] and `[^code-ignored]` and [^sub1]"
+                , "Line 4[^sub3]"
+                ]
+        scanCitationIdsInRange 2 3 extMd @?= ["sub1", "sub2"]
+        scanCitationIdsInRange 3 2 extMd @?= ["sub1", "sub2"]
+        scanCitationIdsInRange 4 4 extMd @?= ["sub3"]
+    , testCase "Merges overlapping and adjacent line windows" $ do
+        mergeWindows [(10, 20), (21, 30), (50, 60), (15, 25), (60, 70)]
+          @?= [(10, 30), (50, 70)]
+        mergeWindows [] @?= []
+    , testCase "Plans shared-source buckets preserving co-cited keys, max-bucket splitting, and filters" $ do
+        let md =
+              T.unlines
+                [ "# Synthesis"
+                , ""
+                , "## 1. Shields"
+                , "Claim[^s1][^p1] and more[^s2] and[^s3] and[^s4] and[^s5]."
+                , ""
+                , "## 2. Empirical Gaps"
+                , "Gap claim[^g1] and vetted[^v1]."
+                ]
+            usages = scanCitationUsages md
+            mkFn cid src st =
+              CitationFootnote
+                { footnoteId = cid
+                , docPath = "doc.citations.yaml"
+                , lineNum = 1
+                , source = Just src
+                , locator = Nothing
+                , quote = Just "q"
+                , epistemicGrade = Nothing
+                , status = st
+                }
+            fns =
+              [ mkFn "s1" "extractions/shields.md" "unverified"
+              , mkFn "p1" "warming-2016-primary" "unverified"
+              , mkFn "s2" "extractions/shields.md" "unverified"
+              , mkFn "s3" "extractions/shields.md" "unverified"
+              , mkFn "s4" "extractions/shields.md" "unverified"
+              , mkFn "s5" "extractions/shields.md" "unverified"
+              , mkFn "g1" "extractions/gaps.md" "unverified"
+              , mkFn "v1" "extractions/shields.md" "[vetted: alice 2026-11-27]"
+              ]
+            opts =
+              defaultPlanOptions
+                { maxBucket = 4
+                , excludeVetted = True
+                , excludeGaps = True
+                }
+            buckets = planAuditBuckets opts usages fns
+        -- Same-source co-cited keys stay grouped and split cleanly at maxBucket=4;
+        -- different-source key p1 gets its own bucket; vetted v1 and gap g1 are excluded.
+        map (.citeIds) buckets @?= [["s1", "s2", "s3", "s4"], ["s5"], ["p1"]]
+        assertBool "Excluded vetted" (all (\b -> "v1" `notElem` b.citeIds) buckets)
+        assertBool "Excluded gaps" (all (\b -> "g1" `notElem` b.citeIds) buckets)
+
+        -- Co-cited pair within same source stays atomic when packing into maxBucket=3:
+        -- s1 alone (size 1), s2 alone (size 1), then s3+s4 co-cited (size 2) -> [s1, s2], [s3, s4]
+        let mdSplit =
+              T.unlines
+                [ "# Synthesis"
+                , "## 1. Shields"
+                , ""
+                , "Line 4[^s1]."
+                , "Line 5[^s2]."
+                , "Co-cited[^s3][^s4]."
+                ]
+            usagesSplit = scanCitationUsages mdSplit
+            splitBuckets =
+              planAuditBuckets
+                defaultPlanOptions{maxBucket = 3}
+                usagesSplit
+                [ mkFn "s1" "extractions/shields.md" "unverified"
+                , mkFn "s2" "extractions/shields.md" "unverified"
+                , mkFn "s3" "extractions/shields.md" "unverified"
+                , mkFn "s4" "extractions/shields.md" "unverified"
+                ]
+        map (.citeIds) splitBuckets @?= [["s1", "s2"], ["s3", "s4"]]
+        let renderedPlan = renderPlan "design/research/synthesis/test.md" defaultPlanOptions{maxBucket = 3} splitBuckets
+        assertBool
+          "Plan includes ready-to-run command"
+          ("./scripts/citation-trace design/research/synthesis/test.md s1 s2" `T.isInfixOf` renderedPlan)
+    , testCase "Returns actionable error when target document lacks a .citations.yaml sidecar" $ do
+        sysTmp <- getTemporaryDirectory
+        let tmpRoot = sysTmp </> "cardpg-trace-no-sidecar-test"
+        bracket
+          (removePathForcibly tmpRoot >> createDirectoryIfMissing True tmpRoot >> pure tmpRoot)
+          removePathForcibly
+          $ \root -> do
+            let docPath = root </> "orphan.md"
+            TIO.writeFile docPath "# Orphan\n\nNo sidecar[^a].\n"
+            resTrace <- traceCitations (defaultTraceOptions root (root </> "sources")) docPath ["a"]
+            case resTrace of
+              Left err -> assertBool "Mentions missing sidecar" (".citations.yaml" `T.isInfixOf` err)
+              Right _ -> assertFailure "Expected Left for missing sidecar"
+            resPlan <- planDocumentBuckets root docPath defaultPlanOptions
+            case resPlan of
+              Left err -> assertBool "Mentions missing sidecar in plan" (".citations.yaml" `T.isInfixOf` err)
+              Right _ -> assertFailure "Expected Left for missing sidecar in plan"
+    , testCase "Resolves 1-hop and 2-hop citations with padded windows, epistemic_grade, and slices" $ do
+        sysTmp <- getTemporaryDirectory
+        let tmpRoot = sysTmp </> "cardpg-trace-hops-test"
+        bracket
+          (removePathForcibly tmpRoot >> createDirectoryIfMissing True tmpRoot >> pure tmpRoot)
+          removePathForcibly
+          $ \root -> do
+            let sourcesRoot = root </> "design" </> "research" </> "sources"
+                bundleDir = sourcesRoot </> "verisimilitude" </> "primary-2020"
+                extrDir = root </> "design" </> "research" </> "extractions"
+                synDir = root </> "design" </> "research" </> "synthesis"
+                primaryPath = bundleDir </> "extracted.txt"
+                extrPath = extrDir </> "armor.md"
+                extrSc = sidecarPathFor extrPath
+                synPath = synDir </> "combat.md"
+                synSc = sidecarPathFor synPath
+            createDirectoryIfMissing True bundleDir
+            createDirectoryIfMissing True extrDir
+            createDirectoryIfMissing True synDir
+
+            -- Primary vaulted source (15 lines)
+            TIO.writeFile
+              primaryPath
+              ( T.unlines
+                  [ "Line 1 header"
+                  , "Line 2 intro"
+                  , "Line 3 context"
+                  , "Line 4 context"
+                  , "Line 5: Peak blunt force was 4.2 kN across trials."
+                  , "Line 6 followup"
+                  , "Line 7 context"
+                  , "Line 8 context"
+                  , "Line 9 context"
+                  , "Line 10: Shield boss deflected the blade cleanly."
+                  , "Line 11 followup"
+                  , "Line 12 context"
+                  , "Line 13 context"
+                  , "Line 14 context"
+                  , "Line 15 footer"
+                  ]
+              )
+
+            -- Extraction document (1-hop -> primary)
+            TIO.writeFile
+              extrPath
+              ( T.unlines
+                  [ "# Armor Extraction"
+                  , ""
+                  , "## Blunt Force"
+                  , "- Measured peak blunt force of 4.2 kN.[^p-blunt]"
+                  ]
+              )
+            TIO.writeFile
+              extrSc
+              ( T.unlines
+                  [ "p-blunt:"
+                  , "  source: primary-2020"
+                  , "  locator: \"Methods ([extracted.txt#L5](../sources/verisimilitude/primary-2020/extracted.txt#L5))\""
+                  , "  quote: \"Peak blunt force was 4.2 kN across trials.\""
+                  , "  epistemic_grade: instrumented_lab"
+                  , "  status: unverified"
+                  ]
+              )
+
+            -- Synthesis document (2-hop via extraction + 1-hop direct to primary)
+            TIO.writeFile
+              synPath
+              ( T.unlines
+                  [ "# Combat Synthesis"
+                  , ""
+                  , "## Armor & Shields"
+                  , "Blunt trauma reaches 4.2 kN[^syn-blunt] while boss deflects[^syn-boss]."
+                  ]
+              )
+            TIO.writeFile
+              synSc
+              ( T.unlines
+                  [ "syn-blunt:"
+                  , "  source: design/research/extractions/armor.md"
+                  , "  locator: \"Blunt Force ([armor.md#L4](../extractions/armor.md#L4))\""
+                  , "  quote: \"Measured peak blunt force of 4.2 kN.\""
+                  , "  epistemic_grade: synthesis_parameter"
+                  , "  status: unverified"
+                  , ""
+                  , "syn-boss:"
+                  , "  source: primary-2020"
+                  , "  locator: \"Trial 6 ([extracted.txt#L10](../sources/verisimilitude/primary-2020/extracted.txt#L10))\""
+                  , "  quote: \"Shield boss deflected the blade cleanly.\""
+                  , "  epistemic_grade: practitioner_trial"
+                  , "  status: unverified"
+                  ]
+              )
+
+            -- Trace with padLines = 2 (windows [3..7] and [8..12] are adjacent -> merged into [3..12]!)
+            let traceOpts = (defaultTraceOptions root sourcesRoot){padLines = 2}
+            eRes <- traceCitations traceOpts synPath ["syn-blunt", "syn-boss"]
+            case eRes of
+              Left err -> assertFailure ("traceCitations failed: " ++ T.unpack err)
+              Right [rBlunt, rBoss] -> do
+                rBlunt.warnings @?= []
+                rBoss.warnings @?= []
+                (rBlunt.footnote >>= (.epistemicGrade)) @?= Just "synthesis_parameter"
+                (rBoss.footnote >>= (.epistemicGrade)) @?= Just "practitioner_trial"
+                -- 2-hop check for syn-blunt
+                length rBlunt.hop2Resolutions @?= 1
+                case rBlunt.hop2Resolutions of
+                  [h2] -> do
+                    h2.subCiteId @?= "p-blunt"
+                    (h2.subFootnote >>= (.epistemicGrade)) @?= Just "instrumented_lab"
+                    case h2.paddedWindow of
+                      Nothing -> assertFailure "Expected Hop 2 padded window"
+                      Just w -> do
+                        w.startLine @?= 3
+                        w.endLine @?= 7
+                  _ -> assertFailure "Expected 1 Hop 2 resolution"
+                -- 1-hop check for syn-boss
+                rBoss.hop2Resolutions @?= []
+                case rBoss.hop1Window of
+                  Nothing -> assertFailure "Expected Hop 1 padded window"
+                  Just w -> do
+                    w.startLine @?= 8
+                    w.endLine @?= 12
+                -- Adjacent primary windows [3..7] and [8..12] merge into [3..12]
+                let mergedWins = collectPrimaryWindows [rBlunt, rBoss]
+                length mergedWins @?= 1
+                case mergedWins of
+                  [mw] -> do
+                    mw.startLine @?= 3
+                    mw.endLine @?= 12
+                  _ -> assertFailure "Expected 1 merged primary window"
+
+                -- Render manifest and slices
+                let manifest = renderManifest root synPath 2 [rBlunt, rBoss]
+                assertBool
+                  "Manifest contains epistemic_grade"
+                  ("epistemic_grade: synthesis_parameter" `T.isInfixOf` manifest)
+                assertBool "Manifest contains hop2 primary" ("p-blunt" `T.isInfixOf` manifest)
+                assertBool
+                  "Manifest contains merged read window"
+                  ("StartLine: 3 | EndLine: 12" `T.isInfixOf` manifest)
+
+                slices <- renderSlices "design/research/synthesis/combat.md" 2 [rBlunt, rBoss]
+                assertBool "Slices include line 5" ("5 | Line 5: Peak blunt force" `T.isInfixOf` slices)
+                assertBool "Slices include line 10" ("10 | Line 10: Shield boss deflected" `T.isInfixOf` slices)
+              Right other -> assertFailure ("Expected 2 resolutions, got " ++ show (length other))
     ]
 
 test_designViewer :: TestTree
