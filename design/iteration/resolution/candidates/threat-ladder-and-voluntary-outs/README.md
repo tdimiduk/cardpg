@@ -4,12 +4,13 @@
 >
 > **Related Documents:**
 >
-> - [open-design-space.md](../open-design-space.md) — Pipeline stages and core tensions
-> - [table-card-buffer-module.md](table-card-buffer-module.md) — Optional orthogonal `[[Table Card]]` Domain Buffer module / character option
-> - [sacrifice-economy-exploration-seeds.md](sacrifice-economy-exploration-seeds.md) — Variations on sacrifice menus and debt paydown
-> - [resolution-as-negotiation.md](resolution-as-negotiation.md) — Prior exploration of stated intent and structured concessions
-> - [armor-protection-and-combat-dynamics.md](../../../research/synthesis/armor-protection-and-combat-dynamics.md) — Empirical grounding for passive armor vs. active shields, BABT, coverage gradients, and step-function gear degradation
-> - [option-generation-and-bailout-bandwidth.md](../../../research/synthesis/option-generation-and-bailout-bandwidth.md) — Empirical grounding for the 2–3 option ceiling, orthogonal concession channels, and time-horizon bailout limits
+> - [armor-and-table-cards.md](armor-and-table-cards.md) — Concrete prototypes for passive worn armor, active shields (Ready Loadout Outs), and non-combat Table Cards
+> - [open-design-space.md](../../open-design-space.md) — Pipeline stages and core tensions
+> - [table-card-buffer-module.md](../table-card-buffer-module.md) — Optional orthogonal `[[Table Card]]` Domain Buffer module / character option
+> - [sacrifice-economy-exploration-seeds.md](../sacrifice-economy-exploration-seeds.md) — Variations on sacrifice menus and debt paydown
+> - [resolution-as-negotiation.md](../resolution-as-negotiation.md) — Prior exploration of stated intent and structured concessions
+> - [armor-protection-and-combat-dynamics.md](../../../../research/synthesis/armor-protection-and-combat-dynamics.md) — Empirical grounding for passive armor vs. active shields, BABT, coverage gradients, and step-function gear degradation
+> - [option-generation-and-bailout-bandwidth.md](../../../../research/synthesis/option-generation-and-bailout-bandwidth.md) — Empirical grounding for the 2–3 option ceiling, orthogonal concession channels, and time-horizon bailout limits
 
 ---
 
@@ -58,7 +59,7 @@ When Stage 2 finishes with raw Impact $I$, the defender sees **both** the Threat
 
 ### Primitive 3: Tag-Based Passive Armor & Non-Combat Table Cards
 
-Mirroring the empirical split between **passive worn armor** and **active shields** in [armor-protection-and-combat-dynamics.md](../../../research/synthesis/armor-protection-and-combat-dynamics.md), defensive Table Cards operate through two distinct, card-local mechanisms rather than flat Stage 2 subtraction:
+Mirroring the empirical split between **passive worn armor** and **active shields** in [armor-protection-and-combat-dynamics.md](../../../../research/synthesis/armor-protection-and-combat-dynamics.md), defensive Table Cards operate through two distinct, card-local mechanisms rather than flat Stage 2 subtraction (see [armor-and-table-cards.md](armor-and-table-cards.md) for concrete prototypes):
 
 - **Active Gear, Stances & Prep → Ready Loadout Outs:** Shields, parrying tools, climbing kits, and social leverage contribute active Voluntary Outs (subject to the `1–2` Ready limit and step-function damage/consumption).
 - **Passive Worn Armor → Threat Ladder Modifiers by Tag:** Worn armor rewrites or shifts the incoming Threat Ladder based on attack modality and coverage:
