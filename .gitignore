@@ -9,6 +9,7 @@
 cardpg.code-workspace
 catalog.*
 db
+.agents/teamwork
 
 # Temporary while we are still iterating on the parsers
 data/cards/encounters
