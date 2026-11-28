@@ -1,48 +1,52 @@
-# Candidate Seed: `[[Table Card]]` Domain Buffers (Orthogonal Module / Character Option)
+# Candidate Seed: `[[Table Card]]` Domain Buffers
 
-> **Status:** Orthogonal Exploration Seed (Not a standalone Stage 3 engine—designed to slot onto almost any Impact-based resolution mechanic as an optional **rules module** or **character option**, requiring zero core-rules presence)
+> **Status:** Orthogonal Exploration Seed (Optional **rules module** or **character option**)
 >
 > **Related Documents:**
 >
 > - [open-design-space.md](../open-design-space.md) — Pipeline stages and core tensions
-> - [threat-ladder-and-voluntary-outs.md](threat-ladder-and-voluntary-outs.md) — Where this idea originally grew before being split out as an orthogonal layer
-> - [resilience-and-tag-escalation/README.md](resilience-and-tag-escalation/README.md) — Alternative Stage 3 candidate where Buffers could also slot in cleanly
+> - [threat-ladder-and-voluntary-outs.md](threat-ladder-and-voluntary-outs.md) — Stage 3 candidate where Buffers can smooth ladder breakpoints
+> - [resilience-and-tag-escalation/README.md](resilience-and-tag-escalation/README.md) — Stage 3 candidate where Buffers can pad `Resilience` thresholds
 > - [consequence-progression-design-space.md](../consequence-progression-design-space.md) — Empirical framing of active compensation buffers above Type II cliffs
 
 ---
 
-## 1. Core Pitch
+## 1. What Is a Domain Buffer?
 
-Rather than baking a buffer track into the core resolution rules, **Domain Buffers** can live entirely on modular **`[[Table Card]]`s** (e.g., _Guard / Poise_, _Composure_, _Footing_, _Momentum_). Each Buffer card prints its own Impact-absorption trigger, capacity, and recovery `Action:`.
+A **Domain Buffer** is a modular **`[[Table Card]]`** representing a character's active, recoverable cushion in a specific fictional domain—such as **Guard / Poise** (melee), **Composure** (social), or **Footing** (athletics/traversal).
 
-Because it needs **no core-rules presence** (aligned with the **10x Rule of Core Complexity**), this mechanism is cleanly separable from whichever Stage 3 resolution engine we adopt:
+Mechanically, each Buffer `[[Table Card]]` sits in play on the character's tableau and prints three things:
 
-- **As an Optional Rules Module:** Groups that want finer tactical pacing and active recovery loops can deal standard domain Buffer cards to PCs at the start of a scene or campaign.
-- **As a Character Option (Talents / Stances / Archetypes):** Even in a lean core game with no universal buffers, specific builds can opt into the extra tracking for tactical depth—e.g., a trained duelist taking a _Guard_ stance card, a courtier holding _Composure_, or a veteran mountaineer holding _Footing_. Players who want simpler turns simply skip buffer-based options.
-
-This turns Buffer management into a clean, opt-in **complexity vs. tactical depth** trade-off rather than mandatory bookkeeping for every table and every character.
-
----
-
-## 2. How It Slots Into Any Resolution Engine
-
-Whenever Stage 2 produces raw numeric `Impact` ($I$) heading into Stage 3, a character with an active Buffer `[[Table Card]]` matching the threat's domain can spend capacity on that card to reduce $I$ (typically `-1` per pip/slot) before Stage 3 resolves:
-
-- **With [Threat Ladder & Voluntary Outs](threat-ladder-and-voluntary-outs.md):** Provides smooth **`-1` breakpoint padding** when drawn Voluntary Outs leave the defender 1 point short of stepping down a Threat Ladder rung, and acts as an escape hatch against an ugly drawn Sacrifice Menu (under **Reveal-First** timing).
-- **With [Resilience & Tag Escalation](resilience-and-tag-escalation/README.md):** Lets a defender shave 1–2 points off $I$ to drop below a `Resilience` threshold or avoid an extra severity draw, trading future action economy (to clear the Buffer) for immediate trauma avoidance.
-- **With Non-Combat / Exploration Resolution:** Cleanly separates domains (_Composure_ vs. _Guard_, avoiding Unified Doom) and supports out-of-combat deck cycling / _Presumption of Competence_ when Buffer cards clear easily between scenes.
+1. **Domain & Trigger:** What kind of incoming threat it can absorb (e.g., melee strikes, social pressure, balance hazards).
+2. **Capacity:** A small, finite pool (e.g., `2–4` pips/slots, or a small stack of parked cards) that the defender can spend to reduce Stage 2 `Impact` ($I$)—typically `-1` Impact per unit spent—before Stage 3 converts remaining Impact into lasting consequences.
+3. **Recovery `Action:`** (and/or between-scene reset): How the character clears spent capacity to restore the Buffer.
 
 ---
 
-## 3. Known Structural Risks to Solve Before Adopting
+## 2. Purpose & Design Space
 
-Even as an optional module or character option, any Buffer `[[Table Card]]` needs to avoid three structural traps:
+In caRdPG, Stage 2 produces numeric `Impact` ($I$) and Stage 3 converts that Impact into concrete consequences. **Domain Buffers** fill an orthogonal design space right at the Stage 2 → Stage 3 seam:
 
-1. **Status-Card Parking Exploit:** If a Buffer works by parking _chosen_ flipped Stage 2 cards out of the cycling deck, defenders are strongly incentivized to park `Injury` (`0/0/0`) and `Fatigue` (`1/1/1`) cards and never clear them—thinning deck clutter for free and circumventing `Injury`'s forced-expend rule.
-   - _Cleaner Implementations:_
-     - **(a) Non-Status cards only** may be parked under a Buffer (`Fatigue`/`Injury` always go to expended).
-     - **(b) Blind parking** (tuck face-down from the top of the deck or from shuffled flips, removing card-selection cherry-picking).
-     - **(c) Drop card-parking entirely** and track Buffer capacity with simple pips/tokens/slots on the `[[Table Card]]`.
+- **Active Compensation vs. Lasting Harm:** Models the difference between absorbing shock through trained posture, breath, or composure versus suffering an actual injury, broken piece of gear, or lasting social fallout (mirroring the active compensation buffers above Type II cliffs in [consequence-progression-design-space.md](../consequence-progression-design-space.md)).
+- **Domain Separation Without "Unified Doom":** Because each Buffer is a distinct `[[Table Card]]` tied to a domain (_Guard_ vs. _Composure_ vs. _Footing_), taking a punch doesn't drain your diplomatic poise, and losing an argument doesn't break your sword guard.
+- **Zero Core-Rules Presence (10x Rule of Core Complexity):** Because the trigger, capacity, and recovery `Action:` are printed directly on the `[[Table Card]]`, the core resolution rules do not need to mention Buffers at all.
+- **Opt-In Complexity vs. Tactical Depth:** Because it needs no core-rules footprint and operates purely on numeric `Impact` ($I$), this mechanic can be deployed at whatever granularity fits a table or character:
+  - **As an Optional Rules Module:** Groups that enjoy finer tactical pacing and active recovery loops can give baseline Domain Buffer cards to all PCs.
+  - **As a Character Option (Talents / Stances / Archetypes):** Specific builds (or "classes") can opt into the extra tracking for tactical depth—e.g., a trained duelist taking a _Guard_ stance card, a courtier holding _Composure_, or a veteran mountaineer holding _Footing_—while players who prefer simpler turns simply don't take Buffer cards.
+  - **As Temporary Scene Prep:** Characters who prepare ahead of an encounter can earn a one-scene Buffer `[[Table Card]]` (e.g., _Entrenched Position_, _Rehearsed Alibi_).
+- **Out-of-Combat Cycling & _Presumption of Competence_:** If Buffers clear easily between scenes, they let competent characters absorb routine friction during exploration or social play without accumulating permanent trauma, while still creating real resource pressure when multiple hazards hit in the same scene.
+
+---
+
+## 3. Known Structural Risks & Mitigations
+
+Even as an optional module or character option, any Buffer `[[Table Card]]` implementation must solve three structural risks:
+
+1. **Status-Card Parking Exploit:** One way to track Buffer wear physically is to "park" flipped Stage 2 cards onto the Buffer `[[Table Card]]` until cleared. However, if defenders can park _chosen_ flipped cards out of their cycling deck, they are strongly incentivized to park `Injury` (`0/0/0`) and `Fatigue` (`1/1/1`) cards and never clear them—thinning deck clutter for free and circumventing `Injury`'s forced-expend rule.
+   - _Clean Mitigations:_
+     - **(a) Simple Pips / Tokens (No Card-Parking):** Track Buffer wear with tokens/pips on the `[[Table Card]]`, keeping the cycling deck completely untouched.
+     - **(b) Non-Status Cards Only:** If using card-parking, only standard deck cards may be parked under a Buffer (`Fatigue`/`Injury` always go to expended).
+     - **(c) Blind Parking:** Tuck face-down from the top of the deck or from shuffled flips, removing card-selection cherry-picking.
 2. **Recovery Tightrope:** Tuning the recovery `Action:` walks a narrow line between **recovery-stasis loops** (if clearing is too expensive, players spend every turn resetting) and **small attacks vanishing harmlessly** (if clearing is too cheap, especially when stacked with passive armor).
 3. **Redundancy vs. Core Mitigation:** If the host Stage 3 engine already gives defenders ample softening tools (e.g., 2–3 live Voluntary Outs per hit, or generous `Resilience` soak), a Buffer card must offer a distinct tactical niche (such as `-1` breakpoint smoothing or domain-specific recovery) rather than pure extra sponginess.
 
@@ -50,6 +54,6 @@ Even as an optional module or character option, any Buffer `[[Table Card]]` need
 
 ## 4. Open Design Questions
 
-1. **Tracking Mechanism:** Is pip/token capacity on the `[[Table Card]]` strictly cleaner than card-parking, or does card-parking (with the non-Status or blind-tuck guardrail) create desirable deck-cycling tension?
+1. **Tracking Mechanism:** Is pip/token capacity on the `[[Table Card]]` strictly cleaner than card-parking, or does card-parking (with a non-Status or blind-tuck guardrail) create desirable deck-cycling tension?
 2. **Timing Window:** Should a Buffer card be spendable **Reveal-First** (after seeing the Stage 3 offer/threat, maximizing tactical value as a breakpoint smoother) or **Pre-Reveal** (as a risk-management bet), or should the timing simply inherit from the host resolution engine?
-3. **Deployment Scope:** Does this shine brightest as a **character-build option** (distinctive stances/talents for defensive specialists), a **table-wide optional module**, or **temporary scene prep** (e.g., an _Entrenched_ or _Prepared Position_ Table Card earned before an encounter)?
+3. **Primary Deployment Scope:** Should Domain Buffers be designed primarily as **character-build options** (distinctive stances/talents for defensive specialists), a **table-wide optional module**, or **temporary scene prep**?

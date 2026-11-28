@@ -5,7 +5,7 @@
 > **Related Documents:**
 >
 > - [open-design-space.md](../open-design-space.md) — Pipeline stages and core tensions
-> - [table-card-buffer-module.md](table-card-buffer-module.md) — Split-out orthogonal `[[Table Card]]` Buffer module / character option
+> - [table-card-buffer-module.md](table-card-buffer-module.md) — Optional orthogonal `[[Table Card]]` Domain Buffer module / character option
 > - [sacrifice-economy-exploration-seeds.md](sacrifice-economy-exploration-seeds.md) — Variations on sacrifice menus and debt paydown
 > - [resolution-as-negotiation.md](resolution-as-negotiation.md) — Prior exploration of stated intent and structured concessions
 > - [armor-protection-and-combat-dynamics.md](../../../research/synthesis/armor-protection-and-combat-dynamics.md) — Empirical grounding for passive armor vs. active yielding, posture breaking, and equipment sacrifice
@@ -20,8 +20,6 @@ Rather than converting Stage 2 `Impact` ($I$) into consequences via a passive lo
 2. **Voluntary Outs (Defender's Drawn Sacrifice Menu):** After Stage 2 produces raw Impact ($I$), the defender sees a small drawn menu of **2–3 Voluntary Outs** (positional, gear, tempo, or resource trade-offs, each absorbing a fixed `1–3` Impact). The defender chooses which outs to pay to **walk the blow down the Threat Ladder**, then suffers whatever rung $I_{\text{rem}}$ lands on.
 
 Separating **Voluntary Outs** (fixed `-1` to `-3` Impact absorption) from **Unmitigated Harm** (the Threat Ladder) aims to avoid both the "Big Hit vs. Small Hit" flat-deck inversion and blind commitment traps, while keeping Stage 3 to a **single reveal-first decision gate**.
-
-_(Note: An optional `[[Table Card]]` Buffer layer was previously bundled here and has been split into [table-card-buffer-module.md](table-card-buffer-module.md) as an orthogonal rules module / character option that can slot onto this or any other Impact-based resolution engine.)_
 
 ---
 
