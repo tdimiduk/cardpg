@@ -6,6 +6,9 @@ These standards apply to all AI personas operating within the `cardpg` project.
 
 Active documents in the `design/` directory represent current thinking and rules, and are updated directly in place. Historical reference materials and superseded ideas are preserved in `design/archive/` and permanently tracked in Git history.
 
+- **Write in the Timeless Present (No Diff-Narration):** Describe what the current design _is_, as if the reader has never seen prior drafts or the conversation that produced the edit. Do not embed change history or contrastive holdovers into core definitions or pitches (e.g., _"Rather than X..."_, _"Instead of Y..."_, _"no longer..."_, _"eliminating the need for Z..."_, or unexplained references to deleted subsystems).
+- **Isolate Comparisons & Rationale:** If contrasting against prior art or rejected alternatives is genuinely useful, place it in a clearly labeled section (e.g., `Prior Art`, `Tensions`, or `Rejected Alternatives`) with links or brief context—and keep explanations of _what changed_ in the chat reply or Git commit message rather than the document prose.
+
 ## 2. Conflict Resolution ("Flag & Investigate")
 
 - **Design vs. Reality:** If a Design Precept or game mechanic conflicts with research, follow the "Flag & Investigate" protocol:
