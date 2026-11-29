@@ -5,12 +5,9 @@ module Frontend.Editor
   ( editorWidget
   ) where
 
-import Control.Lens ((&), (.~))
-import Control.Monad (join)
 import Control.Monad.Fix (MonadFix)
 import Data.Aeson (toJSON)
-import Data.Default (def)
-import Data.List.NonEmpty (NonEmpty, nonEmpty)
+import Data.List.NonEmpty (nonEmpty)
 import Data.Map qualified as Map
 import Data.Maybe (fromMaybe, mapMaybe)
 import Data.Text (Text)
@@ -21,19 +18,16 @@ import Reflex.Dom.Core hiding (button, mapMaybe)
 
 -- Core imports
 import Core.Card
-import Core.DSL (TextRep, parseText)
+import Core.DSL (parseText)
 import Core.NonEmptyText (getRawText, mkNonEmptyText, unsafeNonEmptyText)
 import Core.RichText (unsafeSimpleString)
-import Core.Rules (AttackDef, Rule (..))
-import Core.Stats (Stats (..))
 import Core.Util (tshow)
 
 -- Styling & UI imports
 
 import Api.Request (ApiRequest (SaveCustomCard))
 import Frontend.Card
-  ( CardSettings (..)
-  , renderConsequenceCardWith
+  ( renderConsequenceCardWith
   , renderCoreCardWith
   , renderEncounterCardWith
   , renderItemCardWith
@@ -45,7 +39,7 @@ import Frontend.Style (Style)
 import Frontend.Style qualified as Style
 import Frontend.Style.Common (classNames, componentS, divS, elS)
 import Frontend.Style.DSL qualified as S
-import Frontend.Style.Layout (col, colWith, row)
+import Frontend.Style.Layout (col, colWith)
 import Frontend.UI.Button (ButtonConfig, ButtonSize (..), ButtonVariant (..), button)
 
 data CardCategory
@@ -82,7 +76,7 @@ textField labelText placeholderVal = col $ do
     inputElement $
       def
         & initialAttributes
-          .~ ("class" =: classNames inputStyle <> "placeholder" =: placeholderVal)
+        .~ ("class" =: classNames inputStyle <> "placeholder" =: placeholderVal)
   return $ _inputElement_value ie
 
 textareaField :: (DomBuilder t m) => Text -> Text -> m (Dynamic t Text)
@@ -92,8 +86,8 @@ textareaField labelText placeholderVal = col $ do
     textAreaElement $
       def
         & textAreaElementConfig_elementConfig
-          . elementConfig_initialAttributes
-          .~ ("class" =: classNames textareaStyle <> "placeholder" =: placeholderVal <> "rows" =: "4")
+        . elementConfig_initialAttributes
+        .~ ("class" =: classNames textareaStyle <> "placeholder" =: placeholderVal <> "rows" =: "4")
   return $ _textAreaElement_value ta
 
 parseNum :: Text -> Int
@@ -146,7 +140,7 @@ editorWidget = componentS
           dropdown CatCore (constDyn categories) $
             def
               & dropdownConfig_attributes
-                .~ constDyn ("class" =: classNames inputStyle)
+              .~ constDyn ("class" =: classNames inputStyle)
         let catDyn = _dropdown_value catDropdown
 
         -- Common Fields
@@ -169,11 +163,16 @@ editorWidget = componentS
         saveClick <-
           button
             ( (def :: ButtonConfig t)
-                & #variant .~ VariantPrimary
-                & #fullWidth .~ True
-                & #size .~ SizeMedium
-                & #extraStyle .~ S.mt S.S4
-                & #disabled .~ hasErrorDyn
+                & #variant
+                .~ VariantPrimary
+                & #fullWidth
+                .~ True
+                & #size
+                .~ SizeMedium
+                & #extraStyle
+                .~ S.mt S.S4
+                & #disabled
+                .~ hasErrorDyn
             )
             $ text "Save Card to DB"
 
@@ -255,7 +254,7 @@ coreFieldsWidget nameDyn = do
         let linesOfRules = filter (not . T.null . T.strip) (T.lines rulesVal)
          in mapM
               ( \(idx, line) -> case parseSingleRule line of
-                  Left err -> Left $ "Line " <> tshow idx <> ": " <> T.pack err
+                  Left err -> Left $ "Line " <> tshow (idx :: Integer) <> ": " <> T.pack err
                   Right r -> Right r
               )
               (zip [1 ..] linesOfRules)
@@ -475,7 +474,7 @@ consequenceFieldsWidget nameDyn = do
         let linesOfRules = filter (not . T.null . T.strip) (T.lines rulesVal)
          in mapM
               ( \(idx, line) -> case parseSingleRule line of
-                  Left err -> Left $ "Line " <> tshow idx <> ": " <> T.pack err
+                  Left err -> Left $ "Line " <> tshow (idx :: Integer) <> ": " <> T.pack err
                   Right r -> Right r
               )
               (zip [1 ..] linesOfRules)
