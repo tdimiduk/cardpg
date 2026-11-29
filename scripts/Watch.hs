@@ -232,7 +232,7 @@ getGhciWatchArgs mode =
   where
     mkArgs folder component mainModule extraWatches =
       [ "--command"
-      , "cabal repl " <> component
+      , "cabal repl --disable-multi-repl " <> component
       , "--test-ghci"
       , mainModule
       , "--restart-glob"
