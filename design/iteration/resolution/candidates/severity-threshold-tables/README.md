@@ -5,7 +5,7 @@
 > **Related Documents:**
 >
 > - [placement-and-rationale.md](placement-and-rationale.md) — Architectural rationale, placement model comparison, alpha-strike math, and historical context
-> - [threat-ladder-and-voluntary-outs/README.md](../threat-ladder-and-voluntary-outs/README.md) — Primary companion candidate supplying the Stage 3 Voluntary Outs buffer
+> - [voluntary-outs/README.md](../voluntary-outs/README.md) — Primary companion candidate supplying the Stage 3 Voluntary Outs buffer
 > - [open-design-space.md](../../open-design-space.md) — Resolution pipeline stages and core design tensions
 
 ---
@@ -60,7 +60,7 @@ Each worn armor or domain defense card uses a compact two-part structure:
 - **Unarmored Baseline:** `1–2` Minor · `3–4` Moderate · `5–6` Severe · `7+` Out
 - **Gambeson:** `1–2` Minor · `3–5` Moderate · `6–7` Severe · `8+` Out
 - **Breastplate & Open Helm:** `1–2` Minor · `3–4` Moderate · `5–7` Severe · `8+` Out
-  - `vs. [Cut] / [Pierce]:` `-1 Impact`
+  - `vs. [Cut] / [Pierce] (3+ Impact):` `-1 Impact` _(protects vitals on Moderate+ hits without zeroing out glancing `1–2` limb/face wounds or needing a `min` floor)_
 - **Full Harness:** `1` None · `2–4` Minor · `5–7` Moderate · `8–9` Severe · `10+` Out
   - `vs. [Cut]:` `-3 Impact`, convert remaining harm to `[Blunt]`
   - `vs. [Pierce]:` `-2 Impact`
@@ -79,7 +79,7 @@ Creature durability uses the exact same defender-table primitive:
 
 ## 4. Pipeline Interface & Companion Buffer
 
-This primitive is strictly a Stage 3 mapping from unabsorbed $I_{\text{rem}}$ to a severity tier. Its working Core Baseline (`7+` Out) is calibrated to pair with a **Stage 3 fresh-peer mitigation buffer**—such as [Voluntary Outs](../threat-ladder-and-voluntary-outs/README.md)—with three expected properties:
+This primitive is strictly a Stage 3 mapping from unabsorbed $I_{\text{rem}}$ to a severity tier. Resolution order in Stage 3 is: **1. Stage 2 raw $I$ → 2. Passive Defender Qualifiers & conversions → 3. Voluntary Outs → 4. Threshold Table Lookup**. Its working Core Baseline (`7+` Out) is calibrated to pair with a **Stage 3 fresh-peer mitigation buffer**—such as [Voluntary Outs](../voluntary-outs/README.md)—with three expected properties:
 
 1. **Fresh-Peer Buffer (~`3–6` Impact on demand):** Keeps fresh PCs and peer foes out of single-blow `Out` range even against large committed or freeform attacks.
 2. **Gradual Erosion Over a Fight:** Light-to-medium hits (`I = 2–4`) either land intermediate harm or force the defender to spend gear/loadout outs and accept positional sacrifices (`Cornered`, `Prone`) that narrow future options. Once that buffer wears down, a solid hit lands cleanly on `Out` through the same base table.

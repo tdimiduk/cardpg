@@ -1,6 +1,6 @@
 # Exploration Seeds: Sacrifice-Economy & Consequence-Offer Variations
 
-> **Purpose:** Preserve promising mechanical variations and fallback designs for "what do you sacrifice?" resolution systems—supporting and contrasting with [threat-ladder-and-voluntary-outs/README.md](threat-ladder-and-voluntary-outs/README.md) (and the optional [table-card-buffer-module.md](table-card-buffer-module.md)).
+> **Purpose:** Preserve promising mechanical variations and fallback designs for "what do you sacrifice?" resolution systems—supporting and contrasting with [voluntary-outs/README.md](voluntary-outs/README.md) (and the optional [table-card-buffer-module.md](table-card-buffer-module.md)).
 
 ---
 
