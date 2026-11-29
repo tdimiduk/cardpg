@@ -3,7 +3,7 @@ module Main where
 import Control.Concurrent (threadDelay)
 import qualified Control.Exception as E
 import Control.Monad (forM, forM_, void)
-import Data.Maybe (catMaybes)
+import Data.Maybe (catMaybes, fromMaybe)
 import Data.Time.Clock (UTCTime)
 import System.Directory
   ( doesDirectoryExist
@@ -68,7 +68,8 @@ watchClient = runWithRetry action clientWatchedPaths
   where
     action = do
       putStrLn "Starting ghciwatch for client..."
-      runWatch Client
+      cssLock <- fromMaybe "/tmp/cardpg-css.lock" <$> lookupEnv "CARDPG_CSS_LOCK"
+      runWatch (Client cssLock)
 
 watchServer :: IO ()
 watchServer = do
@@ -202,12 +203,12 @@ ensureAbsolutePathEnv root varName defaultRelPath = do
         Nothing -> root </> defaultRelPath
   setEnv varName resolved
 
-data Mode = Client | Server
+data Mode = Client FilePath | Server
 
 cleanupLingering :: Mode -> IO ()
 cleanupLingering mode = do
   let patterns = case mode of
-        Client -> ["Frontend.Devel.devMain", "client-0.1.0.0-inplace"]
+        Client _ -> ["Frontend.Devel.devMain", "client-0.1.0.0-inplace"]
         Server -> ["server-devel"]
   forM_ patterns $ \p ->
     catchIOError (void $ rawSystem "pkill" ["-15", "-f", p]) (\_ -> return ())
@@ -220,12 +221,12 @@ runWatch mode = do
 getGhciWatchArgs :: Mode -> [String]
 getGhciWatchArgs mode =
   case mode of
-    Client ->
+    Client cssLock ->
       mkArgs "client" "lib:client" "Frontend.Devel.devMain" ["client/static"]
         ++ [ "--reload-glob"
            , "client/static/*.json"
            , "--after-reload-shell"
-           , "flock \"${CARDPG_CSS_LOCK:-/tmp/cardpg-css.lock}\" true"
+           , "flock " ++ cssLock ++ " true"
            ]
     Server -> mkArgs "server" "exe:server-devel" "Main.main" ["server/app"]
   where
