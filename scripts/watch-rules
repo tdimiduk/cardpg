@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+outputs_stale() {
+  local outputs=(
+    "$ROOT_DIR/client/static/rules.json"
+    "$ROOT_DIR/client/static/glossary-ast.json"
+    "$ROOT_DIR/client/static/colors.json"
+    "$ROOT_DIR/export/glossary.json"
+  )
+  local out
+  for out in "${outputs[@]}"; do
+    if [ ! -f "$out" ]; then
+      return 0
+    fi
+    if [ -n "$(find "$ROOT_DIR/design/rules" -maxdepth 1 -name '*.md' -newer "$out" 2>/dev/null | head -n 1)" ]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+run_keyword_mod() {
+  local bin
+  bin="$(cabal list-bin tools-hs:exe:keyword-mod 2>/dev/null | head -n 1 || true)"
+  if [ -n "$bin" ] && [ -x "$bin" ] && [ -z "$(find "$ROOT_DIR/tools-hs" -name '*.hs' -newer "$bin" 2>/dev/null | head -n 1)" ]; then
+    "$bin" "$@"
+  else
+    cabal run tools-hs:exe:keyword-mod -- "$@"
+  fi
+}
+
+compile_rules() {
+  cd "$ROOT_DIR"
+  echo "Generating Haskell keyword glossary and JSON export..."
+  run_keyword_mod codegen --fix
+  run_keyword_mod export-glossary --output "$ROOT_DIR/export/glossary.json"
+
+  echo "Compiling markdown rules to Pandoc AST JSON..."
+  pandoc "$ROOT_DIR/design/rules/core-rules.md" \
+    -f markdown+wikilinks_title_after_pipe -t json -o "$ROOT_DIR/client/static/rules.json.tmp"
+  mv -f "$ROOT_DIR/client/static/rules.json.tmp" "$ROOT_DIR/client/static/rules.json"
+
+  pandoc "$ROOT_DIR/design/rules/keyword-glossary.md" \
+    -f markdown+wikilinks_title_after_pipe -t json -o "$ROOT_DIR/client/static/glossary-ast.json.tmp"
+  mv -f "$ROOT_DIR/client/static/glossary-ast.json.tmp" "$ROOT_DIR/client/static/glossary-ast.json"
+
+  pandoc "$ROOT_DIR/design/rules/colors-of-action.md" \
+    -f markdown+wikilinks_title_after_pipe -t json -o "$ROOT_DIR/client/static/colors.json.tmp"
+  mv -f "$ROOT_DIR/client/static/colors.json.tmp" "$ROOT_DIR/client/static/colors.json"
+
+  echo "Rules compilation complete."
+}
+
+case "${1:-watch}" in
+  --once)
+    compile_rules
+    ;;
+  --if-needed)
+    if outputs_stale; then
+      compile_rules
+    else
+      echo "Rules assets up to date."
+    fi
+    ;;
+  watch)
+    if outputs_stale; then
+      compile_rules
+    else
+      echo "Rules assets up to date."
+    fi
+    echo "Rules watcher ready"
+    if ! command -v watchexec >/dev/null 2>&1; then
+      echo "ERROR: watchexec not found in PATH. Please reload direnv / nix develop." >&2
+      exit 1
+    fi
+    cd "$ROOT_DIR"
+    exec watchexec \
+      --watch design/rules \
+      --exts md \
+      --debounce 200ms \
+      --postpone \
+      -- "$SCRIPT_PATH" --once
+    ;;
+  *)
+    echo "Usage: $0 [watch|--once|--if-needed]" >&2
+    exit 1
+    ;;
+esac

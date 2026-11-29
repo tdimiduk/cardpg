@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+LOCK_FILE="${CARDPG_CSS_LOCK:-/tmp/cardpg-css.lock}"
+OUT_CSS="$ROOT_DIR/client/static/atomic.css"
+TMP_CSS="$ROOT_DIR/client/static/atomic.css.tmp"
+
+needs_gen_css_build() {
+  local bin="$1"
+  if [ -z "$bin" ] || [ ! -x "$bin" ]; then
+    return 0
+  fi
+  if [ -n "$(find "$ROOT_DIR/reflex-atomic-css/src" "$ROOT_DIR/reflex-atomic-css/app" "$ROOT_DIR/reflex-atomic-css/reflex-atomic-css.cabal" -newer "$bin" 2>/dev/null | head -n 1)" ]; then
+    return 0
+  fi
+  return 1
+}
+
+run_gen_css() {
+  cd "$ROOT_DIR"
+  (
+    flock 200
+    local bin
+    bin="$(cabal list-bin reflex-atomic-css:gen-css 2>/dev/null | head -n 1 || true)"
+    if needs_gen_css_build "$bin"; then
+      echo "Building reflex-atomic-css:gen-css..."
+      cabal build reflex-atomic-css:gen-css
+      bin="$(cabal list-bin reflex-atomic-css:gen-css 2>/dev/null | head -n 1 || true)"
+    fi
+    if [ -z "$bin" ] || [ ! -x "$bin" ]; then
+      echo "ERROR: Could not locate gen-css binary after build" >&2
+      exit 1
+    fi
+    "$bin" --out "$TMP_CSS"
+    mv -f "$TMP_CSS" "$OUT_CSS"
+  ) 200>"$LOCK_FILE"
+}
+
+case "${1:-watch}" in
+  --once)
+    run_gen_css
+    ;;
+  watch)
+    run_gen_css
+    echo "CSS watcher ready"
+    if ! command -v watchexec >/dev/null 2>&1; then
+      echo "ERROR: watchexec not found in PATH. Please reload direnv / nix develop." >&2
+      exit 1
+    fi
+    cd "$ROOT_DIR"
+    exec watchexec \
+      --watch client/src \
+      --watch reflex-atomic-css/src \
+      --watch reflex-atomic-css/app \
+      --watch reflex-atomic-css/reflex-atomic-css.cabal \
+      --exts hs,cabal \
+      --debounce 100ms \
+      --postpone \
+      -- "$SCRIPT_PATH" --once
+    ;;
+  *)
+    echo "Usage: $0 [watch|--once]" >&2
+    exit 1
+    ;;
+esac

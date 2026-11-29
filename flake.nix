@@ -286,6 +286,7 @@
               pkgs.poppler-utils
               pkgs.jq
               pkgs.ghciwatch
+              pkgs.watchexec
               pkgs.caddy
               pkgs.postgresql
               pkgs.pkg-config
