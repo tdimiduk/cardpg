@@ -5,6 +5,7 @@
 > **Related Documents:**
 >
 > - [armor-and-table-cards.md](armor-and-table-cards.md) — Inital (flawed) AI draft of concrete prototypes for passive worn armor, active shields (Ready Loadout Outs), and non-combat Table Cards
+> - [severity-threshold-tables.md](../severity-threshold-tables.md) — Orthogonal seed comparing Defender-Centric, Attacker-Centric, and Hybrid placement of Impact-to-Severity threshold tables
 > - [open-design-space.md](../../open-design-space.md) — Pipeline stages and core tensions
 > - [table-card-buffer-module.md](../table-card-buffer-module.md) — Optional orthogonal `[[Table Card]]` Domain Buffer module / character option
 > - [sacrifice-economy-exploration-seeds.md](../sacrifice-economy-exploration-seeds.md) — Variations on sacrifice menus and debt paydown
