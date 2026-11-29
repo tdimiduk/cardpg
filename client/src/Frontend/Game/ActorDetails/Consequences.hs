@@ -5,7 +5,6 @@ module Frontend.Game.ActorDetails.Consequences
   ) where
 
 import Control.Monad (void)
-import Control.Monad.Fix (MonadFix)
 import Data.Default ()
 import Reflex.Dom.Core hiding (button)
 

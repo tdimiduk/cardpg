@@ -4,7 +4,6 @@ module Frontend.Game.ActorDetails.Deck
 
 import Control.Category ((.))
 import Control.Monad (void)
-import Control.Monad.Fix (MonadFix)
 import Reflex.Dom.Core hiding (button)
 import Prelude hiding (filter, id, (.))
 

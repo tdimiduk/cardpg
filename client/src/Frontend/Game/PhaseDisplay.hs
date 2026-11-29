@@ -8,7 +8,6 @@ module Frontend.Game.PhaseDisplay
 
 import Control.Lens ((?~))
 import Control.Monad (when)
-import Control.Monad.Fix (MonadFix)
 import Reflex.Dom.Core hiding (button)
 
 import Api.Request qualified as Req

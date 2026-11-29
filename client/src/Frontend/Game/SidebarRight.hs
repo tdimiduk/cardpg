@@ -24,7 +24,7 @@ import Frontend.Game.Class
 import Frontend.Game.Defense (DefenseTarget (..))
 import Frontend.Game.PhaseDisplay (phaseDisplayWidget)
 import Frontend.Render.Common (IconMode (..), renderResourceType)
-import Frontend.Style.Common (Style, classNames, divS, elS, testId, textGoldBright)
+import Frontend.Style.Common (Style, classNames, divS, elS, testId)
 import Frontend.Style.DSL qualified as S
 import Frontend.Style.Layout
 import Frontend.Util (dynE)

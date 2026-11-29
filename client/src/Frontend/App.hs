@@ -12,6 +12,7 @@ import Control.Monad.Fix (MonadFix)
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Aeson (eitherDecode, encode)
 import Data.ByteString.Lazy qualified as BL
+import Data.Foldable (find)
 import Data.Functor (void)
 import Data.Map qualified as Map
 import Data.Maybe (fromMaybe, isJust)
@@ -402,11 +403,7 @@ setupOverlayWidget actorsMapDyn activeClientsDyn = componentS
 
               let pcsDyn = fmap (Map.filter (\as -> as.actorType == "PC")) actorsMapDyn
               pcClicks <- listWithKey pcsDyn $ \aid actorDyn -> do
-                let isClaimedDyn = ffor activeClientsDyn $ \clients ->
-                      let matches = Map.filter (\c -> c.role == RolePlayer aid) clients
-                       in if Map.null matches
-                            then Nothing
-                            else Just (head (Map.elems matches)).name
+                let isClaimedDyn = fmap (.name) . find (\c -> c.role == RolePlayer aid) <$> activeClientsDyn
                     isDisabledDyn = fmap isJust isClaimedDyn
                     claimTextDyn = ffor isClaimedDyn $ \case
                       Nothing -> "Click to claim character"

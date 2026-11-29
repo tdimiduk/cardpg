@@ -11,9 +11,7 @@ module Frontend.Game.ExplorationBoard
   ) where
 
 import Control.Monad (forM_, unless, when)
-import Control.Monad.Fix (MonadFix)
 import Data.Char (toUpper)
-import Data.Functor (void)
 import Data.List.NonEmpty qualified as NE
 import Data.Map.Strict qualified as Map
 import Data.Maybe (fromMaybe, isJust, isNothing)

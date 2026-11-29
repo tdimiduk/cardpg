@@ -11,8 +11,6 @@ module Frontend.Game.DefenseWidget
   ) where
 
 import Control.Monad (forM_)
-import Control.Monad.Fix (MonadFix)
-import Data.Foldable (toList)
 import Data.Maybe (isJust)
 import Data.Text (Text)
 import Data.Text qualified as T
@@ -549,7 +547,7 @@ defenseStatsContent targetDyn actorDyn = do
 
 -- | Strip of cards that have been flipped for defense.
 flippedCardsStrip
-  :: (DomBuilder t m, PostBuild t m, MonadHold t m, MonadFix m)
+  :: (DomBuilder t m, PostBuild t m)
   => Dynamic t ActorState
   -> m ()
 flippedCardsStrip actorDyn = do
