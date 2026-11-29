@@ -1,60 +1,59 @@
 # Impact-to-Severity Threshold Tables
 
-> **Status:** Working Best Bet (Orthogonal Stage 3 mapping primitive; Domain-Harm / Bespoke-Outcome split with Defender-owned structural tables, up to 3 armor qualifiers, and `Out` on the base table)
+> **Status:** Working Best Bet (Stage 3 Impact-to-severity mapping primitive)
 >
 > **Related Documents:**
 >
-> - [placement-and-rationale.md](placement-and-rationale.md) — Architectural rationale, Model A/B/C placement comparison, alpha-strike math, and legacy post-mortem
-> - [threat-ladder-and-voluntary-outs/README.md](../threat-ladder-and-voluntary-outs/README.md) — Primary companion candidate supplying the fresh-peer Voluntary Outs buffer
-> - [open-design-space.md](../../open-design-space.md) — Resolution pipeline stages and core tensions
+> - [placement-and-rationale.md](placement-and-rationale.md) — Architectural rationale, placement model comparison, alpha-strike math, and historical context
+> - [threat-ladder-and-voluntary-outs/README.md](../threat-ladder-and-voluntary-outs/README.md) — Primary companion candidate supplying the Stage 3 Voluntary Outs buffer
+> - [open-design-space.md](../../open-design-space.md) — Resolution pipeline stages and core design tensions
 
 ---
 
 ## 1. Core Mechanism
 
-An **Impact-to-Severity Threshold Table** maps Stage 2 unabsorbed `Impact` ($I_{\text{rem}}$—after reactive defenses, Voluntary Outs, and pre-lookup modifiers) into discrete consequence severity bands.
+In Stage 3 of resolution, an **Impact-to-Severity Threshold Table** maps unabsorbed `Impact` ($I_{\text{rem}}$—what remains after Stage 2 resolution, active defenses or Voluntary Outs, and pre-lookup modifiers) into a discrete consequence tier.
 
-### Working 4-Rung Core Baseline _(Provisional)_
+### Core Baseline _(Provisional)_
 
-When a resolving target has no specialized defense card covering the incoming domain, it uses the universal **Core Baseline**:
+When a target has no specialized defense card covering the incoming harm domain, it resolves against the universal **Core Baseline**:
 
-| Unabsorbed Impact ($I_{\text{rem}}$) | Severity Tier |
-| :----------------------------------- | :------------ |
-| `1–2`                                | **Minor**     |
-| `3–4`                                | **Moderate**  |
-| `5–6`                                | **Severe**    |
-| `7+`                                 | **Out**       |
+| Unabsorbed Impact ($I_{\text{rem}}$) | Severity Tier | Resolution                                             |
+| :----------------------------------- | :------------ | :----------------------------------------------------- |
+| `1–2`                                | **Minor**     | Draw/apply a Minor consequence from the domain deck    |
+| `3–4`                                | **Moderate**  | Draw/apply a Moderate consequence from the domain deck |
+| `5–6`                                | **Severe**    | Draw/apply a Severe consequence from the domain deck   |
+| `7+`                                 | **Out**       | Target is taken out of the scene or fight              |
 
-- **`Out` stays on the base table.** Taking a character out of a scene or fight is a native rung of the same resolution curve, requiring no separate HP track or knock-out subsystem.
-- **Provisional Calibration:** The 4-rung structure and exact breakpoints (`1–2 / 3–4 / 5–6 / 7+`) are working defaults subject to realism and pacing playtests.
+- **Provisional Calibration:** Both the 4-rung structure and the exact breakpoints (`1–2 / 3–4 / 5–6 / 7+`) are working defaults pending realism and pacing playtests.
 
 ---
 
 ## 2. Table Ownership: Domain Harm vs. Bespoke Outcomes
 
-To eliminate two-sided override collisions and keep Crisis Time scanning low, table ownership splits cleanly by **whether an action inflicts standard severity-tiered harm or bespoke non-tiered outcomes**:
+Table ownership splits cleanly by whether an action inflicts standard severity-tiered harm or bespoke non-tiered outcomes:
 
-| Action Type                                                                                                | Who Owns the Table?                                                                    | How Attacks Are Written                                                      | How Defender Abilities Interact                                                                                                                 |
-| :--------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Domain Harm Attacks** (`[Cut]`, `[Blunt]`, `[Pierce]`, `[Fire]`, `[Psychic]`, `[Social]`, etc.)          | **Defender** (applicable Armor / Domain Defense / Creature card, else Core Baseline)   | Modality tag only; **no threshold table printed on the attack**              | Defender's domain card provides a stretched threshold line + up to 3 modality/situational qualifiers                                            |
-| **Bespoke-Outcome Actions** (tactical maneuvers like `Low Sweep`, `Disarm`, `Feint`; custom scene hazards) | **Action / Hazard Card** (prints 2–3 compact numeric rungs directly alongside effects) | Compact local rungs (e.g., `1–2` Off-Balance · `3–4` Prone · `5+` Hard Fall) | Pre-lookup modifiers (`-X Impact vs. [Balance]`, Ready Loadout Outs) or tag caps (e.g., _"cannot be knocked `Prone`"_); never table replacement |
+| Action Type                                                                                    | Table Owner                                                                      | How the Action Is Written                                                    | How Defender Abilities Interact                                                                                        |
+| :--------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------- | :--------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
+| **Domain Harm Attacks** (`[Cut]`, `[Blunt]`, `[Pierce]`, `[Fire]`, `[Psychic]`, `[Social]`, …) | **Defender** (applicable Armor, Domain Defense, or Creature card; else Baseline) | Modality tag and special rules; no threshold table printed on the attack     | Defender's card supplies a stretched threshold line plus up to 3 modality/situational qualifiers                       |
+| **Bespoke-Outcome Actions** (tactical maneuvers like `Low Sweep`, `Disarm`, `Feint`; hazards)  | **Action / Hazard Card** (prints 2–3 compact numeric rungs alongside effects)    | Local numeric rungs (e.g., `1–2` Off-Balance · `3–4` Prone · `5+` Hard Fall) | Pre-lookup modifiers (`-X Impact vs. [Balance]`, active outs) or condition immunities (e.g., _"cannot be made Prone"_) |
 
-### Why This Boundary Scales Across Genres
+### Genre & Scene Portability
 
-- **Genre & Domain Portability:** A `Mind Blast` (`[Psychic]`) prints no threshold table. In a standard fantasy campaign without mental armor, it resolves cleanly against the Core Baseline using the `[Psychic]` / `[Mental]` Harm deck. Drop that exact same card into a psionics campaign where characters equip a `Psionic Aegis`, and the Aegis supplies a defender-side `[Psychic]` threshold table—with zero re-authoring of attack cards.
-- **Clean Maneuver Defenses:** Because defender cards like `Acrobatic Stance` or `Sure-Footed` apply **before** the lookup (via `-X Impact`, a Ready Loadout Out, or a specific condition immunity), they defend smoothly against `Low Sweep` without colliding with its printed rungs.
-- **Non-Combat Scenes:** Routine exploration, social, and stealth challenges resolve against the Core Baseline (or GM-improvised bespoke rungs for special hazards).
+- **Cross-Genre Scaling:** Because Domain Harm attacks carry only their modality tag, the same card adapts automatically to different settings. A `Mind Blast` (`[Psychic]`) resolves against the Core Baseline (drawing from the `[Psychic]`/`[Mental]` Harm deck) in a fantasy campaign, and against a defender's `Psionic Aegis` threshold table in a psionics campaign—using the exact same attack card.
+- **Maneuver Defenses:** Defensive traits such as `Acrobatic Stance` or `Sure-Footed` apply before the rung lookup (via `-X Impact`, active outs, or specific condition immunities), interacting cleanly with bespoke maneuver rungs.
+- **Non-Combat Scenes:** Routine exploration, social, and stealth challenges resolve against the Core Baseline, with GM-improvised bespoke rungs available for custom hazards.
 
 ---
 
 ## 3. Defender Tables: Armor, Domain Defenses & Creatures
 
-### Armor Format: 1 Structural Line + Up to 3 Qualifiers
+### Armor Format: 1 Primary Line + Up to 3 Qualifiers
 
-To provide appreciable survival gains at every armor tier without creating 3×4 `Modality × Severity` grids, each worn armor card prints:
+Each worn armor or domain defense card uses a compact two-part structure:
 
-1. **One Primary Threshold Line:** The armor's baseline structural curve (its worst-case physical protection, typically `[Blunt]`), using **stretched upper rungs** (`Severe` / `Out`) so heavier armor meaningfully resists lethal blows without penalizing small `Cost 0–2` attacks.
-2. **Up to 3 Short Qualifiers:** Modality-specific `-X Impact` bounce, modality conversion, or conditional vulnerabilities. Qualifiers are strictly protective (or conditionally disable protection)—armor never _adds_ Impact.
+1. **One Primary Threshold Line:** The card's baseline structural curve (for physical armor, its worst-case protection—typically `[Blunt]`). Heavier armor stretches the upper rungs (`Severe` and `Out`) so each tier provides a clear survival upgrade against heavy blows while leaving light hits on the lower rungs.
+2. **Up to 3 Short Qualifiers:** Modality-specific `-X Impact` reductions, modality conversions, or conditional lapses (e.g., when `Prone` or `Grappled`).
 
 #### Illustrative Armor Progression _(Working Examples)_
 
@@ -67,33 +66,33 @@ To provide appreciable survival gains at every armor tier without creating 3×4 
   - `vs. [Pierce]:` `-2 Impact`
   - `while Prone / Grappled:` ignore `[Pierce]` qualifier
 
-_(Note: Flat `-X` qualifiers are used deliberately for **modality rock-paper-scissors**—e.g., Full Harness shrugging off routine sword `[Cut]`s to push attackers toward `[Blunt]`, maneuvers, or gap-seeking—while the stretched primary line handles general survival and anti-alpha-strike scaling.)_
+The two layers serve complementary roles: the **stretched primary line** governs general survival scaling across hit sizes, while **flat `-X` qualifiers** create modality rock-paper-scissors—for example, Full Harness shrugging off routine sword `[Cut]`s to incentivize `[Blunt]` weapons, maneuvers, or gap-seeking.
 
-### Symmetrical Minion & Boss Curves
+### Minions & Bosses
 
-Fragile minions and hulking foes use the exact same defender-table primitive without bespoke monster subsystems:
+Creature durability uses the exact same defender-table primitive:
 
 - **Goblin Minion:** `1` Minor · `2+` Out
 - **Cave Troll:** `1–3` Minor · `4–6` Moderate · `7–9` Severe · `10+` Out
 
 ---
 
-## 4. Interface Contract & Companion Assumptions
+## 4. Pipeline Interface & Companion Buffer
 
-This primitive only maps unabsorbed $I_{\text{rem}}$ to a severity tier. Its working numbers (`7+` Out) assume it is paired with a **companion Stage 3 fresh-peer buffer**—such as [Voluntary Outs](../threat-ladder-and-voluntary-outs/README.md)—that:
+This primitive is strictly a Stage 3 mapping from unabsorbed $I_{\text{rem}}$ to a severity tier. Its working Core Baseline (`7+` Out) is calibrated to pair with a **Stage 3 fresh-peer mitigation buffer**—such as [Voluntary Outs](../threat-ladder-and-voluntary-outs/README.md)—with three expected properties:
 
-1. **Absorbs Alpha Strikes for Fresh Peers (~3–6 Impact on demand):** Keeps fresh PCs and peer foes out of single-blow `Out` range without imposing artificial caps on attack stack size or freeform narrative actions.
-2. **Erodes Over a Fight:** Small `Cost 0–2` attacks (`I = 2–4`) either land real intermediate harm or force the defender to spend/degrade Loadout Outs and accept positional sacrifices (`Cornered`, `Prone`) that narrow future outs—so once a defender's buffer collapses, a committed hit lands cleanly on `Out` through the same base table.
-3. **Differentiates Minions Naturally:** Minions simply lack Voluntary Outs (and/or carry a compressed `2+` Out table).
+1. **Fresh-Peer Buffer (~`3–6` Impact on demand):** Keeps fresh PCs and peer foes out of single-blow `Out` range even against large committed or freeform attacks.
+2. **Gradual Erosion Over a Fight:** Light-to-medium hits (`I = 2–4`) either land intermediate harm or force the defender to spend gear/loadout outs and accept positional sacrifices (`Cornered`, `Prone`) that narrow future options. Once that buffer wears down, a solid hit lands cleanly on `Out` through the same base table.
+3. **Natural Minion Fragility:** Minions lack Voluntary Outs (and/or carry a compressed table such as `2+` Out), so a single solid strike dispatches them.
 
 > [!NOTE]
-> **Standalone Use:** If these threshold tables are paired with a resolution engine that has _no_ Stage 3 Voluntary Out / mitigation buffer, the Core Baseline breakpoints (especially `Severe` and `Out`) will need upward retuning to preserve anti-one-shot protection for fresh PCs.
+> **Standalone Calibration:** If these threshold tables are used in a resolution engine with no Stage 3 mitigation buffer, the Core Baseline's upper breakpoints (`Severe` and `Out`) will need to be tuned higher to preserve single-blow survival for fresh PCs.
 
 ---
 
-## 5. Open Calibration & Testing Questions
+## 5. Open Calibration Questions
 
-1. **4-Rung Realism & Pacing Test:** Validate whether 4 tiers (`Minor / Moderate / Severe / Out`) at `1–2 / 3–4 / 5–6 / 7+` produce the right wound cadence and lethality in playtraces—both for unarmored skirmishes and for armored knights paired with Voluntary Outs.
-2. **Armor Qualifier Tuning:** Verify that the Breastplate and Full Harness primary curves + qualifiers give every step from Unarmored → Gambeson → Mail → Breastplate → Full Harness an unmistakable survival upgrade without re-introducing alpha-strike hoarding.
-3. **Stretched Thresholds vs. Voluntary Out Buy-Off Feel:** Test how stretched upper rungs (`5–7 / 8+` or `8–9 / 10+`) feel when buying down an incoming hit with Voluntary Outs compared to flat `-X` qualifiers.
-4. **Harm-Kind Deck Granularity:** Confirm how many severity decks per domain (`Minor / Moderate / Severe`, with `Out` either drawn or resolved directly) balance variety against table footprint.
+1. **4-Rung Realism & Pacing:** Confirm in playtraces whether 4 tiers (`Minor / Moderate / Severe / Out`) at `1–2 / 3–4 / 5–6 / 7+` deliver the right wound cadence and lethality across both unarmored skirmishes and armored fights paired with Voluntary Outs.
+2. **Armor Tier Progression:** Tune the primary curves and qualifiers across Unarmored → Gambeson → Mail → Breastplate → Full Harness so every step feels like an unmistakable survival upgrade while keeping light attacks viable alongside heavy committed strikes.
+3. **Stretched Rungs vs. Buy-Off Feel:** Test how stretched upper rungs (`5–7 / 8+`, `8–9 / 10+`) feel when buying down incoming Impact with Voluntary Outs compared to flat `-X` qualifiers.
+4. **Harm-Kind Deck Granularity:** Determine the right balance of severity decks per domain (`Minor / Moderate / Severe`, with `Out` drawn or resolved directly) for variety versus table footprint.
