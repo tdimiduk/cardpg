@@ -8,7 +8,6 @@
 > - [ready-loadout-outs.md](ready-loadout-outs.md) — Concrete prototypes for active shields and non-combat Ready Loadout Out Table Cards
 > - [open-design-space.md](../../open-design-space.md) — Pipeline stages and core tensions
 > - [table-card-buffer-module.md](../table-card-buffer-module.md) — Optional orthogonal `[[Table Card]]` Domain Buffer module / character option
-> - [sacrifice-economy-exploration-seeds.md](../sacrifice-economy-exploration-seeds.md) — Variations on sacrifice menus and debt paydown
 > - [resolution-as-negotiation.md](../resolution-as-negotiation.md) — Prior exploration of stated intent and structured concessions
 > - [armor-protection-and-combat-dynamics.md](../../../../research/synthesis/armor-protection-and-combat-dynamics.md) — Empirical grounding for active shields vs. passive worn armor and step-function gear degradation
 > - [option-generation-and-bailout-bandwidth.md](../../../../research/synthesis/option-generation-and-bailout-bandwidth.md) — Empirical grounding for the 2–3 option ceiling, orthogonal concession channels, and time-horizon bailout limits
