@@ -8,8 +8,6 @@
 
 module Frontend.App (appWidget, headWidget, uiWidget) where
 
-import Control.Lens ((&), (.~))
-import Control.Monad (mfilter)
 import Control.Monad.Fix (MonadFix)
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Aeson (eitherDecode, encode)
@@ -25,13 +23,13 @@ import Data.UUID.Types qualified as UUID
 import Frontend.Editor (editorWidget)
 import Frontend.Style.DSL qualified as S
 import Frontend.Util (widgetHoldE)
-import Language.Javascript.JSaddle (JSM, eval, fromJSVal, jsg, liftJSM, valToText, (#))
+import Language.Javascript.JSaddle (JSM, eval, liftJSM, valToText)
 import Reflex.Dom.Core hiding (button)
 import Reflex.Dom.GadtApi.WebSocket (TaggedResponse, tagRequests)
 
 import Api.Reflex (ClientInfo (..), GameView (..), ServerPush (..), WsMessage (..))
 import Api.Request qualified as Req
-import Api.Types (ClientRole (..), LogEntry, Phase (..), PlayMode (..))
+import Api.Types (ClientRole (..), Phase (..), PlayMode (..))
 import Core.Primitives (ActorId (..), Identified (..))
 import Core.State
   ( ActiveChallenge (..)
@@ -154,7 +152,7 @@ appWidget wsBaseUrl = do
           runRequesterT
             ( runGameT
                 sessionState
-                (appMainWidget clientData.name clientData.role triggerIdentityUpdate openEvt identityDyn)
+                (appMainWidget triggerIdentityUpdate openEvt identityDyn)
             )
             responses
         (taggedReqs, responses) <- tagRequests requests taggedResps
@@ -167,13 +165,11 @@ appWidget wsBaseUrl = do
 
 appMainWidget
   :: (GameWidgetIO t m)
-  => Maybe Text
-  -> ClientRole
-  -> (Maybe (Text, ClientRole) -> IO ())
+  => (Maybe (Text, ClientRole) -> IO ())
   -> Event t ()
   -> Dynamic t (Maybe (Text, ClientRole))
   -> m ()
-appMainWidget initialName initialRole triggerIdentityUpdate openEvt identityDyn = do
+appMainWidget triggerIdentityUpdate openEvt identityDyn = do
   actorsMapDyn <- askActors
   activeClientsDyn <- askActiveClients
 
@@ -406,7 +402,7 @@ setupOverlayWidget actorsMapDyn activeClientsDyn = componentS
 
               let pcsDyn = fmap (Map.filter (\as -> as.actorType == "PC")) actorsMapDyn
               pcClicks <- listWithKey pcsDyn $ \aid actorDyn -> do
-                let isClaimedDyn = ffor2 activeClientsDyn actorDyn $ \clients actor ->
+                let isClaimedDyn = ffor activeClientsDyn $ \clients ->
                       let matches = Map.filter (\c -> c.role == RolePlayer aid) clients
                        in if Map.null matches
                             then Nothing
@@ -428,10 +424,14 @@ setupOverlayWidget actorsMapDyn activeClientsDyn = componentS
           btnClick <-
             button
               ( (def :: ButtonConfig t)
-                  & #variant .~ VariantPrimary
-                  & #fullWidth .~ True
-                  & #disabled .~ isSubmitDisabledDyn
-                  & #extraStyle .~ S.mt S.S4
+                  & #variant
+                  .~ VariantPrimary
+                  & #fullWidth
+                  .~ True
+                  & #disabled
+                  .~ isSubmitDisabledDyn
+                  & #extraStyle
+                  .~ S.mt S.S4
               )
               $ text "Begin Adventure"
 
@@ -461,7 +461,7 @@ roleCard
   -> m (Event t ())
 roleCard titleDyn descDyn cardRoleDyn selectedRoleDyn isDisabledDyn = do
   let isSelectedDyn = (==) <$> cardRoleDyn <*> selectedRoleDyn
-      cardStyleDyn = ffor3 isSelectedDyn isDisabledDyn cardRoleDyn $ \isSelected isDisabled role ->
+      cardStyleDyn = ffor2 isSelectedDyn isDisabledDyn $ \isSelected isDisabled ->
         let base =
               S.wFull
                 <> S.p S.S3
