@@ -50,4 +50,13 @@ if [ "$NEEDS_BUILD" -eq 1 ]; then
   touch "$BIN"
 fi
 
+if [ -z "${CARDPG_MERMAID_JS:-}" ] || [ ! -f "$CARDPG_MERMAID_JS" ]; then
+  if command -v nix &>/dev/null; then
+    MERMAID_PATH=$(nix build --no-link --print-out-paths "$ROOT_DIR#mermaid-js" 2>/dev/null || true)
+    if [ -n "$MERMAID_PATH" ] && [ -f "$MERMAID_PATH" ]; then
+      export CARDPG_MERMAID_JS="$MERMAID_PATH"
+    fi
+  fi
+fi
+
 exec "$BIN" "$@"

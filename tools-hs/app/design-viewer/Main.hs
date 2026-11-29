@@ -35,6 +35,7 @@ data CliArgs = CliArgs
   , reviewer :: !(Maybe String)
   , repoRoot :: !(Maybe FilePath)
   , noOpen :: !Bool
+  , mermaidJs :: !(Maybe FilePath)
   }
   deriving stock (Show, Eq)
 
@@ -68,6 +69,13 @@ cliParser =
       ( long "no-open"
           <> help "Do not automatically open the viewer in a web browser"
       )
+    <*> optional
+      ( strOption
+          ( long "mermaid-js"
+              <> metavar "PATH"
+              <> help "Path to mermaid.min.js bundle (defaults to $CARDPG_MERMAID_JS)"
+          )
+      )
 
 findRepoRoot :: IO FilePath
 findRepoRoot = do
@@ -98,13 +106,19 @@ main = do
       )
   root <- maybe findRepoRoot pure args.repoRoot
   envUser <- lookupEnv "USER"
+  envMermaid <- lookupEnv "CARDPG_MERMAID_JS"
   let reviewer = T.pack (fromMaybe "human" (args.reviewer <|> envUser))
+      nonEmptyPath mp = case mp of
+        Just p | not (null p) -> Just p
+        _ -> Nothing
+      mermaidPath = nonEmptyPath args.mermaidJs <|> nonEmptyPath envMermaid
   runViewerServer
     ViewerConfig
       { repoRoot = root
       , port = args.port
       , reviewerName = reviewer
       , autoOpen = not args.noOpen
+      , mermaidJsPath = mermaidPath
       }
   where
     (<|>) :: Maybe a -> Maybe a -> Maybe a

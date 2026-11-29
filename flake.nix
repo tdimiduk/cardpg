@@ -103,6 +103,12 @@
           # Note: GHC 9.12 GHCJS is not in public caches - run `root-ghcjs` after first build
           projectJS = mkProject hpkgs.pkgsCross.ghcjs;
 
+          # Pinned Mermaid.js UMD bundle for offline diagram rendering in design-viewer
+          mermaidJs = pkgs.fetchurl {
+            url = "https://cdn.jsdelivr.net/npm/mermaid@11.12.2/dist/mermaid.min.js";
+            hash = "sha256-0IMKbAVUbp7bj+IKj1RfPg3HxMMTTVhLrZwTqZ16ceA=";
+          };
+
         in
         {
 
@@ -132,6 +138,19 @@
 
             # Audit Index CLI
             inherit (project.tools-hs.components.exes) audit-index;
+
+            # Pinned Mermaid.js bundle for design-viewer
+            mermaid-js = mermaidJs;
+
+            # Design Viewer (wrapped with pinned mermaid.min.js)
+            design-viewer = pkgs.runCommand "cardpg-design-viewer"
+              {
+                buildInputs = [ pkgs.makeWrapper ];
+              } ''
+              mkdir -p $out/bin
+              makeWrapper ${project.tools-hs.components.exes.design-viewer}/bin/design-viewer $out/bin/design-viewer \
+                --set CARDPG_MERMAID_JS "${mermaidJs}"
+            '';
 
             # Reflex Client (Native)
             reflex-client-native = project.client.components.exes.client;
@@ -301,6 +320,9 @@
               
               # Add project scripts to PATH
               export PATH="$PWD/scripts:$PATH"
+
+              # Pinned Mermaid.js bundle for offline rendering in design-viewer
+              export CARDPG_MERMAID_JS="${mermaidJs}"
               
               # Install pre-commit hooks
               ${config.pre-commit.settings.installationScript}

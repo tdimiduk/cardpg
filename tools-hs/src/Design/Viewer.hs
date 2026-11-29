@@ -20,7 +20,7 @@ import Data.Char (toLower)
 import Data.FileEmbed (embedStringFile, makeRelativeToProject)
 import Data.List (isPrefixOf, isSuffixOf, sort, sortOn)
 import Data.Map.Strict qualified as Map
-import Data.Maybe (catMaybes, fromMaybe)
+import Data.Maybe (catMaybes, fromMaybe, isJust)
 import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Text.Encoding qualified as TE
@@ -49,6 +49,7 @@ import Design.Markdown
 import Lucid
 import Network.HTTP.Types
   ( Status
+  , hCacheControl
   , hContentType
   , methodGet
   , methodPost
@@ -97,6 +98,7 @@ data ViewerConfig = ViewerConfig
   , port :: !Int
   , reviewerName :: !Text
   , autoOpen :: !Bool
+  , mermaidJsPath :: !(Maybe FilePath)
   }
   deriving stock (Show, Eq)
 
@@ -180,6 +182,7 @@ runViewerServer cfg = do
               putStrLn $ "CardPG Design Viewer listening at " ++ url
               putStrLn $ "  Repo root: " ++ cfg.repoRoot
               putStrLn $ "  Reviewer:  " ++ T.unpack cfg.reviewerName
+              putStrLn $ "  Mermaid:   " ++ fromMaybe "(not configured)" cfg.mermaidJsPath
               putStrLn "  Press Ctrl-C to stop."
               when cfg.autoOpen $
                 void (forkIO (openUrlInBrowser url))
@@ -219,6 +222,9 @@ viewerApp cfg req respond =
     (m, "source" : segs)
       | m == methodGet && not (null segs) ->
           handleSourcePage cfg (T.unpack (T.intercalate "/" segs)) >>= respond
+    (m, ["assets", "mermaid.min.js"])
+      | m == methodGet ->
+          handleMermaidAsset cfg >>= respond
     (m, ["api", "citation", "status"])
       | m == methodPost ->
           handleStatusUpdate cfg req >>= respond
@@ -345,7 +351,7 @@ handleOverview cfg = do
               th_ "Unverified"
               th_ "Progress"
             tbody_ $ forM_ citedFiles renderCitedRow
-  pure (htmlResp status200 (renderShell cfg tree Nothing Nothing bodyHtml Nothing Nothing))
+  pure (htmlResp status200 (renderShell cfg tree Nothing Nothing bodyHtml Nothing Nothing False))
   where
     statCard :: Text -> Text -> Text -> Html ()
     statCard label val cls =
@@ -509,10 +515,20 @@ handleDocPage cfg relPath = do
 
       tree <- buildDesignTree cfg.repoRoot
       let docMeta = Just (T.pack relPath, vettedCount, totalCount)
+          includeMermaid = rendered.hasMermaid && isJust cfg.mermaidJsPath
       pure
         ( htmlResp
             status200
-            (renderShell cfg tree (Just (T.pack relPath)) docMeta docBody (Just payloadJson) (Just rendered.toc))
+            ( renderShell
+                cfg
+                tree
+                (Just (T.pack relPath))
+                docMeta
+                docBody
+                (Just payloadJson)
+                (Just rendered.toc)
+                includeMermaid
+            )
         )
 
 formatLineAnchor :: Maybe Int -> Maybe Int -> Text
@@ -580,7 +596,34 @@ handleSourcePage cfg relPath = do
                             a_ [href_ ("#L" <> lnT)] (toHtml lnT)
                           td_ [class_ "src-code"] (toHtml txt)
       tree <- buildDesignTree cfg.repoRoot
-      pure (htmlResp status200 (renderShell cfg tree (Just relT) Nothing bodyHtml Nothing Nothing))
+      pure (htmlResp status200 (renderShell cfg tree (Just relT) Nothing bodyHtml Nothing Nothing False))
+
+-- ---------------------------------------------------------------------------
+-- Static Asset Route (/assets/mermaid.min.js)
+-- ---------------------------------------------------------------------------
+
+handleMermaidAsset :: ViewerConfig -> IO Response
+handleMermaidAsset cfg =
+  case cfg.mermaidJsPath of
+    Nothing ->
+      pure
+        (responseLBS status404 [(hContentType, "text/plain; charset=utf-8")] "Mermaid bundle not configured")
+    Just path -> do
+      exists <- doesFileExist path
+      if not exists
+        then
+          pure
+            (responseLBS status404 [(hContentType, "text/plain; charset=utf-8")] "Mermaid bundle file not found")
+        else do
+          bytes <- LBS.readFile path
+          pure
+            ( responseLBS
+                status200
+                [ (hContentType, "application/javascript; charset=utf-8")
+                , (hCacheControl, "public, max-age=86400")
+                ]
+                bytes
+            )
 
 -- ---------------------------------------------------------------------------
 -- Vetting API Endpoint (POST /api/citation/status)
@@ -634,8 +677,9 @@ renderShell
   -> Html () -- main HTML body
   -> Maybe Text -- JSON citations payload
   -> Maybe [(Int, Text, Text)] -- TOC
+  -> Bool -- include Mermaid.js bundle
   -> Html ()
-renderShell cfg tree mActivePath mDocMeta bodyHtml mCitationsJson mToc = do
+renderShell cfg tree mActivePath mDocMeta bodyHtml mCitationsJson mToc includeMermaid = do
   doctype_
   html_ [lang_ "en"] $ do
     head_ $ do
@@ -677,6 +721,8 @@ renderShell cfg tree mActivePath mDocMeta bodyHtml mCitationsJson mToc = do
               <> TE.decodeUtf8With lenientDecode (LBS.toStrict (encode docRel))
               <> ";"
           )
+      when includeMermaid $
+        script_ [src_ "/assets/mermaid.min.js"] ("" :: Text)
       script_ appJs
 
 renderTopBar :: Maybe Text -> Maybe (Text, Int, Int) -> Maybe [(Int, Text, Text)] -> Html ()

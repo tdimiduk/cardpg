@@ -1557,6 +1557,33 @@ test_designViewer =
         assertBool
           "Skips inline footnote def from body"
           (not ("hidden-inline-def" `T.isInfixOf` rendered.renderedHtml))
+    , testCase "renderMarkdown renders mermaid code blocks and sets hasMermaid" $ do
+        let mdWithMermaid =
+              T.unlines
+                [ "# Diagram"
+                , ""
+                , "```mermaid"
+                , "flowchart TD"
+                , "    A[Start] --> B[End]"
+                , "```"
+                , ""
+                , "```haskell"
+                , "x = 1"
+                , "```"
+                ]
+            rendered = renderMarkdown defaultRenderConfig mdWithMermaid
+        rendered.hasMermaid @?= True
+        assertBool
+          "Emits mermaid-block wrapper"
+          ("<div class=\"mermaid-block\"><pre class=\"mermaid\">" `T.isInfixOf` rendered.renderedHtml)
+        assertBool
+          "HTML-escapes mermaid arrows"
+          ("A[Start] --&gt; B[End]" `T.isInfixOf` rendered.renderedHtml)
+        assertBool
+          "Keeps non-mermaid code blocks as pre/code"
+          ("<pre><code class=\"language-haskell\">x = 1</code></pre>" `T.isInfixOf` rendered.renderedHtml)
+        let mdNoMermaid = "# Plain\n\n```haskell\ny = 2\n```\n"
+        (renderMarkdown defaultRenderConfig mdNoMermaid).hasMermaid @?= False
     , testCase "rewriteRelativeDocLink routes design md to /doc and vault sources to /source" $ do
         let repo = "/repo"
             doc = "/repo/design/research/extractions/combat.md"

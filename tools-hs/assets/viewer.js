@@ -2,6 +2,61 @@
   const root = document.documentElement;
   const savedTheme = localStorage.getItem("cardpg-theme");
   if (savedTheme === "light") root.setAttribute("data-theme", "light");
+  // Mermaid diagram rendering (with light/dark theme sync)
+  let mermaidRenderSeq = 0;
+  async function renderMermaidDiagrams() {
+    if (typeof window.mermaid === "undefined") return;
+    const blocks = document.querySelectorAll(".mermaid-block");
+    if (!blocks.length) return;
+
+    const isLight = root.getAttribute("data-theme") === "light";
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "loose",
+      theme: isLight ? "default" : "dark",
+    });
+
+    for (const block of blocks) {
+      const pre = block.querySelector("pre.mermaid");
+      if (block.dataset.mermaidSrc === undefined) {
+        block.dataset.mermaidSrc = pre ? pre.textContent : "";
+      }
+      const src = block.dataset.mermaidSrc;
+      if (!src.trim()) continue;
+
+      let diagramEl = block.querySelector(".mermaid-diagram");
+      if (!diagramEl) {
+        diagramEl = document.createElement("div");
+        diagramEl.className = "mermaid-diagram";
+        block.appendChild(diagramEl);
+      }
+      const errEl = block.querySelector(".mermaid-error");
+      if (errEl) errEl.remove();
+
+      const id = "cardpg-mermaid-" + ++mermaidRenderSeq;
+      try {
+        const { svg, bindFunctions } = await window.mermaid.render(id, src);
+        diagramEl.innerHTML = svg;
+        if (typeof bindFunctions === "function") {
+          bindFunctions(diagramEl);
+        }
+        if (pre) pre.hidden = true;
+        diagramEl.hidden = false;
+      } catch (err) {
+        const stray = document.getElementById("d" + id);
+        if (stray) stray.remove();
+        diagramEl.hidden = true;
+        if (pre) pre.hidden = false;
+        const msg = document.createElement("div");
+        msg.className = "mermaid-error";
+        msg.textContent =
+          "Mermaid render error: " +
+          (err && err.message ? err.message : String(err));
+        block.insertBefore(msg, block.firstChild);
+      }
+    }
+  }
+
   const themeBtn = document.getElementById("theme-toggle");
   if (themeBtn)
     themeBtn.addEventListener("click", () => {
@@ -10,7 +65,10 @@
       if (next === "light") root.setAttribute("data-theme", "light");
       else root.removeAttribute("data-theme");
       localStorage.setItem("cardpg-theme", next);
+      renderMermaidDiagrams();
     });
+
+  renderMermaidDiagrams();
 
   // Sidebar filter
   const filterInput = document.getElementById("file-filter");

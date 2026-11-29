@@ -47,6 +47,7 @@ data RenderedMarkdown = RenderedMarkdown
   { renderedHtml :: !Text
   , toc :: ![(Int, Text, Text)]
   , frontmatter :: !(Maybe Text)
+  , hasMermaid :: !Bool
   }
   deriving stock (Show, Eq)
 
@@ -97,10 +98,12 @@ renderMarkdown cfg rawInput =
   let allLines = T.splitOn "\n" (normalizeNewlines rawInput)
       (mFm, bodyLines) = extractFrontmatter allLines
       (htmlB, revToc, _) = renderBlocks cfg Map.empty [] bodyLines
+      renderedHtmlTxt = TL.toStrict (TB.toLazyText htmlB)
    in RenderedMarkdown
-        { renderedHtml = TL.toStrict (TB.toLazyText htmlB)
+        { renderedHtml = renderedHtmlTxt
         , toc = reverse revToc
         , frontmatter = mFm
+        , hasMermaid = "<div class=\"mermaid-block\">" `T.isInfixOf` renderedHtmlTxt
         }
 
 extractFrontmatter :: [Text] -> (Maybe Text, [Text])
@@ -133,16 +136,23 @@ renderBlocks cfg slugCounts tocAcc (line : rest)
        in renderBlocks cfg slugCounts tocAcc rest'
   | Just (fenceChar, fenceLen, lang) <- matchFenceOpen line =
       let (codeLines, afterFence) = takeUntilFenceClose fenceChar fenceLen rest
-          langAttr =
-            if T.null lang
-              then mempty
-              else TB.fromText " class=\"language-" <> escapeHtmlBuilder lang <> TB.fromText "\""
+          rawCode = T.intercalate "\n" codeLines
           blockHtml =
-            TB.fromText "<pre><code"
-              <> langAttr
-              <> TB.fromText ">"
-              <> escapeHtmlBuilder (T.intercalate "\n" codeLines)
-              <> TB.fromText "</code></pre>\n"
+            if T.toLower lang == "mermaid"
+              then
+                TB.fromText "<div class=\"mermaid-block\"><pre class=\"mermaid\">"
+                  <> escapeHtmlBuilder rawCode
+                  <> TB.fromText "</pre></div>\n"
+              else
+                let langAttr =
+                      if T.null lang
+                        then mempty
+                        else TB.fromText " class=\"language-" <> escapeHtmlBuilder lang <> TB.fromText "\""
+                 in TB.fromText "<pre><code"
+                      <> langAttr
+                      <> TB.fromText ">"
+                      <> escapeHtmlBuilder rawCode
+                      <> TB.fromText "</code></pre>\n"
           (restHtml, toc', slugs') = renderBlocks cfg slugCounts tocAcc afterFence
        in (blockHtml <> restHtml, toc', slugs')
   | Just (lvl, titleTxt) <- parseAtxHeading line =
