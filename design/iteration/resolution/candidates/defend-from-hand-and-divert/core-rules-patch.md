@@ -1,6 +1,6 @@
-# Core Rules Patch: Defend from Hand + Abort
+# Core Rules Patch: Defend from Hand + Divert
 
-Patch for `design/rules/core-rules.md` integrating **Defend from Hand + Abort** (paired with Impact-to-Severity Threshold Tables).
+Patch for `design/rules/core-rules.md` integrating **Defend from Hand + Divert** (paired with Impact-to-Severity Threshold Tables).
 
 - **Updates:** `### Anatomy of a Card`, `## 2. Facing a Challenge`, `### Round Structure`, `### Defend Actions`, `### Vigilance` (note), and `### General Actions`.
 - **Mainlines:** `design/rules/modules/selective-commitment.md` into `### General Actions`.
@@ -14,7 +14,7 @@ Replace the bullet list in `### Anatomy of a Card` with:
 - **Color Strengths (Upper Left):** Values for Red, Yellow, and Blue.
 - **Resource Cost (Upper Right):** The printed [[Cost]]—how many additional cards from hand are required to play this card as an [[Action Stack]].
 - **Rules Text:** Action type, modifiers, or trigger keywords (such as [[Attack]], [[Defend]], [[Stance]], or [[Passive]]).
-- **`Abort:` Footer (Optional):** A 2-digit countdown number (e.g., `Abort: 55`, `Abort: 18`) indicating when the action reaches its point of no return during the Resolve Step. Cards without an `Abort:` footer cannot be aborted and commit automatically.
+- **`Divert:` Footer (Optional):** A 2-digit number from `1` to `99` (e.g., `Divert: 45`, `Divert: 82`) indicating how far into the action you can still redirect it into defense during the Resolve Step (higher is nimbler and decides later). Cards without a `Divert:` footer cannot be diverted and commit automatically.
 
 ---
 
@@ -43,9 +43,9 @@ Whatever the challenge, facing it follows the same four steps:
    - **Pass:** Take no action this round to conserve cards (allowing you to build a larger hand for big attacks, active defense, or opportunistic openings).
    - _Movement:_ Narrative positioning and maneuvering are integral parts of your declared action intent.
 2. **Resolve Step:** All participants reveal their actions simultaneously, declaring targets and Colors:
-   - **Abort Option:** Any actor who played a card with an [[Abort]] option may cancel their action and use the cards from that [[Action Stack]] to defend instead. Aborted cards do not return to your hand. Any not used to defend are still expended in Cleanup. If your decision depends on another actor's decision, the one with the higher `Abort:` number decides first (resolve ties with simultaneous blind commitment).
-   - **Resolve Attacks & Defenses:** All committed actions resolve in parallel. Defenders meet incoming Strength from hand (and/or cards from an aborted stack and any [[Defend]] stacks) and flip from deck for any remainder. All suffered consequences take effect simultaneously at the end of the Resolve Step.
-3. **Cleanup:** Discard all cards played, aborted, defended with, or flipped during the round to your expended pile, unless an active card specifies otherwise (such as persistent Stances).
+   - **Divert Option:** Any actor who played a card with a [[Divert]] option may cancel their action and divert the cards from that [[Action Stack]] to defend instead. Diverted cards do not return to your hand. Any not used to defend are still expended in Cleanup. If your decision depends on another actor's decision, the one with the lower `Divert:` number decides first (resolve ties with simultaneous blind commitment).
+   - **Resolve Attacks & Defenses:** All committed actions resolve in parallel. Defenders meet incoming Strength from hand (and/or cards from a diverted stack and any [[Defend]] stacks) and flip from deck for any remainder. All suffered consequences take effect simultaneously at the end of the Resolve Step.
+3. **Cleanup:** Discard all cards played, diverted, defended with, or flipped during the round to your expended pile, unless an active card specifies otherwise (such as persistent Stances).
 
 ---
 
@@ -53,7 +53,7 @@ Whatever the challenge, facing it follows the same four steps:
 
 When targeted by an attack during Crisis Time, you face the strike by meeting its [[Strength]] in the declared [[Color]] (see [Facing a Challenge](#2-facing-a-challenge)):
 
-1. **Active Defense from Hand:** Expend any cards from your hand—and/or cards from an aborted [[Action Stack]]—to contribute 100% of their value in the attack's [[Color]] at 0 [[Impact]]. You may also play an applicable [[Defend]] card as an [[Action Stack]] (paying its printed [[Cost]]) to apply its printed modifier, alternate-Color defense, or reversal text (e.g., `Riposte`).
+1. **Active Defense from Hand:** Expend any cards from your hand—and/or cards from a diverted [[Action Stack]]—to contribute their value in the attack's [[Color]] at 0 [[Impact]]. You may also play an applicable [[Defend]] card as an [[Action Stack]] (paying its printed [[Cost]]) to apply its printed modifier, alternate-Color defense, or reversal text (e.g., `Riposte`).
 2. **Flip from Deck (`Impact`):** If Strength is not yet met, flip cards from your deck one by one until the total meets or exceeds the attack's Strength.
 3. **Suffer Consequences:** The number of cards you flipped is your [[Impact]]. Apply any applicable armor or trait qualifiers, and resolve the resulting consequence (using your [[Threshold Table]] if one applies).
 

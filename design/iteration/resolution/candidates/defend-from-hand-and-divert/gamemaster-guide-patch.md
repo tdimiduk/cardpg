@@ -1,6 +1,6 @@
-# Gamemaster's Guide Patch: Defend from Hand + Abort
+# Gamemaster's Guide Patch: Defend from Hand + Divert
 
-Patch for `design/rules/gamemaster-guide.md`, updating General Action difficulty calibration, threshold-table negotiation, NPC/monster archetypes, and Crisis Time countdown resolution for **Defend from Hand + Abort**.
+Patch for `design/rules/gamemaster-guide.md`, updating General Action difficulty calibration, threshold-table negotiation, NPC/monster archetypes, and Crisis Time `Divert:` resolution for **Defend from Hand + Divert**.
 
 - **Updates / Replaces:** `#### Setting Strength & Color` (difficulty table), `#### Behind the Curtain: The Math of Strength`, `#### Advanced Adjudication: Group Actions & Coordinated Retreats` (note), `#### Designing Mooks & Minions`, `#### Managing Simultaneous Resolution`, and `#### NPC Decision-Making`.
 
@@ -55,23 +55,23 @@ The unmitigated default curve is **`1` Minor · `2` Moderate · `3` Severe · `4
 Use [[Threshold Table]] curves and traits—not special-case combat rules—to differentiate enemy roles:
 
 - **Fragile Minions (e.g., Goblin):** Compressed table such as **`1` Minor · `2+` Catastrophic**. Minions rarely hold defensive reserves; a single penetrating blow that leaks 2 flips removes them cleanly.
-- **Brutes & Mindless Monsters (e.g., Troll, Golem, Undead):** Pair a **forgiving [[Threshold Table]]** (e.g., `1–3` Minor · `4–6` Moderate · `7–9` Severe · `10+` Catastrophic) with **`Relentless`** (cannot defend from hand) and/or non-abortable attacks (no `Abort:` footer). These foes soak flips and keep swinging, preventing monster stun-lock and forcing PCs to respect incoming heavy trades.
-- **Skilled Duelists & Elites:** Standard or armored threshold tables paired with low `Abort:` numbers and visible hand reserves, engaging PCs directly in the hidden-hand Commit-or-Abort bluffing game.
+- **Brutes & Mindless Monsters (e.g., Troll, Golem, Undead):** Pair a **forgiving [[Threshold Table]]** (e.g., `1–3` Minor · `4–6` Moderate · `7–9` Severe · `10+` Catastrophic) with **`Relentless`** (cannot defend from hand) and/or non-divertable attacks (no `Divert:` footer). These foes soak flips and keep swinging, preventing monster stun-lock and forcing PCs to respect incoming heavy trades.
+- **Skilled Duelists & Elites:** Standard or armored threshold tables paired with high `Divert:` numbers and visible hand reserves, engaging PCs directly in the hidden-hand Commit-or-Divert bluffing game.
 
 ---
 
 ## Updates `#### Managing Simultaneous Resolution` & `#### NPC Decision-Making` (under `### 2.2. Running Crisis Time`)
 
-### Running the `Abort:` Countdown Cleanly
+### Running the `Divert:` Order Cleanly
 
-After simultaneous reveal in the Resolve Step, keep multi-actor countdowns crisp:
+After simultaneous reveal in the Resolve Step, keep multi-actor resolution crisp:
 
-1. **Skip Unthreatened Actors:** Anyone not targeted by an incoming threat commits automatically—do not call their `Abort:` number.
-2. **Resolve Disconnected Pairs in Parallel:** Separate 1v1 or localized skirmishes can march down their own `Abort:` numbers simultaneously.
-3. **Walk High → Low:** Call the highest remaining `Abort:` number among threatened actors (`55 → 30 → 18 → Hit`). Each actor decides immediately to **Commit** or **Abort** into defense.
-4. **Rare Ties (Mexican Standoffs):** When two threatened actors share the exact same `Abort:` number, have both secretly choose Commit or Abort (e.g., hidden token or VTT click) and reveal simultaneously.
+1. **Skip Unthreatened Actors:** Anyone not targeted by an incoming threat commits automatically—do not call their `Divert:` number.
+2. **Resolve Disconnected Pairs in Parallel:** Separate 1v1 or localized skirmishes can walk up their own `Divert:` numbers simultaneously.
+3. **Walk Low → High:** Call the lowest remaining `Divert:` number among threatened actors (`45 → 70 → 82 → Hit`). Each actor decides immediately to **Commit** or **Divert** into defense.
+4. **Rare Ties (Mexican Standoffs):** When two threatened actors share the exact same `Divert:` number, have both secretly choose Commit or Divert (e.g., hidden token or VTT click) and reveal simultaneously.
 
-### NPC Decision-Making with Active Defense & Abort
+### NPC Decision-Making with Active Defense & Divert
 
-- **Mindless / Aggressive Foes:** Play attacks without `Abort:` footers (or refuse to abort) and rely on forgiving threshold tables or numbers to pressure PCs into burning their hands defensively.
-- **Cunning / Disciplined Foes:** Keep 1–2 cards in hand as a visible threat. With a lower `Abort:` number than a PC, a cunning foe can wait for the PC to commit first—aborting safely when holding off-Color cards, or committing to punish an empty-handed PC with impunity.
+- **Mindless / Aggressive Foes:** Play attacks without `Divert:` footers (or refuse to divert) and rely on forgiving threshold tables or numbers to pressure PCs into burning their hands defensively.
+- **Cunning / Disciplined Foes:** Keep 1–2 cards in hand as a visible threat. With a higher `Divert:` number than a PC, a cunning foe can wait for the PC to commit first—diverting safely when holding off-Color cards, or committing to punish an empty-handed PC with impunity.

@@ -1,6 +1,6 @@
-# Player's Guide Patch: Defend from Hand + Abort
+# Player's Guide Patch: Defend from Hand + Divert
 
-Patch for `design/rules/players-guide.md`, updating combat defense tactics (`### 3. The "Shields Down" Dilemma & Defensive Buffers`, `### 4. Defensive Readiness`) and replacing `### The Strategy of General Actions` for **Defend from Hand + Abort**.
+Patch for `design/rules/players-guide.md`, updating combat defense tactics (`### 3. The "Shields Down" Dilemma & Defensive Buffers`, `### 4. Defensive Readiness`) and replacing `### The Strategy of General Actions` for **Defend from Hand + Divert**.
 
 ---
 
@@ -10,12 +10,12 @@ Patch for `design/rules/players-guide.md`, updating combat defense tactics (`###
 
 Every card in your hand is live defensive readiness: you can expend any card from hand at 100% of its value in an attacker's [[Color]] for `0` [[Impact]]. Because remaining hands are hidden, **your visible hand size is a constant tactical deterrent**:
 
-- **The Empty-Hand Tell:** If you dump your entire hand into an attack and leave 0 cards behind, opponents with lower `Abort:` numbers can **Commit with impunity**, knowing you cannot soak their blow without aborting your own strike.
+- **The Empty-Hand Tell:** If you dump your entire hand into an attack and leave 0 cards behind, opponents with higher `Divert:` numbers can **Commit with impunity**, knowing you cannot soak their blow without diverting your own strike.
 - **Holding a Reserve:** Keeping 1–2 cards back in hand forces earlier-deciding opponents to respect the bluff—they do not know whether you hold matching Color values or a `Riposte` card ready to absorb their strike and trade cleanly.
-- **Why Lower `Abort:` Numbers Win Tempo:** Because the Resolve Step counts down from high `Abort:` to low (`55 → 18 → Hit`), the fighter with the **lower** `Abort:` number decides _second_:
-  - If your hand is weak or off-Color, you can safely **Abort** after seeing your opponent commit.
+- **Why Higher `Divert:` Numbers Win Tempo:** Because the Resolve Step progresses from low `Divert:` to high (`45 → 82 → Hit`), the fighter with the **higher** `Divert:` number decides _second_:
+  - If your hand is weak or off-Color, you can safely **Divert** after seeing your opponent commit.
   - If your hand can soak their blow, you can **Commit** and punish their overextension.
-- **Armor & Refusing to Abort:** Unarmored characters face a brutal `1 / 2 / 3 / 4` [[Threshold Table]] where leaking even 2–3 flips causes serious trauma. Heavily armored or stalwart characters with stretched threshold tables can deliberately **refuse to abort**, soaking 2–3 flips on their harness to force ugly trades that lightly armored foes cannot afford.
+- **Armor & Refusing to Divert:** Unarmored characters face a brutal `1 / 2 / 3 / 4` [[Threshold Table]] where leaking even 2–3 flips causes serious trauma. Heavily armored or stalwart characters with stretched threshold tables can deliberately **refuse to divert**, soaking 2–3 flips on their harness to force ugly trades that lightly armored foes cannot afford.
 
 ### 4. Dedicated `Defend` & Counter-Attack Cards
 

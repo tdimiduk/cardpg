@@ -1,17 +1,17 @@
-# Reading the Cards Patch: Defend from Hand + Abort
+# Reading the Cards Patch: Defend from Hand + Divert
 
-Patch for `design/rules/reading-the-cards.md`, updating `### 1. Crisis Actions`, `### 2. Narrative Tasks`, and `### 3. Passive & Triggered Rules` for **Defend from Hand + Abort** and **Threshold Tables**.
+Patch for `design/rules/reading-the-cards.md`, updating `### 1. Crisis Actions`, `### 2. Narrative Tasks`, and `### 3. Passive & Triggered Rules` for **Defend from Hand + Divert** and **Threshold Tables**.
 
 ---
 
 ## Updates to `### 1. Crisis Actions (`Attack`, `Defend`, `Action`)`
 
-Replace the `Attack` and `Defend` bullets and add `Abort:` footer documentation:
+Replace the `Attack` and `Defend` bullets and add `Divert:` footer documentation:
 
-- **`Attack {Color}: Strength = {Color} (+/- Mod)`** _(Optional footer: `Abort: [N]`)_
-  - _Example:_ `Attack {Red}: Strength = {Red} + 2` · `Abort: 45`
+- **`Attack {Color}: Strength = {Color} (+/- Mod)`** _(Optional footer: `Divert: [N]`)_
+  - _Example:_ `Attack {Red}: Strength = {Red} + 2` · `Divert: 55`
   - **Usage:** Play this card during the Plan Step to declare an attack.
-  - **Effect:** Generates [[Strength]] equal to the sum of that [[Color]] across all cards in the [[Action Stack]] plus the printed modifier. During the Resolve Step, if targeted by an incoming threat, you may Commit or Abort when your `Abort:` number arrives (high → low). Omitting `Abort:` means the attack commits automatically.
+  - **Effect:** Generates [[Strength]] equal to the sum of that [[Color]] across all cards in the [[Action Stack]] plus the printed modifier. During the Resolve Step, if targeted by an incoming threat, you may Commit or Divert when your `Divert:` number arrives (low → high; higher is nimbler and decides later). Omitting `Divert:` means the attack commits automatically.
 
 - **`Defend: ...`**
   - _Example:_ `Defend {Red}: Strength = {Red} + 2` or `Defend {Yellow}: Defend any Color; Riposte {Yellow} 6 if 0 Impact`
