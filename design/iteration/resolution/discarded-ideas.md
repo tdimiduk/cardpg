@@ -53,6 +53,12 @@ Before designing or prototyping a new resolution mechanic, scan this catalog to 
 - **The Fatal Flaw:** Category error: harm severity in grounded combat is governed by defender vulnerability and exposure, not attacker effort. Tying severity to $A$ forbids an economical Cost 0 dagger jab from finishing a prone/unhelmed foe (the compromised-opponent finisher paradox); subtracting $A$ from $I$ also makes average cards toxic liabilities (breaking Cards as Fuel) and fails on General Actions and hazards which have no hand stack.
 - **Deep Dive:** [candidates/retired/relative-stack-vs-impact.md](candidates/retired/relative-stack-vs-impact.md)
 
+### 1.7. Resilience-Width Layered Draws + `Vulnerable:` Tag Promotion + 2-Card Offer
+
+- **The Pitch:** Draw `1 Impact = 1 Card` filling each Severity sub-stack up to `Resilience` ($R$), let active conditions' `Vulnerable:` leaf tags promote matching draws to Severity $K+1$, and have the attacker curate 2 cards ("I Cut, You Choose") for the defender to pick 1.
+- **The Fatal Flaw:** Too much complexity. Difficulty getting all the peices to line up into a coherent system. Table friction.
+- **Deep Dive:** [candidates/retired/resilience-and-tag-escalation.md](candidates/retired/resilience-and-tag-escalation.md)
+
 ---
 
 ## 2. Defense Flip & Pre-Impact Agency

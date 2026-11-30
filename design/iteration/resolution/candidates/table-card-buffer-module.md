@@ -6,7 +6,7 @@
 >
 > - [open-design-space.md](../open-design-space.md) — Pipeline stages and core tensions
 > - [voluntary-outs/README.md](voluntary-outs/README.md) — Stage 3 candidate where Buffers can smooth threshold breakpoints
-> - [resilience-and-tag-escalation/README.md](resilience-and-tag-escalation/README.md) — Stage 3 candidate where Buffers can pad `Resilience` thresholds
+> - [severity-threshold-tables/README.md](severity-threshold-tables/README.md) — Stage 3 candidate where Buffers can absorb Impact before threshold lookup
 > - [consequence-progression-design-space.md](../consequence-progression-design-space.md) — Empirical framing of active compensation buffers above Type II cliffs
 
 ---

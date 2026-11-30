@@ -9,7 +9,7 @@
 > - [sacrifice-landscape.md](sacrifice-landscape.md) — Rules-free brainstorm of combat and non-combat sacrifices
 > - [README.md](README.md) — Core Voluntary Outs candidate
 > - [ready-loadout-outs.md](ready-loadout-outs.md) — Prototype active shields and Ready Loadout Outs
-> - [consequences.yaml](../resilience-and-tag-escalation/consequences.yaml) — Reference templating for Action, Card-expend, and multi-round tucking/Burden recovery
+> - [prototype-consequences.yaml](../../prototype-consequences.yaml) — Reference templating for Action, Card-expend, and multi-round tucking/Burden recovery
 > - [option-generation-and-bailout-bandwidth.md](../../../../research/synthesis/option-generation-and-bailout-bandwidth.md) — Empirical grounding for the 2–3 option ceiling and orthogonal concession channels
 > - [armor-protection-and-combat-dynamics.md](../../../../research/synthesis/armor-protection-and-combat-dynamics.md) — Empirical grounding for shields, armor voids, and armored grappling/throws
 

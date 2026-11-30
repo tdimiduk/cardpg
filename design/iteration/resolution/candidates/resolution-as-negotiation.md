@@ -136,7 +136,7 @@ To uphold the **10x Rule** ([constraints.md §3.1](../constraints.md#31-the-10x-
 
 ### 2.5. Integration with the Consequence Pyramid & Tag Escalation
 
-This mechanic is additive to the [Resilience & Tag Escalation Engine](resilience-and-tag-escalation/README.md):
+This mechanic was originally framed alongside the retired [Resilience & Tag Escalation Engine](retired/resilience-and-tag-escalation.md):
 
 - **Feeds the Consequence Pyramid:** Conditions yielded onto the tableau carry active tags (e.g. `Knocked Prone` provides `Vulnerable: Head, Joints`; `Off-Balance` provides `Vulnerable: Footwork`).
 - **Escalation Setup:** A player who yields to avoid an immediate hit gives the opponent tactical leverage. Subsequent attacks targeting those vulnerability tags promote drawn consequences into higher severity tiers.

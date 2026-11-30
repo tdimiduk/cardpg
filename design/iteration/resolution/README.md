@@ -30,6 +30,7 @@ flowchart TD
 
 ### Reference & Audit Catalogs (Consult as Needed)
 
+- **[consequence-authoring.md](consequence-authoring.md)** & **[prototype-consequences.yaml](prototype-consequences.yaml)** — **Consequence Authoring & Reference Deck.** Resolution-agnostic authoring standards and a 24-card prototype consequence set across Severities 1–4.
 - **[discarded-ideas.md](discarded-ideas.md)** — **The Clearinghouse.** One-stop catalog of discarded ideas, fleeting sketches, and retired candidates with 2-sentence pitches, fatal flaws, and deep-dive links. Consult during Step 5 audits or when spot-checking if a concept has already been explored.
 - **[history.md](history.md)** — **The Chronicle.** Authoritative narrative of playtested and superseded engine generations (_Defend from Hand_, _Allowed Severity Tables_, _Canon Defense+Resilience_).
 
@@ -78,5 +79,5 @@ Walk through three concrete post-Impact exchanges using real numbers:
 
 See **[candidates/README.md](candidates/README.md)** for candidate details and the retired catalog:
 
-- **Active Candidate:** **[candidates/resilience-and-tag-escalation/](candidates/resilience-and-tag-escalation/README.md)** _(Full Proposal Suite)_: Post-Impact card draws (`1 Impact = 1 Card`) + _"I Cut, You Choose"_ consequence curation + localized leaf-tag escalation.
-- **Retired Candidates & Post-Mortems:** Preserved in **[`candidates/retired/`](candidates/README.md#2-retired-candidates--post-mortems-retired)** (including _Standalone Tag Escalation_, _Consolidated 3-Tier Cards_, _Declared Defense Effort_, and _Push Your Luck_). For the 2-sentence summary clearinghouse, see **[discarded-ideas.md](discarded-ideas.md)**.
+- **Active Candidates:** Tracked in **[candidates/README.md](candidates/README.md)** (including _Impact-to-Severity Threshold Tables_, _Voluntary Sacrifice Outs_, _Defend from Hand + Divert_, _Resolution as Negotiation_, _Single-Deck Severity Filtering_, and _Table Card Buffer Module_).
+- **Retired Candidates & Post-Mortems:** Preserved in **[`candidates/retired/`](candidates/retired/)** (including _Resilience & Tag Escalation_, _Standalone Tag Escalation_, _Consolidated 3-Tier Cards_, _Declared Defense Effort_, and _Push Your Luck_). For the 2-sentence summary clearinghouse, see **[discarded-ideas.md](discarded-ideas.md)**.
