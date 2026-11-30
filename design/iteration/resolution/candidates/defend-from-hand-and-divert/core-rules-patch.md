@@ -75,8 +75,8 @@ The GM declares the challenge's [[Color]], [[Strength]], and, if applicable, an 
 1. **Decide your effort commitment:** Declare how many cards ($0$ to your current [[Vigilance]]) you are committing to the attempt and lift them into your hand _before_ inspecting face-down cards. Uncommitted cards (including an undisturbed Readied Card) remain on the table.
 2. **Meet Strength from Hand:** Play an [[Action Stack]] if you want, and/or total the strength of your lifted cards in the relevant [[Color]].
    - **Clean Success:** If your lifted hand meets or exceeds the target [[Strength]], you succeed cleanly with `0` [[Impact]].
-   - **Bail Out (Pre-Flip Abort):** If your lifted hand falls short, you may abort the attempt before flipping any cards. You suffer `0` [[Impact]], pay the lifted cards as expended stamina, and accept any narrative time or situational shift.
-3. **Push Through (Deck Flips & Per-Flip Abort):** If you choose to press on, flip cards from your deck one by one until the total meets or exceeds the target [[Strength]].
-   - Whenever the fiction allows breaking off the attempt, you may abort after any flip, stopping the task and resolving only the [[Impact]] accumulated so far.
+   - **Break Off Before Flipping:** If your lifted hand falls short, you can break off your attempt after looking at your cards if you don't like what you see. You suffer `0` [[Impact]], pay the lifted cards as expended stamina, and accept any narrative time or situational shift.
+3. **Push Through (Deck Flips):** If you choose to press on, flip cards from your deck one by one until the total meets or exceeds the target [[Strength]].
+   - When the situation allows safely abandoning your attempt, you may stop after any flip and resolve only the [[Impact]] accumulated so far.
 4. **Suffer Consequences:** The number of cards you flipped is your [[Impact]]. Resolve the resulting consequence (using the task's [[Threshold Table]] if one applies); consequences will be appropriate complications based on the domain of what you were attempting.
 5. **Flush & Refill:** Discard any unplayed cards from your lifted hand to your expended pile, then deal face-down cards from your deck to refill your [[Vigilance]] pool back to its chosen level.

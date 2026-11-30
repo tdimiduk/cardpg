@@ -35,13 +35,13 @@ When the GM names a challenge's [[Color]], [[Strength]], and [[Threshold Table]]
 - **Hard Checks (`DC 14+`):** Lift 3–4 cards to maximize your `0` [[Impact]] window—or lift a **Readied Card** (tutored during 1 minute of quiet focus) plus its `Cost` in face-down cards to bring a signature skill card and its printed modifier to bear.
 - **Casual Attempts (`0` Cards):** Skipping Vigilance and flipping blind only makes sense when your [[Threshold Table]] has a `None` cushion from gear/preparation, or when you are willing to trade a `Minor` setback to save deck stamina.
 
-### 2. Pass, Bail Out, or Push Through
+### 2. Pass, Break Off, or Push Through
 
 Once you inspect your lifted hand:
 
 1. **Clean Pass:** If your hand meets or exceeds the target [[Strength]], you succeed cleanly with `0` [[Impact]]—only stamina spent.
-2. **Bail Out (Pre-Flip Abort):** If your hand comes up painfully short (e.g., clogged with [[Fatigue]] or off-Color cards), you can **abort before flipping** for `0` [[Impact]]. You lose the lifted cards and narrative time, avoiding a disastrous spiral. When you have time and no immediate pressure, bailing out and trying again acts as a fatigue-paid "Take 20."
-3. **Push Through (Per-Flip Abort):** If you decide to flip from your deck to close the gap, you retain a default right to **abort after any flip** whenever the fiction lets you break off—stopping early to eat a `Minor` or `Moderate` complication rather than pushing into `Severe` or `Catastrophic`.
+2. **Break Off Before Flipping:** If your hand comes up painfully short (e.g., clogged with [[Fatigue]] or off-Color cards), you can **break off your attempt** after looking at your cards for `0` [[Impact]]. You lose the lifted cards and narrative time, avoiding a disastrous spiral. When you have time and no immediate pressure, stopping and trying again acts as a fatigue-paid "Take 20."
+3. **Push Through:** If you decide to flip from your deck to close the gap, you can still stop after any flip whenever the situation allows safely abandoning your attempt—accepting a `Minor` or `Moderate` complication rather than pushing into `Severe` or `Catastrophic`.
 
 ### 3. Negotiating Robustness Through the Fiction
 

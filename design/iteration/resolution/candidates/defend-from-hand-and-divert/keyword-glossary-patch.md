@@ -1,6 +1,6 @@
 # Keyword Glossary Patch: Defend from Hand + Divert
 
-Patch for `design/rules/keyword-glossary.md`, updating action resolution terminology (removing `### Defense` and `### Resilience`, updating `### Impact`, `### Consequence`, and `### Severity`, adding `### Threshold Table`) and updating/adding `### Defend`, `### Divert`, `### Abort`, and `### Relentless`.
+Patch for `design/rules/keyword-glossary.md`, updating action resolution terminology (removing `### Defense` and `### Resilience`, updating `### Impact`, `### Consequence`, and `### Severity`, adding `### Threshold Table`) and updating/adding `### Defend`, `### Divert`, and `### Relentless`.
 
 ---
 
@@ -43,10 +43,6 @@ Meeting incoming [[Strength]] using cards from hand at `0` [[Impact]] before fli
 _Aliases: Divert: [N], Divert-to-Defend_
 
 A 2-digit number from `1` to `99` (`Divert: 45`, `Divert: 82`) printed on Crisis Action cards indicating how far into the action you can still redirect it into defense. During the Resolve Step, any actor who played a card with a `Divert:` option may cancel their action and divert the cards from that [[Action Stack]] to defend instead (diverted cards do not return to hand; any unused diverted cards are discarded in Cleanup). If a decision depends on another actor's decision, the one with the lower `Divert:` number decides first—higher is nimbler and decides later (ties resolve with simultaneous blind commitment). Cards without a `Divert:` footer cannot be diverted and commit automatically.
-
-### Abort
-
-In [[General Actions]], the default right to bail out of a task after inspecting your lifted hand (`0` [[Impact]]) or after any deck flip (taking accumulated [[Impact]] so far) whenever the fiction allows breaking off.
 
 ### Relentless
 

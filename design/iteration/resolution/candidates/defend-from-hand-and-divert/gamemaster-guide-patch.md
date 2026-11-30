@@ -39,7 +39,7 @@ The unmitigated default curve is **`1` Minor · `2` Moderate · `3` Severe · `4
 | **Safe / Low-Stakes**  | `1` None · `2–3` Minor · `4–5` Moderate · `6+` Severe           | Unhurried research, routine craftwork, low-stakes persuasion (often capped). |
 
 - **Non-Lethal `Catastrophic` Semantics:** On non-lethal tasks, reaching `Catastrophic` means **the attempt is blown / hard failure / kicked out of the scene**, never physical incapacitation.
-- **Aborting & Retries ("Take 20"):** If a player inspects their lifted hand and bails out at `0` [[Impact]], they still expend those cards and advance narrative time or shift the situation. When there is genuinely no time pressure, retrying until they draw a strong hand functions as an organic "Take 20" paid in real Fatigue Cycles.
+- **Breaking Off & Retries ("Take 20"):** If a player inspects their lifted hand and breaks off the attempt at `0` [[Impact]], they still expend those cards and advance narrative time or shift the situation. When there is genuinely no time pressure, retrying until they draw a strong hand functions as an organic "Take 20" paid in real Fatigue Cycles.
 
 ---
 

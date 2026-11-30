@@ -26,7 +26,7 @@ These are used during [[Adventuring Time]] (exploration, downtime, or safe momen
 
 - **`Task: [Name] ({Color} X, [Time]) -> [Effect]`**
   - **Usage:** You spend the specified `[Time]` performing the activity.
-  - **Resolution:** Resolve as a [[General Action]] with target `{Color} X`—selectively lifting $0$ to [[Vigilance]] cards at `0` [[Impact]], with the option to bail out before flipping or push through with deck flips (retaining the right to abort after any flip if the fiction allows).
+  - **Resolution:** Resolve as a [[General Action]] with target `{Color} X`—selectively lifting $0$ to [[Vigilance]] cards at `0` [[Impact]], with the option to break off your attempt before flipping or push through with deck flips (and stop after any flip when the situation allows safely abandoning the attempt).
   - **Risk:** Flipped cards generate [[Impact]] resolved on the task's [[Threshold Table]] (default `1 / 2 / 3 / 4`, or stretched by gear, skills, and preparation).
   - _Example:_ `Task: First Aid ({Blue} 10, 10 min) -> Remove this card.`
 
