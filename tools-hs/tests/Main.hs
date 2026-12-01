@@ -33,10 +33,10 @@ import Design.Audit qualified as DA
 import Design.Bundle
   ( AuthorityTier (..)
   , BundleConfig (..)
-  , FileBundleEntry (..)
-  , LandscapeEntry (..)
+  , buildFileBundleEntry
   , classifyAuthority
   , computeDynamicFence
+  , displayPath
   , renderBundle
   )
 import Design.CitationTrace
@@ -573,6 +573,17 @@ test_bundler =
   testGroup
     "Topic Bundler Tests"
     [ testGroup
+        "Display Path Normalization"
+        [ testCase "Strips leading design/ prefix" $ do
+            displayPath "design/rules/core-rules.md" @?= "rules/core-rules.md"
+            displayPath "./design/philosophy/guiding-principles.md" @?= "philosophy/guiding-principles.md"
+        , testCase "Preserves non-design prefixes" $ do
+            displayPath "data/cards/core-combat.yaml" @?= "data/cards/core-combat.yaml"
+            displayPath ".agent/standards/systems_design_standards.md"
+              @?= ".agent/standards/systems_design_standards.md"
+            displayPath "core/src/Core/Types.hs" @?= "core/src/Core/Types.hs"
+        ]
+    , testGroup
         "Authority Tier Classification"
         [ testCase "Canonical rules" $
             classifyAuthority "design/rules/core-rules.md" @?= CanonicalRule
@@ -584,15 +595,11 @@ test_bundler =
             classifyAuthority "data/math-baseline.md" @?= CanonicalMathBaseline
         , testCase "Active iteration" $
             classifyAuthority "design/iteration/fatigue/proposal.md" @?= ActiveIteration
-        , testCase "Research synthesis" $
-            classifyAuthority "design/research/synthesis/armor.md" @?= EmpiricalResearchSynthesis
-        , testCase "Research extractions" $
-            classifyAuthority "design/research/extractions/armor.md" @?= EmpiricalResearchSynthesis
-        , testCase "Research consequences" $
+        , testCase "Empirical research" $ do
+            classifyAuthority "design/research/synthesis/armor.md" @?= EmpiricalResearch
+            classifyAuthority "design/research/extractions/armor.md" @?= EmpiricalResearch
             classifyAuthority "design/research/consequences/consequences-combat.md"
-              @?= EmpiricalResearchSynthesis
-        , testCase "Research report" $
-            classifyAuthority "design/research/reports/archery-tests.md" @?= EmpiricalResearchReport
+              @?= EmpiricalResearch
         , testCase "Canonical cards" $
             classifyAuthority "data/cards/core-combat.yaml" @?= CanonicalCardYaml
         , testCase "Engine Haskell AST" $
@@ -616,68 +623,60 @@ test_bundler =
         ]
     , testGroup
         "Bundle Rendering Structure"
-        [ testCase "Renders all required sections and directives" $ do
+        [ testCase "Renders lean context-only bundle by default" $ do
             let cfg =
                   BundleConfig
-                    { topic = "Fatigue & Armor Balance"
-                    , framing = Just "1. How does fatigue interact with heavy armor?\n2. Are dice math within bounds?"
+                    { topic = Nothing
+                    , framing = Nothing
                     , output = "export/test-bundle.md"
-                    , inputFiles = ["design/rules/core-rules.md"]
-                    , timestamp = Just "2026-10-14 12:00"
+                    , inputFiles = ["design/rules/core-rules.md", "data/math-baseline.md"]
                     }
-                entry =
-                  FileBundleEntry
-                    { relPath = "design/rules/core-rules.md"
-                    , authorityTier = CanonicalRule
-                    , description = "The foundational player-facing rules."
-                    , content = "# Core Rules\n\n```yaml\nsample: true\n```\n"
-                    , lineCount = 5
-                    , charCount = 35
-                    , estimatedTokens = 8
-                    , fence = "`````"
-                    , langTag = "markdown"
-                    }
-                landscape =
-                  [ LandscapeEntry
-                      { relPath = "design/rules/modules/clocks-and-fronts.md"
-                      , authorityTier = CanonicalRule
-                      , description = "Pressure tracking and countdown clocks."
-                      }
+                entries =
+                  [ buildFileBundleEntry
+                      "design/rules/core-rules.md"
+                      "# Core Rules\n\n```yaml\nsample: true\n```\n"
+                  , buildFileBundleEntry
+                      "data/math-baseline.md"
+                      "# Math Baseline\n"
                   ]
-                rendered = renderBundle cfg "2026-10-14 12:00" [entry] landscape
-            assertBool
-              "Contains topic header"
-              ("# CARDPG DESIGN BUNDLE: Fatigue & Armor Balance" `T.isInfixOf` rendered)
-            assertBool "Contains timestamp" ("Generated: 2026-10-14 12:00" `T.isInfixOf` rendered)
-            assertBool
-              "Contains Lead Systems Designer directive"
-              ("Directive for AI (Lead Systems Designer)" `T.isInfixOf` rendered)
+                rendered = renderBundle cfg entries
             assertBool
               "Contains Boundary Awareness"
-              ("Repository Context & Boundary Awareness" `T.isInfixOf` rendered)
+              ("### Repository Context & Boundary Awareness" `T.isInfixOf` rendered)
             assertBool
-              "Contains Framing Section"
-              ("## 2. Discussion Framing & Open Questions" `T.isInfixOf` rendered)
+              "Omits Framing when not provided"
+              (not ("## Framing" `T.isInfixOf` rendered))
             assertBool
-              "Contains Framing Content"
-              ("How does fatigue interact with heavy armor?" `T.isInfixOf` rendered)
-            assertBool "Contains Wrap-Up Protocol" ("## 3. Wrap-Up & Return Protocol" `T.isInfixOf` rendered)
-            assertBool
-              "Contains File Manifest"
-              ("## 4. Included File Manifest & Authority Tiers" `T.isInfixOf` rendered)
-            assertBool
-              "Contains Manifest Line with Authority"
-              ("CANONICAL RULE (Live System Law)" `T.isInfixOf` rendered)
-            assertBool
-              "Contains Landscape Section"
-              ("## 5. Broader Repository Landscape (Available on Request)" `T.isInfixOf` rendered)
-            assertBool
-              "Contains Landscape item"
-              ("design/rules/modules/clocks-and-fronts.md" `T.isInfixOf` rendered)
+              "Omits legacy sections"
+              ( not ("Directive for AI" `T.isInfixOf` rendered)
+                  && not ("Broader Repository Landscape" `T.isInfixOf` rendered)
+                  && not ("Wrap-Up & Return Protocol" `T.isInfixOf` rendered)
+              )
             assertBool
               "Contains Source Documents Section"
-              ("## 6. Verbatim Source Documents" `T.isInfixOf` rendered)
+              ("## Verbatim Source Documents" `T.isInfixOf` rendered)
+            assertBool
+              "Strips design/ from design file header"
+              ("### `rules/core-rules.md` — Canonical Rule" `T.isInfixOf` rendered)
+            assertBool
+              "Keeps data/ prefix on non-design file header"
+              ("### `data/math-baseline.md` — Math Baseline" `T.isInfixOf` rendered)
             assertBool "Contains File Fencing" ("`````markdown\n# Core Rules" `T.isInfixOf` rendered)
+        , testCase "Includes optional topic and framing when provided" $ do
+            let cfg =
+                  BundleConfig
+                    { topic = Just "Fatigue & Armor Balance"
+                    , framing = Just "How does fatigue interact with heavy armor?"
+                    , output = "export/test-bundle.md"
+                    , inputFiles = ["design/rules/core-rules.md"]
+                    }
+                entry = buildFileBundleEntry "design/rules/core-rules.md" "# Core Rules\n"
+                rendered = renderBundle cfg [entry]
+            assertBool "Contains topic header" ("# Fatigue & Armor Balance" `T.isInfixOf` rendered)
+            assertBool "Contains framing header" ("## Framing" `T.isInfixOf` rendered)
+            assertBool
+              "Contains framing text"
+              ("How does fatigue interact with heavy armor?" `T.isInfixOf` rendered)
         ]
     ]
 

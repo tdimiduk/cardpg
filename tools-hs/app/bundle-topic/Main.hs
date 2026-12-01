@@ -5,7 +5,7 @@
 module Main (main) where
 
 import Control.Applicative (optional, some, (<**>))
-import Control.Monad (forM_, unless)
+import Control.Monad (forM_)
 import Data.Text qualified as T
 import Data.Text.IO qualified as TIO
 import Design.Bundle
@@ -39,7 +39,7 @@ import System.FilePath (normalise, takeDirectory, (</>))
 import System.IO (hPutStrLn, stderr)
 
 data CliArgs = CliArgs
-  { topic :: String
+  { topic :: Maybe String
   , framing :: Maybe String
   , framingFile :: Maybe FilePath
   , output :: FilePath
@@ -50,23 +50,25 @@ data CliArgs = CliArgs
 cliParser :: Parser CliArgs
 cliParser =
   CliArgs
-    <$> strOption
-      ( long "topic"
-          <> metavar "TEXT"
-          <> help "Human-readable title of the design/rules topic"
+    <$> optional
+      ( strOption
+          ( long "topic"
+              <> metavar "TEXT"
+              <> help "Optional title header for the bundle"
+          )
       )
     <*> optional
       ( strOption
           ( long "framing"
               <> metavar "TEXT"
-              <> help "Framing questions, core tensions, and goals for the Web UI session"
+              <> help "Optional framing notes to include before source documents"
           )
       )
     <*> optional
       ( strOption
           ( long "framing-file"
               <> metavar "FILEPATH"
-              <> help "Path to file containing framing markdown text, or '-' to read from stdin"
+              <> help "Optional path to file containing framing markdown, or '-' for stdin"
           )
       )
     <*> strOption
@@ -109,14 +111,14 @@ main = do
       ( info
           (cliParser <**> helper)
           ( fullDesc
-              <> progDesc "Assemble a self-contained markdown topic bundle for web discussion."
-              <> header "bundle-topic - CardPG topic context bundler"
+              <> progDesc "Assemble a self-contained markdown context bundle for web discussion."
+              <> header "bundle-topic - CardPG context bundler"
           )
       )
 
   repoRoot <- findRepoRoot
 
-  -- Resolve framing text
+  -- Resolve optional framing text
   framingText <- case args.framingFile of
     Just "-" -> Just <$> TIO.getContents
     Just fp -> do
@@ -131,11 +133,10 @@ main = do
 
   let cfg =
         BundleConfig
-          { topic = T.pack args.topic
+          { topic = fmap T.pack args.topic
           , framing = framingText
           , output = args.output
           , inputFiles = args.inputFiles
-          , timestamp = Nothing
           }
 
   result <- createBundle repoRoot cfg
@@ -146,12 +147,12 @@ main = do
       exitFailure
     Right summary -> do
       putStrLn $ "Bundle successfully generated: " ++ summary.outputPath
-      putStrLn $ "Topic: " ++ args.topic
+      forM_ args.topic $ \t -> putStrLn $ "Topic: " ++ t
       putStrLn $ "Included Files (" ++ show summary.totalFiles ++ "):"
       forM_ summary.entries $ \e ->
         putStrLn $
           "  - "
-            ++ e.relPath
+            ++ e.shownPath
             ++ " ("
             ++ T.unpack (authorityTierTitle e.authorityTier)
             ++ ", "
@@ -165,9 +166,4 @@ main = do
           ++ " lines | ~"
           ++ show summary.totalEstimatedTokens
           ++ " tokens"
-      unless (null summary.landscapeEntries) $
-        putStrLn $
-          "External Landscape: "
-            ++ show (length summary.landscapeEntries)
-            ++ " canonical documents cataloged (available on request)"
       exitSuccess

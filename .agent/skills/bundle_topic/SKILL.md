@@ -7,38 +7,32 @@ description: Select relevant design/rules/data files, generate a self-contained 
 
 This skill manages the round-trip between Antigravity (local codebase curation and edits) and an external web LLM session (high-level design debate, ludology exploration, and synthesis).
 
+The generated bundle is intentionally lean background context—topic/framing is normally provided directly as the user's prompt in the web interface.
+
 ---
 
 ## Phase 1: Exporting Context for Web Discussion
 
 ### Step 1: Topic-Driven File Selection
 
-Scan the relevant directories (`design/rules/`, `design/philosophy/`, `design/iteration/`, `design/research/synthesis/`, `design/research/extractions/`, and `data/cards/_manifest.yaml`) to locate all documents related to the user's topic.
+Scan the relevant directories (`design/rules/`, `design/philosophy/`, `design/iteration/`, `design/research/synthesis/`, `design/research/extractions/`, and `data/cards/`) to locate documents related to the user's topic.
 
-Select a focused set of 5–15 files across four buckets:
+Select a focused set of files across four buckets as needed:
 
-1. **Baseline Law**: `design/philosophy/design-precepts.md`, `data/math-baseline.md`, `.agent/standards/systems_design_standards.md`, and relevant files in `design/rules/`.
+1. **Baseline Law**: `design/philosophy/guiding-principles.md`, `design/philosophy/design-precepts.md`, `data/math-baseline.md`, `.agent/standards/systems_design_standards.md`, and relevant files in `design/rules/`.
 2. **Active Iteration**: The specific proposal, schema, or trace files in `design/iteration/` under discussion.
-3. **Research & Empirical Bedrock**: Matching files in `design/research/synthesis/` and relevant single-phenomenon files in `design/research/extractions/` (prefer syntheses and extractions over full `reports/` unless deep raw data is explicitly requested).
+3. **Research & Empirical Bedrock**: Matching files in `design/research/synthesis/` and relevant single-phenomenon files in `design/research/extractions/`.
 4. **Data / Engine Grounding**: 1–2 representative YAML files from `data/cards/` (or `core/src/Core/` Haskell types if AST/resolution constraints are involved).
 
 _Guardrail_: Never include generated bloat (`client/static/*.json`, `export/glossary.json`, `Core/Glossary/Generated.hs`, or `.outdated` files) unless explicitly requested.
 
-### Step 2: Formulate Framing & Run `scripts/bundle-topic`
+### Step 2: Run `scripts/bundle-topic`
 
-Write the discussion framing to a temporary file (`export/.framing.tmp`) containing:
-
-1. The core mechanical or ludonarrative question to resolve.
-2. Which iteration proposal is being evaluated against which canonical rules.
-3. Specific mathematical or tabletop constraints to respect.
-
-Invoke the bundler CLI:
+Invoke the bundler CLI (paths under `design/` are automatically shortened in the output, while non-`design/` paths keep their full prefix; `--topic` and `--framing`/`--framing-file` are optional):
 
 ```bash
 ./scripts/bundle-topic \
-  --topic "<Concise Topic Title>" \
   --output "export/bundle-<topic-slug>.md" \
-  --framing-file "export/.framing.tmp" \
   <file1> <file2> <file3> ...
 ```
 
@@ -47,7 +41,7 @@ Invoke the bundler CLI:
 Once `scripts/bundle-topic` prints its completion summary to stdout:
 
 1. Report the output path, included file list, and token estimate to the user.
-2. Remind the user they can drag-and-drop `export/bundle-<topic-slug>.md` directly into their web LLM session and say _"Address the questions in Section 2"_, then conclude with _"Wrap this up into the final proposal block"_ when done.
+2. Remind the user they can attach `export/bundle-<topic-slug>.md` to their web LLM session alongside their prompt.
 3. **Stop immediately**. Do NOT open, read back, or annotate the generated bundle in Antigravity.
 
 ---
@@ -62,6 +56,5 @@ When the user returns from the web session and pastes the proposal into `design/
    - Maintain documentation integrity and preserve unrelated existing text.
 3. **Verification & Formatting**:
    - Run `./scripts/format`
-   - Run `./scripts/audit-index`
    - Run `cabal test tools-hs-test` (and `cabal test core-test` if engine code was touched).
 4. **Summarize**: Present the diffs and verification results cleanly to the user.
