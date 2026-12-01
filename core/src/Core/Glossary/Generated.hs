@@ -95,6 +95,31 @@ glossaryEntries =
           )
     }
   ,   GlossaryEntry
+    { canonical = "Challenge"
+    , aliases = ["Challenges", "Challenge Action", "Facing a Challange", "Face a Challenge", "Face the Challenge"]
+    , slug = "challenge"
+    , category = "Action Resolution"
+    , theme = Nothing
+    , summary =
+        RichText
+          ( TextRun Nothing (unsafeNonEmptyText "Any situation an actor finds themselves in where they are at risk or attempting to accomplish a goal. The character facing a challenge will see a ")
+          NE.:|
+            [ Wikilink (unsafeNonEmptyText "Strength") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " describing how difficult or dangerous the challenge is, and a ")
+            , Wikilink (unsafeNonEmptyText "Color") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " describing the kind or nature. Resolving an action costs stamina (cards) and, depending on how well it goes for you, may impose persistent consequences or injuries. Making an ")
+            , Wikilink (unsafeNonEmptyText "Attack") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " creates a Challenge that the target of the attacker must face. The more ")
+            , Wikilink (unsafeNonEmptyText "Strength") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " you put behind the ")
+            , Wikilink (unsafeNonEmptyText "Attack") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " ")
+            , Wikilink (unsafeNonEmptyText "Action") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ", the more likely you are to be able to impose serious consequences on your target.")
+            ]
+          )
+    }
+  ,   GlossaryEntry
     { canonical = "Strength"
     , aliases = []
     , slug = "strength"
@@ -104,65 +129,6 @@ glossaryEntries =
         RichText (TextRun Nothing (unsafeNonEmptyText "How strong or powerful an action or hazard is. Set by a character's action card, a challenge card, or GM adjudication. The character carrying out a general action or defending against an attack must meet the strength of the challenge in their action resolution.") NE.:| [])
     }
   ,   GlossaryEntry
-    { canonical = "Impact"
-    , aliases = []
-    , slug = "impact"
-    , category = "Action Resolution"
-    , theme = Nothing
-    , summary =
-        RichText
-          ( TextRun Nothing (unsafeNonEmptyText "The number of cards in your ")
-          NE.:|
-            [ TextRun (Just Bold) (unsafeNonEmptyText "flipped stack")
-            , TextRun Nothing (unsafeNonEmptyText " when facing a challenge. ")
-            , Wikilink (unsafeNonEmptyText "Impact") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " is divided by ")
-            , Wikilink (unsafeNonEmptyText "Defense") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " to determine the number of ")
-            , Wikilink (unsafeNonEmptyText "Consequences") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " suffered.")
-            ]
-          )
-    }
-  ,   GlossaryEntry
-    { canonical = "Defense"
-    , aliases = []
-    , slug = "defense"
-    , category = "Action Resolution"
-    , theme = Nothing
-    , summary =
-        RichText
-          ( TextRun Nothing (unsafeNonEmptyText "One of the key stats for resolving actions. ")
-          NE.:|
-            [ Wikilink (unsafeNonEmptyText "Defense") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " tells you how many cards of ")
-            , Wikilink (unsafeNonEmptyText "Impact") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " translate into taking one ")
-            , Wikilink (unsafeNonEmptyText "Consequence") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ". Unarmored characters default to ")
-            , Wikilink (unsafeNonEmptyText "Defense") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " 1.")
-            ]
-          )
-    }
-  ,   GlossaryEntry
-    { canonical = "Resilience"
-    , aliases = []
-    , slug = "resilience"
-    , category = "Action Resolution"
-    , theme = Nothing
-    , summary =
-        RichText
-          ( TextRun Nothing (unsafeNonEmptyText "The number of ")
-          NE.:|
-            [ Wikilink (unsafeNonEmptyText "Consequences") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " a character can suffer at a given ")
-            , Wikilink (unsafeNonEmptyText "Severity") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " level before new consequences escalate to the next severity tier. Defaults to 1 if unarmored.")
-            ]
-          )
-    }
-  ,   GlossaryEntry
     { canonical = "Consequence"
     , aliases = ["Consequences"]
     , slug = "consequence"
@@ -170,33 +136,51 @@ glossaryEntries =
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "Cards suffered from physical trauma, strain, or environmental friction when ")
+          ( TextRun Nothing (unsafeNonEmptyText "Cards or setbacks suffered when a resolution with flipped cards. In combat and lethal hazards, consequences represent tactical disruption or physical trauma")
           NE.:|
-            [ Wikilink (unsafeNonEmptyText "Impact") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " meets or exceeds ")
-            , Wikilink (unsafeNonEmptyText "Defense") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ". Suffix/plural uses ")
-            , Wikilink (unsafeNonEmptyText "Consequences") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ".")
+            [ Break
+            , TextRun Nothing (unsafeNonEmptyText " in non-lethal ")
+            , Wikilink (unsafeNonEmptyText "Challenges") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ", they represent collateral costs, lost time, damaged tools, or hard task failure.")
             ]
           )
     }
   ,   GlossaryEntry
     { canonical = "Severity"
-    , aliases = ["Severity 1", "Severity 2", "Severity 3"]
+    , aliases = ["Severity 1", "Severity 2", "Severity 3", "Severity 4"]
     , slug = "severity"
     , category = "Action Resolution"
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "The escalation tier of suffered ")
+          ( TextRun Nothing (unsafeNonEmptyText "The escalation scale for ")
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Consequences") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ". Severity 1 represents minor friction/wear")
-            , Break
-            , TextRun Nothing (unsafeNonEmptyText " Severity 2 represents serious injury/vulnerability")
-            , Break
-            , TextRun Nothing (unsafeNonEmptyText " Severity 3 indicates incapacitation.")
+            , TextRun Nothing (unsafeNonEmptyText ": - ")
+            , TextRun (Just Bold) (unsafeNonEmptyText "Minor")
+            , TextRun Nothing (unsafeNonEmptyText ": fleeting friction or light setback - ")
+            , TextRun (Just Bold) (unsafeNonEmptyText "Moderate")
+            , TextRun Nothing (unsafeNonEmptyText ": meaningful impairment or persistent complication - ")
+            , TextRun (Just Bold) (unsafeNonEmptyText "Severe")
+            , TextRun Nothing (unsafeNonEmptyText ": major structural trauma or crisis-grade setback - ")
+            , TextRun (Just Bold) (unsafeNonEmptyText "Catastrophic")
+            , TextRun Nothing (unsafeNonEmptyText ": actionable incapacitation/rescue clock in lethal threats, or hard task failure with complications / blown opportunity on non-lethal ")
+            , Wikilink (unsafeNonEmptyText "Challenges") Nothing
+            ]
+          )
+    }
+  ,   GlossaryEntry
+    { canonical = "Severity Table"
+    , aliases = []
+    , slug = "severity-table"
+    , category = "Action Resolution"
+    , theme = Nothing
+    , summary =
+        RichText
+          ( TextRun Nothing (unsafeNonEmptyText "An optional ladder supplied by worn armor, domain defenses, creatures, or situations. Provides an alternate, more forgiving, way to determine consequence severity for the number of cards you flipped to finish resolving a ")
+          NE.:|
+            [ Wikilink (unsafeNonEmptyText "Challenge") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ".")
             ]
           )
     }
@@ -230,9 +214,7 @@ glossaryEntries =
           ( TextRun Nothing (unsafeNonEmptyText "Systemic physical exhaustion. When your deck is exhausted, a ")
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Fatigue Cycle") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " adds ")
-            , Wikilink (unsafeNonEmptyText "Fatigue") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " cards (plus active ")
+            , TextRun Nothing (unsafeNonEmptyText " adds Fatigue cards (plus active ")
             , Wikilink (unsafeNonEmptyText "Burden") Nothing
             , TextRun Nothing (unsafeNonEmptyText ") to your expended pile before reshuffling.")
             ]
@@ -296,6 +278,26 @@ glossaryEntries =
           )
     }
   ,   GlossaryEntry
+    { canonical = "Action"
+    , aliases = []
+    , slug = "action"
+    , category = "Pacing & Play Modes"
+    , theme = Nothing
+    , summary =
+        RichText
+          ( TextRun Nothing (unsafeNonEmptyText "What you do in crisis time. Cards with an ")
+          NE.:|
+            [ TextRun (Just GameKeyword) (unsafeNonEmptyText "Action:")
+            , TextRun Nothing (unsafeNonEmptyText " keyword can be played as an ")
+            , Wikilink (unsafeNonEmptyText "Action Stack") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ". ")
+            , Wikilink (unsafeNonEmptyText "Attacks") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " are a common action, but they can also include casting spells, inspiring your allies, or clearing a fleeting ")
+            , Wikilink (unsafeNonEmptyText "Consequence") Nothing
+            ]
+          )
+    }
+  ,   GlossaryEntry
     { canonical = "Action Stack"
     , aliases = ["Action Stacks"]
     , slug = "action-stack"
@@ -334,15 +336,6 @@ glossaryEntries =
           )
     }
   ,   GlossaryEntry
-    { canonical = "General Action"
-    , aliases = ["General Actions"]
-    , slug = "general-action"
-    , category = "Pacing & Play Modes"
-    , theme = Nothing
-    , summary =
-        RichText (TextRun Nothing (unsafeNonEmptyText "Non-combat challenges with meaningful stakes outside combat, resolved defender-centric with success as default.") NE.:| [])
-    }
-  ,   GlossaryEntry
     { canonical = "Attack"
     , aliases = ["Attacks"]
     , slug = "attack"
@@ -357,22 +350,59 @@ glossaryEntries =
             , Wikilink (unsafeNonEmptyText "Strength") Nothing
             , TextRun Nothing (unsafeNonEmptyText " in a chosen ")
             , Wikilink (unsafeNonEmptyText "Color") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ".")
+            , TextRun Nothing (unsafeNonEmptyText ". An Attack becomes a ")
+            , Wikilink (unsafeNonEmptyText "Challenge") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " the defender must face.")
             ]
           )
     }
   ,   GlossaryEntry
     { canonical = "Defend"
-    , aliases = ["Defends"]
+    , aliases = ["Defends", "Defense", "Active Defense"]
     , slug = "defend"
     , category = "Action Types & Card Keywords"
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "A defensive reaction played or resolved to absorb incoming ")
+          ( TextRun Nothing (unsafeNonEmptyText "Meeting incoming ")
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Strength") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ".")
+            , TextRun Nothing (unsafeNonEmptyText " using cards from hand before flipping from your deck. You can play dedicated ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "Defend")
+            , TextRun Nothing (unsafeNonEmptyText " Action Cards as an ")
+            , Wikilink (unsafeNonEmptyText "Action Stack") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " to modify the resolution of a ")
+            , Wikilink (unsafeNonEmptyText "Challenge") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " to your benifit (for example: providing cross ")
+            , Wikilink (unsafeNonEmptyText "Color") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " defense)")
+            ]
+          )
+    }
+  ,   GlossaryEntry
+    { canonical = "Divert"
+    , aliases = ["Divert: [N]", "Divert-to-Defend"]
+    , slug = "divert"
+    , category = "Action Types & Card Keywords"
+    , theme = Nothing
+    , summary =
+        RichText
+          ( TextRun Nothing (unsafeNonEmptyText "An option on actions in crisis play that allows you to cancel your intended action to focus on defending yourself. Cards from the action remain on the table to be spent towards attacks in the round. Any unspent cards are expended at cleanup. Each ")
+          NE.:|
+            [ TextRun (Just GameKeyword) (unsafeNonEmptyText "Divert:")
+            , TextRun Nothing (unsafeNonEmptyText " has a 2-digit number from ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "1")
+            , TextRun Nothing (unsafeNonEmptyText " to ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "99")
+            , TextRun Nothing (unsafeNonEmptyText " (")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "Divert: 45")
+            , TextRun Nothing (unsafeNonEmptyText ", ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "Divert: 82")
+            , TextRun Nothing (unsafeNonEmptyText ") indicating how far into the action you can still redirect it into defense. If a decision depends on another actor's decision, the one with the lower ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "Divert:")
+            , TextRun Nothing (unsafeNonEmptyText " number decides first\8212higher is nimbler and decides later (ties resolve with simultaneous blind commitment). Cards without a ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "Divert:")
+            , TextRun Nothing (unsafeNonEmptyText " footer cannot be diverted.")
             ]
           )
     }

@@ -24,33 +24,40 @@ One of the game's [[Colors]]. The color of Intellect, Planning, Discipline, Lore
 
 ## Action Resolution
 
+### Challenge
+
+_Aliases: Challenges, Challenge Action, Facing a Challange, Face a Challenge, Face the Challenge_
+
+Any situation an actor finds themselves in where they are at risk or attempting to accomplish a goal. The character facing a challenge will see a [[Strength]] describing how difficult or dangerous the challenge is, and a [[Color]] describing the kind or nature. Resolving an action costs stamina (cards) and, depending on how well it goes for you, may impose persistent consequences or injuries.
+
+Making an [[Attack]] creates a Challenge that the target of the attacker must face. The more [[Strength]] you put behind the [[Attack]] [[Action]], the more likely you are to be able to impose serious consequences on your target.
+
 ### Strength
 
 How strong or powerful an action or hazard is. Set by a character's action card, a challenge card, or GM adjudication. The character carrying out a general action or defending against an attack must meet the strength of the challenge in their action resolution.
-
-### Impact
-
-The number of cards in your **flipped stack** when facing a challenge. [[Impact]] is divided by [[Defense]] to determine the number of [[Consequences]] suffered.
-
-### Defense
-
-One of the key stats for resolving actions. [[Defense]] tells you how many cards of [[Impact]] translate into taking one [[Consequence]]. Unarmored characters default to [[Defense]] 1.
-
-### Resilience
-
-The number of [[Consequences]] a character can suffer at a given [[Severity]] level before new consequences escalate to the next severity tier. Defaults to 1 if unarmored.
 
 ### Consequence
 
 _Aliases: Consequences_
 
-Cards suffered from physical trauma, strain, or environmental friction when [[Impact]] meets or exceeds [[Defense]]. Suffix/plural uses [[Consequences]].
+Cards or setbacks suffered when a resolution with flipped cards. In combat and lethal hazards, consequences represent tactical disruption or physical trauma; in non-lethal [[Challenges]], they represent collateral costs, lost time, damaged tools, or hard task failure.
 
 ### Severity
 
-_Aliases: Severity 1, Severity 2, Severity 3_
+_Aliases: Severity 1, Severity 2, Severity 3, Severity 4_
 
-The escalation tier of suffered [[Consequences]]. Severity 1 represents minor friction/wear; Severity 2 represents serious injury/vulnerability; Severity 3 indicates incapacitation.
+The escalation scale for [[Consequences]]:
+
+- **Minor**: fleeting friction or light setback
+- **Moderate**: meaningful impairment or persistent complication
+- **Severe**: major structural trauma or crisis-grade setback
+- **Catastrophic**: actionable incapacitation/rescue clock in lethal threats, or hard task failure with complications / blown opportunity on non-lethal [[Challenges]]
+
+### Severity Table
+
+An optional ladder supplied by worn armor, domain defenses, creatures, or situations.
+
+Provides an alternate, more forgiving, way to determine consequence severity for the number of cards you flipped to finish resolving a [[Challenge]].
 
 ## Equipment & Fatigue
 
@@ -62,7 +69,7 @@ The metabolic cost of armor and heavy equipment. When you perform a [[Fatigue Cy
 
 _Aliases: Fatigue Cycle, Fatigue Cards_
 
-Systemic physical exhaustion. When your deck is exhausted, a [[Fatigue Cycle]] adds [[Fatigue]] cards (plus active [[Burden]]) to your expended pile before reshuffling.
+Systemic physical exhaustion. When your deck is exhausted, a [[Fatigue Cycle]] adds Fatigue cards (plus active [[Burden]]) to your expended pile before reshuffling.
 
 ## Pacing & Play Modes
 
@@ -90,6 +97,10 @@ _Aliases: Readied Cards, Ready a Card_
 
 Up to 1 card in your [[Vigilance]] pool kept face up, prepared by searching your deck outside of crisis.
 
+### Action
+
+What you do in crisis time. Cards with an `Action:` keyword can be played as an [[Action Stack]]. [[Attacks]] are a common action, but they can also include casting spells, inspiring your allies, or clearing a fleeting [[Consequence]]
+
 ### Action Stack
 
 _Aliases: Action Stacks_
@@ -102,25 +113,27 @@ _Aliases: Costs, Resource Cost, Resource Costs_
 
 The printed number of additional cards from hand required to play a card as an [[Action Stack]] (the top card plus [[Cost]] supporting cards).
 
-### General Action
-
-_Aliases: General Actions_
-
-Non-combat challenges with meaningful stakes outside combat, resolved defender-centric with success as default.
-
 ## Action Types & Card Keywords
 
 ### Attack
 
 _Aliases: Attacks_
 
-An offensive action declared in [[Crisis Time]] targeting another character, setting a [[Strength]] in a chosen [[Color]].
+An offensive action declared in [[Crisis Time]] targeting another character, setting a [[Strength]] in a chosen [[Color]]. An Attack becomes a [[Challenge]] the defender must face.
 
 ### Defend
 
-_Aliases: Defends_
+_Aliases: Defends, Defense, Active Defense_
 
-A defensive reaction played or resolved to absorb incoming [[Strength]].
+Meeting incoming [[Strength]] using cards from hand before flipping from your deck. You can play dedicated `Defend` Action Cards as an [[Action Stack]] to modify the resolution of a [[Challenge]] to your benifit (for example: providing cross [[Color]] defense)
+
+### Divert
+
+_Aliases: Divert: [N], Divert-to-Defend_
+
+An option on actions in crisis play that allows you to cancel your intended action to focus on defending yourself. Cards from the action remain on the table to be spent towards attacks in the round. Any unspent cards are expended at cleanup.
+
+Each `Divert:` has a 2-digit number from `1` to `99` (`Divert: 45`, `Divert: 82`) indicating how far into the action you can still redirect it into defense. If a decision depends on another actor's decision, the one with the lower `Divert:` number decides first—higher is nimbler and decides later (ties resolve with simultaneous blind commitment). Cards without a `Divert:` footer cannot be diverted.
 
 ### Stance
 

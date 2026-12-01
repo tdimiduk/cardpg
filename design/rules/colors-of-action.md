@@ -19,7 +19,6 @@ Every significant action in the game is associated with one of three [[Colors]]:
 - [[Yellow]]
   - Administer Aid: Apply battlefield first aid or perform a precise action to stabilize a wounded person.
   - Attack with Precision: Make a fast, precise strike or a carefully aimed shot at a weak point.
-  - Avoid Harm: Deftly dodge an attack, parry a blow, or navigate a hazardous area.
   - Dirty Trick: Employ a feint, thrown pocket-sand, or other underhanded tactic to make an opponent vulnerable for a follow-up attack.
   - Disarm or Sunder: Make a precise, targeted strike intended not to harm, but to disarm an opponent or break their armor.
   - Make a Lightning Draw: Draw a weapon and strike in a single, fluid motion.
@@ -58,7 +57,6 @@ Every significant action in the game is associated with one of three [[Colors]]:
   - Painstaking Search: Perform a slow, methodical, and exhaustive search of a small area to find clues that a quicker or less disciplined search would miss.
   - Read the Scars: Methodically "read" the history of a location by observing its architecture, state of decay, and environmental clues to uncover its original purpose or learn of a past tragedy.
   - Remote Sensing: Project your consciousness into an animal to scout or spy from a distance.
-  - Methodically case a location to learn it’s routine and defenses
 
 ### **Social Pillar**
 
@@ -95,7 +93,7 @@ Every significant action in the game is associated with one of three [[Colors]]:
   - Maintain Composure: Use intense self-control to maintain a "poker face" while under interrogation, enduring magical compulsion, or telling a high-stakes lie.
   - Manipulate Your Rivals: Play factions against one another through a long-term strategy of rumor and betrayal to advance your own goals.
   - Master a Persona: Create and maintain a convincing false identity to infiltrate an organization.
-  - Observe and Plan: Perform a "cold read" of a person to deduce their secrets.
+  - Perform a "cold read" of a person to deduce their secrets.
   - Orchestrate a Scheme: Take the first step in a long-term plot, setting up the pieces that will be knocked down later to gain leverage or manipulate a rival.
   - Present a Formal Argument: Engage in a structured debate, using rhetoric and evidence to systematically dismantle an opponent's position.
   - Recall and Recite: Remember a key piece of lore, a specific law, or a family's history to solve a problem or win an argument.
