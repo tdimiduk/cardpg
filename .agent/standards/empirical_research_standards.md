@@ -88,7 +88,7 @@ When seeking empirical grounding, agents follow a local-first retrieval hierarch
 Before querying external search engines or downloading remote files, agents must always inspect existing local assets:
 
 1. Check `design/research/verisimilitude-sources.yaml` and `design/research/ludology-sources.yaml`.
-2. Inspect derived text files in `design/research/sources/<track>/<slug>/extracted.*` using `view_file`.
+2. Inspect derived text files in `design/research/sources/<track>/<slug>/extracted.*` using `read_file`.
 3. If an archived source covers the question, cite it directly.
 
 ### B. Automated Ingestion Hierarchy (Open-Access Tiers)

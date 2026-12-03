@@ -1,6 +1,6 @@
 ---
 name: citation_auditor
-description: Fresh-context epistemic & contextual citation verifier. Inspects surrounding source passages around #Lstart-Lend anchors to catch out-of-context quotes, regime over-extrapolation, and epistemic-register conflation without polluting the writing thread.
+description: "Fresh-context epistemic & contextual citation verifier. Inspects surrounding source passages around #Lstart-Lend anchors to catch out-of-context quotes, regime over-extrapolation, and epistemic-register conflation without polluting the writing thread."
 tools:
   - read_file
 subagent: true

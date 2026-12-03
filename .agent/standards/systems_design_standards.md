@@ -6,7 +6,7 @@ This document defines the mathematical, mechanical, and architectural design sta
 
 ## 1. Core Objective
 
-The central goal of CardPG systems design is to ensure that the **mechanically optimal choice aligns with the realistically realistic choice**. Rules and combat mathematics must be grounded in empirical data rather than arbitrary design conventions. For example, if research indicates a physical defense incurs a high metabolic cost, the corresponding game mechanic must reflect a stamina or fatigue penalty rather than a simple dexterity modifier.
+The central goal of CardPG systems design is to ensure that the **mechanically optimal choice aligns with the realistic choice**. Rules and combat mathematics must be grounded in empirical data rather than arbitrary design conventions. For example, if research indicates a physical defense incurs a high metabolic cost, the corresponding game mechanic must reflect a stamina or fatigue penalty rather than a simple dexterity modifier.
 
 ---
 
@@ -37,7 +37,7 @@ All mechanics must adhere to the following architectural patterns. Deviations ar
 
 ### E. Digital-First Playtesting & Physical Ergonomics
 
-- **Definition:** Near-term playtesting occurs primarily in our custom VTT. We are potentially tolerant of mechanics that are techincally playable without digital tooling but would play better with a digital companion.
+- **Definition:** Near-term playtesting occurs primarily in our custom VTT. We are potentially tolerant of mechanics that are technically playable without digital tooling but would play better with a digital companion.
   - **Exploration Freedom:** We do not prematurely rule out mechanics merely because they would be fiddly at a physical table (e.g., multi-deck drafting, tag-based filtering, or dynamic candidate generation). Prioritize building and validating the richest, most expressive resolution and escalation engine in the VTT first.
   - **Plausible Physical Streamlining:** While designing for the VTT, ensure there is a plausible path to physical streamlining later (e.g., consolidated multi-tier cards, pip/slider tracks, post-combat triage lookup charts, or companion tools).
   - **Hard Limits:** Shuffled decks require identical card backs. Avoid arbitrary complexity that creates mental arithmetic or analysis paralysis. Tracking overhead should remain manageable (<3 ongoing status tokens per player/NPC in physical play).

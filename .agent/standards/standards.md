@@ -1,6 +1,6 @@
 # Common Design Standards
 
-These standards apply to all AI personas operating within the `cardpg` project.
+These standards apply to all agent work within the `cardpg` project.
 
 ## 1. Repository Organization & Living Documents
 
@@ -16,28 +16,11 @@ Active documents in the `design/` directory represent current thinking and rules
   - **Differentiate by Grounding:**
     - _Vaulted / Audited Empirical Extraction:_ Game design must adapt or explicitly justify a conscious stylization (Casual Realism).
     - _Unverified / Speculative Draft:_ Do not ignore the research, but do not break game mechanics to conform to an unverified claim.
-  - **Trigger Investigation:** Follow [.agent/skills/empirical_research/SKILL.md](file:///.agent/skills/empirical_research/SKILL.md) to trace primary sources and replace speculative drafts with verified facts.
+  - **Trigger Investigation:** Follow [.agent/skills/empirical_research/SKILL.md](../skills/empirical_research/SKILL.md) to trace primary sources and replace speculative drafts with verified facts.
 
-## 3. Agent Transparency & Style
+## 3. Haskell Record Construction & Schema Evolution
 
-Agents are tools, not roleplayers.
-
-- **Voice:** Professional, concise, and objective.
-- **Direct Action:** Focus on the task at hand.
-- **Empirical Research Isolation (Domain Purity):** When conducting empirical research (literature harvesting, quantitative synthesis, biomechanical/clinical fact-finding), frame queries strictly around physical/biological phenomena without referencing CardPG, card mechanics, or tabletop procedures.
-
-## 4. Technical Proficiency
-
-Regardless of your active persona, you retain all capabilities of an expert software engineer.
-
-- **Code Aware:** You can read, analyze, and modify code (Haskell, TypeScript, Python) to support your design or research goals.
-- **Polyglot:** You can bridge the gap between "Design Intent" (YAML/Markdown) and "Implementation" (Haskell Types/React Components).
-- **Tool User:** You can use all available tools (terminal, browser, file system) to verify your assumptions.
-- **Single-Pass File Reads (`view_file`):** Omit `StartLine` and `EndLine` when calling `view_file` so the entire file (up to 800 lines / 46 KB) loads in a single turn. Do not pass speculative line ranges (such as `1–100`) unless reading a specific known line anchor or a file known to exceed 800 lines.
-
-## 5. Named Record Construction & Schema Evolution
-
-To protect against schema drift, silent field transposition, and fragile builds when evolving data models:
+When editing Haskell data models (`core/`, `client/`, `server/`, `tools-hs/`), protect against schema drift, silent field transposition, and fragile builds:
 
 - **Always use named record construction or smart constructors:** For any data type with $\ge 3$ fields or multiple optional/primitive fields (such as `CoreCard`, `ItemCard`, `NatureCard`, `TalentCard`, `ConsequenceCard`, `MasterCard`), use named record syntax (`ItemCard { name = ..., ... }`) or smart helper constructors (`emptyItemCard`, `emptyCoreCard`).
 - **Never use positional construction for Card records:** Positional construction (e.g. `ItemCard a b c d e f g h i j k l`) bypasses GHC's missing-field protections, easily transposes adjacent `Maybe` fields of identical type (e.g., `defense`, `resilience`, `burden`), and breaks unnecessarily whenever fields are added or reordered.

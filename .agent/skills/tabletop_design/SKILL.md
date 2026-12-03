@@ -13,20 +13,10 @@ This skill unifies all game design, systems modeling, rules auditing, and conseq
 
 Before executing, load the core standards and design precepts:
 
-- `view_file <workspace_root>/.agent/standards/standards.md`
-- `view_file <workspace_root>/.agent/standards/systems_design_standards.md`
-- `design/philosophy/design-precepts.md`
-- **Authoritative Code/Data SSOTs:** When authoring, referencing, or auditing cards, statuses (`Fatigue`, `Injury`), consequences, or Mini-DSL rules, consult [`Core.Card`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Card.hs), [`Core.Rules`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Rules.hs), [`data/cards/`](file:///home/tdimiduk/cardpg/cardpg/data/cards/), and [`design/authoring/card-schemas-and-syntax.md`](file:///home/tdimiduk/cardpg/cardpg/design/authoring/card-schemas-and-syntax.md). Never invent parallel mock YAML schemas.
-
-### Core Design Patterns
-
-- **Defender-Centric Resolution:** Active targets resolve outcomes and determine consequences.
-- **Simultaneity of Action:** Multi-party resolution in parallel in Crisis Time without rigid initiative stacks.
-- **Deck as Life:** Resource costs paid via hand discards; cumulative wear/trauma paid via Fatigue, Wound, or Strain cards in deck.
-- **Success at a Cost:** Avoid binary pass/fail outcomes; focus on trade-offs and partial successes.
-- **Digital-First & Physical Streamlining:** Playtesting occurs primarily in the custom VTT. Physical tabletop ergonomics is a "nice to have" rather than a hard blocker during active exploration. Build rich mechanics in the VTT first with clear paths to physical streamlining later. Shuffled decks require identical card backs. Avoid analysis paralysis.
-- **10x Rule of Core Complexity:** Keep core rules minimal; place expressive nuance on modular cards.
-- **Scale-Invariance:** Core resolution procedures function identically from single to triple digits.
+- `read_file .agent/standards/standards.md`
+- `read_file .agent/standards/systems_design_standards.md` (Core Design Patterns: Defender-Centric Resolution, Simultaneity, Deck as Life, Success at a Cost, Digital-First & Physical Streamlining, Scale-Invariance)
+- `read_file design/philosophy/design-precepts.md` (including the 10x Rule of Core Complexity)
+- **Authoritative Code/Data SSOTs:** When authoring, referencing, or auditing cards, statuses (`Fatigue`, `Injury`), consequences, or Mini-DSL rules, consult [`Core.Card`](../../../core/src/Core/Card.hs), [`Core.Rules`](../../../core/src/Core/Rules.hs), [`data/cards/`](../../../data/cards/), and [`design/authoring/card-schemas-and-syntax.md`](../../../design/authoring/card-schemas-and-syntax.md). Never invent parallel mock YAML schemas.
 
 ---
 
@@ -59,48 +49,13 @@ Before finalizing any mechanics or rules module under `design/rules/` or `design
 
 When working in `consequences` mode:
 
-### Calibration Scales
-
-Refer to `design/research/consequences/consequence-database.md` for the central taxonomy (Primary Categories + Anatomy/Status Sub-Tags) and to each `consequences-<domain>.md` file for domain-specific calibration guides.
-
-#### Onset Impact (1–100) — Severity when it occurs:
-
-- **1–10 (Minor):** Mild distraction, minor stance shift, temporary disorientation (e.g., Stumbled, Winded, Dust in Eyes).
-- **11–30 (Moderate):** Partial impairment of a limb or sensory organ, noticeable pain, minor bleeding (e.g., Sprained Wrist, Shallow Laceration, Ringing Ears).
-- **31–60 (Severe):** Full impairment/loss of use of a limb/eye, simple bone fracture, heavy blood loss, concussion (e.g., Broken Arm, Deep Puncture Wound, Severe Concussion).
-- **61–90 (Critical):** Life-threatening trauma, internal organ damage, severe shock, unconsciousness (e.g., Ruptured Spleen, Sucking Chest Wound, Compound Leg Fracture).
-- **91–100 (Fatal):** Instant death or permanent total incapacitation (e.g., Decapitation, Crushed Windpipe).
-
-#### Terminal Impact (1–100 or `-`) — Peak escalation if left untreated:
-
-- **`-` (No Escalation):** Does not escalate over time; peak severity remains at Onset Impact.
-- **1–10 (Minor):** Resolves or remains minor; no progressive threat.
-- **11–30 (Moderate):** Escalates to moderate distraction, minor secondary issues, or slight localized wear.
-- **31–60 (Severe):** Escalates to severe structural impairment, localized necrosis, or severe non-fatal systemic illness if neglected.
-- **61–90 (Critical):** Progresses to critical status, severe shock, massive infection, or major asset loss.
-- **91–100 (Fatal):** Guaranteed death or total asset destruction if untreated (e.g., systemic sepsis, peritonitis, complete supply washout).
-
-#### Recovery Difficulty (1–100) — Care, time, and resources needed to clear:
-
-- **1–10 (Trivial):** Resolves naturally in seconds/minutes with deep breaths or minor adjustments (e.g., Catching Breath, Blinking out Dust).
-- **11–30 (Minor):** Resolves in hours to 1 week with basic field care, bandages, sleep, or simple tool repairs (e.g., Shallow Cut, Muscle Strain).
-- **31–60 (Moderate):** Resolves in 1 week to 2 months; requires clinical attention (stitches, splints, casting), specialized craft tools, or veterinary care (e.g., Simple Fracture, Deep Stitched Wound).
-- **61–90 (Major):** Resolves in 2 months to 1 year; requires surgical intervention, rare antidotes, or long-term convalescence (e.g., Shattered Joint, Gut Wound, Neurotoxin).
-- **91–100 (Permanent):** Permanent, irreversible tissue loss, destruction of legendary assets, or requires major quest/miraculous intervention (e.g., Amputated Limb, Severe Brain Damage).
-
-### 10-Column Output Format
+- **Calibration Scales & Tag Taxonomy:** Read [`design/research/consequences/consequence-database.md`](../../../design/research/consequences/consequence-database.md) for the canonical 1–100 Onset Impact, Terminal Impact (`1–100` or `-`), and Recovery Difficulty brackets plus Primary/Sub-Tag taxonomy, and check the target `design/research/consequences/consequences-<domain>.md` file for domain-specific calibration guides.
+- **10-Column Output Format:**
 
 ```markdown
-| Consequence Name     | Tags              | Likely Causes / Triggers                                    | Physiological / Factual Basis (Verisimilitude)                                                | Sensory / Narrative Description                                     | Onset Impact (1-100) | Terminal Impact (1-100) | Realistic Healing / Clearing Process                  | Recovery Difficulty (1-100) | Citations                                                                                               |
-| :------------------- | :---------------- | :---------------------------------------------------------- | :-------------------------------------------------------------------------------------------- | :------------------------------------------------------------------ | :------------------: | :---------------------: | :---------------------------------------------------- | :-------------------------: | :------------------------------------------------------------------------------------------------------ |
-| **Stance Disrupted** | Physical, Balance | Quick footing adjustments, parrying heavy blow off-balance. | Loss of balance recovery requires active stabilization of core muscles to regain equilibrium. | Sudden shift of weight, arms flailing to recover center of gravity. |          5           |            -            | Catching balance, centering center of mass (seconds). |              3              | [dynamics-of-duel](file:///home/tdimiduk/cardpg/cardpg/design/research/extractions/dynamics-of-duel.md) |
+| Consequence Name     | Tags              | Likely Causes / Triggers                                    | Physiological / Factual Basis (Verisimilitude)                                                | Sensory / Narrative Description                                     | Onset Impact (1-100) | Terminal Impact (1-100) | Realistic Healing / Clearing Process                  | Recovery Difficulty (1-100) | Citations                                              |
+| :------------------- | :---------------- | :---------------------------------------------------------- | :-------------------------------------------------------------------------------------------- | :------------------------------------------------------------------ | :------------------: | :---------------------: | :---------------------------------------------------- | :-------------------------: | :----------------------------------------------------- |
+| **Stance Disrupted** | Physical, Balance | Quick footing adjustments, parrying heavy blow off-balance. | Loss of balance recovery requires active stabilization of core muscles to regain equilibrium. | Sudden shift of weight, arms flailing to recover center of gravity. |          5           |            -            | Catching balance, centering center of mass (seconds). |              3              | [dynamics-of-duel](../extractions/dynamics-of-duel.md) |
 ```
 
-### Consequence Registration & Audit Tooling
-
-After adding or updating consequences:
-
-1. **Tag & Schema Validation:** Run `cabal run audit-consequences` to:
-   - Validate that all consequence rows conform to the 10-column schema.
-   - Verify that all tags match the canonical tag taxonomy defined in `design/research/consequences/consequence-database.md`.
-   - Recalculate and auto-inject the updated decade-density summary table back into the database hub file.
+- **Validation:** After adding or updating consequences, run `cabal run audit-consequences` to validate the 10-column schema, check tags against `consequence-database.md`, and regenerate the decade-density summary table.

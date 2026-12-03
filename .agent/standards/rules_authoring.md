@@ -15,7 +15,7 @@ When authoring or editing rules documents, keep their explicit purpose and targe
 - **Constraints:**
   - **No GM-Only Advice:** Adjudication baselines, secret pacing tools, NPC handling, and difficulty tables belong in `gamemaster-guide.md`.
   - **No Tactical Essays:** Advice on hand-hoarding risk, archetype builds, and strategic theory belong in `players-guide.md`.
-  - **No Narrative Fluff:** Evocative worldbuilding and "how the game should feel" belong in `introduction.md`.
+  - **No Narrative Fluff:** Evocative worldbuilding and "how the game should feel" belong in `design/introduction.md`.
   - **No Optional Subsystems:** Modular mechanics (grid movement, snap checks, rest mechanics, freeform narrative improvisation) belong in `design/rules/modules/`.
 
 ### `players-guide.md` (Player Deep Dive & Tactics)

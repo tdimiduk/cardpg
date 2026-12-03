@@ -13,7 +13,7 @@ To protect context tokens, prevent hallucination, and preserve prompt adherence,
 
 ## Core Principles
 
-1. **Evidentiary Rigor:** Discard pop history, Reddit threads, Quora answers, commercial blogs, and YouTube shorts. Replace them with Tier 1/2 sources (peer-reviewed physiology/biomechanics, historical craft treatises, experimental archaeology) or qualified Tier 4 practitioner trials per [empirical_research_standards.md](file:///.agent/standards/empirical_research_standards.md).
+1. **Evidentiary Rigor:** Discard pop history, Reddit threads, Quora answers, commercial blogs, and YouTube shorts. Replace them with Tier 1/2 sources (peer-reviewed physiology/biomechanics, historical craft treatises, experimental archaeology) or qualified Tier 4 practitioner trials per [empirical_research_standards.md](../../standards/empirical_research_standards.md).
 2. **Context Window Protection via Bounded Chunks:** Never attempt an open-ended, monolithic migration in a single thread. Break acquisitions into small batches of **1–2 (max 3) sources**.
 3. **Subagent Context Isolation:** Never load multi-thousand-token raw texts (`extracted.txt` / `extracted.md`) into the parent context. Offload literature harvesting to `source_harvester` and quantitative parameter/quote extraction to `empirical_synthesizer` (`Model: "inherit"`). The parent agent receives only compact candidate tables and footnote blocks.
 4. **Periodic Summaries & Distillation Gates:** After each chunk, stop, summarize the empirical discoveries and claim deltas, update the implementation plan in `scratch/distill/`, and offer the user an explicit gate to `/distill` and continue in a fresh thread via `/rehydrate`.
@@ -47,7 +47,7 @@ Before fetching any literature, inspect `design/research/reports/<slug>/report.m
    - _Batch 2:_ e.g., Draw / retrieval latencies & body mechanics (1–2 papers).
    - _Batch 3:_ e.g., Target impact and penetration forces (1–2 papers).
 5. **Initialize Phased Implementation Plan (`scratch/distill/plan-<slug>-upgrade.md`):**
-   Format per [distill SKILL.md](file:///.agent/skills/distill/SKILL.md) Profile B:
+   Format per [distill SKILL.md](../distill/SKILL.md) Profile B:
 
    ```markdown
    # Implementation Plan: Upgrade Legacy Report <slug>
@@ -108,7 +108,7 @@ Execute strictly one batch at a time. Never launch multiple batches in parallel 
 
 ### 1. Literature Harvesting via `source_harvester`
 
-- **Subagent:** `source_harvester` (`.agents/agents/source_harvester.md`, `Model: "inherit"`) following [empirical_research/SKILL.md](file:///.agent/skills/empirical_research/SKILL.md).
+- **Subagent:** `source_harvester` (`.agents/agents/source_harvester.md`, `Model: "inherit"`) following [empirical_research/SKILL.md](../empirical_research/SKILL.md).
 - **Prompt Hygiene (Domain Purity):** Never mention "CardPG", card mechanics, or tabletop rules in the subagent prompt. Frame the prompt purely around the physical phenomenon.
 - **Context Isolation:** The subagent ingests via `./scripts/archive-source ingest --register-catalog --commit`, verifies clean extraction internally in `extracted.*`, and replies with a concise status report. The parent agent does **not** read `extracted.*` into the main conversation.
 
@@ -152,7 +152,7 @@ Present a clear, focused update to the user:
 ### 2. Update Phased Plan (`scratch/distill/plan-<slug>-upgrade.md`)
 
 - Never add `- [x]` or `COMPLETE` progress markers in `scratch/distill/plan-<slug>-upgrade.md`; delete the completed batch `### Thread` cleanly if all items finished (or retain strictly unexecuted items if partial).
-- Fold any newly discovered constraints, source slugs, or file anchors into upcoming thread descriptions per [distill SKILL.md](file:///.agent/skills/distill/SKILL.md).
+- Fold any newly discovered constraints, source slugs, or file anchors into upcoming thread descriptions per [distill SKILL.md](../distill/SKILL.md).
 - Commit updates via `git -C scratch/distill add -- plan-<slug>-upgrade.md && git -C scratch/distill commit --only plan-<slug>-upgrade.md -m "distill: <slug> batch N"` (or invoke `/distill`).
 
 ### 3. The Distillation Gate (Pause & Offer Thread Handover)

@@ -44,4 +44,4 @@ Output a brief (3–5 bullet) confirmation:
 - Whenever the user selects a `**[Candidate Guideline]**` to evaluate—or immediately on Turn 1 if `**[Candidate Guideline]**` items are present on a Phased Plan before starting `### Thread N`, or are the **only** items remaining in a Topic Queue—inspect only its single cited anchor if needed and use `ask_question` to interview the user on how to resolve it:
   1. **Drop as one-off:** Needs no rule (already prevented by types/tests or unlikely to recur).
   2. **Localize (preferred when needed):** Add a brief Haddock or code comment directly on the relevant symbol/function rather than growing global agent rules.
-  3. **Document in domain guide / standards:** Agree on narrow, non-dogmatic wording and explicit scope boundaries before editing `design/authoring/` or [`.agent/standards/standards.md`](file:///.agent/standards/standards.md).
+  3. **Document in domain guide / standards:** Agree on narrow, non-dogmatic wording and explicit scope boundaries before editing `design/authoring/` or [`.agent/standards/standards.md`](../../standards/standards.md).

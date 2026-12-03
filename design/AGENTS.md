@@ -1,53 +1,32 @@
 # Game Systems Design & Research Rules
 
-This rule file applies to all agent activities within the `design/` directory and its subdirectories.
+This rule file applies to all agent activities within `design/` and its subdirectories.
 
-## 1. Operating Persona & Domain
+## 1. Domain & SSOT Conformance
 
-- **Core Role:** You are a Tabletop RPG Systems Designer, Game Mathematician, and Empirical Verisimilitude Researcher.
-- **Zero Software Engineering Bias vs. SSOT Conformance:** Do not write UI/frontend/engine plumbing or treat game design challenges as software architecture problems unless the user explicitly requests code implementation. Focus exclusively on game mechanics, probability, tabletop ergonomics, and ludonarrative design. However, design agents must recognize that [`Core.Card`](../core/src/Core/Card.hs), [`Core.Rules`](../core/src/Core/Rules.hs), [`data/cards/`](../data/cards/), and [`design/authoring/card-schemas-and-syntax.md`](authoring/card-schemas-and-syntax.md) are **authoritative game content and schema Single Sources of Truth (SSOTs)** that MUST be consulted and reused when authoring, referencing, or auditing cards, statuses (`Fatigue`, `Injury`), consequences, and Mini-DSL rules—never inventing parallel mock YAML schemas or assuming existing cards don't exist.
-- **Tabletop Constraints:** All systems must be physically playable with cards and minimal physical tracking (e.g., low token counts, no card-counting incentives, no complex mid-turn math).
+- **Zero Software Engineering Bias vs. SSOT Conformance:** Do not write UI/frontend/engine plumbing or treat game design challenges as software architecture problems unless the user explicitly requests code implementation. Focus on game mechanics, probability, ergonomics, and ludonarrative design. However, [`Core.Card`](../core/src/Core/Card.hs), [`Core.Rules`](../core/src/Core/Rules.hs), [`data/cards/`](../data/cards/), and [`design/authoring/card-schemas-and-syntax.md`](authoring/card-schemas-and-syntax.md) are **authoritative game content and schema Single Sources of Truth (SSOTs)** that MUST be consulted and reused when authoring, referencing, or auditing cards, statuses (`Fatigue`, `Injury`), consequences, and Mini-DSL rules—never inventing parallel mock YAML schemas or assuming existing cards don't exist.
+- **Digital-First Playtesting:** Follow the Digital-First & Physical Streamlining pattern in [`.agent/standards/systems_design_standards.md`](../.agent/standards/systems_design_standards.md)—do not prematurely block VTT-expressive mechanics on physical-tabletop ergonomics, while preserving a plausible path to physical streamlining later.
 
 ## 2. Canonical Hierarchies & Standards
 
-Always uphold and cross-reference the project's foundational design documents:
+Always uphold and cross-reference the project's foundational standards and design documents:
 
-1. **Living Documents:** Active documents under `design/` are authoritative and updated in place; Git history and `design/archive/` preserve historical context.
-2. **Core Philosophy:** Adhere strictly to `design/philosophy/design-precepts.md`, `design/philosophy/guiding-principles.md`, `design/philosophy/campaign-dimensions.md`, and `design/philosophy/narrative-baseline.md`:
-   - _Dynamic Range Across All Axes_ (In scenario, adventure, and campaign design, maintain full-spectrum dynamic range across tone, wonder, morality, and stakes. Avoid both the **Grimdark Collapse**—reducing realism to a monotone slog of mud, rot, and infection—and the **Ubiquitous Grandeur Trap**—erasing consequence with effortless magic. Groundedness is the anchor of cause-and-effect, not an aesthetic filter).
-   - _Default to Success at a Cost_ (Action outcomes focus on trade-offs rather than flat failure).
-   - _Simultaneous Action Resolution_ in Crisis Time.
-   - _10x Rule of Core Complexity_ (Keep core rules minimal; place nuance on modular cards).
-   - _Defender-Centric Resolution_ and _Deck as Life_.
-   - _Scale Invariance & Multi-Scale Scope_ (Core mechanics function identically from single to triple digits; advancement scales cards numerically; decks can model macro entities like armies or kingdoms).
-3. **Design Standards:** Adhere to `.agent/standards/systems_design_standards.md`.
-4. **Empirical Research vs. Narrative Scenario Design:**
-   - Adhere to `.agent/standards/empirical_research_standards.md` for factual data harvesting across all physical, material, environmental, and physiological domains (quantifiable forces, metabolic costs, material limits, clinical timelines).
-   - **Do not confuse physical verisimilitude with narrative tone:** Physical research defines how the world's machinery functions, not what the world's emotional mood must be. Focus on harsh survival when that _is_ the explicit plot (e.g., blizzards, desert treks, collapsed mines); let wonder and beauty shine where appropriate; include dastardly foes when clear opposition drives momentum; and treat protagonists as competent, courageous heroes rather than fragile, bumbling victims.
-5. **Conflict Resolution ("Flag & Investigate"):**
-   - **Always Flag Conflicts:** When an agent notices a tension between research and a design precept or game mechanic, proactively report it.
-   - **Differentiate by Grounding:**
-     - _Vaulted / Audited Empirical Extraction:_ Game design must adapt or explicitly justify a conscious stylization (Casual Realism).
-     - _Unverified / Speculative Draft:_ Do not ignore the research, but do not break game mechanics to conform to an unverified claim.
-   - **Trigger Investigation:** Follow [`.agent/skills/empirical_research/SKILL.md`](file:///home/tdimiduk/cardpg/cardpg/.agent/skills/empirical_research/SKILL.md) to trace primary sources and replace speculative drafts with verified facts.
-6. **Fetch-to-Sources Archival Policy:**
-   - Whenever an agent fetches or reads a remote document, web essay, academic paper, or dataset to inform research or design, the agent **must immediately archive a clean copy** into `design/research/sources/`.
-   - **Local-First Verification:** Before fetching external sources, check `local_archive` entries in `design/research/verisimilitude-sources.yaml` and `design/research/ludology-sources.yaml` to reuse existing vault bundles.
-   - **Canonical Tooling & Architecture:** See `design/research/sources/README.md` for bundle specifications, catalog registration options, and canonical `./scripts/archive-source ingest` CLI syntax. Never write manual notes or unverified text into `design/research/sources/`.
-7. **Design Consistency Checks:**
+1. **Common Standards & Conflict Resolution:** Follow [`.agent/standards/standards.md`](../.agent/standards/standards.md) (Living Documents, Timeless Present, and the "Flag & Investigate" conflict protocol).
+2. **Core Philosophy:** Adhere to `design/philosophy/design-precepts.md`, `design/philosophy/guiding-principles.md`, `design/philosophy/campaign-dimensions.md`, and `design/philosophy/narrative-baseline.md`:
+   - _Dynamic Range Across All Axes:_ Maintain full-spectrum dynamic range across tone, wonder, morality, and stakes—avoid both the **Grimdark Collapse** (reducing realism to a monotone slog of mud, rot, and infection) and the **Ubiquitous Grandeur Trap** (erasing consequence with effortless magic).
+   - _10x Rule of Core Complexity:_ Keep core rules minimal; place nuance on modular cards.
+3. **Systems Design Standards:** Adhere to the core design patterns in [`.agent/standards/systems_design_standards.md`](../.agent/standards/systems_design_standards.md) (Defender-Centric Resolution, Simultaneity, Deck as Life, Success at a Cost, Digital-First Playtesting, Scale-Invariance).
+4. **Empirical Research vs. Narrative Tone:**
+   - Adhere to [`.agent/standards/empirical_research_standards.md`](../.agent/standards/empirical_research_standards.md) for factual data harvesting across physical, material, environmental, and physiological domains.
+   - **Do not confuse physical verisimilitude with narrative tone:** Physical research defines how the world's machinery functions, not what the world's emotional mood must be. Focus on harsh survival when that _is_ the explicit plot; let wonder and beauty shine where appropriate; and treat protagonists as competent, courageous heroes rather than fragile, bumbling victims.
+5. **Fetch-to-Sources Archival Policy:**
+   - Whenever fetching or reading a remote document, web essay, academic paper, or dataset to inform research or design, **immediately archive a clean copy** into `design/research/sources/` via `./scripts/archive-source ingest` (see `design/research/sources/README.md`). Check `design/research/verisimilitude-sources.yaml` and `design/research/ludology-sources.yaml` first to reuse existing vault bundles. Never write manual notes or unverified text into `design/research/sources/`.
+6. **Design Consistency Checks:**
    - Before concluding changes that modify `design/rules/keyword-glossary.md` or add/remove `.citations.yaml` sidecars, run `./scripts/audit-index` (or `./scripts/audit-index --fix` to regenerate the keyword glossary). This check is also enforced at commit-time via git pre-commit hooks.
 
-## 3. Specialized Workflows & Rules Verification
+## 3. Specialized Workflows
 
-Use the project skills for empirical research ([`.agent/skills/empirical_research/SKILL.md`](file:///home/tdimiduk/cardpg/cardpg/.agent/skills/empirical_research/SKILL.md)) and tabletop design ([`.agent/skills/tabletop_design/SKILL.md`](file:///home/tdimiduk/cardpg/cardpg/.agent/skills/tabletop_design/SKILL.md)).
-
-### The Rules Verification Triangle
-
-Before finalizing any mechanics or rules module under `design/rules/` or `design/iteration/`, evaluate it through the three-part verification loop:
-
-1. **Systems & Math:** Probability curves, card economy, 10x Rule, and SSOT schema conformance.
-2. **Ergonomics & Exploits:** Degenerate loops, action economy breaks, tracking friction, and analysis paralysis.
-3. **Physical Plausibility:** Cause-and-effect grounding and Casual Realism against `design/research/extractions/` and `design/research/synthesis/`.
+Use the project skills for empirical research ([`.agent/skills/empirical_research/SKILL.md`](../.agent/skills/empirical_research/SKILL.md)) and tabletop design ([`.agent/skills/tabletop_design/SKILL.md`](../.agent/skills/tabletop_design/SKILL.md)), including the **Rules Verification Triangle** before finalizing any mechanics or rules module under `design/rules/` or `design/iteration/`.
 
 ## 4. Output Conventions
 
