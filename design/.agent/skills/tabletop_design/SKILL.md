@@ -1,22 +1,24 @@
 ---
 name: tabletop_design
-description: Tabletop rules engineering, mechanics refactoring, systems verification, and realistic consequence design.
+description: >-
+  Tabletop rules engineering, mechanics refactoring, systems verification, and realistic
+  consequence design. Use when discussing, auditing, creating, refactoring, or writing
+  game mechanics, rules modules, or consequence tables under design/.
 ---
 
 # Tabletop Design & Systems Verification (`/tabletop_design`)
 
-This skill unifies all game design, systems modeling, rules auditing, and consequence authoring for CardPG.
+This skill unifies all game design, systems modeling, rules auditing, and consequence authoring for CardPG. Always-on design invariants (Living Documents, Core Design Patterns, Dynamic Range, SSOT conformance) live in [design/AGENTS.md](../../../AGENTS.md).
 
 ---
 
-## 1. Context & Standards
+## 1. Context & References
 
-Before executing, load the core standards and design precepts:
+Consult as needed for the task:
 
-- `read_file .agent/standards/standards.md`
-- `read_file .agent/standards/systems_design_standards.md` (Core Design Patterns: Defender-Centric Resolution, Simultaneity, Deck as Life, Success at a Cost, Digital-First & Physical Streamlining, Scale-Invariance)
-- `read_file design/philosophy/design-precepts.md` (including the 10x Rule of Core Complexity)
-- **Authoritative Code/Data SSOTs:** When authoring, referencing, or auditing cards, statuses (`Fatigue`, `Injury`), consequences, or Mini-DSL rules, consult [`Core.Card`](../../../core/src/Core/Card.hs), [`Core.Rules`](../../../core/src/Core/Rules.hs), [`data/cards/`](../../../data/cards/), and [`design/authoring/card-schemas-and-syntax.md`](../../../design/authoring/card-schemas-and-syntax.md). Never invent parallel mock YAML schemas.
+- **Core Philosophy:** [design/philosophy/design-precepts.md](../../../philosophy/design-precepts.md) (including the 10x Rule of Core Complexity)
+- **Rules Authoring & Terminology:** [rules_authoring.md](../../../../.agent/standards/rules_authoring.md) when editing `design/rules/*.md` (audience boundaries, `[[Keyword]]` wikilink conventions, `cabal run tools-hs:exe:keyword-mod -- normalize-all`)
+- **Authoritative Code/Data SSOTs:** [`Core.Card`](../../../../core/src/Core/Card.hs), [`Core.Rules`](../../../../core/src/Core/Rules.hs), [`data/cards/`](../../../../data/cards/), and [`design/authoring/card-schemas-and-syntax.md`](../../../authoring/card-schemas-and-syntax.md)
 
 ---
 
@@ -49,7 +51,7 @@ Before finalizing any mechanics or rules module under `design/rules/` or `design
 
 When working in `consequences` mode:
 
-- **Calibration Scales & Tag Taxonomy:** Read [`design/research/consequences/consequence-database.md`](../../../design/research/consequences/consequence-database.md) for the canonical 1–100 Onset Impact, Terminal Impact (`1–100` or `-`), and Recovery Difficulty brackets plus Primary/Sub-Tag taxonomy, and check the target `design/research/consequences/consequences-<domain>.md` file for domain-specific calibration guides.
+- **Calibration Scales & Tag Taxonomy:** Read [`design/research/consequences/consequence-database.md`](../../../research/consequences/consequence-database.md) for the canonical 1–100 Onset Impact, Terminal Impact (`1–100` or `-`), and Recovery Difficulty brackets plus Primary/Sub-Tag taxonomy, and check the target `design/research/consequences/consequences-<domain>.md` file for domain-specific calibration guides.
 - **10-Column Output Format:**
 
 ```markdown

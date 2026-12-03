@@ -19,7 +19,7 @@ Scan the relevant directories (`design/rules/`, `design/philosophy/`, `design/it
 
 Select a focused set of files across four buckets as needed:
 
-1. **Baseline Law**: `design/philosophy/guiding-principles.md`, `design/philosophy/design-precepts.md`, `data/math-baseline.md`, `.agent/standards/systems_design_standards.md`, and relevant files in `design/rules/`.
+1. **Baseline Law**: `design/philosophy/guiding-principles.md`, `design/philosophy/design-precepts.md`, `data/math-baseline.md`, `design/AGENTS.md`, and relevant files in `design/rules/`.
 2. **Active Iteration**: The specific proposal, schema, or trace files in `design/iteration/` under discussion.
 3. **Research & Empirical Bedrock**: Matching files in `design/research/synthesis/` and relevant single-phenomenon files in `design/research/extractions/`.
 4. **Data / Engine Grounding**: 1–2 representative YAML files from `data/cards/` (or `core/src/Core/` Haskell types if AST/resolution constraints are involved).
@@ -31,7 +31,7 @@ _Guardrail_: Never include generated bloat (`client/static/*.json`, `export/glos
 Invoke the bundler CLI (paths under `design/` are automatically shortened in the output, while non-`design/` paths keep their full prefix; `--topic` and `--framing`/`--framing-file` are optional):
 
 ```bash
-./scripts/bundle-topic \
+bundle-topic \
   --output "export/bundle-<topic-slug>.md" \
   <file1> <file2> <file3> ...
 ```
@@ -55,6 +55,6 @@ When the user returns from the web session and pastes the proposal into `design/
    - Use edit tools to update canonical files under `design/rules/`, `data/cards/`, or `design/iteration/`.
    - Maintain documentation integrity and preserve unrelated existing text.
 3. **Verification & Formatting**:
-   - Run `./scripts/format`
+   - Run `format`
    - Run `cabal test tools-hs-test` (and `cabal test core-test` if engine code was touched).
 4. **Summarize**: Present the diffs and verification results cleanly to the user.

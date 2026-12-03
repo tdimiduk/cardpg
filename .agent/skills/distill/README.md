@@ -21,4 +21,4 @@ An audit of 473 sessions and 73 `scratch/distill/` commits showed four recurring
 
 ## Cross-Skill Coupling
 
-- Keep [`.agent/skills/legacy_report_upgrade/SKILL.md`](file:///home/tdimiduk/cardpg/cardpg/.agent/skills/legacy_report_upgrade/SKILL.md) aligned with `distill/SKILL.md`: it must never instruct agents to mark `- [x]` progress notes mid-plan, and its scratch git commands must always use `-C scratch/distill` + `--only`.
+- Keep [`design/.agent/skills/legacy_report_upgrade/SKILL.md`](file:///home/tdimiduk/cardpg/cardpg/design/.agent/skills/legacy_report_upgrade/SKILL.md) aligned with `distill/SKILL.md`: it must never instruct agents to mark `- [x]` progress notes mid-plan, and its scratch git commands must always use `-C scratch/distill` + `--only`.

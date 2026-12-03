@@ -145,7 +145,7 @@ Before designing a new rule, subsystem, or module, agents assess whether the sys
    - What are the physical thresholds? (e.g., at what temperature does hypothermia impair dexterity?)
    - What are the timescales? (e.g., how long does it take for a draft horse to recover from muscle strain?)
    - What are the energetic/material costs? (e.g., how many METs does ascending a 45-degree talus slope consume?)
-4. **Trigger Sourcing:** If gaps exist, harvest the missing source per `.agent/skills/empirical_research/SKILL.md` or consult the user before finalizing mechanical values.
+4. **Trigger Sourcing:** If gaps exist, harvest the missing source per `design/.agent/skills/empirical_research/SKILL.md` or consult the user before finalizing mechanical values.
 
 ---
 

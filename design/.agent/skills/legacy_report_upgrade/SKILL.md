@@ -13,12 +13,12 @@ To protect context tokens, prevent hallucination, and preserve prompt adherence,
 
 ## Core Principles
 
-1. **Evidentiary Rigor:** Discard pop history, Reddit threads, Quora answers, commercial blogs, and YouTube shorts. Replace them with Tier 1/2 sources (peer-reviewed physiology/biomechanics, historical craft treatises, experimental archaeology) or qualified Tier 4 practitioner trials per [empirical_research_standards.md](../../standards/empirical_research_standards.md).
+1. **Evidentiary Rigor:** Discard pop history, Reddit threads, Quora answers, commercial blogs, and YouTube shorts. Replace them with Tier 1/2 sources (peer-reviewed physiology/biomechanics, historical craft treatises, experimental archaeology) or qualified Tier 4 practitioner trials per [empirical_research_standards.md](../../../../.agent/standards/empirical_research_standards.md).
 2. **Context Window Protection via Bounded Chunks:** Never attempt an open-ended, monolithic migration in a single thread. Break acquisitions into small batches of **1–2 (max 3) sources**.
 3. **Subagent Context Isolation:** Never load multi-thousand-token raw texts (`extracted.txt` / `extracted.md`) into the parent context. Offload literature harvesting to `source_harvester` and quantitative parameter/quote extraction to `empirical_synthesizer` (`Model: "inherit"`). The parent agent receives only compact candidate tables and footnote blocks.
 4. **Periodic Summaries & Distillation Gates:** After each chunk, stop, summarize the empirical discoveries and claim deltas, update the implementation plan in `scratch/distill/`, and offer the user an explicit gate to `/distill` and continue in a fresh thread via `/rehydrate`.
 5. **Domain Purity (Zero Rules Bleed):** Extractions in `design/research/extractions/` document physical and biological reality only (forces, timescales, metabolic costs, failure curves) with zero game concepts. Cross-cutting syntheses in `design/research/synthesis/` bridge extractions to Casual Realism goals without anchoring on current CardPG rules, card names, or deck procedures.
-6. **Machine-Audited Quotes:** All empirical parameters in the resulting extraction must be anchored using structured GFM footnotes with exact verbatim quotes and `status: unverified`, checked via `./scripts/audit-citations`.
+6. **Machine-Audited Quotes:** All empirical parameters in the resulting extraction must be anchored using structured GFM footnotes with exact verbatim quotes and `status: unverified`, checked via `audit-citations`.
 7. **Epistemic Transparency (The Delta Review):** Never silently discard or change a parameter that rules might depend on. Explicitly document what held up, what shifted, what was discredited, and what game mechanics are impacted.
 8. **Clean Working Tree:** Once all valid conclusions are captured in living extractions (and syntheses where cross-cutting) and references repointed, the legacy report folder is deleted from the active working tree (`git rm -r`) so it lives strictly in Git history and cannot attract or confuse AI agents.
 
@@ -47,7 +47,7 @@ Before fetching any literature, inspect `design/research/reports/<slug>/report.m
    - _Batch 2:_ e.g., Draw / retrieval latencies & body mechanics (1–2 papers).
    - _Batch 3:_ e.g., Target impact and penetration forces (1–2 papers).
 5. **Initialize Phased Implementation Plan (`scratch/distill/plan-<slug>-upgrade.md`):**
-   Format per [distill SKILL.md](../distill/SKILL.md) Profile B:
+   Format per [distill SKILL.md](../../../../.agent/skills/distill/SKILL.md) Profile B:
 
    ```markdown
    # Implementation Plan: Upgrade Legacy Report <slug>
@@ -66,7 +66,7 @@ Before fetching any literature, inspect `design/research/reports/<slug>/report.m
 
    1. Harvest: <Target paper or phenomenon> via `source_harvester`
    2. Extract: Extract metrics into `extractions/<topic>.md` via `empirical_synthesizer`
-   3. Verify: `./scripts/audit-citations`
+   3. Verify: `audit-citations`
    4. Checkpoint: Summarize learnings & deltas
 
    ### Thread 2: Batch 2 (<Claim / Literature Focus>)
@@ -79,13 +79,13 @@ Before fetching any literature, inspect `design/research/reports/<slug>/report.m
 
    1. Compile Epistemic Delta table and active game mechanics impacts.
    2. Repoint all backlinks (`git grep -n "reports/<slug>"`).
-   3. `./scripts/audit-index`
+   3. `audit-index`
    4. `git rm -r design/research/reports/<slug>` and commit.
 
    ## 3. Verification Plan
 
-   - `./scripts/audit-citations`
-   - `./scripts/audit-index`
+   - `audit-citations`
+   - `audit-index`
    ```
 
    Commit the plan to the scratch repo:
@@ -110,7 +110,7 @@ Execute strictly one batch at a time. Never launch multiple batches in parallel 
 
 - **Subagent:** `source_harvester` (`.agents/agents/source_harvester.md`, `Model: "inherit"`) following [empirical_research/SKILL.md](../empirical_research/SKILL.md).
 - **Prompt Hygiene (Domain Purity):** Never mention "CardPG", card mechanics, or tabletop rules in the subagent prompt. Frame the prompt purely around the physical phenomenon.
-- **Context Isolation:** The subagent ingests via `./scripts/archive-source ingest --register-catalog --commit`, verifies clean extraction internally in `extracted.*`, and replies with a concise status report. The parent agent does **not** read `extracted.*` into the main conversation.
+- **Context Isolation:** The subagent ingests via `archive-source ingest --register-catalog --commit`, verifies clean extraction internally in `extracted.*`, and replies with a concise status report. The parent agent does **not** read `extracted.*` into the main conversation.
 
 ### 2. Quantitative Extraction via `empirical_synthesizer` (Vault-Bound Protocol)
 
@@ -126,7 +126,7 @@ Execute strictly one batch at a time. Never launch multiple batches in parallel 
 Run the citation audit tool with `-u` immediately after each micro-slice edit:
 
 ```bash
-./scripts/audit-citations design/research/extractions/<topic>.md -u
+audit-citations design/research/extractions/<topic>.md -u
 ```
 
 The `-u` flag verifies that every quote matches the vault text verbatim and automatically writes clickable `#Lstart-Lend` line anchors into `locator:`. If any citation fails, fix or reject the claim before proceeding to the next source or concluding the chunk.
@@ -152,7 +152,7 @@ Present a clear, focused update to the user:
 ### 2. Update Phased Plan (`scratch/distill/plan-<slug>-upgrade.md`)
 
 - Never add `- [x]` or `COMPLETE` progress markers in `scratch/distill/plan-<slug>-upgrade.md`; delete the completed batch `### Thread` cleanly if all items finished (or retain strictly unexecuted items if partial).
-- Fold any newly discovered constraints, source slugs, or file anchors into upcoming thread descriptions per [distill SKILL.md](../distill/SKILL.md).
+- Fold any newly discovered constraints, source slugs, or file anchors into upcoming thread descriptions per [distill SKILL.md](../../../../.agent/skills/distill/SKILL.md).
 - Commit updates via `git -C scratch/distill add -- plan-<slug>-upgrade.md && git -C scratch/distill commit --only plan-<slug>-upgrade.md -m "distill: <slug> batch N"` (or invoke `/distill`).
 
 ### 3. The Distillation Gate (Pause & Offer Thread Handover)
@@ -212,7 +212,7 @@ Update each link:
 
 - Verify sidecar pairing and glossary sync:
   ```bash
-  ./scripts/audit-index
+  audit-index
   ```
 
 ### 4. Retire Report to Git History
