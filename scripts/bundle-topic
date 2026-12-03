@@ -1,13 +1,2 @@
 #!/usr/bin/env bash
-set -euo pipefail
-# shellcheck disable=SC1091
-source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/cached-hs-bin.sh"
-
-BIN="$(ensure_cached_hs_bin tools-hs bundle-topic \
-  "$ROOT_DIR/tools-hs/src" \
-  "$ROOT_DIR/tools-hs/app/bundle-topic" \
-  "$ROOT_DIR/tools-hs/tools-hs.cabal" \
-  "$ROOT_DIR/core/src" \
-  "$ROOT_DIR/core/core.cabal")"
-
-exec "$BIN" "$@"
+exec hs-run bundle-topic "$@"

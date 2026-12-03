@@ -2,8 +2,7 @@
 set -euo pipefail
 
 SCRIPT_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
-# shellcheck disable=SC1091
-source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/cached-hs-bin.sh"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LOCK_FILE="${CARDPG_CSS_LOCK:-/tmp/cardpg-css.lock}"
 OUT_CSS="$ROOT_DIR/client/static/atomic.css"
 TMP_CSS="$ROOT_DIR/client/static/atomic.css.tmp"
@@ -13,10 +12,7 @@ run_gen_css() {
   (
     flock 200
     local bin
-    bin="$(ensure_cached_hs_bin reflex-atomic-css gen-css \
-      "$ROOT_DIR/reflex-atomic-css/src" \
-      "$ROOT_DIR/reflex-atomic-css/app" \
-      "$ROOT_DIR/reflex-atomic-css/reflex-atomic-css.cabal")"
+    bin="$(hs-run --print-path gen-css)"
     "$bin" --out "$TMP_CSS"
     mv -f "$TMP_CSS" "$OUT_CSS"
   ) 200>"$LOCK_FILE"

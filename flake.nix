@@ -54,7 +54,8 @@
                 baseName == "deploy" ||
                 (baseName == "static" && !(pkgs.lib.hasSuffix "client/static" name)) ||
                 baseName == "tests" ||
-                baseName == ".agent"
+                baseName == ".agent" ||
+                baseName == "tools-rs"
               )) &&
               # Exclude flake files to prevent re-evaluation compilation of the dev shell
               !(baseName == "flake.nix" || baseName == "flake.lock" || baseName == "README.md");
@@ -138,6 +139,14 @@
 
             # Audit Index CLI
             inherit (project.tools-hs.components.exes) audit-index;
+
+            # Cached Haskell binary runner (Rust)
+            hs-run = pkgs.rustPlatform.buildRustPackage {
+              pname = "hs-run";
+              version = "0.1.0";
+              src = ./tools-rs/hs-run;
+              cargoLock.lockFile = ./tools-rs/hs-run/Cargo.lock;
+            };
 
             # Pinned Mermaid.js bundle for design-viewer
             mermaid-js = mermaidJs;
@@ -309,6 +318,12 @@
               pkgs.caddy
               pkgs.postgresql
               pkgs.pkg-config
+              self'.packages.hs-run
+              pkgs.cargo
+              pkgs.rustc
+              pkgs.rustfmt
+              pkgs.clippy
+              pkgs.rust-analyzer
               config.pre-commit.settings.package # pre-commit hooks
             ] ++ pkgs.lib.optionals pkgs.stdenv.isLinux [
               pkgs.playwright-test

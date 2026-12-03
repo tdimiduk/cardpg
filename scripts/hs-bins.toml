@@ -1,0 +1,80 @@
+# Declarative manifest for cached Haskell developer binaries.
+# Consumed by `hs-run` (tools-rs/hs-run).
+
+# File extensions checked when determining whether a cached binary is stale.
+watch_extensions = ["hs", "cabal", "css", "js"]
+
+# Shared watch-path groups so tools do not duplicate package dependency paths.
+[watch_groups]
+core = ["core/src", "core/core.cabal"]
+api = ["api/src", "api/api.cabal"]
+server = ["server/src", "server/server.cabal"]
+reflex-atomic-css = ["reflex-atomic-css/src", "reflex-atomic-css/reflex-atomic-css.cabal"]
+tools-hs = ["tools-hs/src", "tools-hs/tools-hs.cabal"]
+
+[bins.audit-citations]
+package = "tools-hs"
+exe = "audit-citations"
+watch_groups = ["tools-hs", "core"]
+watch_paths = ["tools-hs/app/audit-citations"]
+
+[bins.audit-consequences]
+package = "tools-hs"
+exe = "audit-consequences"
+watch_groups = ["tools-hs", "core"]
+watch_paths = ["tools-hs/app/audit-consequences"]
+cwd = "root"
+
+[bins.audit-index]
+package = "tools-hs"
+exe = "audit-index"
+watch_groups = ["tools-hs", "core"]
+watch_paths = ["tools-hs/app/audit-index"]
+cwd = "root"
+
+[bins.bundle-topic]
+package = "tools-hs"
+exe = "bundle-topic"
+watch_groups = ["tools-hs", "core"]
+watch_paths = ["tools-hs/app/bundle-topic"]
+
+[bins.citation-trace]
+package = "tools-hs"
+exe = "citation-trace"
+watch_groups = ["tools-hs", "core"]
+watch_paths = ["tools-hs/app/citation-trace"]
+
+[bins.design-viewer]
+package = "tools-hs"
+exe = "design-viewer"
+watch_groups = ["tools-hs", "core"]
+watch_paths = ["tools-hs/app/design-viewer", "tools-hs/assets"]
+nix_env = { CARDPG_MERMAID_JS = ".#mermaid-js" }
+
+[bins.keyword-mod]
+package = "tools-hs"
+exe = "keyword-mod"
+watch_groups = ["tools-hs", "core"]
+watch_paths = ["tools-hs/app/keyword-mod"]
+cwd = "root"
+
+[bins.manage-cards]
+package = "tools-hs"
+exe = "manage-cards"
+watch_groups = ["tools-hs", "core"]
+watch_paths = ["tools-hs/app/manage-cards"]
+cwd = "root"
+
+[bins.gen-css]
+package = "reflex-atomic-css"
+exe = "gen-css"
+watch_groups = ["reflex-atomic-css"]
+watch_paths = ["reflex-atomic-css/app"]
+cwd = "root"
+
+[bins.cardpg-static]
+package = "client"
+exe = "cardpg-static"
+watch_groups = ["reflex-atomic-css", "api", "core", "server"]
+watch_paths = ["client/src", "client/app", "client/client.cabal"]
+cwd = "root"

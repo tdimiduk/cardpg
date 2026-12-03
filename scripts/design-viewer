@@ -1,23 +1,2 @@
 #!/usr/bin/env bash
-set -euo pipefail
-# shellcheck disable=SC1091
-source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/cached-hs-bin.sh"
-
-BIN="$(ensure_cached_hs_bin tools-hs design-viewer \
-  "$ROOT_DIR/tools-hs/src" \
-  "$ROOT_DIR/tools-hs/app/design-viewer" \
-  "$ROOT_DIR/tools-hs/assets" \
-  "$ROOT_DIR/tools-hs/tools-hs.cabal" \
-  "$ROOT_DIR/core/src" \
-  "$ROOT_DIR/core/core.cabal")"
-
-if [ -z "${CARDPG_MERMAID_JS:-}" ] || [ ! -f "$CARDPG_MERMAID_JS" ]; then
-  if command -v nix &>/dev/null; then
-    MERMAID_PATH=$(nix build --no-link --print-out-paths "$ROOT_DIR#mermaid-js" 2>/dev/null || true)
-    if [ -n "$MERMAID_PATH" ] && [ -f "$MERMAID_PATH" ]; then
-      export CARDPG_MERMAID_JS="$MERMAID_PATH"
-    fi
-  fi
-fi
-
-exec "$BIN" "$@"
+exec hs-run design-viewer "$@"
