@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# shellcheck disable=SC1091
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/cached-hs-bin.sh"
+
+BIN="$(ensure_cached_hs_bin reflex-atomic-css gen-css \
+  "$ROOT_DIR/reflex-atomic-css/src" \
+  "$ROOT_DIR/reflex-atomic-css/app" \
+  "$ROOT_DIR/reflex-atomic-css/reflex-atomic-css.cabal")"
+
+cd "$ROOT_DIR"
+exec "$BIN" "$@"

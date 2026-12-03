@@ -12,8 +12,8 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # 1. Generate Haskell keyword glossary and export JSON
 echo "Generating Haskell keyword glossary and JSON export..."
-cabal run tools-hs:exe:keyword-mod -- codegen --fix
-cabal run tools-hs:exe:keyword-mod -- export-glossary --output "$ROOT_DIR/export/glossary.json"
+"$ROOT_DIR/scripts/keyword-mod" codegen --fix
+"$ROOT_DIR/scripts/keyword-mod" export-glossary --output "$ROOT_DIR/export/glossary.json"
 
 # 2. Compile Markdown to Pandoc AST JSON with native wikilinks flag
 echo "Compiling markdown rules to Pandoc AST JSON..."
@@ -26,6 +26,6 @@ pandoc "$ROOT_DIR/design/rules/colors-of-action.md" \
 
 # 3. Generate static HTML via cardpg-static
 echo "Generating Reflex-native static rules HTML..."
-cabal run client:exe:cardpg-static -- rules --output-dir "$ROOT_DIR/client/static" --no-snapshot
+"$ROOT_DIR/scripts/cardpg-static" rules --output-dir "$ROOT_DIR/client/static" --no-snapshot
 
 echo "Asset recompilation complete."

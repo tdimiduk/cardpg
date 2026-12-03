@@ -26,7 +26,7 @@ Select a focused set of files across four buckets as needed:
 
 _Guardrail_: Never include generated bloat (`client/static/*.json`, `export/glossary.json`, `Core/Glossary/Generated.hs`, or `.outdated` files) unless explicitly requested.
 
-### Step 2: Run `scripts/bundle-topic`
+### Step 2: Run `bundle-topic`
 
 Invoke the bundler CLI (paths under `design/` are automatically shortened in the output, while non-`design/` paths keep their full prefix; `--topic` and `--framing`/`--framing-file` are optional):
 
@@ -38,7 +38,7 @@ bundle-topic \
 
 ### Step 3: Stop Immediately
 
-Once `scripts/bundle-topic` prints its completion summary to stdout:
+Once `bundle-topic` prints its completion summary to stdout:
 
 1. Report the output path, included file list, and token estimate to the user.
 2. Remind the user they can attach `export/bundle-<topic-slug>.md` to their web LLM session alongside their prompt.

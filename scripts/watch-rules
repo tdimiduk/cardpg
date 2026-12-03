@@ -23,21 +23,11 @@ outputs_stale() {
   return 1
 }
 
-run_keyword_mod() {
-  local bin
-  bin="$(cabal list-bin tools-hs:exe:keyword-mod 2>/dev/null | head -n 1 || true)"
-  if [ -n "$bin" ] && [ -x "$bin" ] && [ -z "$(find "$ROOT_DIR/tools-hs" -name '*.hs' -newer "$bin" 2>/dev/null | head -n 1)" ]; then
-    "$bin" "$@"
-  else
-    cabal run tools-hs:exe:keyword-mod -- "$@"
-  fi
-}
-
 compile_rules() {
   cd "$ROOT_DIR"
   echo "Generating Haskell keyword glossary and JSON export..."
-  run_keyword_mod codegen --fix
-  run_keyword_mod export-glossary --output "$ROOT_DIR/export/glossary.json"
+  "$ROOT_DIR/scripts/keyword-mod" codegen --fix
+  "$ROOT_DIR/scripts/keyword-mod" export-glossary --output "$ROOT_DIR/export/glossary.json"
 
   echo "Compiling markdown rules to Pandoc AST JSON..."
   pandoc "$ROOT_DIR/design/rules/core-rules.md" \

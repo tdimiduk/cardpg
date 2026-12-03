@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# shellcheck disable=SC1091
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/cached-hs-bin.sh"
+
+BIN="$(ensure_cached_hs_bin client cardpg-static \
+  "$ROOT_DIR/client/src" \
+  "$ROOT_DIR/client/app" \
+  "$ROOT_DIR/client/client.cabal" \
+  "$ROOT_DIR/reflex-atomic-css/src" \
+  "$ROOT_DIR/reflex-atomic-css/reflex-atomic-css.cabal" \
+  "$ROOT_DIR/api/src" \
+  "$ROOT_DIR/api/api.cabal" \
+  "$ROOT_DIR/core/src" \
+  "$ROOT_DIR/core/core.cabal" \
+  "$ROOT_DIR/server/src" \
+  "$ROOT_DIR/server/server.cabal")"
+
+cd "$ROOT_DIR"
+exec "$BIN" "$@"

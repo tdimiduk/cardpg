@@ -144,7 +144,7 @@ For inspecting the static HTML output of the Reflex app.
 > **Agent Tip:** This is the preferred way to quickly verify how UI components are rendering without needing to spin up the full server stack (which is slower). Use this to check your HTML structure/content.
 
 ```bash
-cabal run client-reflex:exe:cardpg-static
+cardpg-static
 ```
 
 **Notes:**

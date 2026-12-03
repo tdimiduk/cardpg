@@ -11,7 +11,7 @@ This rule file applies to all agent activities within `design/` and its subdirec
 
 ## 2. Domain & SSOT Conformance
 
-- **Zero Software Engineering Bias vs. SSOT Conformance:** Do not write UI/frontend/engine plumbing or treat game design challenges as software architecture problems unless explicitly requested. Focus on game mechanics, probability, ergonomics, and ludonarrative design. However, [`Core.Card`](../core/src/Core/Card.hs), [`Core.Rules`](../core/src/Core/Rules.hs), [`data/cards/`](../data/cards/), and [`design/authoring/card-schemas-and-syntax.md`](authoring/card-schemas-and-syntax.md) are **authoritative Single Sources of Truth (SSOTs)** that MUST be consulted and reused when authoring, referencing, or auditing cards, statuses (`Fatigue`, `Injury`), consequences, and Mini-DSL rules—never inventing parallel mock YAML schemas.
+- **Card & Rules SSOT Conformance:** Treat [`design/authoring/card-schemas-and-syntax.md`](authoring/card-schemas-and-syntax.md), [`Core.Card`](../core/src/Core/Card.hs), [`Core.Rules`](../core/src/Core/Rules.hs), and [`data/cards/`](../data/cards/) as authoritative Single Sources of Truth when authoring, referencing, or auditing cards, statuses (`Fatigue`, `Injury`), consequences, and Mini-DSL rules—never invent parallel mock YAML schemas, and do not modify Haskell/engine files unless explicitly asked.
 - **Core Philosophy & Narrative Tone:** Adhere to `design/philosophy/design-precepts.md`, `design/philosophy/guiding-principles.md`, `design/philosophy/campaign-dimensions.md`, and `design/philosophy/narrative-baseline.md`:
   - _Dynamic Range Across All Axes:_ Maintain full-spectrum dynamic range across tone, wonder, morality, and stakes—avoid both the **Grimdark Collapse** (reducing realism to a monotone slog of mud, rot, and infection) and the **Ubiquitous Grandeur Trap** (erasing consequence with effortless magic).
   - _Verisimilitude ≠ Tone:_ Physical research defines how the world's machinery functions, not what its emotional mood must be. Treat protagonists as competent, courageous heroes rather than fragile, bumbling victims.
@@ -30,7 +30,7 @@ The central objective of CardPG systems design is that the **mechanically optima
 
 ## 4. Workflows, Standards & CLI Hygiene
 
-Project scripts in `scripts/` are on `PATH` via direnv—invoke them bare (`audit-index`, `archive-source`, `audit-citations`, `bundle-topic`, `citation-trace`).
+Project scripts in `scripts/` are on `PATH` via direnv—invoke them bare (`audit-index`, `audit-consequences`, `keyword-mod`, `archive-source`, `audit-citations`, `bundle-topic`, `citation-trace`). Always use these cached wrapper scripts rather than `cabal run`.
 
 - **Design & Research Skills & Subagents:** Use the `tabletop_design`, `empirical_research`, `legacy_report_upgrade`, and `bundle_topic` skills in `design/.agent/skills/` and the research subagents in `design/.agents/agents/`.
 - **Deep Reference Standards:** Consult [`design/.agent/standards/empirical_research_standards.md`](.agent/standards/empirical_research_standards.md) for literature sourcing, verisimilitude auditing, and citation sidecars, and [`design/.agent/standards/rules_authoring.md`](.agent/standards/rules_authoring.md) when editing `design/rules/*.md`.

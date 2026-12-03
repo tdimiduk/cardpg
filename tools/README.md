@@ -16,18 +16,18 @@ This directory contains various utility scripts and tools for development, datab
 
 - **`keyword-mod`**: Compiles the keyword glossary into `export/glossary.json`, standardizes and normalizes game keywords into `[[Wikilinks]]`, and supports renaming terms across design documentation.
   ```bash
-  cabal run tools-hs:exe:keyword-mod -- export-glossary
-  cabal run tools-hs:exe:keyword-mod -- normalize-all [--dry-run]
-  cabal run tools-hs:exe:keyword-mod -- normalize <term> [--dry-run]
-  cabal run tools-hs:exe:keyword-mod -- rename <old> <new> [--dry-run]
+  keyword-mod export-glossary
+  keyword-mod normalize-all [--dry-run]
+  keyword-mod normalize <term> [--dry-run]
+  keyword-mod rename <old> <new> [--dry-run]
   ```
 - **`audit-consequences`**: Audits and verifies consequence taxonomy, tags, and decade-density summary tables.
   ```bash
-  cabal run tools-hs:exe:audit-consequences
+  audit-consequences
   ```
 - **`audit-index`**: Audits and verifies citation sidecar pairing (`.citations.yaml` ↔ `.md`) and keyword glossary codegen sync.
   ```bash
-  cabal run tools-hs:exe:audit-index [--fix]
+  audit-index [--fix]
   ```
 
 ### Design Utils (`design_utils/`)

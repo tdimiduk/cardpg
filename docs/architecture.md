@@ -151,10 +151,10 @@ See `.agent/skills/testing/SKILL.md` for full testing documentation.
 
 ```bash
 # Generate game snapshots (HTML + PNG)
-cabal run cardpg-static -- game data/scenarios/starter.yaml
+cardpg-static game data/scenarios/starter.yaml
 
 # Generate card catalog
-cabal run cardpg-static -- catalog
+cardpg-static catalog
 ```
 
 Output goes to `./output/`. Useful for visual debugging without a browser.
@@ -164,7 +164,7 @@ Output goes to `./output/`. Useful for visual debugging without a browser.
 - `dev` — Start dev server, client, and CSS generation
 - `cabal build all` — Build all packages
 - `cabal test all` — Run unit tests
-- `cabal run gen-css` — Regenerate atomic.css manually
+- `gen-css` — Regenerate atomic.css manually
 
 ## Related Documentation
 

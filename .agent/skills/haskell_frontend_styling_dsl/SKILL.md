@@ -126,7 +126,7 @@ During development, `gen-css` runs automatically via `ghciwatch` hooks (before s
 ### Manual
 
 ```bash
-cabal run gen-css
+gen-css
 ```
 
 This writes to `client-reflex/static/atomic.css`.
@@ -174,7 +174,7 @@ The Megaparsec scanner will find this and include it in the generated CSS.
 - **Check 1**: Did you run `gen-css`? If using `dev`, it runs automatically.
 - **Check 2**: Is your atom in the `staticStyles` list in [Parser.hs](file:///home/tdimiduk/cardpg/cardpg/reflex-atomic-css/src/Reflex/AtomicCss/Parser.hs)? (For static, zero-argument atoms only).
 - **Check 3**: For parameterized calls (like `bg Gray 10`), is the Megaparsec scanner picking them up? Ensure you are using standard `S.bg S.Gray 10` or `bg Gray 10` patterns.
-- **Debug**: Run `cabal run gen-css` and grep the output file for your class name.
+- **Debug**: Run `gen-css` and grep the output file for your class name.
 - **Visual Verification**: Use the @[ui_css_static_debugging] skill to generate snapshots and verify the rendered HTML/CSS structure without a browser.
 
 **Problem**: Hover/active states aren't working.

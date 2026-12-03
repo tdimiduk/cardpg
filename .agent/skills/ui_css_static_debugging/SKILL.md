@@ -39,7 +39,7 @@ Edit `data/saved_games/ui_preview.yaml` (or create a new saved game YAML file) t
 If you've added new styles, regenerate the CSS first:
 
 ```bash
-cabal run gen-css
+gen-css
 ```
 
 (This happens automatically during `dev` mode via `ghciwatch` hooks in `scripts/Watch.hs`.)
@@ -49,7 +49,7 @@ cabal run gen-css
 Run the `cardpg-static` executable. The `game` mode renders the full game board:
 
 ```bash
-cabal run cardpg-static -- game data/saved_games/ui_preview.yaml
+cardpg-static game data/saved_games/ui_preview.yaml
 ```
 
 - This generates views for all actors in the loaded saved game.
@@ -59,10 +59,10 @@ Other modes:
 
 ```bash
 # Card catalog (all cards)
-cabal run cardpg-static -- catalog
+cardpg-static catalog
 
 # Single actor's deck
-cabal run cardpg-static -- deck data/cards/pc/berserker.yaml
+cardpg-static deck data/cards/pc/berserker.yaml
 ```
 
 ### 4. Inspect Output
@@ -76,8 +76,8 @@ Check the `output/` directory (created in the project root).
 ### 5. Iterate
 
 1. Make a change to your saved game YAML file, your widget code, or DSL styles.
-2. Run `cabal run gen-css` (or let ghciwatch do it).
-3. Run `cabal run cardpg-static -- game data/saved_games/ui_preview.yaml`.
+2. Run `gen-css` (or let ghciwatch do it).
+3. Run `cardpg-static game data/saved_games/ui_preview.yaml`.
 4. Check the PNG.
 
 ## Connection to CSS Generation
@@ -120,7 +120,7 @@ Instead of writing custom verification scripts, add test coverage directly to th
 
 **Problem**: "My styles look wrong in the snapshot."
 
-- **Check**: Run `cabal run gen-css` first to ensure `atomic.css` is up-to-date.
+- **Check**: Run `gen-css` first to ensure `atomic.css` is up-to-date.
 - **Check**: Look at the HTML source — verify the class names are what you expect.
 - **Check**: Search `client-reflex/static/atomic.css` for your class name to confirm the CSS rule exists and has the right values.
 
@@ -128,10 +128,10 @@ Instead of writing custom verification scripts, add test coverage directly to th
 
 If you notice a visual regression, you can use the static generator to isolate the cause:
 
-1. **Generate current snapshots**: Run `cabal run cardpg-static -- game data/saved_games/ui_preview.yaml`.
+1. **Generate current snapshots**: Run `cardpg-static game data/saved_games/ui_preview.yaml`.
 2. **Save current snapshots**: `cp -r output/ regression_current/`.
 3. **Switch to a "known good" version**: `git checkout <commit_hash>`.
-4. **Generate "known good" snapshots**: Run `cabal run cardpg-static -- game data/saved_games/ui_preview.yaml`.
+4. **Generate "known good" snapshots**: Run `cardpg-static game data/saved_games/ui_preview.yaml`.
 5. **Compare**:
    - Compare the PNGs visually.
    - Compare the HTML files: `diff output/game_Vallhach_planning.html regression_current/game_Vallhach_planning.html`.
