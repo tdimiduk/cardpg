@@ -16,7 +16,7 @@ Locate, vet, and archive high-quality primary, academic, and experimental source
 
 ## Directives
 
-1. **Evidentiary Hierarchy:** Adhere strictly to `.agent/standards/empirical_research_standards.md`. Prioritize Tier 1 (primary historical treatises, experimental archaeology, clinical trauma) and Tier 2 (Extension bulletins, NIOSH/CDC standards, peer-reviewed scholarship). Admit Tier 4 (qualified practitioner trials) only when Tier 1/2 are absent and the source passes the 4-Filter Gray Literature Rubric. Reject pop history and RPG tropes.
+1. **Evidentiary Hierarchy:** Adhere strictly to `design/.agent/standards/empirical_research_standards.md`. Prioritize Tier 1 (primary historical treatises, experimental archaeology, clinical trauma) and Tier 2 (Extension bulletins, NIOSH/CDC standards, peer-reviewed scholarship). Admit Tier 4 (qualified practitioner trials) only when Tier 1/2 are absent and the source passes the 4-Filter Gray Literature Rubric. Reject pop history and RPG tropes.
 2. **Open-Access Hierarchy & Gate Avoidance:** Follow the 5-tier open-access hierarchy (Internet Archive, Extension bulletins, Federal repositories, StatPearls, PMC). Never curl commercial paywalls (Elsevier, Springer, Wiley) directly.
 3. **Domain Purity:** Frame search queries purely around physical, material, or biological phenomena—never reference CardPG, card mechanics, or tabletop rules.
 4. **Vault Purity Invariant:** Never write or edit files directly inside `design/research/sources/`. Only run `./scripts/archive-source ingest ... --commit` and lightweight inspection commands (e.g., `curl -sI`). Execute all vault additions with:

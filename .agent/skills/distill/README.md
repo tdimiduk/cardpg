@@ -8,7 +8,7 @@
 - **The Two-Skill Heuristic (`/distill` vs. `/rehydrate`):**
   - **Benefits from existing context → `/distill`:** deciding what finished vs. remains, forwarding new contracts/symbols into upcoming `### Thread N+1`, spinning narrowed sub-topics into sibling queues without losing open questions, and recording concrete `[Candidate Guideline]` episodes.
   - **Benefits from fresh eyes → `/rehydrate`:** judging whether a `[Candidate Guideline]` warrants a permanent rule/comment (avoiding recency bias) and executing new tasks.
-  - **Never cross the canonical line in `/distill`:** Keep the Scope Rule absolute—never edit code, `design/`, or `.agent/standards/` during `/distill`. Even if only `**[Candidate Guideline]**` items remain in a queue, save them cleanly so a fresh `/rehydrate` thread evaluates them and retires the file.
+  - **Never cross the canonical line in `/distill`:** Keep the Scope Rule absolute—never edit code, `design/`, or `design/.agent/standards/` during `/distill`. Even if only `**[Candidate Guideline]**` items remain in a queue, save them cleanly so a fresh `/rehydrate` thread evaluates them and retires the file.
 
 ## Why Specific Rules Exist (Empirical Lessons)
 

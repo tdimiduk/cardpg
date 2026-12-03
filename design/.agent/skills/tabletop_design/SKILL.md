@@ -17,7 +17,7 @@ This skill unifies all game design, systems modeling, rules auditing, and conseq
 Consult as needed for the task:
 
 - **Core Philosophy:** [design/philosophy/design-precepts.md](../../../philosophy/design-precepts.md) (including the 10x Rule of Core Complexity)
-- **Rules Authoring & Terminology:** [rules_authoring.md](../../../../.agent/standards/rules_authoring.md) when editing `design/rules/*.md` (audience boundaries, `[[Keyword]]` wikilink conventions, `cabal run tools-hs:exe:keyword-mod -- normalize-all`)
+- **Rules Authoring & Terminology:** [rules_authoring.md](../../standards/rules_authoring.md) when editing `design/rules/*.md` (audience boundaries, `[[Keyword]]` wikilink conventions, `cabal run tools-hs:exe:keyword-mod -- normalize-all`)
 - **Authoritative Code/Data SSOTs:** [`Core.Card`](../../../../core/src/Core/Card.hs), [`Core.Rules`](../../../../core/src/Core/Rules.hs), [`data/cards/`](../../../../data/cards/), and [`design/authoring/card-schemas-and-syntax.md`](../../../authoring/card-schemas-and-syntax.md)
 
 ---
@@ -43,7 +43,7 @@ Before finalizing any mechanics or rules module under `design/rules/` or `design
 
 1. **Systems & Math:** Probability curves, deck attrition rates, card economy balance, 10x Rule of Core Complexity, and SSOT schema conformance (`Core.Card`, `Core.Rules`, `data/cards/`, `design/authoring/card-schemas-and-syntax.md`).
 2. **Ergonomics & Exploits:** Degenerate combos/loops (infinite draw/discard, stall tactics, action economy breaks), tracking/memory overhead, analysis-paralysis choke points, and VTT-first playability with plausible paths to physical streamlining.
-3. **Physical Plausibility:** Cause-and-effect grounding against `design/research/extractions/` and `design/research/synthesis/` using the Verisimilitude Audit Rubric in `.agent/standards/empirical_research_standards.md` (flag Gross Violations; respect Casual Realism).
+3. **Physical Plausibility:** Cause-and-effect grounding against `design/research/extractions/` and `design/research/synthesis/` using the Verisimilitude Audit Rubric in `design/.agent/standards/empirical_research_standards.md` (flag Gross Violations; respect Casual Realism).
 
 ---
 

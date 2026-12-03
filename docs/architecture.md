@@ -169,4 +169,5 @@ Output goes to `./output/`. Useful for visual debugging without a browser.
 ## Related Documentation
 
 - [CODING_STANDARDS.md](./CODING_STANDARDS.md) — Coding conventions and safety rules
-- [.agent/skills/](./.agent/skills/) — Documented skills and slash commands (tabletop_design, empirical_research, bundle_topic, testing, dev_server, etc.)
+- [.agent/skills/](../.agent/skills/) — Coding & session skills (`testing`, `dev_server`, `scaffold_reflex`, `haskell_frontend_styling_dsl`, `ui_css_static_debugging`, `distill`, `rehydrate`)
+- [design/.agent/skills/](../design/.agent/skills/) — Rules design & empirical research skills (`tabletop_design`, `empirical_research`, `legacy_report_upgrade`, `bundle_topic`)

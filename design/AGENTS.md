@@ -32,8 +32,8 @@ The central objective of CardPG systems design is that the **mechanically optima
 
 Project scripts in `scripts/` are on `PATH` via direnv—invoke them bare (`audit-index`, `archive-source`, `audit-citations`, `bundle-topic`, `citation-trace`).
 
-- **Design & Research Skills:** Use the `tabletop_design`, `empirical_research`, `legacy_report_upgrade`, and `bundle_topic` skills in `design/.agent/skills/`.
-- **Deep Reference Standards:** Consult [`.agent/standards/empirical_research_standards.md`](../.agent/standards/empirical_research_standards.md) for literature sourcing, verisimilitude auditing, and citation sidecars, and [`.agent/standards/rules_authoring.md`](../.agent/standards/rules_authoring.md) when editing `design/rules/*.md`.
+- **Design & Research Skills & Subagents:** Use the `tabletop_design`, `empirical_research`, `legacy_report_upgrade`, and `bundle_topic` skills in `design/.agent/skills/` and the research subagents in `design/.agents/agents/`.
+- **Deep Reference Standards:** Consult [`design/.agent/standards/empirical_research_standards.md`](.agent/standards/empirical_research_standards.md) for literature sourcing, verisimilitude auditing, and citation sidecars, and [`design/.agent/standards/rules_authoring.md`](.agent/standards/rules_authoring.md) when editing `design/rules/*.md`.
 - **Fetch-to-Sources Archival Policy:** Whenever fetching a remote paper, essay, or dataset for research, immediately archive a clean copy into `design/research/sources/` via `archive-source ingest` (check `verisimilitude-sources.yaml` / `ludology-sources.yaml` first). Never write manual notes into `design/research/sources/`.
 - **Design Consistency Checks:** Before concluding changes that modify `design/rules/keyword-glossary.md` or add/remove `.citations.yaml` sidecars, run `audit-index` (or `audit-index --fix`). Also enforced by git pre-commit hooks.
 

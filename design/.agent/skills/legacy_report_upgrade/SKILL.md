@@ -13,7 +13,7 @@ To protect context tokens, prevent hallucination, and preserve prompt adherence,
 
 ## Core Principles
 
-1. **Evidentiary Rigor:** Discard pop history, Reddit threads, Quora answers, commercial blogs, and YouTube shorts. Replace them with Tier 1/2 sources (peer-reviewed physiology/biomechanics, historical craft treatises, experimental archaeology) or qualified Tier 4 practitioner trials per [empirical_research_standards.md](../../../../.agent/standards/empirical_research_standards.md).
+1. **Evidentiary Rigor:** Discard pop history, Reddit threads, Quora answers, commercial blogs, and YouTube shorts. Replace them with Tier 1/2 sources (peer-reviewed physiology/biomechanics, historical craft treatises, experimental archaeology) or qualified Tier 4 practitioner trials per [empirical_research_standards.md](../../standards/empirical_research_standards.md).
 2. **Context Window Protection via Bounded Chunks:** Never attempt an open-ended, monolithic migration in a single thread. Break acquisitions into small batches of **1–2 (max 3) sources**.
 3. **Subagent Context Isolation:** Never load multi-thousand-token raw texts (`extracted.txt` / `extracted.md`) into the parent context. Offload literature harvesting to `source_harvester` and quantitative parameter/quote extraction to `empirical_synthesizer` (`Model: "inherit"`). The parent agent receives only compact candidate tables and footnote blocks.
 4. **Periodic Summaries & Distillation Gates:** After each chunk, stop, summarize the empirical discoveries and claim deltas, update the implementation plan in `scratch/distill/`, and offer the user an explicit gate to `/distill` and continue in a fresh thread via `/rehydrate`.
@@ -108,13 +108,13 @@ Execute strictly one batch at a time. Never launch multiple batches in parallel 
 
 ### 1. Literature Harvesting via `source_harvester`
 
-- **Subagent:** `source_harvester` (`.agents/agents/source_harvester.md`, `Model: "inherit"`) following [empirical_research/SKILL.md](../empirical_research/SKILL.md).
+- **Subagent:** `source_harvester` (`design/.agents/agents/source_harvester.md`, `Model: "inherit"`) following [empirical_research/SKILL.md](../empirical_research/SKILL.md).
 - **Prompt Hygiene (Domain Purity):** Never mention "CardPG", card mechanics, or tabletop rules in the subagent prompt. Frame the prompt purely around the physical phenomenon.
 - **Context Isolation:** The subagent ingests via `archive-source ingest --register-catalog --commit`, verifies clean extraction internally in `extracted.*`, and replies with a concise status report. The parent agent does **not** read `extracted.*` into the main conversation.
 
 ### 2. Quantitative Extraction via `empirical_synthesizer` (Vault-Bound Protocol)
 
-- **Subagent:** `empirical_synthesizer` (`.agents/agents/empirical_synthesizer.md`, `Model: "inherit"`).
+- **Subagent:** `empirical_synthesizer` (`design/.agents/agents/empirical_synthesizer.md`, `Model: "inherit"`).
 - **Single-Source Scope:** Pass **strictly one** vaulted bundle path per subagent invocation (e.g. `design/research/sources/verisimilitude/<slug>/extracted.txt`).
 - **Restricted Output & Context Isolation:** All raw text processing stays within the subagent's isolated context; it returns **only** structured table rows paired 1:1 with verbatim quote footnotes (`status: unverified`). Never ask it to write free-form narrative prose or unanchored summaries.
 - Inspect existing living extraction in `design/research/extractions/<topic>.md` (or create if new).

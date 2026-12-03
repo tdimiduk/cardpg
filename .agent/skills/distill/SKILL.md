@@ -10,7 +10,7 @@ Use this workflow to maintain `scratch/distill/` as a lean, forward-looking **ac
 1. **Topic Queue (`scratch/distill/distill-<topic>.md`):** Rules design, empirical research, and bug triage.
 2. **Phased Implementation Plan (`scratch/distill/plan-<topic>.md`):** Multi-thread code & architecture plans organized into ordered `### Thread N` phases.
 
-**Scope Rule:** Never edit canonical repository files (`design/`, `.agent/standards/`, or source code) during `/distill`. Only modify `scratch/distill/` (if distilling a standalone plan in `scratch/*.md`, migrate it to `scratch/distill/plan-<topic>.md`).
+**Scope Rule:** Never edit canonical repository files (`design/`, `design/.agent/standards/`, or source code) during `/distill`. Only modify `scratch/distill/` (if distilling a standalone plan in `scratch/*.md`, migrate it to `scratch/distill/plan-<topic>.md`).
 
 Execute these steps strictly in order. Do not narrate the session history.
 

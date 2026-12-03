@@ -307,7 +307,7 @@ Surveys of law enforcement personnel involved in lethal force encounters documen
 - **Perceived Fast-Motion Time (Time Compression): 17%** of actors (events appear to occur with impossible, unmanageable velocity).
 - **Dissociation / Memory Gaps: 50% to 60%** of actors.
 
-_(Note: Un-footnoted Siddle 1995 / Grossman 1996 heart-rate motor-degradation tiers were removed per `.agent/standards/empirical_research_standards.md` Section 6.5.)_
+_(Note: Un-footnoted Siddle 1995 / Grossman 1996 heart-rate motor-degradation tiers were removed per `design/.agent/standards/empirical_research_standards.md` Section 6.5.)_
 
 ---
 

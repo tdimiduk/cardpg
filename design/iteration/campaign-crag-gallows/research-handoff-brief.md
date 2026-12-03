@@ -60,7 +60,7 @@ Investigate non-standard locomotion and arduous physical activities that compres
 
 ## Output Format & Deliverables
 
-Your research must adhere strictly to `.agent/standards/empirical_research_standards.md`:
+Your research must adhere strictly to `design/.agent/standards/empirical_research_standards.md`:
 
 1. **Vault Ingestion & Catalog Registration:**
    - Every external study, paper, or monograph retrieved must be archived into the local vault using `archive_source.py`:

@@ -80,7 +80,9 @@ classifyAuthority rawPath =
             CanonicalRule
         | "design/philosophy/" `isPrefixOf` p || "philosophy/" `isPrefixOf` p ->
             DesignPhilosophy
-        | ".agent/standards/" `isPrefixOf` p || "standards/" `isPrefixOf` p ->
+        | "design/.agent/standards/" `isPrefixOf` p
+            || ".agent/standards/" `isPrefixOf` p
+            || "standards/" `isPrefixOf` p ->
             SystemDesignStandard
         | p == "data/math-baseline.md" || p == "math-baseline.md" ->
             CanonicalMathBaseline

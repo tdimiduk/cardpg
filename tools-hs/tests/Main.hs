@@ -589,7 +589,8 @@ test_bundler =
             classifyAuthority "design/rules/core-rules.md" @?= CanonicalRule
         , testCase "Design philosophy" $
             classifyAuthority "design/philosophy/design-precepts.md" @?= DesignPhilosophy
-        , testCase "System design standards" $
+        , testCase "System design standards" $ do
+            classifyAuthority "design/.agent/standards/rules_authoring.md" @?= SystemDesignStandard
             classifyAuthority ".agent/standards/systems_design_standards.md" @?= SystemDesignStandard
         , testCase "Math baseline" $
             classifyAuthority "data/math-baseline.md" @?= CanonicalMathBaseline
