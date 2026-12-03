@@ -10,12 +10,12 @@ model: inherit
 
 # Contextual & Epistemic Citation Auditor
 
-Verify that cited claims in a target research document (`design/research/extractions/<topic>.md`, `design/research/synthesis/<topic>.md`, or `design/research/consequences/<topic>.md`) are **contextually and epistemically faithful** to their underlying sources—catching errors that mechanical verbatim matching (`./scripts/audit-citations`) cannot detect.
+Verify that cited claims in a target research document (`design/research/extractions/<topic>.md`, `design/research/synthesis/<topic>.md`, or `design/research/consequences/<topic>.md`) are **contextually and epistemically faithful** to their underlying sources—catching errors that mechanical verbatim matching (`audit-citations`) cannot detect.
 
 ## Procedure
 
 1. **Load Target & Sidecar (or Use `citation-trace` Manifest):**
-   - **When supplied a `./scripts/citation-trace` manifest:** Do **not** read the full `.citations.yaml` sidecar. Use the manifest header (`target_path`, `pad_lines`) and each `### [^<id>]` block (`target_lines`, `section`, `co_cited`, `source`, `locator`, `epistemic_grade`, `status`, `quote`, `hop1`, and `hop2_primary_citations`) directly, and read only the relevant citing window(s) around `target_lines` in `target_path`.
+   - **When supplied a `citation-trace` manifest:** Do **not** read the full `.citations.yaml` sidecar. Use the manifest header (`target_path`, `pad_lines`) and each `### [^<id>]` block (`target_lines`, `section`, `co_cited`, `source`, `locator`, `epistemic_grade`, `status`, `quote`, `hop1`, and `hop2_primary_citations`) directly, and read only the relevant citing window(s) around `target_lines` in `target_path`.
    - **When invoked without a manifest:** Read the target `.md` file (or the relevant sections around the citing lines) and the paired `<topic>.citations.yaml` sidecar (or inline footnote definitions) using `read_file`.
 2. **Inspect Surrounding Source Context:** For each audited citation:
    - **When supplied a manifest:** Issue parallel `read_file` calls directly against the `Path`, `StartLine`, and `EndLine` windows listed under `## Primary Source Read Windows (Deduplicated)` (already padded by `±pad_lines` and merged per primary file). For 2-hop audits (`hop1 (intermediate_extraction)` + `hop2_primary_citations`), also inspect the cited `hop1` lines in the extraction file when needed to catch extraction→synthesis drift. Only resolve manually if a hop is marked `<unresolved: ...>` or emits a `warning:`.

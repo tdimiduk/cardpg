@@ -110,13 +110,13 @@ When acquiring new literature, prioritize automated access through open reposito
 
 - The `design/research/sources/` directory is an independent git repository strictly reserved for **direct, authentic scrapes and deterministic extractions** (`metadata.yaml`, `source.<ext>`, `extracted.<ext>`).
 - **Zero AI Commentary in Sources:** Never place AI-authored notes, summaries, or interpretations inside `sources/`.
-- All additions to the vault must be performed via `./scripts/archive-source ingest` (implemented in `scripts/research/archive_source.py`; see `design/research/sources/README.md` for full CLI options and automated catalog registration).
+- All additions to the vault must be performed via `archive-source ingest` (implemented in `scripts/research/archive_source.py`; see `design/research/sources/README.md` for full CLI options and automated catalog registration).
 
 ### E. Human-in-the-Loop Sourcing Escalation Protocol
 
 1. **Web UI Access (Gate / CAPTCHA Bypass):**
    - If a specific, high-value document is public or open-access but guarded by an interactive web gate (Cloudflare, CAPTCHA, or complex download form), **the agent asks the human to download the file via desktop browser**.
-   - The human retrieves the file and ingests it via `./scripts/archive-source ingest --file <path> --slug <slug> --commit`.
+   - The human retrieves the file and ingests it via `archive-source ingest --file <path> --slug <slug> --commit`.
 2. **Institutional Library Access (Paywall Retrieval — Last Resort):**
    - The human has institutional library access that can penetrate academic paywalls.
    - _Constraint:_ This is strictly a **last resort**. Agents must first exhaust open-access preprints, PMC reviews, government reports, and extension literature. If deferred, log the item in `design/research/sources/DEFERRED_ACQUISITIONS.md`.
@@ -218,12 +218,12 @@ _(Where inline GFM footnotes are used instead of a sidecar, define `[^id]:` at t
 All quotes are mechanically verified against primary vault text (or cited repo files) via the citation auditor:
 
 ```bash
-./scripts/audit-citations
+audit-citations
 # Or target a single file and auto-populate #Lstart-Lend line anchors:
-./scripts/audit-citations design/research/extractions/<topic>.md -u
+audit-citations <target.md> -u
 ```
 
-`audit-citations` recursively scans `design/research/extractions/`, `design/research/synthesis/`, and `design/research/consequences/` (plus `design/research/theory/readings/` under `--all`), normalizes typographic differences (curly quotes, dashes, whitespace, line wraps), verifies that every segment in a quote appears in proper sequence within the source text, writes `#Lstart-Lend` anchors into `<topic>.citations.yaml` (or inline blocks) under `-u`, and enforces strict 1:1 referential integrity (every `[^id]` in `.md` must resolve to `.citations.yaml` or an inline definition, and every key in `.citations.yaml` must be referenced in `.md`). `./scripts/audit-index` also checks that no orphan `.citations.yaml` sidecar lacks a `.md` partner.
+`audit-citations` recursively scans `design/research/extractions/`, `design/research/synthesis/`, and `design/research/consequences/` (plus `design/research/theory/readings/` under `--all`), normalizes typographic differences (curly quotes, dashes, whitespace, line wraps), verifies that every segment in a quote appears in proper sequence within the source text, writes `#Lstart-Lend` anchors into `<topic>.citations.yaml` (or inline blocks) under `-u`, and enforces strict 1:1 referential integrity (every `[^id]` in `.md` must resolve to `.citations.yaml` or an inline definition, and every key in `.citations.yaml` must be referenced in `.md`). `audit-index` also checks that no orphan `.citations.yaml` sidecar lacks a `.md` partner.
 
 ### E. The Vault-Bound Extraction Protocol (Zero-Unanchored-Prose)
 
@@ -232,12 +232,12 @@ Because `audit-citations` only checks claims that have a `[^slug-claim]` footnot
 1. **Zero Unanchored Claims:** Every quantitative parameter, latency, threshold, biomechanical cascade, or empirical claim in an extraction document (`design/research/extractions/<topic>.md`)—and **every row** in a reference table—must carry at least one structured `[^slug-claim]` footnote. Never write free-form explanatory prose from model pretraining memory. If a number or claim cannot be backed by an exact verbatim quote in the local vault, **do not write it**.
 2. **Strict Single-Phenomenon Scope & Zero Game Concepts:** Extractions document only what is empirically measured in the vaulted sources—never include tabletop terminology, Casual Realism framing, or game-concept mappings, and never extrapolate a general scientific model across a matrix of game actions (such as `colors-of-action.md` or fantasy/arcane categories). Cross-cutting, genre-portable mappings belong in `design/research/synthesis/<topic>.md`.
 3. **Single-Source Subagent Extraction First:** Dispatch `empirical_synthesizer` targeting **strictly one vaulted source bundle** (`extracted.md` or `extracted.txt`) per invocation to keep raw source text out of the main context and return only structured table rows paired 1:1 with verbatim `quote:` and `locator:` footnotes.
-4. **Micro-Slicing & Immediate Verification Gate:** Integrate verified claims into `design/research/extractions/<topic>.md` in small micro-slices ($\le 20\text{–}30$ lines at a time) rather than full-document rewrites. Run `./scripts/audit-citations design/research/extractions/<topic>.md -u` immediately after each edit. If any quote fails verification, fix or reject the claim before proceeding.
+4. **Micro-Slicing & Immediate Verification Gate:** Integrate verified claims into `design/research/extractions/<topic>.md` in small micro-slices ($\le 20\text{–}30$ lines at a time) rather than full-document rewrites. Run `audit-citations <target.md> -u` immediately after each edit. If any quote fails verification, fix or reject the claim before proceeding.
 5. **Topic Granularity (One Physical Phenomenon per Extraction):** Keep extraction documents in the flat `design/research/extractions/` directory tightly scoped to a specific physical or physiological phenomenon (e.g., postural perturbation and balance recovery, cold-water immersion, load carriage) rather than monolithic multi-pillar compendia. Cross-cutting syntheses combining multiple extractions belong in `design/research/synthesis/<topic>.md`.
 
 ### F. Contextual & Epistemic Fidelity (Beyond Mechanical Matching)
 
-`./scripts/audit-citations` verifies only character-for-character string presence—not whether a claim is epistemically faithful to its source. Both extractions (`extractions/`) and syntheses (`synthesis/`) must guard against three failure modes that pass verbatim matching:
+`audit-citations` verifies only character-for-character string presence—not whether a claim is epistemically faithful to its source. Both extractions (`extractions/`) and syntheses (`synthesis/`) must guard against three failure modes that pass verbatim matching:
 
 1. **Quote-Mining & Context Stripping:** A verbatim quote must not be used to support a broader or opposite claim than the surrounding passage warrants.
    - Preserve governing conditions, experimental bounds, negations, and attribution (e.g., distinguish what the paper _measured_ from prior work it _cited_ or critiqued in its introduction).
@@ -245,4 +245,4 @@ Because `audit-citations` only checks claims that have a `[^slug-claim]` footnot
 2. **Primary-Paper Regime Over-Extrapolation:** Even when a primary source itself borrows a threshold or model from a different physical regime (e.g., applying a blunt-lethality standard to low-momentum arrows on rigid steel, or porting rifle-velocity coupling behavior to melee speeds), do not present the borrowed figure as direct empirical measurement. Explicitly flag the regime boundary in the `Experimental / Physical Context` column or prose.
 3. **Epistemic-Register Conflation:** Do not present qualitatively different evidentiary registers—such as historical treatise aphorisms/heuristics, Tier 4 practitioner trials, theoretical models, and instrumented laboratory measurements—as commensurable numbers in the same table or bullet without explicitly labeling each register.
 
-**Fresh-Context Verification (`citation_auditor`):** Because checking surrounding source context across multiple vaulted files pollutes the writing thread and risks confirmation bias, dispatch the read-only `citation_auditor` subagent (`design/.agents/agents/citation_auditor.md`) after `./scripts/audit-citations <file> -u` populates `#Lstart-Lend` anchors. It inspects the surrounding passage in each cited source (`extracted.*` or extraction file) and flags context stripping, regime over-extrapolation, or register conflation before claims are treated as settled.
+**Fresh-Context Verification (`citation_auditor`):** Because checking surrounding source context across multiple vaulted files pollutes the writing thread and risks confirmation bias, dispatch the read-only `citation_auditor` subagent after `audit-citations <file> -u` populates `#Lstart-Lend` anchors. It inspects the surrounding passage in each cited source (`extracted.*` or extraction file) and flags context stripping, regime over-extrapolation, or register conflation before claims are treated as settled.

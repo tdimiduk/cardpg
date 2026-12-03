@@ -5,27 +5,24 @@ description: Empirical research workflow covering gap analysis, literature harve
 
 # Empirical Research Workflow (`/empirical_research`)
 
-This skill guides all empirical research tasks across CardPG, connecting design requirements to the project's factual bedrock through literature retrieval, automated vault ingestion, quantitative parameter extraction, and verisimilitude auditing.
+This skill guides empirical research across CardPG: gap analysis, literature retrieval and vault ingestion, quantitative parameter extraction, and verisimilitude auditing.
 
 ---
 
-## 1. Context & Standards
+## 1. Load Standards
 
-Before executing, load the empirical research standards:
-
-- `read_file design/.agent/standards/empirical_research_standards.md`
-- Check `design/research/sources/README.md` if operating on vault bundles.
+Before executing, read [`empirical_research_standards.md`](../../standards/empirical_research_standards.md) (and [`sources/README.md`](../../../research/sources/README.md) when using advanced vault CLI flags).
 
 ---
 
 ## 2. Determine Mode from Request
 
-| Mode               | Trigger Keywords                                                                            | Strategy                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| :----------------- | :------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **`gap_analysis`** | "gap analysis", "assess gaps", "what are we missing", "research agenda", broad topics       | Direct execution. Audit design requirements against `design/research/extractions/`, `design/research/synthesis/`, and source catalogs. Decompose broad topics into single-phenomenon extraction targets (`extractions/<topic>.md`), cross-cutting synthesis targets (`synthesis/<topic>.md`), and bounded 1–2 source batches (checkpointed in `scratch/distill/` if multi-batch).                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| **`harvest`**      | "find sources", "harvest", "archive paper", "ingest source", "look up research"             | **Delegate to `source_harvester`** (`design/.agents/agents/source_harvester.md`, `Model: "inherit"`). Searches open-access repositories (Tier 1/2), runs `archive-source ingest --register-catalog --commit`, and verifies `extracted.*` (max 1–2 sources per batch).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| **`synthesize`**   | "synthesize", "extract metrics", "summarize research", "build synthesis"                    | **Vault-Bound Extraction Protocol via `empirical_synthesizer`** (`design/.agents/agents/empirical_synthesizer.md`, `Model: "inherit"`). Processes strictly 1 vaulted source (`extracted.*`) per call, returning structured parameter rows + verbatim YAML citation entries (`<slug>-<claim>:`) integrated in micro-slices into `design/research/extractions/<topic>.md` + paired `<topic>.citations.yaml` (<20–30 lines) and gated by `audit-citations <file> -u`. Cross-cutting game-concept mappings go in `design/research/synthesis/<topic>.md` + `<topic>.citations.yaml` (citing `design/research/extractions/*.md` via `[^id]` tags). Run `citation_auditor` (`design/.agents/agents/citation_auditor.md`) after `-u` to verify surrounding source context without polluting the writing thread. |
-| **`audit`**        | "fact check", "audit verisimilitude", "is this realistic", "check rules", "audit citations" | Direct execution for rules verisimilitude audits against `design/research/extractions/` and `design/research/synthesis/` (flagging Gross Violations vs. Casual Realism stylization per [tabletop_design](../tabletop_design/SKILL.md)). For contextual/epistemic citation audits of extractions or syntheses, delegate to `citation_auditor` (`design/.agents/agents/citation_auditor.md`).                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Mode               | Trigger Keywords                                                                            | Strategy                                                                                                                                                                 |
+| :----------------- | :------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`gap_analysis`** | "gap analysis", "assess gaps", "what are we missing", "research agenda", broad topics       | Direct execution. Audit existing extractions, syntheses, and catalogs; decompose into single-phenomenon targets and bounded 1–2 source batches.                          |
+| **`harvest`**      | "find sources", "harvest", "archive paper", "ingest source", "look up research"             | Delegate 1–2 sources per batch to `source_harvester` with strictly non-game physical framing.                                                                            |
+| **`synthesize`**   | "synthesize", "extract metrics", "summarize research", "build synthesis"                    | Extract 1 vaulted source per `empirical_synthesizer` call, integrate in micro-slices gated by `audit-citations -u`, and verify epistemic context via `citation_auditor`. |
+| **`audit`**        | "fact check", "audit verisimilitude", "is this realistic", "check rules", "audit citations" | Direct execution for rules verisimilitude audits against `extractions/` and `synthesis/`; delegate source-context citation audits to `citation_auditor`.                 |
 
 ---
 
@@ -33,67 +30,29 @@ Before executing, load the empirical research standards:
 
 ### Mode: `gap_analysis` & Broad Topic Decomposition
 
-1. **Scope & Partition by Physical Phenomenon:** Identify the physical interactions, materials, or physiological limits involved. If the user requests research on a broad cross-cutting theme (e.g., "failure modes across adventuring"), **never** build a single monolithic file spanning Combat, Exploration, Social, and Downtime. Partition empirical bedrock into focused, single-phenomenon extraction files in `design/research/extractions/<topic>.md` (e.g., one for balance/slip biomechanics, one for cold/hypothermia, one for cognitive vigilance/stress), and—when mapping multiple phenomena to Casual Realism design goals—plan a cross-cutting synthesis in `design/research/synthesis/<topic>.md`.
-2. **Catalog Audit:** Check `design/research/verisimilitude-sources.yaml`, `design/research/ludology-sources.yaml`, `design/research/extractions/`, and `design/research/synthesis/` for existing local coverage before searching externally.
-3. **Formulate Bounded Batches (1–2 Sources Max):** Output a structured research agenda defining:
-   - Target extraction file(s) (`design/research/extractions/<topic>.md`, flat directory) and, if cross-cutting design mapping is needed, target synthesis file (`design/research/synthesis/<topic>.md`, flat directory)
-   - Specific quantitative metrics needed (Joules, latencies in ms/s, failure curves, recovery duration, METs)
-   - Bounded batches of **1–2 sources per cycle** (if $>2$ sources are needed, initialize a phased plan in `scratch/distill/plan-<topic>.md` and pause between batches for user review or `/distill`).
+1. **Partition by Single Physical Phenomenon:** Never build a monolithic file spanning Combat, Exploration, Social, and Downtime. Partition empirical bedrock into single-phenomenon files in `design/research/extractions/<topic>.md` (flat directory) and, when mapping multiple phenomena to Casual Realism goals, a cross-cutting file in `design/research/synthesis/<topic>.md`.
+2. **Audit Local Coverage:** Check `verisimilitude-sources.yaml`, `ludology-sources.yaml`, `extractions/`, and `synthesis/` before searching externally.
+3. **Formulate Bounded Batches (1–2 Sources Max):** Output a research agenda specifying target extraction/synthesis files, needed quantitative metrics (Joules, latencies in ms/s, failure curves, recovery duration, METs), and batches of **1–2 sources per cycle** (if $>2$ sources are needed, initialize a phased plan via `/distill` Profile B and pause between batches).
 
 ### Mode: `harvest` (`source_harvester`)
 
-1. Invoke `source_harvester` (`design/.agents/agents/source_harvester.md`, `Model: "inherit"`).
-2. **Batch Limit & Domain Purity:** Request at most **1–2 sources** per invocation. Frame the prompt strictly around the physical/biological phenomenon—never mention "CardPG", card mechanics, or game rules.
-3. The subagent searches open-access tiers per the [Automated Ingestion Hierarchy](../../standards/empirical_research_standards.md#b-automated-ingestion-hierarchy-open-access-tiers), ingests via `archive-source ingest --register-catalog --commit`, verifies clean extraction in `extracted.*`, and returns the vaulted slug(s).
-4. If blocked by an interactive gate or paywall, escalate per Section 4.
+1. Invoke `source_harvester` for at most **1–2 sources** per call, framing the prompt strictly around the physical/biological phenomenon (zero mention of CardPG, cards, or game rules).
+2. `source_harvester` searches open-access tiers (`empirical_research_standards.md` §3B), ingests via `archive-source ingest --register-catalog --commit`, verifies clean text in `extracted.*`, and returns the vaulted slug(s).
+3. If blocked by a CAPTCHA/web gate or paywall, escalate per `empirical_research_standards.md` §3E (human browser download for CLI ingestion, or `DEFERRED_ACQUISITIONS.md` / library retrieval as last resort).
 
-### Mode: `synthesize` — The Vault-Bound Extraction Protocol (`empirical_synthesizer`)
+### Mode: `synthesize` (`empirical_synthesizer` → `citation_auditor`)
 
-```
-  [ Single Vault File (extracted.md / .txt) ]
-                      │
-                      ▼
-        ( empirical_synthesizer )     ──> Extracts ONLY structured claim rows +
-                      │                   verbatim YAML quote entries (1:1 paired)
-                      ▼
-  [ Micro-Sliced Edit (<20-30 lines) ]
-  ( .md claims + .citations.yaml ledger )
-                      │
-                      ▼
-  ( audit-citations <file> -u ) ──> Machine checks verbatim match,
-                                              1:1 ref integrity, & auto-links
-                                              #Lstart-Lend anchors in sidecar
-```
-
-1. **Single-Source Subagent Extraction First:** Invoke `empirical_synthesizer` (`design/.agents/agents/empirical_synthesizer.md`, `Model: "inherit"`) targeting **strictly one vaulted source** (`design/research/sources/<track>/<slug>/extracted.*`) per call.
-2. **Restricted Subagent Output:** Request only structured Markdown table rows paired 1:1 with YAML citation entries (`<slug>-<concept>:` with `source:`, `locator:`, `quote:`, `status: unverified`) for `<topic>.citations.yaml` (or inline 4-space indented footnotes if editing `theory/readings/`). Never ask it to write free-form narrative essays or un-cited explanatory sections.
-3. **Zero-Unanchored-Prose & Domain Purity (`extractions/`):** Integrate the verified claims into `design/research/extractions/<topic>.md` + `<topic>.citations.yaml` (Track A) or `design/research/theory/readings/<topic>.md` (Track B) in **micro-slices ($\le 20\text{–}30$ lines per edit)**:
-   - Every factual assertion, metric, threshold, or table row in an extraction **must** carry a `[^slug-claim]` footnote tag whose key exists in `<topic>.citations.yaml` (and every key in `<topic>.citations.yaml` must be referenced in `<topic>.md`).
-   - When citing another repository file in a sidecar, `source:` may point to the repo-relative `.md`/`.txt`/`.yaml` file path.
-   - Verify author(s) and publication year against the vaulted bundle's `metadata.yaml` (and `extracted.*` header) before citing—plan-assigned `<slug>` directory names and subagent prose summaries can differ from the resolved paper.
-   - Never extrapolate general scientific theories across game taxonomies (e.g., `colors-of-action.md`) without direct empirical evidence for each row.
-   - Ensure strict **domain purity** in `extractions/`: zero game concepts, card names, deck rules, action colors, or tabletop procedures.
-4. **Immediate Mechanical Verification Gate:** Immediately after each micro-slice edit, run:
-   ```bash
-   audit-citations design/research/extractions/<topic>.md -u
-   ```
-   The `-u` flag verifies character-for-character matching, enforces bidirectional `[^id]` integrity between `.md` and `.citations.yaml`, and writes clickable `#Lstart-Lend` line anchors into `locator:` inside `<topic>.citations.yaml`. If `audit-citations` fails, fix or delete the offending claim before proceeding.
-5. **Cross-Cutting Synthesis (`design/research/synthesis/<topic>.md`):** When bridging empirical extractions and Track B readings to Casual Realism design goals and tabletop game concepts, author or update a flat file in `design/research/synthesis/<topic>.md` with a paired `<topic>.citations.yaml` sidecar. Anchor empirical claims/thresholds pulled from `design/research/extractions/<topic>.md` (or `theory/readings/<topic>.md`) via compact `[^id]` tags backed by `<topic>.citations.yaml` (`source: design/research/extractions/<topic>.md`) and verify with `audit-citations design/research/synthesis/<topic>.md -u` (keeping original design-mapping analysis un-footnoted so syntheses have room to breathe). Verify the document passes the **Portability Test** (useful to a designer writing a _different_ game in the same genre with completely different rules, without getting bogged down in current CardPG rules).
-6. **Citation & Epistemic Integrity:** Keep all new/modified citations as `status: unverified`. Run `audit-index` to verify that all `*.citations.yaml` sidecars are paired with a `.md` document. After `-u` populates `#Lstart-Lend` anchors, invoke `citation_auditor` (`design/.agents/agents/citation_auditor.md`, `Model: "inherit"`) on new or substantially edited extractions/syntheses to verify surrounding source context, regime boundaries, and epistemic-register separation in a fresh context without polluting the writing thread:
-   - **Plan Bounded Buckets (`--plan`):** Run `citation-trace <target.md> --plan [--max-bucket 4] [--exclude-vetted] [--exclude-gaps]` to group sidecar citations by shared `source:` file (keeping co-cited keys together, capped at 2–4 citations per subagent). Avoid 1-citation calls (repeats startup reads and misses co-cited pairs) and 5–6+ heterogeneous-source calls (bloats context and bottlenecks primary-source checks).
-   - **Generate & Ship Pointer Manifests:** For each planned bucket, run `citation-trace <target.md> <id1> [<id2> ...] [--pad 40]` from the coordinator thread and paste its compact pointer manifest directly into the `citation_auditor` prompt (keeping the auditor strictly read-only). The manifest pre-resolves 1-hop (`extractions/*.md` → `sources/*/extracted.*`) and 2-hop (`synthesis/*.md` / `consequences/*.md` → `extractions/*.md` → `sources/*/extracted.*`) anchors plus deduplicated `±pad` primary read windows so the auditor can skip full-sidecar reads and verify primary passages in 1–2 parallel `read_file` turns.
+1. **Single-Source Extraction:** Invoke `empirical_synthesizer` targeting **strictly one vaulted source** (`design/research/sources/<track>/<slug>/extracted.*`) per call to return structured Markdown table rows paired 1:1 with `status: unverified` YAML sidecar entries (or inline footnotes for `theory/readings/`).
+2. **Micro-Sliced Integration ($\le 20\text{–}30$ lines per edit):** Integrate verified claims into `design/research/extractions/<topic>.md` + `<topic>.citations.yaml` (Track A) or `design/research/theory/readings/<topic>.md` (Track B) following the Vault-Bound Extraction Protocol (`empirical_research_standards.md` §7E):
+   - Check the vaulted bundle's `metadata.yaml` (and `extracted.*` header) to confirm exact author(s) and publication year before citing, as `<slug>` directory names and subagent summaries can differ from the resolved paper.
+   - Never extrapolate general scientific theories across game taxonomies (e.g., `colors-of-action.md`), and keep `extractions/` strictly free of game concepts.
+3. **Immediate Mechanical Verification Gate:** After every micro-slice edit, run `audit-citations <target.md> -u` (using a CWD-accurate path, e.g. `research/extractions/<topic>.md` from `design/`). Fix or delete any failing claim before proceeding.
+4. **Cross-Cutting Synthesis (`design/research/synthesis/<topic>.md`):** When mapping extractions/readings to Casual Realism and genre-portable tabletop concepts (`empirical_research_standards.md` §1 & §4), anchor empirical claims via `[^id]` entries in `<topic>.citations.yaml` (`source: design/research/extractions/<topic>.md`), leave original design-mapping commentary un-footnoted, and verify with `audit-citations <target.md> -u`.
+5. **Fresh-Context Epistemic Audit (`citation_auditor`):** After `-u` populates `#Lstart-Lend` anchors (and `audit-index` confirms sidecar pairing), run `citation_auditor` on new or substantially edited extractions/syntheses:
+   - **Plan Bounded Buckets:** Run `citation-trace <target.md> --plan [--max-bucket 4] [--exclude-vetted] [--exclude-gaps]` to group citations by shared `source:` (2–4 citations per call; avoid 1-citation calls that repeat startup reads or 5+ heterogeneous-source calls).
+   - **Ship Pointer Manifests:** For each bucket, run `citation-trace <target.md> <id1> [<id2> ...] [--pad 40]` and paste its compact manifest into the `citation_auditor` prompt so the read-only auditor verifies 1-hop/2-hop primary windows in 1–2 parallel `read_file` turns without reading full sidecars.
 
 ### Mode: `audit`
 
-1. Evaluate the draft rules or card text against relevant empirical bedrock in `design/research/extractions/`, design syntheses in `design/research/synthesis/`, and the [Verisimilitude Audit Rubric](../../standards/empirical_research_standards.md#6-verisimilitude-audit-rubric-gross-violations-vs-casual-realism).
-2. Distinguish Gross Violations (broken material/force interactions, pop-history tropes, zero-consequence trauma/hardship, scale/timeline incoherence) from accepted Casual Realism stylization (discrete quantization, tactile card abstractions, defender-centric pacing, heroic dynamic range).
-3. Produce an objective, structured audit report detailing plausibility status (`Pass`, `Warning`, or `Gross Violation`), physical/material basis citing extraction and synthesis files, and recommended adjustments that preserve playability.
-
----
-
-## 4. Human Escalation Boundary
-
-When a needed source cannot be obtained automatically, follow the [Human-in-the-Loop Sourcing Escalation Protocol](../../standards/empirical_research_standards.md#e-human-in-the-loop-sourcing-escalation-protocol) in `empirical_research_standards.md`:
-
-- **Web UI Gate / CAPTCHA:** Request the user retrieve the file via browser for CLI ingestion (`archive-source ingest --file ...`).
-- **Paywall:** Exhaust open-access preprints and government reviews first. If foundational and unreachable, record in `design/research/sources/DEFERRED_ACQUISITIONS.md` or request institutional library retrieval as a last resort.
+1. Evaluate draft rules or cards against `design/research/extractions/`, `design/research/synthesis/`, and the Verisimilitude Audit Rubric (`empirical_research_standards.md` §6), distinguishing Gross Violations from Casual Realism stylization.
+2. Output a structured audit report detailing plausibility status (`Pass`, `Warning`, or `Gross Violation`), empirical basis citing extraction/synthesis files, and playability-preserving adjustments.

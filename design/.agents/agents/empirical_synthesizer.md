@@ -25,7 +25,7 @@ Extract empirical parameters (forces, Joules, METs, latencies, recovery curves, 
        quote: "<exact verbatim excerpt copied character-for-character from extracted.*>"
        status: unverified
      ```
-3. **Verbatim Quote & Context Fidelity:** Copy quotes character-for-character from `extracted.md` or `extracted.txt` so `./scripts/audit-citations` passes with zero errors, while preserving the passage's actual scope and meaning:
+3. **Verbatim Quote & Context Fidelity:** Copy quotes character-for-character from `extracted.md` or `extracted.txt` so `audit-citations` passes with zero errors, while preserving the passage's actual scope and meaning:
    - Never use `...` to elide qualifiers, negations, experimental conditions, sample bounds, or "cited from prior work" framing.
    - Distinguish the paper's own measured findings from background literature it merely cites or critiques.
    - When the primary paper borrows a threshold or model from a different physical regime (e.g., firearms -> melee, high-velocity -> low-velocity), explicitly flag that regime boundary in the `Experimental / Physical Context` column rather than presenting it as direct measurement.
