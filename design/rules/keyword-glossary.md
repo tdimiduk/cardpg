@@ -34,7 +34,7 @@ Making an [[Attack]] creates a Challenge that the target of the attacker must fa
 
 ### Strength
 
-How strong or powerful an action or hazard is. Set by a character's action card, a challenge card, or GM adjudication. The character carrying out a general action or defending against an attack must meet the strength of the challenge in their action resolution.
+How strong or powerful an action or hazard is. Set by a character's action card, a challenge card, or GM adjudication. The character facing the [[Challenge]] must meet it's [[Strength]].
 
 ### Consequence
 
@@ -48,10 +48,10 @@ _Aliases: Severity 1, Severity 2, Severity 3, Severity 4_
 
 The escalation scale for [[Consequences]]:
 
-- **Minor**: fleeting friction or light setback
-- **Moderate**: meaningful impairment or persistent complication
-- **Severe**: major structural trauma or crisis-grade setback
-- **Catastrophic**: actionable incapacitation/rescue clock in lethal threats, or hard task failure with complications / blown opportunity on non-lethal [[Challenges]]
+- **1: Minor**: fleeting friction or light setback
+- **2: Moderate**: meaningful impairment or persistent complication
+- **3: Severe**: major structural trauma or crisis-grade setback
+- **4+: Catastrophic**: actionable incapacitation/rescue clock in lethal threats, or hard task failure with complications / blown opportunity on non-lethal [[Challenges]]
 
 ### Severity Table
 
@@ -101,11 +101,11 @@ Up to 1 card in your [[Vigilance]] pool kept face up, prepared by searching your
 
 What you do in crisis time. Cards with an `Action:` keyword can be played as an [[Action Stack]]. [[Attacks]] are a common action, but they can also include casting spells, inspiring your allies, or clearing a fleeting [[Consequence]]
 
-### Action Stack
+### Stack
 
-_Aliases: Action Stacks_
+_Aliases: Stacks, Action Stack, Action Stacks_
 
-An Action card played from hand along with additional cards from hand equal to its printed [[Cost]] (total stack size of [[Cost]] + 1). Many actions sum the [[Color]] values of cards in the stack (usually to set a [[Strength]]).
+An card played from hand along with additional cards from hand equal to its printed [[Cost]] (total stack size of [[Cost]] + 1). Many actions sum the [[Color]] values of cards in the stack (usually to set a [[Strength]]).
 
 ### Cost
 
@@ -131,7 +131,7 @@ Meeting incoming [[Strength]] using cards from hand before flipping from your de
 
 _Aliases: Divert: [N], Divert-to-Defend_
 
-An option on actions in crisis play that allows you to cancel your intended action to focus on defending yourself. Cards from the action remain on the table to be spent towards attacks in the round. Any unspent cards are expended at cleanup.
+An option on actions in crisis play that allows you to cancel your intended action to focus on defending yourself. Cards from the action remain on the table to be spent towards weathering incoming challenges (such as [[Attacks]]) in the round. Any unspent cards are expended at cleanup.
 
 Each `Divert:` has a 2-digit number from `1` to `99` (`Divert: 45`, `Divert: 82`) indicating how far into the action you can still redirect it into defense. If a decision depends on another actor's decision, the one with the lower `Divert:` number decides first—higher is nimbler and decides later (ties resolve with simultaneous blind commitment). Cards without a `Divert:` footer cannot be diverted.
 

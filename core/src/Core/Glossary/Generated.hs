@@ -126,7 +126,15 @@ glossaryEntries =
     , category = "Action Resolution"
     , theme = Nothing
     , summary =
-        RichText (TextRun Nothing (unsafeNonEmptyText "How strong or powerful an action or hazard is. Set by a character's action card, a challenge card, or GM adjudication. The character carrying out a general action or defending against an attack must meet the strength of the challenge in their action resolution.") NE.:| [])
+        RichText
+          ( TextRun Nothing (unsafeNonEmptyText "How strong or powerful an action or hazard is. Set by a character's action card, a challenge card, or GM adjudication. The character facing the ")
+          NE.:|
+            [ Wikilink (unsafeNonEmptyText "Challenge") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " must meet it's ")
+            , Wikilink (unsafeNonEmptyText "Strength") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ".")
+            ]
+          )
     }
   ,   GlossaryEntry
     { canonical = "Consequence"
@@ -157,13 +165,13 @@ glossaryEntries =
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Consequences") Nothing
             , TextRun Nothing (unsafeNonEmptyText ": - ")
-            , TextRun (Just Bold) (unsafeNonEmptyText "Minor")
+            , TextRun (Just Bold) (unsafeNonEmptyText "1: Minor")
             , TextRun Nothing (unsafeNonEmptyText ": fleeting friction or light setback - ")
-            , TextRun (Just Bold) (unsafeNonEmptyText "Moderate")
+            , TextRun (Just Bold) (unsafeNonEmptyText "2: Moderate")
             , TextRun Nothing (unsafeNonEmptyText ": meaningful impairment or persistent complication - ")
-            , TextRun (Just Bold) (unsafeNonEmptyText "Severe")
+            , TextRun (Just Bold) (unsafeNonEmptyText "3: Severe")
             , TextRun Nothing (unsafeNonEmptyText ": major structural trauma or crisis-grade setback - ")
-            , TextRun (Just Bold) (unsafeNonEmptyText "Catastrophic")
+            , TextRun (Just Bold) (unsafeNonEmptyText "4+: Catastrophic")
             , TextRun Nothing (unsafeNonEmptyText ": actionable incapacitation/rescue clock in lethal threats, or hard task failure with complications / blown opportunity on non-lethal ")
             , Wikilink (unsafeNonEmptyText "Challenges") Nothing
             ]
@@ -298,14 +306,14 @@ glossaryEntries =
           )
     }
   ,   GlossaryEntry
-    { canonical = "Action Stack"
-    , aliases = ["Action Stacks"]
-    , slug = "action-stack"
+    { canonical = "Stack"
+    , aliases = ["Stacks", "Action Stack", "Action Stacks"]
+    , slug = "stack"
     , category = "Pacing & Play Modes"
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "An Action card played from hand along with additional cards from hand equal to its printed ")
+          ( TextRun Nothing (unsafeNonEmptyText "An card played from hand along with additional cards from hand equal to its printed ")
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Cost") Nothing
             , TextRun Nothing (unsafeNonEmptyText " (total stack size of ")
@@ -387,9 +395,11 @@ glossaryEntries =
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "An option on actions in crisis play that allows you to cancel your intended action to focus on defending yourself. Cards from the action remain on the table to be spent towards attacks in the round. Any unspent cards are expended at cleanup. Each ")
+          ( TextRun Nothing (unsafeNonEmptyText "An option on actions in crisis play that allows you to cancel your intended action to focus on defending yourself. Cards from the action remain on the table to be spent towards weathering incoming challenges (such as ")
           NE.:|
-            [ TextRun (Just GameKeyword) (unsafeNonEmptyText "Divert:")
+            [ Wikilink (unsafeNonEmptyText "Attacks") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ") in the round. Any unspent cards are expended at cleanup. Each ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "Divert:")
             , TextRun Nothing (unsafeNonEmptyText " has a 2-digit number from ")
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "1")
             , TextRun Nothing (unsafeNonEmptyText " to ")
