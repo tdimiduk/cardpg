@@ -6,7 +6,7 @@ This document records the background motivation and structural rationale for reo
 
 ## 1. The Double-Hit Problem in Pure Flip-from-Deck
 
-In real swordplay, boffer sparring, and high-stakes close combat, a ~2-second phrase of action rarely resolves as two combatants ignoring each other's blades and trading clean, uncontested blows ("double-hits"). Instead, combatants constantly balance offense against self-preservation: warding while striking, diverting a committed attack to parry an incoming threat, or parrying and riposting in tempo.
+In real swordplay and high-stakes close combat, a ~2-second phrase of action rarely resolves as two combatants ignoring each other's blades and trading clean, uncontested blows ("double-hits"). Instead, combatants constantly balance offense against self-preservation: warding while striking, diverting a committed attack to parry an incoming threat, or parrying and riposting in tempo.
 
 Under pure flip-from-deck defense, committing to an `Attack` carries **zero defensive cost**—your deck flips identically whether you threw an all-out cleave or held back cautiously. Because attacking is defensively free, both sides attack every round, making mutual double-hits the default outcome unless a player happens to hold a specialized `Defend` or hybrid card.
 

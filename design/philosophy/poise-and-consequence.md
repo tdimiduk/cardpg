@@ -1,0 +1,96 @@
+# Poise, Commitment, and Consequence
+
+caRdPG models action, defense, and endurance through a single physical metaphor: a character's 24-card deck and how its cards move between their **deck**, **hand**, **table**, and **expended pile**. Every mechanical zone corresponds directly to a real aspect of physical capability, tactical control, stamina, and harm.
+
+---
+
+## 1. The Four Layers of Effort and Harm
+
+### The Hand: Active Poise and Control
+
+In [[Crisis Time]], the cards in your hand represent your immediate **poise**—balance, guard structure, spacing, and split-second tactical attention.
+
+When you meet an incoming [[Challenge]] by spending cards from your hand (or playing an applicable [[Defend]] stack), you handle the threat within your controlled envelope. You suffer no [[Consequence]], because you did not absorb the blow with your body—you deflected, slipped, or countered it by spending positional leverage and tempo.
+
+### The Deck and Flips: Stamina Reserve and Scrambling
+
+Your face-down deck is your underlying **stamina reserve**. Your card draws each turn represent your body and mind burning through your reserve to center and focus yourself and prepare to take decisive action.
+
+When a challenge's [[Strength]] exceeds what you meet from your hand, you must flip cards blindly from the top of your deck until the total is met. Flipping from the deck represents getting out of your comfortable control: scrambling off-balance, straining beyond safe leverage, or absorbing force you failed to ward off cleanly. Because you are no longer in control of the exchange, you cannot pick and choose which reserves you draw upon, and every card you are forced to flip escalates the **[[Severity]]** of the resulting [[Consequence]].
+
+### Deck Statuses: Low-Grade Attrition
+
+Repeated exertion triggers [[Fatigue]] cycles, injecting [[Fatigue]] (`1/1/1`) into your deck—accelerated by heavy equipment with [[Burden]]. Other minor lingering tolls, such as [[Injury]] (`0/0/0`), similarly dilute your deck.
+
+Status cards degrade performance across both halves of the engine without extra tracking rules:
+
+- **In Hand (Cognitive & Tactical Drag):** Drawing status cards narrows your tactical options and weakens the raw Color numbers available to power attacks or hold poise.
+- **In the Deck (Physical Vulnerability):** Flipping `1`-value [[Fatigue]] or `0`-value [[Injury]] cards while scrambling contributes little or nothing toward meeting the incoming [[Strength]], forcing additional flips and driving [[Consequence]] [[Severity]] sharply upward when exhausted. _(Because [[Fatigue]] carries `1` in every Color, even a completely exhausted character eventually meets any target Strength, though at a devastating flip count.)_
+
+### Table Consequences: Concrete Immediate Problems
+
+When deck flips produce a [[Consequence]] of [[Severity]] 1 or higher, that card lands on the table as a concrete physical or situational predicament rather than deducting from an abstract hit-point pool:
+
+- **Minor Setbacks (Low Severity):** Fleeting disruptions—lost footing, winded breath, tangled guard—that penalize or constrain you immediately, but can often be cleared mid-crisis by spending an action and effort.
+- **Serious Trauma (High Severity):** Structural injuries—deep lacerations, concussion, fractured bone that cannot be shrugged off in the middle of a fight and initiate a multi-stage recovery arc during downtime.
+
+---
+
+## 2. Commitment, Adaptability, and Tempo in Crisis
+
+Real combat and high-pressure crises happen in overlapping beats rather than sequential turns. Simultaneous planning paired with active hand defense creates three interlocking tactical dynamics:
+
+### Informed Commitment vs. Going "Shields Down"
+
+Because both offense and defense draw from your hand, every round poses a real commitment choice: how many cards do you invest into an [[Action Stack]], and how many do you hold back as defensive poise?
+
+- **Measured Pressure:** Throwing a compact `Cost 1` attack while holding cards in hand applies pressure without abandoning your guard.
+- **All-Out Commitment ("Shields Down"):** Pouring your entire hand into a high cost finisher unleashes decisive [[Strength]], but leaves you visibly with zero visible cards in hand, an unmistakable opening that invites lethal counter, attacks if the target survives or accepts your blow to land one of their own.
+
+### `Divert` as Mid-Motion Adaptability
+
+Not every committed motion carries the same point of no return. A balanced sword cut or probing thrust retains structure in flight, allowing a trained fighter to abort the strike and redirect that energy into a parry when a worse threat materializes. A full-body lunge, wild haymaker, or monstrous slam commits completely from the instant it launches.
+
+Card-level **`Divert`** numbers (`1–99`) model this directly on the maneuver itself:
+
+- **Nimble Maneuvers (Higher `Divert`):** Decide later in the Resolve Step, acting with better information about who else is committing or aborting. Because unplayed hand cards remain hidden, holding cards in hand backs up a high `Divert` number with real bluffing leverage.
+- **Committed Maneuvers (Lower or No `Divert`):** Lock in early, or immediately (when no `Divert` value is printed) trading adaptability for raw power.
+
+Diverted cards are spent normally towards defending that round and expend in Cleanup whether spent or not: you preserved your skin by abandoning your offensive initiative.
+
+### Why Active Defense Moves Fights Forward
+
+Attackers have a structural card economy advantage:
+
+1. **Color Choice:** The attacker acts in their strongest Color, forcing the defender to match that Color with whatever mix they hold.
+2. **Technique Modifiers:** Dedicated `Attack` cards add printed bonuses on top of stacked card totals.
+3. **Integer Overshoot:** The defender has to meet or exceed the value with the cards they have and may overshoot rather than getting full value out of every card.
+
+As a result, passive turtling on the round-by-round card draw steadily loses ground, and nimble low cost probing attacks naturally punish opponents who merely pass to hoard cards.
+
+### Design Watch Item: Uncontested Approach and Movement
+
+Because actors draw 2 cards each round in [[Crisis Time]] with no hard hand-size ceiling, and because a larger hand improves both offensive reach and active defense, starting Crisis rounds before opposing sides can actually threaten one another creates a perverse incentive to stall or close distance slowly while accumulating oversized hands.
+
+The core rules guard against this at the transition boundary by beginning [[Crisis Time]] only when opposing sides actively engage or contest an immediate threat. Future movement and positioning modules must preserve this invariant: closing under ranged fire, sprinting across open ground, or retreating to buy time should carry real tempo or card-expenditure trade-offs rather than acting as free card-accumulation turns.
+
+---
+
+## 3. Steep Baseline Vulnerability & Expressive Table Profiles
+
+Characters have active poise in hand and `Divert` to protect themselves, but **unmitigated deck flips are immediately dangerous**: against an unarmored human baseline, even a single flip inflicts a minor consequence, escalating rapidly to severe and fight-ending trauma across three to four flips. Heavy attacks that overflow a defender's hand close fights decisively.
+
+Against that sharp baseline, **table cards** (equipment, stances, and creature profiles) create dramatically different tactical identities while running on the exact same core rules:
+
+- **Heavy Armor:** Shifts the [[Severity Table]] upward (for example, ignoring a single flip and stretching higher severities across many flips) and mitigates specific damage types like cuts. A fighter in full harness can intentionally refuse to divert, soak minor flips on their armor to preserve hand tempo, and trade blows brutally—balanced organically by **`Burden`** (accelerating [[Fatigue]] cycles under sustained pressure) and vulnerability to posture attacks (`Trip`, `Grapple`) that expose gaps in the armor.
+- **Fragile Minions:** Run standard actor rules with harsh Severity Tables that take them out on 1–2 flips and non-divertable attacks, keeping skirmishes fast and decisive.
+- **Relentless Brutes & Defense-Averse Archetypes:** Pair a forgiving Severity Table with traits like **`Relentless`** (cannot spend hand cards to defend; attacks cannot be diverted). For monsters, this prevents stun-locking under player pressure and eliminates multi-hand defensive bookkeeping for the GM. For stalwart or berserker player archetypes, and younger or casual players who want to swing big without agonizing over saving defense cards, forgiving armor or toughness curves let every drawn card fuel exciting actions while taking real, readable wear over time.
+
+---
+
+## 4. Readiness vs. Deliberate Focus Outside Crisis
+
+Outside second-by-second conflict, characters do not walk through the world maintaining continuous split-second combat poise. [[Adventuring Time]] separates **standing readiness against sudden danger** from **deliberate focus on chosen tasks**:
+
+- **[[Vigilance]] (Standing Readiness):** Maintaining `0–4` cards on the table represents heightened alertness as time passes, paid for periodically by cycling those cards into the expended pile. When a **sudden hazard** (a hidden trap or collapsing ledge) strikes without warning, only your standing Vigilance is ready to meet it. When conflict erupts into [[Crisis Time]], your Vigilance pool becomes your starting hand before Round 1—giving alert characters immediate tempo superiority over a relaxed fighter who only gets Round 1's 2-card Plan draw, while **true surprise** skips Round 1's Plan Step altogether so an ambushed character defends solely with their standing Vigilance.
+- **Deliberate Effort (Planned Challenges):** When you initiate a challenge with time to focus—picking a lock, scaling a cliff, persuading an envoy, or laboring over a sustained task—you draw temporary effort directly from your deck up to the challenge's **[[Size]]** ceiling rather than drawing down combat Vigilance. Larger or longer endeavors set a higher `Size` so characters can reach large [[Strength]] totals at steeper stamina cost, while retaining the agency to **bail out** before blind deck flips spiral into severe consequences.

@@ -1,103 +1,117 @@
 # Core Rules
 
-## 1. Your Deck is Your Character
+## 1. Your Character & Cards
 
-Your character is defined by a 24-card deck that serves as your stamina, skill pool, and health. Every significant action expends cards. Whenever you must draw or flip from an empty deck (or voluntarily outside a resolution), perform a [[Fatigue Cycle]]: add 2 [[Fatigue]] cards (plus any [[Burden]] from heavy gear) to your expended pile, reshuffle it into a new deck, and draw or flip the required card.
+Your character is defined by a **24-card deck** that serves as your skill pool, active poise, and stamina reserve. During play, cards move between four zones:
+
+- **Deck (Face Down):** Your remaining stamina reserve.
+- **Hand:** Your immediate poise, focus, and tactical options.
+- **Expended Pile (Face Up):** Cards spent, played, or flipped since your last reshuffle.
+- **Table:** Persistent equipment, active [[Stance]]s, and suffered [[Consequence]]s.
+
+**[[Fatigue Cycle]]:** Whenever you must draw or flip from an empty deck (or voluntarily outside a resolution), add 2 [[Fatigue]] cards (`1` in all Colors)—plus additional [[Fatigue]] equal to your equipment's [[Burden]]—to your expended pile, reshuffle it into a new deck, and continue drawing or flipping.
 
 ### The Three Colors
 
-The numbers in the upper left of each card represent its strength in the game's three core Colors:
+The numbers in the upper left of each card measure its strength in the three core [[Colors]]:
 
 - **Red (Square):** Force, Endurance, Presence, Passion, Dominion
 - **Yellow (Circle):** Speed, Precision, Perception, Cunning, Finesse
 - **Blue (Diamond):** Intellect, Planning, Discipline, Lore, Intrigue
 
-_(See [Colors of Action](colors-of-action.md) for how skills and activities map to each color)._
+_(See [Colors of Action](colors-of-action.md) for how skills and activities map to each Color.)_
 
 ### Anatomy of a Card
 
 - **Color Strengths (Upper Left):** Values for Red, Yellow, and Blue.
-- **Resource Cost (Upper Right):** The printed [[Cost]]—how many additional cards from hand are required to play this card as an [[Action Stack]].
-- **Rules Text:** Action type, modifiers, or trigger keywords (such as [[Attack]], [[Defend]], [[Stance]], or [[Passive]]).
+- **Resource Cost (Upper Right):** Printed [[Cost]]—how many additional cards from hand are required to **play** this card for its rules text.
+- **Rules Text:** Keyworded abilities (such as [[Attack]], [[Defend]], [[Action]], [[Task]], [[Stance]], or [[Passive]]) and modifiers. If a card's rules text contradicts these core rules, the card takes precedence.
+
+### Spending vs. Playing Cards
+
+Cards in your hand are used in two ways:
+
+- **Spend (For Numbers):** Spend a card from hand solely for its printed Color value (or to pay another card's [[Cost]]), ignoring its own [[Cost]] and rules text.
+- **Play (For Rules Text):** To use a card's keyworded ability when applicable, form an **[[Action Stack]]** by playing that card together with additional cards from hand equal to its printed [[Cost]].
 
 ---
 
 ## 2. Facing a Challenge
 
-The core of caRdPG is how you face a [[Challenge]]. Whether you are defending against an attack, scrambling up a slope, infiltrating a compound, or winning over an obstinate noble, you use the same core resolution rules.
+Whether defending against an attack, scaling a cliff, infiltrating a compound, or winning over an obstinate noble, obstacles and threats are resolved as **[[Challenge]]s**.
 
-Every [[Challenge]] has a [[Strength]] describing how difficult it is, and a [[Color]] telling you which color on your cards you use to meet it. When an enemy attacks you, they set the Strength and Color; when you attack them, you set it and they face the Challenge.
+Every [[Challenge]] has a **[[Strength]]** (how difficult or forceful it is) and a **[[Color]]** (which Color on your cards applies). When an actor attacks, their action sets the Strength and Color and the target faces the Challenge; otherwise, the GM or a card sets them.
 
-Whatever the challenge, facing it follows the same two steps:
+Facing any [[Challenge]] follows two steps:
 
-1. **Meet the Strength:** Play cards that provide [[Strength]] in the challenge's [[Color]] at least equal to the challenge's [[Strength]].
-   - **Active Defense:** Play cards from your hand—or an applicable [[Action Stack]] (such as a [[Defend]] or skill card)—to add their value in the relevant [[Color]]. If your plays from hand meet the [[Strength]], you handle the challenge cleanly with no consequence.
-   - **From your deck:** If your active defense does not meet the [[Strength]], flip cards from your deck one by one until your total meets or exceeds it. _(If your deck runs empty while flipping, perform a [[Fatigue Cycle]] and keep flipping.)_
+1. **Meet the Strength:** Generate [[Strength]] in the challenge's [[Color]] at least equal to the challenge's [[Strength]].
+   - **Commit from Hand:** First, spend any number of cards from your hand for their value in that [[Color]], and/or play an applicable [[Action Stack]] (such as a [[Defend]] card against an incoming threat). If your total from hand meets or exceeds the [[Strength]], you handle the challenge cleanly with no consequence beyond the cards you spent.
+   - **Flip from Deck:** If your total from hand falls short, flip cards from the top of your deck one by one—adding each card's value in that [[Color]] until your combined total meets or exceeds the [[Strength]]. _(If your deck runs empty while flipping, perform a [[Fatigue Cycle]] and keep flipping.)_
 2. **Suffer a Consequence:**
-   - **Determine Severity:** If you had to flip any cards from your deck you suffer a [[Consequence]] of [[Severity]] equal to the number of cards you flipped (up to 4). A relevant mitigation card (such as armor) or the situation may provide less harsh [[Severity Table]] you can use instead to determine the severity of the consequence you suffer.
-   - **Suffer the Consequnce**: Draw a [[Consequence]] card from the challenge or harm appropriate deck at that severity and suffer its effects (placing it on the table in front of you unless it specifies otherwise).
+   - **Determine Severity:** Count the cards flipped from your deck. By default, your [[Consequence]]'s **[[Severity]]** equals the number of cards flipped, unless applicable mitigation (such as armor on the table) or the situation provides a **[[Severity Table]]** or modifier that changes it.
+   - **Draw Consequence:** Draw a [[Consequence]] card of that severity from the appropriate consequence deck and apply its effects (placing it on the table in front of you unless it specifies otherwise).
 
 ---
 
-## 3. In Conflict: Crisis Time
+## 3. In Exploration: Adventuring Time
 
-Crisis Time resolves combat, chases, and tense, second-by-second struggles. Play proceeds in simultaneous rounds.
-
-### Round Structure
-
-1. **Plan Step:** Each player draws 2 cards from their deck. Secretly choose your play for the round:
-   - **Play an Action:** Commit an Action card from hand (such as an [[Attack]] or [[Stance]]) along with additional cards from hand equal to its printed [[Cost]] to form an [[Action Stack]].
-   - **Pass:** Take no action this round to conserve cards (allowing you to build a larger hand for big attacks, active defense, or opportunistic openings).
-   - _Movement:_ Narrative positioning and maneuvering are integral parts of your declared action intent.
-2. **Resolve Step:** All participants reveal their actions simultaneously, declaring targets and [[Color]]:
-   - **Divert (Optional):** Any actor whose action has a [[Divert]] number may cancel it and redirect its cards into defense instead (see [Diverting an Action](#diverting-an-action)).
-   - **Resolve Attacks & Defenses:** All committed actions resolve in parallel. Defenders face incoming attacks, resolving all [[Challenges]] in parallel. All suffered consequences take effect simultaneously at the end of the Resolve Step.
-3. **Cleanup:** Discard all cards played, diverted, defended with, or flipped during the round to your expended pile, unless an active card specifies otherwise (such as persistent Stances).
-
-### Attack Actions
-
-To attack, play an Attack card from your hand into an [[Action Stack]] with additional cards from your hand equal to its printed [[Cost]]. The colored icon on the Attack card indicates the attack's [[Color]]. The attack's [[Strength]] equals the sum of that Color on all cards in the stack, plus the top card's printed modifier. The target must then face the attack (see [Facing a Challenge](#2-facing-a-challenge)).
-
-_(To improvise maneuvers without a printed Action card, see the [Narrative Actions Module](modules/narrative-actions.md))._
-
-### Diverting an Action
-
-When simultaneous reveals show an incoming threat you cannot afford to trade with, you may **[[Divert]]** your committed [[Action Stack]] if its top card has a `Divert:` number in its footer (cards without a `Divert:` number cannot be diverted and commit automatically).
-
-Diverting cancels your action and lets you spend the cards from that stack to defend against incoming attacks alongside cards from your hand. Diverted cards do not return to your hand; any left unused are still expended in Cleanup.
-
-If two actors' decisions depend on each other, the one with the lower `Divert:` number decides first (higher numbers are nimbler and decide later). Resolve ties with simultaneous blind commitment.
-
-### Transitions
-
-- **Entering Crisis:** Pick up your [[Vigilance]] pool (both face-down cards and any readied card) as your starting hand for Round 1.
-- **Exiting Crisis:** When tension breaks, all characters discard any cards remaining in hand to their expended pile.
-
----
-
-## 4. In Exploration: Adventuring Time
-
-Adventuring Time is used for travel, investigation, dungeon exploration, and downtime.
+Adventuring Time covers travel, exploration, investigation, social scenes, and downtime. Outside of [[Crisis Time]], you do not hold a standing hand.
 
 ### Vigilance
 
-You do not hold a hand during Adventuring Time. Instead, you maintain **[[Vigilance]]** as a pool of 0 to 4 cards on the table:
+You maintain **[[Vigilance]]** as a pool of `0` to `4` cards on the table representing standing alertness against sudden danger:
 
-- **Face-Down Cards:** Dealt from the top of your deck and kept face down. Outside of crisis (and before a challenge or sudden hazard begins) you may deal additional cards to your Vigilance pool from your deck (up to 4). Unexpected traps and sudden hazards always use your current standing Vigilance.
-- **Readied Card:** Up to 1 card in your Vigilance pool may be kept face up as a **readied card**. You may search your deck for this card by spending roughly one minute of quiet focus outside of crisis. This can be a high-value card for rapid reactions or a specific technique you plan to unleash.
-- **Paying for Vigilance:** Maintaining combat alertness burns mental stamina. Roughly every in-game hour (or as time advances on the road or on watch), all characters pay for vigilance:
-  1. Discard your Vigilance pool to your expended pile. _(To retain a readied card, discard 2 cards from the top of your deck to your expended pile instead)._
-  2. Set a new Vigilance level (0 to 4), or leave your old one.
-  3. Deal cards face down from your deck back to your chosen Vigilance level.
+- **Face-Down Cards:** Dealt from the top of your deck without looking at them. Whenever you are unpressured (before a sudden hazard or crisis begins), you may deal additional face-down cards from your deck to raise your Vigilance up to `4`.
+- **Readied Card:** Up to `1` card in your Vigilance pool may be kept face up as a **[[Readied Card]]**. By spending roughly one minute of quiet focus, you may search your deck for a card to place as your Readied Card.
+- **Paying for Vigilance:** Maintaining alertness burns stamina. Roughly every hour all characters refresh Vigilance:
+  1. Expend your Vigilance pool. _(To keep a Readied Card on the table, expend 2 cards from the top of your deck instead of expending that card.)_
+  2. Set your Vigilance level (`0` to `4`) and deal face-down cards from your deck up to that total.
 
-### Adventuring Challenges
+### Adventuring Challenges & Tasks
 
-Tasks with meaningful stakes outside combat (climbing a cliff, picking a lock, calming a beast) or sudden hazards are resolved as [[Challenges]]. Resolution assumes competence: meeting the Strength from your lifted hand succeeds cleanly, while flipping from your deck means pushing past your comfortable limit into risk and complications.
+Non-crisis obstacles with meaningful stakes and sudden hazards are resolved by [Facing a Challenge](#2-facing-a-challenge). A challenge's **[[Size]]** sets the maximum number of cards you may draw into your temporary hand for the attempt (default `Size 4`; tight windows may be smaller, while sustained endeavors may allow a larger `Size`).
 
-The GM or a card sets the [[Color]] and [[Strength]], and you [Face the Challenge](#2-facing-a-challenge):
+- **Deliberate Challenges** _(tasks you initiate with time to focus, such as climbing a slope, picking a lock, or persuading an envoy)_:
+  1. **Draw Focus:** Leave your face-down [[Vigilance]] cards on the table. Choose up to [[Size]] cards (`0` to [[Size]]) for a temporary hand, optionally including your [[Readied Card]], and drawing the rest from your deck.
+  2. **Resolve or Bail Out:** Look at your temporary hand and [Face the Challenge](#2-facing-a-challenge). Whenever the situation allows safely abandoning the attempt, you may bail out after viewing your hand (suffering no consequence, losing only the drawn cards and time) or after any deck flip (suffering a consequence for the cards flipped so far).
+  3. **Expend:** Expend all cards from your temporary hand (whether spent or not) and any flipped cards. _(If you used your [[Readied Card]], deal 1 face-down card from your deck to restore your [[Vigilance]] pool.)_
+- **Sudden Hazards** _(unexpected traps, rockfalls, or snap dangers with no time to prepare)_:
+  - Instead of drawing from your deck, choose how many cards (`0` up to your current [[Vigilance]]) to lift from your Vigilance pool _before_ looking at any face-down cards. Resolve the challenge, expend all lifted and flipped cards, and deal face-down cards from your deck to refill your Vigilance pool to its current level.
+- **Tasks:** Cards with a **[[Task]]** ability (such as resting to clear [[Fatigue]] or treating an injury) are performed during Adventuring Time by spending the listed time and resolving a Deliberate Challenge if the Task specifies a [[Color]] and [[Strength]].
 
-1. **Pick Up Cards:** Choose how many cards from your [[Vigilance]] pool (`0` up to your current Vigilance) to lift into your hand _before_ looking at any face-down cards. You may freely choose whether to include a face-up [[Readied Card]]; uncommitted cards stay on the table.
-2. **Resolve or Bail Out:** Face the obstacle using [Facing a Challenge](#2-facing-a-challenge). When the situation allows safely abandoning the attempt, you may bail out after looking at your lifted hand (suffering no consequence, paying only the lifted cards and narrative time) or after any deck flip (checking the [[Severity Table]] for the cards flipped so far).
-3. **Flush & Refill:** Expend _all_ cards you lifted (including any unplayed cards) and any cards you flipped, then deal face-down cards from your deck to refill your [[Vigilance]] pool back to its chosen level.
+---
 
-When warranted by situation, equipment, or preparation, the GM may allow you to use an alternate [[Severity Table]] in resolution.
+## 4. In Conflict: Crisis Time
+
+Crisis Time resolves combat, chases, and tense, second-by-second struggles in simultaneous rounds.
+
+### Transitions
+
+- **Entering Crisis:** Crisis Time begins when opposing sides actively engage or contest an immediate threat. Pick up your entire [[Vigilance]] pool (face-down cards and any [[Readied Card]]) as your starting hand before Round 1.
+  - _Surprise:_ An actor caught completely unaware skips Round 1's **Plan Step**—drawing no cards and declaring no action, defending in Round 1 only with their starting hand from [[Vigilance]].
+- **Exiting Crisis:** When immediate tension breaks, expend all cards remaining in hand, set a [[Vigilance]] level (`0` to `4`), and deal face-down cards from your deck to fill it.
+
+### Round Structure
+
+1. **Plan Step:** Each participant draws 2 cards from their deck, then secretly chooses their play for the round:
+   - **Declare an Action:** Play an applicable card from hand (such as an [[Attack]], [[Action]], or [[Stance]]) into an [[Action Stack]] with additional cards from hand equal to its printed [[Cost]], secretly choosing any required target.
+   - **Pass:** Declare no action, conserving your hand for active defense or future rounds.
+   - _Movement:_ Positioning and maneuvering are integral parts of your declared intent for the round.
+2. **Resolve Step:** All participants simultaneously reveal their committed [[Action Stack]]s and targets. _(Remaining hand cards stay hidden, though hand count is public.)_
+   - **Divert (Optional):** Threatened actors whose committed action has a `Divert:` number may cancel their action to defend instead, deciding in ascending `Divert:` order (see [Diverting an Action](#diverting-an-action)).
+   - **Resolve Actions & Defenses:** All remaining committed actions resolve in parallel. Targets [Face Incoming Challenges](#2-facing-a-challenge) (allocating hand and diverted cards across multiple incoming threats as they choose). All suffered [[Consequence]]s take effect simultaneously at the end of the Resolve Step.
+3. **Cleanup:** Expend all cards played in actions, spent, diverted, or flipped during the round to your expended pile.
+
+### Attack Actions
+
+Playing an [[Attack]] card forms an [[Action Stack]] whose [[Color]] is indicated by the Attack card's icon and whose [[Strength]] equals the sum of that Color across all cards in the stack plus any printed modifier. Unless diverted, the target must [Face the Challenge](#2-facing-a-challenge).
+
+_(To improvise maneuvers without a printed Action card, see the [Narrative Actions Module](modules/narrative-actions.md).)_
+
+### Diverting an Action
+
+When simultaneous reveals show an incoming threat you do not wish to trade with, you may **[[Divert]]** your committed [[Action Stack]] if its top card has a `Divert:` number in its footer. _(Cards without a `Divert:` number cannot be diverted and commit automatically, as do actors facing no incoming threats.)_
+
+Diverting cancels your action and lets you spend or play the cards from that stack to defend against incoming challenges this round alongside your hand. Diverted cards do not return to your hand; any left unspent are expended in Cleanup.
+
+If actors' decisions depend on one another, resolve them in ascending `Divert:` order—lowest decides first, highest (nimbler) decides later. Resolve ties by simultaneous secret commitment.
