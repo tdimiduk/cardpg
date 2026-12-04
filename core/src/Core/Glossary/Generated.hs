@@ -137,6 +137,26 @@ glossaryEntries =
           )
     }
   ,   GlossaryEntry
+    { canonical = "Size"
+    , aliases = []
+    , slug = "size"
+    , category = "Action Resolution"
+    , theme = Nothing
+    , summary =
+        RichText
+          ( TextRun Nothing (unsafeNonEmptyText "The maximum number of cards you may draw into a challenge hand when facing a Prepared ")
+          NE.:|
+            [ Wikilink (unsafeNonEmptyText "Challenge") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " in ")
+            , Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " (default ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "4")
+            , Break
+            , TextRun Nothing (unsafeNonEmptyText " tight windows may be smaller, while sustained endeavors may be larger).")
+            ]
+          )
+    }
+  ,   GlossaryEntry
     { canonical = "Consequence"
     , aliases = ["Consequences"]
     , slug = "consequence"
@@ -366,9 +386,9 @@ glossaryEntries =
           )
     }
   ,   GlossaryEntry
-    { canonical = "Reaction"
-    , aliases = ["Reactions", "Defend", "Defends", "Defense", "Active Defense"]
-    , slug = "reaction"
+    { canonical = "Defend"
+    , aliases = ["Defends", "Defense", "Active Defense", "Reaction", "Reactions"]
+    , slug = "defend"
     , category = "Action Types & Card Keywords"
     , theme = Nothing
     , summary =
@@ -376,13 +396,11 @@ glossaryEntries =
           ( TextRun Nothing (unsafeNonEmptyText "A keyworded card ability played as a ")
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Stack") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " from hand (or lifted ")
-            , Wikilink (unsafeNonEmptyText "Vigilance") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " / diverted cards) when facing an incoming threat\8212such as an ")
+            , TextRun Nothing (unsafeNonEmptyText " from hand (or a challenge hand / diverted cards) when facing an incoming threat\8212such as an ")
             , Wikilink (unsafeNonEmptyText "Attack") Nothing
             , TextRun Nothing (unsafeNonEmptyText " in ")
             , Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " or a sudden hazard in ")
+            , TextRun Nothing (unsafeNonEmptyText " or a Sudden Hazard in ")
             , Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
             , TextRun Nothing (unsafeNonEmptyText "\8212to modify resolution to your benefit (for example, adding a ")
             , Wikilink (unsafeNonEmptyText "Strength") Nothing
@@ -403,7 +421,7 @@ glossaryEntries =
           ( TextRun Nothing (unsafeNonEmptyText "A keyworded card ability played as a ")
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Stack") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " from your temporary hand when facing a Deliberate ")
+            , TextRun Nothing (unsafeNonEmptyText " from your challenge hand when facing a Prepared ")
             , Wikilink (unsafeNonEmptyText "Challenge") Nothing
             , TextRun Nothing (unsafeNonEmptyText " in ")
             , Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
@@ -412,6 +430,29 @@ glossaryEntries =
             , TextRun Nothing (unsafeNonEmptyText " bonus, shifting the applicable ")
             , Wikilink (unsafeNonEmptyText "Color") Nothing
             , TextRun Nothing (unsafeNonEmptyText ", or softening consequences).")
+            ]
+          )
+    }
+  ,   GlossaryEntry
+    { canonical = "Task"
+    , aliases = ["Tasks"]
+    , slug = "task"
+    , category = "Action Types & Card Keywords"
+    , theme = Nothing
+    , summary =
+        RichText
+          ( TextRun Nothing (unsafeNonEmptyText "An ")
+          NE.:|
+            [ Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " activity printed on a card (such as resting to clear ")
+            , Wikilink (unsafeNonEmptyText "Fatigue") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ", treating an injury, or performing a ritual) or defined narratively. Performed by spending the listed time and meeting any requirements, resolving a Prepared ")
+            , Wikilink (unsafeNonEmptyText "Challenge") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " if the Task specifies a ")
+            , Wikilink (unsafeNonEmptyText "Color") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " and ")
+            , Wikilink (unsafeNonEmptyText "Strength") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ".")
             ]
           )
     }

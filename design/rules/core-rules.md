@@ -25,7 +25,7 @@ _(See [Colors of Action](colors-of-action.md) for how skills and activities map 
 
 - **Color Strengths (Upper Left):** Values for Red, Yellow, and Blue.
 - **Resource Cost (Upper Right):** Printed [[Cost]]—how many additional cards from hand are required to **play** this card for its rules text.
-- **Rules Text:** Keyworded abilities (such as [[Attack]], [[Action]], [[Reaction]], [[Task]], or [[Approach]]) and modifiers. If a card's rules text contradicts these core rules, the card takes precedence.
+- **Rules Text:** Keyworded abilities (such as [[Attack]], [[Action]], [[Defend]], [[Approach]], or [[Task]]) and modifiers. If a card's rules text contradicts these core rules, the card takes precedence.
 
 ### Spending vs. Playing Cards
 
@@ -45,7 +45,7 @@ Every [[Challenge]] has a **[[Strength]]** (how difficult or forceful it is) and
 Facing any [[Challenge]] follows two steps:
 
 1. **Meet the Strength:** Generate [[Strength]] in the challenge's [[Color]] at least equal to the challenge's [[Strength]].
-   - **Commit from Hand:** First, spend any number of cards from your hand for their value in that [[Color]], and/or play an applicable [[Stack]] (such as a [[Reaction]] against an incoming threat or an [[Approach]] during a Deliberate Challenge). If your total from hand meets or exceeds the [[Strength]], you handle the challenge cleanly with no consequence beyond the cards you spent.
+   - **Commit from Hand:** First, spend any number of cards from your hand for their value in that [[Color]], and/or play an applicable [[Stack]] (such as a [[Defend]] against an incoming threat or an [[Approach]] during a Prepared [[Challenge]]). If your total from hand meets or exceeds the [[Strength]], you handle the challenge cleanly with no consequence beyond the cards you spent.
    - **Flip from Deck:** If your total from hand falls short, flip cards from the top of your deck one by one—adding each card's value in that [[Color]] until your combined total meets or exceeds the [[Strength]]. _(If your deck runs empty while flipping, perform a [[Fatigue Cycle]] and keep flipping.)_
 2. **Suffer a Consequence:**
    - **Determine Severity:** Count the cards flipped from your deck. By default, your [[Consequence]]'s **[[Severity]]** equals the number of cards flipped, unless applicable mitigation (such as armor on the table) or the situation provides a **[[Severity Table]]** or modifier that changes it.
@@ -62,22 +62,24 @@ Adventuring Time covers travel, exploration, investigation, social scenes, and d
 You maintain **[[Vigilance]]** as a pool of `0` to `4` cards on the table representing standing alertness against sudden danger:
 
 - **Face-Down Cards:** Dealt from the top of your deck without looking at them. Whenever you are unpressured (before a sudden hazard or crisis begins), you may deal additional face-down cards from your deck to raise your Vigilance up to `4`.
-- **Readied Card:** Up to `1` card in your Vigilance pool may be kept face up as a **[[Readied Card]]**. By spending roughly one minute of quiet focus, you may search your deck for a card to place as your Readied Card.
+- **Readied Card:** Up to `1` card in your Vigilance pool may be kept face up as a **[[Readied Card]]**. By spending roughly one minute of quiet focus, you may search your deck for a card to place as your Readied Card, then shuffle your deck.
 - **Paying for Vigilance:** Maintaining alertness burns stamina. Roughly every hour all characters refresh Vigilance:
   1. Expend your Vigilance pool. _(To keep a Readied Card on the table, expend 2 cards from the top of your deck instead of expending that card.)_
   2. Set your Vigilance level (`0` to `4`) and deal face-down cards from your deck up to that total.
 
-### Adventuring Challenges & Tasks
+### Adventuring Challenges
 
-Non-crisis obstacles with meaningful stakes and sudden hazards are resolved by [Facing a Challenge](#2-facing-a-challenge). A challenge's **[[Size]]** sets the maximum number of cards you may draw into your temporary hand for the attempt (default `Size 4`; tight windows may be smaller, while sustained endeavors may allow a larger `Size`).
+Non-crisis obstacles with meaningful stakes and sudden hazards are resolved by [Facing a Challenge](#2-facing-a-challenge) in three steps:
 
-- **Deliberate Challenges** _(tasks you initiate with time to focus, such as climbing a slope, picking a lock, or persuading an envoy)_:
-  1. **Draw Focus:** Leave your face-down [[Vigilance]] cards on the table. Choose up to [[Size]] cards (`0` to [[Size]]) for a temporary hand, optionally including your [[Readied Card]], and drawing the rest from your deck.
-  2. **Resolve or Bail Out:** Look at your temporary hand and [Face the Challenge](#2-facing-a-challenge). Whenever the situation allows safely abandoning the attempt, you may bail out after viewing your hand (suffering no consequence, losing only the drawn cards and time) or after any deck flip (suffering a consequence for the cards flipped so far).
-  3. **Expend:** Expend all cards from your temporary hand (whether spent or not) and any flipped cards. _(If you used your [[Readied Card]], deal 1 face-down card from your deck to restore your [[Vigilance]] pool.)_
-- **Sudden Hazards** _(unexpected traps, rockfalls, or snap dangers with no time to prepare)_:
-  - Instead of drawing from your deck, choose how many cards (`0` up to your current [[Vigilance]]) to lift from your Vigilance pool _before_ looking at any face-down cards. Resolve the challenge, expend all lifted and flipped cards, and deal face-down cards from your deck to refill your Vigilance pool to its current level.
-- **Tasks:** Cards with a **[[Task]]** ability (such as resting to clear [[Fatigue]] or treating an injury) are performed during Adventuring Time by spending the listed time and resolving a Deliberate Challenge if the Task specifies a [[Color]] and [[Strength]].
+1. **Form a Challenge Hand** _(choose your card count before looking at any face-down cards)_:
+   - **Sudden Hazard** _(unexpected traps, rockfalls, or snap dangers with no time to prepare)_: Pick up your [[Vigilance]] pool as your hand. You may choose to leave behind as many cards as you wish (for easy hazards, to avoid expending extra cards).
+   - **Prepared Challenge** _(deliberate tasks with time to focus, such as climbing a slope, picking a lock, or persuading an envoy)_: Leave your face-down [[Vigilance]] cards on the table. Draw up to the challenge's [[Size]] (default `4`, smaller for tight windows or larger for sustained endeavors) from your deck. You may pick up your [[Readied Card]] as your first draw.
+2. **Resolve or Bail Out:** Use your challenge hand to [Face the Challenge](#2-facing-a-challenge). If the situation allows safely abandoning the attempt, you may bail out after viewing your hand (suffering no consequence, but expending the hand) or after any deck flip (suffering a consequence for the cards flipped so far).
+3. **Expend:** Expend all cards from your challenge hand (whether spent or not) and any flipped cards. _(You can restore your [[Vigilance]] when you have an unpressured moment, and/or spend a minute to ready a new card when you can.)_
+
+### Tasks
+
+Abilities marked **[[Task]]** initiate an Adventuring Time activity (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual). You may perform any [[Task]] on a card on the Table, on a Status card, or in your deck by spending the listed time and meeting any requirements. Resolve a Prepared [[Challenge]] if the [[Task]] specifies a [[Color]] and [[Strength]].
 
 ---
 

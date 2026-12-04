@@ -36,6 +36,10 @@ Making an [[Attack]] creates a Challenge that the target of the attacker must fa
 
 How strong or powerful an action or hazard is. Set by a character's action card, a challenge card, or GM adjudication. The character facing the [[Challenge]] must meet it's [[Strength]].
 
+### Size
+
+The maximum number of cards you may draw into a challenge hand when facing a Prepared [[Challenge]] in [[Adventuring Time]] (default `4`; tight windows may be smaller, while sustained endeavors may be larger).
+
 ### Consequence
 
 _Aliases: Consequences_
@@ -121,17 +125,23 @@ _Aliases: Attacks_
 
 An offensive action declared in [[Crisis Time]] targeting another character, setting a [[Strength]] in a chosen [[Color]]. An Attack becomes a [[Challenge]] the defender must face.
 
-### Reaction
+### Defend
 
-_Aliases: Reactions, Defend, Defends, Defense, Active Defense_
+_Aliases: Defends, Defense, Active Defense, Reaction, Reactions_
 
-A keyworded card ability played as a [[Stack]] from hand (or lifted [[Vigilance]] / diverted cards) when facing an incoming threat—such as an [[Attack]] in [[Crisis Time]] or a sudden hazard in [[Adventuring Time]]—to modify resolution to your benefit (for example, adding a [[Strength]] bonus, providing cross-[[Color]] defense, or triggering a counter-effect).
+A keyworded card ability played as a [[Stack]] from hand (or a challenge hand / diverted cards) when facing an incoming threat—such as an [[Attack]] in [[Crisis Time]] or a Sudden Hazard in [[Adventuring Time]]—to modify resolution to your benefit (for example, adding a [[Strength]] bonus, providing cross-[[Color]] defense, or triggering a counter-effect).
 
 ### Approach
 
 _Aliases: Approaches_
 
-A keyworded card ability played as a [[Stack]] from your temporary hand when facing a Deliberate [[Challenge]] in [[Adventuring Time]] to modify how you tackle the obstacle (for example, granting a [[Strength]] bonus, shifting the applicable [[Color]], or softening consequences).
+A keyworded card ability played as a [[Stack]] from your challenge hand when facing a Prepared [[Challenge]] in [[Adventuring Time]] to modify how you tackle the obstacle (for example, granting a [[Strength]] bonus, shifting the applicable [[Color]], or softening consequences).
+
+### Task
+
+_Aliases: Tasks_
+
+An [[Adventuring Time]] activity printed on a card (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual) or defined narratively. Performed by spending the listed time and meeting any requirements, resolving a Prepared [[Challenge]] if the Task specifies a [[Color]] and [[Strength]].
 
 ### Divert
 
