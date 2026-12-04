@@ -30,7 +30,7 @@ glossaryEntries :: [GlossaryEntry]
 glossaryEntries =
   [   GlossaryEntry
     { canonical = "Color"
-    , aliases = ["Colors"]
+    , aliases = []
     , slug = "color"
     , category = "The Three Colors"
     , theme = Nothing
@@ -96,7 +96,7 @@ glossaryEntries =
     }
   ,   GlossaryEntry
     { canonical = "Challenge"
-    , aliases = ["Challenges", "Challenge Action", "Facing a Challange", "Face a Challenge", "Face the Challenge"]
+    , aliases = ["Challenge Action", "Facing a Challange", "Face a Challenge", "Face the Challenge"]
     , slug = "challenge"
     , category = "Action Resolution"
     , theme = Nothing
@@ -137,28 +137,33 @@ glossaryEntries =
           )
     }
   ,   GlossaryEntry
-    { canonical = "Size"
+    { canonical = "Safe Limit"
     , aliases = []
-    , slug = "size"
+    , slug = "safe-limit"
     , category = "Action Resolution"
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "The maximum number of cards you may draw into a challenge hand when facing a Prepared ")
+          ( TextRun Nothing (unsafeNonEmptyText "The maximum number of cards you may draw into your hand (one at a time) when facing a Prepared ")
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Challenge") Nothing
             , TextRun Nothing (unsafeNonEmptyText " in ")
             , Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " (default ")
+            , TextRun Nothing (unsafeNonEmptyText " before pushing into blind deck flips (default ")
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "4")
-            , Break
-            , TextRun Nothing (unsafeNonEmptyText " tight windows may be smaller, while sustained endeavors may be larger).")
+            , TextRun Nothing (unsafeNonEmptyText "). Tight or ballistic openings use a smaller Safe Limit (")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "1")
+            , TextRun Nothing (unsafeNonEmptyText "\8211")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "2")
+            , TextRun Nothing (unsafeNonEmptyText ", or ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "0")
+            , TextRun Nothing (unsafeNonEmptyText " for pure blind gambles), while sustained endeavors or pure labor may have a higher or unlimited Safe Limit.")
             ]
           )
     }
   ,   GlossaryEntry
     { canonical = "Consequence"
-    , aliases = ["Consequences"]
+    , aliases = []
     , slug = "consequence"
     , category = "Action Resolution"
     , theme = Nothing
@@ -233,7 +238,7 @@ glossaryEntries =
     }
   ,   GlossaryEntry
     { canonical = "Fatigue"
-    , aliases = ["Fatigue Cycle", "Fatigue Cards"]
+    , aliases = ["Fatigue Cycle", "Fatigue Card"]
     , slug = "fatigue"
     , category = "Equipment & Fatigue"
     , theme = Nothing
@@ -292,7 +297,7 @@ glossaryEntries =
     }
   ,   GlossaryEntry
     { canonical = "Readied Card"
-    , aliases = ["Readied Cards", "Ready a Card"]
+    , aliases = ["Ready a Card"]
     , slug = "readied-card"
     , category = "Pacing & Play Modes"
     , theme = Nothing
@@ -328,7 +333,7 @@ glossaryEntries =
     }
   ,   GlossaryEntry
     { canonical = "Stack"
-    , aliases = ["Stacks", "Action Stack", "Action Stacks"]
+    , aliases = ["Action Stack"]
     , slug = "stack"
     , category = "Pacing & Play Modes"
     , theme = Nothing
@@ -349,7 +354,7 @@ glossaryEntries =
     }
   ,   GlossaryEntry
     { canonical = "Cost"
-    , aliases = ["Costs", "Resource Cost", "Resource Costs"]
+    , aliases = ["Resource Cost"]
     , slug = "cost"
     , category = "Pacing & Play Modes"
     , theme = Nothing
@@ -366,7 +371,7 @@ glossaryEntries =
     }
   ,   GlossaryEntry
     { canonical = "Attack"
-    , aliases = ["Attacks"]
+    , aliases = []
     , slug = "attack"
     , category = "Action Types & Card Keywords"
     , theme = Nothing
@@ -387,7 +392,7 @@ glossaryEntries =
     }
   ,   GlossaryEntry
     { canonical = "Defend"
-    , aliases = ["Defends", "Defense", "Active Defense", "Reaction", "Reactions"]
+    , aliases = ["Defense", "Active Defense", "Reaction"]
     , slug = "defend"
     , category = "Action Types & Card Keywords"
     , theme = Nothing
@@ -412,7 +417,7 @@ glossaryEntries =
     }
   ,   GlossaryEntry
     { canonical = "Approach"
-    , aliases = ["Approaches"]
+    , aliases = []
     , slug = "approach"
     , category = "Action Types & Card Keywords"
     , theme = Nothing
@@ -435,7 +440,7 @@ glossaryEntries =
     }
   ,   GlossaryEntry
     { canonical = "Task"
-    , aliases = ["Tasks"]
+    , aliases = []
     , slug = "task"
     , category = "Action Types & Card Keywords"
     , theme = Nothing
@@ -487,7 +492,7 @@ glossaryEntries =
     }
   ,   GlossaryEntry
     { canonical = "Stance"
-    , aliases = ["Stances"]
+    , aliases = []
     , slug = "stance"
     , category = "Action Types & Card Keywords"
     , theme = Nothing

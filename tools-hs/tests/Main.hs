@@ -186,6 +186,14 @@ test_glossaryCodegen =
           Right entries -> do
             let refErrors = validateGlossaryReferences entries
             assertEqual "No invalid references" [] refErrors
+    , testCase "Validates plural keyword cross-references without explicit plural aliases" $ do
+        let md =
+              "# Glossary\n\n## Cat\n\n### Color\n\nA color.\n\n### Approach\n\nUses [[Colors]].\n\n### Stack\n\n_Aliases: Action Stack_\n\nSee [[Approaches]] and [[Action Stacks]].\n"
+        case parseGlossaryEntries md of
+          Left err -> assertFailure ("Parse error: " ++ err)
+          Right entries -> do
+            let refErrors = validateGlossaryReferences entries
+            assertEqual "No invalid references" [] refErrors
     , testCase "Catches unknown keyword reference" $ do
         let badMarkdown =
               "# Glossary\n\n## Cat\n\n### Attack\n\nAn attack during [[Crissis Time]]!\n"
@@ -245,6 +253,12 @@ test_normalization =
             line = "Use `Color` and `Color`s and **Red** and [[Color]]"
             transformed = transformLine terms pluralPairs line
         assertEqual "Result" "Use [[Color]] and [[Colors]] and [[Red]] and [[Color]]" transformed
+    , testCase "Normalizes -es plural suffix after backticks" $ do
+        let terms = ["Approaches", "Approach"]
+            content = "Try `Approach`es and `Approach`.\n"
+            (newContent, count) = transformContent terms content
+        assertEqual "Changed line count" 1 count
+        assertEqual "Content" "Try [[Approaches]] and [[Approach]].\n" newContent
     , testCase "Preserves headings" $ do
         let terms = ["Color"]
             pluralPairs = []

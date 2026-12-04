@@ -17,8 +17,7 @@ module Design.Glossary
 import Control.Monad (void)
 import Data.List.NonEmpty (NonEmpty (..))
 import Data.List.NonEmpty qualified as NE
-import Data.Maybe (fromMaybe)
-import Data.Set qualified as Set
+import Data.Maybe (fromMaybe, isNothing)
 import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Text.IO qualified as TIO
@@ -43,7 +42,7 @@ import Text.Megaparsec
 import Text.Megaparsec.Char (char, eol, hspace, string)
 
 import Core.DSL (parseText)
-import Core.Glossary (Glossary, GlossaryEntry (..), fromList, toSlug)
+import Core.Glossary (Glossary, GlossaryEntry (..), fromList, lookupGlossary, toSlug)
 import Core.Language (TextStyle (..))
 import Core.NonEmptyText (getRawText)
 import Core.RichText (Inline (..), getInlines, unsafeSimpleString)
@@ -167,12 +166,7 @@ summaryLine = do
 
 validateGlossaryReferences :: [GlossaryEntry] -> [String]
 validateGlossaryReferences entries =
-  let knownTerms =
-        Set.fromList
-          [ T.toLower (T.strip term)
-          | e <- entries
-          , term <- e.slug : e.canonical : e.aliases
-          ]
+  let glossary = fromList entries
       checkEntry e =
         [ "Unknown keyword reference '[["
             ++ T.unpack (getRawText target)
@@ -181,7 +175,7 @@ validateGlossaryReferences entries =
             ++ "'"
         | inline <- NE.toList (getInlines e.summary)
         , Wikilink target _ <- [inline]
-        , not (Set.member (T.toLower (T.strip (getRawText target))) knownTerms)
+        , isNothing (lookupGlossary (getRawText target) glossary)
         ]
    in concatMap checkEntry entries
 

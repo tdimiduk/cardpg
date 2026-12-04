@@ -54,5 +54,5 @@ When authoring or editing rules documents, keep their explicit purpose and targe
 4. **Terminology & Keywords:**
    - Use standardized game terminology (`Strength`, `Defense`, `Resilience`, `Impact`, `Fatigue`, `Burden`, `Crisis Time`, `Adventuring Time`, `Ready Hand`, `Colors`).
    - Distinct game terms must be tagged using double-bracket wikilinks (e.g., `[[Strength]]`, `[[Defense]]`, `[[Colors]]`). All valid terms and their aliases are defined in `design/rules/keyword-glossary.md`.
-   - Plurals and inflections should be written inside the brackets if recognized as an alias (e.g. `[[Colors]]`, `[[Consequences]]`, `[[Action Stacks]]`) rather than splitting words with trailing suffixes.
+   - Plurals should be written inside the brackets (e.g. `[[Colors]]`, `[[Consequences]]`, `[[Action Stacks]]`, `[[Approaches]]`) rather than splitting words with trailing suffixes; the keyword tooling automatically resolves regular plurals of canonical keywords and aliases.
    - Do not use inline code backticks (`` `Term` ``) or bold tags (`**Term**`) for game keywords. Use `keyword-mod normalize-all` to audit and normalize.

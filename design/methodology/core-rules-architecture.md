@@ -13,7 +13,7 @@
 3. **Facing a Challenge:** The universal resolution process: committing from hand first (clean resolution at zero flips), flipping blindly from the deck for any remaining [[Strength]], and mapping flip count to [[Consequence]] [[Severity]].
 4. **Time Modes & Transitions:**
    - **[[Crisis Time]]:** Simultaneous rounds (`Plan` → `Resolve` with `Divert` → `Cleanup`), entering/exiting crisis, and surprise.
-   - **[[Adventuring Time]]:** Standing [[Vigilance]], sudden hazards, [[Size]]-capped deliberate challenges (including bailing out), and [[Task]]s.
+   - **[[Adventuring Time]]:** Standing [[Vigilance]], sudden hazards, [[Safe Limit]]-capped deliberate challenges (including bailing out), and [[Task]]s.
 
 If a rule is only needed for a specific archetype, item, monster profile, campaign structure, or tactical heuristic, it does **not** belong in `core-rules.md`.
 

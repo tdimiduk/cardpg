@@ -14,41 +14,57 @@ This guide is built upon a few core philosophies that are essential to running t
 
 This section details your side of the core rules, focusing on the key decisions you make to facilitate play.
 
-### 1.1. Adjudicating Actions
+### 1.1. Adjudicating Adventuring Challenges
 
-Your most frequent and important task is adjudicating [[General Actions]]. When a player declares a goal, you determine its difficulty and the nature of the challenge.
+Your most frequent and important task in [[Adventuring Time]] is adjudicating [[Challenges]]. When a player declares a goal with meaningful stakes, you set three parameters: [[Color]], [[Safe Limit]], and [[Strength]].
 
-#### Setting `Strength` & `Color`
+#### Setting `Color`, `Safe Limit`, and `Strength`
 
-When a player undertakes a General Action, you provide its [[Color]] and [[Strength]].
+- **[[Color]]** is determined by the _nature_ of the approach. The [Colors of Action](colors-of-action.md) document provides detailed examples, guided by three principles:
+  - **[[Red]]** (Force, Endurance, Presence, Passion, Dominion): Direct, overwhelming force. Smashing obstacles, enduring hardship, intimidating through presence, or making a passionate appeal.
+  - **[[Yellow]]** (Speed, Precision, Perception, Cunning, Finesse): Speed, subtlety, and cleverness. Reflexes, deft maneuvering, fast-talking, lockpicking, or spotting hidden details under pressure.
+  - **[[Blue]]** (Intellect, Planning, Discipline, Lore, Intrigue): Control, knowledge, and strategy. Deciphering clues, recalling lore, executing a multi-step scheme, or exercising self-control.
+- **[[Safe Limit]]** measures **how much controlled effort the situation allows before the character is pushed into real risk** (blind deck flips):
+  - **`0` (Blind Gamble):** No way to test the waters ahead of time (drinking an unknown draught, leaping blind in pitch darkness). Every card is a blind deck flip.
+  - **`1`–`2` (Tight / Ballistic Opening):** A fleeting window or high-commitment maneuver (leaping a chasm, slipping past a sentry's glance, a quick word with a passing noble).
+  - **`4` (Standard Default):** Typical deliberate obstacles (scaling a cliff pitch, picking a lock, persuading an envoy, tracking spoor).
+  - **`6+` (Sustained Endeavor):** Methodical, long-form work where careful preparation absorbs most risk (multi-hour rituals, protracted negotiations, intricate surgery).
+  - **`Unlimited` (Pure Labor):** Grueling or routine work with no consequence risk—only stamina and time. Pair an uncapped [[Safe Limit]] with a time rate (e.g., _"Clear the rubble: [[Red]] `24`, [[Safe Limit]] Unlimited, `10 minutes` per card drawn"_). The player draws one card at a time until meeting [[Strength]], converting effort directly into elapsed time and deck attrition without touching [[Consequences]].
+- **[[Strength]]** scales in two dimensions—both the obstacle's raw difficulty and its [[Safe Limit]]. Use this baseline table for a typical starting character (assuming an average card value of ~`2.5`–`3` in a capable Color):
 
-- [[Color]] is determined by the _nature_ of the approach. The [[Colors]] of Action\* document provides an extensive list of examples, but your ruling should be guided by the following principles:
-  - [[Red]] (Force, Endurance, Presence, Passion, Dominion): Red is the [[Color]] of direct, overwhelming force. It's about solving problems by applying power, whether physical, social, or emotional. Choose Red for actions that involve smashing obstacles, enduring hardship, intimidating others through sheer presence, or making a passionate appeal.
-  - [[Yellow]] (Speed, Precision, Perception, Cunning, Finesse): [[Yellow]] is the [[Color]] of speed, subtlety, and cleverness. It's about exploiting openings and acting before others can react. Choose [[Yellow]] for actions that rely on reflexes, precise strikes, deft maneuvering, fast-talking, or spotting a hidden detail under pressure.
-  - Blue (Intellect, Planning, Discipline, Lore, Intrigue): Blue is the [[Color]] of control, knowledge, and strategy. It's about solving problems through superior information and careful planning. Choose Blue for actions that involve deciphering clues, recalling critical lore, executing a multi-step scheme, or exercising immense self-control.
-- [[Strength]] is determined by the _narrative difficulty_ of the task. Use the following table as a baseline, keeping in mind that these numbers are scaled for a typical starting character.
+| [[Safe Limit]]          | Routine _(Usually Clean)_ | Challenging _(Clean or 1 Flip)_ | Difficult _(1–2 Flips)_  | Very Difficult _(2–3+ Flips)_ |
+| :---------------------- | :------------------------ | :------------------------------ | :----------------------- | :---------------------------- |
+| **`0` (Blind)**         | —                         | `3`–`4`                         | `5`–`7`                  | `8`–`12+`                     |
+| **`1`–`2` (Tight)**     | `3`–`5`                   | `6`–`8`                         | `9`–`12`                 | `13`–`18+`                    |
+| **`4` (Default)**       | `4`–`8`                   | `9`–`12`                        | `13`–`17`                | `18`–`24+`                    |
+| **`6` (Sustained)**     | `8`–`14`                  | `15`–`18`                       | `19`–`24`                | `25`–`32+`                    |
+| **`Unlimited` (Labor)** | `6`–`10` _(2–4 cards)_    | `12`–`18` _(4–6 cards)_         | `20`–`30` _(7–10 cards)_ | `35+` _(12+ cards)_           |
 
-| [[Strength]] | Difficulty         | Example & Narrative Context                                                                                                                                        |
-| :----------- | :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **5-10**     | **Routine**        | Climbing a knotted rope. (A starting character should expect to flip 1-3 cards with little risk of consequences).                                                  |
-| **15-25**    | **Challenging**    | Leaping between two close rooftops. (A starting character will likely need to exert themselves and risk minor consequences).                                       |
-| **30-45**    | **Difficult**      | Picking a well-made lock under pressure. (Pushes a starting character to their limits, making consequences very likely).                                           |
-| **50-75**    | **Very Difficult** | Persuading a skeptical city guard captain on a matter of state. (Likely requires a specialist or an experienced character to succeed without severe consequences). |
-| **100+**     | **Legendary**      | Deciphering a unique, forgotten magical script during a collapsing ritual. (Represents a challenge for a group or a truly legendary hero).                         |
-
-**GM Note:** If a task seems too broad (e.g., "I storm the castle"), you can either ask the player to break it down into a smaller first step or assign a prohibitively high [[Strength]] (e.g., 200+) to signal its immense, campaign-level difficulty.
+**GM Note:** If a task seems too broad (e.g., _"I storm the castle"_), either work with the player to identify an immediate first step or assign a prohibitively high [[Strength]] (e.g., `200+`) to signal campaign-scale difficulty.
 
 #### Behind the Curtain: The Math of `Strength`
 
-The numbers in the difficulty table are derived from a formula that allows you to create your own balanced challenges.
+When improvising numbers on the fly, use this quick rule of thumb:
 
-Target [[Strength]] \= (Avg. Card Value) x (Target's [[Defense]]) x (Target's [[Resilience]]) x (Desired Severity)
+`Target Strength ≈ (Avg. Card Value) × (Safe Limit + Desired Flips)`
 
-- **Avg. Card Value:** An assumption about the average value a character will get from a card. For a starting character, **3** is a solid baseline.
-- **Target's [[Defense]] & [[Resilience]]:** The defensive stats of the character you're designing the challenge _for_.
-- **Desired Severity:** Your key creative decision, representing how far up the consequence ladder you want this single action to push a character (e.g., 0.5 for a minor risk, 1.5 for a serious one).
+- **Avg. Card Value:** Roughly **`3`** for a character acting in a strong Color (`2` in a weak Color).
+- **Safe Limit:** How many cards of controlled preparation the scene allows before overextension.
+- **Desired Flips:** How many blind flips (base [[Severity]]) you expect the obstacle to force from an average hand (`0` for routine/achievable cleanly, `1`–`2` for risky, `3+` for perilous).
 
-**Worked Example:** You want a "Difficult" challenge for a character with a [[Defense]] of 3 and [[Resilience]] of 2\. You decide this should be a "warning shot" (Desired Severity 1.5). The math is: 3 (Avg. Card) x 3 ([[Defense]]) x 2 ([[Resilience]]) x 1.5 (Severity) \= **27**.
+**Worked Examples:**
+
+- _Leaping a narrow chasm (`Safe Limit 2`, risky = `1` flip):_ $3 \times (2 + 1) = \mathbf{9}$.
+- _Picking a masterwork vault lock (`Safe Limit 4`, difficult = `2` flips):_ $3 \times (4 + 2) = \mathbf{18}$.
+- _Hauling a mired wagon free (`Safe Limit Unlimited`, ~`6` cards of labor at `10 min/card`):_ $3 \times 6 = \mathbf{18}$ (`~1 hour` of work, zero Consequences).
+
+#### Adjudicating Bailing Out, Time, and Retries
+
+Drawing one card at a time into hand models **working within a margin of control**; crossing into deck flips models **overextension**. How bailing out and retrying work follows directly from what happens in the fiction while time passes—avoid arguing over whether a player's second try counts as a "different enough approach":
+
+- **Static / Reversible Obstacles** _(unguarded locks, cliff faces, ancient ciphers)_: Characters may step back during hand draws (`0` [[Consequences]]) or pull back mid-flip (suffering the [[Consequence]] for flips taken so far), and may start a fresh attempt afterward. Each attempt—even an aborted one—consumes its **time block** (advancing torches, patrols, and the party's [[Vigilance]] clock) and **drawn cards** (cycling toward [[Fatigue]]). In unpressured scenes, this naturally models careful, methodical work bounded by fatigue and peak deck capability.
+- **Live / Reactive Scenes** _(negotiations, sneaking past active guards, urgent triage)_: Backing off still moves the scene forward. Pausing mid-conversation or ducking back into cover ends that opening—the envoy grows impatient, the patrol shifts, or the opportunity closes.
+- **Committed / Point-of-No-Return Tasks** _(chasm leaps, Sudden Hazards, irreversible triggers)_: Signal bail-out limits before the first card is drawn. A chasm leap may allow **balking before flips** (aborting your run-up during hand draws, with no bail-out once you leave the ledge and start flipping), whereas a **Sudden Hazard** or instant trigger allows **no bail-out at all**.
 
 #### Dynamic Adjustment: Gauging a Wounded Character
 

@@ -13,6 +13,7 @@ module Design.Viewer
 import Control.Concurrent (forkIO)
 import Control.Exception (IOException, catch)
 import Control.Monad (forM, forM_, void, when)
+import Core.Glossary (canonicalSlug, glossary)
 import Data.Aeson (FromJSON (..), ToJSON (..), decode, encode, object, withObject, (.:), (.=))
 import Data.ByteString qualified as BS
 import Data.ByteString.Lazy qualified as LBS
@@ -44,7 +45,6 @@ import Design.Markdown
   , MarkdownRenderConfig (..)
   , RenderedMarkdown (..)
   , renderMarkdown
-  , slugifyHeading
   )
 import Lucid
 import Network.HTTP.Types
@@ -494,7 +494,7 @@ handleDocPage cfg relPath = do
             MarkdownRenderConfig
               { citations = renderInfoMap
               , resolveLink = rewriteRelativeDocLink cfg.repoRoot absPath
-              , resolveWikilink = \kw -> "/doc/design/rules/keyword-glossary.md#" <> slugifyHeading kw
+              , resolveWikilink = \kw -> "/doc/design/rules/keyword-glossary.md#" <> canonicalSlug kw glossary
               }
           rendered = renderMarkdown mdCfg mdText
           vettedCount = length (filter (.vetted) payloads)

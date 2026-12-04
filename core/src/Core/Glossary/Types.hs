@@ -14,13 +14,14 @@ module Core.Glossary.Types
   , toMap
   , lookupGlossary
   , canonicalSlug
+  , pluralize
   , toSlug
   , allEntries
   , summaryText
   ) where
 
 import Data.Aeson (FromJSON (..), ToJSON (..))
-import Data.Char (isAlphaNum)
+import Data.Char (isAlpha, isAlphaNum)
 import Data.Map.Strict (Map)
 import Data.Map.Strict qualified as Map
 import Data.Text (Text)
@@ -74,14 +75,51 @@ mkGlossary m =
     , termIndex = buildIndex m
     }
 
--- | Build a case-insensitive index mapping canonical names, aliases, and slugs to their entry's slug.
+-- | Generate the regular English plural form of a keyword or phrase.
+-- Returns 'Nothing' if the term is empty or does not end in a letter.
+pluralize :: Text -> Maybe Text
+pluralize raw =
+  let t = T.strip raw
+   in case T.unsnoc t of
+        Nothing -> Nothing
+        Just (prefix, lastChar)
+          | not (isAlpha lastChar) -> Nothing
+          | otherwise ->
+              let lower = T.toLower t
+                  endsWithSibilant =
+                    any (`T.isSuffixOf` lower) ["ch", "sh", "s", "x", "z"]
+                  endsWithConsonantY =
+                    lastChar `elem` ("yY" :: String)
+                      && case T.unsnoc (T.toLower prefix) of
+                        Just (_, prev) -> isAlpha prev && prev `notElem` ("aeiou" :: String)
+                        Nothing -> False
+               in Just $
+                    if endsWithSibilant
+                      then t <> "es"
+                      else
+                        if endsWithConsonantY
+                          then prefix <> "ies"
+                          else t <> "s"
+
+-- | Build a case-insensitive index mapping canonical names, aliases, slugs,
+-- and their regular plural forms to their entry's slug.
+-- Exact matches always take precedence over generated plural forms.
 buildIndex :: Map Text GlossaryEntry -> Map Text Text
 buildIndex m =
-  Map.fromList
-    [ (normalizeKey key, entry.slug)
-    | entry <- Map.elems m
-    , key <- entry.slug : entry.canonical : entry.aliases
-    ]
+  let exactEntries =
+        Map.fromList
+          [ (normalizeKey key, entry.slug)
+          | entry <- Map.elems m
+          , key <- entry.slug : entry.canonical : entry.aliases
+          ]
+      pluralEntries =
+        Map.fromList
+          [ (normalizeKey plural, entry.slug)
+          | entry <- Map.elems m
+          , key <- entry.slug : entry.canonical : entry.aliases
+          , Just plural <- [pluralize key]
+          ]
+   in Map.union exactEntries pluralEntries
 
 normalizeKey :: Text -> Text
 normalizeKey = T.toLower . T.strip

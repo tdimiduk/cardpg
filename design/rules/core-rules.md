@@ -62,20 +62,22 @@ Adventuring Time covers travel, exploration, investigation, social scenes, and d
 You maintain **[[Vigilance]]** as a pool of `0` to `4` cards on the table representing standing alertness against sudden danger:
 
 - **Face-Down Cards:** Dealt from the top of your deck without looking at them. Whenever you are unpressured (before a sudden hazard or crisis begins), you may deal additional face-down cards from your deck to raise your Vigilance up to `4`.
-- **Readied Card:** Up to `1` card in your Vigilance pool may be kept face up as a **[[Readied Card]]**. By spending roughly one minute of quiet focus, you may search your deck for a card to place as your Readied Card, then shuffle your deck.
+- **Readied Card:** Up to `1` card in your Vigilance pool may be kept face up as a **[[Readied Card]]**. By spending roughly one minute of quiet focus, you may search your deck for a card to place as your Readied Card, then shuffle your deck. _(Whenever you search your deck, shuffle any face-down [[Vigilance]] cards into your deck first, then deal them back afterward.)_
 - **Paying for Vigilance:** Maintaining alertness burns stamina. Roughly every hour all characters refresh Vigilance:
   1. Expend your Vigilance pool. _(To keep a Readied Card on the table, expend 2 cards from the top of your deck instead of expending that card.)_
   2. Set your Vigilance level (`0` to `4`) and deal face-down cards from your deck up to that total.
 
 ### Adventuring Challenges
 
-Non-crisis obstacles with meaningful stakes and sudden hazards are resolved by [Facing a Challenge](#2-facing-a-challenge) in three steps:
+Outside of [[Crisis Time]], deliberate obstacles and sudden hazards with meaningful stakes are resolved by [Facing a Challenge](#2-facing-a-challenge):
 
-1. **Form a Challenge Hand** _(choose your card count before looking at any face-down cards)_:
-   - **Sudden Hazard** _(unexpected traps, rockfalls, or snap dangers with no time to prepare)_: Pick up your [[Vigilance]] pool as your hand. You may choose to leave behind as many cards as you wish (for easy hazards, to avoid expending extra cards).
-   - **Prepared Challenge** _(deliberate tasks with time to focus, such as climbing a slope, picking a lock, or persuading an envoy)_: Leave your face-down [[Vigilance]] cards on the table. Draw up to the challenge's [[Size]] (default `4`, smaller for tight windows or larger for sustained endeavors) from your deck. You may pick up your [[Readied Card]] as your first draw.
-2. **Resolve or Bail Out:** Use your challenge hand to [Face the Challenge](#2-facing-a-challenge). If the situation allows safely abandoning the attempt, you may bail out after viewing your hand (suffering no consequence, but expending the hand) or after any deck flip (suffering a consequence for the cards flipped so far).
-3. **Expend:** Expend all cards from your challenge hand (whether spent or not) and any flipped cards. _(You can restore your [[Vigilance]] when you have an unpressured moment, and/or spend a minute to ready a new card when you can.)_
+1. **Form Your Hand:** Build a temporary hand one card at a time, stopping whenever you choose:
+   - **Prepared Challenge** _(deliberate tasks with time to focus, such as climbing a slope, picking a lock, or persuading an envoy)_: Leave your face-down [[Vigilance]] cards on the table. Draw cards from your deck one at a time, up to the challenge's [[Safe Limit]] (default `4`; may be lower, `0`, or unlimited). You may pick up your [[Readied Card]] as one of those cards. _(You may play an [[Approach]] stack during resolution.)_
+   - **Sudden Hazard** _(unexpected traps, rockfalls, or snap dangers with no time to prepare)_: Pick up cards from your [[Vigilance]] pool one at a time, leaving any unneeded cards on the table. _(You may play a [[Defend]] stack during resolution.)_
+2. **Face the Challenge:** Resolve the challenge using your hand ([Section 2](#2-facing-a-challenge)).
+3. **Expend:** Expend your entire hand (even unspent cards) and any flipped cards.
+
+_Bailing Out:_ When the situation allows safely abandoning an attempt, you may stop while drawing your hand (abandoning your goal with no [[Consequence]], though your drawn cards and time are spent) or after any deck flip (abandoning your goal and suffering a [[Consequence]] for the cards flipped so far).
 
 ### Tasks
 

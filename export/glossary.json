@@ -4,7 +4,7 @@
     "aliases": [],
     "slug": "action",
     "category": "Pacing & Play Modes",
-    "summary": "What you do in crisis time. Cards with an `Action:` keyword can be played as an [[Action Stack]]. [[Attacks]] are a common action, but they can also include casting spells, inspiring your allies, or clearing a fleeting [[Consequence]]",
+    "summary": "What you do in crisis time. Cards with an `Action:` keyword can be played as a [[Stack]]. [[Attacks]] are a common action, but they can also include casting spells, inspiring your allies, or clearing a fleeting [[Consequence]].",
     "theme": null
   },
   "adventuring-time": {
@@ -15,11 +15,17 @@
     "summary": "Fluid exploration mode used for travel, dungeon navigation, investigation, and downtime.",
     "theme": null
   },
+  "approach": {
+    "canonical": "Approach",
+    "aliases": [],
+    "slug": "approach",
+    "category": "Action Types & Card Keywords",
+    "summary": "A keyworded card ability played as a [[Stack]] from your challenge hand when facing a Prepared [[Challenge]] in [[Adventuring Time]] to modify how you tackle the obstacle (for example, granting a [[Strength]] bonus, shifting the applicable [[Color]], or softening consequences).",
+    "theme": null
+  },
   "attack": {
     "canonical": "Attack",
-    "aliases": [
-      "Attacks"
-    ],
+    "aliases": [],
     "slug": "attack",
     "category": "Action Types & Card Keywords",
     "summary": "An offensive action declared in [[Crisis Time]] targeting another character, setting a [[Strength]] in a chosen [[Color]]. An Attack becomes a [[Challenge]] the defender must face.",
@@ -44,7 +50,6 @@
   "challenge": {
     "canonical": "Challenge",
     "aliases": [
-      "Challenges",
       "Challenge Action",
       "Facing a Challange",
       "Face a Challenge",
@@ -57,9 +62,7 @@
   },
   "color": {
     "canonical": "Color",
-    "aliases": [
-      "Colors"
-    ],
+    "aliases": [],
     "slug": "color",
     "category": "The Three Colors",
     "summary": "How approaches and abilities are classified and actions are adjudicated. Values are `Red`, `Yellow`, and `Blue`. See [Colors of Action](colors-of-action.md) for detailed classifications.",
@@ -67,9 +70,7 @@
   },
   "consequence": {
     "canonical": "Consequence",
-    "aliases": [
-      "Consequences"
-    ],
+    "aliases": [],
     "slug": "consequence",
     "category": "Action Resolution",
     "summary": "Cards or setbacks suffered when a resolution with flipped cards. In combat and lethal hazards, consequences represent tactical disruption or physical trauma\n in non-lethal [[Challenges]], they represent collateral costs, lost time, damaged tools, or hard task failure.",
@@ -78,13 +79,11 @@
   "cost": {
     "canonical": "Cost",
     "aliases": [
-      "Costs",
-      "Resource Cost",
-      "Resource Costs"
+      "Resource Cost"
     ],
     "slug": "cost",
     "category": "Pacing & Play Modes",
-    "summary": "The printed number of additional cards from hand required to play a card as an [[Action Stack]] (the top card plus [[Cost]] supporting cards).",
+    "summary": "The printed number of additional cards from hand required to play a card as a [[Stack]] (the top card plus [[Cost]] supporting cards).",
     "theme": null
   },
   "crisis-time": {
@@ -98,13 +97,13 @@
   "defend": {
     "canonical": "Defend",
     "aliases": [
-      "Defends",
       "Defense",
-      "Active Defense"
+      "Active Defense",
+      "Reaction"
     ],
     "slug": "defend",
     "category": "Action Types & Card Keywords",
-    "summary": "Meeting incoming [[Strength]] using cards from hand before flipping from your deck. You can play dedicated `Defend` Action Cards as an [[Action Stack]] to modify the resolution of a [[Challenge]] to your benifit (for example: providing cross [[Color]] defense)",
+    "summary": "A keyworded card ability played as a [[Stack]] from hand (or a challenge hand / diverted cards) when facing an incoming threat—such as an [[Attack]] in [[Crisis Time]] or a Sudden Hazard in [[Adventuring Time]]—to modify resolution to your benefit (for example, adding a [[Strength]] bonus, providing cross-[[Color]] defense, or triggering a counter-effect).",
     "theme": null
   },
   "divert": {
@@ -130,7 +129,7 @@
     "canonical": "Fatigue",
     "aliases": [
       "Fatigue Cycle",
-      "Fatigue Cards"
+      "Fatigue Card"
     ],
     "slug": "fatigue",
     "category": "Equipment & Fatigue",
@@ -148,7 +147,6 @@
   "readied-card": {
     "canonical": "Readied Card",
     "aliases": [
-      "Readied Cards",
       "Ready a Card"
     ],
     "slug": "readied-card",
@@ -185,23 +183,27 @@
     "summary": "An optional ladder supplied by worn armor, domain defenses, creatures, or situations. Provides an alternate, more forgiving, way to determine consequence severity for the number of cards you flipped to finish resolving a [[Challenge]].",
     "theme": null
   },
+  "size": {
+    "canonical": "Size",
+    "aliases": [],
+    "slug": "size",
+    "category": "Action Resolution",
+    "summary": "The maximum number of cards you may draw into a challenge hand when facing a Prepared [[Challenge]] in [[Adventuring Time]] (default `4`\n tight windows may be smaller, while sustained endeavors may be larger).",
+    "theme": null
+  },
   "stack": {
     "canonical": "Stack",
     "aliases": [
-      "Stacks",
-      "Action Stack",
-      "Action Stacks"
+      "Action Stack"
     ],
     "slug": "stack",
     "category": "Pacing & Play Modes",
-    "summary": "An card played from hand along with additional cards from hand equal to its printed [[Cost]] (total stack size of [[Cost]] + 1). Many actions sum the [[Color]] values of cards in the stack (usually to set a [[Strength]]).",
+    "summary": "A card played from hand along with additional cards from hand equal to its printed [[Cost]] (total stack size of [[Cost]] + 1). Many actions sum the values of one [[Color]] from cards in the stack (usually to set a [[Strength]]).",
     "theme": null
   },
   "stance": {
     "canonical": "Stance",
-    "aliases": [
-      "Stances"
-    ],
+    "aliases": [],
     "slug": "stance",
     "category": "Action Types & Card Keywords",
     "summary": "A persistent tactical posture remaining active across rounds until discarded or replaced.",
@@ -213,6 +215,14 @@
     "slug": "strength",
     "category": "Action Resolution",
     "summary": "How strong or powerful an action or hazard is. Set by a character's action card, a challenge card, or GM adjudication. The character facing the [[Challenge]] must meet it's [[Strength]].",
+    "theme": null
+  },
+  "task": {
+    "canonical": "Task",
+    "aliases": [],
+    "slug": "task",
+    "category": "Action Types & Card Keywords",
+    "summary": "An [[Adventuring Time]] activity printed on a card (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual) or defined narratively. Performed by spending the listed time and meeting any requirements, resolving a Prepared [[Challenge]] if the Task specifies a [[Color]] and [[Strength]].",
     "theme": null
   },
   "vigilance": {

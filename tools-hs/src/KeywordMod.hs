@@ -23,6 +23,7 @@ import Core.Glossary
   ( Glossary (..)
   , GlossaryEntry (..)
   , allEntries
+  , pluralize
   )
 import Data.Aeson (toJSON)
 import Data.Aeson.Encode.Pretty
@@ -35,6 +36,7 @@ import Data.Aeson.Encode.Pretty
 import Data.ByteString.Lazy qualified as BL
 import Data.Char (isAlphaNum)
 import Data.List (sortBy)
+import Data.Maybe (maybeToList)
 import Data.Set qualified as Set
 import Data.Text (Text)
 import Data.Text qualified as T
@@ -395,9 +397,13 @@ transformLine terms pluralPairs line
           withBold = foldl' replaceBold withBackticks terms
        in withBold
 
-    -- `singular`s -> [[plural]]
+    -- `singular`s / `singular`es -> [[plural]]
     replacePlural text (plural, singular) =
-      replaceWordBoundary ("`" <> singular <> "`s") ("[[" <> plural <> "]]") text
+      case T.stripPrefix singular plural of
+        Just suffix
+          | not (T.null suffix) ->
+              replaceWordBoundary ("`" <> singular <> "`" <> suffix) ("[[" <> plural <> "]]") text
+        _ -> text
 
     -- `Term` -> [[Term]]
     replaceBackticks text term =
@@ -437,10 +443,11 @@ transformContent terms content =
   where
     termSet = Set.fromList terms
     pluralPairs =
-      [ (t, T.init t)
+      [ (plural, t)
       | t <- terms
-      , "s" `T.isSuffixOf` t
-      , Set.member (T.init t) termSet
+      , Just plural <- [pluralize t]
+      , Set.member plural termSet
+      , t `T.isPrefixOf` plural
       ]
 
     processLine (acc, count, inCodeBlock) line
@@ -562,7 +569,8 @@ walkMarkdownFiles targets = do
 extractAllTerms :: Glossary -> [Text]
 extractAllTerms g =
   let entriesList = allEntries g
-      rawTerms = concat [e.canonical : e.aliases | e <- entriesList]
+      baseTerms = concat [e.canonical : e.aliases | e <- entriesList]
+      rawTerms = concat [t : maybeToList (pluralize t) | t <- baseTerms]
       termSet = Set.fromList rawTerms
    in sortBy (\a b -> compare (T.length b) (T.length a)) (Set.toList termSet)
 
@@ -590,10 +598,7 @@ runNormalizeAll opts = do
 runNormalizeSingle :: NormalizeSingleOptions -> IO ()
 runNormalizeSingle opts = do
   let kw = opts.keyword
-      terms =
-        if "s" `T.isSuffixOf` kw
-          then [kw]
-          else [kw <> "s", kw]
+      terms = kw : maybeToList (pluralize kw)
       sortedTerms = sortBy (\a b -> compare (T.length b) (T.length a)) terms
 
   mdFiles <- walkMarkdownFiles opts.paths

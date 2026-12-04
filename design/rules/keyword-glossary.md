@@ -6,8 +6,6 @@ This document is a quick reference for core mechanical terms used in the game. T
 
 ### Color
 
-_Aliases: Colors_
-
 How approaches and abilities are classified and actions are adjudicated. Values are `Red`, `Yellow`, and `Blue`. See [Colors of Action](colors-of-action.md) for detailed classifications.
 
 #### Red
@@ -26,7 +24,7 @@ One of the game's [[Colors]]. The color of Intellect, Planning, Discipline, Lore
 
 ### Challenge
 
-_Aliases: Challenges, Challenge Action, Facing a Challange, Face a Challenge, Face the Challenge_
+_Aliases: Challenge Action, Facing a Challange, Face a Challenge, Face the Challenge_
 
 Any situation an actor finds themselves in where they are at risk or attempting to accomplish a goal. The character facing a challenge will see a [[Strength]] describing how difficult or dangerous the challenge is, and a [[Color]] describing the kind or nature. Resolving an action costs stamina (cards) and, depending on how well it goes for you, may impose persistent consequences or injuries.
 
@@ -36,13 +34,11 @@ Making an [[Attack]] creates a Challenge that the target of the attacker must fa
 
 How strong or powerful an action or hazard is. Set by a character's action card, a challenge card, or GM adjudication. The character facing the [[Challenge]] must meet it's [[Strength]].
 
-### Size
+### Safe Limit
 
-The maximum number of cards you may draw into a challenge hand when facing a Prepared [[Challenge]] in [[Adventuring Time]] (default `4`; tight windows may be smaller, while sustained endeavors may be larger).
+The maximum number of cards you may draw into your hand (one at a time) when facing a Prepared [[Challenge]] in [[Adventuring Time]] before pushing into blind deck flips (default `4`). Tight or ballistic openings use a smaller Safe Limit (`1`–`2`, or `0` for pure blind gambles), while sustained endeavors or pure labor may have a higher or unlimited Safe Limit.
 
 ### Consequence
-
-_Aliases: Consequences_
 
 Cards or setbacks suffered when a resolution with flipped cards. In combat and lethal hazards, consequences represent tactical disruption or physical trauma; in non-lethal [[Challenges]], they represent collateral costs, lost time, damaged tools, or hard task failure.
 
@@ -71,7 +67,7 @@ The metabolic cost of armor and heavy equipment. When you perform a [[Fatigue Cy
 
 ### Fatigue
 
-_Aliases: Fatigue Cycle, Fatigue Cards_
+_Aliases: Fatigue Cycle, Fatigue Card_
 
 Systemic physical exhaustion. When your deck is exhausted, a [[Fatigue Cycle]] adds Fatigue cards (plus active [[Burden]]) to your expended pile before reshuffling.
 
@@ -97,7 +93,7 @@ A pool of 0 to 4 cards maintained on the table during [[Adventuring Time]] repre
 
 ### Readied Card
 
-_Aliases: Readied Cards, Ready a Card_
+_Aliases: Ready a Card_
 
 Up to 1 card in your [[Vigilance]] pool kept face up, prepared by searching your deck outside of crisis.
 
@@ -107,13 +103,13 @@ What you do in crisis time. Cards with an `Action:` keyword can be played as a [
 
 ### Stack
 
-_Aliases: Stacks, Action Stack, Action Stacks_
+_Aliases: Action Stack_
 
 A card played from hand along with additional cards from hand equal to its printed [[Cost]] (total stack size of [[Cost]] + 1). Many actions sum the values of one [[Color]] from cards in the stack (usually to set a [[Strength]]).
 
 ### Cost
 
-_Aliases: Costs, Resource Cost, Resource Costs_
+_Aliases: Resource Cost_
 
 The printed number of additional cards from hand required to play a card as a [[Stack]] (the top card plus [[Cost]] supporting cards).
 
@@ -121,25 +117,19 @@ The printed number of additional cards from hand required to play a card as a [[
 
 ### Attack
 
-_Aliases: Attacks_
-
 An offensive action declared in [[Crisis Time]] targeting another character, setting a [[Strength]] in a chosen [[Color]]. An Attack becomes a [[Challenge]] the defender must face.
 
 ### Defend
 
-_Aliases: Defends, Defense, Active Defense, Reaction, Reactions_
+_Aliases: Defense, Active Defense, Reaction_
 
 A keyworded card ability played as a [[Stack]] from hand (or a challenge hand / diverted cards) when facing an incoming threat—such as an [[Attack]] in [[Crisis Time]] or a Sudden Hazard in [[Adventuring Time]]—to modify resolution to your benefit (for example, adding a [[Strength]] bonus, providing cross-[[Color]] defense, or triggering a counter-effect).
 
 ### Approach
 
-_Aliases: Approaches_
-
 A keyworded card ability played as a [[Stack]] from your challenge hand when facing a Prepared [[Challenge]] in [[Adventuring Time]] to modify how you tackle the obstacle (for example, granting a [[Strength]] bonus, shifting the applicable [[Color]], or softening consequences).
 
 ### Task
-
-_Aliases: Tasks_
 
 An [[Adventuring Time]] activity printed on a card (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual) or defined narratively. Performed by spending the listed time and meeting any requirements, resolving a Prepared [[Challenge]] if the Task specifies a [[Color]] and [[Strength]].
 
@@ -152,8 +142,6 @@ An option on actions in crisis play that allows you to cancel your intended acti
 Each `Divert:` has a 2-digit number from `1` to `99` (`Divert: 45`, `Divert: 82`) indicating how far into the action you can still redirect it into defense. If a decision depends on another actor's decision, the one with the lower `Divert:` number decides first—higher is nimbler and decides later (ties resolve with simultaneous blind commitment). Cards without a `Divert:` footer cannot be diverted.
 
 ### Stance
-
-_Aliases: Stances_
 
 A persistent tactical posture remaining active across rounds until discarded or replaced.
 

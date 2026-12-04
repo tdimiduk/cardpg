@@ -91,6 +91,60 @@ test_glossary =
         assertEqual "Multi-word" "crisis-time" (toSlug "Crisis Time")
         assertEqual "Special chars" "colors-of-action" (toSlug "Colors of Action!")
         assertEqual "Numbers" "severity-1" (toSlug "Severity 1")
+    , testCase "pluralize handles regular English pluralization rules" $ do
+        assertEqual "Regular +s" (Just "Colors") (pluralize "Color")
+        assertEqual "Multi-word +s" (Just "Action Stacks") (pluralize "Action Stack")
+        assertEqual "Sibilant -ch +es" (Just "Approaches") (pluralize "Approach")
+        assertEqual "Sibilant -s +es" (Just "Statuses") (pluralize "Status")
+        assertEqual "Sibilant -sh +es" (Just "Clashes") (pluralize "Clash")
+        assertEqual "Sibilant -x +es" (Just "Boxes") (pluralize "Box")
+        assertEqual "Consonant + y -> ies" (Just "Severities") (pluralize "Severity")
+        assertEqual "Vowel + y -> ys" (Just "Plays") (pluralize "Play")
+        assertEqual "Trailing digit -> Nothing" Nothing (pluralize "Severity 1")
+        assertEqual "Trailing bracket -> Nothing" Nothing (pluralize "Divert: [N]")
+        assertEqual "Empty -> Nothing" Nothing (pluralize "")
+    , testCase
+        "Automatic plural lookup works for canonical terms and aliases without explicit plural aliases"
+        $ do
+          let g =
+                fromList
+                  [ GlossaryEntry "Color" [] "color" "The Three Colors" "A color." Nothing
+                  , GlossaryEntry "Approach" [] "approach" "Action Types" "An approach." Nothing
+                  , GlossaryEntry "Severity" [] "severity" "Action Resolution" "A severity." Nothing
+                  , GlossaryEntry "Stack" ["Action Stack"] "stack" "Pacing" "A stack." Nothing
+                  ]
+          assertEqual
+            "Plural canonical 'Colors'"
+            (Just "color")
+            ((\e -> e.slug) <$> lookupGlossary "Colors" g)
+          assertEqual
+            "Plural -es 'Approaches'"
+            (Just "approach")
+            ((\e -> e.slug) <$> lookupGlossary "Approaches" g)
+          assertEqual
+            "Plural -ies 'Severities'"
+            (Just "severity")
+            ((\e -> e.slug) <$> lookupGlossary "Severities" g)
+          assertEqual
+            "Plural alias 'Action Stacks'"
+            (Just "stack")
+            ((\e -> e.slug) <$> lookupGlossary "Action Stacks" g)
+          assertEqual
+            "Case-insensitive plural 'action stacks'"
+            (Just "stack")
+            ((\e -> e.slug) <$> lookupGlossary "action stacks" g)
+          assertEqual "canonicalSlug plural 'Approaches'" "approach" (canonicalSlug "Approaches" g)
+          assertEqual "canonicalSlug plural alias 'Action Stacks'" "stack" (canonicalSlug "Action Stacks" g)
+    , testCase "Exact matches take precedence over auto-generated plurals" $ do
+        let g =
+              fromList
+                [ GlossaryEntry "Card" [] "card" "Core" "A card." Nothing
+                , GlossaryEntry "Cards" [] "cards" "Core" "Explicit plural entry." Nothing
+                ]
+        assertEqual
+          "Exact 'Cards' wins over plural of 'Card'"
+          (Just "cards")
+          ((\e -> e.slug) <$> lookupGlossary "Cards" g)
     , testCase "Decodes exported export/glossary.json from disk when present" $ do
         exists <- doesFileExist "export/glossary.json"
         if not exists
@@ -106,19 +160,31 @@ test_glossary =
                   (Just "crisis-time")
                   ((\e -> e.slug) <$> lookupGlossary "Crisis Time" g)
                 assertEqual
-                  "Finds alias 'Action Stacks'"
-                  (Just "action-stack")
+                  "Finds plural alias 'Action Stacks'"
+                  (Just "stack")
                   ((\e -> e.slug) <$> lookupGlossary "Action Stacks" g)
-    , testCase "Canonical compiled glossary is populated" $ do
+    , testCase "Canonical compiled glossary is populated and resolves plurals automatically" $ do
         assertBool "Has at least 20 entries" (length (allEntries glossary) >= 20)
         assertEqual
           "Finds 'Crisis Time'"
           (Just "crisis-time")
           ((\e -> e.slug) <$> lookupGlossary "Crisis Time" glossary)
         assertEqual
-          "Finds alias 'Action Stacks'"
-          (Just "action-stack")
+          "Finds plural alias 'Action Stacks'"
+          (Just "stack")
           ((\e -> e.slug) <$> lookupGlossary "Action Stacks" glossary)
+        assertEqual
+          "Finds plural 'Colors'"
+          (Just "color")
+          ((\e -> e.slug) <$> lookupGlossary "Colors" glossary)
+        assertEqual
+          "Finds plural 'Approaches'"
+          (Just "approach")
+          ((\e -> e.slug) <$> lookupGlossary "Approaches" glossary)
+        assertEqual
+          "Finds plural alias 'Fatigue Cards'"
+          (Just "fatigue")
+          ((\e -> e.slug) <$> lookupGlossary "Fatigue Cards" glossary)
     , testCase "RichText parses and roundtrips [[Wikilink]] and [[Target|Label]]" $ do
         let input1 = "Use [[Action]] to strike."
         case parseText input1 of

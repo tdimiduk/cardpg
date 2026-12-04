@@ -104,36 +104,33 @@ However, holding a readied card has a continuous cost: each time you pay for vig
 - **When to hold it:** When an encounter is imminent (e.g., breaching a room, stalking a patrol).
 - **When to let it go:** During long marches or when the path ahead is clear. Letting it flush back to discard saves your deck from rapid exhaustion.
 
-### The Strategy of General Actions
+### Navigating Adventuring Challenges
 
-When faced with a General Action (climbing a cliff, negotiating a toll, picking a lock), you face a fundamental choice: **Casual Attempt** vs. **Committed Attempt**.
+When you face an obstacle in [[Adventuring Time]], resolution moves through two distinct regimes—**working within your margin of control** and **pushing into beyond your safe/controlled limits**:
 
-#### 1. Casual Attempt
+#### 1. Margin of Control (Drawing Up to the Safe Limit)
 
-You do not touch your Vigilance pool; you resolve the task purely by flipping cards from your deck.
+For a Prepared [[Challenge]], the [[Safe Limit]] (default `4`) represents how much controlled setup, pacing, and technique the situation allows before you run out of room, leverage, or time. Drawing cards one at a time into your hand models probing the obstacle step by step:
 
-- **The Upside:** Your current Vigilance pool remains untouched on the table, preserving any readied card or high reaction cards you may have waiting.
-- **The Risk:** Blind flips have natural variance. If you hit low values, you may flip many cards, driving up [[Impact]] and taking more consequences.
+- **Physical & Athletic:** Testing handholds, chalking up, lining up your run-up before takeoff.
+- **Technical & Stealth:** Feeling out the binding order of tumblers, timing a sentry's footsteps from cover.
+- **Social & Mental:** Testing the waters with small talk, gauging an envoy's mood, cross-referencing familiar patterns.
 
-#### 2. Committed Effort
+If your first `1` or `2` cards already meet the [[Strength]], stop drawing. Everything clicked immediately, and you clear the obstacle cleanly for minimal stamina. Even if you draw all the way to the [[Safe Limit]], meeting the [[Strength]] from hand means you stayed inside your clean competence and suffer **no [[Consequences]]**.
 
-You pick up your Vigilance pool, bringing your conscious focus, trained techniques, and immediate physical energy to bear on the problem.
+#### 2. Risky attempts (Pushing Into Deck Flips)
 
-- **Hand Cards in the Flipped Stack:** When you add a card from your hand to the flipped stack in place of a flip, it counts toward the task's [[Impact]] just like a card flipped from your deck. This prevents players from dumping weak cards: playing a card with `Yellow 1` adds 1 full Impact for negligible Strength.
-- **The Golden Rule: Never Play Low-Value Cards to the Flipped Stack!**
-  A blind flip from your deck has an average value (typically ~3). If your hand holds a low-value card, let it flush away! Only add cards from your hand to the flipped stack that significantly beat your deck's average (e.g., `Yellow 5` or higher).
-- **The Flush:** When the action resolves, any cards remaining in your hand are discarded to your expended pile, and you deal fresh cards to your Vigilance pool back up to your chosen level. Committing your hand doesn't leave you defenseless—your Vigilance pool is redrawn immediately—but it represents cycling through your current focus and stamina to overcome the obstacle.
+If you hit the [[Safe Limit]] and still fall short of the [[Strength]], you have exhausted what controlled preparation can buy you. Choosing to flip blindly from your deck means **pushing past your safe margin**: lunging past your last solid hold, forcing stubborn pins under heavy torque, or pressing a reluctant noble past polite refusal. Every blind flip escalates [[Severity]] until you break through or pull back.
 
-_(Note: If your table plays with the [Selective Commitment Module](modules/selective-commitment.md), you may choose to commit a measured subset of your Vigilance pool rather than picking up the entire hand)._
+#### 3. Bailing Out & The Rhythm of Careful Work
 
-#### Playing Printed Action Stacks
+When the fiction allows a clean exit, you retain agency at every step:
 
-If your hand contains a relevant Action Card, you can play it as an [[Action Stack]] (with additional cards from hand equal to its printed [[Cost]]).
+- **Stepping Back Within the Safe Limit (`0` Consequences):** If your opening `1`–`2` draws come up weak on a tough task, you can stop before overcommitting—stepping back off a slick ledge, releasing tension on a lockpick, or gracefully ending a conversation before pushing a hard ask. You lose only the drawn cards and the time spent.
+- **Careful Retries vs. Rushing:** On static obstacles (unguarded locks, climbs, ciphers) where the situation stays open, backing off a weak start and trying again trades **time and deck stamina** for clean execution. This careful work is naturally bounded: you still cannot cleanly beat a [[Strength]] higher than your best [[Safe Limit]] cards without risking flips, and every aborted start cycles cards toward a [[Fatigue Cycle]]—diluting your deck with `1`s and wearing down your peak precision until you rest.
+- **Pulling the Ripcord (Mid-Flip Bail Out):** Once you start flipping, backing out still inflicts a [[Consequence]] for the flips taken so far, but taking a `Severity 1` or `Severity 2` scrape or setback is often far smarter than gambling on a `Severity 4` catastrophe.
 
-- **Action Stacks Do Not Count for Impact:** Just as declaring an attack in combat does not inflict self-harm, cards in your Action Stack do not go into the flipped stack. Instead, the action alters the terms of the challenge: providing bonus [[Strength]], establishing an active [[Defense]], enabling cross-color spending, or granting specific protections.
-- **Example: Jumping the Chasm with Athletics:**
-  The Swashbuckler faces a dangerous 10-meter leap (`Strength 18 Yellow`). Rather than risking a blind leap, they spend a minute of preparation to **Ready** `Athletics` (Cost 1, `Yellow 4`, text: _+2 Strength, Defense 2 on physical maneuvers_), searching their deck to place it face up as their readied card in their Vigilance pool.
-  When they make the jump, they choose a Committed Attempt and declare `Athletics`, playing it into an [[Action Stack]] with 1 additional card from hand (e.g. `Yellow 3`) to meet its printed Cost of 1.
-  The Action Stack establishes `Defense 2` and contributes $4\text{ (Athletics)} + 3\text{ (supporting card)} + 2\text{ (modifier)} = 9$ Yellow Strength!
-  To meet the remaining 9 Strength, they add one high-Yellow card (`Yellow 5`) from hand to the flipped stack in place of a flip, and flip one card from the deck (`Yellow 4`). Total Strength is $9 + 5 + 4 = 18$.
-  The flipped stack contains exactly 2 cards (`Impact = 2`). With `Defense 2`, they suffer $2 / 2 = 1$ minor scrape instead of risking 5 or 6 blind flips. When the jump is complete, their hand flushes, and they deal a new Vigilance pool face down.
+#### 4. Playing Approaches & Weathering Sudden Hazards
+
+- **Forming Stacks on the Fly:** Because cards enter your hand one at a time before you lock in your play, drawing a relevant [[Approach]] card (or [[Defend]] card during a Sudden Hazard) lets you pair it with cards already in hand as a [[Stack]] to boost [[Strength]], shift [[Color]], or soften [[Consequences]].
+- **Sudden Hazards:** When a trap or rockfall strikes without warning, you have no time to draw from your deck. Your [[Vigilance]] pool _is_ your margin of control. Pulling cards from [[Vigilance]] one at a time lets minor hazards cost only the alertness you actually need, leaving remaining face-down cards untouched on the table.

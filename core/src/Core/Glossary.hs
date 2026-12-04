@@ -13,6 +13,7 @@ module Core.Glossary
     -- * Lookups and Slugs
   , lookupGlossary
   , canonicalSlug
+  , pluralize
   , toSlug
   , summaryText
 
