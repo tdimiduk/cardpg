@@ -296,12 +296,13 @@ glossaryEntries =
           ( TextRun Nothing (unsafeNonEmptyText "What you do in crisis time. Cards with an ")
           NE.:|
             [ TextRun (Just GameKeyword) (unsafeNonEmptyText "Action:")
-            , TextRun Nothing (unsafeNonEmptyText " keyword can be played as an ")
-            , Wikilink (unsafeNonEmptyText "Action Stack") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " keyword can be played as a ")
+            , Wikilink (unsafeNonEmptyText "Stack") Nothing
             , TextRun Nothing (unsafeNonEmptyText ". ")
             , Wikilink (unsafeNonEmptyText "Attacks") Nothing
             , TextRun Nothing (unsafeNonEmptyText " are a common action, but they can also include casting spells, inspiring your allies, or clearing a fleeting ")
             , Wikilink (unsafeNonEmptyText "Consequence") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ".")
             ]
           )
     }
@@ -313,14 +314,14 @@ glossaryEntries =
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "An card played from hand along with additional cards from hand equal to its printed ")
+          ( TextRun Nothing (unsafeNonEmptyText "A card played from hand along with additional cards from hand equal to its printed ")
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Cost") Nothing
             , TextRun Nothing (unsafeNonEmptyText " (total stack size of ")
             , Wikilink (unsafeNonEmptyText "Cost") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " + 1). Many actions sum the ")
+            , TextRun Nothing (unsafeNonEmptyText " + 1). Many actions sum the values of one ")
             , Wikilink (unsafeNonEmptyText "Color") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " values of cards in the stack (usually to set a ")
+            , TextRun Nothing (unsafeNonEmptyText " from cards in the stack (usually to set a ")
             , Wikilink (unsafeNonEmptyText "Strength") Nothing
             , TextRun Nothing (unsafeNonEmptyText ").")
             ]
@@ -334,9 +335,9 @@ glossaryEntries =
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "The printed number of additional cards from hand required to play a card as an ")
+          ( TextRun Nothing (unsafeNonEmptyText "The printed number of additional cards from hand required to play a card as a ")
           NE.:|
-            [ Wikilink (unsafeNonEmptyText "Action Stack") Nothing
+            [ Wikilink (unsafeNonEmptyText "Stack") Nothing
             , TextRun Nothing (unsafeNonEmptyText " (the top card plus ")
             , Wikilink (unsafeNonEmptyText "Cost") Nothing
             , TextRun Nothing (unsafeNonEmptyText " supporting cards).")
@@ -365,25 +366,52 @@ glossaryEntries =
           )
     }
   ,   GlossaryEntry
-    { canonical = "Defend"
-    , aliases = ["Defends", "Defense", "Active Defense"]
-    , slug = "defend"
+    { canonical = "Reaction"
+    , aliases = ["Reactions", "Defend", "Defends", "Defense", "Active Defense"]
+    , slug = "reaction"
     , category = "Action Types & Card Keywords"
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "Meeting incoming ")
+          ( TextRun Nothing (unsafeNonEmptyText "A keyworded card ability played as a ")
           NE.:|
-            [ Wikilink (unsafeNonEmptyText "Strength") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " using cards from hand before flipping from your deck. You can play dedicated ")
-            , TextRun (Just GameKeyword) (unsafeNonEmptyText "Defend")
-            , TextRun Nothing (unsafeNonEmptyText " Action Cards as an ")
-            , Wikilink (unsafeNonEmptyText "Action Stack") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " to modify the resolution of a ")
-            , Wikilink (unsafeNonEmptyText "Challenge") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " to your benifit (for example: providing cross ")
+            [ Wikilink (unsafeNonEmptyText "Stack") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " from hand (or lifted ")
+            , Wikilink (unsafeNonEmptyText "Vigilance") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " / diverted cards) when facing an incoming threat\8212such as an ")
+            , Wikilink (unsafeNonEmptyText "Attack") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " in ")
+            , Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " or a sudden hazard in ")
+            , Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
+            , TextRun Nothing (unsafeNonEmptyText "\8212to modify resolution to your benefit (for example, adding a ")
+            , Wikilink (unsafeNonEmptyText "Strength") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " bonus, providing cross-")
             , Wikilink (unsafeNonEmptyText "Color") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " defense)")
+            , TextRun Nothing (unsafeNonEmptyText " defense, or triggering a counter-effect).")
+            ]
+          )
+    }
+  ,   GlossaryEntry
+    { canonical = "Approach"
+    , aliases = ["Approaches"]
+    , slug = "approach"
+    , category = "Action Types & Card Keywords"
+    , theme = Nothing
+    , summary =
+        RichText
+          ( TextRun Nothing (unsafeNonEmptyText "A keyworded card ability played as a ")
+          NE.:|
+            [ Wikilink (unsafeNonEmptyText "Stack") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " from your temporary hand when facing a Deliberate ")
+            , Wikilink (unsafeNonEmptyText "Challenge") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " in ")
+            , Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " to modify how you tackle the obstacle (for example, granting a ")
+            , Wikilink (unsafeNonEmptyText "Strength") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " bonus, shifting the applicable ")
+            , Wikilink (unsafeNonEmptyText "Color") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ", or softening consequences).")
             ]
           )
     }

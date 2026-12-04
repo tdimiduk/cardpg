@@ -5,6 +5,7 @@
 > **Related Documents:**
 >
 > - **Draft Rules Patches:** [core-rules-patch.md](core-rules-patch.md) · [gamemaster-guide-patch.md](gamemaster-guide-patch.md) · [players-guide-patch.md](players-guide-patch.md) · [keyword-glossary-patch.md](keyword-glossary-patch.md) · [reading-the-cards-patch.md](reading-the-cards-patch.md)
+> - **Rollout & Deferred Work:** [deferred-work.md](deferred-work.md) — Downstream companion rules, card-schema/Severity-Table migration, and open polish questions
 > - [motivation-and-rationale.md](motivation-and-rationale.md) — Background on the double-hit problem and why Divert requires general Defend-from-Hand
 > - [history.md](../../history.md#12-legacy-mechanic-defend-from-hand-fractional-thresholds) — Post-mortem of the early _Defend from Hand (Fractional Thresholds)_ generation
 > - [constraints.md](../../constraints.md) — Current settled invariants (noting where this candidate reopens Stage 2)

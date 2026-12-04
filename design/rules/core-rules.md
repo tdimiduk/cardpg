@@ -25,14 +25,14 @@ _(See [Colors of Action](colors-of-action.md) for how skills and activities map 
 
 - **Color Strengths (Upper Left):** Values for Red, Yellow, and Blue.
 - **Resource Cost (Upper Right):** Printed [[Cost]]—how many additional cards from hand are required to **play** this card for its rules text.
-- **Rules Text:** Keyworded abilities (such as [[Attack]], [[Defend]], [[Action]], [[Task]], [[Stance]], or [[Passive]]) and modifiers. If a card's rules text contradicts these core rules, the card takes precedence.
+- **Rules Text:** Keyworded abilities (such as [[Attack]], [[Action]], [[Reaction]], [[Task]], or [[Approach]]) and modifiers. If a card's rules text contradicts these core rules, the card takes precedence.
 
 ### Spending vs. Playing Cards
 
 Cards in your hand are used in two ways:
 
 - **Spend (For Numbers):** Spend a card from hand solely for its printed Color value (or to pay another card's [[Cost]]), ignoring its own [[Cost]] and rules text.
-- **Play (For Rules Text):** To use a card's keyworded ability when applicable, form an **[[Action Stack]]** by playing that card together with additional cards from hand equal to its printed [[Cost]].
+- **Play (For Rules Text):** To use a card's keyworded ability when applicable, form a **[[Stack]]** by playing that card together with additional cards from hand equal to its printed [[Cost]].
 
 ---
 
@@ -45,7 +45,7 @@ Every [[Challenge]] has a **[[Strength]]** (how difficult or forceful it is) and
 Facing any [[Challenge]] follows two steps:
 
 1. **Meet the Strength:** Generate [[Strength]] in the challenge's [[Color]] at least equal to the challenge's [[Strength]].
-   - **Commit from Hand:** First, spend any number of cards from your hand for their value in that [[Color]], and/or play an applicable [[Action Stack]] (such as a [[Defend]] card against an incoming threat). If your total from hand meets or exceeds the [[Strength]], you handle the challenge cleanly with no consequence beyond the cards you spent.
+   - **Commit from Hand:** First, spend any number of cards from your hand for their value in that [[Color]], and/or play an applicable [[Stack]] (such as a [[Reaction]] against an incoming threat or an [[Approach]] during a Deliberate Challenge). If your total from hand meets or exceeds the [[Strength]], you handle the challenge cleanly with no consequence beyond the cards you spent.
    - **Flip from Deck:** If your total from hand falls short, flip cards from the top of your deck one by one—adding each card's value in that [[Color]] until your combined total meets or exceeds the [[Strength]]. _(If your deck runs empty while flipping, perform a [[Fatigue Cycle]] and keep flipping.)_
 2. **Suffer a Consequence:**
    - **Determine Severity:** Count the cards flipped from your deck. By default, your [[Consequence]]'s **[[Severity]]** equals the number of cards flipped, unless applicable mitigation (such as armor on the table) or the situation provides a **[[Severity Table]]** or modifier that changes it.
@@ -94,24 +94,25 @@ Crisis Time resolves combat, chases, and tense, second-by-second struggles in si
 ### Round Structure
 
 1. **Plan Step:** Each participant draws 2 cards from their deck, then secretly chooses their play for the round:
-   - **Declare an Action:** Play an applicable card from hand (such as an [[Attack]], [[Action]], or [[Stance]]) into an [[Action Stack]] with additional cards from hand equal to its printed [[Cost]], secretly choosing any required target.
-   - **Pass:** Declare no action, conserving your hand for active defense or future rounds.
-   - _Movement:_ Positioning and maneuvering are integral parts of your declared intent for the round.
-2. **Resolve Step:** All participants simultaneously reveal their committed [[Action Stack]]s and targets. _(Remaining hand cards stay hidden, though hand count is public.)_
+   - **Declare an Action:** Play an applicable card from hand (such as an [[Attack]] or [[Action]]) into a [[Stack]] with additional cards from hand equal to its printed [[Cost]], secretly choosing any required target.
+   - **Pass:** Declare no action, conserving your hand to face incoming challenges or for future rounds.
+2. **Resolve Step:** All participants simultaneously reveal their committed [[Stacks]] and targets. _(Remaining hand cards stay hidden, though hand count is public.)_
    - **Divert (Optional):** Threatened actors whose committed action has a `Divert:` number may cancel their action to defend instead, deciding in ascending `Divert:` order (see [Diverting an Action](#diverting-an-action)).
-   - **Resolve Actions & Defenses:** All remaining committed actions resolve in parallel. Targets [Face Incoming Challenges](#2-facing-a-challenge) (allocating hand and diverted cards across multiple incoming threats as they choose). All suffered [[Consequence]]s take effect simultaneously at the end of the Resolve Step.
+   - **Resolve Actions & Challenges:** All remaining committed actions resolve in parallel. Targets [Face Incoming Challenges](#2-facing-a-challenge) (allocating hand and diverted cards across multiple incoming threats as they choose). All suffered [[Consequences]] take effect simultaneously at the end of the Resolve Step.
 3. **Cleanup:** Expend all cards played in actions, spent, diverted, or flipped during the round to your expended pile.
+
+_Positioning & Movement:_ By default, positioning is resolved narratively (theater of the mind). You may move a short distance (a step or two) for free alongside any action or pass to engage a nearby target; covering larger ground, crossing obstacles, or disengaging from close quarters requires an [[Action]] and possibly spending 1 or 2 cards if you would have to run or sprint to cover that distance in 2–3 seconds.
 
 ### Attack Actions
 
-Playing an [[Attack]] card forms an [[Action Stack]] whose [[Color]] is indicated by the Attack card's icon and whose [[Strength]] equals the sum of that Color across all cards in the stack plus any printed modifier. Unless diverted, the target must [Face the Challenge](#2-facing-a-challenge).
+Playing an [[Attack]] card forms a [[Stack]] whose [[Color]] is indicated by the Attack card's icon and whose [[Strength]] equals the sum of that Color across all cards in the stack plus any printed modifier. The target must [Face the Challenge](#2-facing-a-challenge).
 
 _(To improvise maneuvers without a printed Action card, see the [Narrative Actions Module](modules/narrative-actions.md).)_
 
 ### Diverting an Action
 
-When simultaneous reveals show an incoming threat you do not wish to trade with, you may **[[Divert]]** your committed [[Action Stack]] if its top card has a `Divert:` number in its footer. _(Cards without a `Divert:` number cannot be diverted and commit automatically, as do actors facing no incoming threats.)_
+When you face an incoming threat after simultaneous reveals, you may **[[Divert]]** your committed [[Stack]] if its top card has a `Divert:` number in its footer.
 
-Diverting cancels your action and lets you spend or play the cards from that stack to defend against incoming challenges this round alongside your hand. Diverted cards do not return to your hand; any left unspent are expended in Cleanup.
+Diverting cancels your action and lets you spend or play the cards from that stack to face incoming challenges this round alongside your hand. Diverted cards do not return to your hand; any left unspent are expended in Cleanup.
 
 If actors' decisions depend on one another, resolve them in ascending `Divert:` order—lowest decides first, highest (nimbler) decides later. Resolve ties by simultaneous secret commitment.

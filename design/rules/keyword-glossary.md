@@ -99,19 +99,19 @@ Up to 1 card in your [[Vigilance]] pool kept face up, prepared by searching your
 
 ### Action
 
-What you do in crisis time. Cards with an `Action:` keyword can be played as an [[Action Stack]]. [[Attacks]] are a common action, but they can also include casting spells, inspiring your allies, or clearing a fleeting [[Consequence]]
+What you do in crisis time. Cards with an `Action:` keyword can be played as a [[Stack]]. [[Attacks]] are a common action, but they can also include casting spells, inspiring your allies, or clearing a fleeting [[Consequence]].
 
 ### Stack
 
 _Aliases: Stacks, Action Stack, Action Stacks_
 
-An card played from hand along with additional cards from hand equal to its printed [[Cost]] (total stack size of [[Cost]] + 1). Many actions sum the [[Color]] values of cards in the stack (usually to set a [[Strength]]).
+A card played from hand along with additional cards from hand equal to its printed [[Cost]] (total stack size of [[Cost]] + 1). Many actions sum the values of one [[Color]] from cards in the stack (usually to set a [[Strength]]).
 
 ### Cost
 
 _Aliases: Costs, Resource Cost, Resource Costs_
 
-The printed number of additional cards from hand required to play a card as an [[Action Stack]] (the top card plus [[Cost]] supporting cards).
+The printed number of additional cards from hand required to play a card as a [[Stack]] (the top card plus [[Cost]] supporting cards).
 
 ## Action Types & Card Keywords
 
@@ -121,11 +121,17 @@ _Aliases: Attacks_
 
 An offensive action declared in [[Crisis Time]] targeting another character, setting a [[Strength]] in a chosen [[Color]]. An Attack becomes a [[Challenge]] the defender must face.
 
-### Defend
+### Reaction
 
-_Aliases: Defends, Defense, Active Defense_
+_Aliases: Reactions, Defend, Defends, Defense, Active Defense_
 
-Meeting incoming [[Strength]] using cards from hand before flipping from your deck. You can play dedicated `Defend` Action Cards as an [[Action Stack]] to modify the resolution of a [[Challenge]] to your benifit (for example: providing cross [[Color]] defense)
+A keyworded card ability played as a [[Stack]] from hand (or lifted [[Vigilance]] / diverted cards) when facing an incoming threat—such as an [[Attack]] in [[Crisis Time]] or a sudden hazard in [[Adventuring Time]]—to modify resolution to your benefit (for example, adding a [[Strength]] bonus, providing cross-[[Color]] defense, or triggering a counter-effect).
+
+### Approach
+
+_Aliases: Approaches_
+
+A keyworded card ability played as a [[Stack]] from your temporary hand when facing a Deliberate [[Challenge]] in [[Adventuring Time]] to modify how you tackle the obstacle (for example, granting a [[Strength]] bonus, shifting the applicable [[Color]], or softening consequences).
 
 ### Divert
 
