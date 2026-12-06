@@ -103,6 +103,7 @@ However, holding a readied card has a continuous cost: each time you pay for vig
 
 - **When to hold it:** When an encounter is imminent (e.g., breaching a room, stalking a patrol).
 - **When to let it go:** During long marches or when the path ahead is clear. Letting it flush back to discard saves your deck from rapid exhaustion.
+- **Preserving it through challenges:** During a Prepared [[Challenge]] or Sudden Hazard, you may leave your [[Readied Card]] untouched on the table (an untouched card does not modify the challenge). If you have armor or a forgiving [[Severity Table]], taking a blind flip from your deck instead of picking up your [[Readied Card]] can be worth it to keep a tutored card primed for an imminent fight—since expending it refills your [[Vigilance]] pool with a face-down card rather than a free search.
 
 ### Navigating Adventuring Challenges
 
