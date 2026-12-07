@@ -1,0 +1,14 @@
+{
+  "printWidth": 100,
+  "ignorePatterns": [
+    "design/**/index.yaml",
+    "design/**/*.yaml",
+    "design/research/reports/**",
+    "data/cards/**",
+    "client/static/*.json",
+    "client/static/*.html",
+    "client/static/atomic.css",
+    "export/**",
+    "core/src/Core/Glossary/Generated.hs"
+  ]
+}

@@ -8,7 +8,7 @@
 
 `core-rules.md` defines **only** the universal invariants required to run any actor in any scene:
 
-1. **Character Zones & Card Anatomy:** The 24-card deck, hand, expended pile, persistent table area, [[Vigilance]] pool, the three [[Colors]], printed [[Cost]], and the [[Fatigue Cycle]].
+1. **Character Zones & Card Anatomy:** The 24-card deck, hand, expended pile, persistent table area, the three [[Colors]], printed [[Cost]], and the [[Fatigue Cycle]].
 2. **Card-Play Grammar:** The universal distinction between **Spending** cards from hand (contributing raw Color numbers or paying a `Cost`, ignoring rules text) and **Playing** a card for its keyworded rules text (forming an [[Action Stack]] by paying its printed `Cost`).
 3. **Facing a Challenge:** The universal resolution process: committing from hand first (clean resolution at zero flips), flipping blindly from the deck for any remaining [[Strength]], and mapping flip count to [[Consequence]] [[Severity]].
 4. **Time Modes & Transitions:**

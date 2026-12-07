@@ -2,13 +2,13 @@
 
 This document provides a comprehensive, empirically grounded benchmark dataset for the **Carrying Capacity & Logistics Module** outlined in [`carrying-capacity-proposal.md`](file:///home/tdimiduk/cardpg/cardpg/design/iteration/carrying-capacity-proposal.md). It compiles physical masses, geometric awkwardness values, container transformations, animal suspension limits, and archetype loadout simulations.
 
-Its primary purpose is to calibrate and document the settled rules architecture—specifically the **Unified `Worn Load` ($L_{\text{worn}}$)** for armor, the **Bounded `Frame & Physique` (`12 / 15 / 18`)** model for carrying capacity, and the zero-indexed **`Load Rows`** mechanic—ensuring that _caRdPG_ achieves "Casual Realism" anchored to peer-reviewed biomechanical literature ([`calibrating-your-expectations.md`](file:///home/tdimiduk/cardpg/cardpg/design/research/theory/readings/calibrating-your-expectations.md); [`load-carriage-and-pack-biomechanics.md`](file:///home/tdimiduk/cardpg/cardpg/design/research/extractions/load-carriage-and-pack-biomechanics.md)).
+Its primary purpose is to calibrate and document the settled rules architecture—specifically the **Unified `Worn Load` ($L\_{\text{worn}}$)** for armor, the **Bounded `Frame & Physique` (`12 / 15 / 18`)** model for carrying capacity, and the zero-indexed **`Load Rows`** mechanic—ensuring that _caRdPG_ achieves "Casual Realism" anchored to peer-reviewed biomechanical literature ([`calibrating-your-expectations.md`](file:///home/tdimiduk/cardpg/cardpg/design/research/theory/readings/calibrating-your-expectations.md); [`load-carriage-and-pack-biomechanics.md`](file:///home/tdimiduk/cardpg/cardpg/design/research/extractions/load-carriage-and-pack-biomechanics.md)).
 
 ---
 
 ## 1. Armor & Shields Benchmark Table
 
-In _caRdPG_, armor encumbrance is modeled as a specialized **body-worn suspension mode** with a calibrated **`Worn Load` ($L_{\text{worn}}$)** on the exact same numerical scale as carried cargo.
+In _caRdPG_, armor encumbrance is modeled as a specialized **body-worn suspension mode** with a calibrated **`Worn Load` ($L\_{\text{worn}}$)** on the exact same numerical scale as carried cargo.
 
 This architecture unifies two earlier failed models:
 
@@ -253,7 +253,7 @@ The calibrated benchmark dataset establishes four foundational takeaways for sys
 
 ### 7.2 Insight 2: Unified `Worn Load` Perfectly Balances Armor Protection vs. Exertion
 
-- By assigning armor a single **`Worn Load` ($L_{\text{worn}}$)** on the universal Load scale, we eliminate both the "double tax" on plate armor and the "zero worn load" backpack paradox.
+- By assigning armor a single **`Worn Load` ($L\_{\text{worn}}$)** on the universal Load scale, we eliminate both the "double tax" on plate armor and the "zero worn load" backpack paradox.
 - **Maille ($16\text{ Load}$)** naturally consumes 1 increment, placing combatants at **Burden 1** (consistent with torso-load metabolic surcharges of `+32%` at `16 kg` waist load in Browning et al. 2007 and `~12–17%` at `10 kg` vest load in Ricciardi et al. 2008, plus shoulder-suspension fatigue; see [`armored-ergonomics-and-joint-rom.md`](file:///home/tdimiduk/cardpg/cardpg/design/research/extractions/armored-ergonomics-and-joint-rom.md)).
 - **Standard Plate ($32\text{ Load}$)** places combatants at **Burden 2** ($2.1\text{–}2.3\times$ walking metabolic cost in Askew et al. 2012), reflecting the heavy limb-swing inertia of sabatons and greaves.
 - **Masterwork Plate ($22\text{ Load}$)** drops combat exertion to **Burden 1** (`+66%` / $\approx 1.66\times$ walking metabolic cost in Jaquet et al. 2016), beautifully rewarding characters who invest in bespoke doublet-laced armor.

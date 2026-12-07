@@ -35,12 +35,7 @@ test("can select Vallhach actor and plan an action", async ({ loadedPage }) => {
 
   // With deterministic seed 123, Vallhach has:
   // "Melt Weapon", "Overheated", "Chain Lightning", "Magical Abilities"
-  const expectedCards = [
-    "Melt Weapon",
-    "Overheated",
-    "Chain Lightning",
-    "Magical Abilities",
-  ];
+  const expectedCards = ["Melt Weapon", "Overheated", "Chain Lightning", "Magical Abilities"];
 
   const cardNames = loadedPage.getByTestId("name");
   await expect(cardNames).toHaveCount(expectedCards.length);
@@ -92,9 +87,7 @@ test("can select Vallhach actor and plan a movement on the mapboard grid", async
   await mapGrid.click({ position: { x: 140, y: 140 } });
 
   // A Ghost Token representing the planned location should appear
-  const ghostToken = loadedPage.locator(
-    '[title="Vallhach (Planned Location)"]',
-  );
+  const ghostToken = loadedPage.locator('[title="Vallhach (Planned Location)"]');
   await expect(ghostToken).toBeVisible();
 
   // Click on the Ghost Token to cancel the move plan

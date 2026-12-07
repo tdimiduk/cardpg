@@ -31,9 +31,9 @@ library
     Design.Bundle
     Design.Citations
     Design.CitationTrace
+    Design.Formatter
     Design.Glossary
     Design.Markdown
-    Design.Prettier
     Design.Viewer
     KeywordMod
     ManageCards

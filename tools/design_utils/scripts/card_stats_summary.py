@@ -323,14 +323,14 @@ def main():
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(markdown))
         
-    # Format with prettier if available
-    prettier = shutil.which("prettier")
-    if prettier:
-        subprocess.run([prettier, "--write", str(OUTPUT_FILE)], check=False)
+    # Format with oxfmt if available
+    oxfmt = shutil.which("oxfmt")
+    if oxfmt:
+        subprocess.run([oxfmt, "--write", str(OUTPUT_FILE)], check=False)
     else:
         pre_commit = shutil.which("pre-commit")
         if pre_commit:
-            subprocess.run([pre_commit, "run", "prettier", "--files", str(OUTPUT_FILE)], check=False)
+            subprocess.run([pre_commit, "run", "oxfmt", "--files", str(OUTPUT_FILE)], check=False)
 
     print(f"Baseline statistics generated successfully at: {OUTPUT_FILE}")
 

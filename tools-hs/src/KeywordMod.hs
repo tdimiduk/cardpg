@@ -42,7 +42,7 @@ import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Text.IO qualified as TIO
 import Data.Void (Void)
-import Design.Prettier (runPrettier)
+import Design.Formatter (runFormatter)
 import Options.Applicative qualified as OA
 import System.Directory
   ( canonicalizePath
@@ -620,7 +620,7 @@ runNormalizationPass terms dryRun files = do
     pure (changes, if changes > 0 then 1 else 0, filePath)
   unless dryRun $ do
     let updated = [fp | (ch, _, fp) <- results, ch > 0]
-    runPrettier updated
+    runFormatter updated
   pure (sum (map (\(c, _, _) -> c) results), sum (map (\(_, s, _) -> s) results))
 
 runRename :: RenameOptions -> IO ()
@@ -639,7 +639,7 @@ runRename opts = do
       updated = [fp | (ch, fp) <- results, ch > 0]
       modeStr = if opts.dryRun then "Previewed" else "Completed"
   unless opts.dryRun $
-    runPrettier updated
+    runFormatter updated
   putStrLn $
     modeStr
       ++ " rename: "

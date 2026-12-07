@@ -12,6 +12,7 @@
   inputs = {
     haskellNix.url = "github:input-output-hk/haskell.nix";
     nixpkgs.follows = "haskellNix/nixpkgs-unstable";
+    nixpkgs-tools.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     hackage = {
       url = "github:input-output-hk/hackage.nix";
       flake = false;
@@ -35,6 +36,11 @@
             inherit system;
             overlays = [ inputs.haskellNix.overlay ];
             inherit (inputs.haskellNix) config;
+          };
+
+          # Fresh nixpkgs-unstable for fast-moving non-Haskell / Rust tooling
+          pkgsTools = import inputs.nixpkgs-tools {
+            inherit system;
           };
 
           # Shared project configuration
@@ -141,7 +147,7 @@
             inherit (project.tools-hs.components.exes) audit-index;
 
             # Cached Haskell binary runner (Rust)
-            hs-run = pkgs.rustPlatform.buildRustPackage {
+            hs-run = pkgsTools.rustPlatform.buildRustPackage {
               pname = "hs-run";
               version = "0.1.0";
               src = ./tools-rs/hs-run;
@@ -254,7 +260,12 @@
               fourmolu.enable = true;
               hlint.enable = true;
               cabal-fmt.enable = true;
-              prettier.enable = true;
+              oxfmt = {
+                enable = true;
+                name = "oxfmt";
+                entry = "${pkgsTools.oxfmt}/bin/oxfmt --write --no-error-on-unmatched-pattern";
+                files = "\\.(md|markdown|json|jsonc|ya?ml|css|scss|html|js|jsx|ts|tsx|mjs|cjs)$";
+              };
               shellcheck.enable = true;
               nixpkgs-fmt.enable = true;
               deadnix.enable = true;
@@ -301,7 +312,7 @@
               pkgs.process-compose
               pkgs.haskellPackages.cabal-fmt # cabal-fmt doesn't support GHC 9.12 yet
               pkgs.nodejs
-              pkgs.prettier
+              pkgsTools.oxfmt
               pkgs.git
               pkgs.rsync
               pkgs.openssh
@@ -319,11 +330,11 @@
               pkgs.postgresql
               pkgs.pkg-config
               self'.packages.hs-run
-              pkgs.cargo
-              pkgs.rustc
-              pkgs.rustfmt
-              pkgs.clippy
-              pkgs.rust-analyzer
+              pkgsTools.cargo
+              pkgsTools.rustc
+              pkgsTools.rustfmt
+              pkgsTools.clippy
+              pkgsTools.rust-analyzer
               config.pre-commit.settings.package # pre-commit hooks
             ] ++ pkgs.lib.optionals pkgs.stdenv.isLinux [
               pkgs.playwright-test
@@ -382,6 +393,19 @@
               export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
               ''}
             '';
+          };
+
+          # Lightweight dev shell for Rust & formatting tools (does not evaluate haskell.nix)
+          devShells.rust = pkgsTools.mkShell {
+            name = "cardpg-rust-tools";
+            buildInputs = [
+              pkgsTools.cargo
+              pkgsTools.rustc
+              pkgsTools.rustfmt
+              pkgsTools.clippy
+              pkgsTools.rust-analyzer
+              pkgsTools.oxfmt
+            ];
           };
         };
     };

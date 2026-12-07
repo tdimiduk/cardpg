@@ -1,8 +1,6 @@
 import { test, expect } from "./fixtures";
 
-test("can send a chat message and see it in the log", async ({
-  loadedPage,
-}) => {
+test("can send a chat message and see it in the log", async ({ loadedPage }) => {
   // Find the chat input
   const chatInput = loadedPage.getByTestId("chat-input");
   await expect(chatInput).toBeVisible();
@@ -69,10 +67,7 @@ test("new messages appear at the bottom of the log", async ({ loadedPage }) => {
 
   // Wait for it to appear in log
   await expect(
-    loadedPage
-      .getByTestId("log-entry-message")
-      .filter({ hasText: msg1 })
-      .first(),
+    loadedPage.getByTestId("log-entry-message").filter({ hasText: msg1 }).first(),
   ).toBeVisible();
 
   // Send second message
@@ -86,16 +81,11 @@ test("new messages appear at the bottom of the log", async ({ loadedPage }) => {
 
   // Wait for it to appear in log
   await expect(
-    loadedPage
-      .getByTestId("log-entry-message")
-      .filter({ hasText: msg2 })
-      .first(),
+    loadedPage.getByTestId("log-entry-message").filter({ hasText: msg2 }).first(),
   ).toBeVisible();
 
   // Get all message texts in order
-  const messages = await loadedPage
-    .getByTestId("log-entry-message")
-    .allTextContents();
+  const messages = await loadedPage.getByTestId("log-entry-message").allTextContents();
 
   // Find indexes of msg1 and msg2 in the message log
   const index1 = messages.findIndex((m) => m.includes(msg1));

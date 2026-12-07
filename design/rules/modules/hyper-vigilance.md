@@ -1,8 +1,8 @@
 # Rules Module: Hyper-Vigilance
 
-In the core rules, characters maintain **[[Vigilance]]** as a pool of 0 to 4 cards, representing disciplined, sustainable readiness on the road and on watch, paid roughly every in-game hour.
+In the core rules, characters maintain a **[[Vigilance]]** level of `0` to `4`, representing disciplined, sustainable readiness on the road and on watch, paid roughly every in-game hour.
 
-**Hyper-Vigilance** introduces an optional tactical dial that allows characters to push beyond standard limits to a pool of **5 or 6 cards**. In exchange for overwhelming opening reaction speed, this extreme alertness doubles the rate of mental and physical fatigue, cutting the payment interval to **every 30 minutes**.
+**Hyper-Vigilance** introduces an optional tactical dial that allows characters to push beyond standard limits to **Vigilance 5 or 6**. In exchange for overwhelming opening reaction speed, this extreme alertness doubles the rate of mental and physical fatigue, cutting the payment interval to **every 30 minutes**.
 
 ---
 
@@ -16,14 +16,14 @@ Standard Vigilance (0 to 4 cards) reflects a seasoned traveler's sustainable awa
 
 ### Tabletop Procedure
 
-1. **Entering Hyper-Vigilance:** Outside of Crisis Time, you may deal additional cards face down from the top of your deck into your [[Vigilance]] pool, raising it to **5 or 6 cards** (including up to 1 readied card as normal).
-2. **The Accelerated 30-Minute Clock:** Whenever your [[Vigilance]] pool is set above 4 cards, you must pay for vigilance **roughly every 30 in-game minutes** (instead of every hour):
-   - Discard your entire [[Vigilance]] pool to your expended pile. _(To retain a readied card, discard 2 cards from the top of your deck to your expended pile instead)._
-   - Deal cards face down from your deck back to your chosen Hyper-Vigilance level (5 or 6).
-3. **Entering Crisis Time:** When danger erupts into [[Crisis Time]], you pick up your entire [[Vigilance]] pool into your hand for Round 1:
+1. **Entering Hyper-Vigilance:** Outside of [[Crisis Time]] or a challenge, you may raise your [[Vigilance]] dial to **5 or 6** (still including up to 1 [[Readied Card]] as normal).
+2. **The Accelerated 30-Minute Clock:** Whenever your [[Vigilance]] is set above 4, you must pay for vigilance **roughly every 30 in-game minutes** (instead of every hour):
+   - Expend cards from the top of your deck equal to your [[Vigilance]]. _(If you have a [[Readied Card]], either expend it as one of those cards, or keep it on the table by expending `1` extra card from your deck.)_
+   - Freely set your [[Vigilance]] level for the upcoming stretch.
+3. **Entering Crisis Time:** When danger erupts into [[Crisis Time]], draw your starting hand up to your [[Vigilance]] (including any [[Readied Card]]) before Round 1:
    - At Vigilance 5: You hold 5 cards + 2 cards drawn in the Plan Step = **7 cards in hand**.
    - At Vigilance 6: You hold 6 cards + 2 cards drawn in the Plan Step = **8 cards in hand** (one-third of your starting deck!).
-4. **Easing Off:** You may voluntarily drop your [[Vigilance]] pool back down to 4 or lower at any time outside of crisis. Unneeded cards are discarded to your expended pile. Once you return to 4 or fewer cards, your payment interval returns to **roughly once per in-game hour** starting from that moment.
+4. **Easing Off:** You may lower your [[Vigilance]] back down to 4 or lower at any time outside of crisis by expending cards from the top of your deck equal to the decrease. Once you return to 4 or lower, your payment interval returns to **roughly once per in-game hour** starting from that moment.
 
 ---
 
@@ -34,7 +34,7 @@ Standard Vigilance (0 to 4 cards) reflects a seasoned traveler's sustainable awa
 Hyper-Vigilance is an opt-in risk engine. It gives players a high-leverage choice when approaching known peril:
 
 - **The Reward (Tactical Dominance):** Starting Round 1 with 7 or 8 cards allows characters to immediately establish defensive stances, execute expensive Action Stacks, or unleash coordinated alpha-strikes before opponents can seize the initiative.
-- **The Cost (Rapid Attrition):** Maintaining a pool of 6 cards removes one-quarter of a character's deck from circulation. Combined with paying 6 cards every 30 minutes (12 cards per hour), a 24-card deck empties and triggers a [[Fatigue Cycle]] in **exactly 2 hours** of continuous watch, even with zero combat or obstacle checks.
+- **The Cost (Rapid Attrition):** Paying 6 cards every 30 minutes (12 cards per hour) exhausts a 24-card deck and triggers a [[Fatigue Cycle]] in **2 hours** of continuous watch, even with zero combat or obstacle checks.
 
 ### Pacing and Table Ergonomics
 
@@ -69,11 +69,11 @@ This module directly reflects findings in cognitive psychology and military oper
 
 The party is stacked outside the iron doors of an ancient crypt. They hear chanting and the scraping of iron claws within.
 
-1. **Setting Hyper-Vigilance:** Before opening the door, the Ranger and Warrior choose to push to **Vigilance 6**. They deal cards from their decks until each has a readied weapon action and 5 face-down cards on the table.
-2. **The Breach:** The Rogue picks the lock (resolving as a Casual Attempt with blind flips to save cards). The doors swing open, revealing a crypt-ghoul priest and three thralls.
-3. **Round 1 Hand:** Both the Ranger and Warrior pick up their 6 cards into hand and draw their 2 round cards, starting Round 1 with **8 cards**.
+1. **Setting Hyper-Vigilance:** Before opening the door, the Ranger and Warrior push their dials to **Vigilance 6** and each spend a minute placing a readied weapon action face up on the table.
+2. **The Breach:** The Rogue picks the lock (resolving as a Prepared [[Challenge]]). The doors swing open, revealing a crypt-ghoul priest and three thralls.
+3. **Round 1 Hand:** Both the Ranger and Warrior pick up their [[Readied Card]], draw 5 more cards to reach their Vigilance of 6, and draw their 2 Plan Step cards, starting Round 1 with **8 cards**.
 4. **Resolution:** The Ranger plays a Cost 2 Action Stack to loose a volley of two arrows immediately; the Warrior establishes an active Shield Stance and intercepts a charging thrall. They dominate the opening exchange.
-5. **The Aftermath:** The fight lasts 3 rounds. When tension breaks, both discard unused hand cards. Because they spent roughly 15 minutes of in-game time in Hyper-Vigilance, the GM advances the clock: if they remain at Vigilance 6 for another 15 minutes as they search the crypt, they will have to pay their 6-card Hyper-Vigilance payment. Deciding the immediate threat is resolved, both players ease off to **Vigilance 2**, returning to the standard 1-hour interval.
+5. **The Aftermath:** The fight lasts 3 rounds. When tension breaks, both expend unused hand cards. Because they spent roughly 15 minutes of in-game time in Hyper-Vigilance, remaining at Vigilance 6 for another 15 minutes would trigger their 6-card Hyper-Vigilance payment. Deciding the immediate threat is resolved, both players ease off to **Vigilance 2** (expending 4 cards from the top of their decks for the drop), returning to the standard 1-hour interval.
 
 ### Example 2: The Sentry on the Parapet
 

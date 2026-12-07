@@ -1,8 +1,6 @@
 import { test, expect } from "./fixtures";
 
-test("can pass with no action and revise in planning phase", async ({
-  loadedPage,
-}) => {
+test("can pass with no action and revise in planning phase", async ({ loadedPage }) => {
   // Select Vallhach actor
   const vallhachSelector = loadedPage.getByTestId("select-actor-Vallhach");
   await expect(vallhachSelector).toBeVisible();

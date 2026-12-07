@@ -1,14 +1,8 @@
 import { test, expect } from "@playwright/test";
 
-test("profile selection registration and switching workflow", async ({
-  page,
-}) => {
-  page.on("console", (msg) =>
-    console.log(`[E2E Browser Console] [${msg.type()}] ${msg.text()}`),
-  );
-  page.on("pageerror", (err) =>
-    console.error(`[E2E Browser Error] ${err.message}`),
-  );
+test("profile selection registration and switching workflow", async ({ page }) => {
+  page.on("console", (msg) => console.log(`[E2E Browser Console] [${msg.type()}] ${msg.text()}`));
+  page.on("pageerror", (err) => console.error(`[E2E Browser Error] ${err.message}`));
 
   // 1. Navigate to the app with clear local storage
   await page.goto("/");

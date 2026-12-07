@@ -28,7 +28,7 @@ roots = [
   "\\.prop_[a-zA-Z0-9_]+$",
 
   # Style and design system vocabularies
-  "^Frontend\\.Style\\..*$"
+  "^Frontend\\.Style\\..*$",
 ]
 
 type-class-roots = true

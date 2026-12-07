@@ -59,23 +59,23 @@ Adventuring Time covers travel, exploration, investigation, social scenes, and d
 
 ### Vigilance
 
-You maintain **[[Vigilance]]** as a pool of `0` to `4` cards on the table representing standing alertness against sudden danger:
+You maintain a **[[Vigilance]]** level from `0` (at ease) to `4` (high alert) representing standing alertness against sudden danger. _(Sleeping requires [[Vigilance]] `0`.)_
 
-- **Face-Down Cards:** Dealt from the top of your deck without looking at them. Whenever you are unpressured (before a sudden hazard or crisis begins), you may deal additional face-down cards from your deck to raise your [[Vigilance]] up to `4`. _(You only lower your [[Vigilance]] when paying for Vigilance.)_
-- **Readied Card:** Up to `1` card in your Vigilance pool may be kept face up as a **[[Readied Card]]**. By spending roughly one minute of quiet focus, you may search your deck for a card to place as your Readied Card, then shuffle your deck. _(Whenever you search your deck, shuffle any face-down [[Vigilance]] cards into your deck first, then deal them back afterward.)_
-- **Paying for Vigilance:** Maintaining alertness burns stamina. Roughly every hour all characters refresh Vigilance:
-  1. Expend your Vigilance pool. _(To keep a Readied Card on the table, expend 2 cards from the top of your deck instead of expending that card.)_
-  2. Set your Vigilance level (`0` to `4`) and deal face-down cards from your deck up to that total.
+- **Raising & Lowering:** Whenever you are unpressured (outside a challenge or crisis), you may raise your [[Vigilance]] up to `4`. You may lower your [[Vigilance]] at any time outside a crisis by expending cards from the top of your deck equal to the decrease _(if lowering drops your [[Vigilance]] to `0`, expend any [[Readied Card]] as one of those cards)_.
+- **Readied Card:** While your [[Vigilance]] is at least `1`, up to `1` slot of your [[Vigilance]] may be kept face up on the table as a **[[Readied Card]]**. By spending roughly one minute of quiet focus, you may search your deck for a card to place as your [[Readied Card]] (expending any previous [[Readied Card]]), then shuffle your deck. You may draw your readied card in place of a normal draw at any point you are drawing one or more cards. 
+- **Paying for Vigilance:** Maintaining alertness burns stamina. Roughly every hour all characters pay for [[Vigilance]]:
+  1. Expend cards from the top of your deck equal to your [[Vigilance]]. _(If you have a [[Readied Card]], either expend it as one of those cards, or keep it on the table by expending `1` extra card from your deck.)_
+  2. Freely set your [[Vigilance]] level (`0` to `4`) for the upcoming stretch. _(If you drop to `0`, expend any [[Readied Card]].)_
 
 ### Adventuring Challenges
 
 Outside of [[Crisis Time]], deliberate obstacles and sudden hazards with meaningful stakes are resolved by [Facing a Challenge](#2-facing-a-challenge):
 
-1. **Form Your Hand:** Build a temporary hand one card at a time, stopping whenever you choose:
-   - **Prepared Challenge** _(deliberate tasks with time to focus, such as climbing a slope, picking a lock, or persuading an envoy)_: Leave your face-down [[Vigilance]] cards on the table. Draw cards from your deck one at a time, up to the challenge's [[Safe Limit]] (default `4`; may be lower, `0`, or unlimited). You may pick up your [[Readied Card]] as one of those cards. _(You may play an [[Approach]] stack during resolution.)_
-   - **Sudden Hazard** _(unexpected traps, rockfalls, or snap dangers with no time to prepare)_: Pick up cards from your [[Vigilance]] pool one at a time, leaving any unneeded cards on the table. _(You may play a [[Defend]] stack during resolution.)_
+1. **Form Your Hand:** Draw cards from your deck one at a time up to the challenge's [[Safe Limit]], stopping whenever you choose.
+   - **Prepared Challenge** _(deliberate tasks with time to focus, such as climbing a slope, picking a lock, or persuading an envoy)_: The situation sets the [[Safe Limit]] (default `4`; may be lower, `0`, or unlimited). _(You may play an [[Approach]] stack during resolution.)_
+   - **Sudden Hazard** _(unexpected traps, rockfalls, or snap dangers with no time to prepare)_: Your [[Safe Limit]] equals your [[Vigilance]] (`0` to `4`). _(You may play a [[Defend]] stack during resolution.)_
 2. **Face the Challenge:** Resolve the challenge using your hand ([Section 2](#2-facing-a-challenge)).
-3. **Expend & Refill:** Expend your entire hand (even unspent cards) and any flipped cards. For each card you picked up from your [[Vigilance]] pool, deal a face-down card from your deck to replace it.
+3. **Expend:** Expend your entire hand (even unspent cards) and any flipped cards.
 
 _Bailing Out:_ When the situation allows safely abandoning an attempt, you may stop while drawing your hand (abandoning your goal with no [[Consequence]], though your drawn cards and time are spent) or after any deck flip (abandoning your goal and suffering a [[Consequence]] for the cards flipped so far).
 
@@ -91,18 +91,18 @@ Crisis Time resolves combat, chases, and tense, second-by-second struggles in si
 
 ### Transitions
 
-- **Entering Crisis:** Crisis Time begins when opposing sides actively engage or contest an immediate threat. Pick up your entire [[Vigilance]] pool (face-down cards and any [[Readied Card]]) as your starting hand before Round 1.
+- **Entering Crisis:** Crisis Time begins when opposing sides actively engage or contest an immediate threat. Draw cards up to your [[Vigilance]] before Round 1.
   - _Surprise:_ An actor caught completely unaware skips Round 1's **Plan Step**—drawing no cards and declaring no action, defending in Round 1 only with their starting hand from [[Vigilance]].
-- **Exiting Crisis:** When immediate tension breaks, expend all cards remaining in hand and deal face-down cards from your deck to refill your [[Vigilance]] pool to its prior level (or raise it higher, up to `4`).
+- **Exiting Crisis:** When immediate tension breaks, expend all cards remaining in hand. 
 
 ### Round Structure
 
 1. **Plan Step:** Each participant draws 2 cards from their deck, then secretly chooses their play for the round:
-   - **Declare an Action:** Play an applicable card from hand (such as an [[Attack]] or [[Action]]) into a [[Stack]] with additional cards from hand equal to its printed [[Cost]], secretly choosing any required target.
+   - **Declare an Action:** Play an applicable card from hand (such as an [[Attack]] or [[Action]]) face down into a [[Stack]] with additional cards from hand equal to its printed [[Cost]], secretly choosing any required target.
    - **Pass:** Declare no action, conserving your hand to face incoming challenges or for future rounds.
-2. **Resolve Step:** All participants simultaneously reveal their committed [[Stacks]] and targets. _(Remaining hand cards stay hidden, though hand count is public.)_
-   - **Divert (Optional):** Threatened actors whose committed action has a `Divert:` number may cancel their action to defend instead, deciding in ascending `Divert:` order (see [Diverting an Action](#diverting-an-action)).
-   - **Resolve Actions & Challenges:** All remaining committed actions resolve in parallel. Targets [Face Incoming Challenges](#2-facing-a-challenge) (allocating hand and diverted cards across multiple incoming threats as they choose). All suffered [[Consequences]] take effect simultaneously at the end of the Resolve Step.
+2. **Resolve Step:** All participants simultaneously reveal their committed [[Stacks]] and targets. 
+   - **Divert (Optional):** Threatened actors whose planned action has a `Divert:` number may cancel their action to defend instead, deciding in ascending `Divert:` order (see [Diverting an Action](#diverting-an-action)).
+   - **Resolve Actions & Challenges:** All remaining actions resolve in parallel. Targets [Face Incoming Challenges](#2-facing-a-challenge) (allocating hand and diverted cards across multiple incoming threats as they choose). All suffered [[Consequences]] take effect simultaneously at the end of the Resolve Step.
 3. **Cleanup:** Expend all cards played in actions, spent, diverted, or flipped during the round to your expended pile.
 
 _Positioning & Movement:_ By default, positioning is resolved narratively (theater of the mind). You may move a short distance (a step or two) for free alongside any action or pass to engage a nearby target; covering larger ground, crossing obstacles, or disengaging from close quarters requires an [[Action]] and possibly spending 1 or 2 cards if you would have to run or sprint to cover that distance in 2–3 seconds.

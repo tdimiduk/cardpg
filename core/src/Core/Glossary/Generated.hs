@@ -144,20 +144,25 @@ glossaryEntries =
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "The maximum number of cards you may draw into your hand (one at a time) when facing a Prepared ")
+          ( TextRun Nothing (unsafeNonEmptyText "The maximum number of cards you may draw into your hand when facing an ")
           NE.:|
-            [ Wikilink (unsafeNonEmptyText "Challenge") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " in ")
-            , Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " before pushing into blind deck flips (default ")
+            [ Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " ")
+            , Wikilink (unsafeNonEmptyText "Challenge") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " before pushing into blind deck flips. For Prepared ")
+            , Wikilink (unsafeNonEmptyText "Challenges") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ", the default is ")
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "4")
-            , TextRun Nothing (unsafeNonEmptyText "). Tight or ballistic openings use a smaller Safe Limit (")
+            , TextRun Nothing (unsafeNonEmptyText " (tight or ballistic openings use ")
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "1")
             , TextRun Nothing (unsafeNonEmptyText "\8211")
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "2")
-            , TextRun Nothing (unsafeNonEmptyText ", or ")
+            , TextRun Nothing (unsafeNonEmptyText " or ")
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "0")
-            , TextRun Nothing (unsafeNonEmptyText " for pure blind gambles), while sustained endeavors or pure labor may have a higher or unlimited Safe Limit.")
+            , Break
+            , TextRun Nothing (unsafeNonEmptyText " sustained endeavors or pure labor may use a higher or unlimited limit). For Sudden Hazards, your Safe Limit equals your ")
+            , Wikilink (unsafeNonEmptyText "Vigilance") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ".")
             ]
           )
     }
@@ -282,16 +287,26 @@ glossaryEntries =
     }
   ,   GlossaryEntry
     { canonical = "Vigilance"
-    , aliases = ["Vigilance Pool"]
+    , aliases = ["Vigilance Pool", "Vigilance Dial"]
     , slug = "vigilance"
     , category = "Pacing & Play Modes"
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "A pool of 0 to 4 cards maintained on the table during ")
+          ( TextRun Nothing (unsafeNonEmptyText "A standing alertness level (")
           NE.:|
-            [ Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " representing immediate alertness and physical readiness.")
+            [ TextRun (Just GameKeyword) (unsafeNonEmptyText "0")
+            , TextRun Nothing (unsafeNonEmptyText " to ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "4")
+            , TextRun Nothing (unsafeNonEmptyText ") maintained during ")
+            , Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " representing readiness against sudden danger. Determines your ")
+            , Wikilink (unsafeNonEmptyText "Safe Limit") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " on Sudden Hazards and your starting hand size when entering ")
+            , Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ", paid roughly every hour by expending cards from the top of your deck. Sleeping requires Vigilance ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "0")
+            , TextRun Nothing (unsafeNonEmptyText ".")
             ]
           )
     }
@@ -303,10 +318,20 @@ glossaryEntries =
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "Up to 1 card in your ")
+          ( TextRun Nothing (unsafeNonEmptyText "Up to ")
           NE.:|
-            [ Wikilink (unsafeNonEmptyText "Vigilance") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " pool kept face up, prepared by searching your deck outside of crisis.")
+            [ TextRun (Just GameKeyword) (unsafeNonEmptyText "1")
+            , TextRun Nothing (unsafeNonEmptyText " card searched from your deck outside of crisis and kept face up on the table, occupying ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "1")
+            , TextRun Nothing (unsafeNonEmptyText " slot of your ")
+            , Wikilink (unsafeNonEmptyText "Vigilance") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " (")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "1+")
+            , TextRun Nothing (unsafeNonEmptyText "). May be picked up as one of your draws for a ")
+            , Wikilink (unsafeNonEmptyText "Challenge") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " or when entering ")
+            , Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ".")
             ]
           )
     }

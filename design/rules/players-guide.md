@@ -77,33 +77,33 @@ This will result in a massive [[Impact]] and devastating consequences, likely ta
 
 ## The Art of Vigilance: Managing Adventuring Time
 
-Outside of combat, your deck functions as your party's stamina and endurance clock. How you manage your [[Vigilance]] pool during exploration dictates both your immediate readiness for sudden violence and your long-term stamina.
+Outside of combat, your deck functions as your party's stamina and endurance clock. How you manage your [[Vigilance]] level during exploration dictates both your immediate readiness for sudden violence and your long-term stamina.
 
-### The Vigilance Dial (0 to 4 Cards)
+### The Vigilance Dial (0 to 4)
 
-Your Vigilance pool size (from 0 to 4 cards) is not a static number—it is a tactical dial you adjust based on the danger of your surroundings:
+Your [[Vigilance]] level (`0` to `4`) is a tactical dial you adjust based on the danger of your surroundings. _(At a physical table, track it with a die, counter, or marker card—or turn the top `0–4` cards of your deck sideways as a visual cue.)_
 
-- **Raising Vigilance Anytime:** If you hear eerie noises, enter an unmapped dungeon wing, or take point on watch, you can deal additional cards from your deck to your Vigilance pool at any time (up to 4). Remember that cards dealt to the table are committed stamina: when it is time to pay for vigilance, your entire Vigilance pool will flush to the expended pile.
-- **Lowering Vigilance at the Flush:** Once dealt, cards cannot be returned to your draw deck. If you want to drop your vigilance to conserve stamina (e.g., reaching a secure campsite or safe road), you simply choose a lower size (like 0) when paying for vigilance.
-- **Peak Alertness (4 Cards):** You are walking on hair-trigger alert, eyes scanning every shadow. If an ambush strikes, you pick up a full 4-card tactical hand. However, maintaining this level of tension is exhausting: each time you pay for vigilance flushes 4 cards into your expended pile. In a standard 24-card deck, maintaining peak alertness triggers a full Fatigue Cycle roughly every 6 hours.
-- **Marching at Ease (0 Cards):** Packs are slung comfortably, and you are relaxing or chatting. Paying for vigilance costs **zero cards**—you can travel, explore, or rest indefinitely without fatiguing your deck. But if combat breaks out, you enter Crisis Time with an empty hand, spending Round 1 scrambling to react.
-- **Moderate Vigilance (1–3 Cards):** A middle ground for extended exploration through uncertain territory, balancing reaction speed against deck attrition.
+- **Raising Vigilance Anytime:** If you hear eerie noises, enter an unmapped dungeon wing, or take point on watch, you can raise your [[Vigilance]] at any time outside a challenge or crisis (up to `4`). When it is time to pay for vigilance, you will expend cards from the top of your deck equal to that level.
+- **Lowering Vigilance:** To drop your vigilance freely without extra cost, choose a lower level (such as `0`) when paying for vigilance at the hourly tick. If you want to relax early—such as reaching a secure camp to sleep (which requires [[Vigilance]] `0`)—you may lower your [[Vigilance]] at any time outside crisis by expending cards from the top of your deck equal to the decrease.
+- **Peak Alertness (Vigilance 4):** You are walking on hair-trigger alert, eyes scanning every shadow. If an ambush strikes, you draw a full 4-card opening tactical hand (and Sudden Hazards give you a `Safe Limit` of `4`). However, maintaining this level of tension is exhausting: each hourly payment expends `4` cards from your deck. In a standard 24-card deck, maintaining peak alertness triggers a full [[Fatigue Cycle]] roughly every 6 hours.
+- **At Ease (Vigilance 0):** Packs are slung comfortably, and you are relaxing, chatting, or sleeping. Paying for vigilance costs **zero cards**—you can travel, rest, or sleep without burning vigilance stamina. But if combat breaks out, you enter [[Crisis Time]] with an empty starting hand (and Sudden Hazards have a `Safe Limit` of `0`, pushing you straight into consequence causing deck flips).
+- **Moderate Vigilance (1–3):** A middle ground for extended exploration through uncertain territory, balancing reaction speed against deck attrition.
 
 ### The Burden of Plate
 
-Because a Fatigue Cycle adds **2 + Burden** [[Fatigue]] cards to your deck, heavily armored characters pay a much steeper price for high vigilance. An unencumbered scout (Burden 0) gains 2 Fatigue per cycle, while a knight in full harness (Burden 3) gains 5 Fatigue per cycle!
+Because a [[Fatigue Cycle]] adds **2 + [[Burden]]** [[Fatigue]] cards to your deck, heavily armored characters pay a much steeper price for high vigilance. An unencumbered scout (Burden 0) gains 2 Fatigue per cycle, while a knight in full harness (Burden 3) gains 5 Fatigue per cycle!
 
 This creates a natural, historical dynamic: knights take off their helms, rest their shields on pack horses, and lower their vigilance when not actively anticipating combat, while light scouts take point on high alert.
 
 ### Tactics of the Readied Card
 
-Readying a card (spending ~1 minute to search your deck for 1 card to place face up in your Vigilance pool) gives you guaranteed tactical readiness. This can be an Action card—like priming a heavy attack or a defensive parry before kicking down the door—or simply a high-value card for sudden Snap Checks.
+Readying a card (spending ~1 minute to search your deck for 1 card to place face up on the table near your deck) gives you guaranteed tactical readiness. This can be an Action card—like priming a heavy attack or a defensive parry before kicking down the door—or simply a high-value card for sudden threats.
 
-However, holding a readied card has a continuous cost: each time you pay for vigilance, you must discard 2 cards off the top of your deck to keep it.
+However, holding a [[Readied Card]] across hours has an extra stamina cost: when paying for vigilance, keeping it on the table costs **`1` extra card** from your deck (e.g., `5` cards total at [[Vigilance]] `4` instead of `4`).
 
 - **When to hold it:** When an encounter is imminent (e.g., breaching a room, stalking a patrol).
-- **When to let it go:** During long marches or when the path ahead is clear. Letting it flush back to discard saves your deck from rapid exhaustion.
-- **Preserving it through challenges:** During a Prepared [[Challenge]] or Sudden Hazard, you may leave your [[Readied Card]] untouched on the table (an untouched card does not modify the challenge). If you have armor or a forgiving [[Severity Table]], taking a blind flip from your deck instead of picking up your [[Readied Card]] can be worth it to keep a tutored card primed for an imminent fight—since expending it refills your [[Vigilance]] pool with a face-down card rather than a free search.
+- **When to let it go:** During long marches or when the path ahead is clear. Expending it as part of your normal vigilance payment saves your deck from rapid exhaustion.
+- **Preserving it through challenges:** During a Prepared [[Challenge]] or Sudden Hazard, you may leave your [[Readied Card]] untouched on the table (an untouched card does not modify the challenge). If you have armor or a forgiving [[Severity Table]], taking a blind flip from your deck instead of picking up your [[Readied Card]] can be worth it to keep a tutored card primed for an imminent fight.
 
 ### Navigating Adventuring Challenges
 
@@ -134,4 +134,4 @@ When the fiction allows a clean exit, you retain agency at every step:
 #### 4. Playing Approaches & Weathering Sudden Hazards
 
 - **Forming Stacks on the Fly:** Because cards enter your hand one at a time before you lock in your play, drawing a relevant [[Approach]] card (or [[Defend]] card during a Sudden Hazard) lets you pair it with cards already in hand as a [[Stack]] to boost [[Strength]], shift [[Color]], or soften [[Consequences]].
-- **Sudden Hazards:** When a trap or rockfall strikes without warning, you have no time to draw from your deck. Your [[Vigilance]] pool _is_ your margin of control. Pulling cards from [[Vigilance]] one at a time lets minor hazards cost only the alertness you actually need, leaving remaining face-down cards untouched on the table, and you immediately replace only the cards you lifted so your standing [[Vigilance]] stays intact.
+- **Sudden Hazards:** When a trap or rockfall strikes without warning, your [[Vigilance]] level _is_ your [[Safe Limit]]—your margin of control before scrambling into blind flips. Drawing cards one at a time up to your [[Vigilance]] lets minor hazards cost only the effort you actually need, without flushing your whole vigilance setting.

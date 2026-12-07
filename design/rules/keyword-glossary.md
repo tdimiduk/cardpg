@@ -36,7 +36,7 @@ How strong or powerful an action or hazard is. Set by a character's action card,
 
 ### Safe Limit
 
-The maximum number of cards you may draw into your hand (one at a time) when facing a Prepared [[Challenge]] in [[Adventuring Time]] before pushing into blind deck flips (default `4`). Tight or ballistic openings use a smaller Safe Limit (`1`–`2`, or `0` for pure blind gambles), while sustained endeavors or pure labor may have a higher or unlimited Safe Limit.
+The maximum number of cards you may draw into your hand when facing an [[Adventuring Time]] [[Challenge]] before pushing into blind deck flips. For Prepared [[Challenges]], the default is `4` (tight or ballistic openings use `1`–`2` or `0`; sustained endeavors or pure labor may use a higher or unlimited limit). For Sudden Hazards, your Safe Limit equals your [[Vigilance]].
 
 ### Consequence
 
@@ -87,15 +87,15 @@ Extended periods of rest, crafting, project advancement, and long-term recovery 
 
 ### Vigilance
 
-_Aliases: Vigilance Pool_
+_Aliases: Vigilance Pool, Vigilance Dial_
 
-A pool of 0 to 4 cards maintained on the table during [[Adventuring Time]] representing immediate alertness and physical readiness.
+A standing alertness level (`0` to `4`) maintained during [[Adventuring Time]] representing readiness against sudden danger. Determines your [[Safe Limit]] on Sudden Hazards and your starting hand size when entering [[Crisis Time]], paid roughly every hour by expending cards from the top of your deck. Sleeping requires Vigilance `0`.
 
 ### Readied Card
 
 _Aliases: Ready a Card_
 
-Up to 1 card in your [[Vigilance]] pool kept face up, prepared by searching your deck outside of crisis.
+Up to `1` card searched from your deck outside of crisis and kept face up on the table, occupying `1` slot of your [[Vigilance]] (`1+`). May be picked up as one of your draws for a [[Challenge]] or when entering [[Crisis Time]].
 
 ### Action
 

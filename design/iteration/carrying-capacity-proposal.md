@@ -49,7 +49,7 @@ $$L_{\text{container}} = W_{\text{container}} + A_{\text{container}} + \sum_{i \
 
 ### Armor: Unified `Worn Load` ($L_{\text{worn}}$)
 
-Wearing armor functions as a specialized body-worn suspension mode with a calibrated **`Worn Load` ($L_{\text{worn}}$)** on the exact same numerical `Load` scale as carried cargo (see [`carrying-capacity-benchmarks.md`](file:///home/tdimiduk/cardpg/cardpg/design/iteration/carrying-capacity-benchmarks.md) for full stress-test comparisons):
+Wearing armor functions as a specialized body-worn suspension mode with a calibrated **`Worn Load` ($L\_{\text{worn}}$)** on the exact same numerical `Load` scale as carried cargo (see [`carrying-capacity-benchmarks.md`](file:///home/tdimiduk/cardpg/cardpg/design/iteration/carrying-capacity-benchmarks.md) for full stress-test comparisons):
 
 - **No Double Taxing:** Because empirical metabolic multipliers for armor ([`combat-timelines-and-tempos.md`](file:///home/tdimiduk/cardpg/cardpg/design/research/extractions/combat-timelines-and-tempos.md), [`armor-penetration-and-ergonomics.md`](file:///home/tdimiduk/cardpg/cardpg/design/research/open-threads/armor-penetration-and-ergonomics.md)) already include the armor's gravitational mass, armor does not impose a separate `Intrinsic Burden` on top of its `Load`.
 - **No Stowing Paradox:** Because worn armor contributes its calibrated $L_{\text{worn}}$ to `Total Load`, taking off a gambeson, maille shirt, or standard harness and stowing it in a framed pack ($m_W = 0.75$) never increases your `Burden`.
@@ -96,11 +96,11 @@ For a standard Medium Humanoid ($M_{\text{size}} = 1.0, M_{\text{posture}} = 1.0
 
 #### Anatomical Multipliers ($M_{\text{size}}$, $M_{\text{posture}}$)
 
-- **$M_{\text{size}}$ (Size & Skeletal Mass):**
+- **$M\_{\text{size}}$ (Size & Skeletal Mass):**
   - _Small (Halfling, Goblin, ~38 kg):_ $\times 0.60 \implies \mathbf{9\text{ Load}}$ (Slight 7.2 / Fit 9.0).
   - _Medium (Human, Elf, Dwarf):_ $\times 1.00$ (Dwarves have a racial trait granting $\text{Frame} = 18\text{–}20$ due to heavy bone density).
   - _Large (Ogre, Troll, ~280 kg):_ $\times 3.00 \implies \mathbf{45\text{ to }54\text{ Load}}$.
-- **$M_{\text{posture}}$ (Skeletal Suspension):**
+- **$M\_{\text{posture}}$ (Skeletal Suspension):**
   - _Biped:_ $\times 1.00$.
   - _Equine Quadruped (Pony, Riding Horse):_ $\times 1.33\text{ to }\times 1.50$ (horizontal spine; aerobic limit capped at $15\%\text{–}20\%\text{ BWR}$; $\mathbf{36\text{ Load}}$ for pony, $\mathbf{72\text{ Load}}$ for warhorse).
   - _Pack Beast (Donkey, Mule):_ $\times 2.00$ (straight back, low withers, upright hooves; $\mathbf{36\text{ Load}}$ for 130 kg donkey, $\mathbf{75\text{ Load}}$ for 380 kg mule).

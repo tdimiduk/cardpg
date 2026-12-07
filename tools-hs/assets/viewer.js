@@ -50,8 +50,7 @@
         const msg = document.createElement("div");
         msg.className = "mermaid-error";
         msg.textContent =
-          "Mermaid render error: " +
-          (err && err.message ? err.message : String(err));
+          "Mermaid render error: " + (err && err.message ? err.message : String(err));
         block.insertBefore(msg, block.firstChild);
       }
     }
@@ -60,8 +59,7 @@
   const themeBtn = document.getElementById("theme-toggle");
   if (themeBtn)
     themeBtn.addEventListener("click", () => {
-      const next =
-        root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       if (next === "light") root.setAttribute("data-theme", "light");
       else root.removeAttribute("data-theme");
       localStorage.setItem("cardpg-theme", next);
@@ -79,8 +77,7 @@
         const match = !q || (el.dataset.path || "").includes(q);
         el.style.display = match ? "" : "none";
       });
-      if (q)
-        document.querySelectorAll(".tree-dir").forEach((d) => (d.open = true));
+      if (q) document.querySelectorAll(".tree-dir").forEach((d) => (d.open = true));
     });
   }
 
@@ -101,8 +98,7 @@
         if (!firstRow) firstRow = row;
       }
     }
-    if (firstRow)
-      firstRow.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (firstRow) firstRow.scrollIntoView({ behavior: "smooth", block: "center" });
   }
   highlightSourceHash();
   window.addEventListener("hashchange", highlightSourceHash);
@@ -165,10 +161,7 @@
     let html = '<div class="insp-id">[^' + esc(c.id) + "]</div>";
     html += '<div class="insp-meta">' + statusPill + srcKind + "</div>";
     if (c.locator) {
-      html +=
-        '<div class="insp-section-label">Locator</div><div>' +
-        esc(c.locator) +
-        "</div>";
+      html += '<div class="insp-section-label">Locator</div><div>' + esc(c.locator) + "</div>";
     }
     if (c.quote) {
       html +=
@@ -180,15 +173,10 @@
       const locLabel = c.sourceRelPath
         ? esc(c.sourceRelPath) +
           (c.startLine
-            ? "#L" +
-              c.startLine +
-              (c.endLine && c.endLine !== c.startLine ? "-L" + c.endLine : "")
+            ? "#L" + c.startLine + (c.endLine && c.endLine !== c.startLine ? "-L" + c.endLine : "")
             : "")
         : "Source Context";
-      html +=
-        '<div class="insp-section-label">Source Context — ' +
-        locLabel +
-        "</div>";
+      html += '<div class="insp-section-label">Source Context — ' + locLabel + "</div>";
       html += '<div class="insp-context">';
       for (const cl of c.contextLines) {
         html +=
@@ -204,15 +192,9 @@
     }
     html += '<div class="insp-links">';
     if (c.sourceUrl)
-      html +=
-        '<a class="btn btn-subtle" href="' +
-        esc(c.sourceUrl) +
-        '">Open Full Source →</a>';
+      html += '<a class="btn btn-subtle" href="' + esc(c.sourceUrl) + '">Open Full Source →</a>';
     if (c.sourceDocUrl)
-      html +=
-        '<a class="btn btn-subtle" href="' +
-        esc(c.sourceDocUrl) +
-        '">Open Cited Doc →</a>';
+      html += '<a class="btn btn-subtle" href="' + esc(c.sourceDocUrl) + '">Open Cited Doc →</a>';
     html += "</div>";
     inspBody.innerHTML = html;
     inspFooter.hidden = false;
@@ -246,20 +228,14 @@
       c.vetted = !!data.vetted;
       c.status = data.status;
       document
-        .querySelectorAll(
-          '.cite-badge[data-cite-id="' + CSS.escape(c.id) + '"]',
-        )
+        .querySelectorAll('.cite-badge[data-cite-id="' + CSS.escape(c.id) + '"]')
         .forEach((b) => {
           b.classList.toggle("cite-vetted", c.vetted);
           b.classList.toggle("cite-unverified", !c.vetted);
         });
       updateDocSummary();
       renderInspector(activeIdx, false);
-      showToast(
-        c.vetted
-          ? "Marked [^" + c.id + "] vetted"
-          : "Reset [^" + c.id + "] to unverified",
-      );
+      showToast(c.vetted ? "Marked [^" + c.id + "] vetted" : "Reset [^" + c.id + "] to unverified");
     } catch (err) {
       showToast("Request failed: " + err.message);
     }
@@ -273,8 +249,7 @@
   });
 
   if (btnVet) btnVet.addEventListener("click", () => setStatus("vet"));
-  if (btnUnverify)
-    btnUnverify.addEventListener("click", () => setStatus("unverify"));
+  if (btnUnverify) btnUnverify.addEventListener("click", () => setStatus("unverify"));
   const btnPrev = document.getElementById("btn-prev-cite");
   const btnNext = document.getElementById("btn-next-cite");
   const btnClose = document.getElementById("btn-close-inspector");
@@ -285,15 +260,11 @@
   if (btnPrev)
     btnPrev.addEventListener("click", () => {
       if (citations.length)
-        renderInspector(
-          (activeIdx - 1 + citations.length) % citations.length,
-          true,
-        );
+        renderInspector((activeIdx - 1 + citations.length) % citations.length, true);
     });
   if (btnNext)
     btnNext.addEventListener("click", () => {
-      if (citations.length)
-        renderInspector((activeIdx + 1) % citations.length, true);
+      if (citations.length) renderInspector((activeIdx + 1) % citations.length, true);
     });
   if (btnClose)
     btnClose.addEventListener("click", () => {
@@ -301,8 +272,7 @@
     });
   if (btnToggle)
     btnToggle.addEventListener("click", () => {
-      if (inspector.hidden && activeIdx < 0 && citations.length > 0)
-        renderInspector(0, false);
+      if (inspector.hidden && activeIdx < 0 && citations.length > 0) renderInspector(0, false);
       else inspector.hidden = !inspector.hidden;
     });
 
@@ -324,13 +294,10 @@
   function applyCiteMode() {
     document.body.classList.remove("cite-mode-dim", "cite-mode-hidden");
     if (modes[modeIdx] === "dim") document.body.classList.add("cite-mode-dim");
-    if (modes[modeIdx] === "hidden")
-      document.body.classList.add("cite-mode-hidden");
+    if (modes[modeIdx] === "hidden") document.body.classList.add("cite-mode-hidden");
     if (btnCiteMode)
       btnCiteMode.textContent =
-        "Citations: " +
-        modes[modeIdx][0].toUpperCase() +
-        modes[modeIdx].slice(1);
+        "Citations: " + modes[modeIdx][0].toUpperCase() + modes[modeIdx].slice(1);
   }
   if (btnCiteMode)
     btnCiteMode.addEventListener("click", () => {
@@ -340,33 +307,24 @@
 
   // Keyboard shortcuts
   document.addEventListener("keydown", (e) => {
-    if (
-      e.target &&
-      (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")
-    )
-      return;
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
     if (e.key === "/") {
       e.preventDefault();
       if (filterInput) filterInput.focus();
     } else if (e.key === "Escape" && inspector && !inspector.hidden) {
       inspector.hidden = true;
     } else if (e.key === "]") {
-      if (citations.length)
-        renderInspector((activeIdx + 1) % citations.length, true);
+      if (citations.length) renderInspector((activeIdx + 1) % citations.length, true);
     } else if (e.key === "[") {
       if (citations.length)
-        renderInspector(
-          (activeIdx - 1 + citations.length) % citations.length,
-          true,
-        );
+        renderInspector((activeIdx - 1 + citations.length) % citations.length, true);
     } else if (e.key === "n") {
       jumpNextUnverified();
     } else if (e.key === "c") {
       modeIdx = (modeIdx + 1) % modes.length;
       applyCiteMode();
     } else if (e.key === "i") {
-      if (inspector.hidden && activeIdx < 0 && citations.length)
-        renderInspector(0, false);
+      if (inspector.hidden && activeIdx < 0 && citations.length) renderInspector(0, false);
       else inspector.hidden = !inspector.hidden;
     } else if (
       e.key === "v" &&

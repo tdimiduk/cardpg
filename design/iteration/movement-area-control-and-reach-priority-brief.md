@@ -22,7 +22,7 @@ Our research synthesis ([`movement-interception-and-kinematics.md`](file:///home
 ### B. Why Sprinters Cannot "Arc Around" Defenders
 
 - **Curvilinear Limits:** Human runners are bounded by ground friction ($\mu \approx 0.6\text{–}1.0$) and lower-limb shear to a maximum centripetal acceleration of **0.8 to 1.2 g** ($7.8\text{–}11.8\text{ m/s}^2$).
-- **Minimum Turning Radius:** At $7.5\text{ m/s}$, the sharpest possible turn radius is **$r_{min} \approx 5.74\text{ meters}$**.
+- **Minimum Turning Radius:** At $7.5\text{ m/s}$, the sharpest possible turn radius is **$r\_{min} \approx 5.74\text{ meters}$**.
 - **Tactical Reality:** A sprinting runner **cannot physically curve around a defender at close range (1–2 m)**. Their path is locked in a straight line. Making a sharp 60°–90° cut forces the runner to brake violently, shedding **40% to 55% of forward velocity** and anchoring the plant foot for **340 to 460 ms**, turning the runner into an easy, exposed target.
 
 ### C. Impalement, Collision, and Reach

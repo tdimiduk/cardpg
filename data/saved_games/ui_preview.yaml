@@ -75,8 +75,7 @@ actors:
               yellow: 2
           id: 09d67969-6474-42b6-b31d-d35bcce25465
         - content:
-            attack:
-              "{Red}: Str = {Blue} → Attacks each round removing one card from
+            attack: "{Red}: Str = {Blue} → Attacks each round removing one card from
               stack each turn until empty"
             cost: 3
             name: Magma Missile
@@ -117,8 +116,7 @@ actors:
               yellow: 5
           id: 3852626b-deb9-4208-9c3a-95d911e14eb3
         - content:
-            attack:
-              "{Red}: Str = {Blue} - 1 → Atacks everyone in area first round,
+            attack: "{Red}: Str = {Blue} - 1 → Atacks everyone in area first round,
               then for 5 rounds anyone in area takes same attack"
             cost: 5
             name: The Floor is Lava
@@ -568,8 +566,7 @@ env:
     Breached Guard:
       name: Breached Guard
       notes: A severe penalty to defense.
-      passive:
-        When calculating Defense Strength, treat the highest value card in
+      passive: When calculating Defense Strength, treat the highest value card in
         your stack as 0
       rules:
         - "Task: Hammer Out (Check {Red} 8; Time 1 hour; Cost Hammer) → Remove this"
@@ -583,8 +580,7 @@ env:
     Compromised Leverage:
       name: Compromised Leverage
       notes: A severe penalty to offense.
-      passive:
-        When calculating Attack Strength, treat the highest value card in your
+      passive: When calculating Attack Strength, treat the highest value card in your
         stack as 0
       rules:
         - "Task: Set and Bind Wound (Check {Blue} 10; Time 1 hour) → Remove this"

@@ -16,7 +16,7 @@ import Data.Set qualified as Set
 import Data.Text (Text)
 import Data.Text qualified as Text
 import Data.Text.IO qualified as Text
-import Design.Prettier (runPrettier)
+import Design.Formatter (runFormatter)
 import System.Directory (doesDirectoryExist, doesFileExist, listDirectory)
 import System.Exit (exitFailure)
 import System.FilePath (takeFileName, (</>))
@@ -384,7 +384,7 @@ injectTable hubPath newTable = do
           let cleanAfter = Text.drop (Text.length endMarker) after
               newContent = before <> newTable <> cleanAfter
           Text.writeFile hubPath newContent
-          runPrettier [hubPath]
+          runFormatter [hubPath]
           return $ Right ()
         _ -> return $ Left "Could not find <!-- END_DENSITY_TABLE --> comment marker."
     _ -> return $ Left "Could not find <!-- START_DENSITY_TABLE --> comment marker."

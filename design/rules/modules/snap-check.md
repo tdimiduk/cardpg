@@ -8,9 +8,9 @@ Occasionally during Adventuring Time, the GM may call for a **Snap Check** to se
 
 ### **How to Resolve a Snap Check**
 
-The GM will declare a [[Color]] and a [[Strength]] (e.g., "Make a [[Yellow]] 8 Snap Check"). To succeed, you must meet or exceed that [[Strength]] by summing the values of the declared [[Color]] on the cards in your **Vigilance pool only** (including any readied card). You cannot flip additional cards from your deck.
+The GM will declare a [[Color]] and a [[Strength]] (e.g., "Make a [[Yellow]] 8 Snap Check"). Reveal cards from the top of your deck up to your **[[Vigilance]]** level (counting any [[Readied Card]] on the table as one of those cards). To succeed, the sum of the declared [[Color]] across those cards must meet or exceed the [[Strength]]. You cannot flip additional cards from your deck. Afterward, shuffle the revealed deck cards back into your deck _(a [[Readied Card]] stays on the table)_.
 
-- **Vigilance of 0 (Marching at Ease):** If your chosen Vigilance level is 0, you automatically fail all Snap Checks.
+- **Vigilance of 0 (at Ease):** If your chosen [[Vigilance]] level is 0, you automatically fail all Snap Checks.
 
 ### **Outcomes of a Snap Check**
 
@@ -69,12 +69,10 @@ Blue (Intellect, Lore, Discipline)
 
 ### **Advanced Technique: The Passive Check**
 
-For groups that want to increase immersion and model a character's truly passive awareness, you can use this variant. Instead of announcing a Snap Check, the GM can secretly check the players' Vigilance cards when an opportunity arises, preserving the element of surprise. This method removes the meta-knowledge that a check is even occurring, making the discovery feel more natural.
+For groups that want to increase immersion and model a character's truly passive awareness, you can use this variant. Instead of announcing a Snap Check, the GM can secretly check the top cards of each player's deck (up to their [[Vigilance]], including any [[Readied Card]]) when an opportunity arises, preserving the element of surprise. This method removes the meta-knowledge that a check is even occurring, making the discovery feel more natural.
+
 Procedure:
-Except for any readied card, it is critical that players do not know the contents of their face-down Vigilance cards. To perform a passive check at a physical table, use one of the following methods:
+- **On a digital tabletop:** The VTT can evaluate the top cards of each player's deck (equal to their [[Vigilance]], including any [[Readied Card]]) and report success directly to the GM without revealing anything to the players.
+- **At a physical table:** Discreetly peek at the top `V` cards of each player's deck (accounting for any [[Readied Card]]), or have players cut/shuffle after a check if you don't want card order to persist.
 
-- **The Quick Glance:** When a check is warranted, discreetly glance at the face-down cards of each player's Vigilance pool (adding any readied card) to determine their totals.
-- **The Discrete Tally:** For maximum discretion, keep a small note of each player's [[Red]], [[Yellow]], and [[Blue]] totals. When they pay for vigilance and deal a new Vigilance pool, ask to see the cards briefly so you can update your tally for the next opportunity.
-
-On a **digital tabletop**, this is simpler, as the GM can view player hands without their knowledge.
-If a player's hand meets the [[Strength]] you've set, you provide them with the information directly ("As you walk, you notice a glint of metal under a floorboard..."). If no one succeeds, you say nothing, and the game continues.
+If a player's total meets the [[Strength]] you've set, provide them with the information directly ("As you walk, you notice a glint of metal under a floorboard..."). If no one succeeds, say nothing, and the game continues.

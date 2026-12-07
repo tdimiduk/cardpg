@@ -9,8 +9,6 @@ export const config = {
   serverPort: Number(process.env.PLAYWRIGHT_SERVER_PORT || 3001),
   /** Base URL for Playwright tests */
   get baseURL() {
-    return (
-      process.env.PLAYWRIGHT_BASE_URL || `http://localhost:${this.appPort}`
-    );
+    return process.env.PLAYWRIGHT_BASE_URL || `http://localhost:${this.appPort}`;
   },
 };
