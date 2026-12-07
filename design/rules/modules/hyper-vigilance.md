@@ -10,20 +10,20 @@ In the core rules, characters maintain a **[[Vigilance]]** level of `0` to `4`, 
 
 ### The Concept: Pushing into Acute Threat Focus
 
-Standard Vigilance (0 to 4 cards) reflects a seasoned traveler's sustainable awareness: weapons slung or loosely carried, senses open, and pacing managed for hours on the march.
+Standard [[Vigilance]] (`0` to `4`) reflects a seasoned traveler's sustainable awareness: weapons slung or loosely carried, senses open, and pacing managed for hours on the march.
 
-**Hyper-Vigilance (5 or 6 cards)** represents an intense, adrenalized combat posture: weapons at the low ready, shields locked, ears straining at every shadow, and total focus fixed on an imminent threat. You are primed to strike or react the instant steel is drawn, but sustaining that level of acute tension rapidly exhausts your mind and body.
+**Hyper-Vigilance (`5` or `6`)** represents an intense, adrenalized combat posture: weapons at the low ready, shields locked, ears straining at every shadow, and total focus fixed on an imminent threat. You are primed to strike or react the instant steel is drawn, but sustaining that level of acute tension rapidly exhausts your mind and body.
 
 ### Tabletop Procedure
 
-1. **Entering Hyper-Vigilance:** Outside of [[Crisis Time]] or a challenge, you may raise your [[Vigilance]] dial to **5 or 6** (still including up to 1 [[Readied Card]] as normal).
+1. **Entering Hyper-Vigilance:** Outside of [[Crisis Time]] or a challenge, you may raise your [[Vigilance]] dial to **5 or 6** (you may still keep `1` [[Readied Card]] as normal).
 2. **The Accelerated 30-Minute Clock:** Whenever your [[Vigilance]] is set above 4, you must pay for vigilance **roughly every 30 in-game minutes** (instead of every hour):
-   - Expend cards from the top of your deck equal to your [[Vigilance]]. _(If you have a [[Readied Card]], either expend it as one of those cards, or keep it on the table by expending `1` extra card from your deck.)_
-   - Freely set your [[Vigilance]] level for the upcoming stretch.
-3. **Entering Crisis Time:** When danger erupts into [[Crisis Time]], draw your starting hand up to your [[Vigilance]] (including any [[Readied Card]]) before Round 1:
+   - Expend cards from the top of your deck equal to your [[Vigilance]].
+   - Freely set your [[Vigilance]] level for the upcoming stretch. _(If you have a [[Readied Card]] and stay at `1` or higher, you may expend `1` extra card from your deck to keep it; otherwise shuffle it back into your deck.)_
+3. **Entering Crisis Time:** When danger erupts into [[Crisis Time]], draw your starting hand up to your [[Vigilance]] (taking any [[Readied Card]] in place of a deck draw if you choose) before Round 1:
    - At Vigilance 5: You hold 5 cards + 2 cards drawn in the Plan Step = **7 cards in hand**.
    - At Vigilance 6: You hold 6 cards + 2 cards drawn in the Plan Step = **8 cards in hand** (one-third of your starting deck!).
-4. **Easing Off:** You may lower your [[Vigilance]] back down to 4 or lower at any time outside of crisis by expending cards from the top of your deck equal to the decrease. Once you return to 4 or lower, your payment interval returns to **roughly once per in-game hour** starting from that moment.
+4. **Easing Off:** When paying for vigilance at the 30-minute mark, you may lower your [[Vigilance]] back down to `4` or lower. Once you return to `4` or lower, your payment interval returns to **roughly once per in-game hour** starting from that moment.
 
 ---
 
@@ -69,17 +69,17 @@ This module directly reflects findings in cognitive psychology and military oper
 
 The party is stacked outside the iron doors of an ancient crypt. They hear chanting and the scraping of iron claws within.
 
-1. **Setting Hyper-Vigilance:** Before opening the door, the Ranger and Warrior push their dials to **Vigilance 6** and each spend a minute placing a readied weapon action face up on the table.
+1. **Setting Hyper-Vigilance:** Before opening the door, the Ranger and Warrior push their dials to **Vigilance 6** and each spend a minute and expend `1` card to place a readied weapon action face up on the table.
 2. **The Breach:** The Rogue picks the lock (resolving as a Prepared [[Challenge]]). The doors swing open, revealing a crypt-ghoul priest and three thralls.
 3. **Round 1 Hand:** Both the Ranger and Warrior pick up their [[Readied Card]], draw 5 more cards to reach their Vigilance of 6, and draw their 2 Plan Step cards, starting Round 1 with **8 cards**.
 4. **Resolution:** The Ranger plays a Cost 2 Action Stack to loose a volley of two arrows immediately; the Warrior establishes an active Shield Stance and intercepts a charging thrall. They dominate the opening exchange.
-5. **The Aftermath:** The fight lasts 3 rounds. When tension breaks, both expend unused hand cards. Because they spent roughly 15 minutes of in-game time in Hyper-Vigilance, remaining at Vigilance 6 for another 15 minutes would trigger their 6-card Hyper-Vigilance payment. Deciding the immediate threat is resolved, both players ease off to **Vigilance 2** (expending 4 cards from the top of their decks for the drop), returning to the standard 1-hour interval.
+5. **The Aftermath:** The fight lasts 3 rounds. When tension breaks, both expend unused hand cards. They remain at **Vigilance 6** while searching the crypt until the 30-minute mark hits, pay their 6-card Hyper-Vigilance payment, and ease off to **Vigilance 2**, returning to the standard 1-hour interval.
 
 ### Example 2: The Sentry on the Parapet
 
 During a siege, the GM establishes that enemy sappers or assassins might scale the wall at any moment.
 
-- The scout stands a **2-hour watch** at **Vigilance 6** with an arrow readied.
+- The scout stands a **2-hour watch** at **Vigilance 6** with bow in hand.
 - At the 30-minute mark, the scout pays 6 cards.
 - At the 60-minute mark, the scout pays 6 cards (12 total).
 - At the 90-minute mark, the scout pays 6 cards (18 total).

@@ -321,17 +321,13 @@ glossaryEntries =
           ( TextRun Nothing (unsafeNonEmptyText "Up to ")
           NE.:|
             [ TextRun (Just GameKeyword) (unsafeNonEmptyText "1")
-            , TextRun Nothing (unsafeNonEmptyText " card searched from your deck outside of crisis and kept face up on the table, occupying ")
-            , TextRun (Just GameKeyword) (unsafeNonEmptyText "1")
-            , TextRun Nothing (unsafeNonEmptyText " slot of your ")
+            , TextRun Nothing (unsafeNonEmptyText " card searched from your deck outside of crisis (requires ")
             , Wikilink (unsafeNonEmptyText "Vigilance") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " (")
+            , TextRun Nothing (unsafeNonEmptyText " ")
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "1+")
-            , TextRun Nothing (unsafeNonEmptyText "). May be picked up as one of your draws for a ")
-            , Wikilink (unsafeNonEmptyText "Challenge") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " or when entering ")
-            , Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ".")
+            , TextRun Nothing (unsafeNonEmptyText " and expending ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "1")
+            , TextRun Nothing (unsafeNonEmptyText " card from your deck) and kept face up on the table. May be taken into hand in place of a deck draw whenever you draw cards.")
             ]
           )
     }

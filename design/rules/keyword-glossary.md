@@ -95,7 +95,7 @@ A standing alertness level (`0` to `4`) maintained during [[Adventuring Time]] r
 
 _Aliases: Ready a Card_
 
-Up to `1` card searched from your deck outside of crisis and kept face up on the table, occupying `1` slot of your [[Vigilance]] (`1+`). May be picked up as one of your draws for a [[Challenge]] or when entering [[Crisis Time]].
+Up to `1` card searched from your deck outside of crisis (requires [[Vigilance]] `1+` and expending `1` card from your deck) and kept face up on the table. May be taken into hand in place of a deck draw whenever you draw cards.
 
 ### Action
 

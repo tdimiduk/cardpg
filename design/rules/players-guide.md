@@ -84,7 +84,7 @@ Outside of combat, your deck functions as your party's stamina and endurance clo
 Your [[Vigilance]] level (`0` to `4`) is a tactical dial you adjust based on the danger of your surroundings. _(At a physical table, track it with a die, counter, or marker card—or turn the top `0–4` cards of your deck sideways as a visual cue.)_
 
 - **Raising Vigilance Anytime:** If you hear eerie noises, enter an unmapped dungeon wing, or take point on watch, you can raise your [[Vigilance]] at any time outside a challenge or crisis (up to `4`). When it is time to pay for vigilance, you will expend cards from the top of your deck equal to that level.
-- **Lowering Vigilance:** To drop your vigilance freely without extra cost, choose a lower level (such as `0`) when paying for vigilance at the hourly tick. If you want to relax early—such as reaching a secure camp to sleep (which requires [[Vigilance]] `0`)—you may lower your [[Vigilance]] at any time outside crisis by expending cards from the top of your deck equal to the decrease.
+- **Lowering Vigilance:** You lower your [[Vigilance]] when paying for vigilance (at the hourly tick, or when the GM calls for a final payment before settling into camp to sleep).
 - **Peak Alertness (Vigilance 4):** You are walking on hair-trigger alert, eyes scanning every shadow. If an ambush strikes, you draw a full 4-card opening tactical hand (and Sudden Hazards give you a `Safe Limit` of `4`). However, maintaining this level of tension is exhausting: each hourly payment expends `4` cards from your deck. In a standard 24-card deck, maintaining peak alertness triggers a full [[Fatigue Cycle]] roughly every 6 hours.
 - **At Ease (Vigilance 0):** Packs are slung comfortably, and you are relaxing, chatting, or sleeping. Paying for vigilance costs **zero cards**—you can travel, rest, or sleep without burning vigilance stamina. But if combat breaks out, you enter [[Crisis Time]] with an empty starting hand (and Sudden Hazards have a `Safe Limit` of `0`, pushing you straight into consequence causing deck flips).
 - **Moderate Vigilance (1–3):** A middle ground for extended exploration through uncertain territory, balancing reaction speed against deck attrition.
@@ -97,12 +97,12 @@ This creates a natural, historical dynamic: knights take off their helms, rest t
 
 ### Tactics of the Readied Card
 
-Readying a card (spending ~1 minute to search your deck for 1 card to place face up on the table near your deck) gives you guaranteed tactical readiness. This can be an Action card—like priming a heavy attack or a defensive parry before kicking down the door—or simply a high-value card for sudden threats.
+Readying a card (spending ~1 minute and expending `1` card from the top of your deck to search for `1` card to place face up on the table near your deck) gives you guaranteed tactical readiness. This can be an Action card—like priming a heavy attack or a defensive parry before kicking down the door—or simply a high-value card for sudden threats.
 
-However, holding a [[Readied Card]] across hours has an extra stamina cost: when paying for vigilance, keeping it on the table costs **`1` extra card** from your deck (e.g., `5` cards total at [[Vigilance]] `4` instead of `4`).
+Holding a [[Readied Card]] across hours carries the same stamina upkeep: when paying for vigilance, keeping it on the table costs **`1` extra card** from your deck (e.g., `5` cards total at [[Vigilance]] `4` instead of `4`).
 
 - **When to hold it:** When an encounter is imminent (e.g., breaching a room, stalking a patrol).
-- **When to let it go:** During long marches or when the path ahead is clear. Expending it as part of your normal vigilance payment saves your deck from rapid exhaustion.
+- **When to let it go:** During long marches or when the path ahead is clear. Shuffling it back into your deck instead of paying to keep it saves your deck from rapid exhaustion.
 - **Preserving it through challenges:** During a Prepared [[Challenge]] or Sudden Hazard, you may leave your [[Readied Card]] untouched on the table (an untouched card does not modify the challenge). If you have armor or a forgiving [[Severity Table]], taking a blind flip from your deck instead of picking up your [[Readied Card]] can be worth it to keep a tutored card primed for an imminent fight.
 
 ### Navigating Adventuring Challenges
