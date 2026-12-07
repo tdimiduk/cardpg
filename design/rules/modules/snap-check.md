@@ -36,11 +36,11 @@ Call for a Snap Check when you want to see if a character notices a fleeting det
 
 ### **Snap Checks and Surprise**
 
-One of the most common uses for a Snap Check is to determine if characters notice an impending ambush. This is a key moment where the check's outcome directly influences the transition into Crisis Time.
+One of the most common uses for a Snap Check is to determine if characters notice an impending ambush. This is a key moment where the check's outcome directly influences the transition into [[Crisis Time]].
 
-- **Example (Spotting an Ambush):** The party is traveling through a dense forest. You have a goblin ambush waiting. You call for a [[Yellow]] 10 Snap Check\*\* to see if anyone spots the signs.
-  - **Success:** A successful character notices something amiss—a freshly broken twig, a patch of unnaturally disturbed leaves, or the faint glint of a rusty blade in the shadows. **The party gains the advantage.** They can choose to enter Crisis Time on their own terms, granting them at least one round of preparation or action before the goblins are aware they've been spotted.
-  - **Failure:** The party notices nothing. **The ambushers gain the advantage.** You can either have both sides become aware of each other simultaneously (a state of "Mutual Awareness," proceeding to a standard Crisis Time round), or, for a more dangerous encounter, you can grant the goblins a full surprise round where they get to act before the players can.
+- **Example (Spotting an Ambush):** The party is traveling through a dense forest. You have a goblin ambush waiting. You call for a [[Yellow]] 10 Snap Check to see if anyone spots the signs.
+  - **Success:** A successful character notices something amiss—a freshly broken twig, a patch of unnaturally disturbed leaves, or the faint glint of a rusty blade in the shadows. **The party avoids Surprise.** They can enter [[Crisis Time]] on their own terms—either engaging normally, preparing before the goblins realize they've been spotted, or turning the tables to surprise the ambushers.
+  - **Failure:** The party notices nothing and walks into the trap. Enter [[Crisis Time]] normally if the goblins give themselves away as they spring, or with the party **Surprised** (see [Transitions](../core-rules.md#transitions)), skipping Round 1's Plan Step and defending only with their starting hands from [[Vigilance]].
 
 ### **Examples in Play**
 
