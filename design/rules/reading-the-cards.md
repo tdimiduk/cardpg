@@ -21,31 +21,36 @@ These are used during [[Crisis Time]] (combat or tense situations). When played 
 
 - **`Defend: ...`**
   - _Example:_ `Defend {Red}: Strength = {Red} + 1`
-  - **Usage:** Play this card from hand in response to an incoming attack.
-  - **Effect:** Modifies your defense as described by its rules text (for example, `Strength = {Color} + Mod` generates defensive [[Strength]] equal to the sum of that [[Color]] across the [[Action Stack]] plus the modifier).
+  - **Usage:** Play this card from hand in response to an incoming attack in [[Crisis Time]] or a sudden hazard in [[Adventuring Time]].
+  - **Effect:** Modifies your resolution as described by its rules text (for example, `Strength = {Color} + Mod` generates [[Strength]] equal to the sum of that [[Color]] across the [[Stack]] plus the modifier).
 
 - **`Action: [Name] ... -> [Effect]`**
   - **Usage:** Declare this action during the Plan Step to perform a special maneuver or address a condition.
   - **Resolution:** If the action specifies a colored requirement (e.g. `Spend {Red} 10`), meet that [[Strength]] through your declared action or [[Action Stack]].
   - _Example:_ `Action: Push Through (Spend {Red} 10) -> Remove this card.`
 
-### 2. Narrative Tasks (`Task`)
+### 2. Adventuring Abilities (`Approach`, `Task`)
 
-These are used during [[Adventuring Time]] (exploration, downtime, or safe moments). They take minutes or hours to complete.
+These are used during [[Adventuring Time]] (exploration, investigation, social scenes, and downtime).
+
+- **`Approach: ...`**
+  - _Example:_ `Approach {Yellow}: Strength = {Yellow} + 2`
+  - **Usage:** Play this card as a [[Stack]] from your challenge hand during an Adventuring [[Challenge]] (other than a sudden hazard).
+  - **Effect:** Modifies how you tackle the obstacle (for example, boosting [[Strength]], shifting the applicable [[Color]], or softening [[Consequences]]).
 
 - **`Task: [Name] ({Color} X, [Time]) -> [Effect]`**
-  - **Usage:** You spend the specified `[Time]` performing the activity.
-  - **Resolution:** You must perform a [[General Action]] check. Flip cards from the top of your deck until their total `{Color}` value equals or exceeds `X`.
-  - **Risk:** If you flip too many cards, you may suffer Consequences (like Fatigue or Minor Wound) based on your Defense.
-  - _Example:_ `Task: First Aid ({Blue} 3, 1 min) -> Remove this card.`
+  - **Usage:** Spend the specified `[Time]` performing the activity (from a card on the table, on a Status card, or in your deck).
+  - **Resolution:** If the [[Task]] specifies a `{Color}` and [[Strength]] `X`, resolve it as an Adventuring [[Challenge]]—drawing up to `4` cards one at a time, then flipping from your deck if needed to meet `X`.
+  - **Risk:** Each card flipped from your deck increases the [[Severity]] of the resulting [[Consequence]] (unless modified by a [[Severity Table]] or card text).
+  - _Example:_ `Task: First Aid ({Blue} 9, 10 min) -> Remove this card.`
 
 ### 3. Passive & Triggered Rules
 
 These rules are always active as long as the card is in play (on the table or in your hand, depending on the card type).
 
 - **`Passive: ...`**
-  - **Usage:** Always in effect. Usually provides a bonus to stats or armor.
-  - _Example:_ `Passive: +1 Defense against Physical attacks.`
+  - **Usage:** Always in effect. Usually provides a continuous modifier or [[Severity Table]].
+  - _Example:_ `Passive: Reduce [[Severity]] by 1 against Physical attacks.`
 
 - **`When [Trigger] -> [Effect]`**
   - **Usage:** Happens automatically immediately after the `[Trigger]` condition is met.
@@ -54,6 +59,6 @@ These rules are always active as long as the card is in play (on the table or in
 
 ## Reading Symbols
 
-- **{Red} (Square):** Force, Endurance, Presence.
-- **{Yellow} (Circle):** Speed, Precision, Cunning.
-- **{Blue} (Diamond):** Intellect, Planning, Discipline.
+- **{Red} (Square):** Force, Endurance, Presence, Passion, Dominion.
+- **{Yellow} (Circle):** Speed, Precision, Perception, Cunning, Finesse.
+- **{Blue} (Diamond):** Intellect, Planning, Discipline, Lore, Intrigue.

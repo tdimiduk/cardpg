@@ -70,25 +70,24 @@ Drawing one card at a time into hand models **working under control**; crossing 
 
 The [[Strength]] formula provides a baseline for a fresh character. When adjudicating for a character who is already injured or fatigued, you must be aware of two factors: their degraded performance and the escalating stakes. A character with Status Cards clogging their deck or Condition Cards penalizing their actions is operating at a lower capacity. Be mindful that a challenge that is a mere "warning shot" for a fresh character might now be potentially lethal for a wounded one. Whether you choose to lower the [[Strength]] to reflect their struggle or "let it ride" to emphasize the harshness of the world is a key tonal choice for you to make as GM.
 
-#### Advanced Adjudication: Group Actions & Coordinated Retreats
+#### Advanced Adjudication: Group Challenges & Coordinated Retreats
 
-The General Action system is a powerful tool that scales beyond individual tasks. You can use it to resolve complex maneuvers undertaken by the entire party, turning a potentially chaotic situation into a single, dramatic resolution. The key is to identify which character is leading the effort and what [[Color]] their approach represents.
+Adventuring [[Challenges]] scale beyond individual tasks. You can use a single [[Challenge]] to resolve complex maneuvers undertaken by the entire party, turning a potentially chaotic situation into one dramatic resolution. The key is to identify which character is leading the effort and what [[Color]] their approach represents.
 
 **Case Study: The Coordinated Retreat**
 
 - **The Situation:** The party has been ambushed by foes in a tactically superior position (e.g., on a high ridge or behind fortified cover). They are pinned down and decide they need to pull back to a more defensible position in an orderly fashion, creating openings for each other as they move. This is not a panicked rout; it is a tactical maneuver.
 
 - **Your Adjudication:**
-  1.  **Identify the Leader and the Approach:** The party's veteran warrior takes command, directing the others on when to move and when to press the enemy. This is an act of battlefield analysis and coordination. You rule that this is a [[Blue]] action, representing the intellect and planning required to execute the maneuver. The warrior is the one who will perform the General Action on behalf of the group.
-  2.  **Set the [[Strength]]:** You determine the base difficulty is **Challenging ([[Strength]] 25)**. However, the ambushers have a significant advantage and are actively attacking, so you increase the difficulty, setting the final [[Strength]] at **35**.
-  3.  **Resolve the Action:** The warrior's player resolves the [[Blue]] 35 General Action as normal, flipping cards to meet the [[Strength]] and determining consequences based on their [[Defense]].
+  1.  **Identify the Leader and the Approach:** The party's veteran warrior takes command, directing the others on when to move and when to press the enemy. This is an act of battlefield analysis and coordination. You rule that this is a [[Blue]] [[Challenge]], representing the intellect and planning required to execute the maneuver. The warrior resolves the [[Challenge]] on behalf of the group.
+  2.  **Set the [[Strength]]:** You determine the base difficulty is **Challenging ([[Strength]] `12`)**. However, the ambushers have a significant advantage and are actively firing on them, so you raise the final [[Strength]] to **Very Difficult (`18`)**.
+  3.  **Resolve the Challenge:** The warrior's player resolves the [[Blue]] `18` Adventuring [[Challenge]] as normal.
+- **Interpreting the Outcome:** The [[Consequence]] (or lack thereof) now applies to the entire group's retreat.
+  - **Clean Success (`0` Flips):** The warrior's plan is flawless. The party executes a clean fighting withdrawal, with some members harrying the enemy while others fall back. They reach the new position safely.
+  - **Minor or Moderate Setback (`Severity 1`–`2`):** The retreat succeeds, but at a cost—such as `Exposed Position` (the new cover is thinner than hoped), `Dropped Pack` (someone loses vital gear in the haste), or a minor wound from a parting shot.
+  - **Severe or Catastrophic Complication (`Severity 3`–`4+`):** The withdrawal goes badly wrong—a disorganized rout that separates the party, or a key character suffering a severe injury like a shattered ankle that turns the retreat into a desperate rescue.
 
-- **Interpreting the Outcome:** The consequences (or lack thereof) now apply to the entire group's retreat.
-  - **Success (0 Consequences):** The warrior's plan is flawless. The party executes a perfect fighting withdrawal, with some members harrying the enemy and keeping them occupied while others fall back. They reach the new position safely.
-  - **Success at a Cost (1-2 Consequences):** The retreat is successful, but costly. A consequence card might be `Exposed Position` (the new cover isn't as good as they thought), `Dropped Pack` (in the haste, someone loses vital gear), or a minor `Wound` for one character from a parting shot.
-  - **Success with Severe Complications (3+ Consequences):** The plan goes badly wrong. The consequence might be a `Failure`, resulting in a disorganized rout where the party is separated. Or, a key character might suffer a severe `Injury` like a `Shattered Ankle`, turning the tactical retreat into a desperate rescue mission.
-
-By framing the complex group maneuver as a single General Action, you maintain the game's narrative momentum while creating a tense, high-stakes moment that hinges on the designated leader's cool-headedness and planning. This approach can be applied to many group activities, such as "Sneak past the guards," "Sail through the storm," or "Coordinate a diversion."
+By framing the complex group maneuver as a single [[Challenge]], you maintain the game's narrative momentum while creating a tense, high-stakes moment that hinges on the designated leader's cool-headedness and planning. This approach applies to many group activities, such as "Sneak past the guards," "Sail through the storm," or "Coordinate a diversion."
 
 #### Adjudicating Narrative Actions
 
@@ -106,18 +105,16 @@ Use the printed modifiers on a player's Action Cards as your benchmark. When a p
 
 The principle of **Symmetrical Design** is most critical during Crisis Time, where NPCs and monsters use the same rules as player characters to ensure a fair and engaging tactical challenge. Outside of direct conflict, your application of the rules for NPCs should be a flexible tool, not a burden.
 
-You are not expected to track the card flow and resources of every NPC in the background. Instead, use their mechanics to serve the narrative. You might call for an NPC to resolve a [[General Action]] when they are "on-camera" and the outcome is uncertain, or when you want to inject a moment of chance to see what complications arise from their off-screen efforts.
+You are not expected to track the card flow and resources of every NPC in the background. Instead, use their mechanics to serve the narrative. You might call for an NPC to resolve a [[Challenge]] when they are "on-camera" and the outcome is uncertain, or when you want to inject a moment of chance to see what complications arise from their off-screen efforts.
 
 To make the world feel dynamic and alive, consider having antagonists enter a scene already weakened. Perhaps they are nursing a Wound from a previous fight or have several Fatigue cards in their deck from a long pursuit. This signals that the world doesn't wait for the players to act.
 
 #### Designing Mooks & Minions
 
-You can create a wide variety of opponents by manipulating their core math, not by adding new rules. For fragile minions, [[Resilience]] is your most powerful tool.\*\*
+You can create a wide variety of opponents by adjusting their decks, armor, and [[Severity]] thresholds rather than adding new rules:
 
-- A character with [[Resilience]] 1\*\* will suffer a new severity level with every consequence, making them decline rapidly.
-- A character with [[Resilience]] 0\*\* is taken out by the very first consequence they suffer. This is the perfect tool for creating minions who are threatening on offense but can be dispatched in a single, satisfying blow, minimizing your need to track them.
-
-A common pitfall is setting [[Defense]] too low. Because [[Defense]] and [[Resilience]] have a multiplicative effect, a very low [[Defense]] can make an enemy trivially easy to defeat. A weak goblin with [[Defense]] 3** and [[Resilience]] 0** is an excellent template: they can still be a threat while they're active, but a single solid hit will remove them from the fight.
+- **Fragile Minions:** Treat weak mooks (such as goblins or untrained thugs) as taken out by **any [[Consequence]]** (`Severity 1+`) or by a single `Severity 2+` hit. They can still pose a real threat on offense when they commit cards to an attack, but a single solid blow removes them from the fight without requiring you to track lingering conditions.
+- **Armored or Tough Foes:** Give elite opponents armor or a forgiving [[Severity Table]] (shifting flip counts to lower [[Severity]]) so they can absorb glancing blows and stay in the fight across multiple exchanges.
 
 #### Managing NPC Decks
 
@@ -129,7 +126,7 @@ Consequences are the heart of the game's "Success at a Cost" model. Your role is
 
 #### Failure is a Consequence, Not a Default
 
-Remember, a player attempting a General Action is assumed to succeed at their immediate goal. Outright failure should only occur when a player draws a Consequence Card that explicitly says so. This should be a rare and impactful event, reserved for high-severity outcomes.
+Remember, a player facing an Adventuring [[Challenge]] is assumed to succeed at their immediate goal unless they bail out. Outright failure should only occur when a player draws a [[Consequence]] card that explicitly says so.
 
 #### Status vs. Condition Cards
 
@@ -140,14 +137,14 @@ While both card types represent harm, they operate on different time scales and 
 
 #### The Scale of Severity
 
-While specific outcomes are determined by the Consequence Deck in use, each severity level has a clear narrative purpose. Remember that these effects are cumulative; a character suffering from a Severity 3 consequence is likely also dealing with the stacked penalties of multiple Severity 1 and 2 conditions.
+While specific outcomes are determined by the Consequence Deck in use, each [[Severity]] tier has a clear narrative purpose:
 
-- **Severity 1 (Acceptable Costs):** These are the expected hindrances of a fight. They are noticeable penalties that a character can and should expect to push through to achieve victory. They don't necessarily signal a need for a change in strategy, unless they are being handed out far too easily.
-- **Severity 2 (The Turning Point):** These consequences impose significant constraints and should make a character feel vulnerable. A player taking a severity 2 consequence is on notice that they are at risk of being taken out if they take further attacks.
-- **Severity 3 (Taken out)** The resolution of the conflict for that character.
-  - **For Most Enemies:** Do not draw a card. The enemy is simply defeated. Depending on the your preferences and the scene and campaign tone either Invite the player who delivered the blow to describe the finish ("Do you kill him, knock him out, or force him to yield?") or narrate the foe's demise yourself. Remove the model from play immediately to keep the pace high.
-
-  - **For PCs and Major Villains:** Draw a Severity 3 Consequence Card. This state effectively removes them from the conflict as a combatant, though they may retain limited agency to crawl or speak final words (e.g. `Unconsious`, `Trapped`, `Bleeding out`). They remain in the scene as a narrative focus, often turning into an objective that must be protected or stabilized.
+- **[[Severity 1]] (Minor):** Fleeting friction or a light setback. These are the expected costs of a hard fight or risky task—noticeable hindrances that a character can push through.
+- **[[Severity 2]] (Moderate):** Meaningful impairment or a persistent complication. These consequences impose real constraints and put a character on notice that pressing further carries serious danger.
+- **[[Severity 3]] (Severe):** Major structural trauma or a crisis-grade setback. A character suffering a Severity 3 consequence is badly compromised and must adapt or disengage before the situation turns fatal.
+- **[[Severity 4]]+ (Catastrophic):** Actionable incapacitation or a rescue clock in lethal threats, or hard task failure with complications / a blown opportunity on non-lethal [[Challenges]].
+  - **For Most Enemies:** Do not draw a card. The enemy is simply defeated. Depending on your table's tone, either invite the player who delivered the blow to describe the finish ("Do you kill him, knock him out, or force him to yield?") or narrate the foe's defeat yourself. Remove them from play immediately to keep the pace high.
+  - **For PCs and Major Villains:** Draw a `Severity 4+` [[Consequence]] card. This effectively removes them from the conflict as an active combatant, though they may retain limited agency to crawl or speak final words (e.g., `Unconscious`, `Trapped`, `Bleeding Out`). They remain in the scene as a narrative focus, often turning into an objective that must be protected or stabilized.
 
 ## Part 2: Managing the Flow of Play
 
@@ -155,7 +152,7 @@ One of your most important roles as GM is to manage the game's pacing and narrat
 
 ### 2.1. Running Adventuring Time
 
-Adventuring Time is the default mode of play, covering exploration, travel, and social encounters. Characters are not acting under immediate pressure, so you resolve their actions with [[General Actions]] as needed.
+Adventuring Time is the default mode of play, covering exploration, travel, and social encounters. Characters are not acting under immediate round-by-round pressure, so you resolve obstacles and tasks as Adventuring [[Challenges]] as needed.
 
 #### Pacing: Upkeep
 
@@ -176,7 +173,7 @@ As the GM, calling for [[Upkeep]] is your primary pacing tool. It paces active t
 
 - **Arduous Terrain and Hazards:**
   - Obstacles, difficult terrain, or weather that slow the party down simply consume more in-game time (e.g., slogging through a flooded fen takes 2 hours instead of 1). Advancing the game clock burns torches, consumes daylight, and triggers [[Upkeep]] naturally.
-  - For acute physical hazards that don't take hours (such as freezing river crossings, toxic spores, or rockfalls), test the party using [[General Actions]] or direct consequences rather than manipulating the clock.
+  - For acute physical hazards that don't take hours (such as freezing river crossings, toxic spores, or rockfalls), test the party using Adventuring [[Challenges]] (or sudden hazards) rather than manipulating the clock.
 
 ### 2.2. Running Crisis Time
 
@@ -201,9 +198,9 @@ An NPC's hand of cards represents their available tactical options and current f
 
 ### 2.3. The Flexible Resolution Scale: Your Pacing Tool
 
-The choice between resolving a situation with a single General Action or entering full Crisis Time is your most powerful tool for controlling the game's pacing. This is a collaborative decision you should make with your players.
+The choice between resolving a situation with a single Adventuring [[Challenge]] or entering full [[Crisis Time]] is your most powerful tool for controlling the game's pacing. This is a collaborative decision you should make with your players.
 
-- **Use a General Action...** when the outcome is more important than the process. A scuffle with bar thugs could be a single Red General Action to "Intimidate them into backing down." The risk is consolidated into one roll, making it faster but potentially more swingy.
+- **Use an Adventuring [[Challenge]]...** when the outcome is more important than the process. A scuffle with bar thugs could be a single [[Red]] [[Challenge]] to "Intimidate them into backing down." The risk is consolidated into one resolution, making it faster but potentially more swingy.
 - **Enter Crisis Time...** when the moment-to-moment decisions are the heart of the drama. A duel with a sworn rival, a desperate defense against a monster, or a tense negotiation with a queen are all excellent candidates for Crisis Time. It's more resource-intensive but gives players greater control over the outcome.
 
 #### Transitioning Between Modes
@@ -228,7 +225,7 @@ This section provides the tools and frameworks for campaign and adventure constr
 A core principle of the game is **Modular Design**. The rules you've read in Parts 1 and 2 represent the core engine—a simple, robust foundation for resolving actions. On top of this foundation, you can add optional modules to add depth and tailor the game's tone to your group's preferences. This is your primary tool for creating a **Curated Experience**.
 Think of your campaign as having a set of dials you can tune:
 
-- **Consequence Decks:** This is the most common and impactful module. The core rules will provide a handful of decks to get you started, likely including a general-purpose "Physical Harm" deck for combat and a "General Actions" deck for other challenges. From there, you can increase the specificity to better match your campaign's tone. You might use decks tailored to each [[Color]] (Red, [[Yellow]], Blue) to reflect the different risks of forceful vs. subtle actions, or get even more granular with decks for specific damage types (Piercing, Fire) or challenge types (Social, Wilderness). The decks you choose to include fundamentally change the game's stakes.
+- **Consequence Decks:** This is the most common and impactful module. The core rules will provide a handful of decks to get you started, likely including a general-purpose "Physical Harm" deck for combat and an "Adventuring Challenges" deck for other obstacles. From there, you can increase the specificity to better match your campaign's tone. You might use decks tailored to each [[Color]] ([[Red]], [[Yellow]], [[Blue]]) to reflect the different risks of forceful vs. subtle actions, or get even more granular with decks for specific damage types (Piercing, Fire) or challenge types (Social, Wilderness). The decks you choose to include fundamentally change the game's stakes.
 - **Advanced Rules Modules:** You can add more detailed subsystems for specific pillars of play.
   - A **Tactical Movement** module could introduce rules for zones, range bands, or a tactical grid to add more depth to positioning in combat.
   - A **Faction & Intrigue** module might add rules for managing alliances and long-term schemes.
@@ -275,16 +272,16 @@ Let's revisit the chasm challenge using this framework. The players enter a cham
 **(Challenge Card 3.1)**
 _A wide, deep chasm splits the ancient hall. A single, crumbling stone bridge, slick with moss, spans the gap. It looks treacherous._
 
-- **Leap the Chasm:** Task (Red 25)
-- **Cross the Bridge:** Task ([[Yellow]] 22)
+- **Leap the Chasm:** [[Task]] ([[Red]] `15`, no bail-out after card `2`)
+- **Cross the Bridge:** [[Task]] ([[Yellow]] `13`)
 
 This gives the players two immediate, obvious options. Now, let's look at your private notes in your **GM's Guide**:
-**(GM Guide \- 3.1)**
+**(GM Guide - 3.1)**
 
-- **Secret:** A character who examines the bridge's architecture and succeeds on a **Task (Blue 18)** will notice the keystone is an illusion. A nearby statue has a hidden switch that activates a solid, magical bridge.
+- **Secret:** A character who examines the bridge's architecture and succeeds on a **[[Task]] ([[Blue]] `11`)** will notice the keystone is an illusion. A nearby statue has a hidden switch that activates a solid, magical bridge.
 - **Adjudication:**
   - _Rope/Grapple:_ The far side has poor anchor points. Add the "Falling Rocks" consequence to the deck for this attempt.
-  - _Climbing:_ The walls are sheer and slick. This is a Very Difficult Task ([[Strength]] 35+).
+  - _Climbing:_ The walls are sheer and slick. This is a Very Difficult [[Task]] ([[Strength]] `18`–`20`).
 
 This structure gives you the best of both worlds: clear, actionable information for the players, and the hidden depth and adjudication support you need to run a dynamic and reactive encounter.
 

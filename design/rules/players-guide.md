@@ -46,8 +46,8 @@ For a rogue or skirmisher, passing does not mean standing idle—it represents s
 
 A major tactical divide exists between heavily armored warriors and lightly armored specialists (rogues, mages):
 
-- **Heavy Armor Resilience:** A knight in plate (`Defense 3`) who spends their entire hand on a mighty attack can afford to take incoming blows via deck flips. Their armor absorbs the Impact, suffering at most a minor scrape.
-- **Light Armor Fragility:** An unarmored or lightly geared character (`Defense 1`) who spends every card in hand goes completely **"shields down."** If targeted while empty-handed, every flipped card from their deck becomes a direct consequence, risking catastrophic injury or incapacitation.
+- **Heavy Armor Resilience:** A knight in heavy plate (whose armor provides a forgiving [[Severity Table]]) who spends their entire hand on a mighty attack can afford to take incoming blows via deck flips, turning multiple flips into at most a minor scrape.
+- **Light Armor Fragility:** An unarmored or lightly geared character (with no armor mitigation) who spends every card in hand goes completely **"shields down."** If targeted while empty-handed, every flipped card from their deck escalates [[Severity]] directly, risking catastrophic injury or incapacitation.
 
 Because of this, smart rogues and spellcasters often save **more cards than the attack's printed Cost**. By building a larger hand, you retain a **defensive buffer**—keeping back a reaction card (like a lightning dodge, parry, or barrier ward) to protect yourself against disaster without aborting your buildup.
 
