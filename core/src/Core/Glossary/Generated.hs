@@ -293,7 +293,9 @@ glossaryEntries =
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "4")
             , TextRun Nothing (unsafeNonEmptyText ") maintained during ")
             , Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " representing readiness against sudden danger. Determines how many cards you may draw on Sudden Hazards and your starting hand size when entering ")
+            , TextRun Nothing (unsafeNonEmptyText " representing how much of your ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "4")
+            , TextRun Nothing (unsafeNonEmptyText "-card focus you keep ready against sudden danger. Sets your draw cap on sudden hazards and your starting hand size when entering ")
             , Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
             , TextRun Nothing (unsafeNonEmptyText ", paid during ")
             , Wikilink (unsafeNonEmptyText "Upkeep") Nothing
@@ -442,7 +444,7 @@ glossaryEntries =
             , Wikilink (unsafeNonEmptyText "Attack") Nothing
             , TextRun Nothing (unsafeNonEmptyText " in ")
             , Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " or a Sudden Hazard in ")
+            , TextRun Nothing (unsafeNonEmptyText " or a sudden hazard in ")
             , Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
             , TextRun Nothing (unsafeNonEmptyText "\8212to modify resolution to your benefit (for example, adding a ")
             , Wikilink (unsafeNonEmptyText "Strength") Nothing
@@ -463,9 +465,9 @@ glossaryEntries =
           ( TextRun Nothing (unsafeNonEmptyText "A keyworded card ability played as a ")
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Stack") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " from your challenge hand when facing a Standard ")
+            , TextRun Nothing (unsafeNonEmptyText " from your challenge hand when facing an Adventuring ")
             , Wikilink (unsafeNonEmptyText "Challenge") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " in ")
+            , TextRun Nothing (unsafeNonEmptyText " (other than a sudden hazard) in ")
             , Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
             , TextRun Nothing (unsafeNonEmptyText " to modify how you tackle the obstacle (for example, granting a ")
             , Wikilink (unsafeNonEmptyText "Strength") Nothing
@@ -488,7 +490,7 @@ glossaryEntries =
             [ Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
             , TextRun Nothing (unsafeNonEmptyText " activity printed on a card (such as resting to clear ")
             , Wikilink (unsafeNonEmptyText "Fatigue") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ", treating an injury, or performing a ritual) or defined narratively. Performed by spending the listed time and meeting any requirements, resolving a Standard ")
+            , TextRun Nothing (unsafeNonEmptyText ", treating an injury, or performing a ritual) or defined narratively. Performed by spending the listed time and meeting any requirements, resolving it as an Adventuring ")
             , Wikilink (unsafeNonEmptyText "Challenge") Nothing
             , TextRun Nothing (unsafeNonEmptyText " if the Task specifies a ")
             , Wikilink (unsafeNonEmptyText "Color") Nothing

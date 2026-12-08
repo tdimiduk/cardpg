@@ -89,7 +89,7 @@ Extended periods of rest, crafting, project advancement, and long-term recovery 
 
 _Aliases: Vigilance Pool, Vigilance Dial_
 
-A standing alertness level (`0` to `4`) maintained during [[Adventuring Time]] representing readiness against sudden danger. Determines how many cards you may draw on Sudden Hazards and your starting hand size when entering [[Crisis Time]], paid during [[Upkeep]] (roughly every hour) by expending cards from the top of your deck. Sleeping requires Vigilance `0`.
+A standing alertness level (`0` to `4`) maintained during [[Adventuring Time]] representing how much of your `4`-card focus you keep ready against sudden danger. Sets your draw cap on sudden hazards and your starting hand size when entering [[Crisis Time]], paid during [[Upkeep]] (roughly every hour) by expending cards from the top of your deck. Sleeping requires Vigilance `0`.
 
 ### Upkeep
 
@@ -125,15 +125,15 @@ An offensive [[Action]] declared in [[Crisis Time]] targeting another character,
 
 _Aliases: Defense, Active Defense, Reaction_
 
-A keyworded card ability played as a [[Stack]] from hand (or a challenge hand / diverted cards) when facing an incoming threat—such as an [[Attack]] in [[Crisis Time]] or a Sudden Hazard in [[Adventuring Time]]—to modify resolution to your benefit (for example, adding a [[Strength]] bonus, providing cross-[[Color]] defense, or triggering a counter-effect).
+A keyworded card ability played as a [[Stack]] from hand (or a challenge hand / diverted cards) when facing an incoming threat—such as an [[Attack]] in [[Crisis Time]] or a sudden hazard in [[Adventuring Time]]—to modify resolution to your benefit (for example, adding a [[Strength]] bonus, providing cross-[[Color]] defense, or triggering a counter-effect).
 
 ### Approach
 
-A keyworded card ability played as a [[Stack]] from your challenge hand when facing a Standard [[Challenge]] in [[Adventuring Time]] to modify how you tackle the obstacle (for example, granting a [[Strength]] bonus, shifting the applicable [[Color]], or softening consequences).
+A keyworded card ability played as a [[Stack]] from your challenge hand when facing an Adventuring [[Challenge]] (other than a sudden hazard) in [[Adventuring Time]] to modify how you tackle the obstacle (for example, granting a [[Strength]] bonus, shifting the applicable [[Color]], or softening consequences).
 
 ### Task
 
-An [[Adventuring Time]] activity printed on a card (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual) or defined narratively. Performed by spending the listed time and meeting any requirements, resolving a Standard [[Challenge]] if the Task specifies a [[Color]] and [[Strength]].
+An [[Adventuring Time]] activity printed on a card (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual) or defined narratively. Performed by spending the listed time and meeting any requirements, resolving it as an Adventuring [[Challenge]] if the Task specifies a [[Color]] and [[Strength]].
 
 ### Divert
 

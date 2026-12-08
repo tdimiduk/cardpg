@@ -70,7 +70,7 @@ This module directly reflects findings in cognitive psychology and military oper
 The party is stacked outside the iron doors of an ancient crypt. They hear chanting and the scraping of iron claws within.
 
 1. **Setting Hyper-Vigilance:** Before opening the door, the Ranger and Warrior push their dials to **Vigilance 6** and each spend a minute and expend `1` card to place a readied weapon action face up on the table.
-2. **The Breach:** The Rogue picks the lock (resolving as a Standard [[Challenge]]). The doors swing open, revealing a crypt-ghoul priest and three thralls.
+2. **The Breach:** The Rogue picks the lock (resolving as an Adventuring [[Challenge]]). The doors swing open, revealing a crypt-ghoul priest and three thralls.
 3. **Round 1 Hand:** Both the Ranger and Warrior pick up their [[Readied Card]], draw 5 more cards to reach their Vigilance of 6, and draw their 2 Plan Step cards, starting Round 1 with **8 cards**.
 4. **Resolution:** The Ranger plays a Cost 2 Action Stack to loose a volley of two arrows immediately; the Warrior establishes an active Shield Stance and intercepts a charging thrall. They dominate the opening exchange.
 5. **The Aftermath:** The fight lasts 3 rounds. When tension breaks, both expend unused hand cards. They remain at **Vigilance 6** while searching the crypt until the 30-minute mark hits, pay their 6-card Hyper-Vigilance [[Upkeep]], and ease off to **Vigilance 2**, returning to the standard 1-hour interval.

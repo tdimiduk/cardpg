@@ -52,31 +52,29 @@ Facing any [[Challenge]] follows two steps:
 
 Adventuring Time covers travel, exploration, investigation, social scenes, and downtime. Outside of [[Crisis Time]], you do not hold a standing hand.
 
-### Vigilance
-
-You maintain a **[[Vigilance]]** level from `0` (at ease) to `4` (high alert) representing standing alertness against sudden danger. _(Sleeping requires [[Vigilance]] `0`.)_
-
-- **Raising:** Outside a challenge or crisis, you may raise your [[Vigilance]] up to `4` at any time. _(You only lower [[Vigilance]] during [[Upkeep]].)_
-- **Readied Card:** While your [[Vigilance]] is at least `1`, you may keep `1` **[[Readied Card]]** face up on the table. By spending roughly one minute of quiet focus and expending `1` card from the top of your deck, return any previous [[Readied Card]] to your deck, search your deck for a card to place as your [[Readied Card]], and shuffle your deck. Whenever you draw one or more cards, you may take your [[Readied Card]] into your hand in place of a card drawn from your deck.
-- **[[Upkeep]]:** Maintaining alertness and ongoing preparation burns stamina. Roughly every hour in [[Adventuring Time]], all characters perform [[Upkeep]]:
-  1. Expend cards from the top of your deck equal to your [[Vigilance]] (plus any other active [[Upkeep]] costs).
-  2. Set your [[Vigilance]] level (`0` to `4`) for the upcoming stretch. _(If you have a [[Readied Card]] and stay at `1` or higher, you may expend `1` extra card from your deck to keep it; otherwise shuffle it back into your deck.)_
-
 ### Adventuring Challenges
 
-Outside of [[Crisis Time]], deliberate obstacles and sudden hazards with meaningful stakes are resolved by [Facing a Challenge](#2-facing-a-challenge):
+Outside of [[Crisis Time]], obstacles and hazards with meaningful stakes—whether deliberate tasks (climbing a slope, picking a lock, persuading an envoy), enduring toxins or exposure, or sudden hazards (unexpected traps, rockfalls, snap dangers)—are resolved by [Facing a Challenge](#2-facing-a-challenge):
 
-1. **Form Your Hand:** Draw cards from your deck one at a time, stopping whenever you choose:
-   - **Standard Challenge** _(deliberate tasks such as climbing a slope, picking a lock, or persuading an envoy, as well as enduring toxins or exposure)_: Draw up to `4` cards. _(You may play an [[Approach]] stack during resolution.)_
-   - **Sudden Hazard** _(unexpected traps, rockfalls, or snap dangers where standing alertness sets your reaction)_: Draw up to your [[Vigilance]] (`0` to `4`). _(You may play a [[Defend]] stack during resolution.)_
+1. **Form Your Hand:** Draw cards from your deck one at a time, stopping whenever you choose, up to `4` cards. If caught off-guard by a sudden hazard, your draw is capped at your [[Vigilance]] (`0` to `4`) instead. _(You may play a [[Defend]] stack against a sudden hazard, or an [[Approach]] stack on other challenges.)_
 2. **Face the Challenge:** Resolve the challenge using your hand ([Section 2](#2-facing-a-challenge)).
 3. **Expend:** Expend your entire hand (even unused cards) and any flipped cards.
 
 _Bailing Out:_ When the situation allows safely abandoning an attempt, you may stop while drawing your hand (abandoning your goal with no [[Consequence]], though your drawn cards are expended and the time is spent) or after any deck flip (abandoning your goal and suffering a [[Consequence]] for the cards flipped so far). The GM or a card may specify a point of no return (such as no bail-out at all, or no bail-out after drawing `1`–`2` cards).
 
+### Vigilance
+
+You maintain a **[[Vigilance]]** level from `0` (at ease) to `4` (high alert). Vigilance is how much of your `4`-card focus you keep ready when danger strikes without warning, setting your draw cap for sudden hazards and your starting hand when entering [[Crisis Time]]. _(Sleeping requires [[Vigilance]] `0`.)_
+
+- **Raising:** Outside a challenge or crisis, you may raise your [[Vigilance]] at any time. _(You only lower [[Vigilance]] during [[Upkeep]].)_
+- **Readied Card:** While your [[Vigilance]] is at least `1`, you may keep `1` **[[Readied Card]]** face up on the table. By spending roughly one minute of quiet focus and expending `1` card from the top of your deck, return any previous [[Readied Card]] to your deck, search your deck for a card to place as your [[Readied Card]], and shuffle your deck. Whenever you draw one or more cards, you may take your [[Readied Card]] into your hand in place of a card drawn from your deck.
+- **[[Upkeep]]:** Maintaining alertness and ongoing preparation burns focus and stamina. Roughly every hour in [[Adventuring Time]], all characters perform [[Upkeep]]:
+  1. Expend cards from the top of your deck equal to your [[Vigilance]] (plus any other active [[Upkeep]] costs).
+  2. Set your [[Vigilance]] level (`0` to `4`) for the upcoming stretch. _(If you have a [[Readied Card]] and stay at `1` or higher, you may expend `1` extra card from your deck to keep it; otherwise shuffle it back into your deck.)_
+
 ### Tasks
 
-Abilities marked **[[Task]]** initiate an Adventuring Time activity (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual). You may perform any [[Task]] on a card on the Table, on a Status card, or in your deck by spending the listed time and meeting any requirements. Resolve a Standard [[Challenge]] if the [[Task]] specifies a [[Color]] and [[Strength]].
+Abilities marked **[[Task]]** initiate an Adventuring Time activity (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual). You may perform any [[Task]] on a card on the Table, on a Status card, or in your deck by spending the listed time and meeting any requirements. Resolve it as an Adventuring [[Challenge]] if the [[Task]] specifies a [[Color]] and [[Strength]].
 
 ---
 

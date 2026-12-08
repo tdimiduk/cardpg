@@ -16,7 +16,7 @@ This section details your side of the core rules, focusing on the key decisions 
 
 ### 1.1. Adjudicating Adventuring Challenges
 
-Your most frequent and important task in [[Adventuring Time]] is adjudicating [[Challenges]]. When a player declares a goal or faces a hazard with meaningful stakes, you set two core parameters, [[Color]] and [[Strength]], and note whether it is a **Standard Challenge** (draw up to `4` cards) or a **Sudden Hazard** (draw up to [[Vigilance]]).
+Your most frequent and important task in [[Adventuring Time]] is adjudicating [[Challenges]]. When a player declares a goal or faces a hazard with meaningful stakes, you set two core parameters, [[Color]] and [[Strength]], and note whether the character is caught off-guard by a sudden hazard (capping their draw at [[Vigilance]] instead of `4`).
 
 #### Setting `Color` and `Strength`
 
@@ -24,9 +24,9 @@ Your most frequent and important task in [[Adventuring Time]] is adjudicating [[
   - **[[Red]]** (Force, Endurance, Presence, Passion, Dominion): Direct, overwhelming force. Smashing obstacles, enduring hardship or toxins, intimidating through presence, or making a passionate appeal.
   - **[[Yellow]]** (Speed, Precision, Perception, Cunning, Finesse): Speed, subtlety, and cleverness. Reflexes, deft maneuvering, fast-talking, lockpicking, or spotting hidden details under pressure.
   - **[[Blue]]** (Intellect, Planning, Discipline, Lore, Intrigue): Control, knowledge, and strategy. Deciphering clues, recalling lore, executing a multi-step scheme, or exercising self-control.
-- **[[Strength]]** sets the obstacle's difficulty on a single baseline scale calibrated to a typical starting character with a `4`-card hand (assuming an average card value of ~`2.5`–`3` in a capable Color). Use the **same scale for Sudden Hazards**—do not lower a trap's [[Strength]] to match a character's [[Vigilance]], since lower [[Vigilance]] is meant to make sudden dangers deadlier:
+- **[[Strength]]** sets the obstacle's difficulty on a single baseline scale calibrated to a typical starting character with a `4`-card hand (assuming an average card value of ~`2.5`–`3` in a capable Color). Use the **same scale for sudden hazards**—do not lower a trap's [[Strength]] to match a character's [[Vigilance]], since lower [[Vigilance]] is meant to make sudden dangers deadlier:
 
-| Difficulty         | [[Strength]] | Typical Outcome _(Standard / [[Vigilance]] `4`)_ |
+| Difficulty         | [[Strength]] | Typical Outcome _(`4`-Card Draw / [[Vigilance]] `4`)_ |
 | :----------------- | :----------- | :----------------------------------------------- |
 | **Routine**        | `4`–`8`      | Usually clean (`2`–`3` cards)                    |
 | **Challenging**    | `9`–`12`     | Clean or `1` flip (`3`–`4` cards)                |
@@ -48,7 +48,7 @@ Your most frequent and important task in [[Adventuring Time]] is adjudicating [[
 
 When improvising numbers on the fly, use this quick rule of thumb (assuming an average card value of roughly **`3`** in a strong Color, or **`2`** in a weak Color):
 
-- **Standard Challenges & Sudden Hazards:** `Target Strength ≈ 3 × (4 + Desired Flips)`
+- **Adventuring Challenges (including sudden hazards):** `Target Strength ≈ 3 × (4 + Desired Flips)`
 - **Labor Tasks (No Consequences):** `Target Strength ≈ 3 × Expected Cards`
 
 **Worked Examples:**
@@ -64,7 +64,7 @@ Drawing one card at a time into hand models **working under control**; crossing 
 
 - **Static / Reversible Obstacles** _(unguarded locks, cliff faces, ancient ciphers)_: Characters may step back during hand draws (`0` [[Consequences]]) or pull back mid-flip (suffering the [[Consequence]] for flips taken so far), and may start a fresh attempt afterward. Each attempt—even an aborted one—consumes its **time block** (advancing torches, patrols, and the party's [[Vigilance]] clock) and **drawn cards** (cycling toward [[Fatigue]]). In unpressured scenes, this naturally models careful, methodical work bounded by fatigue and peak deck capability.
 - **Live / Reactive Scenes** _(negotiations, sneaking past active guards, urgent triage)_: Backing off still moves the scene forward. Pausing mid-conversation or ducking back into cover ends that opening—the envoy grows impatient, the patrol shifts, or the opportunity closes.
-- **Committed / Point-of-No-Return Tasks** _(chasm leaps, fleeting openings, poison, Sudden Hazards)_: Signal bail-out limits before the first card is drawn. A ballistic maneuver like a chasm leap or hasty bluff may allow **balking only during the first `1`–`2` cards** (aborting your run-up before committing, with no bail-out once you draw past that cutoff), whereas **poison, Sudden Hazards, and instant triggers** allow **no bail-out at all**.
+- **Committed / Point-of-No-Return Tasks** _(chasm leaps, fleeting openings, poison, sudden hazards)_: Signal bail-out limits before the first card is drawn. A ballistic maneuver like a chasm leap or hasty bluff may allow **balking only during the first `1`–`2` cards** (aborting your run-up before committing, with no bail-out once you draw past that cutoff), whereas **poison, sudden hazards, and instant triggers** allow **no bail-out at all**.
 
 #### Dynamic Adjustment: Gauging a Wounded Character
 
@@ -211,7 +211,7 @@ The choice between resolving a situation with a single General Action or enterin
 Moving between [[Adventuring Time]] and [[Crisis Time]] is a deliberate pacing call (see [Transitions](core.md#transitions) for the core procedure).
 
 - **Entering Crisis Time:** Call for [[Crisis Time]] when second-by-second decisions matter. Reserve **Surprise** for genuine ambushes where an actor has no chance to react before the first blow lands, not merely when one side spots the other a moment sooner.
-- **Sudden Hazards vs. Surprised Crisis:** Use a standalone **Sudden Hazard** in [[Adventuring Time]] for single-beat dangers (a lone snare, falling timber) so targets only expend the cards they draw. Enter [[Crisis Time]] with **Surprise** instead whenever a hazard cascades into follow-up beats (a rockfall followed by a collapsing ledge) or pairs with an ambush. If a Sudden Hazard unexpectedly escalates into [[Crisis Time]] mid-resolution, let the target draw any remaining cards up to their [[Vigilance]] and carry unused cards directly into Round 2.
+- **Sudden Hazards vs. Surprised Crisis:** Use a standalone sudden hazard in [[Adventuring Time]] for single-beat dangers (a lone snare, falling timber) so targets only expend the cards they draw. Enter [[Crisis Time]] with **Surprise** instead whenever a hazard cascades into follow-up beats (a rockfall followed by a collapsing ledge) or pairs with an ambush. If a sudden hazard unexpectedly escalates into [[Crisis Time]] mid-resolution, let the target draw any remaining cards up to their [[Vigilance]] and carry unused cards directly into Round 2.
 - **Player-Initiated Crisis:** Any player may declare their intent to enter [[Crisis Time]] early to prepare, focus, or set up an ambush—drawing cards and acting across preparation rounds as normal, while accepting the standard cost of expending their hand if the moment passes and the crisis ends.
 - **Exiting Crisis Time:** End [[Crisis Time]] once immediate tension breaks and round-by-round positioning no longer matters. Characters expend any remaining cards in hand, while the party's shared hourly [[Upkeep]] clock continues undisturbed.
 
