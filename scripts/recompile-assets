@@ -17,7 +17,7 @@ echo "Generating Haskell keyword glossary and JSON export..."
 
 # 2. Compile Markdown to Pandoc AST JSON with native wikilinks flag
 echo "Compiling markdown rules to Pandoc AST JSON..."
-pandoc "$ROOT_DIR/design/rules/core-rules.md" \
+pandoc "$ROOT_DIR/design/rules/core.md" \
   -f markdown+wikilinks_title_after_pipe -t json -o "$ROOT_DIR/client/static/rules.json"
 pandoc "$ROOT_DIR/design/rules/keyword-glossary.md" \
   -f markdown+wikilinks_title_after_pipe -t json -o "$ROOT_DIR/client/static/glossary-ast.json"

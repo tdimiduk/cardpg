@@ -8,4 +8,4 @@ This directory serves as the active workshop and incubation space for **caRdPG**
 
 1. **Working State:** Unlike `rules/` (canonical) and `research/` (evidence bedrock), files in `iteration/` are exploratory and iterative.
 2. **Encapsulated Suites:** Multi-file proposals should be packaged in self-contained subdirectories.
-3. **Graduation:** Once a proposal is finalized and approved, its rules graduate to `rules/` (e.g. `core-rules.md` or `gamemaster-guide.md`) and the iteration draft is archived or retired.
+3. **Graduation:** Once a proposal is finalized and approved, its rules graduate to `rules/` (e.g. `core.md` or `gamemaster-guide.md`) and the iteration draft is archived or retired.

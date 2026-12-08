@@ -1,6 +1,6 @@
 # Deferred Work & Rollout Checklist: Defend-from-Hand + Divert
 
-Tracks downstream documentation, schema, card data, and mechanical polish items deferred while applying the `defend-from-hand-and-divert` updates to [`design/rules/core-rules.md`](../../../../rules/core-rules.md) and [`design/rules/keyword-glossary.md`](../../../../rules/keyword-glossary.md).
+Tracks downstream documentation, schema, card data, and mechanical polish items deferred while applying the `defend-from-hand-and-divert` updates to [`design/rules/core.md`](../../../../rules/core.md) and [`design/rules/keyword-glossary.md`](../../../../rules/keyword-glossary.md).
 
 ---
 
@@ -12,7 +12,7 @@ Apply the updated terminology (`[[Stack]]`, `[[Reaction]]`, `[[Approach]]`, unif
 - [ ] [`design/rules/players-guide.md`](../../../../rules/players-guide.md) — Sync with `players-guide-patch.md` plus `Stack`, `Reaction`, `Approach`, and `Severity Table` wording.
 - [ ] [`design/rules/gamemaster-guide.md`](../../../../rules/gamemaster-guide.md) — Sync with `gamemaster-guide-patch.md` plus `Severity Table` adjudication and `Size` baselines.
 - [ ] [`design/rules/modules/`](../../../../rules/modules/) — Audit optional modules (`narrative-actions.md`, `selective-commitment.md`, `hyper-vigilance.md`, etc.) for deprecated `Action Stack`, `Impact`, `Defense`, and `General Action` references, and retire modules absorbed into core.
-- [ ] [`design/rules/keyword-glossary.md`](../../../../rules/keyword-glossary.md) — Retire `Defend` / `Defends` / `Defense` / `Active Defense` aliases on `Reaction` (and `Action Stack` aliases on `Stack`) once downstream docs and card data no longer rely on them. Also add a `Size` glossary entry if it stays wikilinked in `core-rules.md`.
+- [ ] [`design/rules/keyword-glossary.md`](../../../../rules/keyword-glossary.md) — Retire `Defend` / `Defends` / `Defense` / `Active Defense` aliases on `Reaction` (and `Action Stack` aliases on `Stack`) once downstream docs and card data no longer rely on them. Also add a `Size` glossary entry if it stays wikilinked in `core.md`.
 
 ---
 
@@ -32,6 +32,6 @@ Apply the updated terminology (`[[Stack]]`, `[[Reaction]]`, `[[Approach]]`, unif
 ## 3. Open Mechanical Polish Questions
 
 - [ ] **Stack-per-Challenge Cap (`Reaction` / `Approach`):**
-  - Decide whether a character may play **at most one** `[[Reaction]]` or `[[Approach]]` `[[Stack]]` per `[[Challenge]]` (leaning toward **one** for cleanliness and to prevent `Cost: 0` modifier stacking) or any number of stacks. Update `core-rules.md` §2 (_Commit from Hand_) once settled.
+  - Decide whether a character may play **at most one** `[[Reaction]]` or `[[Approach]]` `[[Stack]]` per `[[Challenge]]` (leaning toward **one** for cleanliness and to prevent `Cost: 0` modifier stacking) or any number of stacks. Update `core.md` §2 (_Commit from Hand_) once settled.
 - [ ] **`Divert` Incoming-Threat Precondition:**
-  - Currently `core-rules.md` requires facing an incoming threat to `[[Divert]]`. Diverting without an incoming challenge normally just wastes cards (since diverted cards can only be used to face challenges this round), but the precondition also blocks aborting an attack solely to avoid a defender's counter-`Reaction` (such as `Riposte`) after simultaneous reveal. Revisit in playtesting whether the precondition pulls its weight or can be dropped.
+  - Currently `core.md` requires facing an incoming threat to `[[Divert]]`. Diverting without an incoming challenge normally just wastes cards (since diverted cards can only be used to face challenges this round), but the precondition also blocks aborting an attack solely to avoid a defender's counter-`Reaction` (such as `Riposte`) after simultaneous reveal. Revisit in playtesting whether the precondition pulls its weight or can be dropped.

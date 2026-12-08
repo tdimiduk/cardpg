@@ -178,7 +178,7 @@ $$\text{Fatigue Added} = 2 + \text{round}\left( \frac{\sum_{c \in \text{Expended
 
 ### Separating Mental Readiness (`Vigilance`) from Caloric Work (`Travel Checks`)
 
-In [`core-rules.md`](file:///home/tdimiduk/cardpg/cardpg/design/rules/core-rules.md#L92-L95), maintaining a [[Vigilance]] pool represents **mental alertness and tactical readiness**, whereas overland marching and physical labor represent **caloric and muscular exertion**:
+In [`core.md`](design/rules/core.md#L92-L95), maintaining a [[Vigilance]] pool represents **mental alertness and tactical readiness**, whereas overland marching and physical labor represent **caloric and muscular exertion**:
 
 1. **No Uncosted Overland Marching:** Every active travel pace—including a routine **Measured March**—requires a colored [[Strength]] challenge (typically `Red 10–12` per hour on standard trails, or `Red 15+` on steep/arduous terrain, with `consequences: ["Fatigue"]`).
 2. **What `Vigilance 0` Means:** Setting [[Vigilance]] to `0` ("at ease") means the character holds no cards ready for an ambush and flushes `0` vigilance cards per hour. It only results in zero total card expenditure when the character is **physically stationary or passively transported** (resting in camp, sitting in a tavern, riding in a wagon). When marching on foot at `Vigilance 0`, the character still flips cards to meet each hour's `Red` Travel `Strength`.

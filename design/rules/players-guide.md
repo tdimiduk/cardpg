@@ -21,7 +21,7 @@ This guide explores some of the deeper strategies and mechanical interactions in
 
 ## The Art of Hand Management: The High-Risk, High-Reward Gamble
 
-There is no hard ceiling on your hand size during Crisis Time, but holding many cards is a central, high-stakes trade-off. While hoarding cards leaves you vulnerable to deck exhaustion and **Defensive Collapse**, it is also the primary way to set up the game's most powerful, decisive actions. Because you draw only 2 cards per round in Crisis Time, "big attacks" (Cost 5+) require declaring **Pass** for several turns to save up the necessary [[Action Stack]].
+Holding cards across rounds up to your [[Hand Limit]] (default `6` at Cleanup, spiking to `8` during the Plan Step) is a central tactical trade-off. Because you draw only 2 cards per round in Crisis Time, "big attacks" (Cost 5+) require declaring **Pass** to build up the necessary [[Action Stack]], while still burning stamina from your deck each round.
 
 Passing to build a large hand is not empty downtime—in the fiction, it represents an intense state of focus, physical preparation, opportunistic patience, or tactical buffering:
 
@@ -55,25 +55,7 @@ This creates a tense, dramatic decision each round: _Do you go "shields down" to
 
 ### 4. Defensive Readiness
 
-If your large hand is full of [[Defend]] cards and other reactive abilities, you are not setting yourself up for a collapse—you are preparing to weather what comes. This is a calculated defensive posture. You are inviting your opponent's best shot, confident that you can absorb the blow. This leaves them overextended and vulnerable, creating an opening for you to counter-attack on the following round when their own hand is depleted.
-
-## The Art of Hand Management: Strain & Collapse
-
-The core-rules.md warns of the "Risk of a Large Hand". Understanding the precise mechanics of this risk is key to managing your resources effectively. Holding many cards creates two distinct dangers:
-
-1. Intense Focus Strain: This is the gradual cost of holding a complex plan in your mind. The more cards you hold, the fewer cards are in your deck and expended pile. This means each Fatigue Cycle gives you a smaller deck, causing you to fatigue faster over time as you maintain intense focus.
-
-2. Defensive Collapse: This is a catastrophic failure state that can occur if you are attacked while holding many cards. The sequence is as follows:
-
-- You begin flipping cards to defend, but your ready deck is too small. You exhaust it and trigger a Fatigue Cycle.
-
-- The cards you already flipped for this defense do not get reshuffled, making your new ready deck incredibly small.
-
-- You continue flipping, but now you are drawing the new, low-value Fatigue cards, rapidly increasing the defense's [[Impact]].
-
-- If you exhaust the deck again, you will be forced to chain fatigue cycles, adding two Fatigue cards and flipping them until the attack's [[Strength]] is finally met.
-
-This will result in a massive [[Impact]] and devastating consequences, likely taking you out of the fight while simultaneously flooding your deck with Fatigue. Hoarding cards is the ultimate gamble—it allows you to set up the perfect move, but leaves you perilously brittle if you are caught off guard.
+If your full hand is packed with [[Defend]] cards and other reactive abilities, you are adopting a calculated defensive posture. You are inviting your opponent's best shot, confident that you can absorb the blow from hand—leaving them overextended and vulnerable to a counter-attack on the following round when their own hand is depleted.
 
 ## The Art of Vigilance: Managing Adventuring Time
 
@@ -83,10 +65,10 @@ Outside of combat, your deck functions as your party's stamina and endurance clo
 
 Your [[Vigilance]] level (`0` to `4`) is a tactical dial you adjust based on the danger of your surroundings. _(At a physical table, track it with a die, counter, or marker card—or turn the top `0–4` cards of your deck sideways as a visual cue.)_
 
-- **Raising Vigilance Anytime:** If you hear eerie noises, enter an unmapped dungeon wing, or take point on watch, you can raise your [[Vigilance]] at any time outside a challenge or crisis (up to `4`). When it is time to pay for vigilance, you will expend cards from the top of your deck equal to that level.
-- **Lowering Vigilance:** You lower your [[Vigilance]] when paying for vigilance (at the hourly tick, or when the GM calls for a final payment before settling into camp to sleep).
-- **Peak Alertness (Vigilance 4):** You are walking on hair-trigger alert, eyes scanning every shadow. If an ambush strikes, you draw a full 4-card opening tactical hand (and Sudden Hazards give you a `Safe Limit` of `4`). However, maintaining this level of tension is exhausting: each hourly payment expends `4` cards from your deck. In a standard 24-card deck, maintaining peak alertness triggers a full [[Fatigue Cycle]] roughly every 6 hours.
-- **At Ease (Vigilance 0):** Packs are slung comfortably, and you are relaxing, chatting, or sleeping. Paying for vigilance costs **zero cards**—you can travel, rest, or sleep without burning vigilance stamina. But if combat breaks out, you enter [[Crisis Time]] with an empty starting hand (and Sudden Hazards have a `Safe Limit` of `0`, pushing you straight into consequence causing deck flips).
+- **Raising Vigilance Anytime:** If you hear eerie noises, enter an unmapped dungeon wing, or take point on watch, you can raise your [[Vigilance]] at any time outside a challenge or crisis (up to `4`). During [[Upkeep]], you will expend cards from the top of your deck equal to that level.
+- **Lowering Vigilance:** You lower your [[Vigilance]] during [[Upkeep]] (at the hourly tick, or when the GM calls for a final [[Upkeep]] before settling into camp to sleep).
+- **Peak Alertness (Vigilance 4):** You are walking on hair-trigger alert, eyes scanning every shadow. If an ambush strikes, you draw a full 4-card opening tactical hand (and Sudden Hazards give you a `Safe Limit` of `4`). However, maintaining this level of tension is exhausting: each hourly [[Upkeep]] expends `4` cards from your deck. In a standard 24-card deck, maintaining peak alertness triggers a full [[Fatigue Cycle]] roughly every 6 hours.
+- **At Ease (Vigilance 0):** Packs are slung comfortably, and you are relaxing, chatting, or sleeping. [[Upkeep]] costs **zero cards**—you can travel, rest, or sleep without burning vigilance stamina. But if combat breaks out, you enter [[Crisis Time]] with an empty starting hand (and Sudden Hazards have a `Safe Limit` of `0`, pushing you straight into consequence causing deck flips).
 - **Moderate Vigilance (1–3):** A middle ground for extended exploration through uncertain territory, balancing reaction speed against deck attrition.
 
 ### The Burden of Plate
@@ -99,7 +81,7 @@ This creates a natural, historical dynamic: knights take off their helms, rest t
 
 Readying a card (spending ~1 minute and expending `1` card from the top of your deck to search for `1` card to place face up on the table near your deck) gives you guaranteed tactical readiness. This can be an Action card—like priming a heavy attack or a defensive parry before kicking down the door—or simply a high-value card for sudden threats.
 
-Holding a [[Readied Card]] across hours carries the same stamina upkeep: when paying for vigilance, keeping it on the table costs **`1` extra card** from your deck (e.g., `5` cards total at [[Vigilance]] `4` instead of `4`).
+Holding a [[Readied Card]] across hours carries the same stamina cost: during [[Upkeep]], keeping it on the table costs **`1` extra card** from your deck (e.g., `5` cards total at [[Vigilance]] `4` instead of `4`).
 
 - **When to hold it:** When an encounter is imminent (e.g., breaching a room, stalking a patrol).
 - **When to let it go:** During long marches or when the path ahead is clear. Shuffling it back into your deck instead of paying to keep it saves your deck from rapid exhaustion.

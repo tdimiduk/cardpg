@@ -45,7 +45,7 @@ Resolution mechanics must build upon these foundational systems without redesign
 ### 1.6. Dual Play Modes & Vigilance Lifecycle
 
 - **Crisis Time (Rounds):** High-stakes, simultaneous rounds (Plan Step $\rightarrow$ Resolve Step). Ending Crisis Time discards/expends all cards remaining in hand.
-- **Adventuring Time (Vigilance Pool):** Per [core-rules.md](../rules/core-rules.md), players do not hold a hand outside Crisis Time; instead, they maintain a **[[Vigilance]]** pool (0 to 4 face-down cards plus up to 1 face-up readied card), paid for periodically via hourly vigilance cycles. Entering Crisis Time with awareness picks up the Vigilance pool as the starting hand.
+- **Adventuring Time (Vigilance Pool):** Per [core.md](../rules/core.md), players do not hold a hand outside Crisis Time; instead, they maintain a **[[Vigilance]]** pool (0 to 4 face-down cards plus up to 1 face-up readied card), paid for periodically via hourly vigilance cycles. Entering Crisis Time with awareness picks up the Vigilance pool as the starting hand.
 - **General Actions & Committing Vigilance:** Fast single-resolution tasks. Mechanics calculate stamina cost and consequences using shared math. On a General Action, a player may optionally pick up their Vigilance pool to either play an applicable reactive/mitigation Action Stack (e.g., a skill or tool modifier) if available or insert high-value cards from hand directly into the flipped stack (counting as flips toward Impact, but with deterministic high values rather than random top-deck draws). The cost for this is expending the cards you pick up, whether or not you use them.
 
 ### 1.7. Conflict Conclusion, Dynamic Pacing & Harm Efficacy (Fatigue Alone is Insufficient)
@@ -103,7 +103,7 @@ Resolution mechanics must build upon these foundational systems without redesign
 
 ### 3.1. The 10x Rule of Core Complexity
 
-- **Constraint:** Rulebook complexity costs **10x** card complexity. The core resolution procedure in `core-rules.md` must stay under 1–2 pages (teachable in 2 minutes). Grit, weapon dynamics, reactive defense modifiers, and injury nuances must live on cards.
+- **Constraint:** Rulebook complexity costs **10x** card complexity. The core resolution procedure in `core.md` must stay under 1–2 pages (teachable in 2 minutes). Grit, weapon dynamics, reactive defense modifiers, and injury nuances must live on cards.
 
 ### 3.2. Cognitive Load & Anti-Analysis Paralysis (Anti-AP)
 
@@ -154,7 +154,7 @@ Resolution mechanics must build upon these foundational systems without redesign
 
 ### 5.2. Fail Forward (Success at a Cost)
 
-- In General Actions and non-combat tasks, competence is presumed (see [core-rules.md](../rules/core-rules.md)). Mechanics determine the stamina cost and fallout; outright failure is consequence-driven (occurring when suffered consequences dictate that the effort was compromised or aborted).
+- In General Actions and non-combat tasks, competence is presumed (see [core.md](../rules/core.md)). Mechanics determine the stamina cost and fallout; outright failure is consequence-driven (occurring when suffered consequences dictate that the effort was compromised or aborted).
 
 ### 5.3. Consequence Progression Ladders & Escalation Dynamics
 
@@ -187,7 +187,7 @@ Resolution mechanics must build upon these foundational systems without redesign
 
 |   #   | Evaluation Dimension                    | Key Question                                                                                                                    |
 | :---: | :-------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------ |
-| **1** | **Core Rules Footprint (The 10x Rule)** | Does `core-rules.md` stay under 1–2 pages while letting cards carry the verisimilitude and reactive rules?                      |
+| **1** | **Core Rules Footprint (The 10x Rule)** | Does `core.md` stay under 1–2 pages while letting cards carry the verisimilitude and reactive rules?                      |
 | **2** | **Action & Vigilance Compatibility**    | Does it cleanly accept incoming `Strength` from Action Stacks, Narrative Actions, and Vigilance commitments?                    |
 | **3** | **Pass & Inaction Compatibility**       | Does it cleanly handle turns where a character passes/hoards cards without acting?                                              |
 | **4** | **Skirmish & Multi-Target Scalability** | Does it resolve 4 PCs vs. 6 Goblins or 3-on-1 dogpiles without stalling or degenerate wipeouts?                                 |
@@ -202,7 +202,7 @@ Resolution mechanics must build upon these foundational systems without redesign
 - `design/philosophy/guiding-principles.md` (Grounded Heroism, Fail Forward, Modular Design, Health & Recovery)
 - `design/philosophy/design-precepts.md` (10x Rule, Differentiate via Math, Simultaneous Resolution, Zero-Stat Cards, Unified Movement, Cards as Fuel, Scale Invariance)
 - `design/methodology/paradigm-shifts.md` (Defender-centric resolution, Success at a Cost, Non-HP harm model, Non-instant death, Domain decoupling, Scale invariance)
-- `design/rules/core-rules.md` (24-card engine, Tri-Color anatomy, Action Stacking, Fatigue cycles, Crisis vs. General scale, Vigilance pool)
+- `design/rules/core.md` (24-card engine, Tri-Color anatomy, Action Stacking, Fatigue cycles, Crisis vs. General scale, Vigilance pool)
 - `design/rules/players-guide.md` (Defensive Collapse dynamics, Tactical hand management)
 - `design/rules/gamemaster-guide.md` (Adjudication formulas, Minions via core math, Non-action tactical pacing, Group actions)
 - `design/rules/reading-the-cards.md` (Action syntax, Defend mechanics, Task checks)

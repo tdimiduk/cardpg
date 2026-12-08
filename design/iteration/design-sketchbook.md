@@ -7,7 +7,7 @@ Tactical recoveries and maneuvers on cards (such as getting up from prone, shaki
 ### Rationale & Application
 
 - **Solves the "Hand of Fatigue" paralysis:** A player whose hand is flooded with `Fatigue` cannot execute powerful strikes, but can burn those fatigue cards to stagger to their feet or withdraw.
-- **Embedded in Content, Not Bloated Core Rules:** Rather than writing an extensive list of global basic actions into `core-rules.md`, card text and condition cards specify these costs organically where relevant.
+- **Embedded in Content, Not Bloated Core Rules:** Rather than writing an extensive list of global basic actions into `core.md`, card text and condition cards specify these costs organically where relevant.
 
 # The Flexible Resolution Scale is the Game's Identity
 

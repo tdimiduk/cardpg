@@ -59,7 +59,7 @@ When our research describes a defense as "Functionally Immune," this is modeled 
 
 ### Respect the 10x Rule of Core Complexity
 
-**Core Principle:** Complexity in the core rulebook costs **10x** as much as complexity distributed on specific cards. The core engine procedures in `core-rules.md` must remain minimal, tactile, and intuitive to teach in two minutes. Nuance, situational mechanics, weapon dynamics, and recovery arcs should live on self-contained cards (Consequence cards, Action cards, Stance/Item cards) rather than extensive rulebook glossaries.
+**Core Principle:** Complexity in the core rulebook costs **10x** as much as complexity distributed on specific cards. The core engine procedures in `core.md` must remain minimal, tactile, and intuitive to teach in two minutes. Nuance, situational mechanics, weapon dynamics, and recovery arcs should live on self-contained cards (Consequence cards, Action cards, Stance/Item cards) rather than extensive rulebook glossaries.
 
 **Rationale:** This precept enforces our **Mechanical Elegance** and **Modular Design** guiding principles. It keeps the barrier to entry low while allowing physical cards to carry rich tactical depth and verisimilitude.
 

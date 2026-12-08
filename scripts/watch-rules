@@ -30,7 +30,7 @@ compile_rules() {
   "$ROOT_DIR/scripts/keyword-mod" export-glossary --output "$ROOT_DIR/export/glossary.json"
 
   echo "Compiling markdown rules to Pandoc AST JSON..."
-  pandoc "$ROOT_DIR/design/rules/core-rules.md" \
+  pandoc "$ROOT_DIR/design/rules/core.md" \
     -f markdown+wikilinks_title_after_pipe -t json -o "$ROOT_DIR/client/static/rules.json.tmp"
   mv -f "$ROOT_DIR/client/static/rules.json.tmp" "$ROOT_DIR/client/static/rules.json"
 

@@ -4,7 +4,7 @@
 
 To design and formalize the table procedures for **Adventuring Time**, specifically defining how **Location Decks**, **Clock/Encounter Decks**, and environmental pressure govern the pacing of exploration and trigger **Effort Cycles**.
 
-While [core-rules.md](../rules/core-rules.md) now provides the mechanical engine for the Ready Hand and flushing (the 0–4 Vigilance Dial, Face-Up Guard, and Effort Cycle flushes), the practical tabletop triggers currently rely on either an ad-hoc guideline (_"once per hour"_) or an undefined promise of _"pre-designed Location and Clock Decks"_ in [gamemaster-guide.md](../rules/gamemaster-guide.md#151). This brief seeds the working session to transform those abstract ideas into concrete, playable procedures.
+While [core.md](../rules/core.md) now provides the mechanical engine for the Ready Hand and flushing (the 0–4 Vigilance Dial, Face-Up Guard, and Effort Cycle flushes), the practical tabletop triggers currently rely on either an ad-hoc guideline (_"once per hour"_) or an undefined promise of _"pre-designed Location and Clock Decks"_ in [gamemaster-guide.md](../rules/gamemaster-guide.md#151). This brief seeds the working session to transform those abstract ideas into concrete, playable procedures.
 
 ---
 

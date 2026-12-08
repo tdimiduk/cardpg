@@ -45,4 +45,4 @@ If we are replacing cards with fatigue in the fatigue cycles it is possible to e
 
 This is a designer-facing proposal, **not a decided change.**
 
-It outlines a potential shift in how fatigue works mechanically. The analysis section identifies open problems (particularly around defensive collapse) that would need to be solved before adoption. See [core-rules.md](../rules/core-rules.md) for the current canon fatigue rules.
+It outlines a potential shift in how fatigue works mechanically. The analysis section identifies open problems (particularly around defensive collapse) that would need to be solved before adoption. See [core.md](../rules/core.md) for the current canon fatigue rules.

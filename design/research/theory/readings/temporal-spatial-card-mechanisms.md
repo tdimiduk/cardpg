@@ -543,6 +543,6 @@ By synthesizing the best practices of historical simulation and modern card-driv
 
 ### Recommended Next Actions
 
-- [ ] Incorporate the **2–3 Second Crisis Round Calibration** into `design/rules/core-rules.md`.
+- [ ] Incorporate the **2–3 Second Crisis Round Calibration** into `design/rules/core.md`.
 - [ ] Author an official rules module: `design/rules/modules/spatial-engagement-and-reach.md` defining _Krieg_ locks, Reach Priority, and active Intercept stacks.
 - [ ] Draft an authoring guideline in `design/authoring/card-schemas-and-syntax.md` specifying the syntax and standard rules text for `Duration: X` Under-Card Stacks.

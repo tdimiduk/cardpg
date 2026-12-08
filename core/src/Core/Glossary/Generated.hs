@@ -268,6 +268,29 @@ glossaryEntries =
         RichText (TextRun Nothing (unsafeNonEmptyText "Turn-based, round-by-round mode for resolving combat, chases, and tense second-by-second struggles.") NE.:| [])
     }
   ,   GlossaryEntry
+    { canonical = "Hand Limit"
+    , aliases = []
+    , slug = "hand-limit"
+    , category = "Pacing & Play Modes"
+    , theme = Nothing
+    , summary =
+        RichText
+          ( TextRun Nothing (unsafeNonEmptyText "The maximum number of cards you may keep in your hand at the end of Cleanup during ")
+          NE.:|
+            [ Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " (default ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "6")
+            , TextRun Nothing (unsafeNonEmptyText "). Because you draw ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "2")
+            , TextRun Nothing (unsafeNonEmptyText " cards at the start of the Plan Step, your active hand during Plan and Resolve can temporarily spike above your Hand Limit (default up to ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "8")
+            , TextRun Nothing (unsafeNonEmptyText ") before trimming back down in Cleanup. Cards such as ")
+            , Wikilink (unsafeNonEmptyText "Stances") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " or creature traits may modify your Hand Limit.")
+            ]
+          )
+    }
+  ,   GlossaryEntry
     { canonical = "Adventuring Time"
     , aliases = []
     , slug = "adventuring-time"
@@ -304,9 +327,34 @@ glossaryEntries =
             , Wikilink (unsafeNonEmptyText "Safe Limit") Nothing
             , TextRun Nothing (unsafeNonEmptyText " on Sudden Hazards and your starting hand size when entering ")
             , Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ", paid roughly every hour by expending cards from the top of your deck. Sleeping requires Vigilance ")
+            , TextRun Nothing (unsafeNonEmptyText ", paid during ")
+            , Wikilink (unsafeNonEmptyText "Upkeep") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " (roughly every hour) by expending cards from the top of your deck. Sleeping requires Vigilance ")
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "0")
             , TextRun Nothing (unsafeNonEmptyText ".")
+            ]
+          )
+    }
+  ,   GlossaryEntry
+    { canonical = "Upkeep"
+    , aliases = []
+    , slug = "upkeep"
+    , category = "Pacing & Play Modes"
+    , theme = Nothing
+    , summary =
+        RichText
+          ( TextRun Nothing (unsafeNonEmptyText "The periodic stamina maintenance beat in ")
+          NE.:|
+            [ Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ", occurring roughly every hour. During Upkeep, characters expend cards from the top of their deck equal to their ")
+            , Wikilink (unsafeNonEmptyText "Vigilance") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " (plus ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "1")
+            , TextRun Nothing (unsafeNonEmptyText " extra card to retain a ")
+            , Wikilink (unsafeNonEmptyText "Readied Card") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ", along with any other active hourly costs) and then set their ")
+            , Wikilink (unsafeNonEmptyText "Vigilance") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " level for the upcoming stretch.")
             ]
           )
     }
@@ -339,15 +387,13 @@ glossaryEntries =
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "What you do in crisis time. Cards with an ")
+          ( TextRun Nothing (unsafeNonEmptyText "An active move declared during ")
           NE.:|
-            [ TextRun (Just GameKeyword) (unsafeNonEmptyText "Action:")
-            , TextRun Nothing (unsafeNonEmptyText " keyword can be played as a ")
-            , Wikilink (unsafeNonEmptyText "Stack") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ". ")
+            [ Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " by playing an applicable card (including ")
             , Wikilink (unsafeNonEmptyText "Attacks") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " are a common action, but they can also include casting spells, inspiring your allies, or clearing a fleeting ")
-            , Wikilink (unsafeNonEmptyText "Consequence") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ", spells, maneuvers, or recovery actions) as a ")
+            , Wikilink (unsafeNonEmptyText "Stack") Nothing
             , TextRun Nothing (unsafeNonEmptyText ".")
             ]
           )
@@ -375,7 +421,7 @@ glossaryEntries =
     }
   ,   GlossaryEntry
     { canonical = "Cost"
-    , aliases = ["Resource Cost"]
+    , aliases = []
     , slug = "cost"
     , category = "Pacing & Play Modes"
     , theme = Nothing
@@ -398,9 +444,11 @@ glossaryEntries =
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "An offensive action declared in ")
+          ( TextRun Nothing (unsafeNonEmptyText "An offensive ")
           NE.:|
-            [ Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
+            [ Wikilink (unsafeNonEmptyText "Action") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " declared in ")
+            , Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
             , TextRun Nothing (unsafeNonEmptyText " targeting another character, setting a ")
             , Wikilink (unsafeNonEmptyText "Strength") Nothing
             , TextRun Nothing (unsafeNonEmptyText " in a chosen ")
@@ -490,10 +538,10 @@ glossaryEntries =
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "An option on actions in crisis play that allows you to cancel your intended action to focus on defending yourself. Cards from the action remain on the table to be spent towards weathering incoming challenges (such as ")
+          ( TextRun Nothing (unsafeNonEmptyText "An option on actions in crisis play that allows you to cancel your intended action to focus on defending yourself. Cards from the action remain on the table to be played towards weathering incoming challenges (such as ")
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Attacks") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ") in the round. Any unspent cards are expended at cleanup. Each ")
+            , TextRun Nothing (unsafeNonEmptyText ") in the round. Any unused cards are expended at cleanup. Each ")
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "Divert:")
             , TextRun Nothing (unsafeNonEmptyText " has a 2-digit number from ")
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "1")

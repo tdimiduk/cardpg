@@ -1,8 +1,8 @@
 # Rules Module: Hyper-Vigilance
 
-In the core rules, characters maintain a **[[Vigilance]]** level of `0` to `4`, representing disciplined, sustainable readiness on the road and on watch, paid roughly every in-game hour.
+In the core rules, characters maintain a **[[Vigilance]]** level of `0` to `4`, representing disciplined, sustainable readiness on the road and on watch, paid during [[Upkeep]] roughly every in-game hour.
 
-**Hyper-Vigilance** introduces an optional tactical dial that allows characters to push beyond standard limits to **Vigilance 5 or 6**. In exchange for overwhelming opening reaction speed, this extreme alertness doubles the rate of mental and physical fatigue, cutting the payment interval to **every 30 minutes**.
+**Hyper-Vigilance** introduces an optional tactical dial that allows characters to push beyond standard limits to **Vigilance 5 or 6**. In exchange for overwhelming opening reaction speed, this extreme alertness doubles the rate of mental and physical fatigue, cutting the [[Upkeep]] interval to **every 30 minutes**.
 
 ---
 
@@ -17,13 +17,13 @@ Standard [[Vigilance]] (`0` to `4`) reflects a seasoned traveler's sustainable a
 ### Tabletop Procedure
 
 1. **Entering Hyper-Vigilance:** Outside of [[Crisis Time]] or a challenge, you may raise your [[Vigilance]] dial to **5 or 6** (you may still keep `1` [[Readied Card]] as normal).
-2. **The Accelerated 30-Minute Clock:** Whenever your [[Vigilance]] is set above 4, you must pay for vigilance **roughly every 30 in-game minutes** (instead of every hour):
+2. **The Accelerated 30-Minute Clock:** Whenever your [[Vigilance]] is set above 4, you must perform [[Upkeep]] **roughly every 30 in-game minutes** (instead of every hour):
    - Expend cards from the top of your deck equal to your [[Vigilance]].
    - Freely set your [[Vigilance]] level for the upcoming stretch. _(If you have a [[Readied Card]] and stay at `1` or higher, you may expend `1` extra card from your deck to keep it; otherwise shuffle it back into your deck.)_
 3. **Entering Crisis Time:** When danger erupts into [[Crisis Time]], draw your starting hand up to your [[Vigilance]] (taking any [[Readied Card]] in place of a deck draw if you choose) before Round 1:
    - At Vigilance 5: You hold 5 cards + 2 cards drawn in the Plan Step = **7 cards in hand**.
    - At Vigilance 6: You hold 6 cards + 2 cards drawn in the Plan Step = **8 cards in hand** (one-third of your starting deck!).
-4. **Easing Off:** When paying for vigilance at the 30-minute mark, you may lower your [[Vigilance]] back down to `4` or lower. Once you return to `4` or lower, your payment interval returns to **roughly once per in-game hour** starting from that moment.
+4. **Easing Off:** During [[Upkeep]] at the 30-minute mark, you may lower your [[Vigilance]] back down to `4` or lower. Once you return to `4` or lower, your [[Upkeep]] interval returns to **roughly once per in-game hour** starting from that moment.
 
 ---
 
@@ -73,7 +73,7 @@ The party is stacked outside the iron doors of an ancient crypt. They hear chant
 2. **The Breach:** The Rogue picks the lock (resolving as a Prepared [[Challenge]]). The doors swing open, revealing a crypt-ghoul priest and three thralls.
 3. **Round 1 Hand:** Both the Ranger and Warrior pick up their [[Readied Card]], draw 5 more cards to reach their Vigilance of 6, and draw their 2 Plan Step cards, starting Round 1 with **8 cards**.
 4. **Resolution:** The Ranger plays a Cost 2 Action Stack to loose a volley of two arrows immediately; the Warrior establishes an active Shield Stance and intercepts a charging thrall. They dominate the opening exchange.
-5. **The Aftermath:** The fight lasts 3 rounds. When tension breaks, both expend unused hand cards. They remain at **Vigilance 6** while searching the crypt until the 30-minute mark hits, pay their 6-card Hyper-Vigilance payment, and ease off to **Vigilance 2**, returning to the standard 1-hour interval.
+5. **The Aftermath:** The fight lasts 3 rounds. When tension breaks, both expend unused hand cards. They remain at **Vigilance 6** while searching the crypt until the 30-minute mark hits, pay their 6-card Hyper-Vigilance [[Upkeep]], and ease off to **Vigilance 2**, returning to the standard 1-hour interval.
 
 ### Example 2: The Sentry on the Parapet
 

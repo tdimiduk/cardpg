@@ -58,7 +58,7 @@ In historical fencing (both modern and classical European martial arts), a **phr
 
 We recommend retaining **Round** as the primary mechanical container in procedural rules, while introducing **"The Phrase"** as the conceptual and narrative definition of Crisis Time:
 
-- In `core-rules.md`: _"Crisis Time resolves second-by-second struggles in simultaneous rounds. Each round represents a **phrase of action** lasting roughly 2 seconds—a single breath of intense focus where each participant commits to one coherent maneuver."_
+- In `core.md`: _"Crisis Time resolves second-by-second struggles in simultaneous rounds. Each round represents a **phrase of action** lasting roughly 2 seconds—a single breath of intense focus where each participant commits to one coherent maneuver."_
 - In `players-guide.md`: Use "Phrase of Arms" to explain the rhythm of combat, hand management, and why movement and striking are unified into a single action stack.
 
 ---
@@ -78,6 +78,6 @@ We recommend retaining **Round** as the primary mechanical container in procedur
 
 ## 4. Next Steps & Deliverables
 
-- [ ] Update `design/rules/core-rules.md` Section 3 to explicitly anchor Crisis Time rounds at roughly 2 seconds ("a phrase of action").
+- [ ] Update `design/rules/core.md` Section 3 to explicitly anchor Crisis Time rounds at roughly 2 seconds ("a phrase of action").
 - [ ] Incorporate the "Phrase of Arms" concept into `design/rules/players-guide.md` to ground player decision-making.
 - [ ] Cross-reference round duration in `design/research/extractions/combat-timelines-and-tempos.md`.

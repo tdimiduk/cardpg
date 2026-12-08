@@ -83,4 +83,4 @@ In _caRdPG_, character advancement **explicitly embraces the numerical scaling o
 
 - [Guiding Principles](../philosophy/guiding-principles.md) — The ultimate authority on creative vision, core pillars, and design philosophy.
 - [Design Precepts](../philosophy/design-precepts.md) — Concrete design patterns and the "How-To" of system implementation.
-- [Core Rules](../rules/core-rules.md) — The baseline player-facing rules.
+- [Core Rules](../rules/core.md) — The baseline player-facing rules.

@@ -6,7 +6,7 @@
 >
 > - [README.md](README.md) — Core Voluntary Outs candidate (Situational Outs + Ready Loadout Outs)
 > - [severity-threshold-tables/README.md](../severity-threshold-tables/README.md) — Companion Stage 3 threshold tables (owns **Passive Worn Armor** and passive domain defenses like `Ironclad Alibi`)
-> - [core-rules.md](../../../../rules/core-rules.md) — Settled `Burden` and Fatigue Cycle rules (`2 + Burden` Fatigue cards per cycle)
+> - [core.md](../../../../rules/core.md) — Settled `Burden` and Fatigue Cycle rules (`2 + Burden` Fatigue cards per cycle)
 > - [armor-protection-and-combat-dynamics.md](../../../../research/synthesis/armor-protection-and-combat-dynamics.md) — Empirical grounding for active shields and step-function gear degradation
 
 ---

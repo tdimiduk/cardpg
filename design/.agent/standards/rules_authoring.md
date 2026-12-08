@@ -8,7 +8,7 @@ This document defines the scope, audience, and editorial boundaries for rulebook
 
 When authoring or editing rules documents, keep their explicit purpose and target audience distinct. Never allow scope creep across document types.
 
-### `core-rules.md` (Player-Facing Reference)
+### `core.md` (Player-Facing Reference)
 
 - **Purpose:** The single document that players need to read and understand to play the game.
 - **Tone:** Crisp, authoritative, concise, and procedurally complete.

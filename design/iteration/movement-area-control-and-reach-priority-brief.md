@@ -56,7 +56,7 @@ However, how do we adjudicate a situation where a spearman braces against a rush
 #### Model A: Pure Simultaneity with Consequence-Driven Momentum Interruption
 
 - **Mechanism:** Both attacks resolve in parallel during the Resolve Step. Both sides calculate Strength, flip cards for Defense, and assign Consequences.
-- **How it handles the spear:** The spear's massive reach is reflected in higher Strength, specialized reach traits, or consequence authoring. If the spear inflicts a major Consequence (e.g. `Impaled`, `Knocked Prone`, or `Shattered Ribs`), the rusher's declared action fails **consequence-driven** (per `core-rules.md` Section 4: an action fails when suffered consequences physically break the trajectory of the effort).
+- **How it handles the spear:** The spear's massive reach is reflected in higher Strength, specialized reach traits, or consequence authoring. If the spear inflicts a major Consequence (e.g. `Impaled`, `Knocked Prone`, or `Shattered Ribs`), the rusher's declared action fails **consequence-driven** (per `core.md` Section 4: an action fails when suffered consequences physically break the trajectory of the effort).
 - **Pros:** 100% faithful to simultaneous resolution. Zero initiative rules, zero sequencing phases.
 - **Cons:** If the rusher also rolls high Strength, they might inflict mutual harm ("double-hit") even if the spear stopped them 2 meters away, which feels counter-intuitive to historical spear tactics unless the rusher closed the measure.
 

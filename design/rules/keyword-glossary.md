@@ -77,6 +77,10 @@ Systemic physical exhaustion. When your deck is exhausted, a [[Fatigue Cycle]] a
 
 Turn-based, round-by-round mode for resolving combat, chases, and tense second-by-second struggles.
 
+### Hand Limit
+
+The maximum number of cards you may keep in your hand at the end of Cleanup during [[Crisis Time]] (default `6`). Because you draw `2` cards at the start of the Plan Step, your active hand during Plan and Resolve can temporarily spike above your Hand Limit (default up to `8`) before trimming back down in Cleanup. Cards such as [[Stances]] or creature traits may modify your Hand Limit.
+
 ### Adventuring Time
 
 Fluid exploration mode used for travel, dungeon navigation, investigation, and downtime.
@@ -89,7 +93,11 @@ Extended periods of rest, crafting, project advancement, and long-term recovery 
 
 _Aliases: Vigilance Pool, Vigilance Dial_
 
-A standing alertness level (`0` to `4`) maintained during [[Adventuring Time]] representing readiness against sudden danger. Determines your [[Safe Limit]] on Sudden Hazards and your starting hand size when entering [[Crisis Time]], paid roughly every hour by expending cards from the top of your deck. Sleeping requires Vigilance `0`.
+A standing alertness level (`0` to `4`) maintained during [[Adventuring Time]] representing readiness against sudden danger. Determines your [[Safe Limit]] on Sudden Hazards and your starting hand size when entering [[Crisis Time]], paid during [[Upkeep]] (roughly every hour) by expending cards from the top of your deck. Sleeping requires Vigilance `0`.
+
+### Upkeep
+
+The periodic stamina maintenance beat in [[Adventuring Time]], occurring roughly every hour. During Upkeep, characters expend cards from the top of their deck equal to their [[Vigilance]] (plus `1` extra card to retain a [[Readied Card]], along with any other active hourly costs) and then set their [[Vigilance]] level for the upcoming stretch.
 
 ### Readied Card
 
@@ -99,7 +107,7 @@ Up to `1` card searched from your deck outside of crisis (requires [[Vigilance]]
 
 ### Action
 
-What you do in crisis time. Cards with an `Action:` keyword can be played as a [[Stack]]. [[Attacks]] are a common action, but they can also include casting spells, inspiring your allies, or clearing a fleeting [[Consequence]].
+An active move declared during [[Crisis Time]] by playing an applicable card (including [[Attacks]], spells, maneuvers, or recovery actions) as a [[Stack]].
 
 ### Stack
 
@@ -109,15 +117,13 @@ A card played from hand along with additional cards from hand equal to its print
 
 ### Cost
 
-_Aliases: Resource Cost_
-
 The printed number of additional cards from hand required to play a card as a [[Stack]] (the top card plus [[Cost]] supporting cards).
 
 ## Action Types & Card Keywords
 
 ### Attack
 
-An offensive action declared in [[Crisis Time]] targeting another character, setting a [[Strength]] in a chosen [[Color]]. An Attack becomes a [[Challenge]] the defender must face.
+An offensive [[Action]] declared in [[Crisis Time]] targeting another character, setting a [[Strength]] in a chosen [[Color]]. An Attack becomes a [[Challenge]] the defender must face.
 
 ### Defend
 
@@ -137,7 +143,7 @@ An [[Adventuring Time]] activity printed on a card (such as resting to clear [[F
 
 _Aliases: Divert: [N], Divert-to-Defend_
 
-An option on actions in crisis play that allows you to cancel your intended action to focus on defending yourself. Cards from the action remain on the table to be spent towards weathering incoming challenges (such as [[Attacks]]) in the round. Any unspent cards are expended at cleanup.
+An option on actions in crisis play that allows you to cancel your intended action to focus on defending yourself. Cards from the action remain on the table to be played towards weathering incoming challenges (such as [[Attacks]]) in the round. Any unused cards are expended at cleanup.
 
 Each `Divert:` has a 2-digit number from `1` to `99` (`Divert: 45`, `Divert: 82`) indicating how far into the action you can still redirect it into defense. If a decision depends on another actor's decision, the one with the lower `Divert:` number decides first—higher is nimbler and decides later (ties resolve with simultaneous blind commitment). Cards without a `Divert:` footer cannot be diverted.
 

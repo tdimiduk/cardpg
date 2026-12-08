@@ -1,6 +1,6 @@
 # Core Rules Patch: Defend from Hand + Divert
 
-Patch for `design/rules/core-rules.md` integrating **Defend from Hand + Divert** (paired with Impact-to-Severity Threshold Tables).
+Patch for `design/rules/core.md` integrating **Defend from Hand + Divert** (paired with Impact-to-Severity Threshold Tables).
 
 - **Updates:** `### Anatomy of a Card`, `## 2. Facing a Challenge`, `### Round Structure`, `### Defend Actions`, `### Vigilance` (note), and `### General Actions`.
 - **Mainlines:** `design/rules/modules/selective-commitment.md` into `### General Actions`.

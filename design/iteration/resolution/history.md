@@ -12,7 +12,7 @@ For the forward-looking exploration space and brainstorming levers, see [open-de
 
 ### 1.1. Current Canon: Defense + Resilience
 
-The current canon mechanic in `design/rules/core-rules.md` (flipping cards to meet Strength into a flipped stack; dividing Impact by `Defense` to count consequences; placing consequences in rows of width `Resilience` to advance severity):
+The current canon mechanic in `design/rules/core.md` (flipping cards to meet Strength into a flipped stack; dividing Impact by `Defense` to count consequences; placing consequences in rows of width `Resilience` to advance severity):
 
 - **Origin:** Designed under time pressure prior to a playtest campaign to fix a severe theoretical flaw in an earlier system where players always hoarded cards for a single knock-out alpha-strike.
 - **Key Advantages:**

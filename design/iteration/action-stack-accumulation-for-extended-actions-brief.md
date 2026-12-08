@@ -28,7 +28,7 @@ Round 1 (Plan)         Round 2 (Plan)            Round 3 (Resolve)
 
 ### Why Accumulation is Architecturally Superior
 
-1. **Leverages Core Rules:** In `core-rules.md`, an [[Action Stack]] consists of 1 Action card on top plus additional cards from hand equal to its printed [[Cost]]. Accumulation simply allows a player to build this exact stack **across consecutive Plan Steps** rather than all at once.
+1. **Leverages Core Rules:** In `core.md`, an [[Action Stack]] consists of 1 Action card on top plus additional cards from hand equal to its printed [[Cost]]. Accumulation simply allows a player to build this exact stack **across consecutive Plan Steps** rather than all at once.
 2. **Zero External Tokens:** There are no counters, dice, or tracking sheets to bump or forget. The physical thickness of the card stack on the table directly displays progress.
 3. **Natural Stamina Lock ("Sunk Effort"):** Every card tucked into an ongoing stack is physically locked on the table and unavailable for other plays. This organically models that drawing a heavy warbow or holding pressure on an arterial bleed ties up hands and mental focus.
 4. **Adheres to the 10x Rule:** The core rulebook needs only one sentence explaining that high-cost actions can be fed across rounds. All specific nuances live on the Action Cards themselves.

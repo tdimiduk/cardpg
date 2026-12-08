@@ -40,7 +40,7 @@ One of the most common uses for a Snap Check is to determine if characters notic
 
 - **Example (Spotting an Ambush):** The party is traveling through a dense forest. You have a goblin ambush waiting. You call for a [[Yellow]] 10 Snap Check to see if anyone spots the signs.
   - **Success:** A successful character notices something amiss—a freshly broken twig, a patch of unnaturally disturbed leaves, or the faint glint of a rusty blade in the shadows. **The party avoids Surprise.** They can enter [[Crisis Time]] on their own terms—either engaging normally, preparing before the goblins realize they've been spotted, or turning the tables to surprise the ambushers.
-  - **Failure:** The party notices nothing and walks into the trap. Enter [[Crisis Time]] normally if the goblins give themselves away as they spring, or with the party **Surprised** (see [Transitions](../core-rules.md#transitions)), skipping Round 1's Plan Step and defending only with their starting hands from [[Vigilance]].
+  - **Failure:** The party notices nothing and walks into the trap. Enter [[Crisis Time]] normally if the goblins give themselves away as they spring, or with the party **Surprised** (see [Transitions](../core.md#transitions)), skipping Round 1's Plan Step and defending only with their starting hands from [[Vigilance]].
 
 ### **Examples in Play**
 

@@ -157,25 +157,25 @@ One of your most important roles as GM is to manage the game's pacing and narrat
 
 Adventuring Time is the default mode of play, covering exploration, travel, and social encounters. Characters are not acting under immediate pressure, so you resolve their actions with [[General Actions]] as needed.
 
-#### Pacing: Paying for Vigilance
+#### Pacing: Upkeep
 
-The core mechanics for exploration readiness—maintaining [[Vigilance]] (`0` to `4`), keeping a [[Readied Card]], and paying for vigilance—are defined in [Vigilance](core-rules.md#vigilance).
+The core mechanics for exploration readiness (maintaining [[Vigilance]] (`0` to `4`), keeping a [[Readied Card]], and performing [[Upkeep]]) are defined in [Vigilance](core.md#vigilance).
 
-As the GM, calling on the party to pay for vigilance is your primary pacing tool. It paces active travel, alertness, or strenuous exploration, converting narrative time, environmental friction, and sustained alertness directly into deck stamina attrition without requiring micro-tracking of rations or abstract stamina points.
+As the GM, calling for [[Upkeep]] is your primary pacing tool. It paces active travel, alertness, or strenuous exploration, converting narrative time, environmental friction, and sustained alertness directly into deck stamina attrition without requiring micro-tracking of rations or abstract stamina points.
 
 - **The Exploration Clock & Time Accounting:**
   - Whether tracking time on a VTT game clock or using tabletop exploration turns, assign realistic time costs to exploratory tasks:
     - _Quick scan or standard corridor traversal:_ 5–10 minutes.
     - _Thorough room search or delicate lockpicking:_ 10–15 minutes.
     - _Extensive investigation or ritual preparation:_ 30–60 minutes.
-  - When the cumulative active time reaches roughly **one hour**, characters pay for vigilance: all characters expend cards from their deck equal to their [[Vigilance]] (plus `1` extra if keeping a [[Readied Card]]) and freely set their vigilance for the upcoming stretch. In civilized downtime or secure camp, if all characters are at ease (Vigilance 0), hours advance with zero card cost.
+  - When the cumulative active time reaches roughly **one hour**, call for [[Upkeep]]: all characters expend cards from their deck equal to their [[Vigilance]] (plus `1` extra if keeping a [[Readied Card]]) and freely set their vigilance for the upcoming stretch. In civilized downtime or secure camp, if all characters are at ease (Vigilance 0), hours advance with zero card cost.
 
 - **Adjudicating the Vigilance Dial:**
-  - Players set their starting [[Vigilance]] level when setting out on an expedition, may raise it up to `4` at any time outside a challenge or crisis, and may lower it freely whenever they pay for vigilance.
-  - When the party settles into camp to sleep (which requires [[Vigilance]] `0`) or transitions into extended downtime, call for a final vigilance payment so characters can pay off their active stretch, drop to `0` (or set a fresh watch level), and align the watch clock cleanly.
+  - Players set their starting [[Vigilance]] level when setting out on an expedition, may raise it up to `4` at any time outside a challenge or crisis, and may lower it freely during [[Upkeep]].
+  - When the party settles into camp to sleep (which requires [[Vigilance]] `0`) or transitions into extended downtime, call for a final [[Upkeep]] to pay off their active stretch and set [[Vigilance]] to `0` (or set a watch level). If you called for upkeep recently, you can instead allow players to drop their vigilance and sleep for free if you want. 
 
 - **Arduous Terrain and Hazards:**
-  - Obstacles, difficult terrain, or weather that slow the party down simply consume more in-game time (e.g., slogging through a flooded fen takes 2 hours instead of 1). Advancing the game clock burns torches, consumes daylight, and triggers paying for vigilance naturally.
+  - Obstacles, difficult terrain, or weather that slow the party down simply consume more in-game time (e.g., slogging through a flooded fen takes 2 hours instead of 1). Advancing the game clock burns torches, consumes daylight, and triggers [[Upkeep]] naturally.
   - For acute physical hazards that don't take hours (such as freezing river crossings, toxic spores, or rockfalls), test the party using [[General Actions]] or direct consequences rather than manipulating the clock.
 
 ### 2.2. Running Crisis Time
@@ -208,12 +208,12 @@ The choice between resolving a situation with a single General Action or enterin
 
 #### Transitioning Between Modes
 
-Moving between [[Adventuring Time]] and [[Crisis Time]] is a deliberate pacing call (see [Transitions](core-rules.md#transitions) for the core procedure).
+Moving between [[Adventuring Time]] and [[Crisis Time]] is a deliberate pacing call (see [Transitions](core.md#transitions) for the core procedure).
 
 - **Entering Crisis Time:** Call for [[Crisis Time]] when second-by-second decisions matter. Reserve **Surprise** for genuine ambushes where an actor has no chance to react before the first blow lands, not merely when one side spots the other a moment sooner.
-- **Sudden Hazards vs. Surprised Crisis:** Use a standalone **Sudden Hazard** in [[Adventuring Time]] for single-beat dangers (a lone snare, falling timber) so targets only expend the cards they draw. Enter [[Crisis Time]] with **Surprise** instead whenever a hazard cascades into follow-up beats (a rockfall followed by a collapsing ledge) or pairs with an ambush. If a Sudden Hazard unexpectedly escalates into [[Crisis Time]] mid-resolution, let the target draw any remaining cards up to their [[Vigilance]] and carry unspent cards directly into Round 2.
+- **Sudden Hazards vs. Surprised Crisis:** Use a standalone **Sudden Hazard** in [[Adventuring Time]] for single-beat dangers (a lone snare, falling timber) so targets only expend the cards they draw. Enter [[Crisis Time]] with **Surprise** instead whenever a hazard cascades into follow-up beats (a rockfall followed by a collapsing ledge) or pairs with an ambush. If a Sudden Hazard unexpectedly escalates into [[Crisis Time]] mid-resolution, let the target draw any remaining cards up to their [[Vigilance]] and carry unused cards directly into Round 2.
 - **Player-Initiated Crisis:** Any player may declare their intent to enter [[Crisis Time]] early to prepare, focus, or set up an ambush—drawing cards and acting across preparation rounds as normal, while accepting the standard cost of expending their hand if the moment passes and the crisis ends.
-- **Exiting Crisis Time:** End [[Crisis Time]] once immediate tension breaks and round-by-round positioning no longer matters. Characters expend any remaining cards in hand, while the party's shared hourly [[Vigilance]] clock continues undisturbed.
+- **Exiting Crisis Time:** End [[Crisis Time]] once immediate tension breaks and round-by-round positioning no longer matters. Characters expend any remaining cards in hand, while the party's shared hourly [[Upkeep]] clock continues undisturbed.
 
 #### GM Note on Narrative Scale
 
