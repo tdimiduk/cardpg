@@ -16,55 +16,55 @@ This section details your side of the core rules, focusing on the key decisions 
 
 ### 1.1. Adjudicating Adventuring Challenges
 
-Your most frequent and important task in [[Adventuring Time]] is adjudicating [[Challenges]]. When a player declares a goal with meaningful stakes, you set three parameters: [[Color]], [[Safe Limit]], and [[Strength]].
+Your most frequent and important task in [[Adventuring Time]] is adjudicating [[Challenges]]. When a player declares a goal or faces a hazard with meaningful stakes, you set two core parameters, [[Color]] and [[Strength]], and note whether it is a **Standard Challenge** (draw up to `4` cards) or a **Sudden Hazard** (draw up to [[Vigilance]]).
 
-#### Setting `Color`, `Safe Limit`, and `Strength`
+#### Setting `Color` and `Strength`
 
 - **[[Color]]** is determined by the _nature_ of the approach. The [Colors of Action](colors-of-action.md) document provides detailed examples, guided by three principles:
-  - **[[Red]]** (Force, Endurance, Presence, Passion, Dominion): Direct, overwhelming force. Smashing obstacles, enduring hardship, intimidating through presence, or making a passionate appeal.
+  - **[[Red]]** (Force, Endurance, Presence, Passion, Dominion): Direct, overwhelming force. Smashing obstacles, enduring hardship or toxins, intimidating through presence, or making a passionate appeal.
   - **[[Yellow]]** (Speed, Precision, Perception, Cunning, Finesse): Speed, subtlety, and cleverness. Reflexes, deft maneuvering, fast-talking, lockpicking, or spotting hidden details under pressure.
   - **[[Blue]]** (Intellect, Planning, Discipline, Lore, Intrigue): Control, knowledge, and strategy. Deciphering clues, recalling lore, executing a multi-step scheme, or exercising self-control.
-- **[[Safe Limit]]** measures **how much controlled effort the situation allows before the character is pushed into real risk** (blind deck flips):
-  - **`0` (Blind Gamble):** No way to test the waters ahead of time (drinking an unknown draught, leaping blind in pitch darkness). Every card is a blind deck flip.
-  - **`1`–`2` (Tight / Ballistic Opening):** A fleeting window or high-commitment maneuver (leaping a chasm, slipping past a sentry's glance, a quick word with a passing noble).
-  - **`4` (Standard Default):** Typical deliberate obstacles (scaling a cliff pitch, picking a lock, persuading an envoy, tracking spoor).
-  - **`6+` (Sustained Endeavor):** Methodical, long-form work where careful preparation absorbs most risk (multi-hour rituals, protracted negotiations, intricate surgery).
-  - **`Unlimited` (Pure Labor):** Grueling or routine work with no consequence risk—only stamina and time. Pair an uncapped [[Safe Limit]] with a time rate (e.g., _"Clear the rubble: [[Red]] `24`, [[Safe Limit]] Unlimited, `10 minutes` per card drawn"_). The player draws one card at a time until meeting [[Strength]], converting effort directly into elapsed time and deck attrition without touching [[Consequences]].
-- **[[Strength]]** scales in two dimensions—both the obstacle's raw difficulty and its [[Safe Limit]]. Use this baseline table for a typical starting character (assuming an average card value of ~`2.5`–`3` in a capable Color):
+- **[[Strength]]** sets the obstacle's difficulty on a single baseline scale calibrated to a typical starting character with a `4`-card hand (assuming an average card value of ~`2.5`–`3` in a capable Color). Use the **same scale for Sudden Hazards**—do not lower a trap's [[Strength]] to match a character's [[Vigilance]], since lower [[Vigilance]] is meant to make sudden dangers deadlier:
 
-| [[Safe Limit]]          | Routine _(Usually Clean)_ | Challenging _(Clean or 1 Flip)_ | Difficult _(1–2 Flips)_  | Very Difficult _(2–3+ Flips)_ |
-| :---------------------- | :------------------------ | :------------------------------ | :----------------------- | :---------------------------- |
-| **`0` (Blind)**         | —                         | `3`–`4`                         | `5`–`7`                  | `8`–`12+`                     |
-| **`1`–`2` (Tight)**     | `3`–`5`                   | `6`–`8`                         | `9`–`12`                 | `13`–`18+`                    |
-| **`4` (Default)**       | `4`–`8`                   | `9`–`12`                        | `13`–`17`                | `18`–`24+`                    |
-| **`6` (Sustained)**     | `8`–`14`                  | `15`–`18`                       | `19`–`24`                | `25`–`32+`                    |
-| **`Unlimited` (Labor)** | `6`–`10` _(2–4 cards)_    | `12`–`18` _(4–6 cards)_         | `20`–`30` _(7–10 cards)_ | `35+` _(12+ cards)_           |
+| Difficulty         | [[Strength]] | Typical Outcome _(Standard / [[Vigilance]] `4`)_ |
+| :----------------- | :----------- | :----------------------------------------------- |
+| **Routine**        | `4`–`8`      | Usually clean (`2`–`3` cards)                    |
+| **Challenging**    | `9`–`12`     | Clean or `1` flip (`3`–`4` cards)                |
+| **Difficult**      | `13`–`17`    | `1`–`2` flips                                    |
+| **Very Difficult** | `18`–`24+`   | `2`–`3+` flips                                   |
+
+- **Labor Tasks (No Consequences):** For grueling or routine work with no consequence risk—only stamina and elapsed time—specify **"no [[Consequences]]"** and a time rate per card spent (e.g., _"Clear the rubble: [[Red]] `18`, no [[Consequences]], `10 minutes` per card spent"_). The character still draws up to `4` cards (and may play an [[Approach]] or bring a [[Readied Card]]) and then flips additional cards consequence-free until meeting [[Strength]], converting every card spent into elapsed time and deck attrition:
+
+| Labor Scale | [[Strength]] | Typical Effort _(at `10 min/card`)_ |
+| :---------- | :----------- | :---------------------------------- |
+| **Light**   | `6`–`10`     | `2`–`4` cards _(`20`–`40 min`)_     |
+| **Steady**  | `12`–`18`    | `4`–`6` cards _(`40`–`60 min`)_     |
+| **Heavy**   | `20`–`30`    | `7`–`10` cards _(`1`–`1.5 hrs`)_    |
+| **Grueling**| `35+`        | `12+` cards _(`2+ hrs`)_            |
 
 **GM Note:** If a task seems too broad (e.g., _"I storm the castle"_), either work with the player to identify an immediate first step or assign a prohibitively high [[Strength]] (e.g., `200+`) to signal campaign-scale difficulty.
 
 #### Behind the Curtain: The Math of `Strength`
 
-When improvising numbers on the fly, use this quick rule of thumb:
+When improvising numbers on the fly, use this quick rule of thumb (assuming an average card value of roughly **`3`** in a strong Color, or **`2`** in a weak Color):
 
-`Target Strength ≈ (Avg. Card Value) × (Safe Limit + Desired Flips)`
-
-- **Avg. Card Value:** Roughly **`3`** for a character acting in a strong Color (`2` in a weak Color).
-- **Safe Limit:** How many cards of controlled preparation the scene allows before overextension.
-- **Desired Flips:** How many blind flips (base [[Severity]]) you expect the obstacle to force from an average hand (`0` for routine/achievable cleanly, `1`–`2` for risky, `3+` for perilous).
+- **Standard Challenges & Sudden Hazards:** `Target Strength ≈ 3 × (4 + Desired Flips)`
+- **Labor Tasks (No Consequences):** `Target Strength ≈ 3 × Expected Cards`
 
 **Worked Examples:**
 
-- _Leaping a narrow chasm (`Safe Limit 2`, risky = `1` flip):_ $3 \times (2 + 1) = \mathbf{9}$.
-- _Picking a masterwork vault lock (`Safe Limit 4`, difficult = `2` flips):_ $3 \times (4 + 2) = \mathbf{18}$.
-- _Hauling a mired wagon free (`Safe Limit Unlimited`, ~`6` cards of labor at `10 min/card`):_ $3 \times 6 = \mathbf{18}$ (`~1 hour` of work, zero Consequences).
+- _Leaping a treacherous chasm (`1` flip, no bail-out after card `2`):_ $3 \times (4 + 1) = \mathbf{15}$.
+- _Picking a masterwork vault lock (`2` flips):_ $3 \times (4 + 2) = \mathbf{18}$.
+- _Resisting a potent venom (`2` flips, no bail-out):_ $3 \times (4 + 2) = \mathbf{18}$.
+- _Hauling a mired wagon free (labor, ~`6` cards at `10 min/card`, no Consequences):_ $3 \times 6 = \mathbf{18}$ (`~1 hour` of work).
 
 #### Adjudicating Bailing Out, Time, and Retries
 
-Drawing one card at a time into hand models **working within a margin of control**; crossing into deck flips models **overextension**. How bailing out and retrying work follows directly from what happens in the fiction while time passes—avoid arguing over whether a player's second try counts as a "different enough approach":
+Drawing one card at a time into hand models **working under control**; crossing into deck flips models **overextension**. How bailing out and retrying work follows directly from what happens in the fiction while time passes—avoid arguing over whether a player's second try counts as a "different enough approach":
 
 - **Static / Reversible Obstacles** _(unguarded locks, cliff faces, ancient ciphers)_: Characters may step back during hand draws (`0` [[Consequences]]) or pull back mid-flip (suffering the [[Consequence]] for flips taken so far), and may start a fresh attempt afterward. Each attempt—even an aborted one—consumes its **time block** (advancing torches, patrols, and the party's [[Vigilance]] clock) and **drawn cards** (cycling toward [[Fatigue]]). In unpressured scenes, this naturally models careful, methodical work bounded by fatigue and peak deck capability.
 - **Live / Reactive Scenes** _(negotiations, sneaking past active guards, urgent triage)_: Backing off still moves the scene forward. Pausing mid-conversation or ducking back into cover ends that opening—the envoy grows impatient, the patrol shifts, or the opportunity closes.
-- **Committed / Point-of-No-Return Tasks** _(chasm leaps, Sudden Hazards, irreversible triggers)_: Signal bail-out limits before the first card is drawn. A chasm leap may allow **balking before flips** (aborting your run-up during hand draws, with no bail-out once you leave the ledge and start flipping), whereas a **Sudden Hazard** or instant trigger allows **no bail-out at all**.
+- **Committed / Point-of-No-Return Tasks** _(chasm leaps, fleeting openings, poison, Sudden Hazards)_: Signal bail-out limits before the first card is drawn. A ballistic maneuver like a chasm leap or hasty bluff may allow **balking only during the first `1`–`2` cards** (aborting your run-up before committing, with no bail-out once you draw past that cutoff), whereas **poison, Sudden Hazards, and instant triggers** allow **no bail-out at all**.
 
 #### Dynamic Adjustment: Gauging a Wounded Character
 

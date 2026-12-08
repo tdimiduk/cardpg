@@ -137,36 +137,6 @@ glossaryEntries =
           )
     }
   ,   GlossaryEntry
-    { canonical = "Safe Limit"
-    , aliases = []
-    , slug = "safe-limit"
-    , category = "Action Resolution"
-    , theme = Nothing
-    , summary =
-        RichText
-          ( TextRun Nothing (unsafeNonEmptyText "The maximum number of cards you may draw into your hand when facing an ")
-          NE.:|
-            [ Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " ")
-            , Wikilink (unsafeNonEmptyText "Challenge") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " before pushing into blind deck flips. For Prepared ")
-            , Wikilink (unsafeNonEmptyText "Challenges") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ", the default is ")
-            , TextRun (Just GameKeyword) (unsafeNonEmptyText "4")
-            , TextRun Nothing (unsafeNonEmptyText " (tight or ballistic openings use ")
-            , TextRun (Just GameKeyword) (unsafeNonEmptyText "1")
-            , TextRun Nothing (unsafeNonEmptyText "\8211")
-            , TextRun (Just GameKeyword) (unsafeNonEmptyText "2")
-            , TextRun Nothing (unsafeNonEmptyText " or ")
-            , TextRun (Just GameKeyword) (unsafeNonEmptyText "0")
-            , Break
-            , TextRun Nothing (unsafeNonEmptyText " sustained endeavors or pure labor may use a higher or unlimited limit). For Sudden Hazards, your Safe Limit equals your ")
-            , Wikilink (unsafeNonEmptyText "Vigilance") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ".")
-            ]
-          )
-    }
-  ,   GlossaryEntry
     { canonical = "Consequence"
     , aliases = []
     , slug = "consequence"
@@ -323,9 +293,7 @@ glossaryEntries =
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "4")
             , TextRun Nothing (unsafeNonEmptyText ") maintained during ")
             , Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " representing readiness against sudden danger. Determines your ")
-            , Wikilink (unsafeNonEmptyText "Safe Limit") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " on Sudden Hazards and your starting hand size when entering ")
+            , TextRun Nothing (unsafeNonEmptyText " representing readiness against sudden danger. Determines how many cards you may draw on Sudden Hazards and your starting hand size when entering ")
             , Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
             , TextRun Nothing (unsafeNonEmptyText ", paid during ")
             , Wikilink (unsafeNonEmptyText "Upkeep") Nothing
@@ -495,7 +463,7 @@ glossaryEntries =
           ( TextRun Nothing (unsafeNonEmptyText "A keyworded card ability played as a ")
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Stack") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " from your challenge hand when facing a Prepared ")
+            , TextRun Nothing (unsafeNonEmptyText " from your challenge hand when facing a Standard ")
             , Wikilink (unsafeNonEmptyText "Challenge") Nothing
             , TextRun Nothing (unsafeNonEmptyText " in ")
             , Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
@@ -520,7 +488,7 @@ glossaryEntries =
             [ Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
             , TextRun Nothing (unsafeNonEmptyText " activity printed on a card (such as resting to clear ")
             , Wikilink (unsafeNonEmptyText "Fatigue") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ", treating an injury, or performing a ritual) or defined narratively. Performed by spending the listed time and meeting any requirements, resolving a Prepared ")
+            , TextRun Nothing (unsafeNonEmptyText ", treating an injury, or performing a ritual) or defined narratively. Performed by spending the listed time and meeting any requirements, resolving a Standard ")
             , Wikilink (unsafeNonEmptyText "Challenge") Nothing
             , TextRun Nothing (unsafeNonEmptyText " if the Task specifies a ")
             , Wikilink (unsafeNonEmptyText "Color") Nothing

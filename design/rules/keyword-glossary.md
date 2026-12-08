@@ -34,10 +34,6 @@ Making an [[Attack]] creates a Challenge that the target of the attacker must fa
 
 How strong or powerful an action or hazard is. Set by a character's action card, a challenge card, or GM adjudication. The character facing the [[Challenge]] must meet it's [[Strength]].
 
-### Safe Limit
-
-The maximum number of cards you may draw into your hand when facing an [[Adventuring Time]] [[Challenge]] before pushing into blind deck flips. For Prepared [[Challenges]], the default is `4` (tight or ballistic openings use `1`–`2` or `0`; sustained endeavors or pure labor may use a higher or unlimited limit). For Sudden Hazards, your Safe Limit equals your [[Vigilance]].
-
 ### Consequence
 
 Cards or setbacks suffered when a resolution with flipped cards. In combat and lethal hazards, consequences represent tactical disruption or physical trauma; in non-lethal [[Challenges]], they represent collateral costs, lost time, damaged tools, or hard task failure.
@@ -93,7 +89,7 @@ Extended periods of rest, crafting, project advancement, and long-term recovery 
 
 _Aliases: Vigilance Pool, Vigilance Dial_
 
-A standing alertness level (`0` to `4`) maintained during [[Adventuring Time]] representing readiness against sudden danger. Determines your [[Safe Limit]] on Sudden Hazards and your starting hand size when entering [[Crisis Time]], paid during [[Upkeep]] (roughly every hour) by expending cards from the top of your deck. Sleeping requires Vigilance `0`.
+A standing alertness level (`0` to `4`) maintained during [[Adventuring Time]] representing readiness against sudden danger. Determines how many cards you may draw on Sudden Hazards and your starting hand size when entering [[Crisis Time]], paid during [[Upkeep]] (roughly every hour) by expending cards from the top of your deck. Sleeping requires Vigilance `0`.
 
 ### Upkeep
 
@@ -133,11 +129,11 @@ A keyworded card ability played as a [[Stack]] from hand (or a challenge hand / 
 
 ### Approach
 
-A keyworded card ability played as a [[Stack]] from your challenge hand when facing a Prepared [[Challenge]] in [[Adventuring Time]] to modify how you tackle the obstacle (for example, granting a [[Strength]] bonus, shifting the applicable [[Color]], or softening consequences).
+A keyworded card ability played as a [[Stack]] from your challenge hand when facing a Standard [[Challenge]] in [[Adventuring Time]] to modify how you tackle the obstacle (for example, granting a [[Strength]] bonus, shifting the applicable [[Color]], or softening consequences).
 
 ### Task
 
-An [[Adventuring Time]] activity printed on a card (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual) or defined narratively. Performed by spending the listed time and meeting any requirements, resolving a Prepared [[Challenge]] if the Task specifies a [[Color]] and [[Strength]].
+An [[Adventuring Time]] activity printed on a card (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual) or defined narratively. Performed by spending the listed time and meeting any requirements, resolving a Standard [[Challenge]] if the Task specifies a [[Color]] and [[Strength]].
 
 ### Divert
 

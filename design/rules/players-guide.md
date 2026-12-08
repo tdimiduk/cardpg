@@ -67,8 +67,8 @@ Your [[Vigilance]] level (`0` to `4`) is a tactical dial you adjust based on the
 
 - **Raising Vigilance Anytime:** If you hear eerie noises, enter an unmapped dungeon wing, or take point on watch, you can raise your [[Vigilance]] at any time outside a challenge or crisis (up to `4`). During [[Upkeep]], you will expend cards from the top of your deck equal to that level.
 - **Lowering Vigilance:** You lower your [[Vigilance]] during [[Upkeep]] (at the hourly tick, or when the GM calls for a final [[Upkeep]] before settling into camp to sleep).
-- **Peak Alertness (Vigilance 4):** You are walking on hair-trigger alert, eyes scanning every shadow. If an ambush strikes, you draw a full 4-card opening tactical hand (and Sudden Hazards give you a `Safe Limit` of `4`). However, maintaining this level of tension is exhausting: each hourly [[Upkeep]] expends `4` cards from your deck. In a standard 24-card deck, maintaining peak alertness triggers a full [[Fatigue Cycle]] roughly every 6 hours.
-- **At Ease (Vigilance 0):** Packs are slung comfortably, and you are relaxing, chatting, or sleeping. [[Upkeep]] costs **zero cards**—you can travel, rest, or sleep without burning vigilance stamina. But if combat breaks out, you enter [[Crisis Time]] with an empty starting hand (and Sudden Hazards have a `Safe Limit` of `0`, pushing you straight into consequence causing deck flips).
+- **Peak Alertness (Vigilance 4):** You are walking on hair-trigger alert, eyes scanning every shadow. If an ambush strikes, you draw a full 4-card opening tactical hand (and Sudden Hazards let you draw up to `4` cards). However, maintaining this level of tension is exhausting: each hourly [[Upkeep]] expends `4` cards from your deck. In a standard 24-card deck, maintaining peak alertness triggers a full [[Fatigue Cycle]] roughly every 6 hours.
+- **At Ease (Vigilance 0):** Packs are slung comfortably, and you are relaxing, chatting, or sleeping. [[Upkeep]] costs **zero cards**—you can travel, rest, or sleep without burning vigilance stamina. But if combat breaks out, you enter [[Crisis Time]] with an empty starting hand (and Sudden Hazards let you draw `0` cards, pushing you straight into consequence-causing deck flips).
 - **Moderate Vigilance (1–3):** A middle ground for extended exploration through uncertain territory, balancing reaction speed against deck attrition.
 
 ### The Burden of Plate
@@ -85,35 +85,35 @@ Holding a [[Readied Card]] across hours carries the same stamina cost: during [[
 
 - **When to hold it:** When an encounter is imminent (e.g., breaching a room, stalking a patrol).
 - **When to let it go:** During long marches or when the path ahead is clear. Shuffling it back into your deck instead of paying to keep it saves your deck from rapid exhaustion.
-- **Preserving it through challenges:** During a Prepared [[Challenge]] or Sudden Hazard, you may leave your [[Readied Card]] untouched on the table (an untouched card does not modify the challenge). If you have armor or a forgiving [[Severity Table]], taking a blind flip from your deck instead of picking up your [[Readied Card]] can be worth it to keep a tutored card primed for an imminent fight.
+- **Preserving it through challenges:** During a Standard [[Challenge]] or Sudden Hazard, you may leave your [[Readied Card]] untouched on the table (an untouched card does not modify the challenge). If you have armor or a forgiving [[Severity Table]], taking a blind flip from your deck instead of picking up your [[Readied Card]] can be worth it to keep a tutored card primed for an imminent fight. Conversely, before starting a demanding labor or technical task, readying a relevant [[Approach]] card guarantees you have your specialized technique in hand right away.
 
 ### Navigating Adventuring Challenges
 
-When you face an obstacle in [[Adventuring Time]], resolution moves through two distinct regimes—**working within your margin of control** and **pushing into beyond your safe/controlled limits**:
+When you face an obstacle in [[Adventuring Time]], resolution moves through two distinct regimes—**working under control (your drawn hand)** and **pushing past control into blind flips**:
 
-#### 1. Margin of Control (Drawing Up to the Safe Limit)
+#### 1. Controlled Effort (Drawing Up to `4` Cards)
 
-For a Prepared [[Challenge]], the [[Safe Limit]] (default `4`) represents how much controlled setup, pacing, and technique the situation allows before you run out of room, leverage, or time. Drawing cards one at a time into your hand models probing the obstacle step by step:
+For a Standard [[Challenge]], drawing up to `4` cards one at a time into your hand models probing the obstacle step by step:
 
 - **Physical & Athletic:** Testing handholds, chalking up, lining up your run-up before takeoff.
 - **Technical & Stealth:** Feeling out the binding order of tumblers, timing a sentry's footsteps from cover.
 - **Social & Mental:** Testing the waters with small talk, gauging an envoy's mood, cross-referencing familiar patterns.
 
-If your first `1` or `2` cards already meet the [[Strength]], stop drawing. Everything clicked immediately, and you clear the obstacle cleanly for minimal stamina. Even if you draw all the way to the [[Safe Limit]], meeting the [[Strength]] from hand means you stayed inside your clean competence and suffer **no [[Consequences]]**.
+If your first `1` or `2` cards already meet the [[Strength]], stop drawing. Everything clicked immediately, and you clear the obstacle cleanly for minimal stamina. Even if you draw all `4` cards, meeting the [[Strength]] from hand means you stayed inside your clean competence and suffer **no [[Consequences]]**.
 
-#### 2. Risky attempts (Pushing Into Deck Flips)
+#### 2. Risky Attempts (Pushing Into Deck Flips)
 
-If you hit the [[Safe Limit]] and still fall short of the [[Strength]], you have exhausted what controlled preparation can buy you. Choosing to flip blindly from your deck means **pushing past your safe margin**: lunging past your last solid hold, forcing stubborn pins under heavy torque, or pressing a reluctant noble past polite refusal. Every blind flip escalates [[Severity]] until you break through or pull back.
+If you draw `4` cards and still fall short of the [[Strength]], you have exhausted what controlled effort can buy you. Choosing to flip blindly from your deck means **overextending**: lunging past your last solid hold, forcing stubborn pins under heavy torque, or pressing a reluctant noble past polite refusal. Every blind flip escalates [[Severity]] until you break through or pull back.
 
 #### 3. Bailing Out & The Rhythm of Careful Work
 
 When the fiction allows a clean exit, you retain agency at every step:
 
-- **Stepping Back Within the Safe Limit (`0` Consequences):** If your opening `1`–`2` draws come up weak on a tough task, you can stop before overcommitting—stepping back off a slick ledge, releasing tension on a lockpick, or gracefully ending a conversation before pushing a hard ask. You lose only the drawn cards and the time spent.
-- **Careful Retries vs. Rushing:** On static obstacles (unguarded locks, climbs, ciphers) where the situation stays open, backing off a weak start and trying again trades **time and deck stamina** for clean execution. This careful work is naturally bounded: you still cannot cleanly beat a [[Strength]] higher than your best [[Safe Limit]] cards without risking flips, and every aborted start cycles cards toward a [[Fatigue Cycle]]—diluting your deck with `1`s and wearing down your peak precision until you rest.
+- **Stepping Back During Draws (`0` Consequences):** If your opening `1`–`2` draws come up weak on a tough task, you can stop before overcommitting—stepping back off a slick ledge, releasing tension on a lockpick, or gracefully ending a conversation before pushing a hard ask. You lose only the drawn cards and the time spent. _(High-commitment maneuvers such as leaping a chasm may lock you in after your first `1`–`2` cards; poison and sudden traps allow no bail-out at all.)_
+- **Careful Retries vs. Rushing:** On static obstacles (unguarded locks, climbs, ciphers) where the situation stays open, backing off a weak start and trying again trades **time and deck stamina** for clean execution. This careful work is naturally bounded: you still cannot cleanly beat a [[Strength]] higher than your best `4` cards without risking flips, and every aborted start cycles cards toward a [[Fatigue Cycle]]—diluting your deck with `1`s and wearing down your peak precision until you rest.
 - **Pulling the Ripcord (Mid-Flip Bail Out):** Once you start flipping, backing out still inflicts a [[Consequence]] for the flips taken so far, but taking a `Severity 1` or `Severity 2` scrape or setback is often far smarter than gambling on a `Severity 4` catastrophe.
 
 #### 4. Playing Approaches & Weathering Sudden Hazards
 
 - **Forming Stacks on the Fly:** Because cards enter your hand one at a time before you lock in your play, drawing a relevant [[Approach]] card (or [[Defend]] card during a Sudden Hazard) lets you pair it with cards already in hand as a [[Stack]] to boost [[Strength]], shift [[Color]], or soften [[Consequences]].
-- **Sudden Hazards:** When a trap or rockfall strikes without warning, your [[Vigilance]] level _is_ your [[Safe Limit]]—your margin of control before scrambling into blind flips. Drawing cards one at a time up to your [[Vigilance]] lets minor hazards cost only the effort you actually need, without flushing your whole vigilance setting.
+- **Sudden Hazards:** When a trap or rockfall strikes without warning, you may draw only up to your [[Vigilance]] (`0` to `4`) before scrambling into blind flips. Drawing cards one at a time up to your [[Vigilance]] lets minor hazards cost only the effort you actually need, without flushing your whole vigilance setting.

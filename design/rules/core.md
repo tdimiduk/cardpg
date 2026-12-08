@@ -40,7 +40,7 @@ Every [[Challenge]] has a **[[Strength]]** (how difficult or forceful it is) and
 Facing any [[Challenge]] follows two steps:
 
 1. **Meet the Strength:** Generate [[Strength]] in the challenge's [[Color]] at least equal to the challenge's [[Strength]].
-   - **Play from Hand:** First, play any number of cards from your hand for their value in that [[Color]] (no [[Cost]] required) and/or play an applicable [[Stack]] (such as a [[Defend]] against an incoming threat or an [[Approach]] during a Prepared [[Challenge]]). If your total from hand meets or exceeds the [[Strength]], you handle the challenge cleanly with no consequence beyond the cards you played.
+   - **Play from Hand:** First, play any number of cards from your hand for their value in that [[Color]] (no [[Cost]] required) and/or play an applicable [[Stack]] (such as a [[Defend]] against an incoming threat or an [[Approach]] during an [[Adventuring Time]] [[Challenge]]). If your total from hand meets or exceeds the [[Strength]], you handle the challenge cleanly with no consequence beyond the cards you played.
    - **Flip from Deck:** If your total from hand falls short, flip cards from the top of your deck one by one—adding each card's value in that [[Color]] until your combined total meets or exceeds the [[Strength]]. _(If your deck runs empty while flipping, perform a [[Fatigue Cycle]] and keep flipping.)_
 2. **Suffer a Consequence:**
    - **Determine Severity:** Count the cards flipped from your deck. By default, your [[Consequence]]'s **[[Severity]]** equals the number of cards flipped, unless applicable mitigation (such as armor on the table) or the situation provides a **[[Severity Table]]** or modifier that changes it.
@@ -66,17 +66,17 @@ You maintain a **[[Vigilance]]** level from `0` (at ease) to `4` (high alert) re
 
 Outside of [[Crisis Time]], deliberate obstacles and sudden hazards with meaningful stakes are resolved by [Facing a Challenge](#2-facing-a-challenge):
 
-1. **Form Your Hand:** Draw cards from your deck one at a time up to the challenge's [[Safe Limit]], stopping whenever you choose.
-   - **Prepared Challenge** _(deliberate tasks with time to focus, such as climbing a slope, picking a lock, or persuading an envoy)_: The situation sets the [[Safe Limit]] (default `4`; may be lower, `0`, or unlimited). _(You may play an [[Approach]] stack during resolution.)_
-   - **Sudden Hazard** _(unexpected traps, rockfalls, or snap dangers with no time to prepare)_: Your [[Safe Limit]] equals your [[Vigilance]] (`0` to `4`). _(You may play a [[Defend]] stack during resolution.)_
+1. **Form Your Hand:** Draw cards from your deck one at a time, stopping whenever you choose:
+   - **Standard Challenge** _(deliberate tasks such as climbing a slope, picking a lock, or persuading an envoy, as well as enduring toxins or exposure)_: Draw up to `4` cards. _(You may play an [[Approach]] stack during resolution.)_
+   - **Sudden Hazard** _(unexpected traps, rockfalls, or snap dangers where standing alertness sets your reaction)_: Draw up to your [[Vigilance]] (`0` to `4`). _(You may play a [[Defend]] stack during resolution.)_
 2. **Face the Challenge:** Resolve the challenge using your hand ([Section 2](#2-facing-a-challenge)).
 3. **Expend:** Expend your entire hand (even unused cards) and any flipped cards.
 
-_Bailing Out:_ When the situation allows safely abandoning an attempt, you may stop while drawing your hand (abandoning your goal with no [[Consequence]], though your drawn cards are expended and the time is spent) or after any deck flip (abandoning your goal and suffering a [[Consequence]] for the cards flipped so far).
+_Bailing Out:_ When the situation allows safely abandoning an attempt, you may stop while drawing your hand (abandoning your goal with no [[Consequence]], though your drawn cards are expended and the time is spent) or after any deck flip (abandoning your goal and suffering a [[Consequence]] for the cards flipped so far). The GM or a card may specify a point of no return (such as no bail-out at all, or no bail-out after drawing `1`–`2` cards).
 
 ### Tasks
 
-Abilities marked **[[Task]]** initiate an Adventuring Time activity (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual). You may perform any [[Task]] on a card on the Table, on a Status card, or in your deck by spending the listed time and meeting any requirements. Resolve a Prepared [[Challenge]] if the [[Task]] specifies a [[Color]] and [[Strength]].
+Abilities marked **[[Task]]** initiate an Adventuring Time activity (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual). You may perform any [[Task]] on a card on the Table, on a Status card, or in your deck by spending the listed time and meeting any requirements. Resolve a Standard [[Challenge]] if the [[Task]] specifies a [[Color]] and [[Strength]].
 
 ---
 
