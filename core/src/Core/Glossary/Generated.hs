@@ -229,6 +229,23 @@ glossaryEntries =
           )
     }
   ,   GlossaryEntry
+    { canonical = "Status Card"
+    , aliases = ["Status", "Status Cards"]
+    , slug = "status-card"
+    , category = "Equipment & Fatigue"
+    , theme = Nothing
+    , summary =
+        RichText
+          ( TextRun Nothing (unsafeNonEmptyText "A negative attrition card (such as ")
+          NE.:|
+            [ Wikilink (unsafeNonEmptyText "Fatigue") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " or a Wound) added to a character's deck, diluting their draws and degrading performance over time until cleared via a ")
+            , Wikilink (unsafeNonEmptyText "Task") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " or recovery effect.")
+            ]
+          )
+    }
+  ,   GlossaryEntry
     { canonical = "Crisis Time"
     , aliases = []
     , slug = "crisis-time"
@@ -316,13 +333,9 @@ glossaryEntries =
           ( TextRun Nothing (unsafeNonEmptyText "The periodic stamina maintenance beat in ")
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ", occurring roughly every hour. During Upkeep, characters expend cards from the top of their deck equal to their ")
+            , TextRun Nothing (unsafeNonEmptyText ", occurring roughly every hour. During Upkeep, characters expend cards from the top of their deck equal to the highest ")
             , Wikilink (unsafeNonEmptyText "Vigilance") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " (plus ")
-            , TextRun (Just GameKeyword) (unsafeNonEmptyText "1")
-            , TextRun Nothing (unsafeNonEmptyText " extra card to retain a ")
-            , Wikilink (unsafeNonEmptyText "Readied Card") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ", along with any other active hourly costs) and then set their ")
+            , TextRun Nothing (unsafeNonEmptyText " they held during that stretch (plus any other active hourly costs) and then set their ")
             , Wikilink (unsafeNonEmptyText "Vigilance") Nothing
             , TextRun Nothing (unsafeNonEmptyText " level for the upcoming stretch.")
             ]
@@ -336,9 +349,11 @@ glossaryEntries =
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "Up to ")
+          ( TextRun Nothing (unsafeNonEmptyText "_(Optional module: ")
           NE.:|
-            [ TextRun (Just GameKeyword) (unsafeNonEmptyText "1")
+            [ MarkdownLink (unsafeNonEmptyText "modules/readied-card.md") (unsafeNonEmptyText "Readied Card")
+            , TextRun Nothing (unsafeNonEmptyText ".)_ Up to ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "1")
             , TextRun Nothing (unsafeNonEmptyText " card searched from your deck outside of crisis (requires ")
             , Wikilink (unsafeNonEmptyText "Vigilance") Nothing
             , TextRun Nothing (unsafeNonEmptyText " ")

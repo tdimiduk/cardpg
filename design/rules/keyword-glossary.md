@@ -67,6 +67,12 @@ _Aliases: Fatigue Cycle, Fatigue Card_
 
 Systemic physical exhaustion. When your deck is exhausted, a [[Fatigue Cycle]] adds Fatigue cards (plus active [[Burden]]) to your expended pile before reshuffling.
 
+### Status Card
+
+_Aliases: Status, Status Cards_
+
+A negative attrition card (such as [[Fatigue]] or a Wound) added to a character's deck, diluting their draws and degrading performance over time until cleared via a [[Task]] or recovery effect.
+
 ## Pacing & Play Modes
 
 ### Crisis Time
@@ -93,13 +99,13 @@ A standing alertness level (`0` to `4`) maintained during [[Adventuring Time]] r
 
 ### Upkeep
 
-The periodic stamina maintenance beat in [[Adventuring Time]], occurring roughly every hour. During Upkeep, characters expend cards from the top of their deck equal to their [[Vigilance]] (plus `1` extra card to retain a [[Readied Card]], along with any other active hourly costs) and then set their [[Vigilance]] level for the upcoming stretch.
+The periodic stamina maintenance beat in [[Adventuring Time]], occurring roughly every hour. During Upkeep, characters expend cards from the top of their deck equal to the highest [[Vigilance]] they held during that stretch (plus any other active hourly costs) and then set their [[Vigilance]] level for the upcoming stretch.
 
 ### Readied Card
 
 _Aliases: Ready a Card_
 
-Up to `1` card searched from your deck outside of crisis (requires [[Vigilance]] `1+` and expending `1` card from your deck) and kept face up on the table. May be taken into hand in place of a deck draw whenever you draw cards.
+_(Optional module: [Readied Card](modules/readied-card.md).)_ Up to `1` card searched from your deck outside of crisis (requires [[Vigilance]] `1+` and expending `1` card from your deck) and kept face up on the table. May be taken into hand in place of a deck draw whenever you draw cards.
 
 ### Action
 
