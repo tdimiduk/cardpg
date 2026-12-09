@@ -99,7 +99,7 @@ A standing alertness level (`0` to `4`) maintained during [[Adventuring Time]] r
 
 ### Upkeep
 
-The periodic stamina maintenance beat in [[Adventuring Time]], occurring roughly every hour. During Upkeep, characters expend cards from the top of their deck equal to the highest [[Vigilance]] they held during that stretch (plus any other active hourly costs) and then set their [[Vigilance]] level for the upcoming stretch.
+The periodic stamina maintenance beat in [[Adventuring Time]], occurring roughly every hour. During Upkeep, characters expend cards from the top of their deck equal to their current [[Vigilance]] (plus any other active hourly costs) and then set their [[Vigilance]] level for the upcoming stretch.
 
 ### Readied Card
 

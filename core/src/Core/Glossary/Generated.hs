@@ -333,9 +333,9 @@ glossaryEntries =
           ( TextRun Nothing (unsafeNonEmptyText "The periodic stamina maintenance beat in ")
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ", occurring roughly every hour. During Upkeep, characters expend cards from the top of their deck equal to the highest ")
+            , TextRun Nothing (unsafeNonEmptyText ", occurring roughly every hour. During Upkeep, characters expend cards from the top of their deck equal to their current ")
             , Wikilink (unsafeNonEmptyText "Vigilance") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " they held during that stretch (plus any other active hourly costs) and then set their ")
+            , TextRun Nothing (unsafeNonEmptyText " (plus any other active hourly costs) and then set their ")
             , Wikilink (unsafeNonEmptyText "Vigilance") Nothing
             , TextRun Nothing (unsafeNonEmptyText " level for the upcoming stretch.")
             ]

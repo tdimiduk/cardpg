@@ -1,6 +1,6 @@
 # Core Rules
 
-Every obstacle, hazard, and attack is resolved as a **[[Challenge]]**: spend cards from your hand to meet its [[Strength]], or flip cards blindly from your deck and suffer a [[Consequence]] for each card flipped. Play alternates between **[[Adventuring Time]]** (exploration, investigation, and downtime) and **[[Crisis Time]]** (simultaneous, second-by-second conflict).
+In **caRdPG**, you play with a personal deck of cards instead of dice—it is your skills, your focus, and your stamina all at once. Play moves between **[[Adventuring Time]]** (exploration, investigation, and downtime) and **[[Crisis Time]]** (fast, simultaneous combat and conflict). In both modes, incoming attacks, hazards, and difficult tasks all resolve through a single core procedure: facing a **[[Challenge]]**.
 
 ## 1. Your Character & Cards
 
@@ -10,8 +10,6 @@ Your character is defined by a **24-card deck** that serves as your skill pool, 
 - **Hand:** Your immediate poise, focus, and tactical options.
 - **Expended Pile (Face Up):** Your spent effort. To **expend** a card is to move it to your Expended Pile (from your hand, the table, or the top of your deck, as specified).
 - **Table:** Persistent equipment, active [[Stances]], and suffered [[Consequences]].
-
-**[[Fatigue Cycle]]:** Whenever you must draw, flip, or expend from an empty deck, add 2 [[Fatigue]] cards (`1` in all [[Colors]]) plus additional [[Fatigue]] equal to your equipment's [[Burden]] to your expended pile, reshuffle it into a new deck, and continue drawing, flipping, or expending.
 
 ### The Three Colors
 
@@ -30,6 +28,10 @@ _(See [Colors of Action](colors-of-action.md) for how skills and activities map 
 - **Rules Text:** Keyworded abilities and modifiers. If a card's rules text contradicts these core rules, the card takes precedence. _(See [Reading the Cards](reading-the-cards.md) for card syntax.)_
 
 To use a card's playable ability (such as an [[Attack]], [[Defend]], or [[Approach]]), play it as a **[[Stack]]** together with additional cards from hand equal to its printed [[Cost]]. Many Stacks generate a [[Strength]] or total equal to the sum of the relevant [[Color]] across all cards in the Stack plus any printed modifier. Cards used to pay another card's [[Cost]] or played directly when facing a [[Challenge]] contribute only their value in the relevant [[Color]] (unless their rules text specifies otherwise).
+
+### Fatigue Cycle
+
+Whenever you must draw, flip, or expend from an empty deck, perform a **[[Fatigue Cycle]]**: add `2` [[Fatigue]] cards (`1` in all [[Colors]]) plus additional [[Fatigue]] equal to your equipment's [[Burden]] to your expended pile, reshuffle it into a new deck, and continue drawing, flipping, or expending.
 
 ---
 
@@ -68,18 +70,18 @@ Outside of [[Crisis Time]], obstacles and hazards with meaningful stakes—wheth
 
 _Bailing Out:_ When the situation allows safely abandoning an attempt, you may stop while drawing your hand (abandoning your goal with no [[Consequence]], though your drawn cards are expended and the time is spent) or after any deck flip (abandoning your goal and suffering a [[Consequence]] for the cards flipped so far), unless the situation or a card specifies a point of no return.
 
+### Tasks
+
+Abilities marked **[[Task]]** initiate an Adventuring Time activity (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual). You may perform any [[Task]] on a card on the Table, on a [[Status Card]], or in your deck by spending the listed time and meeting any requirements. Resolve it as an Adventuring [[Challenge]] if the [[Task]] specifies a [[Color]] and [[Strength]].
+
 ### Vigilance
 
 You maintain a **[[Vigilance]]** level from `0` (at ease) to `4` (high alert). Vigilance is how much of your `4`-card focus you keep ready when danger strikes without warning, setting your draw cap for sudden hazards and your starting hand when entering [[Crisis Time]]. _(Sleeping requires [[Vigilance]] `0`.)_
 
-- **Adjusting:** Outside a challenge or crisis, you may adjust your [[Vigilance]] freely to match how alert you are.
-- **[[Upkeep]]:** Maintaining alertness burns focus and stamina. Roughly every hour in [[Adventuring Time]], expend cards from the top of your deck equal to the highest [[Vigilance]] you held during that stretch (plus any other active [[Upkeep]] costs), then set your [[Vigilance]] (`0` to `4`) for the upcoming stretch.
+- **Adjusting:** Outside a challenge or crisis, you may raise your [[Vigilance]] at any time. You lower [[Vigilance]] during [[Upkeep]] (or to `0` when going to sleep).
+- **[[Upkeep]]:** Maintaining alertness burns focus and stamina. Roughly every hour in [[Adventuring Time]], expend cards from the top of your deck equal to your current [[Vigilance]] (plus any other active [[Upkeep]] costs), then set your [[Vigilance]] (`0` to `4`) for the upcoming stretch.
 
 _(For preparing a specific card in advance, see the [Readied Card Module](modules/readied-card.md).)_
-
-### Tasks
-
-Abilities marked **[[Task]]** initiate an Adventuring Time activity (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual). You may perform any [[Task]] on a card on the Table, on a [[Status Card]], or in your deck by spending the listed time and meeting any requirements. Resolve it as an Adventuring [[Challenge]] if the [[Task]] specifies a [[Color]] and [[Strength]].
 
 ---
 
