@@ -83,6 +83,12 @@ _Aliases: Status, Status Cards_
 
 A negative attrition card (such as [[Fatigue]] or a Wound) added to a character's deck, diluting their draws and degrading performance over time until cleared via a [[Task]] or recovery effect.
 
+### Table Card
+
+_Aliases: Table Cards_
+
+A persistent card kept face up on the table in front of an actor—such as armor, equipment, a suffered [[Consequence]], or a creature "nature" card defining special rules (like a [[Severity Table]] or altered draw/defense behavior).
+
 ## Pacing & Play Modes
 
 ### Crisis Time
@@ -167,11 +173,9 @@ An [[Adventuring Time]] activity printed on a card (such as resting to clear [[F
 
 ### Divert
 
-_Aliases: Divert: [N], Divert-to-Defend_
+_Aliases: Divert-to-Defend_
 
-An option on actions in crisis play that allows you to cancel your intended action to focus on defending yourself. Cards from the action remain on the table to be played towards weathering incoming challenges (such as [[Attacks]]) in the round. Any unused cards are [[expended]] during the [[Cleanup Step]].
-
-Each `Divert:` has a 2-digit number from `1` to `99` (`Divert: 45`, `Divert: 82`) indicating how far into the action you can still redirect it into defense. If a decision depends on another actor's decision, the one with the lower `Divert:` number decides first—higher is nimbler and decides later (ties resolve with simultaneous blind commitment). Cards without a `Divert:` footer cannot be diverted.
+An option in [[Crisis Time]] that lets a threatened actor cancel their committed [[Action]] during a single simultaneous divert step (unless the card's rules text says otherwise) to focus on defense. Cards from the diverted [[Stack]] remain available to play toward weathering incoming [[Challenges]] (such as [[Attacks]]) that round; any unused cards are [[expended]] during the [[Cleanup Step]].
 
 ### Stance
 

@@ -286,6 +286,23 @@ glossaryEntries =
           )
     }
   ,   GlossaryEntry
+    { canonical = "Table Card"
+    , aliases = ["Table Cards"]
+    , slug = "table-card"
+    , category = "Equipment & Fatigue"
+    , theme = Nothing
+    , summary =
+        RichText
+          ( TextRun Nothing (unsafeNonEmptyText "A persistent card kept face up on the table in front of an actor\8212such as armor, equipment, a suffered ")
+          NE.:|
+            [ Wikilink (unsafeNonEmptyText "Consequence") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ", or a creature \"nature\" card defining special rules (like a ")
+            , Wikilink (unsafeNonEmptyText "Severity Table") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " or altered draw/defense behavior).")
+            ]
+          )
+    }
+  ,   GlossaryEntry
     { canonical = "Crisis Time"
     , aliases = []
     , slug = "crisis-time"
@@ -630,34 +647,30 @@ glossaryEntries =
     }
   ,   GlossaryEntry
     { canonical = "Divert"
-    , aliases = ["Divert: [N]", "Divert-to-Defend"]
+    , aliases = ["Divert-to-Defend"]
     , slug = "divert"
     , category = "Action Types & Card Keywords"
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "An option on actions in crisis play that allows you to cancel your intended action to focus on defending yourself. Cards from the action remain on the table to be played towards weathering incoming challenges (such as ")
+          ( TextRun Nothing (unsafeNonEmptyText "An option in ")
           NE.:|
-            [ Wikilink (unsafeNonEmptyText "Attacks") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ") in the round. Any unused cards are ")
+            [ Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " that lets a threatened actor cancel their committed ")
+            , Wikilink (unsafeNonEmptyText "Action") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " during a single simultaneous divert step (unless the card's rules text says otherwise) to focus on defense. Cards from the diverted ")
+            , Wikilink (unsafeNonEmptyText "Stack") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " remain available to play toward weathering incoming ")
+            , Wikilink (unsafeNonEmptyText "Challenges") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " (such as ")
+            , Wikilink (unsafeNonEmptyText "Attacks") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ") that round")
+            , Break
+            , TextRun Nothing (unsafeNonEmptyText " any unused cards are ")
             , Wikilink (unsafeNonEmptyText "expended") Nothing
             , TextRun Nothing (unsafeNonEmptyText " during the ")
             , Wikilink (unsafeNonEmptyText "Cleanup Step") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ". Each ")
-            , TextRun (Just GameKeyword) (unsafeNonEmptyText "Divert:")
-            , TextRun Nothing (unsafeNonEmptyText " has a 2-digit number from ")
-            , TextRun (Just GameKeyword) (unsafeNonEmptyText "1")
-            , TextRun Nothing (unsafeNonEmptyText " to ")
-            , TextRun (Just GameKeyword) (unsafeNonEmptyText "99")
-            , TextRun Nothing (unsafeNonEmptyText " (")
-            , TextRun (Just GameKeyword) (unsafeNonEmptyText "Divert: 45")
-            , TextRun Nothing (unsafeNonEmptyText ", ")
-            , TextRun (Just GameKeyword) (unsafeNonEmptyText "Divert: 82")
-            , TextRun Nothing (unsafeNonEmptyText ") indicating how far into the action you can still redirect it into defense. If a decision depends on another actor's decision, the one with the lower ")
-            , TextRun (Just GameKeyword) (unsafeNonEmptyText "Divert:")
-            , TextRun Nothing (unsafeNonEmptyText " number decides first\8212higher is nimbler and decides later (ties resolve with simultaneous blind commitment). Cards without a ")
-            , TextRun (Just GameKeyword) (unsafeNonEmptyText "Divert:")
-            , TextRun Nothing (unsafeNonEmptyText " footer cannot be diverted.")
+            , TextRun Nothing (unsafeNonEmptyText ".")
             ]
           )
     }

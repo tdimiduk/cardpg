@@ -4,7 +4,7 @@
     "aliases": [],
     "slug": "action",
     "category": "Pacing & Play Modes",
-    "summary": "What you do in crisis time. Cards with an `Action:` keyword can be played as a [[Stack]]. [[Attacks]] are a common action, but they can also include casting spells, inspiring your allies, or clearing a fleeting [[Consequence]].",
+    "summary": "An active move declared during [[Crisis Time]] by playing an applicable card (including [[Attacks]], spells, maneuvers, or recovery actions) as a [[Stack]].",
     "theme": null
   },
   "adventuring-time": {
@@ -20,7 +20,7 @@
     "aliases": [],
     "slug": "approach",
     "category": "Action Types & Card Keywords",
-    "summary": "A keyworded card ability played as a [[Stack]] from your challenge hand when facing a Prepared [[Challenge]] in [[Adventuring Time]] to modify how you tackle the obstacle (for example, granting a [[Strength]] bonus, shifting the applicable [[Color]], or softening consequences).",
+    "summary": "A keyworded card ability played as a [[Stack]] from your challenge hand when facing an Adventuring [[Challenge]] (other than a sudden hazard) in [[Adventuring Time]] to modify how you tackle the obstacle (for example, granting a [[Strength]] bonus, shifting the applicable [[Color]], or softening consequences).",
     "theme": null
   },
   "attack": {
@@ -28,7 +28,7 @@
     "aliases": [],
     "slug": "attack",
     "category": "Action Types & Card Keywords",
-    "summary": "An offensive action declared in [[Crisis Time]] targeting another character, setting a [[Strength]] in a chosen [[Color]]. An Attack becomes a [[Challenge]] the defender must face.",
+    "summary": "An offensive [[Action]] declared in [[Crisis Time]] targeting another character, setting a [[Strength]] in a chosen [[Color]]. An Attack becomes a [[Challenge]] the defender must face.",
     "theme": null
   },
   "blue": {
@@ -60,6 +60,16 @@
     "summary": "Any situation an actor finds themselves in where they are at risk or attempting to accomplish a goal. The character facing a challenge will see a [[Strength]] describing how difficult or dangerous the challenge is, and a [[Color]] describing the kind or nature. Resolving an action costs stamina (cards) and, depending on how well it goes for you, may impose persistent consequences or injuries. Making an [[Attack]] creates a Challenge that the target of the attacker must face. The more [[Strength]] you put behind the [[Attack]] [[Action]], the more likely you are to be able to impose serious consequences on your target.",
     "theme": null
   },
+  "cleanup-step": {
+    "canonical": "Cleanup Step",
+    "aliases": [
+      "Cleanup"
+    ],
+    "slug": "cleanup-step",
+    "category": "Pacing & Play Modes",
+    "summary": "The final step of a [[Crisis Time]] round. Each participant [[Expends]] all cards played, diverted, or flipped during the round to their [[Expended Pile]] and trims their hand down to their [[Hand Limit]] (default `6`).",
+    "theme": null
+  },
   "color": {
     "canonical": "Color",
     "aliases": [],
@@ -78,9 +88,7 @@
   },
   "cost": {
     "canonical": "Cost",
-    "aliases": [
-      "Resource Cost"
-    ],
+    "aliases": [],
     "slug": "cost",
     "category": "Pacing & Play Modes",
     "summary": "The printed number of additional cards from hand required to play a card as a [[Stack]] (the top card plus [[Cost]] supporting cards).",
@@ -103,18 +111,17 @@
     ],
     "slug": "defend",
     "category": "Action Types & Card Keywords",
-    "summary": "A keyworded card ability played as a [[Stack]] from hand (or a challenge hand / diverted cards) when facing an incoming threat—such as an [[Attack]] in [[Crisis Time]] or a Sudden Hazard in [[Adventuring Time]]—to modify resolution to your benefit (for example, adding a [[Strength]] bonus, providing cross-[[Color]] defense, or triggering a counter-effect).",
+    "summary": "A keyworded card ability played as a [[Stack]] from hand (or a challenge hand / diverted cards) when facing an incoming threat—such as an [[Attack]] in [[Crisis Time]] or a sudden hazard in [[Adventuring Time]]—to modify resolution to your benefit (for example, adding a [[Strength]] bonus, providing cross-[[Color]] defense, or triggering a counter-effect).",
     "theme": null
   },
   "divert": {
     "canonical": "Divert",
     "aliases": [
-      "Divert: [N]",
       "Divert-to-Defend"
     ],
     "slug": "divert",
     "category": "Action Types & Card Keywords",
-    "summary": "An option on actions in crisis play that allows you to cancel your intended action to focus on defending yourself. Cards from the action remain on the table to be spent towards weathering incoming challenges (such as [[Attacks]]) in the round. Any unspent cards are expended at cleanup. Each `Divert:` has a 2-digit number from `1` to `99` (`Divert: 45`, `Divert: 82`) indicating how far into the action you can still redirect it into defense. If a decision depends on another actor's decision, the one with the lower `Divert:` number decides first—higher is nimbler and decides later (ties resolve with simultaneous blind commitment). Cards without a `Divert:` footer cannot be diverted.",
+    "summary": "An option in [[Crisis Time]] that lets a threatened actor cancel their committed [[Action]] during a single simultaneous divert step (unless the card's rules text says otherwise) to focus on defense. Cards from the diverted [[Stack]] remain available to play toward weathering incoming [[Challenges]] (such as [[Attacks]]) that round\n any unused cards are [[expended]] during the [[Cleanup Step]].",
     "theme": null
   },
   "downtime": {
@@ -123,6 +130,25 @@
     "slug": "downtime",
     "category": "Pacing & Play Modes",
     "summary": "Extended periods of rest, crafting, project advancement, and long-term recovery between active adventures.",
+    "theme": null
+  },
+  "expend": {
+    "canonical": "Expend",
+    "aliases": [
+      "Expending",
+      "Expended"
+    ],
+    "slug": "expend",
+    "category": "Equipment & Fatigue",
+    "summary": "To move a card to your [[Expended Pile]] (from your hand, the table, or the top of your deck, as specified). Expending represents spent effort and stamina\n if you must expend from an empty deck, perform a [[Fatigue Cycle]] and continue.",
+    "theme": null
+  },
+  "expended-pile": {
+    "canonical": "Expended Pile",
+    "aliases": [],
+    "slug": "expended-pile",
+    "category": "Equipment & Fatigue",
+    "summary": "Your face-up discard pile of spent cards. Cards played, diverted, flipped, or otherwise [[Expended]] move here until your deck runs empty, at which point a [[Fatigue Cycle]] adds [[Fatigue]] (plus [[Burden]]) and reshuffles your Expended Pile into a new deck.",
     "theme": null
   },
   "fatigue": {
@@ -136,12 +162,28 @@
     "summary": "Systemic physical exhaustion. When your deck is exhausted, a [[Fatigue Cycle]] adds Fatigue cards (plus active [[Burden]]) to your expended pile before reshuffling.",
     "theme": null
   },
+  "hand-limit": {
+    "canonical": "Hand Limit",
+    "aliases": [],
+    "slug": "hand-limit",
+    "category": "Pacing & Play Modes",
+    "summary": "The maximum number of cards you may keep in your hand at the end of the [[Cleanup Step]] during [[Crisis Time]] (default `6`). Because you draw `2` cards at the start of the [[Plan Step]], your active hand during Plan and Resolve can temporarily spike above your Hand Limit (default up to `8`) before trimming back down in the [[Cleanup Step]]. Cards such as [[Stances]] or creature traits may modify your Hand Limit.",
+    "theme": null
+  },
   "passive": {
     "canonical": "Passive",
     "aliases": [],
     "slug": "passive",
     "category": "Action Types & Card Keywords",
     "summary": "A card property that is continuously active while the card is in play or held in hand.",
+    "theme": null
+  },
+  "plan-step": {
+    "canonical": "Plan Step",
+    "aliases": [],
+    "slug": "plan-step",
+    "category": "Pacing & Play Modes",
+    "summary": "The first step of a [[Crisis Time]] round. Each participant draws `2` cards from their deck, then secretly commits an [[Action]] card face down as a [[Stack]] (choosing any required target) or passes to conserve their hand.",
     "theme": null
   },
   "readied-card": {
@@ -151,7 +193,7 @@
     ],
     "slug": "readied-card",
     "category": "Pacing & Play Modes",
-    "summary": "Up to 1 card in your [[Vigilance]] pool kept face up, prepared by searching your deck outside of crisis.",
+    "summary": "_(Optional module: [Readied Card](modules/readied-card.md).)_ Up to `1` card searched from your deck outside of crisis (requires [[Vigilance]] `1+` and expending `1` card from your deck) and kept face up on the table. May be taken into hand in place of a deck draw whenever you draw cards.",
     "theme": null
   },
   "red": {
@@ -161,6 +203,14 @@
     "category": "The Three Colors",
     "summary": "One of the game's [[Colors]]. The color of Force, Endurance, Presence, Passion, Dominion.",
     "theme": "red"
+  },
+  "resolve-step": {
+    "canonical": "Resolve Step",
+    "aliases": [],
+    "slug": "resolve-step",
+    "category": "Pacing & Play Modes",
+    "summary": "The second step of a [[Crisis Time]] round. All participants simultaneously reveal their committed [[Stacks]] and targets, threatened actors may [[Divert]] eligible actions, and all remaining actions and incoming [[Challenges]] resolve in parallel. Suffered [[Consequences]] take effect simultaneously at the end of the Resolve Step. In particular, this means that if you face multiple attacks in a single round, the consequences from one do not affect your defense against the others.",
+    "theme": null
   },
   "severity": {
     "canonical": "Severity",
@@ -183,14 +233,6 @@
     "summary": "An optional ladder supplied by worn armor, domain defenses, creatures, or situations. Provides an alternate, more forgiving, way to determine consequence severity for the number of cards you flipped to finish resolving a [[Challenge]].",
     "theme": null
   },
-  "size": {
-    "canonical": "Size",
-    "aliases": [],
-    "slug": "size",
-    "category": "Action Resolution",
-    "summary": "The maximum number of cards you may draw into a challenge hand when facing a Prepared [[Challenge]] in [[Adventuring Time]] (default `4`\n tight windows may be smaller, while sustained endeavors may be larger).",
-    "theme": null
-  },
   "stack": {
     "canonical": "Stack",
     "aliases": [
@@ -209,6 +251,17 @@
     "summary": "A persistent tactical posture remaining active across rounds until discarded or replaced.",
     "theme": null
   },
+  "status-card": {
+    "canonical": "Status Card",
+    "aliases": [
+      "Status",
+      "Status Cards"
+    ],
+    "slug": "status-card",
+    "category": "Equipment & Fatigue",
+    "summary": "A negative attrition card (such as [[Fatigue]] or a Wound) added to a character's deck, diluting their draws and degrading performance over time until cleared via a [[Task]] or recovery effect.",
+    "theme": null
+  },
   "strength": {
     "canonical": "Strength",
     "aliases": [],
@@ -217,22 +270,41 @@
     "summary": "How strong or powerful an action or hazard is. Set by a character's action card, a challenge card, or GM adjudication. The character facing the [[Challenge]] must meet it's [[Strength]].",
     "theme": null
   },
+  "table-card": {
+    "canonical": "Table Card",
+    "aliases": [
+      "Table Cards"
+    ],
+    "slug": "table-card",
+    "category": "Equipment & Fatigue",
+    "summary": "A persistent card kept face up on the table in front of an actor—such as armor, equipment, a suffered [[Consequence]], or a creature \"nature\" card defining special rules (like a [[Severity Table]] or altered draw/defense behavior).",
+    "theme": null
+  },
   "task": {
     "canonical": "Task",
     "aliases": [],
     "slug": "task",
     "category": "Action Types & Card Keywords",
-    "summary": "An [[Adventuring Time]] activity printed on a card (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual) or defined narratively. Performed by spending the listed time and meeting any requirements, resolving a Prepared [[Challenge]] if the Task specifies a [[Color]] and [[Strength]].",
+    "summary": "An [[Adventuring Time]] activity printed on a card (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual) or defined narratively. Performed by spending the listed time and meeting any requirements, resolving it as an Adventuring [[Challenge]] if the Task specifies a [[Color]] and [[Strength]].",
+    "theme": null
+  },
+  "upkeep": {
+    "canonical": "Upkeep",
+    "aliases": [],
+    "slug": "upkeep",
+    "category": "Pacing & Play Modes",
+    "summary": "The periodic stamina maintenance beat in [[Adventuring Time]], occurring roughly every hour. During Upkeep, characters expend cards from the top of their deck equal to their current [[Vigilance]] (plus any other active hourly costs) and then set their [[Vigilance]] level for the upcoming stretch.",
     "theme": null
   },
   "vigilance": {
     "canonical": "Vigilance",
     "aliases": [
-      "Vigilance Pool"
+      "Vigilance Pool",
+      "Vigilance Dial"
     ],
     "slug": "vigilance",
     "category": "Pacing & Play Modes",
-    "summary": "A pool of 0 to 4 cards maintained on the table during [[Adventuring Time]] representing immediate alertness and physical readiness.",
+    "summary": "A standing alertness level (`0` to `4`) maintained during [[Adventuring Time]] representing how much of your `4`-card focus you keep ready against sudden danger. Sets your draw cap on sudden hazards and your starting hand size when entering [[Crisis Time]], paid during [[Upkeep]] (roughly every hour) by expending cards from the top of your deck. Sleeping requires Vigilance `0`.",
     "theme": null
   },
   "yellow": {
