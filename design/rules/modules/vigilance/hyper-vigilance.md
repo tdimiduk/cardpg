@@ -1,6 +1,8 @@
 # Rules Module: Hyper-Vigilance
 
-In the core rules, characters maintain a **[[Vigilance]]** level of `0` to `4`, representing disciplined, sustainable readiness on the road and on watch, paid during [[Upkeep]] roughly every in-game hour.
+**Requires:** [Vigilance](vigilance.md)
+
+In the [Vigilance](vigilance.md) module, characters maintain a **[[Vigilance]]** level of `0` to `4`, representing disciplined, sustainable readiness on the road and on watch, paid during [[Upkeep]] roughly every in-game hour.
 
 **Hyper-Vigilance** introduces an optional tactical dial that allows characters to push beyond standard limits to **Vigilance 5 or 6**. In exchange for overwhelming opening reaction speed, this extreme alertness doubles the rate of mental and physical fatigue, cutting the [[Upkeep]] interval to **every 30 minutes**.
 
@@ -38,7 +40,7 @@ Hyper-Vigilance is an opt-in risk engine. It gives players a high-leverage choic
 
 ### Pacing and Table Ergonomics
 
-A major reason the core rules use a 1-hour interval is tabletop ergonomics: tracking 30-minute intervals during long overland travel creates unnecessary table friction.
+A major reason the base [Vigilance](vigilance.md) module uses a 1-hour interval is tabletop ergonomics: tracking 30-minute intervals during long overland travel creates unnecessary table friction.
 
 Hyper-Vigilance completely avoids this friction because **it is self-limiting**:
 

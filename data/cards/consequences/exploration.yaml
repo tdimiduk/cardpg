@@ -16,8 +16,7 @@
 - name: Lumbar Pack Strain
   notes: Spasmodic strain in erector spinae and trapezius from prolonged heavy ruck
     carriage.
-  passive: You cannot carry gear exceeding your base encumbrance without suffering
-    1 Impact at each vigilance payment.
+  passive: Add one extra Fatigue card to your deck during during Fatigue Cycles.
   rules:
   - 'Task: Unburdened Rest (Time 1 day; Requires Unburdened) → Remove this'
   - 'Task: Spinal Realignment (Check {Blue} 8; Time 15 min) → Remove this'
@@ -44,7 +43,7 @@
 - name: Mild Dehydration
   notes: 1–2% body mass fluid deficit causing headache, dry mouth, and slowed reaction
     times (Sawka 2007).
-  passive: You cannot maintain a Readied Card in your Vigilance pool.
+  passive: You draw at most 3 cards for sudden hazards or at the beginning of Crises.
   rules:
   - 'Task: Rehydrate (Time 1 hour; Cost 1 Water Portion) → Remove this'
   severity: 1
@@ -66,7 +65,7 @@
   - Cold
 - name: Dust in Eyes
   notes: Foreign particulate irritation causing acute lacrimation and blurred vision.
-  passive: You cannot maintain Vigilance above 2 cards.
+  passive: -2 Strength to Yellow actions and challenges requiring clear sight.
   rules:
   - 'Task: Flush Eyes (Time 5 min; Cost 1 Clean Water) → Remove this'
   severity: 1

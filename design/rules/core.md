@@ -60,7 +60,7 @@ Outside of [[Crisis Time]], you do not hold a standing hand.
 
 Obstacles and hazards with meaningful stakes—deliberate tasks, exposure, or sudden hazards—are resolved by [Facing a Challenge](#2-facing-a-challenge). Once you know the Challenge's [[Color]] and [[Strength]]:
 
-1. **Form Your Hand:** Draw cards from your deck one at a time, stopping whenever you choose, up to `4` cards. If caught off-guard by a sudden hazard, your draw is capped at your [[Vigilance]] (`0` to `4`) instead.
+1. **Form Your Hand:** Draw cards up to 4 from your deck one at a time, stopping whenever you choose (0` if caught asleep or helpless).
 2. **Face the Challenge:** Resolve the challenge using your hand ([Section 2](#2-facing-a-challenge)).
 3. **Expend:** [[Expend]] your entire hand (including unused cards) and any flipped cards.
 
@@ -70,13 +70,6 @@ _Bailing Out:_ Unless the situation or a card specifies a point of no return, yo
 
 Abilities marked [[Task]] initiate an Adventuring Time activity (such as resting to clear [[Fatigue]] or treating an injury) from any [[Table Card]] or any card in your deck or [[Expended Pile]]. Spend the listed time and meet any requirements, resolving it as an Adventuring [[Challenge]] if it specifies a [[Color]] and [[Strength]]. _(See [Reading the Cards](reading-the-cards.md).)_
 
-### Vigilance
-
-You maintain a [[Vigilance]] level from `0` (at ease) to `4` (high alert). Vigilance sets your draw cap for sudden hazards and your starting hand when entering [[Crisis Time]]. _(Sleeping requires [[Vigilance]] `0`.)_
-
-- **Adjusting:** Outside a challenge or crisis, you may raise your [[Vigilance]] at any time. You lower [[Vigilance]] during [[Upkeep]] (or to `0` when going to sleep).
-- **Upkeep:** When an [[Upkeep]] is called (by the GM or a travel or clock card), [[expend]] cards from the top of your deck equal to your current [[Vigilance]] (plus any other active [[Upkeep]] costs), then set your [[Vigilance]] (`0` to `4`) for the upcoming stretch.
-
 ---
 
 ## 4. In Conflict: Crisis Time
@@ -85,8 +78,8 @@ Crisis Time resolves combat, chases, and tense, second-by-second struggles in si
 
 ### Transitions
 
-- **Entering Crisis:** Crisis Time begins when opposing sides actively engage or contest an immediate threat. Draw cards up to your [[Vigilance]] before Round 1.
-  - _Surprise:_ An actor caught completely unaware skips Round 1's [[Plan Step]]—drawing no cards and declaring no action, defending in Round 1 only with their starting hand from [[Vigilance]].
+- **Entering Crisis:** Crisis Time begins when opposing sides actively engage or contest an immediate threat. Draw `4` cards before Round 1 (or `0` if caught asleep or helpless).
+  - _Surprise:_ An actor caught completely unaware skips Round 1's [[Plan Step]]—drawing no cards and declaring no action, defending in Round 1 only with their starting hand.
 - **Exiting Crisis:** When immediate tension breaks, [[expend]] all cards remaining in hand.
 
 ### Round Structure

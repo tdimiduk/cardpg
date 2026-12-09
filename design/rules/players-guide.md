@@ -57,37 +57,7 @@ This creates a tense, dramatic decision each round: _Do you go "shields down" to
 
 If your full hand is packed with [[Defend]] cards and other reactive abilities, you are adopting a calculated defensive posture. You are inviting your opponent's best shot, confident that you can absorb the blow from hand—leaving them overextended and vulnerable to a counter-attack on the following round when their own hand is depleted.
 
-## The Art of Vigilance: Managing Adventuring Time
-
-Outside of combat, your deck functions as your party's stamina and endurance clock. How you manage your [[Vigilance]] level during exploration dictates both your immediate readiness for sudden violence and your long-term stamina.
-
-### The Vigilance Dial (0 to 4)
-
-Your [[Vigilance]] level (`0` to `4`) is a tactical dial you adjust based on the danger of your surroundings. _(At a physical table, track it with a die, counter, or marker card—or turn the top `0–4` cards of your deck sideways as a visual cue.)_
-
-- **Raising Vigilance Anytime:** If you hear eerie noises, enter an unmapped dungeon wing, or take point on watch, you can raise your [[Vigilance]] at any time outside a challenge or crisis. During [[Upkeep]], you will expend cards from the top of your deck equal to that level.
-- **Lowering Vigilance:** You lower your [[Vigilance]] during [[Upkeep]] (at the hourly tick, or when the GM calls for a final [[Upkeep]] before settling into camp to sleep).
-- **Peak Alertness (Vigilance 4):** You are walking on hair-trigger alert, eyes scanning every shadow. If an ambush strikes, you draw a full 4-card opening tactical hand (and sudden hazards let you draw up to `4` cards). However, maintaining this level of tension is exhausting: each hourly [[Upkeep]] expends `4` cards from your deck. In a standard 24-card deck, maintaining peak alertness triggers a full [[Fatigue Cycle]] roughly every 6 hours.
-- **At Ease (Vigilance 0):** Packs are slung comfortably, and you are relaxing, chatting, or sleeping. [[Upkeep]] costs **zero cards**—you can travel, rest, or sleep without burning vigilance stamina. But if combat breaks out, you enter [[Crisis Time]] with an empty starting hand (and sudden hazards let you draw `0` cards, pushing you straight into consequence-causing deck flips).
-- **Moderate Vigilance (1–3):** A middle ground for extended exploration through uncertain territory, balancing reaction speed against deck attrition.
-
-### The Burden of Plate
-
-Because a [[Fatigue Cycle]] adds **2 + [[Burden]]** [[Fatigue]] cards to your deck, heavily armored characters pay a much steeper price for high vigilance. An unencumbered scout (Burden 0) gains 2 Fatigue per cycle, while a knight in full harness (Burden 3) gains 5 Fatigue per cycle!
-
-This creates a natural, historical dynamic: knights take off their helms, rest their shields on pack horses, and lower their vigilance when not actively anticipating combat, while light scouts take point on high alert.
-
-### Tactics of the Readied Card
-
-Readying a card (spending ~1 minute and expending `1` card from the top of your deck to search for `1` card to place face up on the table near your deck) gives you guaranteed tactical readiness. This can be an Action card—like priming a heavy attack or a defensive parry before kicking down the door—or simply a high-value card for sudden threats.
-
-Holding a [[Readied Card]] across hours carries the same stamina cost: during [[Upkeep]], keeping it on the table costs **`1` extra card** from your deck (e.g., `5` cards total at [[Vigilance]] `4` instead of `4`).
-
-- **When to hold it:** When an encounter is imminent (e.g., breaching a room, stalking a patrol).
-- **When to let it go:** During long marches or when the path ahead is clear. Shuffling it back into your deck instead of paying to keep it saves your deck from rapid exhaustion.
-- **Preserving it through challenges:** During an Adventuring [[Challenge]], you may leave your [[Readied Card]] untouched on the table (an untouched card does not modify the challenge). If you have armor or a forgiving [[Severity Table]], taking a blind flip from your deck instead of picking up your [[Readied Card]] can be worth it to keep a tutored card primed for an imminent fight. Conversely, before starting a demanding labor or technical task, readying a relevant [[Approach]] card guarantees you have your specialized technique in hand right away.
-
-### Navigating Adventuring Challenges
+## Navigating Adventuring Challenges
 
 When you face an obstacle in [[Adventuring Time]], resolution moves through two distinct regimes—**working under control (your drawn hand)** and **pushing past control into blind flips**:
 
@@ -116,4 +86,4 @@ When the fiction allows a clean exit, you retain agency at every step:
 #### 4. Playing Approaches & Weathering Sudden Hazards
 
 - **Forming Stacks on the Fly:** Because cards enter your hand one at a time before you lock in your play, drawing a relevant [[Approach]] card (or [[Defend]] card against a sudden hazard) lets you pair it with cards already in hand as a [[Stack]] to boost [[Strength]], shift [[Color]], or soften [[Consequences]].
-- **Sudden Hazards:** When a trap or rockfall strikes without warning, your draw is capped at your [[Vigilance]] (`0` to `4`) before you scramble into blind flips. Drawing cards one at a time up to your [[Vigilance]] lets minor hazards cost only the effort you actually need, without flushing your whole vigilance setting.
+- **Sudden Hazards:** When a trap or rockfall strikes without warning, you draw cards one at a time up to `4` (unless caught asleep or helpless), spending only the effort you actually need before scrambling into blind flips.

@@ -16,7 +16,7 @@ This section details your side of the core rules, focusing on the key decisions 
 
 ### 1.1. Adjudicating Adventuring Challenges
 
-Your most frequent and important task in [[Adventuring Time]] is adjudicating [[Challenges]]. When a player declares a goal or faces a hazard with meaningful stakes, you set two core parameters, [[Color]] and [[Strength]], and note whether the character is caught off-guard by a sudden hazard (capping their draw at [[Vigilance]] instead of `4`).
+Your most frequent and important task in [[Adventuring Time]] is adjudicating [[Challenges]]. When a player declares a goal or faces a hazard with meaningful stakes, you set two core parameters: [[Color]] and [[Strength]].
 
 #### Setting `Color` and `Strength`
 
@@ -24,16 +24,16 @@ Your most frequent and important task in [[Adventuring Time]] is adjudicating [[
   - **[[Red]]** (Force, Endurance, Presence, Passion, Dominion): Direct, overwhelming force. Smashing obstacles, enduring hardship or toxins, intimidating through presence, or making a passionate appeal.
   - **[[Yellow]]** (Speed, Precision, Perception, Cunning, Finesse): Speed, subtlety, and cleverness. Reflexes, deft maneuvering, fast-talking, lockpicking, or spotting hidden details under pressure.
   - **[[Blue]]** (Intellect, Planning, Discipline, Lore, Intrigue): Control, knowledge, and strategy. Deciphering clues, recalling lore, executing a multi-step scheme, or exercising self-control.
-- **[[Strength]]** sets the obstacle's difficulty on a single baseline scale calibrated to a typical starting character with a `4`-card hand (assuming an average card value of ~`2.5`–`3` in a capable Color). Use the **same scale for sudden hazards**—do not lower a trap's [[Strength]] to match a character's [[Vigilance]], since lower [[Vigilance]] is meant to make sudden dangers deadlier:
+- **[[Strength]]** sets the obstacle's difficulty on a single baseline scale calibrated to a typical starting character with a `4`-card hand (assuming an average card value of ~`2.5`–`3` in a capable Color). Use the **same scale for sudden hazards**:
 
-| Difficulty         | [[Strength]] | Typical Outcome _(`4`-Card Draw / [[Vigilance]] `4`)_ |
-| :----------------- | :----------- | :----------------------------------------------- |
-| **Routine**        | `4`–`8`      | Usually clean (`2`–`3` cards)                    |
-| **Challenging**    | `9`–`12`     | Clean or `1` flip (`3`–`4` cards)                |
-| **Difficult**      | `13`–`17`    | `1`–`2` flips                                    |
-| **Very Difficult** | `18`–`24+`   | `2`–`3+` flips                                   |
+| Difficulty         | [[Strength]] | Typical Outcome _(`4`-Card Draw)_ |
+| :----------------- | :----------- | :-------------------------------- |
+| **Routine**        | `4`–`8`      | Usually clean (`2`–`3` cards)     |
+| **Challenging**    | `9`–`12`     | Clean or `1` flip (`3`–`4` cards) |
+| **Difficult**      | `13`–`17`    | `1`–`2` flips                     |
+| **Very Difficult** | `18`–`24+`   | `2`–`3+` flips                    |
 
-- **Labor Tasks (No Consequences):** For grueling or routine work with no consequence risk—only stamina and elapsed time—specify **"no [[Consequences]]"** and a time rate per card spent (e.g., _"Clear the rubble: [[Red]] `18`, no [[Consequences]], `10 minutes` per card spent"_). The character still draws up to `4` cards (and may play an [[Approach]] or bring a [[Readied Card]]) and then flips additional cards consequence-free until meeting [[Strength]], converting every card spent into elapsed time and deck attrition:
+- **Labor Tasks (No Consequences):** For grueling or routine work with no consequence risk—only stamina and elapsed time—specify **"no [[Consequences]]"** and a time rate per card spent (e.g., _"Clear the rubble: [[Red]] `18`, no [[Consequences]], `10 minutes` per card spent"_). The character still draws up to `4` cards (and may play an [[Approach]]) and then flips additional cards consequence-free until meeting [[Strength]], converting every card spent into elapsed time and deck attrition:
 
 | Labor Scale | [[Strength]] | Typical Effort _(at `10 min/card`)_ |
 | :---------- | :----------- | :---------------------------------- |
@@ -62,7 +62,7 @@ When improvising numbers on the fly, use this quick rule of thumb (assuming an a
 
 Drawing one card at a time into hand models **working under control**; crossing into deck flips models **overextension**. How bailing out and retrying work follows directly from what happens in the fiction while time passes—avoid arguing over whether a player's second try counts as a "different enough approach":
 
-- **Static / Reversible Obstacles** _(unguarded locks, cliff faces, ancient ciphers)_: Characters may step back during hand draws (`0` [[Consequences]]) or pull back mid-flip (suffering the [[Consequence]] for flips taken so far), and may start a fresh attempt afterward. Each attempt—even an aborted one—consumes its **time block** (advancing torches, patrols, and the party's [[Vigilance]] clock) and **drawn cards** (cycling toward [[Fatigue]]). In unpressured scenes, this naturally models careful, methodical work bounded by fatigue and peak deck capability.
+- **Static / Reversible Obstacles** _(unguarded locks, cliff faces, ancient ciphers)_: Characters may step back during hand draws (`0` [[Consequences]]) or pull back mid-flip (suffering the [[Consequence]] for flips taken so far), and may start a fresh attempt afterward. Each attempt—even an aborted one—consumes its **time block** (advancing torches, patrols, and the in-game clock) and **drawn cards** (cycling toward [[Fatigue]]). In unpressured scenes, this naturally models careful, methodical work bounded by fatigue and peak deck capability.
 - **Live / Reactive Scenes** _(negotiations, sneaking past active guards, urgent triage)_: Backing off still moves the scene forward. Pausing mid-conversation or ducking back into cover ends that opening—the envoy grows impatient, the patrol shifts, or the opportunity closes.
 - **Committed / Point-of-No-Return Tasks** _(chasm leaps, fleeting openings, poison, sudden hazards)_: Signal bail-out limits before the first card is drawn. A ballistic maneuver like a chasm leap or hasty bluff may allow **balking only during the first `1`–`2` cards** (aborting your run-up before committing, with no bail-out once you draw past that cutoff), whereas **poison, sudden hazards, and instant triggers** allow **no bail-out at all**.
 
@@ -154,25 +154,17 @@ One of your most important roles as GM is to manage the game's pacing and narrat
 
 Adventuring Time is the default mode of play, covering exploration, travel, and social encounters. Characters are not acting under immediate round-by-round pressure, so you resolve obstacles and tasks as Adventuring [[Challenges]] as needed.
 
-#### Pacing: Upkeep
+#### Pacing: Tracking Time
 
-The core mechanics for exploration readiness (maintaining [[Vigilance]] (`0` to `4`), keeping a [[Readied Card]], and performing [[Upkeep]]) are defined in [Vigilance](core.md#vigilance).
-
-As the GM, calling for [[Upkeep]] is your primary pacing tool. It paces active travel, alertness, or strenuous exploration, converting narrative time, environmental friction, and sustained alertness directly into deck stamina attrition without requiring micro-tracking of rations or abstract stamina points.
+In [[Adventuring Time]], elapsed in-game time is your primary pacing tool. Tracking realistic durations keeps torches, daylight, patrol schedules, spell durations, and campaign clocks grounded in the fiction—and serves as the shared clock for optional modules such as [Vigilance](modules/vigilance/vigilance.md).
 
 - **The Exploration Clock & Time Accounting:**
-  - Whether tracking time on a VTT game clock or using tabletop exploration turns, assign realistic time costs to exploratory tasks:
-    - _Quick scan or standard corridor traversal:_ 5–10 minutes.
-    - _Thorough room search or delicate lockpicking:_ 10–15 minutes.
-    - _Extensive investigation or ritual preparation:_ 30–60 minutes.
-  - When the cumulative active time reaches roughly **one hour**, call for [[Upkeep]]: all characters expend cards from their deck equal to their [[Vigilance]] (plus `1` extra if keeping a [[Readied Card]]) and freely set their vigilance for the upcoming stretch. In civilized downtime or secure camp, if all characters are at ease (Vigilance 0), hours advance with zero card cost.
-
-- **Adjudicating the Vigilance Dial:**
-  - Players set their starting [[Vigilance]] level when setting out on an expedition, may raise it up to `4` at any time outside a challenge or crisis, and may lower it freely during [[Upkeep]].
-  - When the party settles into camp to sleep (which requires [[Vigilance]] `0`) or transitions into extended downtime, call for a final [[Upkeep]] to pay off their active stretch and set [[Vigilance]] to `0` (or set a watch level). If you called for upkeep recently, you can instead allow players to drop their vigilance and sleep for free if you want. 
-
+  - Whether tracking time on a VTT game clock or using tabletop exploration turns, assign realistic time costs to exploratory tasks (or read printed durations on travel and clock cards):
+    - _Quick scan or standard corridor traversal:_ `5`–`10 minutes`.
+    - _Thorough room search or delicate lockpicking:_ `10`–`15 minutes`.
+    - _Extensive investigation or ritual preparation:_ `30`–`60 minutes`.
 - **Arduous Terrain and Hazards:**
-  - Obstacles, difficult terrain, or weather that slow the party down simply consume more in-game time (e.g., slogging through a flooded fen takes 2 hours instead of 1). Advancing the game clock burns torches, consumes daylight, and triggers [[Upkeep]] naturally.
+  - Obstacles, difficult terrain, or weather that slow the party down simply consume more in-game time (e.g., slogging through a flooded fen takes `2 hours` instead of `1`), burning torches, consuming daylight, and advancing active timers naturally.
   - For acute physical hazards that don't take hours (such as freezing river crossings, toxic spores, or rockfalls), test the party using Adventuring [[Challenges]] (or sudden hazards) rather than manipulating the clock.
 
 ### 2.2. Running Crisis Time
@@ -208,9 +200,9 @@ The choice between resolving a situation with a single Adventuring [[Challenge]]
 Moving between [[Adventuring Time]] and [[Crisis Time]] is a deliberate pacing call (see [Transitions](core.md#transitions) for the core procedure).
 
 - **Entering Crisis Time:** Call for [[Crisis Time]] when second-by-second decisions matter. Reserve **Surprise** for genuine ambushes where an actor has no chance to react before the first blow lands, not merely when one side spots the other a moment sooner.
-- **Sudden Hazards vs. Surprised Crisis:** Use a standalone sudden hazard in [[Adventuring Time]] for single-beat dangers (a lone snare, falling timber) so targets only expend the cards they draw. Enter [[Crisis Time]] with **Surprise** instead whenever a hazard cascades into follow-up beats (a rockfall followed by a collapsing ledge) or pairs with an ambush. If a sudden hazard unexpectedly escalates into [[Crisis Time]] mid-resolution, let the target draw any remaining cards up to their [[Vigilance]] and carry unused cards directly into Round 2.
+- **Sudden Hazards vs. Surprised Crisis:** Use a standalone sudden hazard in [[Adventuring Time]] for single-beat dangers (a lone snare, falling timber) so targets only expend the cards they draw. Enter [[Crisis Time]] with **Surprise** instead whenever a hazard cascades into follow-up beats (a rockfall followed by a collapsing ledge) or pairs with an ambush. If a sudden hazard unexpectedly escalates into [[Crisis Time]] mid-resolution, let the target draw any remaining cards up to `4` and carry unused cards directly into Round 2.
 - **Player-Initiated Crisis:** Any player may declare their intent to enter [[Crisis Time]] early to prepare, focus, or set up an ambush—drawing cards and acting across preparation rounds as normal, while accepting the standard cost of expending their hand if the moment passes and the crisis ends.
-- **Exiting Crisis Time:** End [[Crisis Time]] once immediate tension breaks and round-by-round positioning no longer matters. Characters expend any remaining cards in hand, while the party's shared hourly [[Upkeep]] clock continues undisturbed.
+- **Exiting Crisis Time:** End [[Crisis Time]] once immediate tension breaks and round-by-round positioning no longer matters. Characters expend any remaining cards in hand, while the in-game clock continues undisturbed.
 - **Narrative Movement & Sprinting:** A [[Crisis Time]] round spans roughly `2`–`3` seconds. Free stepping covers a pace or two alongside an action; if a character uses their round's focus to cover larger ground, cross obstacles, or disengage from close quarters at a run or sprint, call for `1` or `2` cards [[expended]] from hand based on the distance and terrain.
 
 #### GM Note on Narrative Scale
@@ -227,7 +219,8 @@ A core principle of the game is **Modular Design**. The rules you've read in Par
 Think of your campaign as having a set of dials you can tune:
 
 - **Consequence Decks:** This is the most common and impactful module. The core rules will provide a handful of decks to get you started, likely including a general-purpose "Physical Harm" deck for combat and an "Adventuring Challenges" deck for other obstacles. From there, you can increase the specificity to better match your campaign's tone. You might use decks tailored to each [[Color]] ([[Red]], [[Yellow]], [[Blue]]) to reflect the different risks of forceful vs. subtle actions, or get even more granular with decks for specific damage types (Piercing, Fire) or challenge types (Social, Wilderness). The decks you choose to include fundamentally change the game's stakes.
-- **Advanced Rules Modules:** You can add more detailed subsystems for specific pillars of play.
+- **Advanced Rules Modules:** You can add more detailed subsystems for specific pillars of play. Related modules may be organized into a **module bundle**, where optional extensions list their **prerequisites** (for example, the [Vigilance](modules/vigilance/vigilance.md) bundle includes [Hyper-Vigilance](modules/vigilance/hyper-vigilance.md) and [Readied Card](modules/vigilance/readied-card.md), both of which require **Vigilance**).
+  - A **Vigilance** module adds standing alertness (`0` to `4`) and hourly stamina attrition in [[Adventuring Time]].
   - A **Tactical Movement** module could introduce rules for zones, range bands, or a tactical grid to add more depth to positioning in combat.
   - A **Faction & Intrigue** module might add rules for managing alliances and long-term schemes.
   - An **Advanced Downtime** module could introduce mechanics for crafting, research, and building a stronghold.

@@ -433,16 +433,20 @@ glossaryEntries =
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "A standing alertness level (")
+          ( TextRun Nothing (unsafeNonEmptyText "_(Optional module: ")
           NE.:|
-            [ TextRun (Just GameKeyword) (unsafeNonEmptyText "0")
+            [ MarkdownLink (unsafeNonEmptyText "modules/vigilance/vigilance.md") (unsafeNonEmptyText "Vigilance")
+            , TextRun Nothing (unsafeNonEmptyText ".)_ A standing alertness level (")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "0")
             , TextRun Nothing (unsafeNonEmptyText " to ")
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "4")
             , TextRun Nothing (unsafeNonEmptyText ") maintained during ")
             , Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
             , TextRun Nothing (unsafeNonEmptyText " representing how much of your ")
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "4")
-            , TextRun Nothing (unsafeNonEmptyText "-card focus you keep ready against sudden danger. Sets your draw cap on sudden hazards and your starting hand size when entering ")
+            , TextRun Nothing (unsafeNonEmptyText "-card focus you keep ready against sudden danger. Replaces the core ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "4")
+            , TextRun Nothing (unsafeNonEmptyText "-card draw cap on sudden hazards and starting hand size when entering ")
             , Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
             , TextRun Nothing (unsafeNonEmptyText ", paid during ")
             , Wikilink (unsafeNonEmptyText "Upkeep") Nothing
@@ -460,10 +464,12 @@ glossaryEntries =
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "The periodic stamina maintenance beat in ")
+          ( TextRun Nothing (unsafeNonEmptyText "_(Optional module: ")
           NE.:|
-            [ Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ", occurring roughly every hour. During Upkeep, characters expend cards from the top of their deck equal to their current ")
+            [ MarkdownLink (unsafeNonEmptyText "modules/vigilance/vigilance.md") (unsafeNonEmptyText "Vigilance")
+            , TextRun Nothing (unsafeNonEmptyText ".)_ The periodic stamina maintenance beat in ")
+            , Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ", occurring roughly every hour of elapsed in-game time. During Upkeep, characters expend cards from the top of their deck equal to their current ")
             , Wikilink (unsafeNonEmptyText "Vigilance") Nothing
             , TextRun Nothing (unsafeNonEmptyText " (plus any other active hourly costs) and then set their ")
             , Wikilink (unsafeNonEmptyText "Vigilance") Nothing
@@ -481,7 +487,10 @@ glossaryEntries =
         RichText
           ( TextRun Nothing (unsafeNonEmptyText "_(Optional module: ")
           NE.:|
-            [ MarkdownLink (unsafeNonEmptyText "modules/readied-card.md") (unsafeNonEmptyText "Readied Card")
+            [ MarkdownLink (unsafeNonEmptyText "modules/vigilance/readied-card.md") (unsafeNonEmptyText "Readied Card")
+            , Break
+            , TextRun Nothing (unsafeNonEmptyText " requires ")
+            , MarkdownLink (unsafeNonEmptyText "modules/vigilance/vigilance.md") (unsafeNonEmptyText "Vigilance")
             , TextRun Nothing (unsafeNonEmptyText ".)_ Up to ")
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "1")
             , TextRun Nothing (unsafeNonEmptyText " card searched from your deck outside of crisis (requires ")

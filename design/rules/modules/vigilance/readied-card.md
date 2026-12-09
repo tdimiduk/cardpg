@@ -1,5 +1,7 @@
 # Rules Module: Readied Card
 
+**Requires:** [Vigilance](vigilance.md)
+
 This optional module lets alert characters prepare a specific maneuver, spell, or reaction in advance during [[Adventuring Time]]—trading a small stamina cost and deck-search step for guaranteed access to one key card when a [[Challenge]] or [[Crisis Time]] begins.
 
 ---
@@ -20,6 +22,12 @@ Whenever you draw one or more cards (forming a hand for an Adventuring [[Challen
 ### Upkeep
 
 During [[Upkeep]], if you still have a [[Readied Card]] on the table and set your [[Vigilance]] to `1` or higher for the upcoming stretch, you may expend `1` extra card from the top of your deck to keep it ready. Otherwise, shuffle it back into your deck.
+
+### Tactical Considerations
+
+- **When to hold it:** When an encounter is imminent (e.g., breaching a room or stalking a patrol).
+- **When to let it go:** During long marches or when the path ahead is clear—shuffling it back into your deck saves stamina.
+- **Preserving it through challenges:** During an Adventuring [[Challenge]], you may leave your [[Readied Card]] untouched on the table (an untouched card does not modify the challenge). If you have armor or a forgiving [[Severity Table]], taking a blind flip can be worth it to keep a tutored card primed for an imminent fight; conversely, before a demanding technical task, readying a relevant [[Approach]] guarantees access right away.
 
 ---
 

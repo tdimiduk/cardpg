@@ -193,7 +193,7 @@
     ],
     "slug": "readied-card",
     "category": "Pacing & Play Modes",
-    "summary": "_(Optional module: [Readied Card](modules/readied-card.md).)_ Up to `1` card searched from your deck outside of crisis (requires [[Vigilance]] `1+` and expending `1` card from your deck) and kept face up on the table. May be taken into hand in place of a deck draw whenever you draw cards.",
+    "summary": "_(Optional module: [Readied Card](modules/vigilance/readied-card.md)\n requires [Vigilance](modules/vigilance/vigilance.md).)_ Up to `1` card searched from your deck outside of crisis (requires [[Vigilance]] `1+` and expending `1` card from your deck) and kept face up on the table. May be taken into hand in place of a deck draw whenever you draw cards.",
     "theme": null
   },
   "red": {
@@ -293,7 +293,7 @@
     "aliases": [],
     "slug": "upkeep",
     "category": "Pacing & Play Modes",
-    "summary": "The periodic stamina maintenance beat in [[Adventuring Time]], occurring roughly every hour. During Upkeep, characters expend cards from the top of their deck equal to their current [[Vigilance]] (plus any other active hourly costs) and then set their [[Vigilance]] level for the upcoming stretch.",
+    "summary": "_(Optional module: [Vigilance](modules/vigilance/vigilance.md).)_ The periodic stamina maintenance beat in [[Adventuring Time]], occurring roughly every hour of elapsed in-game time. During Upkeep, characters expend cards from the top of their deck equal to their current [[Vigilance]] (plus any other active hourly costs) and then set their [[Vigilance]] level for the upcoming stretch.",
     "theme": null
   },
   "vigilance": {
@@ -304,7 +304,7 @@
     ],
     "slug": "vigilance",
     "category": "Pacing & Play Modes",
-    "summary": "A standing alertness level (`0` to `4`) maintained during [[Adventuring Time]] representing how much of your `4`-card focus you keep ready against sudden danger. Sets your draw cap on sudden hazards and your starting hand size when entering [[Crisis Time]], paid during [[Upkeep]] (roughly every hour) by expending cards from the top of your deck. Sleeping requires Vigilance `0`.",
+    "summary": "_(Optional module: [Vigilance](modules/vigilance/vigilance.md).)_ A standing alertness level (`0` to `4`) maintained during [[Adventuring Time]] representing how much of your `4`-card focus you keep ready against sudden danger. Replaces the core `4`-card draw cap on sudden hazards and starting hand size when entering [[Crisis Time]], paid during [[Upkeep]] (roughly every hour) by expending cards from the top of your deck. Sleeping requires Vigilance `0`.",
     "theme": null
   },
   "yellow": {

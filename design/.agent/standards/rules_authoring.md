@@ -30,7 +30,8 @@ When authoring or editing rules documents, keep their explicit purpose and targe
 
 ### `modules/` (Modular Rule Plug-ins)
 
-- **Purpose:** Self-contained, optional rules modules that tables can adopt or omit without breaking the core engine (e.g., `snap-check.md`, `narrative-actions.md`, `clocks-and-fronts.md`).
+- **Purpose:** Self-contained, optional rules modules that tables can adopt or omit without breaking the core engine (e.g., `snap-check.md`, `narrative-actions.md`, `clocks-and-fronts.md`, `vigilance/`).
+- **Module Bundles & Prerequisites:** Coupled modules that build on a shared optional base live together in a bundle subdirectory (e.g., `modules/vigilance/`). Dependent sub-modules must declare their prerequisites immediately beneath the title (e.g., `**Requires:** [Vigilance](vigilance.md)`).
 - **Structure:** Each module must contain:
   1. A player-facing rules section.
   2. A GM adjudication section.

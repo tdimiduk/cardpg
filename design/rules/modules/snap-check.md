@@ -8,9 +8,9 @@ Occasionally during Adventuring Time, the GM may call for a **Snap Check** to se
 
 ### **How to Resolve a Snap Check**
 
-The GM will declare a [[Color]] and a [[Strength]] (e.g., "Make a [[Yellow]] 8 Snap Check"). Reveal cards from the top of your deck up to your **[[Vigilance]]** level (counting any [[Readied Card]] on the table as one of those cards). To succeed, the sum of the declared [[Color]] across those cards must meet or exceed the [[Strength]]. You cannot flip additional cards from your deck. Afterward, shuffle the revealed deck cards back into your deck _(a [[Readied Card]] stays on the table)_.
+The GM will declare a [[Color]] and a [[Strength]] (e.g., "Make a [[Yellow]] 8 Snap Check"). Reveal the top `4` cards of your deck (or `0` if caught asleep or helpless). To succeed, the sum of the declared [[Color]] across those cards must meet or exceed the [[Strength]]. You cannot flip additional cards from your deck. Afterward, shuffle the revealed cards back into your deck.
 
-- **Vigilance of 0 (at Ease):** If your chosen [[Vigilance]] level is 0, you automatically fail all Snap Checks.
+- **With the [Vigilance](vigilance/vigilance.md) Module:** Reveal cards from the top of your deck up to your [[Vigilance]] level instead (counting any [[Readied Card]] on the table as one of those cards; a [[Readied Card]] stays on the table afterward). At [[Vigilance]] `0`, you automatically fail all Snap Checks.
 
 ### **Outcomes of a Snap Check**
 
@@ -40,7 +40,7 @@ One of the most common uses for a Snap Check is to determine if characters notic
 
 - **Example (Spotting an Ambush):** The party is traveling through a dense forest. You have a goblin ambush waiting. You call for a [[Yellow]] 10 Snap Check to see if anyone spots the signs.
   - **Success:** A successful character notices something amiss—a freshly broken twig, a patch of unnaturally disturbed leaves, or the faint glint of a rusty blade in the shadows. **The party avoids Surprise.** They can enter [[Crisis Time]] on their own terms—either engaging normally, preparing before the goblins realize they've been spotted, or turning the tables to surprise the ambushers.
-  - **Failure:** The party notices nothing and walks into the trap. Enter [[Crisis Time]] normally if the goblins give themselves away as they spring, or with the party **Surprised** (see [Transitions](../core.md#transitions)), skipping Round 1's Plan Step and defending only with their starting hands from [[Vigilance]].
+  - **Failure:** The party notices nothing and walks into the trap. Enter [[Crisis Time]] normally if the goblins give themselves away as they spring, or with the party **Surprised** (see [Transitions](../core.md#transitions)), skipping Round 1's Plan Step and defending only with their starting hands.
 
 ### **Examples in Play**
 
@@ -69,10 +69,10 @@ Blue (Intellect, Lore, Discipline)
 
 ### **Advanced Technique: The Passive Check**
 
-For groups that want to increase immersion and model a character's truly passive awareness, you can use this variant. Instead of announcing a Snap Check, the GM can secretly check the top cards of each player's deck (up to their [[Vigilance]], including any [[Readied Card]]) when an opportunity arises, preserving the element of surprise. This method removes the meta-knowledge that a check is even occurring, making the discovery feel more natural.
+For groups that want to increase immersion and model a character's truly passive awareness, you can use this variant. Instead of announcing a Snap Check, the GM can secretly check the top `4` cards of each player's deck (or up to their [[Vigilance]], including any [[Readied Card]], when using [Vigilance](vigilance/vigilance.md)) when an opportunity arises, preserving the element of surprise. This method removes the meta-knowledge that a check is even occurring, making the discovery feel more natural.
 
 Procedure:
-- **On a digital tabletop:** The VTT can evaluate the top cards of each player's deck (equal to their [[Vigilance]], including any [[Readied Card]]) and report success directly to the GM without revealing anything to the players.
-- **At a physical table:** Discreetly peek at the top `V` cards of each player's deck (accounting for any [[Readied Card]]), or have players cut/shuffle after a check if you don't want card order to persist.
+- **On a digital tabletop:** The VTT can evaluate the top `4` cards of each player's deck (or up to their [[Vigilance]], including any [[Readied Card]]) and report success directly to the GM without revealing anything to the players.
+- **At a physical table:** Discreetly peek at the top `4` cards of each player's deck (or `V` cards under [Vigilance](vigilance/vigilance.md)), or have players cut/shuffle after a check if you don't want card order to persist.
 
 If a player's total meets the [[Strength]] you've set, provide them with the information directly ("As you walk, you notice a glint of metal under a floorboard..."). If no one succeeds, say nothing, and the game continues.
