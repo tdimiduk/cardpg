@@ -57,6 +57,16 @@ Provides an alternate, more forgiving, way to determine consequence severity for
 
 ## Equipment & Fatigue
 
+### Expend
+
+_Aliases: Expending, Expended_
+
+To move a card to your [[Expended Pile]] (from your hand, the table, or the top of your deck, as specified). Expending represents spent effort and stamina; if you must expend from an empty deck, perform a [[Fatigue Cycle]] and continue.
+
+### Expended Pile
+
+Your face-up discard pile of spent cards. Cards played, diverted, flipped, or otherwise [[Expended]] move here until your deck runs empty, at which point a [[Fatigue Cycle]] adds [[Fatigue]] (plus [[Burden]]) and reshuffles your Expended Pile into a new deck.
+
 ### Burden
 
 The metabolic cost of armor and heavy equipment. When you perform a [[Fatigue Cycle]], you must add extra [[Fatigue]] cards to your deck equal to your total [[Burden]].
@@ -79,9 +89,23 @@ A negative attrition card (such as [[Fatigue]] or a Wound) added to a character'
 
 Turn-based, round-by-round mode for resolving combat, chases, and tense second-by-second struggles.
 
+### Plan Step
+
+The first step of a [[Crisis Time]] round. Each participant draws `2` cards from their deck, then secretly commits an [[Action]] card face down as a [[Stack]] (choosing any required target) or passes to conserve their hand.
+
+### Resolve Step
+
+The second step of a [[Crisis Time]] round. All participants simultaneously reveal their committed [[Stacks]] and targets, threatened actors may [[Divert]] eligible actions, and all remaining actions and incoming [[Challenges]] resolve in parallel. Suffered [[Consequences]] take effect simultaneously at the end of the Resolve Step. In particular, this means that if you face multiple attacks in a single round, the consequences from one do not affect your defense against the others.
+
+### Cleanup Step
+
+_Aliases: Cleanup_
+
+The final step of a [[Crisis Time]] round. Each participant [[Expends]] all cards played, diverted, or flipped during the round to their [[Expended Pile]] and trims their hand down to their [[Hand Limit]] (default `6`).
+
 ### Hand Limit
 
-The maximum number of cards you may keep in your hand at the end of Cleanup during [[Crisis Time]] (default `6`). Because you draw `2` cards at the start of the Plan Step, your active hand during Plan and Resolve can temporarily spike above your Hand Limit (default up to `8`) before trimming back down in Cleanup. Cards such as [[Stances]] or creature traits may modify your Hand Limit.
+The maximum number of cards you may keep in your hand at the end of the [[Cleanup Step]] during [[Crisis Time]] (default `6`). Because you draw `2` cards at the start of the [[Plan Step]], your active hand during Plan and Resolve can temporarily spike above your Hand Limit (default up to `8`) before trimming back down in the [[Cleanup Step]]. Cards such as [[Stances]] or creature traits may modify your Hand Limit.
 
 ### Adventuring Time
 
@@ -145,7 +169,7 @@ An [[Adventuring Time]] activity printed on a card (such as resting to clear [[F
 
 _Aliases: Divert: [N], Divert-to-Defend_
 
-An option on actions in crisis play that allows you to cancel your intended action to focus on defending yourself. Cards from the action remain on the table to be played towards weathering incoming challenges (such as [[Attacks]]) in the round. Any unused cards are expended at cleanup.
+An option on actions in crisis play that allows you to cancel your intended action to focus on defending yourself. Cards from the action remain on the table to be played towards weathering incoming challenges (such as [[Attacks]]) in the round. Any unused cards are [[expended]] during the [[Cleanup Step]].
 
 Each `Divert:` has a 2-digit number from `1` to `99` (`Divert: 45`, `Divert: 82`) indicating how far into the action you can still redirect it into defense. If a decision depends on another actor's decision, the one with the lower `Divert:` number decides first—higher is nimbler and decides later (ties resolve with simultaneous blind commitment). Cards without a `Divert:` footer cannot be diverted.
 

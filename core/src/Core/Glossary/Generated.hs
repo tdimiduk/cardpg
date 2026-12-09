@@ -193,6 +193,46 @@ glossaryEntries =
           )
     }
   ,   GlossaryEntry
+    { canonical = "Expend"
+    , aliases = ["Expending", "Expended"]
+    , slug = "expend"
+    , category = "Equipment & Fatigue"
+    , theme = Nothing
+    , summary =
+        RichText
+          ( TextRun Nothing (unsafeNonEmptyText "To move a card to your ")
+          NE.:|
+            [ Wikilink (unsafeNonEmptyText "Expended Pile") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " (from your hand, the table, or the top of your deck, as specified). Expending represents spent effort and stamina")
+            , Break
+            , TextRun Nothing (unsafeNonEmptyText " if you must expend from an empty deck, perform a ")
+            , Wikilink (unsafeNonEmptyText "Fatigue Cycle") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " and continue.")
+            ]
+          )
+    }
+  ,   GlossaryEntry
+    { canonical = "Expended Pile"
+    , aliases = []
+    , slug = "expended-pile"
+    , category = "Equipment & Fatigue"
+    , theme = Nothing
+    , summary =
+        RichText
+          ( TextRun Nothing (unsafeNonEmptyText "Your face-up discard pile of spent cards. Cards played, diverted, flipped, or otherwise ")
+          NE.:|
+            [ Wikilink (unsafeNonEmptyText "Expended") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " move here until your deck runs empty, at which point a ")
+            , Wikilink (unsafeNonEmptyText "Fatigue Cycle") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " adds ")
+            , Wikilink (unsafeNonEmptyText "Fatigue") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " (plus ")
+            , Wikilink (unsafeNonEmptyText "Burden") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ") and reshuffles your Expended Pile into a new deck.")
+            ]
+          )
+    }
+  ,   GlossaryEntry
     { canonical = "Burden"
     , aliases = []
     , slug = "burden"
@@ -255,6 +295,73 @@ glossaryEntries =
         RichText (TextRun Nothing (unsafeNonEmptyText "Turn-based, round-by-round mode for resolving combat, chases, and tense second-by-second struggles.") NE.:| [])
     }
   ,   GlossaryEntry
+    { canonical = "Plan Step"
+    , aliases = []
+    , slug = "plan-step"
+    , category = "Pacing & Play Modes"
+    , theme = Nothing
+    , summary =
+        RichText
+          ( TextRun Nothing (unsafeNonEmptyText "The first step of a ")
+          NE.:|
+            [ Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " round. Each participant draws ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "2")
+            , TextRun Nothing (unsafeNonEmptyText " cards from their deck, then secretly commits an ")
+            , Wikilink (unsafeNonEmptyText "Action") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " card face down as a ")
+            , Wikilink (unsafeNonEmptyText "Stack") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " (choosing any required target) or passes to conserve their hand.")
+            ]
+          )
+    }
+  ,   GlossaryEntry
+    { canonical = "Resolve Step"
+    , aliases = []
+    , slug = "resolve-step"
+    , category = "Pacing & Play Modes"
+    , theme = Nothing
+    , summary =
+        RichText
+          ( TextRun Nothing (unsafeNonEmptyText "The second step of a ")
+          NE.:|
+            [ Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " round. All participants simultaneously reveal their committed ")
+            , Wikilink (unsafeNonEmptyText "Stacks") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " and targets, threatened actors may ")
+            , Wikilink (unsafeNonEmptyText "Divert") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " eligible actions, and all remaining actions and incoming ")
+            , Wikilink (unsafeNonEmptyText "Challenges") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " resolve in parallel. Suffered ")
+            , Wikilink (unsafeNonEmptyText "Consequences") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " take effect simultaneously at the end of the Resolve Step. In particular, this means that if you face multiple attacks in a single round, the consequences from one do not affect your defense against the others.")
+            ]
+          )
+    }
+  ,   GlossaryEntry
+    { canonical = "Cleanup Step"
+    , aliases = ["Cleanup"]
+    , slug = "cleanup-step"
+    , category = "Pacing & Play Modes"
+    , theme = Nothing
+    , summary =
+        RichText
+          ( TextRun Nothing (unsafeNonEmptyText "The final step of a ")
+          NE.:|
+            [ Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " round. Each participant ")
+            , Wikilink (unsafeNonEmptyText "Expends") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " all cards played, diverted, or flipped during the round to their ")
+            , Wikilink (unsafeNonEmptyText "Expended Pile") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " and trims their hand down to their ")
+            , Wikilink (unsafeNonEmptyText "Hand Limit") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " (default ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "6")
+            , TextRun Nothing (unsafeNonEmptyText ").")
+            ]
+          )
+    }
+  ,   GlossaryEntry
     { canonical = "Hand Limit"
     , aliases = []
     , slug = "hand-limit"
@@ -262,16 +369,22 @@ glossaryEntries =
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "The maximum number of cards you may keep in your hand at the end of Cleanup during ")
+          ( TextRun Nothing (unsafeNonEmptyText "The maximum number of cards you may keep in your hand at the end of the ")
           NE.:|
-            [ Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
+            [ Wikilink (unsafeNonEmptyText "Cleanup Step") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " during ")
+            , Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
             , TextRun Nothing (unsafeNonEmptyText " (default ")
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "6")
             , TextRun Nothing (unsafeNonEmptyText "). Because you draw ")
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "2")
-            , TextRun Nothing (unsafeNonEmptyText " cards at the start of the Plan Step, your active hand during Plan and Resolve can temporarily spike above your Hand Limit (default up to ")
+            , TextRun Nothing (unsafeNonEmptyText " cards at the start of the ")
+            , Wikilink (unsafeNonEmptyText "Plan Step") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ", your active hand during Plan and Resolve can temporarily spike above your Hand Limit (default up to ")
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "8")
-            , TextRun Nothing (unsafeNonEmptyText ") before trimming back down in Cleanup. Cards such as ")
+            , TextRun Nothing (unsafeNonEmptyText ") before trimming back down in the ")
+            , Wikilink (unsafeNonEmptyText "Cleanup Step") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ". Cards such as ")
             , Wikilink (unsafeNonEmptyText "Stances") Nothing
             , TextRun Nothing (unsafeNonEmptyText " or creature traits may modify your Hand Limit.")
             ]
@@ -526,7 +639,11 @@ glossaryEntries =
           ( TextRun Nothing (unsafeNonEmptyText "An option on actions in crisis play that allows you to cancel your intended action to focus on defending yourself. Cards from the action remain on the table to be played towards weathering incoming challenges (such as ")
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Attacks") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ") in the round. Any unused cards are expended at cleanup. Each ")
+            , TextRun Nothing (unsafeNonEmptyText ") in the round. Any unused cards are ")
+            , Wikilink (unsafeNonEmptyText "expended") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " during the ")
+            , Wikilink (unsafeNonEmptyText "Cleanup Step") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ". Each ")
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "Divert:")
             , TextRun Nothing (unsafeNonEmptyText " has a 2-digit number from ")
             , TextRun (Just GameKeyword) (unsafeNonEmptyText "1")
