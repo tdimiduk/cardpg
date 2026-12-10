@@ -6,7 +6,7 @@ In caRdPG, play moves between [[Adventuring Time]] (exploration, investigation, 
 
 Your character starts with a 24-card deck that serves as your skill pool, focus, and stamina reserve. During play, cards move between four zones:
 
-- **Deck (Face Down):** Your remaining stamina reserve, including any [[Status Cards]] (such as [[Fatigue]] or wounds) added to it.
+- **Deck (Face Down):** Your remaining stamina reserve, including any [[Status Cards]] (such as [[card:Fatigue]] or [[card:Injury]]) added to it.
 - **Hand:** Your immediate poise and tactical options.
 - **Expended Pile (Face Up):** Your spent effort. To [[expend]] a card is to move it to your [[Expended Pile]] (from your hand, the table, or the top of your deck, as specified).
 - **Table:** Persistent [[Table Cards]] in front of you—such as armor, equipment, suffered [[Consequences]], or creature nature cards.
@@ -31,7 +31,7 @@ To use a card's playable ability (such as an [[Attack]], [[Defend]], or [[Approa
 
 ### Fatigue Cycle
 
-Whenever you must draw, flip, or [[expend]] from an empty deck, perform a [[Fatigue Cycle]]: add `2` [[Fatigue]] cards (`1` in all [[Colors]]) to your [[Expended Pile]], reshuffle it into a new deck, and continue drawing, flipping, or [[expending]].
+Whenever you must draw, flip, or [[expend]] from an empty deck, perform a [[Fatigue Cycle]]: add `2` [[card:Fatigue]] cards to your [[Expended Pile]], reshuffle it into a new deck, and continue drawing, flipping, or [[expending]].
 
 ---
 
