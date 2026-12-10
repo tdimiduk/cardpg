@@ -728,35 +728,37 @@ headWidget = do
   el "script" $
     text
       "(function() {\n\
-      \  function adjustKw(kw) {\n\
-      \    if (!kw) return;\n\
-      \    var tooltip = kw.querySelector('.game-kw-tooltip');\n\
-      \    if (!tooltip) return;\n\
-      \    var container = kw.closest('.rules-content') || kw.closest('.obsidian-panel') || document.body;\n\
-      \    var kwRect = kw.getBoundingClientRect();\n\
+      \  function adjustPopover(el) {\n\
+      \    if (!el) return;\n\
+      \    var popover = el.querySelector(':scope > .game-kw-tooltip, :scope > .game-card-popover');\n\
+      \    if (!popover) return;\n\
+      \    var container = el.closest('.rules-content') || el.closest('.obsidian-panel') || document.body;\n\
+      \    var elRect = el.getBoundingClientRect();\n\
       \    var cRect = container.getBoundingClientRect();\n\
-      \    var tooltipWidth = tooltip.offsetWidth || 288;\n\
-      \    if (kwRect.left + tooltipWidth > cRect.right - 16) {\n\
-      \      kw.classList.add('kw-align-right');\n\
+      \    var isCard = popover.classList.contains('game-card-popover');\n\
+      \    var popoverWidth = popover.offsetWidth || (isCard ? 200 : 288);\n\
+      \    var popoverHeight = popover.offsetHeight || (isCard ? 280 : 150);\n\
+      \    if (elRect.left + popoverWidth > cRect.right - 16) {\n\
+      \      el.classList.add('kw-align-right');\n\
       \    } else {\n\
-      \      kw.classList.remove('kw-align-right');\n\
+      \      el.classList.remove('kw-align-right');\n\
       \    }\n\
-      \    if (kwRect.top - (tooltip.offsetHeight || 150) < cRect.top + 16) {\n\
-      \      kw.classList.add('kw-align-bottom');\n\
+      \    if (elRect.top - popoverHeight < cRect.top + 16) {\n\
+      \      el.classList.add('kw-align-bottom');\n\
       \    } else {\n\
-      \      kw.classList.remove('kw-align-bottom');\n\
+      \      el.classList.remove('kw-align-bottom');\n\
       \    }\n\
       \  }\n\
       \  document.addEventListener('mouseover', function(e) {\n\
-      \    var kw = e.target.closest('.game-kw-interactive');\n\
-      \    if (kw) adjustKw(kw);\n\
+      \    var el = e.target && e.target.closest && e.target.closest('.game-kw-interactive, .game-card-link');\n\
+      \    if (el) adjustPopover(el);\n\
       \  }, { passive: true });\n\
       \  document.addEventListener('focusin', function(e) {\n\
-      \    var kw = e.target.closest('.game-kw-interactive');\n\
-      \    if (kw) adjustKw(kw);\n\
+      \    var el = e.target && e.target.closest && e.target.closest('.game-kw-interactive, .game-card-link');\n\
+      \    if (el) adjustPopover(el);\n\
       \  }, { passive: true });\n\
       \  function adjustAllActive() {\n\
-      \    document.querySelectorAll('.game-kw-interactive.active-kw').forEach(adjustKw);\n\
+      \    document.querySelectorAll('.game-kw-interactive.active-kw, .game-card-link.active-kw').forEach(adjustPopover);\n\
       \  }\n\
       \  if (document.readyState === 'loading') {\n\
       \    document.addEventListener('DOMContentLoaded', adjustAllActive);\n\

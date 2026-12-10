@@ -472,6 +472,9 @@ tests =
         assertBool "Contains game-card-link wrapper" ("game-card-link" `T.isInfixOf` html)
         assertBool "Contains game-card-popover" ("game-card-popover" `T.isInfixOf` html)
         assertBool "Contains group-hover:block" ("group-hover:block" `T.isInfixOf` html)
+        assertBool
+          "Popover does not wrap card in oversized standardCardSize container"
+          (not ("w-63mm" `T.isInfixOf` html) && not ("h-88mm" `T.isInfixOf` html))
         assertBool "Contains Fatigue card name" ("Fatigue" `T.isInfixOf` html)
         assertBool "Contains Sleep task rule" ("Sleep" `T.isInfixOf` html)
     , testCase "Fenced card block renders inline card via renderCustomCardWith" $ do

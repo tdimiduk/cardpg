@@ -93,7 +93,6 @@ tooltipCardStyle =
     <> S.border1
     <> S.borderGoldMuted
     <> S.bgStoneDark
-    <> S.shadowXl
     <> S.textLeft
 
 -- | Colors of Action associated with keyword terms.

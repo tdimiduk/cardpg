@@ -333,15 +333,21 @@ button:disabled,
   line-height: 1.3;
 }
 
-/* Interactive Keyword Tooltip Positioning & Overflow Prevention */
-.kw-align-right > .game-kw-tooltip {
+/* Interactive Keyword Tooltip & Card Popover Positioning & Overflow Prevention */
+.kw-align-right > .game-kw-tooltip,
+.kw-align-right > .game-card-popover {
   left: auto !important;
   right: 0 !important;
 }
 
-.kw-align-bottom > .game-kw-tooltip {
+.kw-align-bottom > .game-kw-tooltip,
+.kw-align-bottom > .game-card-popover {
   bottom: auto !important;
   top: 100% !important;
   margin-bottom: 0 !important;
   margin-top: 0.5rem !important;
+}
+
+.game-card-popover .double-frame-gold {
+  box-shadow: inset 0 0 15px rgba(180, 83, 9, 0.15) !important;
 }

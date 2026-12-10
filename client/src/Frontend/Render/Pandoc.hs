@@ -231,7 +231,6 @@ cardPopoverStyle =
     <> S.bottomFull
     <> S.left0
     <> S.mb S.S2
-    <> S.shadow2Xl
     <> S.textLeft
 
 missingCardChipStyle :: S.Style
@@ -603,8 +602,7 @@ renderCardLink env cardKey inlines =
         $ do
           elAttr "span" ("class" =: ("game-card-badge " <> classNames kwBadgeStyle)) badgeContent
           divS cardPopoverStyle $
-            divS Style.standardCardSize $
-              renderCustomCardWith def card
+            renderCustomCardWith def card
 
 -- | Render a Pandoc Str, converting bare {Red}/{Yellow}/{Blue} or stat/difficulty
 -- tokens into inline SVG icons while preserving surrounding prose.
