@@ -1,0 +1,287 @@
+weiss-1966-decisive-def:
+  source: weiss-1966-systems-analysis-limited-war
+  locator: "p. 305, Air-to-Air Combat ([extracted.txt#L1316-L1320](../sources/verisimilitude/weiss-1966-systems-analysis-limited-war/extracted.txt#L1316-L1320))"
+  quote: "A \" decisive combat\" i s defined a s one i n ... which a pilot i s e i t h e r killed o r adds one to his ... s c o r e . (It i s recognized that the method i s depen- ... dent on consistency of the s c o r i n g s y s t e m and the ... r e s u l t s depend on the mix of enemy a i r c r a f t types.)"
+  status: unverified
+
+weiss-1966-datasets:
+  source: weiss-1966-systems-analysis-limited-war
+  locator: "p. 306, Air-to-Air Combat ([extracted.txt#L1403-L1411](../sources/verisimilitude/weiss-1966-systems-analysis-limited-war/extracted.txt#L1403-L1411))"
+  quote: "only t h r e e organizations which p e r m i t t e d compu- ... tation of pj f o r pilots with s c o r e s of 1 to 4. T h e s e ... w e r e Richthofen's Jagdgeschwader N r . 1 , z o and ... A m e r i c a n pilots s e r v i n g with the F r e n c h (including ... the Lafayette Escadril1e)Zl ... 12 2 i n World W a r I, ... and Jagdgeschwader J G 26 i n World W a r I123 f o r ... t h e s e t h r e e o r g a n i z a t i o n s , p i s plotted a g a i n s t ... s c o r e i n F i g u r e 14."
+  status: unverified
+
+weiss-1966-early-drop:
+  source: weiss-1966-systems-analysis-limited-war
+  locator: "p. 306, Air-to-Air Combat ([extracted.txt#L1413-L1415](../sources/verisimilitude/weiss-1966-systems-analysis-limited-war/extracted.txt#L1413-L1415))"
+  quote: "The initial a l m o s t v e r t i c a l d r o p in p r o b a - bility of being killed between d e c i s i v e comlSats one ... and five was completely unexpected."
+  status: unverified
+
+weiss-1966-selection:
+  source: weiss-1966-systems-analysis-limited-war
+  locator: "p. 306, Air-to-Air Combat ([extracted.txt#L1367-L1373](../sources/verisimilitude/weiss-1966-systems-analysis-limited-war/extracted.txt#L1367-L1373))"
+  quote: "The question i m m e d i a t e l y a r i s e s whether the initial decline i n p w i t h s c o r e r e p r e s e n t s l e a r n - ... ing, o r the elimination of the l e a s t skilled pilots. An i m p r o v e m e n t f a c t o r of twehty i n five \" t r i a l s by c o m b a t ' ' s e e m s l e s s likely to the w r i t e r than the hypothesis that Figur,e 14 r e p r e s e n t s the s u r v i v a l ... of the f i t t e s t ."
+  status: unverified
+
+weiss-1966-nonfighter-mix:
+  source: weiss-1966-systems-analysis-limited-war
+  locator: "p. 306, Air-to-Air Combat ([extracted.txt#L1379-L1385](../sources/verisimilitude/weiss-1966-systems-analysis-limited-war/extracted.txt#L1379-L1385))"
+  quote: "a fair e s t i m a t e ... a p p e a r s to be that on the a v e r a g e a pilot's s c o r e ... contains both f i g h t e r s and o t h e r a i r c r a f t in f a i r l y ... equivalent n u m b e r s . If non- fighter a i r c r a f t a r e ... e a s i e r t a r g e t s , t h e r e f o r e , the d e s c e n t of the \"p\" ... c u r v e i n a p u r e fighter environment would be even ... s t e e p e r , by a f a c t o r of p e r h a p s 2. 0."
+  status: unverified
+
+weiss-1966-fixed-skill:
+  source: weiss-1966-systems-analysis-limited-war
+  locator: "p. 306, Air-to-Air Combat ([extracted.txt#L1388-L1394](../sources/verisimilitude/weiss-1966-systems-analysis-limited-war/extracted.txt#L1388-L1394))"
+  quote: "It was a s s u m e d that the capability of a ... pilot entering combat could be r e p r e s e n t e d by a ... value \" s , \" the probability that he wobld s u r v i v e a ... d e c i s i v e combat, and that \" 6 \" c h a r a c t e r i z e d his ... s k i l l and changed insignificantlyin s u t c e s s i v e com- ... b a t s . (A modified m o d e l might of c o u r s e allow f o r ... s o m e l e a r n i n g . )"
+  status: unverified
+
+weiss-1966-rookie-survival:
+  source: weiss-1966-systems-analysis-limited-war
+  locator: "p. 307, Figures 15-16 ([extracted.txt#L1424-L1431](../sources/verisimilitude/weiss-1966-systems-analysis-limited-war/extracted.txt#L1424-L1431))"
+  quote: "F i g u r e 15 s h o w s f ( s ) plotted a g a i n s t p r o b a - ... tbilityi o n i sofs ubrepi nr igs ikni gl l-e dt,h e( 1r e- sseem) . T h teoU-b es hf ea wp e \"d advi se trraigbeu\"- ... f i g h t e r p i l o t s . Again, a n i n i t i a l c o n j e c t u r e t h a t the d i s t r i b u t i o n m i g h t be n o r m a l , t u r n e d o u t t o b e ... u n s u p p o r t a b l e .  F i g u r e 16 which c u m u l a t e s t h e ap rt obbeasbti lfietwy edre tnhsai nt y 15functionp e r c e n st hofo wt sh et hpaitl of ot sr thadh i s da a b , ... b e t t e r t h a n e v e n c h a n c e of s u r v i v i n g t h e i r first combat."
+  status: unverified
+
+weiss-1966-ace-prob:
+  source: weiss-1966-systems-analysis-limited-war
+  locator: "p. 306, Air-to-Air Combat ([extracted.txt#L1418-L1421](../sources/verisimilitude/weiss-1966-systems-analysis-limited-war/extracted.txt#L1418-L1421))"
+  quote: "The v,alue of about 0. 0 2 i n the range 1 0 - 3 0 i s c o n s i s t e n t with s i m i l a r l y computed values f o r ... A m e r i c a n A c e s i n World W a r I1 and K o r e a , which ... f e l l i n the range 0 . 01 to 0. 03."
+  status: unverified
+
+weiss-1966-fig18:
+  source: weiss-1966-systems-analysis-limited-war
+  locator: "p. 307, Figure 18 ([extracted.txt#L1436-L1439](../sources/verisimilitude/weiss-1966-systems-analysis-limited-war/extracted.txt#L1436-L1439))"
+  quote: "UNITED STATES  - AF/EW(OPE8T H  10-28  0.015  7 UNITED KINGDOM - RAF      20-38  0.024     10 GERMANY       - JG-26     10-30  0.018     44 31-197  0.009    35"
+  status: unverified
+
+weiss-1966-no-rotation:
+  source: weiss-1966-systems-analysis-limited-war
+  locator: "p. 307, Air-to-Air Combat ([extracted.txt#L1468-L1472](../sources/verisimilitude/weiss-1966-systems-analysis-limited-war/extracted.txt#L1468-L1472))"
+  quote: "With \"p\" of 0 . 0 1 t o 0 . 0 2 ( t y p i c a l of a l l A c e s of all c o u n t r i e s ) a n d no r o t a t i o n , the e x p e c t e d n u m b e r of k i l l s p e r A c e b e f o r e h e is s h o t down i s 50 t o 100, a n d i n d i v i d u a l s with s c o r e s of s e v e r a l h u n d r e d a r e not unexpected."
+  status: unverified
+
+weiss-1966-hawks-rescue:
+  source: weiss-1966-systems-analysis-limited-war
+  locator: "pp. 307-308, Air-to-Air Combat, Figure 20 ([extracted.txt#L1476-L1508](../sources/verisimilitude/weiss-1966-systems-analysis-limited-war/extracted.txt#L1476-L1508))"
+  quote: "It is f u r t h e r a s s u m e d t h a t t h e r e a r e only two c l a s s e s of p i l o t s , \"Hawks\" a n d \" Doves, ' I t h a t Hawks r e p r e s e n t 10 p e r c e n t o f r e p l a c e m e n t p i l o t s and c a n - not be i d e n t i f i e d b e f o r e c o m b a t . ... If 80 p e r c e n t of pilots survive the loss of t h e i r a i r c r a f t and a l l a r e r e s c u e d , with those having p r i o r s c o r e s returning t o the combat, the force effectiveness is t r i p l e d in a sustained combat."
+  status: unverified
+
+weiss-1966-hawks-screen:
+  source: weiss-1966-systems-analysis-limited-war
+  locator: "p. 308, Air-to-Air Combat ([extracted.txt#L1520-L1523](../sources/verisimilitude/weiss-1966-systems-analysis-limited-war/extracted.txt#L1520-L1523))"
+  quote: "On the other hand, i f the precombat t r a i n - ing and s c r e e n i n g p r o c e s s delivers only \"Hawks\" to one side, that s i d e m a y have a 1O:l sustained exchange ratio, a t all t i m e s ."
+  status: unverified
+
+raf-ors-1945-halifax-lifespan:
+  source: raf-ors-1945-bomber-command-losses-experience
+  locator: "Chapter 16, The Effect of Experience on the Loss Rate (Report No. S.116), lines 722-726 ([extracted.txt#L722-L726](../sources/verisimilitude/raf-ors-1945-bomber-command-losses-experience/extracted.txt#L722-L726))"
+  quote: "of, thEse piLe*s r\"slrs hsr$ besosso mi.*sirrgl those/hgko drnne umrls:r three ss6et1d, pilsf ss fresbsr tr*.pe hartr an $ve:r\"e,,,;e Lifo of about br.ilo opsrst1nns ou nain tnr6ote,     tnt thase who hs$ &oue eis soeend pi.3ot o'r freeher trtpo hfi& fin &tr,sr.,a6e lifo t# aL)oqt e{,ghi oXrera*iono+"
+  status: unverified
+
+raf-ors-1945-halifax-remedy:
+  source: raf-ors-1945-bomber-command-losses-experience
+  locator: "Chapter 16, The Effect of Experience on the Loss Rate (Report No. S.116), lines 726-731 ([extracted.txt#L726-L731](../sources/verisimilitude/raf-ors-1945-bomber-command-losses-experience/extracted.txt#L726-L731))"
+  quote: "th.o lnvestigatlr'rn in*.1*ated. that l,t ws,s expe,ei,srise s* f}$tng Finlifnxes whicr was important. \"Ls a y6grLt of this inveet*Satlon, ttrc A!,r $tBSf d.oef*e,S to gtne aj.3 i{al5fex }:f,lots a eertse of trai.nl&: c*^oes',s{}xrnt\"rg fXightes two oe thrqs dasrts.ee as seqand irllsts an1! two m&i.neg operatiens bsfsre send.iJ&rJ tbela ae captain on ma'in targi*ts."
+  status: unverified
+
+raf-ors-1945-halifax-first-sorties:
+  source: raf-ors-1945-bomber-command-losses-experience
+  locator: "Chapter 16, The Effect of Experience on the Loss Rate (Report No. S.168), lines 744-746 ([extracted.txt#L744-L746](../sources/verisimilitude/raf-ors-1945-bomber-command-losses-experience/extracted.txt#L744-L746))"
+  quote: "i,t was foun,J. tlti}t th Csewal.ty re$e of, p$.1ots makj.n*' tlre$r' fi,c$ two a;r threo surtiri,G in 1[n\" lp Srg4;p Hal{.f,asss rsna$,ned. hid$ oss'lpwre,& wittr t}reb of luore ftxloi'teneo& ;ril.otsr"
+  status: unverified
+
+raf-ors-1945-lancaster-indep:
+  source: raf-ors-1945-bomber-command-losses-experience
+  locator: "Chapter 16, The Effect of Experience on the Loss Rate (Report No. S.117), lines 734-740 ([extracted.txt#L734-L740](../sources/verisimilitude/raf-ors-1945-bomber-command-losses-experience/extracted.txt#L734-L740))"
+  quote: "It wl}s frurd,l cgntrary t6 *he cs-qe o$ *ho Snl,*.fance tlrat tho rti$sJ.r$ ra'ie wne ia$ei:end- errfi, of operatioual ex:,erlence. S$ w&s pointed sut thet the miesi.n# rate of t'be Imtrc,seter was at that ttrm ?*9s; Wd tho ehance sf swvfiriry S oper'at{\"ons $as tlrcrefoze ebout l+?f{."
+  status: unverified
+
+raf-ors-1945-tour-curve:
+  source: raf-ors-1945-bomber-command-losses-experience
+  locator: "Chapter 16, The Effect of Experience on the Loss Rate (Report No. S.184), lines 779-786 ([extracted.txt#L780-L787](../sources/verisimilitude/raf-ors-1945-bomber-command-losses-experience/extracted.txt#L780-L787))"
+  quote: "illvoetj;,r:s*is& e.r$fimed. thc higher rrri.eeJ.n6 rate amon6:s-i inexpelienced c,'ew* sr*\" fourvJ, \"bhnt thei-lr cra.sh ra\"L€' ssrL;i xeturn ratE urd co*rbat sate wag atr.so hi$b,, Shs t,endtrncy fer the 1,cs8 r,a'i'e to ri.ee above the r:.ve;'sk cr Juet ef,ts*' t&e midrLle of the first ope!'tu ti.onal\" tour-r wns sleo ccrni'lrmod.r hrrt r*ae not foultd to br* ao ssrtoun as lmd hogn sirs'i)*sted. bpr So, $ Groiip."
+  status: unverified
+
+raf-ors-1945-wastage-7pct:
+  source: raf-ors-1945-bomber-command-losses-experience
+  locator: "Chapter 16, The Effect of Experience on the Loss Rate (Memorandum No. M.114), lines 836-844 ([extracted.txt#L836-L844](../sources/verisimilitude/raf-ors-1945-bomber-command-losses-experience/extracted.txt#L836-L844))"
+  quote: "the inve*t{satton shnwed ths* ths pe.nr:rt*ei.b!.e lc}ris rate Hust be llnited. $ tiie noocesltB ,rf henrj.r,lt:l a $d'ficiemc;i uf mrivivers n\"t i.r Ltlts sintTe o.f tho oirerretions,l torxp nnrl 6avo f!.grseE f,*r the n'ero,ent;*6'o of ursws th*t r$r\"lwiYsd, a tour for a numher of di,fifor.ent avpre€:E vlas'b;:l;',;s rerteso It esnclu$ed. thet a vtasta{1s rete ln tctt + ?per csnt c*u3.d no-t p*ov$d\"e s\"*fffelent *u;rvivo:'s to r*aintaj\"n ffreesf;r st efficiency in operations*"
+  status: unverified
+
+raf-ors-1945-wastage-collapse:
+  source: raf-ors-1945-bomber-command-losses-experience
+  locator: "Chapter 16, The Effect of Experience on the Loss Rate (Memorandum No. M.114), lines 825-834 ([extracted.txt#L825-L834](../sources/verisimilitude/raf-ors-1945-bomber-command-losses-experience/extracted.txt#L825-L834))"
+  quote: "po:Ln'l;ed. out tlta'i; aiiy i.'j-ee i-tr t'h,e carnraltg raie ahove a aertain Level im liieely 'l,o dinninj.eh oporational effie*enqy bocau*r* of, ili.s*rrutL*n *;:oduced\" i.nt- tu) tTm generatr LevEL uf exporlgsssr (t) {he :fl.ora of opCIrat'ionally experienced lnst:r.rctors' (o) ttr* cnpl:3,y af ffirlt{ibLe offimlrs ateeili}bl* as cqu,*dron nri,} f,}fuiirt csmne^nd.era and i'or epeeieLiets duttea within tJ:e squa.dron,"
+  status: unverified
+
+raf-ors-1945-group-inexp:
+  source: raf-ors-1945-bomber-command-losses-experience
+  locator: "Chapter 16, Variation in Losses between Groups and Squadrons (Report No. S.101), lines 618-623 ([extracted.txt#L618-L623](../sources/verisimilitude/raf-ors-1945-bomber-command-losses-experience/extracted.txt#L618-L623))"
+  quote: "in sn investillatj\"on inerts tn lpg] it wteo cleerty shown that ths loeses in ISo* 6 Sroup wo::e sl6ntfloent}y hig&.er then thsee s{rstni.ned, by $rr, fu firouir (SomUor Cowiland.0.K*gn Regrort *.trol)(n) It rvae o+ttstd.ep€d. tirat th{o +ras $set ltkel}\" ci:lre to tlrs towol, ecperi.enea ef the Sesu}t ns * @ol,e1 tlnce lt h*S cnl}rbeour form . roeently, affil the lowar oxperlen*.e sf ttte ct\"Bwsr"
+  status: unverified
+
+raf-ors-1945-new-type:
+  source: raf-ors-1945-bomber-command-losses-experience
+  locator: "Chapter 16, Variation of Loss Rate with Type of Aircraft, lines 416-420 ([extracted.txt#L416-L420](../sources/verisimilitude/raf-ors-1945-bomber-command-losses-experience/extracted.txt#L416-L420))"
+  quote: "Sbe fact tJ:let the feur*en6i.natl. s,trcraft herd h$.gh.or Loee*rs then the c+r.rosp,:n{ing twins was clue i* lrtswps*Lsnse lfi spers,ting thooe fu1pes,"
+  status: unverified
+
+rubio-campillo-2016-scope:
+  source: rubio-campillo-2016-lanchester-laws-abc
+  locator: "Materials and Methods > Case study: the evolution of combat; The dataset ([extracted.md#L73](../sources/verisimilitude/rubio-campillo-2016-lanchester-laws-abc/extracted.md#L73))"
+  quote: "The author tested the validity of different models to explain a dataset of 1080 land battles from the middle of XVIIth century to the beginnings of the XXth century."
+  status: unverified
+
+rubio-campillo-2016-periods:
+  source: rubio-campillo-2016-lanchester-laws-abc
+  locator: "Materials and Methods > The dataset ([extracted.md#L81](../sources/verisimilitude/rubio-campillo-2016-lanchester-laws-abc/extracted.md#L81))"
+  quote: "*Pike and Musket (1620–1701)*. The first period was characterised by deep formations of soldiers (i.e.*tercios*and regiments) armed with muskets and pikes.*Linear warfare (1702–1792)*. The War of the Spanish Succession (1702–1714) saw a shift in battle tactics and technological innovations. Armies were deployed in thin formations exclusively armed with muskets, while pikes were substituted by bayonets.*Napoleonic Wars (1793–1860)*. The French Revolution forced another major transition in warfare, which was mainly adopted during the Napoleonic wars. The new concept of*citizen*armies allowed the states to increase the size of their forces up to the limits imposed by pre-industrial logistics.*American Civil War (1861–1905)*. The impact of industry development became explicit on the battlefield during the American Civil War. The size of armies and the lethality of their weapons steadily increased until fully industrialised armies were deployed in the Russo-Japanese War."
+  status: unverified
+
+rubio-campillo-2016-pdef:
+  source: rubio-campillo-2016-lanchester-laws-abc
+  locator: "Materials and Methods > Definition of competing models ([extracted.md#L115](../sources/verisimilitude/rubio-campillo-2016-lanchester-laws-abc/extracted.md#L115))"
+  quote: "The enemy’s fighting value *r* is then defined as *b* multiplied by an odds ratio *P*. In this way the individual value of a Red soldier is expressed as a ratio of Blue’s value (e.g. *P* = 2 would mean that each Red soldier is as lethal as two Blue soldiers)."
+  status: unverified
+
+rubio-campillo-2016-abc:
+  source: rubio-campillo-2016-lanchester-laws-abc
+  locator: "Materials and Methods > Experiment Design ([extracted.md#L135](../sources/verisimilitude/rubio-campillo-2016-lanchester-laws-abc/extracted.md#L135))"
+  quote: "Each competing model was ran 1 million times for each period. Sensitivity to tolerance levels was accounted by storing posterior distributions for different thresholds (*τ* = 0.05, *τ* = 0.005 and *τ* = 0.0005)."
+  status: unverified
+
+rubio-campillo-2016-selection:
+  source: rubio-campillo-2016-lanchester-laws-abc
+  locator: "Results > Model selection ([extracted.md#L143](../sources/verisimilitude/rubio-campillo-2016-lanchester-laws-abc/extracted.md#L143))"
+  quote: "The *fatigue* model is decisively selected for all periods when using the lowest *τ* = 0.0005 (see Fig 5 left). The two original models (*linear* and *squared*) are not present in this set comprising the best 500 runs, while the logarithmic is only present for the XVIIth century. Larger tolerance levels increase the relevance of the *linear* and *logarithmic* models, while the squared model is never selected."
+  status: unverified
+
+rubio-campillo-2016-period-fit:
+  source: rubio-campillo-2016-lanchester-laws-abc
+  locator: "Results > Model selection ([extracted.md#L147](../sources/verisimilitude/rubio-campillo-2016-lanchester-laws-abc/extracted.md#L147))"
+  quote: "The estimation of distances in Fig 6 shows that the plausibility of the models is not constant over the different periods. The four models followed the same trend, as their ranks remain constant over the different phases. In addition, all of them performed much worse for the battles of the third period (i.e. Napoleonic wars)."
+  status: unverified
+
+rubio-campillo-2016-mu:
+  source: rubio-campillo-2016-lanchester-laws-abc
+  locator: "Results > Parameter estimation ([extracted.md#L155](../sources/verisimilitude/rubio-campillo-2016-lanchester-laws-abc/extracted.md#L155))"
+  quote: "The parameter *μ* exhibits a dynamic of gradual decrease over the three centuries. Three main blocks can be observed: the oldest period (1620–1701) has the largest mean value (2.4), while the following 150 years (second and third period) have smaller means (around 1.9) and the latest period has the lowest peak (1.6)."
+  status: unverified
+
+rubio-campillo-2016-sigma:
+  source: rubio-campillo-2016-lanchester-laws-abc
+  locator: "Results > Parameter estimation ([extracted.md#L155](../sources/verisimilitude/rubio-campillo-2016-lanchester-laws-abc/extracted.md#L155))"
+  quote: "The *σ* distribution is similar for all periods except for the oldest one. The combination of the two posterior distributions as seen in Fig 9 illustrates the interaction between *μ* and *σ*. The dispersion of the posterior distribution for the first period is much larger than the rest of the examined periods. In addition all results follow a distinctive pattern: the largest values of *σ* are only selected if the *μ* value is also large."
+  status: unverified
+
+rubio-campillo-2016-quality:
+  source: rubio-campillo-2016-lanchester-laws-abc
+  locator: "Discussion ([extracted.md#L167](../sources/verisimilitude/rubio-campillo-2016-lanchester-laws-abc/extracted.md#L167))"
+  quote: "Posterior distributions for parameters *μ* and *σ* suggest a gradual decrease of the relevance of individual fighting value. In particular, *P* values calculated for XVIIth century battles are larger and more diverse than the rest of the dataset. This result suggests that the non-professional armies of this era produced a much wider set of results under similar conditions, as the fighting value of the soldiers was much relevant than their numbers. The gradual standardisation of tactics and training would give more relevance to the size because individual fighting value was equalised between all armies. The variability of fighting value *P* within the same period is basically constant after XVIIth century. Mean values are similar for the second and third period, while showing a significant decrease after 1861. This would suggest that the evolution of warfare, now dominated by mass-production, would give even more relevance to sheer numbers while differences between individuals would then become a minor factor."
+  status: unverified
+
+weenink-2015-sample:
+  source: weenink-2015-situational-asymmetry-street-violence
+  locator: "p. 88, Data, Sampling, Coding, and Analytical Procedures; p. 96, Table I ([extracted.txt#L292-L293](../sources/verisimilitude/weenink-2015-situational-asymmetry-street-violence/extracted.txt#L292-L293))"
+  quote: "The data consist of judicial files of Dutch juvenile courts. Hence, the average age of the attackers was 17 years at the time the violence was committed."
+  status: unverified
+
+weenink-2015-injury-scale:
+  source: weenink-2015-situational-asymmetry-street-violence
+  locator: "p. 88, Data, Sampling, Coding, and Analytical Procedures; p. 96, Table I ([extracted.txt#L335-L339](../sources/verisimilitude/weenink-2015-situational-asymmetry-street-violence/extracted.txt#L335-L339))"
+  quote: "First, the severity of the bodily injuries was noted for each interaction and later categorized into the following scale: 0 = attackers missed or the attack did not result in pain; 1 = pain; 2 = lasting pain (longer than 1 day); 3 = medical treatment by general practitioner [GP] or dentist; 4 = medical treatment in hospital; 5 = stay in hospital (longer than 1 day); 6 = lasting disability or death."
+  status: unverified
+
+weenink-2015-active-outnum:
+  source: weenink-2015-situational-asymmetry-street-violence
+  locator: "p. 96, Table I ([extracted.txt#L702](../sources/verisimilitude/weenink-2015-situational-asymmetry-street-violence/extracted.txt#L702))"
+  quote: "Victims outnumbered (s.d.)                   0.674 (1.056)              1.125 (.981)           p = 0.017"
+  status: unverified
+
+weenink-2015-support-group:
+  source: weenink-2015-situational-asymmetry-street-violence
+  locator: "p. 89, Data, Sampling, Coding, and Analytical Procedures; p. 96, Table I ([extracted.txt#L355-L359](../sources/verisimilitude/weenink-2015-situational-asymmetry-street-violence/extracted.txt#L355-L359))"
+  quote: "Considering the numerical dominance of the attackers’ supportive group, it was coded how many members of the attackers’ group were present but who (at least initially) did not engage in the violence, and the same was done for the victims’ group. To arrive at the degree of numerical dominance, the latter number was subtracted from the former (ranging from –6 to 9)."
+  status: unverified
+
+weenink-2015-grounding-rate:
+  source: weenink-2015-situational-asymmetry-street-violence
+  locator: "p. 96, Table I ([extracted.txt#L704](../sources/verisimilitude/weenink-2015-situational-asymmetry-street-violence/extracted.txt#L704))"
+  quote: "Victim hit the ground                     15 of 86 (17.4%)           17 of 48 (35.4%)          p = 0.018"
+  status: unverified
+
+weenink-2015-ols-form:
+  source: weenink-2015-situational-asymmetry-street-violence
+  locator: "p. 97, Table II ([extracted.txt#L755](../sources/verisimilitude/weenink-2015-situational-asymmetry-street-violence/extracted.txt#L755))"
+  quote: "Performing badness (reference category: contesting dominance)                    –0.284**          –0.322**"
+  status: unverified
+
+weenink-2015-ols-num:
+  source: weenink-2015-situational-asymmetry-street-violence
+  locator: "p. 97, Table II ([extracted.txt#L763](../sources/verisimilitude/weenink-2015-situational-asymmetry-street-violence/extracted.txt#L763))"
+  quote: "Dominance of the attackers’ supportive groups                                     0.249*            0.280**"
+  status: unverified
+
+weenink-2015-ols-ma:
+  source: weenink-2015-situational-asymmetry-street-violence
+  locator: "p. 97, Table II ([extracted.txt#L758](../sources/verisimilitude/weenink-2015-situational-asymmetry-street-violence/extracted.txt#L758))"
+  quote: "Use of martial arts techniques                                                    0.223**           0.240**"
+  status: unverified
+
+weenink-2015-ols-alc:
+  source: weenink-2015-situational-asymmetry-street-violence
+  locator: "p. 97, Table II ([extracted.txt#L757](../sources/verisimilitude/weenink-2015-situational-asymmetry-street-violence/extracted.txt#L757))"
+  quote: "Alcohol intoxication attackers                                                    0.197~            0.226**"
+  status: unverified
+
+weenink-2015-ols-ground:
+  source: weenink-2015-situational-asymmetry-street-violence
+  locator: "p. 97, Table II ([extracted.txt#L766](../sources/verisimilitude/weenink-2015-situational-asymmetry-street-violence/extracted.txt#L766))"
+  quote: "Victims hit the ground * performing badness                                       0.259*            0.246~"
+  status: unverified
+
+oudekerk-2016-share:
+  source: oudekerk-2016-bjs-co-offending-violent-victimizations
+  locator: "p. 1, Highlights; p. 3, Table 2; p. 14, Appendix table 3 ([extracted.txt#L44-L184](../sources/verisimilitude/oudekerk-2016-bjs-co-offending-violent-victimizations/extracted.txt#L44-L184))"
+  quote: "More violent victimizations were committed by adolescents who acted alone (64%) than those who acted with co-offenders (36%). ... Any adolescent 1,251,100"
+  status: unverified
+
+oudekerk-2016-groupsize:
+  source: oudekerk-2016-bjs-co-offending-violent-victimizations
+  locator: "p. 5, Table 7 (Acted with adolescents* / Acted with young adults); p. 15, Appendix table 8 ([extracted.txt#L399-L402](../sources/verisimilitude/oudekerk-2016-bjs-co-offending-violent-victimizations/extracted.txt#L399-L402))"
+  quote: "Number of offenders Two 42.4% 16.2% † Three 23.9 23.0 Four or more 27.5 56.0 †"
+  status: unverified
+
+oudekerk-2016-serious-esc:
+  source: oudekerk-2016-bjs-co-offending-violent-victimizations
+  locator: "p. 6, Table 8 (Acted alone* / Acted with adolescents / Acted with young adults); p. 15, Appendix table 9 ([extracted.txt#L469](../sources/verisimilitude/oudekerk-2016-bjs-co-offending-violent-victimizations/extracted.txt#L469))"
+  quote: "Serious violent victimizationsa 23.1% 29.1% † 46.9% †"
+  status: unverified
+
+oudekerk-2016-robbery:
+  source: oudekerk-2016-bjs-co-offending-violent-victimizations
+  locator: "p. 6, Table 8 (Acted alone* / Acted with adolescents / Acted with young adults); p. 15, Appendix table 9 ([extracted.txt#L470](../sources/verisimilitude/oudekerk-2016-bjs-co-offending-violent-victimizations/extracted.txt#L470))"
+  quote: "Robbery 6.6 16.7 † 18.5 †"
+  status: unverified
+
+oudekerk-2016-weapon-sub:
+  source: oudekerk-2016-bjs-co-offending-violent-victimizations
+  locator: "p. 6, Table 9 (Acted alone* / Acted with adolescents / Acted with young adults); p. 16, Appendix table 10 ([extracted.txt#L438-L439](../sources/verisimilitude/oudekerk-2016-bjs-co-offending-violent-victimizations/extracted.txt#L438-L439))"
+  quote: "Yes 61.3% 50.1% † 70.5% ‡ No 34.7 41.0 24.8 †"
+  status: unverified
+
+oudekerk-2016-injury-any:
+  source: oudekerk-2016-bjs-co-offending-violent-victimizations
+  locator: "p. 6, Table 10 (Acted alone* / Acted with adolescents / Acted with young adults); p. 16, Appendix table 11 ([extracted.txt#L464](../sources/verisimilitude/oudekerk-2016-bjs-co-offending-violent-victimizations/extracted.txt#L464))"
+  quote: "Yes 32.2% 30.4% 41.0% ‡"
+  status: unverified
+
+oudekerk-2016-injury-detail:
+  source: oudekerk-2016-bjs-co-offending-violent-victimizations
+  locator: "p. 6, Table 10 (Acted alone* / Acted with adolescents / Acted with young adults); p. 16, Appendix table 11 ([extracted.txt#L465-L466](../sources/verisimilitude/oudekerk-2016-bjs-co-offending-violent-victimizations/extracted.txt#L465-L466))"
+  quote: "Serious injuriesa 14.9 4.7 ! † 16.9 Bruises, cuts, or other minor injuries 17.3 25.7 † 24.1 ‡"
+  status: unverified
+
+oudekerk-2016-stranger:
+  source: oudekerk-2016-bjs-co-offending-violent-victimizations
+  locator: "p. 8, Table 12 (Acted alone* / Acted with adolescents / Acted with young adults) ([extracted.txt#L587-L590](../sources/verisimilitude/oudekerk-2016-bjs-co-offending-violent-victimizations/extracted.txt#L587-L590))"
+  quote: "Serious violent victimizationsa Domestic violenceb 17.9% -- ! 6.3% † ! Well-known or casual acquaintance violence 47.5 42.4% 21.4 † Stranger violence 32.7 55.7 † 66.7 †"
+  status: unverified

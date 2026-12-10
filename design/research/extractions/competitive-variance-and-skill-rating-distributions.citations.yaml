@@ -1,0 +1,419 @@
+zappala-2022-rankings:
+  source: zappala-2022-chance-talent-fencing-tournaments
+  locator: "Materials and methods > Dataset ([extracted.md#L48](../sources/verisimilitude/zappala-2022-chance-talent-fencing-tournaments/extracted.md#L48))"
+  quote: "We collected the official Junior Men and Women rankings from 2011 to 2019, excluding previous years because there were very different criteria in point assignment and next years (2020–2021) since they are incomplete (many events have been cancelled due to COVID-19 pandemic). All participants are in between 14 and 20 years old and they are from all the countries that are members of the International Fencing Federation (FIE), whose website [13] stores those rankings we based our analysis on. If we look at the age limitation, the longest possible career in Junior category lasts six years. Since we have nine years available, the group of athletes involved is not constant over time. Instead, every season there are some fencers who become too “old” and must change their category; on the other hand, the “youngest” fencers who can participate in Junior Events for the first time come into play. For this reason, rankings do not have a fixed number of competitors; we find that the average length for Junior Men is about 600 participants, while for women is about 500 in our dataset (see S1 Appendix for details)."
+  status: unverified
+
+zappala-2022-worldcups:
+  source: zappala-2022-chance-talent-fencing-tournaments
+  locator: "Materials and methods > Dataset ([extracted.md#L50](../sources/verisimilitude/zappala-2022-chance-talent-fencing-tournaments/extracted.md#L50))"
+  quote: "We also collected the initial rankings and final classifications of 100 World Cups, from 2008 to 2020, to perform a more detailed analysis of single tournaments (later shown in Results and Discussion)."
+  status: unverified
+
+zappala-2022-sample-split:
+  source: zappala-2022-chance-talent-fencing-tournaments
+  locator: "Results and discussion ([extracted.md#L256](../sources/verisimilitude/zappala-2022-chance-talent-fencing-tournaments/extracted.md#L256))"
+  quote: "Specifically, we observe the relationship between initial ranking and final placement at the end of a given competition. To do so, we average over 80 events for both male and female athletes in simulations, and over 52 and 48 events respectively for men and women in our dataset (see S1 Appendix)."
+  status: unverified
+
+zappala-2022-talent-weight:
+  source: zappala-2022-chance-talent-fencing-tournaments
+  locator: "Results and discussion ([extracted.md#L250](../sources/verisimilitude/zappala-2022-chance-talent-fencing-tournaments/extracted.md#L250))"
+  quote: "The simulation outputs yielding the best agreement (inside the error bars) with data correspond to *a* = 0.45, as shown in panels (b) of both figures. On the other hand, the results for smaller (*a* = 0.2) or greater (*a* = 1) values of the talent strength are clearly not compatible with data, as reported in panels (c) and (d) of both the figures. The selection of the optimal value *a* = 0.45 is supported by the mean squared error estimation, as shown in detail in S1 Appendix (see Fig 12, top panels). Those first findings suggest that the role of chance in épée competitions, estimated by the factor (1 − *a*) in Eq (1) touch, is absolutely not negligible if compared with talent: actually, it seems to be quite consistent, even slightly above 50% for both Junior Men and Women."
+  status: unverified
+
+zappala-2022-points-fit:
+  source: zappala-2022-chance-talent-fencing-tournaments
+  locator: "Results and discussion ([extracted.md#L252](../sources/verisimilitude/zappala-2022-chance-talent-fencing-tournaments/extracted.md#L252))"
+  quote: "A very good agreement emerges for values included in a narrow range between *a* = 0.4 and *a* = 0.6 but, again, the lowest mean square error is obtained for *a* = 0.45 (see the bottom panels of Fig 12, in S1 Appendix). The corresponding curves, obtained averaging over all the considered seasons and normalized to their maximum value, are reported in Fig 5. for both men (a) and women (b). One can notice significant overlaps, which are almost indistinguishable for the first 200 placements. For ranking positions higher than 200, data and simulation points act differently: the former decrease more rapidly, which can be due to a finite size effect more pronounced in data since ranking lengths vary over time, other than to an update of the rules for the point scale, as mentioned in section Fencing rules."
+  status: unverified
+
+zappala-2022-model-limits:
+  source: zappala-2022-chance-talent-fencing-tournaments
+  locator: "Materials and methods > Model > Round of pools. ([extracted.md#L146](../sources/verisimilitude/zappala-2022-chance-talent-fencing-tournaments/extracted.md#L146))"
+  quote: "Talent should be broadly interpreted as the maximum potential that can be expressed by the athletes throughout the competitions. Therefore, it is an intrinsic feature of each agent that we assume constant during an entire simulation run (made of several seasons)."
+  status: unverified
+
+zappala-2022-sport-spectrum:
+  source: zappala-2022-chance-talent-fencing-tournaments
+  locator: "Conclusions ([extracted.md#L279](../sources/verisimilitude/zappala-2022-chance-talent-fencing-tournaments/extracted.md#L279))"
+  quote: "We find that this weight is quite high, around 50% for both men and women. Following the line of reasoning expressed in the conclusive remarks of Ref. [3], we could claim that the peculiar rules of épée make this fencing discipline the best candidate to provide the upper limits of chance contribution in sport competitions with individual scores, whereas the Olympic 100-meter dash studied in Ref. [3], with its 4% for men and 6% for women, would give the lower limits. Thus, in a hypothetical spectrum, these two disciplines would probably represent the extremes, with all the other individual sports—high jump, long jump, tennis, golf, car racing, motorcycle racing, etc.—in between. That can be verified using our model, which can be easily extended to other sports, especially to those which are tournament-based, like tennis."
+  status: unverified
+
+zappala-2022-top16-persistence:
+  source: zappala-2022-chance-talent-fencing-tournaments
+  locator: "Results and discussion ([extracted.md#L244](../sources/verisimilitude/zappala-2022-chance-talent-fencing-tournaments/extracted.md#L244))"
+  quote: "Instead, observing the results of real data analysis in panels (a) of both Fig 3, for men, and Fig 4, for women, there is only a weak correlation between previous and following ranking positions: for example, athletes who conclude a certain season in the first 16 positions in the ranking, at the beginning of that season were in the same first 16 positions only with a probability between 0.3 and 0.4, while are slightly less likely to have started from lower positions in the ranking, and have still a not negligible probability to have started below the 500th position. This effect is even more pronounced for the other placements, suggesting that talent explains only half of the story: evidently, the influence of external factors cannot be neglected and a certain role of chance should be also taken into account."
+  status: unverified
+
+zappala-2022-seed-outcomes:
+  source: zappala-2022-chance-talent-fencing-tournaments
+  locator: "Results and discussion ([extracted.md#L264](../sources/verisimilitude/zappala-2022-chance-talent-fencing-tournaments/extracted.md#L264))"
+  quote: "The comparison between panels (a) and (b) shows that our model captures the fact that the first 16 (male and female) athletes in the ranking have a quite high probability to reach a final placement included in approximately the first 30 positions, but—evidently due to the consistent role of chance—have also a decreasing, not negligible, probability to finish the tournament in lower (and sometimes much lower) positions."
+  status: unverified
+
+zappala-2022-finisher-origins:
+  source: zappala-2022-chance-talent-fencing-tournaments
+  locator: "Results and discussion ([extracted.md#L265](../sources/verisimilitude/zappala-2022-chance-talent-fencing-tournaments/extracted.md#L265))"
+  quote: "At the same time, regarding panels (c) and (d), simulation results essentially reproduce the analogous effect observed in data, where (male and female) athletes placed in the first 16 positions at the end of a tournament came from the first 30 or 40 positions of the initial ranking, but with a not negligible decreasing probability to come also from lower positions."
+  status: unverified
+
+zappala-2022-talent-decoupling:
+  source: zappala-2022-chance-talent-fencing-tournaments
+  locator: "Results and discussion ([extracted.md#L273](../sources/verisimilitude/zappala-2022-chance-talent-fencing-tournaments/extracted.md#L273))"
+  quote: "In both panels we observe an initial rapid decreasing trend of talent, but with strong fluctuations which progressively increase as ranking gets worse. Such a behaviour implies that, if it is true that, on average, no athletes with talent below the mean (0.6) can be found in the best 50 positions, it is also true that very talented athletes (one standard deviation above the mean) can be detected at any position in the ranking. Moreover, the trend starts to slowly bend upward approaching the last positions, an effect that likely takes into account the possibility that certain pretty talented agents could attend very few competitions during the chosen interval of time."
+  status: unverified
+
+zappala-2022-double-hit:
+  source: zappala-2022-chance-talent-fencing-tournaments
+  locator: "Materials and methods > Fencing rules ([extracted.md#L66](../sources/verisimilitude/zappala-2022-chance-talent-fencing-tournaments/extracted.md#L66))"
+  quote: "since any touch is counted, double-hits (i.e. simultaneous touches) are allowed if they occur within 40 milliseconds."
+  status: unverified
+
+zappala-2022-priority:
+  source: zappala-2022-chance-talent-fencing-tournaments
+  locator: "Materials and methods > Fencing rules ([extracted.md#L58](../sources/verisimilitude/zappala-2022-chance-talent-fencing-tournaments/extracted.md#L58))"
+  quote: "In case of a tie at the end of the third period, one extra minute is given, randomly assigning a priority to one of the two fencers: if no one scores a single touch during this time, whoever has the priority wins."
+  status: unverified
+
+guilheiro-2024-scope:
+  source: guilheiro-2024-judo-elo-olympic-forecasting
+  locator: "Section 2.2 Participants, p. 173 ([extracted.txt#L95-L102](../sources/verisimilitude/guilheiro-2024-judo-elo-olympic-forecasting/extracted.txt#L95-L102))"
+  quote: "The data utilized in this study comprises the outcomes of 93,728 matches, including 42,844 matches from the 2016 Rio Olympic Games cycle and 50,884 matches from the 2020 Tokyo Olympic Games cycle. These matches were held across 311 events, encompassing Senior World Championships, World Masters, Grand Slams, Grand Prix, Continental Opens, and Continental Championships, all of which contribute points to the IJF WRL. The data was sourced from https://judobase.ijf.org. A total of 8142 male and 4736 female judo athletes from all weight categories were analyzed. In order to test the model, the results of 390 and 391 athletes who competed in Rio and Tokyo, respectively, were used."
+  status: unverified
+
+guilheiro-2024-elo-init:
+  source: guilheiro-2024-judo-elo-olympic-forecasting
+  locator: "Section 2.3 Variables of study (Elo Rating System), p. 174 ([extracted.txt#L153-L161](../sources/verisimilitude/guilheiro-2024-judo-elo-olympic-forecasting/extracted.txt#L153-L161))"
+  quote: "In Elo’s scheme, the determination of the k-factor is crucial. The k-factor is a parameter used to determine the rate at which a player’s rating changes based on the outcome of a match. In this paper, we estimated the optimum k-factor for each weight category in both Olympic cycles using maximum likelihood estimation. “The fundamental idea is that we can optimize an objective criterion, i.e., find the k that leads to the best possible value for that criterion. The criterion we can look at is the maximum likelihood of winning probabilities” (Neumann & Kulik, 2020). The initial rating was arbitrarily defined as 1500 for each athlete, as proposed by Elo, and the R package “EloRating” (Neumann & Kulik, 2020) was utilized to implement Elo’s scheme and optimize the k- ... factor."
+  status: unverified
+
+guilheiro-2024-kfactors:
+  source: guilheiro-2024-judo-elo-olympic-forecasting
+  locator: "Table 1, p. 174 ([extracted.txt#L172-L181](../sources/verisimilitude/guilheiro-2024-judo-elo-olympic-forecasting/extracted.txt#L172-L181))"
+  quote: |
+    Table 1. Rio de Janeiro and Tokyo Olympic Games k-factors for each weight category.
+        Weight Category      Rio de Janeiro     Tokyo         Weight Category            Rio de Janeiro        Tokyo
+         Females (kg)             2016         2020+1           Males (kg)                    2016            2020+1
+             ≤ 48                  76            77                ≤ 60                        72               73
+             ≤ 52                  85            89                ≤ 66                        65               63
+             ≤ 57                  79            80                ≤ 73                        65               69
+             ≤ 63                  72            71                ≤ 81                        71               71
+             ≤ 70                  67            75                ≤ 90                        67               67
+             ≤ 78                  86            91               ≤ 100                        72               71
+             > 78                  80            87               > 100                        79               85
+  status: unverified
+
+guilheiro-2024-model-fit:
+  source: guilheiro-2024-judo-elo-olympic-forecasting
+  locator: "Section 3.1 Approach 1, p. 176 ([extracted.txt#L270-L277](../sources/verisimilitude/guilheiro-2024-judo-elo-olympic-forecasting/extracted.txt#L270-L277))"
+  quote: "Considering AIC, model 2 (AIC = 189.00) is better than model 1 (AIC = 215.60) for Rio, model 2 (AIC = 183.43) is better than model 1 (AIC = 205.76) for Tokyo, and model 2 (AIC = 370.40) is better than model 1 (AIC = 417.88) for both Olympic Games. Assuming that models 1 and 3, and the models 2 and 3 are nested, LRT was used to compare these models. Models 1 and 3 differed significantly for Rio de Janeiro, Tokyo, and both Olympic Games grouped (p < 0.001 for all comparisons). When models 2 and 3 were compared, they did not differ for Rio de Janeiro (p = 0.076), but were different for Tokyo (p = 0.026), and when both editions were grouped (p = 0.003)."
+  status: unverified
+
+guilheiro-2024-approach1:
+  source: guilheiro-2024-judo-elo-olympic-forecasting
+  locator: "Table 5, p. 176 ([extracted.txt#L281-L288](../sources/verisimilitude/guilheiro-2024-judo-elo-olympic-forecasting/extracted.txt#L281-L288))"
+  quote: |
+    Table 5. Cut value, accuracy (95% confidence interval), sensitivity (95% confidence interval), specificity (95%
+    confidence interval) and Area Under the Curve (AUC) for model 3.
+                             Rio de Janeiro 2016                  Tokyo 2020+1                         Total
+    Cut value                        0.187                             0.205                           0.210
+    Accuracy                 0.867 (0.829, 0.900)               0.880 (0.843, 0.910)            0.859 (0.833, 0.883)
+    Sensitivity              0.840 (0.800, 0.602)               0.857 (0.819, 0.888)            0.857 (0.812, 0.863)
+    Specificity              0.871 (0.834, 0.901)               0.884 (0.848, 0.912)            0.860 (0.853, 0.899)
+    AUC                              0.917                             0.927                           0.921
+  status: unverified
+
+guilheiro-2024-odds-ratios:
+  source: guilheiro-2024-judo-elo-olympic-forecasting
+  locator: "Table 6 & Section 3.1, p. 177 ([extracted.txt#L295-L303](../sources/verisimilitude/guilheiro-2024-judo-elo-olympic-forecasting/extracted.txt#L295-L303))"
+  quote: |
+    Table 6. Odds ratio (95% confidence interval) for model 3.
+                                               Rio de Janeiro 2016         Tokyo 2020+1                   Total
+    Odds ratio - World Ranking List            0.941 (0.871, 1.006)      0.916 (0.841, 0.991)      0.925 (0.874, 0.975)
+    Odds ratio - Elo                           1.010 (1.006, 1.014)      1.008 (1.005, 1.012)      1.009 (1.006, 1012)
+
+            Thus, for each rank position an athlete improves in the IJF WRL, it is expected that there will
+    be an increase in the probability to win an Olympic medal by approximately 7.50%. For instance, for
+    each 10 Elo rating score improvement, it is expected that an athlete will increase the probability to
+    win an Olympic medal in approximately 9.26%.
+  status: unverified
+
+guilheiro-2024-approach2:
+  source: guilheiro-2024-judo-elo-olympic-forecasting
+  locator: "Table 9, p. 178 ([extracted.txt#L362-L366](../sources/verisimilitude/guilheiro-2024-judo-elo-olympic-forecasting/extracted.txt#L362-L366))"
+  quote: |
+    Table 9. Accuracy, sensitivity and specificity (95% confidence interval) for model 3.
+                            Rio de Janeiro 2016                Tokyo 2020+1                           Total
+    Accuracy                0.908 (0.875, 0.933)             0.913 (0.881, 0.937)              0.910 (0.888, 0.928)
+    Sensitivity             0.679 (0.631, 0.723)             0.696 (0.649, 0.740)              0.688 (0.654, 0.719)
+    Specificity             0.946 (0.919, 0.965)             0.949 (0.923, 0.967)              0.948 (0.930, 0.961)
+  status: unverified
+
+guilheiro-2024-rio-cats:
+  source: guilheiro-2024-judo-elo-olympic-forecasting
+  locator: "Table 7, p. 177 ([extracted.txt#L319-L337](../sources/verisimilitude/guilheiro-2024-judo-elo-olympic-forecasting/extracted.txt#L319-L337))"
+  quote: |
+    Table 7. Cut value, accuracy (95% confidence interval), sensitivity (95% confidence interval), specificity (95%
+    confidence interval) and Area Under the Curve (AUC) for model 3 in Rio.
+     Weight Category       n   Cut value           Accuracy             Sensitivity             Specificity          AUC
+    Females (kg)
+    ≤ 48                  23      0.463       0.826 (0.629, 0.93)  0.5 (0.311, 0.689)      0.895 (0.709, 0.967)     0.941
+    ≤ 52                  22        1             1 (0.851, 1)        1 (0.851, 1)              1 (0.851, 1)        0.951
+    ≤ 57                  23      0.459      0.913 (0.732, 0.976) 0.75 (0.547, 0.882)      0.947 (0.777, 0.989)     0.948
+    ≤ 63                  26      0.596      0.923 (0.758, 0.979) 0.75 (0.559, 0.876)      0.955 (0.802, 0.991)      0.95
+    ≤ 70                  24      0.348        0.75 (0.551, 0.88)  0.25 (0.12, 0.449)       0.85 (0.661, 0.943)     0.943
+    ≤ 78                  18      0.637      0.889 (0.672, 0.969) 0.75 (0.519, 0.893)      0.929 (0.722, 0.985)     0.947
+    > 78                  17        1             1 (0.816, 1)        1 (0.816, 1)              1 (0.816, 1)        0.952
+    Males (kg)
+    ≤ 60                  35      0.467      0.943 (0.814, 0.984) 0.75 (0.587, 0.864) 0.968 (0.85, 0.994)           0.952
+    ≤ 66                  34      0.365      0.882 (0.733, 0.953) 0.5 (0.341, 0.659)  0.933 (0.798, 0.98)            0.91
+    ≤ 73                  35      0.517      0.943 (0.814, 0.984) 0.75 (0.587, 0.864) 0.968 (0.85, 0.994)           0.912
+    ≤ 81                  33      0.306      0.879 (0.727, 0.952) 0.5 (0.339, 0.661) 0.931 (0.793, 0.979)           0.925
+    ≤ 90                  35      0.299      0.886 (0.741, 0.955) 0.5 (0.343, 0.657) 0.935 (0.803, 0.981)           0.913
+    ≤ 100                 34         1           1 (0.898, 1)         1 (0.898, 1)        1 (0.898, 1)               0.94
+    > 100                 31       0.39      0.871 (0.712, 0.949) 0.5 (0.334, 0.666)  0.926 (0.78, 0.978)           0.942
+  status: unverified
+
+guilheiro-2024-tokyo-cats:
+  source: guilheiro-2024-judo-elo-olympic-forecasting
+  locator: "Table 8, p. 178 ([extracted.txt#L342-L360](../sources/verisimilitude/guilheiro-2024-judo-elo-olympic-forecasting/extracted.txt#L342-L360))"
+  quote: |
+    Table 8. Cut value, accuracy (95% confidence interval), sensitivity (95% confidence interval), specificity (95%
+    confidence interval) and Area Under the Curve (AUC) for model 3 in Tokyo.
+      Weight Category      n   Cut value           Accuracy                      Sensitivity       Specificity      AUC
+    Females (kg)
+    ≤ 48                  28       1              1 (0.879, 1)               1 (0.879, 1)          1 (0.879, 1)    0.934
+    ≤ 52                  29     0.647        0.931 (0.78, 0.981)         0.75 (0.57, 0.872)       1 (0.883, 1)    0.939
+    ≤ 57                  25       1          0.84 (0.653, 0.936)            1 (0.867, 1)          1 (0.867, 1)    0.935
+    ≤ 63                  31     0.271       0.935 (0.792, 0.982)        0.75 (0.576, 0.869)        1 (0.89, 1)    0.928
+    ≤ 70                  28     0.517       0.857 (0.685, 0.943)         0.5 (0.326, 0.674)       1 (0.879, 1)    0.929
+    ≤ 78                  24     0.497       0.917 (0.742, 0.977)         0.75 (0.551, 0.88)       1 (0.862, 1)    0.934
+    > 78                  27       1              1 (0.875, 1)               1 (0.875, 1)          1 (0.875, 1)    0.942
+    Males (kg)
+    ≤ 60                  23      0.36       0.739 (0.535, 0.874)        0.25 (0.118, 0.453)       1 (0.857, 1)    0.789
+    ≤ 66                  27     0.444       0.926 (0.766, 0.979)        0.75 (0.563, 0.875)       1 (0.875, 1)    0.866
+    ≤ 73                  34     0.522       0.941 (0.809, 0.984)        0.75 (0.584, 0.865)       1 (0.898, 1)    0.931
+    ≤ 81                  35      0.33       0.886 (0.741, 0.955)         0.5 (0.343, 0.657)       1 (0.901, 1)    0.906
+    ≤ 90                  33     0.408       0.939 (0.803, 0.983)        0.75 (0.582, 0.866)       1 (0.896, 1)    0.903
+    ≤ 100                 25     0.436        0.84 (0.653, 0.936)         0.5 (0.318, 0.682)       1 (0.867, 1)    0.907
+    > 100                 22     0.529       0.818 (0.615, 0.927)         0.5 (0.307, 0.693)       1 (0.851, 1)    0.915
+  status: unverified
+
+guilheiro-2024-limitations:
+  source: guilheiro-2024-judo-elo-olympic-forecasting
+  locator: "Section 4 Discussion, p. 180 ([extracted.txt#L467-L473](../sources/verisimilitude/guilheiro-2024-judo-elo-olympic-forecasting/extracted.txt#L467-L473))"
+  quote: "In this study, we used a constant k-factor for each weight category, but it could vary according to the quality of competition, proximity to the Olympic Games, and other factors. Another limitation of the Elo System arises from the reality of the IJF World Tour. Athletes do not compete in every event, leading to a disconnection between the time period and the number of events in which each athlete participates. The Glicko System (Glickman, 2016) may address such issues, as it penalizes the ratings of athletes who compete less, estimating its uncertainty."
+  status: unverified
+
+asztalos-2026-counts:
+  source: asztalos-2026-hierarchy-ranking-fencing-tennis
+  locator: "Results — Data, Table 1 ([extracted.md#L29-L49](../sources/verisimilitude/asztalos-2026-hierarchy-ranking-fencing-tennis/extracted.md#L29-L49))"
+  quote: |-
+    | Sport | Considered events | Discipline | Sex | Number of matches | Source |
+    |---|---|---|---|---|---|
+    | Tennis |
+    Grand Slams Tour-level events Davis Cup
+    |
+    Men | 194,996 | Jeff Sackmann49
+    |
+    |
+    | Women | 158,092 | Jeff Sackmann50
+    |
+    |||
+    | Fencing |
+    Olympics World Championships Grand Prix World Cups Zone Championships
+    |
+    Foil | Men | 54,629 | Anya Post-Michaelsen51
+    |
+    | Women | 43,798 | ||||
+    | Épée | Men | 73,068 | |||
+    | Women | 55,290 | ||||
+    | Sabre | Men | 49,458 | |||
+    | Women | 43,571 |
+  status: unverified
+
+asztalos-2026-elo-params:
+  source: asztalos-2026-hierarchy-ranking-fencing-tennis
+  locator: "Methods — Ranking methods ([extracted.md#L298](../sources/verisimilitude/asztalos-2026-hierarchy-ranking-fencing-tennis/extracted.md#L298))"
+  quote: "The parameters , *K* and *S* were chosen to be , *K = 32* and *S = 400* in accordance with the standard rating formula in the official USCF (United States Chess Federation) rating system68."
+  status: unverified
+
+asztalos-2026-protocol:
+  source: asztalos-2026-hierarchy-ranking-fencing-tennis
+  locator: "Methods — Making predictions using score differences ([extracted.md#L322](../sources/verisimilitude/asztalos-2026-hierarchy-ranking-fencing-tennis/extracted.md#L322))"
+  quote: "Our time resolution was also 1 year, i.e. the scores at the end of the previous year were taken as the actual scores of players through a whole calendar year."
+  status: unverified
+
+asztalos-2026-top5-tennis:
+  source: asztalos-2026-hierarchy-ranking-fencing-tennis
+  locator: "Results — Ranking scores and hierarchical centralities, Table 2 ([extracted.md#L124-L131](../sources/verisimilitude/asztalos-2026-hierarchy-ranking-fencing-tennis/extracted.md#L124-L131))"
+  quote: |-
+    | SFS | ELO | ||||
+    |---|---|---|---|---|---|
+    | Rank | Player | Score | Rank | Player | Score |
+    | 1 | Novak Djokovic | 16585 | 1 | Novak Djokovic | 2416 |
+    | 2 | Andy Murray | 8945 | 2 | Roger Federer | 2267 |
+    | 3 | Roger Federer | 8265 | 3 | Andy Murray | 2189 |
+    | 4 | Stan Wawrinka | 6865 | 4 | Rafael Nadal | 2134 |
+    | 5 | Rafael Nadal | 5230 | 5 | Stan Wawrinka | 2071 |
+  status: unverified
+
+asztalos-2026-top5-sabre:
+  source: asztalos-2026-hierarchy-ranking-fencing-tennis
+  locator: "Results — Ranking scores and hierarchical centralities, Table 3 ([extracted.md#L153-L160](../sources/verisimilitude/asztalos-2026-hierarchy-ranking-fencing-tennis/extracted.md#L153-L160))"
+  quote: |-
+    | SFS | ELO | ||||
+    |---|---|---|---|---|---|
+    | Rank | Player | Score | Rank | Player | Score |
+    | 1 | Junghwan Kim | 243 | 1 | Nicolas Limbach | 1813 |
+    | 2 | Áron Szilágyi | 219 | 2 | Junghwan Kim | 1790 |
+    | 3 | Vincent Anstett | 181 | 3 | Bongil Gu | 1782 |
+    | 4 | Alexey Yakimenko | 169 | 4 | Tiberiu Dolniceanu | 1771 |
+    | 5 | Nikolay Kovalev | 151 | 5 | Max Hartung | 1769 |
+  status: unverified
+
+asztalos-2026-best-pred:
+  source: asztalos-2026-hierarchy-ranking-fencing-tennis
+  locator: "Results — Prediction using score differences ([extracted.md#L185](../sources/verisimilitude/asztalos-2026-hierarchy-ranking-fencing-tennis/extracted.md#L185))"
+  quote: "For tennis, Elo scores performs the best, but for fencing disciplines, SFS is the most accurate measure. This means that the official ranking method in fencing is more efficient than in tennis, whose official ranking method underachieves even some of the hierarchy measures."
+  status: unverified
+
+asztalos-2026-pred-sabre:
+  source: asztalos-2026-hierarchy-ranking-fencing-tennis
+  locator: "Results — Prediction using score differences, Table 4 ([extracted.md#L204-L216](../sources/verisimilitude/asztalos-2026-hierarchy-ranking-fencing-tennis/extracted.md#L204-L216))"
+  quote: |-
+    | Men’s sabre | Women’s sabre | ||||||||
+    | 2RC | 0.320 | 0.209 | 0.408 | 0.689 | 2RC | 0.347 | 0.221 | 0.435 | 0.661 |
+    | RWC | 0.374 | 0.229 | 0.457 | 0.632 | RWC | 0.400 | 0.235 | 0.468 | 0.604 |
+    | SFS | 0.272 |
+    0.194 | 0.386 | 0.734 |
+    SFS | 0.296 |
+    0.205 | 0.411 | 0.708 |
+    | ELO | 0.297 | 0.194 |
+    0.384 |
+    0.706 | ELO | 0.320 | 0.205* |
+    0.407 |
+    0.682 |
+    | RPR | 0.317 | 0.207 | 0.414 | 0.693 | RPR | 0.340 | 0.217 | 0.435 | 0.667 |
+  status: unverified
+
+asztalos-2026-pred-epee:
+  source: asztalos-2026-hierarchy-ranking-fencing-tennis
+  locator: "Results — Prediction using score differences, Table 4 ([extracted.md#L217-L229](../sources/verisimilitude/asztalos-2026-hierarchy-ranking-fencing-tennis/extracted.md#L217-L229))"
+  quote: |-
+    | Men’s épée | Women’s épée | ||||||||
+    | 2RC | 0.360 | 0.224 | 0.445 | 0.649 | 2RC | 0.351 | 0.222 | 0.436 | 0.659 |
+    | RWC | 0.412 | 0.239 | 0.475 | 0.593 | RWC | 0.400 | 0.237 | 0.472 | 0.606 |
+    | SFS | 0.314 |
+    0.213 |
+    0.428 |
+    0.692 |
+    SFS | 0.294 |
+    0.204 |
+    0.410 |
+    0.711 |
+    | ELO | 0.343 | 0.215 | 0.432 | 0.660 | ELO | 0.324 | 0.206 | 0.411 | 0.678 |
+    | RPR | 0.359 | 0.225 | 0.449 | 0.650 | RPR | 0.350 | 0.220 | 0.441 | 0.659 |
+  status: unverified
+
+asztalos-2026-pred-foil:
+  source: asztalos-2026-hierarchy-ranking-fencing-tennis
+  locator: "Results — Prediction using score differences, Table 4 ([extracted.md#L230-L242](../sources/verisimilitude/asztalos-2026-hierarchy-ranking-fencing-tennis/extracted.md#L230-L242))"
+  quote: |-
+    | Men’s foil | Women’s foil | ||||||||
+    | 2RC | 0.327 | 0.210 | 0.416 | 0.683 | 2RC | 0.329 | 0.213 | 0.417 | 0.682 |
+    | RWC | 0.377 | 0.230 | 0.461 | 0.630 | RWC | 0.371 | 0.231 | 0.455 | 0.636 |
+    | SFS | 0.278 |
+    0.197 |
+    0.395 |
+    0.727 |
+    SFS | 0.278 |
+    0.198 | 0.394 | 0.726 |
+    | ELO | 0.306 | 0.197 | 0.396 | 0.697 | ELO | 0.304 | 0.197* |
+    0.390 |
+    0.699 |
+    | RPR | 0.325 | 0.209 | 0.423 | 0.685 | RPR | 0.326 | 0.210 | 0.421 | 0.683 |
+  status: unverified
+
+asztalos-2026-discipline-sex:
+  source: asztalos-2026-hierarchy-ranking-fencing-tennis
+  locator: "Results — Differences between men’s and women’s categories ([extracted.md#L248](../sources/verisimilitude/asztalos-2026-hierarchy-ranking-fencing-tennis/extracted.md#L248))"
+  quote: "We found, however, that the difference between sports disciplines is more decisive than the difference between sexes, and men’s and women’s categories of the same discipline always show roughly the same qualitative behaviour within the significance level. Hence, from the perspective of our analytical procedure, there is no observable difference between the competition among men and the competition among women."
+  status: unverified
+
+asztalos-2026-pool-format:
+  source: asztalos-2026-hierarchy-ranking-fencing-tennis
+  locator: "Results — Quantifying hierarchy in the network of matches ([extracted.md#L71](../sources/verisimilitude/asztalos-2026-hierarchy-ranking-fencing-tennis/extracted.md#L71))"
+  quote: "On the contrary, fencing tournaments begin with a *pool phase*, where participants are divided into pools of 5–7 players, and they play against all the other players in the pool, aiming to earn the right to proceed to the *direct elimination phase*, for which only the 75–85% of competitors qualify."
+  status: unverified
+
+asztalos-2026-pool-de-hierarchy:
+  source: asztalos-2026-hierarchy-ranking-fencing-tennis
+  locator: "Results — Quantifying hierarchy in the network of matches ([extracted.md#L77](../sources/verisimilitude/asztalos-2026-hierarchy-ranking-fencing-tennis/extracted.md#L77))"
+  quote: "FH and RWC values are firmly larger for the direct elimination network, but so are they for the networks generated with the configuration model, suggesting that this is the trace of the structural hierarchy due to the tree-shaped skeleton of the graph. Let us compare the hierarchy measures of real networks to those of homogeneous Erdős-Rényi networks. The deviation is larger for all three measures in the pool phase networks, which can be interpreted as indicating the presence of the competing hierarchy, i.e., the superior-subordinate relationships among pool matches were more decisive."
+  status: unverified
+
+asztalos-2026-cycle-enrichment:
+  source: asztalos-2026-hierarchy-ranking-fencing-tennis
+  locator: "Results — Quantifying hierarchy in the network of matches ([extracted.md#L83](../sources/verisimilitude/asztalos-2026-hierarchy-ranking-fencing-tennis/extracted.md#L83))"
+  quote: "They give roughly the same results: for both tennis and sabre data, the enrichment value is smaller than 1 in Fig. 3a and b, with sabre values being slightly smaller, suggesting that competing hierarchy in sabre has larger relevance. In Fig. 3c and d, we can see that the cycle enrichment values are significantly larger for DE matches, which means that in the elimination format, dominance is less effectively present, and more upset wins happen between players."
+  status: unverified
+
+franklin-2022-weapons:
+  source: franklin-2022-normal-hema-rating-distribution
+  locator: "Conclusions (lines 123–131) ([extracted.md#L123-L131](../sources/verisimilitude/franklin-2022-normal-hema-rating-distribution/extracted.md#L123-L131))"
+  quote: |-
+    # Rated | Mean | Median | Standard Deviation | |
+    Open LS | 5618 | 1093 | 1072 | 249 |
+    Women’s LS | 664 | 1086 | 1068 | 256 |
+    Rapier & Dagger | 1185 | 1097 | 1083 | 251 |
+    Single Rapier | 1229 | 1114 | 1100 | 246 |
+    Saber | 1601 | 1106 | 1094 | 244 |
+    Sword and Buckler | 1457 | 1106 | 1083 | 255 |
+    Sidesword | 475 | 1076 | 1062 | 248 |
+    Singlestick | 694 | 1088 | 1059 | 246 |
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+franklin-2022-shapiro:
+  source: franklin-2022-normal-hema-rating-distribution
+  locator: "Is A Curve Normal? (line 51) ([extracted.md#L51](../sources/verisimilitude/franklin-2022-normal-hema-rating-distribution/extracted.md#L51))"
+  quote: "Using the magic algorithm on the Open Longsword data we get p = 5.7717e-21. Which means that given the number of datapoints I have there is a 0.0000000000000000006% chance that the Open Longsword data is actually normally distributed and it’s just a trick of randomness it doesn’t perfectly fit the normal distribution. (5618 data points is a pretty big sample size to be sure of something)."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+franklin-2022-tails:
+  source: franklin-2022-normal-hema-rating-distribution
+  locator: "Other Weapons (lines 83–85) ([extracted.md#L83-L85](../sources/verisimilitude/franklin-2022-normal-hema-rating-distribution/extracted.md#L83-L85))"
+  quote: |-
+    For the most part, the ratings are under-represented when we get to the extremes of lower-rated fighters and higher-rated fighters regardless of if we look at the raw rating or the standardized HEMA Rating. This is especially true for the lower-rated fighters.
+
+    This paints a very interesting picture. Being that both the higher and lower ends are under-represented, this means that more fighters are closer to the “average” fighter than there should be under a true normal distribution. In other words, fighter skill is often closer together than we might initially assume. The idea that lower-rated fighters are particularly under-represented means that there are far fewer people who truly suck at the sport than we might imagine (at least of those practitioners that participate in tournaments anyway).
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+franklin-2022-raw-vs-std:
+  source: franklin-2022-normal-hema-rating-distribution
+  locator: "Stats Plots: Cry More (line 71) ([extracted.md#L71](../sources/verisimilitude/franklin-2022-normal-hema-rating-distribution/extracted.md#L71))"
+  quote: "What we see here is very similar for the left tail of the graph, but the right tail is going in the opposite direction. This still means that lower HEMA Ratings are under-represented in the data, however higher HEMA Ratings are now being over-represented. The method used to standardize the ratings in the first graph shifts people to a more “average” rating than what it would naturally be underneath the raw rating."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+franklin-2022-dropout:
+  source: franklin-2022-normal-hema-rating-distribution
+  locator: "What Does It All Mean? (line 109) ([extracted.md#L109](../sources/verisimilitude/franklin-2022-normal-hema-rating-distribution/extracted.md#L109))"
+  quote: "I did a quick sanity check of this, and it matched my expectation. I randomly sampled 10 of the bottom 30 rated Open Longsword fighters and none of them had more than 8 matches fought (all losses of course). So this explains why we have the lower part of the curve cut off."
+  status: unverified
+  epistemic_grade: practitioner_trial
+
+franklin-2022-high-tail:
+  source: franklin-2022-normal-hema-rating-distribution
+  locator: "What Does It All Mean? (lines 95–98) ([extracted.md#L95-L98](../sources/verisimilitude/franklin-2022-normal-hema-rating-distribution/extracted.md#L95-L98))"
+  quote: |-
+    In order to get to the very high end you either need to:
+
+    - Fight in a lot of matches, and show you can consistently maintain 50-50 win/loss ratio against the top rated fencers, and a positive win/loss ratio against high fencers. (100+ matches)
+    - Fight in fewer matches against decently high-rated individuals but have an astronomically good win/loss ratio. (30+ matches)
+  status: unverified
+  epistemic_grade: practitioner_trial

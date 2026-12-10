@@ -941,6 +941,79 @@ modeling_armor_weapons_combat:
             type: "empirical literature verification"
             author: "tdimiduk"
             summary: "Empirical literature benchmark for guilheiro-2024-judo-elo-olympic-forecasting."
+      - type: journal_article
+        title: "Contesting Dominance and Performing Badness: A Micro-Sociological Analysis of the Forms, Situational Asymmetry, and Severity of Street Violence"
+        author: "Don Weenink"
+        year: 2015
+        doi_or_url: "https://doi.org/10.1111/socf.12146"
+        local_archive: "sources/verisimilitude/weenink-2015-situational-asymmetry-street-violence"
+        epistemic_grade: "primary_academic"
+        publication: "Sociological Forum, 30(1), 83–102"
+        description: >
+          Micro-sociological empirical analysis of Dutch youth street violence cases
+          (police files/narratives), quantifying how situational numerical asymmetry
+          (outnumbering / group-on-one vs. 1v1 contests) predicts physical injury
+          severity and violent escalation forms.
+        vetting:
+          - date: "2026-12-10"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Peer-reviewed open-access institutional repository PDF (UvA-DARE) of Sociological Forum 30(1) study quantifying situational asymmetry, outnumbering, and injury severity in street violence."
+      - type: journal_article
+        title: "Hierarchy and ranking in fencing and tennis"
+        author: "Bogdan Asztalos, Boldizsar Balazs, Gergely Palla, Tamas Vicsek"
+        year: 2026
+        doi_or_url: "https://doi.org/10.1038/s41598-026-53459-7"
+        local_archive: "sources/verisimilitude/asztalos-2026-hierarchy-ranking-fencing-tennis"
+        epistemic_grade: "primary_academic"
+        publication: "Scientific Reports"
+        description: >
+          Peer-reviewed Scientific Reports study analyzing pairwise match networks,
+          Elo ratings, round-robin vs. direct-elimination hierarchy, circular upset
+          cycles, and match outcome prediction accuracy in international fencing and
+          tennis.
+        vetting:
+          - date: "2026-12-10"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Hierarchy and ranking in fencing and tennis."
+      - type: report
+        title: "Co-Offending Among Adolescents in Violent Victimizations, 2004–13"
+        author: "Barbara A. Oudekerk, Rachel E. Morgan"
+        year: 2016
+        doi_or_url: "https://bjs.ojp.gov/library/publications/co-offending-among-adolescents-violent-victimizations-2004-13"
+        local_archive: "sources/verisimilitude/oudekerk-2016-bjs-co-offending-violent-victimizations"
+        epistemic_grade: "governmental_standard"
+        publication: "Bureau of Justice Statistics (BJS), U.S. Department of Justice (NCJ 249756)"
+        description: >
+          Federal Bureau of Justice Statistics (BJS) Special Report analyzing 2004–13
+          National Crime Victimization Survey (NCVS) data on solo vs. co-offending
+          violent victimizations, quantifying crime severity, weapon presence, and
+          victim injury rates across single-offender vs. multiple-offender incidents.
+        vetting:
+          - date: "2026-12-10"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Authoritative federal government statistical report (BJS NCJ 249756, NCVS 2004–13) comparing single-offender vs. multiple-offender (co-offending) violent victimizations."
+      - type: dataset_analysis
+        title: "What Is A Normal HEMA Rating?"
+        author: "Sean Franklin"
+        year: 2022
+        doi_or_url: "https://swordstem.com/2022/11/23/what-is-a-normal-hema-rating/"
+        local_archive: "sources/verisimilitude/franklin-2022-normal-hema-rating-distribution"
+        epistemic_grade: "practitioner_trial"
+        publication: "Sword STEM"
+        description: >
+          Quantitative statistical analysis of the full HEMA Ratings Glicko-2
+          tournament database across eight weapon categories (including 5,618 Open
+          Longsword fighters), reporting empirical means, medians, standard deviations
+          (~244-256), and tail/distribution shape from club-level beginners to world-
+          elite competitors.
+        vetting:
+          - date: "2026-12-10"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Passes 4-Filter Gray Literature Rubric: primary statistical analysis of full empirical HEMA Ratings Glicko-2 dataset (N=5,618 Open Longsword; 12,923 total across 8 weapon categories), authentic steel-sparring tournament apparatus, non-commercial educational STEM analysis, transparent sample sizes and descriptive statistics."
 
 ---
 modeling_physical_costs_of_effort:

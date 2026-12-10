@@ -24,39 +24,37 @@ Your most frequent and important task in [[Adventuring Time]] is adjudicating [[
   - **[[Red]]** (Force, Endurance, Presence, Passion, Dominion): Direct, overwhelming force. Smashing obstacles, enduring hardship or toxins, intimidating through presence, or making a passionate appeal.
   - **[[Yellow]]** (Speed, Precision, Perception, Cunning, Finesse): Speed, subtlety, and cleverness. Reflexes, deft maneuvering, fast-talking, lockpicking, or spotting hidden details under pressure.
   - **[[Blue]]** (Intellect, Planning, Discipline, Lore, Intrigue): Control, knowledge, and strategy. Deciphering clues, recalling lore, executing a multi-step scheme, or exercising self-control.
-- **[[Strength]]** sets the obstacle's difficulty on a single baseline scale calibrated to a typical starting character with a `4`-card hand (assuming an average card value of ~`2.5`–`3` in a capable Color). Use the **same scale for sudden hazards**:
+- **[[Strength]]** sets the obstacle's difficulty on a single world-scale ladder spanning the full **Grounded Heroism** default (from starting characters averaging `~2.5`–`3` in a capable Color up through endgame heroes averaging `~6`–`7.5`). Use the **same scale for sudden hazards**:
 
-| Difficulty         | [[Strength]] | Typical Outcome _(`4`-Card Draw)_ |
-| :----------------- | :----------- | :-------------------------------- |
-| **Routine**        | `4`–`8`      | Usually clean (`2`–`3` cards)     |
-| **Challenging**    | `9`–`12`     | Clean or `1` flip (`3`–`4` cards) |
-| **Difficult**      | `13`–`17`    | `1`–`2` flips                     |
-| **Very Difficult** | `18`–`24+`   | `2`–`3+` flips                    |
+| Difficulty         | [[Strength]] | What It Takes                                                            |
+| :----------------- | :----------- | :----------------------------------------------------------------------- |
+| **Routine**        | **`6`**      | Clean for any competent character (`2`–`3` cards starting).              |
+| **Challenging**    | **`10`**     | Solid effort for a starter (`3`–`4` cards); routine for a veteran.       |
+| **Difficult**      | **`15`**     | Risky push for a starter (`1`–`2` flips); clean for a master.            |
+| **Very Difficult** | **`20`**     | High-stakes push for a starter (`2`–`3` flips); clean for a heroic master. |
+| **Extreme**        | **`30`**     | Peak mortal feat; demands mastery, strong setup, or heroic skill.        |
+| **Legendary**      | **`40`**     | Climactic heroic feat; mortals must break it down or stack preparation.  |
+| **Mythic**         | **`55`**     | Upper edge of heroic capability; requires peak skill and favorable setup. |
 
-- **Labor Tasks (No Consequences):** For grueling or routine work with no consequence risk—only stamina and elapsed time—specify **"no [[Consequences]]"** and a time rate per card spent (e.g., _"Clear the rubble: [[Red]] `18`, no [[Consequences]], `10 minutes` per card spent"_). The character still draws up to `4` cards (and may play an [[Approach]]) and then flips additional cards consequence-free until meeting [[Strength]], converting every card spent into elapsed time and deck attrition:
+  _Benchmarks & Modifiers:_ Treat each [[Strength]] value as the typical midpoint benchmark for that tier; nudge it up or down by roughly one card's worth (`±2`–`5`) for favorable tools, preparation, terrain, or worsening conditions. In **Strictly Grounded** campaigns (where masters peak around avg `~4.5`), slice off **Legendary** and **Mythic** as single-attempt targets—or use them to signal objectives that must be broken down into multiple tasks, careful preparation, and situational alignment.
 
-| Labor Scale | [[Strength]] | Typical Effort _(at `10 min/card`)_ |
-| :---------- | :----------- | :---------------------------------- |
-| **Light**   | `6`–`10`     | `2`–`4` cards _(`20`–`40 min`)_     |
-| **Steady**  | `12`–`18`    | `4`–`6` cards _(`40`–`60 min`)_     |
-| **Heavy**   | `20`–`30`    | `7`–`10` cards _(`1`–`1.5 hrs`)_    |
-| **Grueling**| `35+`        | `12+` cards _(`2+ hrs`)_            |
+- **Labor Tasks (No Consequences):** For grueling or routine work with no consequence risk—only stamina and elapsed time—specify **"no [[Consequences]]"** and a time rate per card spent (e.g., _"Clear the rubble: [[Red]] `15`, no [[Consequences]], `10 minutes` per card spent"_). The character still draws up to `4` cards (and may play an [[Approach]]) and then flips additional cards consequence-free until meeting [[Strength]], converting every card spent into elapsed time and deck spend fatigue. To calibrate [[Strength]], pick a benchmark from the ladder above or multiply `~3` by the expected cards for an ordinary worker (e.g., `~15` for an hour of steady work, `~40` for a grueling multi-hour haul); higher-tier characters simply finish the same job in fewer cards and less time.
 
-**GM Note:** If a task seems too broad (e.g., _"I storm the castle"_), either work with the player to identify an immediate first step or assign a prohibitively high [[Strength]] (e.g., `200+`) to signal campaign-scale difficulty.
+**GM Note:** If a task seems too broad (e.g., _"I storm the castle"_), either work with the player to identify an immediate first step or assign a prohibitively high [[Strength]] (e.g., `200+`) to signal macro-entity / campaign-scale difficulty.
 
 #### Behind the Curtain: The Math of `Strength`
 
-When improvising numbers on the fly, use this quick rule of thumb (assuming an average card value of roughly **`3`** in a strong Color, or **`2`** in a weak Color):
+When improvising numbers relative to a specific character's tier, use this quick rule of thumb (where `Deck Avg` is roughly **`3`** for a starting character's strong Color, **`~4.5`** for a Grounded Master, and **`~6`–`7.5`** for a Heroic Master):
 
-- **Adventuring Challenges (including sudden hazards):** `Target Strength ≈ 3 × (4 + Desired Flips)`
-- **Labor Tasks (No Consequences):** `Target Strength ≈ 3 × Expected Cards`
+- **Adventuring Challenges (including sudden hazards):** `Target Strength ≈ (Deck Avg) × (4 + Desired Flips)`
+- **Labor Tasks (No Consequences):** `Target Strength ≈ (Deck Avg) × Expected Cards`
 
-**Worked Examples:**
+**Worked Examples _(Starting Character, `Deck Avg ≈ 3`)_:**
 
-- _Leaping a treacherous chasm (`1` flip, no bail-out after card `2`):_ $3 \times (4 + 1) = \mathbf{15}$.
-- _Picking a masterwork vault lock (`2` flips):_ $3 \times (4 + 2) = \mathbf{18}$.
-- _Resisting a potent venom (`2` flips, no bail-out):_ $3 \times (4 + 2) = \mathbf{18}$.
-- _Hauling a mired wagon free (labor, ~`6` cards at `10 min/card`, no Consequences):_ $3 \times 6 = \mathbf{18}$ (`~1 hour` of work).
+- _Leaping a treacherous chasm (`1` flip, no bail-out after card `2`):_ $3 \times (4 + 1) = \mathbf{15}$ (**Difficult**).
+- _Picking a masterwork vault lock (`2`–`3` flips):_ $3 \times (4 + 2.5) \approx \mathbf{20}$ (**Very Difficult**).
+- _Resisting a potent venom (`2` flips, no bail-out):_ $3 \times (4 + 2) = \mathbf{18}$ (**Very Difficult**, nudged `-2`).
+- _Hauling a mired wagon free (labor, ~`5` cards at `10 min/card`, no Consequences):_ $3 \times 5 = \mathbf{15}$ (**Steady**, `~50 min` of work).
 
 #### Adjudicating Bailing Out, Time, and Retries
 
@@ -80,8 +78,8 @@ Adventuring [[Challenges]] scale beyond individual tasks. You can use a single [
 
 - **Your Adjudication:**
   1.  **Identify the Leader and the Approach:** The party's veteran warrior takes command, directing the others on when to move and when to press the enemy. This is an act of battlefield analysis and coordination. You rule that this is a [[Blue]] [[Challenge]], representing the intellect and planning required to execute the maneuver. The warrior resolves the [[Challenge]] on behalf of the group.
-  2.  **Set the [[Strength]]:** You determine the base difficulty is **Challenging ([[Strength]] `12`)**. However, the ambushers have a significant advantage and are actively firing on them, so you raise the final [[Strength]] to **Very Difficult (`18`)**.
-  3.  **Resolve the Challenge:** The warrior's player resolves the [[Blue]] `18` Adventuring [[Challenge]] as normal.
+  2.  **Set the [[Strength]]:** You determine the base difficulty is **Challenging ([[Strength]] `10`)**. However, the ambushers have a significant advantage and are actively firing on them, so you raise the final [[Strength]] to **Very Difficult (`20`)**.
+  3.  **Resolve the Challenge:** The warrior's player resolves the [[Blue]] `20` Adventuring [[Challenge]] as normal.
 - **Interpreting the Outcome:** The [[Consequence]] (or lack thereof) now applies to the entire group's retreat.
   - **Clean Success (`0` Flips):** The warrior's plan is flawless. The party executes a clean fighting withdrawal, with some members harrying the enemy while others fall back. They reach the new position safely.
   - **Minor or Moderate Setback (`Severity 1`–`2`):** The retreat succeeds, but at a cost—such as `Exposed Position` (the new cover is thinner than hoped), `Dropped Pack` (someone loses vital gear in the haste), or a minor wound from a parting shot.

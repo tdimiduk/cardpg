@@ -1,0 +1,107 @@
+spacing-lunge-velocity:
+  source: design/research/extractions/combat-spacing-and-reach.md
+  locator: "A Lexicon of Reach & Lunge Biomechanics ([combat-spacing-and-reach.md#L18](../extractions/combat-spacing-and-reach.md#L18))"
+  quote: "Elite combatants initiate weapon-arm extension prior to lifting the front foot and generate sequential hip-to-knee-to-ankle angular velocity acceleration to maximize lunge distance and sword velocity ($2.90 \\pm 0.30\\text{ m/s}$ vs. $2.52 \\pm 0.29\\text{ m/s}$ in novices)"
+  status: unverified
+
+capacity-ltv-vo2-cr:
+  source: design/research/extractions/athletic-capacity-and-error-compression.md
+  locator: "Section 1 ([athletic-capacity-and-error-compression.md#L7-L15](../extractions/athletic-capacity-and-error-compression.md#L7-L15))"
+  quote: "sustainable lactate threshold velocity (LTV) and maximal aerobic speed (MAS) rose monotonically across all three tiers, whereas pairwise $\\text{VO}_2\\text{max}$ did not differ significantly between National and Elite runners ($n = 12$ Elite, sex-pooled; overall GLM trend $p < 0.001$) and running economy (oxygen cost of running, CR) separated Elite from National performers ... | Running Economy / $\\text{O}_2$ Cost ($\\text{mL}\\cdot\\text{kg}^{-0.75}\\cdot\\text{m}^{-1}$) | $0.683 \\pm 0.060$ | $0.665 \\pm 0.050$ | $0.604 \\pm 0.066$ | Elite $10\\%$ lower $\\text{O}_2$ cost than National ... | Measured Lactate Threshold Velocity ($\\text{km}\\cdot\\text{h}^{-1}$) | $12.1 \\pm 1.0$ | $14.4 \\pm 1.1$ | $16.5 \\pm 1.6$ | National $+20\\%$ vs. Recreational; Elite $+15\\%$ vs. National (all pairwise $p < 0.001$; overall $+36.4\\%$ Recreational to Elite)"
+  status: unverified
+
+capacity-rifle-dispersion:
+  source: design/research/extractions/athletic-capacity-and-error-compression.md
+  locator: "Section 2 ([athletic-capacity-and-error-compression.md#L22](../extractions/athletic-capacity-and-error-compression.md#L22))"
+  quote: "between-athlete/cross-study dispersion of mean shot scores narrowed from novice ($7.25 \\pm 2.22$, 1 study) to elite in simulated competition ($10.27 \\pm 0.15$, 3 studies)—and $\\pm 0.07\\text{–}0.14$ across three longitudinal elite seasons—subject to a $10.9$ ceiling effect and a non-monotonic single-study moderately skilled outlier ($5.70 \\pm 0.28$) ... In a pooled elite+national regression (Ihalainen et al. 2016, $N = 40$, validated in 2017), rifle holding stability alone accounted for $54\\%$ of mean shot-score variance ($81\\%$ combined with aiming accuracy, cleanness of triggering, and timing of triggering)"
+  status: unverified
+
+capacity-rifle-sway:
+  source: design/research/extractions/athletic-capacity-and-error-compression.md
+  locator: "Section 2 table ([athletic-capacity-and-error-compression.md#L31](../extractions/athletic-capacity-and-error-compression.md#L31))"
+  quote: "postural balance acts as a threshold entry requirement at elite level rather than a within-tier differentiator"
+  status: unverified
+
+anticipation-pooled:
+  source: design/research/extractions/combat-perceptual-anticipation-and-decision-expertise.md
+  locator: "Section 1 ([combat-perceptual-anticipation-and-decision-expertise.md#L7-L11](../extractions/combat-perceptual-anticipation-and-decision-expertise.md#L7-L11))"
+  quote: "A systematic review and random-effects meta-analysis of 42 combat-sports studies ... experts achieved higher response accuracy ($83.3\\%$ vs. $68.5\\%$; $\\text{SMD} = 1.24$), faster reaction times ($\\text{SMD} = -1.00$), and fewer visual fixations ($\\text{SMD} = -2.04$) ... accuracy effects were non-significant in fencing ($k = 6, p = 0.63$) and boxing ($k = 2, p = 0.14$), with pooled gains driven by karate, taekwondo, and sanda"
+  status: unverified
+
+anticipation-tiers-realism:
+  source: design/research/extractions/combat-perceptual-anticipation-and-decision-expertise.md
+  locator: "Section 1 table ([combat-perceptual-anticipation-and-decision-expertise.md#L14-L17](../extractions/combat-perceptual-anticipation-and-decision-expertise.md#L14-L17))"
+  quote: "Static photos ($k=9$): $\\text{SMD} = 0.57$ $[0.03, 1.10]$; Dynamic video ($k=9$): $\\text{SMD} = 1.42$ $[0.88, 1.96]$; *In situ* live opponent ($k=1$): $\\text{SMD} = 7.71$ $[6.00, 9.43]$ ... Under dynamic video stimuli, both tier jumps produce identical large accuracy effect sizes ($\\text{SMD} = 1.58$)"
+  status: unverified
+
+anticipation-phone-errors:
+  source: design/research/extractions/combat-perceptual-anticipation-and-decision-expertise.md
+  locator: "Section 2 table ([combat-perceptual-anticipation-and-decision-expertise.md#L26](../extractions/combat-perceptual-anticipation-and-decision-expertise.md#L26))"
+  quote: "novices shifted gaze to own weapon in $84\\%$ of trials, fired without directly fixating suspect in $50\\%$, and committed $61.5\\%$ erroneous shootings in phone scenarios vs. $18.2\\%$ for elite officers"
+  status: unverified
+
+anticipation-stress-buffer:
+  source: design/research/extractions/combat-perceptual-anticipation-and-decision-expertise.md
+  locator: "Section 2 table ([combat-perceptual-anticipation-and-decision-expertise.md#L27](../extractions/combat-perceptual-anticipation-and-decision-expertise.md#L27))"
+  quote: "Under live-fire return stress: shooting accuracy $81\\%$ (arrest unit) vs. $54\\%$ (regular); regular-officer anxiety rose $3.07 \\to 4.65$, whereas arrest-unit anxiety remained flat ($1.88 \\to 1.99$) with stable accuracy ($81.6\\% \\to 81.4\\%$) ... arrest unit $n = 17$ [mean 9.65 yrs], pre-selection $n = 24$, regular patrol $n = 18$ [mean 13.22 yrs]"
+  status: unverified
+
+anticipation-anxiety-persistence:
+  source: design/research/extractions/combat-perceptual-anticipation-and-decision-expertise.md
+  locator: "Section 2 table ([combat-perceptual-anticipation-and-decision-expertise.md#L30](../extractions/combat-perceptual-anticipation-and-decision-expertise.md#L30))"
+  quote: "High anxiety raised erroneous shootings $11.81\\% \\to 18.29\\%$ ... expectancy-driven premature responses persist even in experienced officers"
+  status: unverified
+
+variance-epee-chance:
+  source: design/research/extractions/competitive-variance-and-skill-rating-distributions.md
+  locator: "Section 1 ([competitive-variance-and-skill-rating-distributions.md#L7-L16](../extractions/competitive-variance-and-skill-rating-distributions.md#L7-L16))"
+  quote: "Optimal agreement with empirical season-to-season ranking transitions and normalized point curves occurred at $a = 0.45$ (chance weight $1 - a = 0.55$, slightly above $50\\%$) ... Olympic 100 m dash chance weight of $4\\%$ (men) and $6\\%$ (women) ... $0.3\\text{–}0.4$ ($30\\%\\text{–}40\\%$) probability that season-ending Top-16 fencers started the season in the Top 16 ... Simultaneous double-hit window $= 40\\text{ ms}$ (no right-of-way); tie-breaker assigns 1-minute overtime priority randomly (coin flip)"
+  status: unverified
+
+variance-fencing-hierarchy:
+  source: design/research/extractions/competitive-variance-and-skill-rating-distributions.md
+  locator: "Section 3 ([competitive-variance-and-skill-rating-distributions.md#L30](../extractions/competitive-variance-and-skill-rating-distributions.md#L30))"
+  quote: "Analysis of 319,814 elite FIE fencing bouts ... Elite top-5 Men's Sabre Elo ratings clustered within a 44-point spread (`1,769–1,813`), markedly tighter than the 345-point spread among top-5 Men's Tennis players (`2,071–2,416`) ... round-robin pool phases (broader entrant heterogeneity) displayed stronger competing hierarchy and lower 3-cycle upset enrichment than direct-elimination brackets (top 75–85% survivors)"
+  status: unverified
+
+variance-judo-upsets:
+  source: design/research/extractions/competitive-variance-and-skill-rating-distributions.md
+  locator: "Section 2 ([competitive-variance-and-skill-rating-distributions.md#L20](../extractions/competitive-variance-and-skill-rating-distributions.md#L20))"
+  quote: "Across 93,728 international judo matches ... Even with the combined WRL + Elo model achieving $\\text{AUC} = 0.921$ overall, retrospective in-sample per-category classification selecting the top-4 predicted medalists per weight category yielded $68.8\\%$ sensitivity—implying at least $\\sim 31\\%$ of actual Olympic medalists came from outside the model's top-4 predictions"
+  status: unverified
+
+variance-hema-spread:
+  source: design/research/extractions/competitive-variance-and-skill-rating-distributions.md
+  locator: "Section 4 ([competitive-variance-and-skill-rating-distributions.md#L40](../extractions/competitive-variance-and-skill-rating-distributions.md#L40))"
+  quote: "HEMA Ratings Glicko-2 tournament database ($N = 12{,}923$ rated entries across 8 HEMA weapon disciplines—7 steel plus Singlestick; formal peer-reviewed replication absent), population rating standard deviation is tightly invariant at `244–256` Glicko-2 points ... persistently losing novices exit tournament play (`0/10` sampled bottom-30 fighters had `>8` bouts)"
+  status: unverified
+
+attrition-weiss-survival:
+  source: design/research/extractions/combat-experience-survival-and-numerical-attrition.md
+  locator: "Section 1 ([combat-experience-survival-and-numerical-attrition.md#L7](../extractions/combat-experience-survival-and-numerical-attrition.md#L7))"
+  quote: "Single-combat KIA probability $p_j$ dropped almost vertically—by roughly a factor of $20\\times$—between decisive combats 1 and 5, which Weiss attributed primarily to selection (\"survival of the fittest\") rather than pure 5-trial learning ... fewer than $15\\%$ of entering pilots having a better-than-even ($>50\\%$) chance of surviving their first decisive combat, while veteran aces (10+ kills) stabilized at $p \\approx 0.009\\text{–}0.024$ loss per decisive engagement"
+  status: unverified
+
+attrition-raf-lifespan:
+  source: design/research/extractions/combat-experience-survival-and-numerical-attrition.md
+  locator: "Section 2 ([combat-experience-survival-and-numerical-attrition.md#L18](../extractions/combat-experience-survival-and-numerical-attrition.md#L18))"
+  quote: "those with fewer than 3 second-pilot/fresher trips averaged `~2` main-target operations before loss, whereas those with 6 pre-captain trips averaged `~8` operations (`4×` operational lifespan) ... sustained wastage exceeding `7%` per sortie could not produce enough tour survivors to maintain operational efficiency"
+  status: unverified
+
+attrition-lanchester-fatigue:
+  source: design/research/extractions/combat-experience-survival-and-numerical-attrition.md
+  locator: "Section 3 ([combat-experience-survival-and-numerical-attrition.md#L29](../extractions/combat-experience-survival-and-numerical-attrition.md#L29))"
+  quote: "across 1,080 historical land battles spanning 1620–1905 ... the *fatigue* degradation model was decisively selected in all four periods, while classical Lanchester *linear* and *squared* models were completely absent ($0/500$)—and the *squared* law was never selected at any tolerance level ... Posterior estimates of individual fighting-value disparity $P$ (where $r = b \\times P$) declined steadily from $\\mu = 2.4$ (high variance $\\sigma$) in 1620–1701 to $\\mu \\approx 1.9$ in 1702–1860 and $\\mu = 1.6$ in 1861–1905"
+  status: unverified
+
+attrition-weenink-outnum:
+  source: design/research/extractions/combat-experience-survival-and-numerical-attrition.md
+  locator: "Section 4 ([combat-experience-survival-and-numerical-attrition.md#L39](../extractions/combat-experience-survival-and-numerical-attrition.md#L39))"
+  quote: "study of $N = 159$ Dutch juvenile-court street-violence interactions ... Outnumbering was the baseline norm in both forms of street violence ... numerical dominance of attackers' supportive groups was the strongest positive predictor in `contesting dominance` fights ($\\beta = 0.280, p < 0.01$ fitted; $0.249, p < 0.05$ full) ... alongside martial arts techniques ($\\beta = 0.240, p < 0.01$) ... while grounding victims ($17.4\\%$ contesting dominance vs. $35.4\\%$ performing badness, $p = 0.018$) escalated injury severity specifically during one-sided attacks ($\\beta = 0.259, p < 0.05$ full"
+  status: unverified
+
+attrition-bjs-cooffending:
+  source: design/research/extractions/combat-experience-survival-and-numerical-attrition.md
+  locator: "Section 5 ([combat-experience-survival-and-numerical-attrition.md#L49](../extractions/combat-experience-survival-and-numerical-attrition.md#L49))"
+  quote: "Serious violent victimizations (robbery, aggravated assault, rape/sexual assault) rose sharply from $23.1\\%$ when acting alone to $29.1\\%$ ($p < 0.05$) with adolescent peers and $46.9\\%$ ($p < 0.05$) with young-adult co-offenders (where $56.0\\%$ involved $4+$ offenders vs. $27.5\\%$ in peer groups) ... numerical superiority substituted for weapons in peer groups ($50.1\\%$ weapon use vs. $61.3\\%$ alone, $p < 0.05$) ... while minor victim injuries rose significantly from $17.3\\%$ alone to $25.7\\%$ ($p < 0.05$) with peers and $24.1\\%$ ($p < 0.10$) with young adults"
+  status: unverified

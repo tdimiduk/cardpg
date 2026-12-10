@@ -1,0 +1,286 @@
+zhang-2022-sample-size:
+  source: zhang-2022-combat-perceptual-anticipation-meta-analysis
+  locator: "Results, para. 1 ([extracted.md#L31](../sources/verisimilitude/zhang-2022-combat-perceptual-anticipation-meta-analysis/extracted.md#L31))"
+  quote: "Finally, we included a total of 42 studies (including 29 English-language and 13 Chinese-language studies) reporting on perceptual anticipation in combat sports by using the expert/non-expert paradigm in the meta-analysis after completing full-text screening (Figure 1)."
+  status: unverified
+
+zhang-2022-sports-covered:
+  source: zhang-2022-combat-perceptual-anticipation-meta-analysis
+  locator: "Results, para. 2 ([extracted.md#L33](../sources/verisimilitude/zhang-2022-combat-perceptual-anticipation-meta-analysis/extracted.md#L33))"
+  quote: "Among the included studies, fencing (16 studies) and karate (10 studies) were the two types of sports examined with the highest frequency, followed by taekwondo (7 studies), boxing (6 studies), sanda (4 studies), and judo (3 studies)."
+  status: unverified
+
+zhang-2022-overall-accuracy:
+  source: zhang-2022-combat-perceptual-anticipation-meta-analysis
+  locator: "Results, para. 3 ([extracted.md#L35](../sources/verisimilitude/zhang-2022-combat-perceptual-anticipation-meta-analysis/extracted.md#L35))"
+  quote: "Specifically, the response accuracy was higher in the expert group (83.3%) than in the non-expert group (68.5%) (Figure 2). The effect size for the difference between the two groups was a large effect of 1.24 (95% CI 0.80 to 1.68) according to Cohen's criteria, indicating that the probability of making the right decision was substantially higher in the expert than in the non-expert group when facing an opponent's attacks (Supplementary Figure S1, Table 1)."
+  status: unverified
+
+zhang-2022-overall-rt:
+  source: zhang-2022-combat-perceptual-anticipation-meta-analysis
+  locator: "Results, para. 3 ([extracted.md#L35](../sources/verisimilitude/zhang-2022-combat-perceptual-anticipation-meta-analysis/extracted.md#L35))"
+  quote: "Conversely, the pooled SMD for reaction time was −1.00 (95% CI: −1.14 to −0.86), suggesting that the reaction time to complete the stimulus task was shorter among experts than among non-experts (*p* < 0.05) (Supplementary Figure S2, Table 1)."
+  status: unverified
+
+zhang-2022-overall-fixation-count:
+  source: zhang-2022-combat-perceptual-anticipation-meta-analysis
+  locator: "Results, para. 3 ([extracted.md#L35](../sources/verisimilitude/zhang-2022-combat-perceptual-anticipation-meta-analysis/extracted.md#L35))"
+  quote: "We also observed large differences between the two groups in the mean number of fixations (−2.04; 95% CI: −3.32 to −0.77), indicating that experienced athletes used a visual search strategy with a lower number of fixations than novices (Table 1)."
+  status: unverified
+
+zhang-2022-overall-fixation-duration:
+  source: zhang-2022-combat-perceptual-anticipation-meta-analysis
+  locator: "Results, para. 3 ([extracted.md#L35](../sources/verisimilitude/zhang-2022-combat-perceptual-anticipation-meta-analysis/extracted.md#L35))"
+  quote: "We found that the duration of fixations was not significantly different between experts and non-experts, with a medium effect of 0.64 (95% CI: −0.25 to 1.54), indicating that the time spent on fixation may not significantly different based on these pooled experimental data (Table 1)."
+  status: unverified
+
+zhang-2022-table1:
+  source: zhang-2022-combat-perceptual-anticipation-meta-analysis
+  locator: "Results, Table 1 ([extracted.md#L50-L61](../sources/verisimilitude/zhang-2022-combat-perceptual-anticipation-meta-analysis/extracted.md#L50-L61))"
+  quote: |-
+    | Accuracy (%) | 17 | 1.24 [0.80; 1.68] |
+    p < 0.05 |
+    0.92 (p < 0.05) |
+    | Reaction time (ms) | 34 | −1.00 [−1.14; −0.86] |
+    p < 0.05 |
+    0.77 (p < 0.05) |
+    | Mean number of fixations (times) | 6 | −2.04 [−3.32; −0.77] |
+    p < 0.05 |
+    0.91 (p < 0.05) |
+    | Mean duration of fixations (sec) | 6 | 0.64 [−0.25; 1.54] |
+    p = 0.16 |
+    0.89 (p < 0.05) |
+  status: unverified
+
+zhang-2022-stimulus-defs:
+  source: zhang-2022-combat-perceptual-anticipation-meta-analysis
+  locator: "Materials and methods, para. 3 ([extracted.md#L27](../sources/verisimilitude/zhang-2022-combat-perceptual-anticipation-meta-analysis/extracted.md#L27))"
+  quote: "We considered a dynamic stimulus when participants were stimulated by video; a static stimulus occurred when photos were shown (such as an opponent's attack) to the participants. Furthermore, we defined a stimulus with real-life situations, in which participants had to react to an opponent, as an *in-situ* stimulus."
+  status: unverified
+
+zhang-2022-stimulus-accuracy:
+  source: zhang-2022-combat-perceptual-anticipation-meta-analysis
+  locator: "Results, Table 2 (Accuracy — Type of stimulus) ([extracted.md#L95-L104](../sources/verisimilitude/zhang-2022-combat-perceptual-anticipation-meta-analysis/extracted.md#L95-L104))"
+  quote: |-
+    | Type of stimulus | ||||
+    | Static | 9 | 0.57 [0.03; 1.10] |
+    p < 0.05 |
+    0.91 (p < 0.05) |
+    | Dynamic | 9 | 1.42 [0.88; 1.96] |
+    p < 0.05 |
+    0.93 (p < 0.05) |
+    | In situ | 1 | 7.71 [6.00; 9.43] |
+    p < 0.05 |
+    0.00 (p = 0.40) |
+  status: unverified
+
+zhang-2022-stimulus-rt:
+  source: zhang-2022-combat-perceptual-anticipation-meta-analysis
+  locator: "Results, Table 2 (Reaction time — Type of stimulus) ([extracted.md#L125-L134](../sources/verisimilitude/zhang-2022-combat-perceptual-anticipation-meta-analysis/extracted.md#L125-L134))"
+  quote: |-
+    | Type of stimulus | ||||
+    | Static | 22 | −1.00 [−1.20; −0.79] |
+    p < 0.05 |
+    0.76 (p < 0.05) |
+    | Dynamic | 13 | −0.99 [−1.18; −0.81] |
+    p < 0.05 |
+    0.77 (p < 0.05) |
+    | In situ | 1 | −2.18 [−3.14; −1.22] |
+    p < 0.05 |
+    - |
+  status: unverified
+
+zhang-2022-stimulus-fixation-count:
+  source: zhang-2022-combat-perceptual-anticipation-meta-analysis
+  locator: "Results, Table 2 (Mean number of fixations — Type of stimulus) ([extracted.md#L149-L158](../sources/verisimilitude/zhang-2022-combat-perceptual-anticipation-meta-analysis/extracted.md#L149-L158))"
+  quote: |-
+    | Type of stimulus | ||||
+    | Static | 1 | −0.42 [−2.35; 1.51] |
+    p = 0.67 |
+    0.94 (p < 0.05) |
+    | Dynamic | 3 | −1.10 [−1.61; −0.59] |
+    p < 0.05 |
+    0.14 (p = 0.32) |
+    | In situ | 2 | −4.21 [−6.14; −2.27] |
+    p < 0.05 |
+    0.85 (p < 0.05) |
+  status: unverified
+
+zhang-2022-stimulus-fixation-duration:
+  source: zhang-2022-combat-perceptual-anticipation-meta-analysis
+  locator: "Results, Table 2 (Mean duration of fixations — Type of stimulus) ([extracted.md#L173-L184](../sources/verisimilitude/zhang-2022-combat-perceptual-anticipation-meta-analysis/extracted.md#L173-L184))"
+  quote: |-
+    | Type of stimulus | ||||
+    | Static | 1 | −0.55 [−2.47; 1.37] |
+    p = 0.58 |
+    0.94 (p < 0.05) |
+    | Dynamic | 3 | 0.48 [−0.02; 0.98] |
+    p = 0.06 |
+    0.68 (p < 0.05) |
+    In situ
+    |
+    2 | 1.76 [0.60; 2.92] |
+    p < 0.05 |
+    0.84 (p < 0.05) |
+  status: unverified
+
+zhang-2022-three-tier-accuracy:
+  source: zhang-2022-combat-perceptual-anticipation-meta-analysis
+  locator: "Results, para. 5 & Table 3 ([extracted.md#L186](../sources/verisimilitude/zhang-2022-combat-perceptual-anticipation-meta-analysis/extracted.md#L186))"
+  quote: "Regarding accuracy rates, experts performed better than those at the intermediate level (SMD: 1.10; 95% CI: 0.63 to 1.58; *p* < 0.05), who in turn performed better than non-experts (1.37; 95% CI: 1.11 to 1.63; *p* < 0.05)."
+  status: unverified
+
+zhang-2022-three-tier-rt:
+  source: zhang-2022-combat-perceptual-anticipation-meta-analysis
+  locator: "Results, Table 3 (Reaction time — Overall) ([extracted.md#L267-L273](../sources/verisimilitude/zhang-2022-combat-perceptual-anticipation-meta-analysis/extracted.md#L267-L273))"
+  quote: |-
+    | Reaction time | ||||||||
+    | Overall | 9 | −0.34 [−0.49; −0.18] |
+    p < 0.05 |
+    0.53 (p < 0.05) |
+    −0.43 [-0.56;−0.31] |
+    p < 0.05 |
+    0.37 (p < 0.05) |
+  status: unverified
+
+zhang-2022-three-tier-accuracy-stim:
+  source: zhang-2022-combat-perceptual-anticipation-meta-analysis
+  locator: "Results, Table 3 (Accuracy — Type of stimulus) ([extracted.md#L252-L265](../sources/verisimilitude/zhang-2022-combat-perceptual-anticipation-meta-analysis/extracted.md#L252-L265))"
+  quote: |-
+    | Subgroup: Type of stimulus | ||||||||
+    | Static | 4 | 0.25 [−0.41; 0.91] |
+    p = 0.46 |
+    0.86 (p < 0.05) |
+    1.13 [0.79; 1.46] |
+    p < 0.05 |
+    0.63 (p < 0.05) |
+    |
+    | Dynamic | 4 | 1.58 [1.18; 1.98] |
+    p < 0.05 |
+    0.79 (p < 0.05) |
+    1.58 [1.19; 1.96] |
+    p < 0.05 |
+    0.76 (p < 0.05) |
+  status: unverified
+
+zhang-2022-three-tier-rt-stim:
+  source: zhang-2022-combat-perceptual-anticipation-meta-analysis
+  locator: "Results, Table 3 (Reaction time — Type of stimulus) ([extracted.md#L300-L313](../sources/verisimilitude/zhang-2022-combat-perceptual-anticipation-meta-analysis/extracted.md#L300-L313))"
+  quote: |-
+    | Subgroup: Type of stimulus | ||||||||
+    | Static | 6 | −0.40 [−0.56; −0.24] |
+    p < 0.05 |
+    0.26 (p = 0.11) |
+    −0.47 [-0.65;−0.29] |
+    p < 0.05 |
+    0.47 (p < 0.05) |
+    |
+    | Dynamic | 4 | −0.22 [−0.52; 0.07] |
+    p = 0.14 |
+    0.73 (p < 0.05) |
+    −0.40 [-0.56;−0.25] |
+    p < 0.05 |
+    0.12 (p = 0.32) |
+  status: unverified
+
+li-2026-scope:
+  source: li-2026-police-use-of-force-decision-making-review
+  locator: "Section 3.1 Study selection ([extracted.md#L74](../sources/verisimilitude/li-2026-police-use-of-force-decision-making-review/extracted.md#L74))"
+  quote: "A total of 103 records were identified across the four databases (PubMed: 4; EBSCO: 0; Web of Science: 35; Scopus: 64). After removing duplicates, 76 records remained. Following title and abstract screening, 20 articles were retained for full-text review. Ultimately, 15 studies met the inclusion criteria and were included in the final analysis (Nieuwenhuys and Oudejans, 2010; Nieuwenhuys et al., 2012, 2015; Vickers and Lewinski, 2012; Landman et al., 2016; Martaindale, 2021; Heusler and Sutter, 2022a, 2022b; Huhta et al., 2022; Tawa, 2023; Murray et al., 2024; Olma et al., 2024a, 2024b; Seitchik and Girgenti, 2025; Sudkamp et al., 2025) (see Figure 1)."
+  status: unverified
+
+li-2026-samples:
+  source: li-2026-police-use-of-force-decision-making-review
+  locator: "Section 3.2.3 Sample characteristics ([extracted.md#L155](../sources/verisimilitude/li-2026-police-use-of-force-decision-making-review/extracted.md#L155))"
+  quote: "With respect to years of service, the average policing experience among active-duty officers ranged from 3.4 to 19.6 years. General patrol officers typically had 3–13 years of experience, while tactical unit officers averaged 8–19.6 years, and arrest team members ranged from 8 to 16.7 years. Notably, the operational definitions of “novice” and “expert” varied across studies. Some studies defined novices as police trainees (with less than 1.5 years of experience) and experts as tactical unit officers (with more than 15 years of service on average). Other studies classified untrained patrol officers as novices (mean experience of 5–9 years) and tactically trained officers as experts (mean experience of 8–19.6 years) (see Table 2)."
+  status: unverified
+
+li-2026-tactical-gaze:
+  source: li-2026-police-use-of-force-decision-making-review
+  locator: "Section 3.5.2 The expert–novice paradigm in police use-of-force decision-making ([extracted.md#L213](../sources/verisimilitude/li-2026-police-use-of-force-decision-making-review/extracted.md#L213))"
+  quote: "Heusler and Sutter (2022a) compared tactical unit officers (TU) with patrol officers (MP/UP) and found that TU officers spent significantly more time fixating on the hands/hip region (17,707 ms) than MP (12,476 ms) and UP (9,901 ms), while spending significantly less time on the face (2,632 ms vs. 8,638 ms and 7,914 ms, respectively). This difference was particularly pronounced in scenarios where suspects concealed their hands in pockets: TU officers’ fixation duration on the hands/hip region was 86% higher than MP and 104% higher than UP, whereas MP officers fixated on the face 6.8 times longer than TU officers."
+  status: unverified
+
+li-2026-quiet-eye:
+  source: li-2026-police-use-of-force-decision-making-review
+  locator: "Section 3.5.2 The expert–novice paradigm in police use-of-force decision-making ([extracted.md#L215](../sources/verisimilitude/li-2026-police-use-of-force-decision-making-review/extracted.md#L215))"
+  quote: "Vickers and Lewinski (2012) demonstrated that elite officers exhibit a “funneling” pattern of gaze in lethal force encounters: across the final six fixations, attention to the suspect’s handheld object (weapon/phone) increased from 18 to 71%, reaching 86% in successful trials. Their quiet eye duration (318 ms) was significantly longer than that of novices (265 ms). In contrast, novice officers displayed inefficient gaze behavior, with 84% of trials involving late-stage saccades toward their own weapon, resulting in insufficient fixation on the suspect’s handheld object (34%). Notably, in 50% of trials, novices fired without directly fixating on the suspect."
+  status: unverified
+
+li-2026-phone-errors:
+  source: li-2026-police-use-of-force-decision-making-review
+  locator: "Section 3.5.1 The “shoot/no-shoot” decision paradigm ([extracted.md#L203](../sources/verisimilitude/li-2026-police-use-of-force-decision-making-review/extracted.md#L203))"
+  quote: "Novice officers exhibited late-stage gaze shifts toward their own weapon in 84% of trials, resulting in insufficient fixation on the suspect’s handheld object (only 34%). This attentional misallocation contributed to high error rates, particularly in phone scenarios, where erroneous shooting reached 61.5% among novices (compared to 18.2% among elite officers)."
+  status: unverified
+
+li-2026-arrest-gaze:
+  source: li-2026-police-use-of-force-decision-making-review
+  locator: "Section 3.5.2 The expert–novice paradigm in police use-of-force decision-making ([extracted.md#L215](../sources/verisimilitude/li-2026-police-use-of-force-decision-making-review/extracted.md#L215))"
+  quote: "Landman et al. (2016) further reported that arrest unit officers (AU) achieved significantly higher shooting accuracy under stress (81%) compared to regular officers (54%). Experts exhibited shorter fixation durations on the suspect’s firearm (328–312 ms vs. 459–504 ms), but longer aiming durations (207 ms vs. 137 ms), suggesting that they are less prone to attentional capture by threat stimuli and instead allocate more visual resources to goal-directed aiming processes."
+  status: unverified
+
+li-2026-arrest-buffer:
+  source: li-2026-police-use-of-force-decision-making-review
+  locator: "Section 3.5.3 The effects of stress on police use-of-force decision-making ([extracted.md#L229](../sources/verisimilitude/li-2026-police-use-of-force-decision-making-review/extracted.md#L229))"
+  quote: "Landman et al. (2016) further demonstrated that the impact of stress on decision errors is moderated by experience level. While regular officers exhibited a significant increase in anxiety under high stress (from 3.07 to 4.65), arrest unit officers showed no significant change (1.88 to 1.99) and maintained stable shooting accuracy (81.6 to 81.4%). This suggests that experience can buffer the detrimental effects of stress on performance."
+  status: unverified
+
+li-2026-scanning-cluster:
+  source: li-2026-police-use-of-force-decision-making-review
+  locator: "Section 3.5.2 The expert–novice paradigm in police use-of-force decision-making ([extracted.md#L217](../sources/verisimilitude/li-2026-police-use-of-force-decision-making-review/extracted.md#L217))"
+  quote: "Using cluster analysis, Murray et al. (2024) classified officers into “efficient scanning” and “inefficient scanning” groups. The efficient group demonstrated superior visual search characteristics, including fewer saccades (47.85 vs. 99.92), longer saccade duration (90.5 ms vs. 62.6 ms), larger saccade amplitude (18.0° vs. 5.55°), and lower peak acceleration (7,469°/s vs. 15,720°/s). This group also showed longer fixation durations on threat and potential threat areas, and shorter fixation on irrelevant cues (e.g., a truck). Importantly, 72% of the efficient group had tactical training experience (compared to 53% in the inefficient group), while years of service did not significantly differ between groups. This suggests that tactical training, rather than mere experience duration, is a stronger predictor of efficient gaze behavior under stress."
+  status: unverified
+
+li-2026-scanning-return-fire:
+  source: li-2026-police-use-of-force-decision-making-review
+  locator: "Section 3.5.3 The effects of stress on police use-of-force decision-making ([extracted.md#L233](../sources/verisimilitude/li-2026-police-use-of-force-decision-making-review/extracted.md#L233))"
+  quote: "Murray et al. (2024) further demonstrated that, although both efficient and inefficient scanning groups experienced similar levels of physiological stress (no significant differences in heart rate changes), the efficient group maintained focused attention on threat-relevant areas and exhibited more controlled saccadic patterns (fewer, longer, and larger saccades). Importantly, their return-fire rate (85.5%) was significantly higher than that of the inefficient group (50%)."
+  status: unverified
+
+li-2026-occlusion:
+  source: li-2026-police-use-of-force-decision-making-review
+  locator: "Section 3.5.2 The expert–novice paradigm in police use-of-force decision-making ([extracted.md#L219](../sources/verisimilitude/li-2026-police-use-of-force-decision-making-review/extracted.md#L219))"
+  quote: "Sudkamp et al. (2025) examined gaze behavior in dynamic video scenarios, comparing expert authorized firearms officers (AFOs; mean experience = 19.6 years) with novices. When the suspect was temporarily occluded, experts maintained stable gaze patterns (consistent NSS), whereas novices showed a significant decline in gaze similarity to expert patterns (group × visibility interaction, *p* = 0.008). This finding highlights a core expert–novice distinction: experts rely on experience-based expectations to anticipate threat locations and maintain attention toward critical regions even in the absence of visual input, whereas novices depend more heavily on immediate visual information and show reduced gaze stability when information is disrupted. Additionally, during response phases requiring shooting decisions, experts significantly increased their fixation duration (*p* = 0.015), whereas novices showed a slight decrease, indicating that experts can deliberately prolong fixation under pressure to support fine-grained visual processing."
+  status: unverified
+
+li-2026-anxiety-errors:
+  source: li-2026-police-use-of-force-decision-making-review
+  locator: "Section 3.5.1 The “shoot/no-shoot” decision paradigm ([extracted.md#L203](../sources/verisimilitude/li-2026-police-use-of-force-decision-making-review/extracted.md#L203))"
+  quote: "Nieuwenhuys et al. (2012) found that under high-anxiety conditions, the rate of erroneous shootings increased from 11.81 to 18.29%. Notably, reaction times for erroneous shootings (approximately 380 ms) were significantly shorter than for correct shootings (approximately 461 ms), while eye-tracking measures (e.g., scan ratio, time to first fixation, fixation duration) showed no significant differences between high- and low-anxiety conditions. These findings suggest that erroneous shootings are driven not by insufficient visual information acquisition but by expectancy-driven processes, whereby officers initiate shooting responses before fully verifying visual information."
+  status: unverified
+
+li-2026-anxiety-speed:
+  source: li-2026-police-use-of-force-decision-making-review
+  locator: "Section 3.5.3 The effects of stress on police use-of-force decision-making ([extracted.md#L229](../sources/verisimilitude/li-2026-police-use-of-force-decision-making-review/extracted.md#L229))"
+  quote: "Nieuwenhuys et al. (2012) reported that under high-anxiety conditions, the rate of erroneous shootings increased from 11.81 to 18.29%, nearly doubling. Although reaction times for correct shootings of armed suspects decreased by approximately 6% (from 493 ms to 467 ms), shooting accuracy declined by about 5% (from 83.71 to 78.14%)."
+  status: unverified
+
+li-2026-threat-persistence:
+  source: li-2026-police-use-of-force-decision-making-review
+  locator: "Section 3.5.3 & Section 3.5.4 ([extracted.md#L229](../sources/verisimilitude/li-2026-police-use-of-force-decision-making-review/extracted.md#L229))"
+  quote: "Follow-up research (Nieuwenhuys et al., 2015) confirmed the robustness of this effect: erroneous shooting rates increased from 9.74% (low threat) to 16.51% (high threat) in both pre- and post-tests, indicating that the influence of stress on decision-making is highly persistent."
+  status: unverified
+
+li-2026-gaze-training:
+  source: li-2026-police-use-of-force-decision-making-review
+  locator: "Section 3.5.4 Training interventions and their effects on police use-of-force decision-making ([extracted.md#L241](../sources/verisimilitude/li-2026-police-use-of-force-decision-making-review/extracted.md#L241))"
+  quote: "Among police trainees, the intervention group showed a significantly higher decision improvement rate in shooting scenarios (34%) compared to the control group (12%). Reaction time decreased from 1,083 ms to 551 ms (improvement of 263 ms), and time to first shot improved from 1,143 ms to 654 ms (improvement of 489 ms), whereas no significant changes occurred in the control group. Moreover, the intervention group reduced the time to bring the weapon to eye level from 2,250 ms to 247 ms (reduction of 2,003 ms), with a trend toward shorter eye closure duration (190 ms → 113 ms)."
+  status: unverified
+
+li-2026-4cid-training:
+  source: li-2026-police-use-of-force-decision-making-review
+  locator: "Section 3.5.4 Training interventions and their effects on police use-of-force decision-making ([extracted.md#L243](../sources/verisimilitude/li-2026-police-use-of-force-decision-making-review/extracted.md#L243))"
+  quote: "Olma et al. (2024a, 2024b) integrated intervention training within the 4C/ID framework to systematically examine effects on both experienced officers (mean service: 13 years) and trainees. Both samples demonstrated significant improvements in reaction time and time to first hit (experienced officers: 969 ms → 551 ms; 1,143 ms → 654 ms; trainees: 1,115 ms → 824 ms; 1,279 ms → 866 ms), while the control groups showed no improvement or deterioration. However, decision accuracy in both groups was near ceiling (false positive rate = 0), and no significant improvement was observed."
+  status: unverified
+
+li-2026-limitations-geo:
+  source: li-2026-police-use-of-force-decision-making-review
+  locator: "Section 4 Discussion ([extracted.md#L261](../sources/verisimilitude/li-2026-police-use-of-force-decision-making-review/extracted.md#L261))"
+  quote: "The 15 included studies were primarily conducted in the Netherlands, Germany, the United States, the United Kingdom, Finland, and Canada, with no studies identified from Asia, Africa, South America, or other non-Western countries."
+  status: unverified
+
+li-2026-limitations-method:
+  source: li-2026-police-use-of-force-decision-making-review
+  locator: "Section 4 Discussion ([extracted.md#L263](../sources/verisimilitude/li-2026-police-use-of-force-decision-making-review/extracted.md#L263))"
+  quote: "Second, several included studies recruited police academy cadets or criminal justice students as experimental participants (Martaindale, 2021; Tawa, 2023; Seitchik and Girgenti, 2025). Although these studies employed police use-of-force decision-making paradigms and examined visual attention and cognitive processing mechanisms relevant to law enforcement decision-making, these samples lacked substantial operational policing experience, which may limit the generalizability of findings to active-duty police officers. Future research should therefore include larger samples of serving officers and law enforcement trainees to enhance ecological validity. Finally, the included studies demonstrated some heterogeneity in age distribution. Several studies included participants with relatively broad age ranges (approximately 20–50 years), and advancing age may influence cognitive processes relevant to decision-making, including attentional resource allocation, visual search efficiency, and response speed. Therefore, the expert–novice differences or training effects identified in this review may be influenced by both occupational experience and age-related factors."
+  status: unverified

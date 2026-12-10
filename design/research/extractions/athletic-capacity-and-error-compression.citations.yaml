@@ -1,0 +1,186 @@
+stoa-2020-cohort:
+  source: stoa-2020-runner-performance-tiers-vo2max-ltv
+  locator: "Materials and Methods > Subjects, para. 1 ([extracted.md#L80](../sources/verisimilitude/stoa-2020-runner-performance-tiers-vo2max-ltv/extracted.md#L80))"
+  quote: "Seventy-five (37 male and 38 female) long-distance runners from Norway, with performance levels ranging from elite to regional, participated in the present study. Subject characteristics are presented in Tables 1, 2. Due to the large number of runners, we were not able to arrange a test-run over, e.g., 5000 m or 3000 m for all the runners. However, by collection of race results the same year as the physiological tests were performed, the range of performance was found to be from 8.05 to 13.30 min in 3000 m."
+  status: unverified
+
+stoa-2020-tier-n:
+  source: stoa-2020-runner-performance-tiers-vo2max-ltv
+  locator: "Materials and Methods > Table 2 ([extracted.md#L128-L130](../sources/verisimilitude/stoa-2020-runner-performance-tiers-vo2max-ltv/extracted.md#L128-L130))"
+  quote: |-
+    Elite (n = 12) |
+    National (n = 29) |
+    Recreational (n = 34) |
+  status: unverified
+
+stoa-2020-vo2max-plateau:
+  source: stoa-2020-runner-performance-tiers-vo2max-ltv
+  locator: "Results, para. 1 ([extracted.md#L220](../sources/verisimilitude/stoa-2020-runner-performance-tiers-vo2max-ltv/extracted.md#L220))"
+  quote: "Scaled for body mass to the power of 0.75, the elite runners had 17% higher VO2max than the recreational runners (*p* = 0.01), but there was no difference between the elite and the national runners. However, a GLM showed increasing VO2max with higher performance level overall (*p* < 0.001)."
+  status: unverified
+
+stoa-2020-vo2max-table2:
+  source: stoa-2020-runner-performance-tiers-vo2max-ltv
+  locator: "Materials and Methods > Table 2 ([extracted.md#L141-L146](../sources/verisimilitude/stoa-2020-runner-performance-tiers-vo2max-ltv/extracted.md#L141-L146))"
+  quote: |-
+    mL⋅kg–1⋅min–1
+    |
+    71.2 ± 8.3 | 67.8 ± 6.2 | 56.1 ± 6.2 | 0.323 | <0.001 | <0.001 |
+    mL⋅kg–0.75⋅min–1
+    |
+    188.0 ± 39.0 | 193.2 ± 25.2 | 161.0 ± 20.8 | 0.827 | 0.008 | <0.001 |
+  status: unverified
+
+stoa-2020-cr-diff:
+  source: stoa-2020-runner-performance-tiers-vo2max-ltv
+  locator: "Results, para. 1 ([extracted.md#L220](../sources/verisimilitude/stoa-2020-runner-performance-tiers-vo2max-ltv/extracted.md#L220))"
+  quote: "The elite runners had 10% better CR than the national runners (*p* < 0.001). There was no difference in CR between national and recreational runners, but the GLM showed better CR with higher performance level overall (*p* < 0.001)."
+  status: unverified
+
+stoa-2020-cr-table2:
+  source: stoa-2020-runner-performance-tiers-vo2max-ltv
+  locator: "Materials and Methods > Table 2 ([extracted.md#L149-L154](../sources/verisimilitude/stoa-2020-runner-performance-tiers-vo2max-ltv/extracted.md#L149-L154))"
+  quote: |-
+    mL⋅kg–1⋅m–1
+    |
+    0.216 ± 0.022 | 0.232 ± 0.016 | 0.238 ± 0.018 | 0.018 | <0.001 | 0.383 |
+    mL⋅kg–0.75⋅m–1
+    |
+    0.604 ± 0.066 | 0.665 ± 0.050 | 0.683 ± 0.060 | 0.007 | <0.001 | 0.428 |
+  status: unverified
+
+stoa-2020-ltv-scaling:
+  source: stoa-2020-runner-performance-tiers-vo2max-ltv
+  locator: "Results, para. 1 ([extracted.md#L220](../sources/verisimilitude/stoa-2020-runner-performance-tiers-vo2max-ltv/extracted.md#L220))"
+  quote: "There were no differences between the three performance levels regarding LT, but the elite runners had 15% better LTV than the national runners (*p* < 0.001), who in turn had 20% better LTV than the recreational runners (*p* < 0.001). Also, GLM showed increasing LTV with higher performance level overall (*p* < 0.001)."
+  status: unverified
+
+stoa-2020-ltv-mas-table2:
+  source: stoa-2020-runner-performance-tiers-vo2max-ltv
+  locator: "Materials and Methods > Table 2 ([extracted.md#L162-L168](../sources/verisimilitude/stoa-2020-runner-performance-tiers-vo2max-ltv/extracted.md#L162-L168))"
+  quote: |-
+    km⋅h–1
+    |
+    16.5 ± 1.6 | 14.4 ± 1.1 | 12.1 ± 1.0 | <0.001 | <0.001 | <0.001 |
+    km⋅h–1 (pred.) |
+    15.8 ± 0.7 | 14.4 ± 0.7 | 12.0 ± 1.2 | <0.001 | <0.001 | <0.001 |
+    MAS (km⋅h–1) |
+    19.8 ± 2.1 | 17.5 ± 1.4 | 14.1 ± 2.7 | <0.001 | <0.001 | <0.001 |
+  status: unverified
+
+stoa-2020-mas-scaling:
+  source: stoa-2020-runner-performance-tiers-vo2max-ltv
+  locator: "Results, para. 1 ([extracted.md#L220](../sources/verisimilitude/stoa-2020-runner-performance-tiers-vo2max-ltv/extracted.md#L220))"
+  quote: "MAS increased with increasing performance level (*p* < 0.001), where elite runners had 13% higher MAS than national runners (*p* < 0.001) who in turn had 24% higher MAS than recreational runners (*p* < 0.001)."
+  status: unverified
+
+stoa-2020-lt-table2:
+  source: stoa-2020-runner-performance-tiers-vo2max-ltv
+  locator: "Materials and Methods > Table 2 ([extracted.md#L157-L159](../sources/verisimilitude/stoa-2020-runner-performance-tiers-vo2max-ltv/extracted.md#L157-L159))"
+  quote: |-
+    %VO2max
+    |
+    83.1 ± 4.1 | 82.4 ± 4.0 | 84.8 ± 3.9 | 0.859 | 0.431 | 0.053 |
+  status: unverified
+
+stoa-2020-ltv-determinants:
+  source: stoa-2020-runner-performance-tiers-vo2max-ltv
+  locator: "Results, para. 4 ([extracted.md#L226](../sources/verisimilitude/stoa-2020-runner-performance-tiers-vo2max-ltv/extracted.md#L226))"
+  quote: "LT did not correlate with LTV (*r* = −0.15, *p* = 0.187) as presented in Figure 1. MAS, calculated by VO2max/CR, correlated nearly perfect (*r* = 0.92 *p* < 0.001) with LTV (Figure 2). The product of LT and MAS (Equation 2), correlated nearly perfect (*r* = 0.95 *p* < 0.001) with LTV (Figure 3). Based on the *r*2 of 0.90 between calculated and measured LTV, and the *r*2 of 0.85 between MAS and measured LTV, the relative importance of LT on LTV was 0.90 – 0.85 = 5%."
+  status: unverified
+
+stoa-2020-vo2max-cr-variance:
+  source: stoa-2020-runner-performance-tiers-vo2max-ltv
+  locator: "Discussion > VO2max and Cost of Running, para. 1 ([extracted.md#L307](../sources/verisimilitude/stoa-2020-runner-performance-tiers-vo2max-ltv/extracted.md#L307))"
+  quote: "The runners in the present study were representing a heterogeneous group regarding VO2max and CR, with a CV of 17% and 9%, respectively. The material in the present study was thus slightly more heterogeneous than the material in McLaughlin et al. (2010). Based on *r*2 –values in the present study, VO2max and CR predicted 62% and 12% of LTV, respectively."
+  status: unverified
+
+spancken-2021-review-scope:
+  source: spancken-2021-rifle-shooting-performance-determinants
+  locator: "Results — Subjects and experimental protocols ([extracted.md#L152](../sources/verisimilitude/spancken-2021-rifle-shooting-performance-determinants/extracted.md#L152))"
+  quote: "In total, 268 subjects were included, 77% in air-rifle and 23% in small-bore shooting. The mean sample size was 19 ± 14 subjects (range 6–55) per study. Most subjects (60%) were male, 32% were female and for one study sex was not specified. The mean age of subjects across the studies was 23.8 ± 4.1 years, but five studies did not mention the age of their subjects and five studies reported only the mean age or the age range without specifying the dispersion. Of the 268 athletes, 19% were ranked as international or elite-level athletes, 28% were ranked as national-level athletes, 14% were junior-national or juvenile athletes, 15% were inexperienced or novice and 24% were ranked experienced or highly and moderately skilled."
+  status: unverified
+
+spancken-2021-target-geometry:
+  source: spancken-2021-rifle-shooting-performance-determinants
+  locator: "Introduction ([extracted.md#L27](../sources/verisimilitude/spancken-2021-rifle-shooting-performance-determinants/extracted.md#L27))"
+  quote: "In air-rifle shooting, 60 shots are fired in the free-standing position and must be completed within 75 minutes. The target, which is 10 m away from the shooter, has a “ten” ring with a diameter of 0.5 mm and lower rings which follow each at a distance of 2.5 mm. In small-bore shooting, 120 shots are fired in three different positions: kneeling, prone and standing (40 shots each) and must be completed within 165 minutes. The target is 50 m away from the shooter and has a “ten” ring of 10.4 mm in diameter and lower rings that follow at 8.0 mm. In both disciplines, the rings are divided into decimal places, so that a maximum of 10.9 points can be scored per shot [2]."
+  status: unverified
+
+spancken-2021-angular-tolerance:
+  source: spancken-2021-rifle-shooting-performance-determinants
+  locator: "Introduction ([extracted.md#L31](../sources/verisimilitude/spancken-2021-rifle-shooting-performance-determinants/extracted.md#L31))"
+  quote: "A study by Zatsiorsky & Akov [9] into air-rifle shooting showed that at shot release, the angular movement of the weapon must be less than 0.016° to fire a ten-point shot."
+  status: unverified
+
+spancken-2021-tier-scores:
+  source: spancken-2021-rifle-shooting-performance-determinants
+  locator: "Results — Subjects and experimental protocols ([extracted.md#L154](../sources/verisimilitude/spancken-2021-rifle-shooting-performance-determinants/extracted.md#L154))"
+  quote: "The mean shot score for elite-level air-rifle athletes in simulated competitions was 10.27 ± 0.15 (three studies). National-level air-rifle athletes scored on average 10.25 ± 0.1 points per shot in simulated competitions (four studies) and 9.94 ± 0.23 in competition (two studies). There was one study in junior-level air-rifle athletes (9.26 ± 0.39 points per shot), as well as for novice (7.25 ± 2.22), highly skilled (9.08 ± 0.9) and moderately skilled (5.70 ± 0.28) air-rifle shooters. Studies in small-bore shooting did not report any mean shot scores."
+  status: unverified
+
+spancken-2021-elite-seasonal-sd:
+  source: spancken-2021-rifle-shooting-performance-determinants
+  locator: "Results — Table 1 (Ihalainen et al., 2016b) ([extracted.md#L89](../sources/verisimilitude/spancken-2021-rifle-shooting-performance-determinants/extracted.md#L89))"
+  quote: "Sample: 17 Sex: 8 men + 9 women Age: 25 ± 6 yrs Skill: Elite Experience: 14 ± 5 yrs Shot score: 10.25 ± 0.14; 10.30 ± 0.08; 10.30 ± 0.07 (season 1–3)"
+  status: unverified
+
+spancken-2021-training-vs-comp:
+  source: spancken-2021-rifle-shooting-performance-determinants
+  locator: "Results — Table 1 (Ihalainen et al., 2017) ([extracted.md#L94](../sources/verisimilitude/spancken-2021-rifle-shooting-performance-determinants/extracted.md#L94))"
+  quote: "Sample: 13 Sex: 5 men + 8 women Age: - Skill: Nat (10) + Junior (3) Experience: - Shot score: 10.31 ± 0.13 vs. 10.14 ± 0.17 (training vs. competition)"
+  status: unverified
+
+spancken-2021-variance-decomp:
+  source: spancken-2021-rifle-shooting-performance-determinants
+  locator: "Results — Technical-coordinative parameters ([extracted.md#L201](../sources/verisimilitude/spancken-2021-rifle-shooting-performance-determinants/extracted.md#L201))"
+  quote: "Regression analyses have also been used to investigate rifle stability, aiming accuracy, cleanness of triggering and timing of triggering as key performance determinants in air-rifle shooting. These parameters explained 81% of the variance of the mean shooting score. It was found that rifle stability was the most important factor, explaining 54% of variance [5]. This regression equation was valid for both elite- and national-level athletes and both in simulated and actual competitions [5, 23]."
+  status: unverified
+
+spancken-2021-variance-conscripts:
+  source: spancken-2021-rifle-shooting-performance-determinants
+  locator: "Discussion — Technical-coordinative factors (Air-rifle shooting) ([extracted.md#L255](../sources/verisimilitude/spancken-2021-rifle-shooting-performance-determinants/extracted.md#L255))"
+  quote: "Similar results were found by Mononen and colleagues [38] in conscripts. These authors integrated body sway into their regression model, and showed that body sway in the ML-direction and vertical rifle stability explained 26% of the variance of shot score."
+  status: unverified
+
+spancken-2021-kinematic-windows:
+  source: spancken-2021-rifle-shooting-performance-determinants
+  locator: "Results — Technical-coordinative parameters ([extracted.md#L189](../sources/verisimilitude/spancken-2021-rifle-shooting-performance-determinants/extracted.md#L189))"
+  quote: "Rifle stability in the horizontal and vertical direction was calculated as the standard deviation (SD) of the aim point location during the last second before shot release [5, 22–24]. Aiming accuracy was either described as the mean location of the aiming point during the last second [5, 22, 23]; or the time that the aim point spent in the 10-ring during the last second before shot release as a percentage of aiming time [24]. Cleanness of triggering was measured as the movement of the aiming point during the last 0.2 s before shot release [5, 22–24]."
+  status: unverified
+
+spancken-2021-aim-tiers:
+  source: spancken-2021-rifle-shooting-performance-determinants
+  locator: "Results — Technical-coordinative parameters ([extracted.md#L191](../sources/verisimilitude/spancken-2021-rifle-shooting-performance-determinants/extracted.md#L191))"
+  quote: "Studies comparing groups found a difference between elite- and national-level air-rifle athletes concerning horizontal and vertical rifle stability, aiming accuracy and cleanness of triggering [5, 24], i.e., that elite-level athletes showed better values for horizontal and vertical rifle stability, aiming accuracy and cleanness of triggering compared to national-level athletes. Timing of triggering did not differ between elite- and national-level athletes [5] and for aiming time, inconsistent results were found."
+  status: unverified
+
+spancken-2021-sway-tiers:
+  source: spancken-2021-rifle-shooting-performance-determinants
+  locator: "Results — Technical-coordinative parameters ([extracted.md#L195](../sources/verisimilitude/spancken-2021-rifle-shooting-performance-determinants/extracted.md#L195))"
+  quote: "Body sway in the ML-direction 7–2 s, 1–0 s, and 0.5–0 s before shot release [5, 24] was different between elite- and national-level air-rifle athletes, as well as for body sway in the AP-direction 2–0 s and 1–0 s [5] before shot release with elite-level athletes showing lower body fluctuations compared to national-level shooters."
+  status: unverified
+
+spancken-2021-sway-ceiling:
+  source: spancken-2021-rifle-shooting-performance-determinants
+  locator: "Discussion — Technical-coordinative factors (Air-rifle shooting) ([extracted.md#L247](../sources/verisimilitude/spancken-2021-rifle-shooting-performance-determinants/extracted.md#L247))"
+  quote: "Result suggest that elite-level air-rifle athletes may have developed their postural balance so well that body sway may no longer differ between shot scores. Therefore, a low body sway should be considered as a performance requirement to participate at an elite level, rather than as a performance determinant."
+  status: unverified
+
+spancken-2021-sway-small-bore:
+  source: spancken-2021-rifle-shooting-performance-determinants
+  locator: "Results — Technical-coordinative parameters (Small-bore shooting) ([extracted.md#L205](../sources/verisimilitude/spancken-2021-rifle-shooting-performance-determinants/extracted.md#L205))"
+  quote: "In small-bore shooting, horizontal and vertical rifle stability [13], as well as body sway in both the ML- and AP-directions differed between elite- and national-level small-bore shooters [12]. This means that elite-level small-bore shooters showed less horizontal and vertical rifle movements and lower body sway values in the ML- and AP-direction compared to national-level small-bore shooters. Further, in elite- and national-level small-bore shooters, no difference was found between body sway in the least and most successful shot scores in both the ML- and AP-directions; whereas in novice shooters higher body sway values were reported in poor shots [12]."
+  status: unverified
+
+spancken-2021-emg-breathing:
+  source: spancken-2021-rifle-shooting-performance-determinants
+  locator: "Results — Physiological parameters (Small-bore shooting) ([extracted.md#L213](../sources/verisimilitude/spancken-2021-rifle-shooting-performance-determinants/extracted.md#L213))"
+  quote: "Further, elite athletes showed less muscle activity in the upper body than national athletes [13]. Breathing patterns did not differ between national- and junior-level shooters [29]. In elite- and national-level shooters, no correlation was found between heart rate and shot score [13, 27–29]. However, upper body muscle activity showed a correlation with rifle stability in elite- and national-level shooters [13]. Also, in novice and national-level athletes, breathing patterns showed no influence on shooting performance [29]."
+  status: unverified
+
+spancken-2021-anxiety:
+  source: spancken-2021-rifle-shooting-performance-determinants
+  locator: "Results — Psychological parameters ([extracted.md#L219](../sources/verisimilitude/spancken-2021-rifle-shooting-performance-determinants/extracted.md#L219))"
+  quote: "In air-rifle shooting, highly and moderately skilled athletes did not differ in terms of trait anxiety and self-control, but state anxiety was lower among highly skilled shooters compared to moderately skilled athletes [26]. Trait anxiety and self-control showed very weak positive correlations, state anxiety negative correlation with competition shot score in a mixed sample of elite- and national-level air-rifle shooters, resulting in better shot scores at lower state anxiety levels [26]."
+  status: unverified
