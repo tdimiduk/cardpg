@@ -1070,8 +1070,9 @@ def main():
 
     # Ingest
     ingest_p = subparsers.add_parser("ingest", help="Ingest a new source into the vault")
-    ingest_p.add_argument("--url", help="URL to fetch (PDF or web article)")
-    ingest_p.add_argument("--file", help="Path to local file to archive (PDF, HTML, MD)")
+    source_group = ingest_p.add_mutually_exclusive_group(required=True)
+    source_group.add_argument("--url", help="URL to fetch (PDF or web article); mutually exclusive with --file (use --canonical-url to record provenance alongside --file)")
+    source_group.add_argument("--file", help="Path to local file to archive (PDF, HTML, MD); mutually exclusive with --url (use --canonical-url to record provenance URL)")
     ingest_p.add_argument("--track", choices=["verisimilitude", "ludology", "ephemera"], default="verisimilitude", help="Target research track")
     ingest_p.add_argument("--slug", help="Kebab-case slug identifier (e.g. author-year-topic)")
     ingest_p.add_argument("--title", help="Document title")

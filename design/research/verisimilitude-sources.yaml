@@ -856,6 +856,91 @@ modeling_armor_weapons_combat:
             type: "empirical literature verification"
             author: "tdimiduk (human)"
             summary: "Empirical literature benchmark for The Technological Development of the Bow and the Crossbow in the Later Middle Ages."
+      - type: journal_article
+        title: "Systems Analysis Problems of Limited War"
+        author: "Herbert K. Weiss"
+        year: 1966
+        doi_or_url: "https://gwern.net/doc/statistics/decision/1966-weiss.pdf"
+        local_archive: "sources/verisimilitude/weiss-1966-systems-analysis-limited-war"
+        epistemic_grade: "primary_academic"
+        publication: "Annals of Reliability and Maintainability, Vol. 5"
+        description: >
+          Military operations research study (Annals of Reliability and
+          Maintainability, Vol. 5, 1966) analyzing historical WWI, WWII, and Korean
+          War air-to-air combat records to quantify fighter pilot survival curves
+          across decisive engagements, steep early-mission attrition vs. veteran
+          survival, and skewed Pareto-like ace victory distributions.
+        vetting:
+          - date: "2026-12-10"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Systems Analysis Problems of Limited War."
+      - type: journal_article
+        title: "Operational Research in Bomber Command, Chapter 16: Miscellaneous Investigations Concerning Bomber Losses"
+        author: "Operational Research Section, RAF Bomber Command (Air Ministry)"
+        year: 1945
+        doi_or_url: "https://lmharchive.ca/wp-content/uploads/2013/11/Chapter-16-Miscellaneous-Investigations-Concerning-Bomber-Losses.pdf"
+        local_archive: "sources/verisimilitude/raf-ors-1945-bomber-command-losses-experience"
+        epistemic_grade: "governmental_standard"
+        publication: "Air Ministry / RAF Bomber Command Operational Research Section (Laurier Military History Archive)"
+        description: >
+          Primary WWII RAF Bomber Command Operational Research Section (ORS)
+          statistical analysis of bomber losses, quantifying aircrew loss rates as a
+          function of operational experience (sortie number), early-tour vulnerability
+          vs. veteran survival, and operational factors driving attrition.
+        vetting:
+          - date: "2026-12-10"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Operational Research in Bomber Command, Chapter 16: Miscellaneous Investigations Concerning Bomber Losses."
+      - type: journal_article
+        title: "On the role of chance in fencing tournaments: An agent-based approach"
+        author: "Chiara Zappalà, Alessandro Pluchino, Andrea Rapisarda, Alessio Emanuele Biondo, Paweł Sobkowicz"
+        year: 2022
+        doi_or_url: "https://doi.org/10.1371/journal.pone.0267541"
+        local_archive: "sources/verisimilitude/zappala-2022-chance-talent-fencing-tournaments"
+        epistemic_grade: "primary_academic"
+        description: >
+          PLOS ONE empirical and agent-based study of international epee fencing
+          tournaments (2008-2020) quantifying talent versus stochastic chance weights,
+          ranking stability, and direct-elimination upset probabilities.
+        vetting:
+          - date: "2026-12-10"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for On the role of chance in fencing tournaments: An agent-based approach."
+      - type: journal_article
+        title: "Model Selection in Historical Research Using Approximate Bayesian Computation"
+        author: "Xavier Rubio-Campillo"
+        year: 2016
+        doi_or_url: "https://doi.org/10.1371/journal.pone.0146491"
+        local_archive: "sources/verisimilitude/rubio-campillo-2016-lanchester-laws-abc"
+        epistemic_grade: "primary_academic"
+        description: >
+          Empirical Bayesian model selection (ABC) testing Lanchester linear, squared,
+          logarithmic, and fatigue combat attrition laws across 1,000+ historical
+          battles.
+        vetting:
+          - date: "2026-12-10"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Model Selection in Historical Research Using Approximate Bayesian Computation."
+      - type: journal_article
+        title: "guilheiro-2024-judo-elo-olympic-forecasting"
+        author: "Unknown"
+        year: n.d.
+        doi_or_url: ""
+        local_archive: "sources/verisimilitude/guilheiro-2024-judo-elo-olympic-forecasting"
+        epistemic_grade: "primary_academic"
+        description: >
+          Peer-reviewed study in Revista de Artes Marciales Asiaticas evaluating Elo
+          ratings and IJF World Ranking Lists in international judo to model
+          competitive strength, win/medal probabilities, and forecasting accuracy.
+        vetting:
+          - date: "2026-12-10"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for guilheiro-2024-judo-elo-olympic-forecasting."
 
 ---
 modeling_physical_costs_of_effort:
@@ -1460,6 +1545,23 @@ modeling_physical_costs_of_effort:
             type: "empirical literature verification"
             author: "tdimiduk (human)"
             summary: "Empirical literature benchmark for Hearing loss in motorcyclists: occupational and medicolegal aspects."
+      - type: journal_article
+        title: "Factors Influencing Running Velocity at Lactate Threshold in Male and Female Runners at Different Levels of Performance"
+        author: "Eva Maria Støa, Jan Helgerud, Bent R Rønnestad, Joar Hansen, Stian Ellefsen, Øyvind Støren"
+        year: 2020
+        doi_or_url: "https://doi.org/10.3389/fphys.2020.585267"
+        local_archive: "sources/verisimilitude/stoa-2020-runner-performance-tiers-vo2max-ltv"
+        epistemic_grade: "primary_academic"
+        description: >
+          Experimental physiology study (N=75 competitive runners: 37M, 38F)
+          quantifying VO2max, maximal aerobic speed (MAS), lactate threshold velocity
+          (LTV), and running economy across recreational, national, and elite
+          performance tiers.
+        vetting:
+          - date: "2026-12-10"
+            type: "empirical literature verification"
+            author: "tdimiduk"
+            summary: "Empirical literature benchmark for Factors Influencing Running Velocity at Lactate Threshold in Male and Female Runners at Different Levels of Performance."
 
 ---
 modeling_injury_damage_harm:
@@ -3018,6 +3120,57 @@ foundational_scientific_medical:
           type: "empirical literature verification"
           author: "tdimiduk"
           summary: "Empirical literature benchmark for Expert consensus on the diagnosis and treatment of heat stroke in China."
+    - type: journal_article
+      title: "Factors that influence performance in Olympic air-rifle and small-bore shooting: A systematic review"
+      author: "Sina Spancken, Hannah Steingrebe, Thorsten Stein"
+      year: 2021
+      doi_or_url: "https://doi.org/10.1371/journal.pone.0247353"
+      local_archive: "sources/verisimilitude/spancken-2021-rifle-shooting-performance-determinants"
+      epistemic_grade: "primary_academic"
+      description: >
+        Systematic review (14 studies, N=268) synthesizing performance determinants
+        (rifle stability, postural sway, aiming accuracy, aiming time, physiological
+        factors) across novice, national, and elite Olympic air-rifle and small-bore
+        shooters.
+      vetting:
+        - date: "2026-12-10"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Empirical literature benchmark for Factors that influence performance in Olympic air-rifle and small-bore shooting: A systematic review."
+    - type: journal_article
+      title: "A comparison of perceptual anticipation in combat sports between experts and non-experts: A systematic review and meta-analysis"
+      author: "Zhen Zhang, Alessandro Piras, Chao Chen, Bin Kong, Dexin Wang"
+      year: 2022
+      doi_or_url: "https://doi.org/10.3389/fpsyg.2022.961960"
+      local_archive: "sources/verisimilitude/zhang-2022-combat-perceptual-anticipation-meta-analysis"
+      epistemic_grade: "primary_academic"
+      description: >
+        Systematic review and meta-analysis (Frontiers in Psychology, 2022)
+        comparing perceptual anticipation accuracy (pooled SMD = 1.51), reaction
+        time (pooled SMD = -0.91), and visual search efficiency between expert and
+        non-expert combat sports athletes.
+      vetting:
+        - date: "2026-12-10"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Empirical literature benchmark for A comparison of perceptual anticipation in combat sports between experts and non-experts: A systematic review and meta-analysis."
+    - type: journal_article
+      title: "Cognitive decision-making in police use of force: a scoping review based on eye-tracking research"
+      author: "Yaoguang Li, Wenlai Cui"
+      year: 2026
+      doi_or_url: "https://doi.org/10.3389/fpsyg.2026.1837475"
+      local_archive: "sources/verisimilitude/li-2026-police-use-of-force-decision-making-review"
+      epistemic_grade: "primary_academic"
+      description: >
+        Scoping review (Frontiers in Psychology, 2026) of eye-tracking and simulator
+        studies on cognitive decision-making, shoot/no-shoot error rates, gaze
+        control, and stress-induced misdiagnosis across novice, experienced, and
+        elite tactical police officers.
+      vetting:
+        - date: "2026-12-10"
+          type: "empirical literature verification"
+          author: "tdimiduk"
+          summary: "Empirical literature benchmark for Cognitive decision-making in police use of force: a scoping review based on eye-tracking research."
 
 ---
 modeling_logistics_transport_materials:

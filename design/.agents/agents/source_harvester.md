@@ -23,4 +23,4 @@ Locate, vet, and archive high-quality primary, academic, and experimental source
    ```bash
    archive-source ingest --url "<url>" --track <verisimilitude|ludology|ephemera> --slug <slug> --section <section> --epistemic-grade <grade> --description "<summary>" --register-catalog --commit
    ```
-5. **Verification:** Inspect the resulting `extracted.txt` or `extracted.md` with `read_file` to confirm clean text capture (not an empty scan or bot challenge) before completing the task.
+5. **Verification:** Inspect the resulting `extracted.txt` or `extracted.md` with `read_file` to confirm both clean text capture (not an empty scan or bot challenge) and that the extracted title, authors, and topic match the intended paper (catching mismatched or mistyped PMC/DOI IDs). If a mismatched document is ingested, remove the bad bundle and revert its catalog/git entry rather than leaving a misfiled source.
