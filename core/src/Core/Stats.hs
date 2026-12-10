@@ -2,6 +2,7 @@ module Core.Stats
   ( getStat
   , getStatValue
   , parseCanonicalResourceName
+  , canonicalResource
   , parseStatValue
   , resourceSymbol
   , stackPowerParser
@@ -37,7 +38,7 @@ import Text.Megaparsec
   , takeWhileP
   , try
   )
-import Text.Megaparsec.Char (char, space, string, string')
+import Text.Megaparsec.Char (char, letterChar, space, string, string')
 import Text.Megaparsec.Char.Lexer (decimal)
 
 import Core.DSL
@@ -188,7 +189,7 @@ canonicalResource :: Parser ResourceType
 canonicalResource = between (char '{') (char '}') parseCanonicalResourceName
 
 shorthandResource :: Parser ResourceType
-shorthandResource = mkEnumParser (T.take 1 . tshow)
+shorthandResource = mkEnumParser (T.take 1 . tshow) <* notFollowedBy letterChar
 
 legacyResource :: Parser ResourceType
 legacyResource = between' (char '|') $ mkEnumParser toLegacy

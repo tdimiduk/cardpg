@@ -9,6 +9,7 @@ outputs_stale() {
     "$ROOT_DIR/client/static/rules.json"
     "$ROOT_DIR/client/static/glossary-ast.json"
     "$ROOT_DIR/client/static/colors.json"
+    "$ROOT_DIR/client/static/reading-the-cards.json"
     "$ROOT_DIR/export/glossary.json"
   )
   local out
@@ -20,6 +21,12 @@ outputs_stale() {
       return 0
     fi
   done
+  if [ ! -f "$ROOT_DIR/client/static/cards.json" ]; then
+    return 0
+  fi
+  if [ -n "$(find "$ROOT_DIR/data/cards" -name '*.yaml' -newer "$ROOT_DIR/client/static/cards.json" 2>/dev/null | head -n 1)" ]; then
+    return 0
+  fi
   return 1
 }
 
@@ -41,6 +48,14 @@ compile_rules() {
   pandoc "$ROOT_DIR/design/rules/colors-of-action.md" \
     -f markdown+wikilinks_title_after_pipe -t json -o "$ROOT_DIR/client/static/colors.json.tmp"
   mv -f "$ROOT_DIR/client/static/colors.json.tmp" "$ROOT_DIR/client/static/colors.json"
+
+  pandoc "$ROOT_DIR/design/rules/reading-the-cards.md" \
+    -f markdown+wikilinks_title_after_pipe -t json -o "$ROOT_DIR/client/static/reading-the-cards.json.tmp"
+  mv -f "$ROOT_DIR/client/static/reading-the-cards.json.tmp" "$ROOT_DIR/client/static/reading-the-cards.json"
+
+  echo "Exporting card catalog JSON..."
+  "$ROOT_DIR/scripts/cardpg-static" export-cards --output "$ROOT_DIR/client/static/cards.json.tmp"
+  mv -f "$ROOT_DIR/client/static/cards.json.tmp" "$ROOT_DIR/client/static/cards.json"
 
   echo "Rules compilation complete."
 }

@@ -2,6 +2,7 @@
 
 module PandocRenderTest (tests) where
 
+import Data.Map.Strict qualified as Map
 import Data.Text qualified as T
 import Data.Text.Encoding (decodeUtf8)
 import Reflex.Dom.Core hiding (Link, Period, Space)
@@ -9,8 +10,9 @@ import Test.Tasty
 import Test.Tasty.HUnit
 import Text.Pandoc.Definition
 
-import Core.Glossary (Glossary, GlossaryEntry (..), fromList, mkGlossary)
+import Core.Glossary (Glossary, GlossaryEntry (..), fromList)
 import Frontend.Render.Pandoc
+import Frontend.Rules.Data (allRulesTabs, embeddedCardCatalog, lookupDoc)
 
 testGlossary :: Glossary
 testGlossary =
@@ -221,7 +223,7 @@ tests =
           "Contains th and td"
           ("<th" `T.isInfixOf` html && "<td" `T.isInfixOf` html && "Attack" `T.isInfixOf` html)
     , testCase "Interactive mode executes cleanly" $ do
-        let env = RenderEnv{glossary = mkGlossary mempty, renderMode = RenderInteractive, activeKeyword = Nothing}
+        let env = defaultRenderEnv RenderInteractive
         (_, htmlBytes) <- renderStatic (renderPandoc env samplePandocDoc)
         let html = decodeUtf8 htmlBytes
         assertBool "Renders content in interactive mode" ("Core Rules" `T.isInfixOf` html)
@@ -241,7 +243,7 @@ tests =
                     , Str "."
                     ]
                 ]
-            env = RenderEnv{glossary = testGlossary, renderMode = RenderStatic, activeKeyword = Nothing}
+            env = (defaultRenderEnv RenderStatic){glossary = testGlossary}
         (_, htmlBytes) <- renderStatic (renderPandoc env doc)
         let html = decodeUtf8 htmlBytes
         assertBool
@@ -265,7 +267,7 @@ tests =
                     , Str "!"
                     ]
                 ]
-            env = RenderEnv{glossary = testGlossary, renderMode = RenderStatic, activeKeyword = Nothing}
+            env = (defaultRenderEnv RenderStatic){glossary = testGlossary}
         (_, htmlBytes) <- renderStatic (renderPandoc env doc)
         let html = decodeUtf8 htmlBytes
         assertBool
@@ -287,7 +289,7 @@ tests =
                     , Str "."
                     ]
                 ]
-            env = RenderEnv{glossary = testGlossary, renderMode = RenderStatic, activeKeyword = Nothing}
+            env = (defaultRenderEnv RenderStatic){glossary = testGlossary}
         (_, htmlBytes) <- renderStatic (renderPandoc env doc)
         let html = decodeUtf8 htmlBytes
         assertBool
@@ -311,7 +313,7 @@ tests =
                     , Str ")."
                     ]
                 ]
-            env = RenderEnv{glossary = testGlossary, renderMode = RenderStatic, activeKeyword = Nothing}
+            env = (defaultRenderEnv RenderStatic){glossary = testGlossary}
         (_, htmlBytes) <- renderStatic (renderPandoc env doc)
         let html = decodeUtf8 htmlBytes
         assertBool "Keyword link has comma outside tag" (">Keyword</a>," `T.isInfixOf` html)
@@ -336,7 +338,7 @@ tests =
                     , Str "."
                     ]
                 ]
-            env = RenderEnv{glossary = testGlossary, renderMode = RenderStatic, activeKeyword = Nothing}
+            env = (defaultRenderEnv RenderStatic){glossary = testGlossary}
         (_, htmlBytes) <- renderStatic (renderPandoc env doc)
         let html = decodeUtf8 htmlBytes
         assertBool
@@ -349,7 +351,7 @@ tests =
               Pandoc
                 nullMeta
                 [Para [Str "Activate", Space, Link ("", ["wikilink"], []) [Str "Action"] ("Action", ""), Str "."]]
-            env = RenderEnv{glossary = testGlossary, renderMode = RenderInteractive, activeKeyword = Nothing}
+            env = (defaultRenderEnv RenderInteractive){glossary = testGlossary}
         (_, htmlBytes) <- renderStatic (renderPandoc env doc)
         let html = decodeUtf8 htmlBytes
         assertBool "Contains game-kw-interactive wrap" ("game-kw-interactive" `T.isInfixOf` html)
@@ -381,7 +383,7 @@ tests =
               Pandoc
                 nullMeta
                 [Para [Str "Uses", Space, Link ("", ["wikilink"], []) [Str "Blue"] ("Blue", ""), Str "."]]
-            env = RenderEnv{glossary = testGlossary, renderMode = RenderInteractive, activeKeyword = Nothing}
+            env = (defaultRenderEnv RenderInteractive){glossary = testGlossary}
         (_, htmlRedBytes) <- renderStatic (renderPandoc env docRed)
         (_, htmlYellowBytes) <- renderStatic (renderPandoc env docYellow)
         (_, htmlBlueBytes) <- renderStatic (renderPandoc env docBlue)
@@ -389,9 +391,119 @@ tests =
             htmlYellow = decodeUtf8 htmlYellowBytes
             htmlBlue = decodeUtf8 htmlBlueBytes
         assertBool "Red has border-red-6" ("border-red-6" `T.isInfixOf` htmlRed)
-        assertBool "Red has rubyGrad square" ("rubyGrad" `T.isInfixOf` htmlRed)
+        assertBool "Red has ruby square" ("data-icon=\"ruby\"" `T.isInfixOf` htmlRed)
         assertBool "Yellow has border-yellow-5" ("border-yellow-5" `T.isInfixOf` htmlYellow)
-        assertBool "Yellow has topazGrad circle" ("topazGrad" `T.isInfixOf` htmlYellow)
+        assertBool "Yellow has topaz circle" ("data-icon=\"topaz\"" `T.isInfixOf` htmlYellow)
         assertBool "Blue has border-blue-5" ("border-blue-5" `T.isInfixOf` htmlBlue)
-        assertBool "Blue has sapphireGrad diamond" ("sapphireGrad" `T.isInfixOf` htmlBlue)
+        assertBool "Blue has sapphire diamond" ("data-icon=\"sapphire\"" `T.isInfixOf` htmlBlue)
+    , testCase "Bare {Red}, {Yellow}, {Blue} in prose Str render SVG icons" $ do
+        let doc =
+              Pandoc
+                nullMeta
+                [Para [Str "{Red}", Space, Str "{Yellow}", Space, Str "{Blue}"]]
+            env = defaultRenderEnv RenderStatic
+        (_, htmlBytes) <- renderStatic (renderPandoc env doc)
+        let html = decodeUtf8 htmlBytes
+        assertBool "Renders Red SVG" ("data-icon=\"ruby\"" `T.isInfixOf` html)
+        assertBool "Renders Yellow SVG" ("data-icon=\"topaz\"" `T.isInfixOf` html)
+        assertBool "Renders Blue SVG" ("data-icon=\"sapphire\"" `T.isInfixOf` html)
+        assertBool "Avoids duplicate global defs url(#...) references" (not ("url(#" `T.isInfixOf` html))
+        assertBool "Does not leave raw {Red}" (not ("{Red}" `T.isInfixOf` html))
+    , testCase "Inline code auto-renders Attack DSL via renderAttackDef" $ do
+        let doc =
+              Pandoc
+                nullMeta
+                [Para [Code ("", [], []) "Attack {Red}: Strength = {Red} + 2"]]
+            env = defaultRenderEnv RenderStatic
+        (_, htmlBytes) <- renderStatic (renderPandoc env doc)
+        let html = decodeUtf8 htmlBytes
+        assertBool "Uses game-dsl-inline pill" ("game-dsl-inline" `T.isInfixOf` html)
+        assertBool "Bolds Attack keyword" ("<strong>Attack</strong>" `T.isInfixOf` html)
+        assertBool "Renders Red SVG icon" ("data-icon=\"ruby\"" `T.isInfixOf` html)
+        assertBool "Does not use monospace code tag" (not ("<code" `T.isInfixOf` html))
+    , testCase "Inline code auto-renders draft syntax with DSL color tokens" $ do
+        let doc =
+              Pandoc
+                nullMeta
+                [Para [Code ("", [], []) "Defend {Red}: Strength = {Red} + 1"]]
+            env = defaultRenderEnv RenderStatic
+        (_, htmlBytes) <- renderStatic (renderPandoc env doc)
+        let html = decodeUtf8 htmlBytes
+        assertBool "Uses game-dsl-inline pill" ("game-dsl-inline" `T.isInfixOf` html)
+        assertBool "Renders Red SVG icon" ("data-icon=\"ruby\"" `T.isInfixOf` html)
+        assertBool "Preserves Defend text" ("Defend" `T.isInfixOf` html)
+    , testCase "Syntax templates, plain code, and {.literal} stay monospace code" $ do
+        let doc =
+              Pandoc
+                nullMeta
+                [ Para
+                    [ Code ("", [], []) "Attack {Color}: Strength = {Color} (+/- Mod)"
+                    , Space
+                    , Code ("", [], []) "attack 3"
+                    , Space
+                    , Code ("", ["literal"], []) "Attack {Red}: Strength = {Red} + 2"
+                    ]
+                ]
+            env = defaultRenderEnv RenderStatic
+        (_, htmlBytes) <- renderStatic (renderPandoc env doc)
+        let html = decodeUtf8 htmlBytes
+        assertBool "Does not use game-dsl-inline" (not ("game-dsl-inline" `T.isInfixOf` html))
+        assertBool
+          "Template stays monospace"
+          ("Attack {Color}: Strength = {Color} (+/- Mod)" `T.isInfixOf` html)
+        assertBool "Plain code stays monospace" ("attack 3" `T.isInfixOf` html)
+        assertBool
+          "Literal opt-out preserves raw DSL"
+          ("Attack {Red}: Strength = {Red} + 2" `T.isInfixOf` html)
+    , testCase "[[card:Fatigue]] renders hover-card wrapper and card content" $ do
+        let doc =
+              Pandoc
+                nullMeta
+                [ Para
+                    [ Str "Gain"
+                    , Space
+                    , Link ("", ["wikilink"], []) [Str "card:Fatigue"] ("card:Fatigue", "")
+                    , Str "."
+                    ]
+                ]
+            env = (defaultRenderEnv RenderStatic){cardCatalog = embeddedCardCatalog}
+        (_, htmlBytes) <- renderStatic (renderPandoc env doc)
+        let html = decodeUtf8 htmlBytes
+        assertBool "Contains game-card-link wrapper" ("game-card-link" `T.isInfixOf` html)
+        assertBool "Contains game-card-popover" ("game-card-popover" `T.isInfixOf` html)
+        assertBool "Contains group-hover:block" ("group-hover:block" `T.isInfixOf` html)
+        assertBool "Contains Fatigue card name" ("Fatigue" `T.isInfixOf` html)
+        assertBool "Contains Sleep task rule" ("Sleep" `T.isInfixOf` html)
+    , testCase "Fenced card block renders inline card via renderCustomCardWith" $ do
+        let doc =
+              Pandoc
+                nullMeta
+                [CodeBlock ("", ["card"], []) "Fatigue"]
+            env = (defaultRenderEnv RenderStatic){cardCatalog = embeddedCardCatalog}
+        (_, htmlBytes) <- renderStatic (renderPandoc env doc)
+        let html = decodeUtf8 htmlBytes
+        assertBool "Contains card-embed wrapper" ("card-embed" `T.isInfixOf` html)
+        assertBool "Contains Fatigue card name" ("Fatigue" `T.isInfixOf` html)
+        assertBool "Contains Sleep task rule" ("Sleep" `T.isInfixOf` html)
+        assertBool "Does not show Unknown card error" (not ("Unknown card:" `T.isInfixOf` html))
+    , testCase "findMissingCardRefs passes for all embedded docs and catches invalid refs" $ do
+        assertBool "Embedded card catalog is non-empty" (not (Map.null embeddedCardCatalog))
+        mapM_
+          ( \tab ->
+              assertEqual
+                ("No missing card refs in " <> show tab)
+                []
+                (findMissingCardRefs embeddedCardCatalog (lookupDoc tab))
+          )
+          allRulesTabs
+        let badDoc =
+              Pandoc
+                nullMeta
+                [ Para [Link ("", ["wikilink"], []) [Str "Nope"] ("card:DoesNotExist", "")]
+                , CodeBlock ("", ["card"], []) "AlsoMissing"
+                ]
+        assertEqual
+          "Catches both missing card link and missing card block"
+          ["DoesNotExist", "AlsoMissing"]
+          (findMissingCardRefs embeddedCardCatalog badDoc)
     ]

@@ -23,6 +23,12 @@ pandoc "$ROOT_DIR/design/rules/keyword-glossary.md" \
   -f markdown+wikilinks_title_after_pipe -t json -o "$ROOT_DIR/client/static/glossary-ast.json"
 pandoc "$ROOT_DIR/design/rules/colors-of-action.md" \
   -f markdown+wikilinks_title_after_pipe -t json -o "$ROOT_DIR/client/static/colors.json"
+pandoc "$ROOT_DIR/design/rules/reading-the-cards.md" \
+  -f markdown+wikilinks_title_after_pipe -t json -o "$ROOT_DIR/client/static/reading-the-cards.json"
+
+# 2b. Export card catalog JSON for rules embeds and hover popups
+echo "Exporting card catalog JSON..."
+"$ROOT_DIR/scripts/cardpg-static" export-cards --output "$ROOT_DIR/client/static/cards.json"
 
 # 3. Generate static HTML via cardpg-static
 echo "Generating Reflex-native static rules HTML..."

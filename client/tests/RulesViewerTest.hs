@@ -40,11 +40,13 @@ tests =
         , testCase "embeddedDocs has valid non-empty ASTs for all tabs" $ do
             let (Pandoc _ rBlocks) = lookupDoc TabCoreRules
             assertBool "Core rules has AST blocks" (not (null rBlocks))
+            let (Pandoc _ rtcBlocks) = lookupDoc TabReadingTheCards
+            assertBool "Reading the Cards has AST blocks" (not (null rtcBlocks))
             let (Pandoc _ gBlocks) = lookupDoc TabGlossary
             assertBool "Glossary has AST blocks" (not (null gBlocks))
             let (Pandoc _ cBlocks) = lookupDoc TabColors
             assertBool "Colors has AST blocks" (not (null cBlocks))
-            assertEqual "Map contains all 3 tabs" 3 (Map.size embeddedDocs)
+            assertEqual "Map contains all 4 tabs" 4 (Map.size embeddedDocs)
         ]
     , testGroup
         "Frontend.Rules.Viewer (In-App Rules Modal)"
@@ -57,6 +59,9 @@ tests =
             assertBool "Contains rules-backdrop" ("data-testid=\"rules-backdrop\"" `T.isInfixOf` html)
             assertBool "Contains rules-viewer-modal" ("data-testid=\"rules-viewer-modal\"" `T.isInfixOf` html)
             assertBool "Contains Core Rules tab button" ("data-testid=\"tab-core-rules\"" `T.isInfixOf` html)
+            assertBool
+              "Contains Reading the Cards tab button"
+              ("data-testid=\"tab-reading-the-cards\"" `T.isInfixOf` html)
             assertBool "Contains Glossary tab button" ("data-testid=\"tab-glossary\"" `T.isInfixOf` html)
             assertBool "Contains Colors tab button" ("data-testid=\"tab-colors\"" `T.isInfixOf` html)
             assertBool "Contains close button" ("data-testid=\"close-rules-viewer\"" `T.isInfixOf` html)
@@ -72,7 +77,7 @@ tests =
             let html = decodeUtf8 htmlBytes
             assertBool "Renders modal on open event" ("rules-viewer-modal" `T.isInfixOf` html)
         , testCase "rulesViewerWidgetWithConfig marks target keyword active-kw with game-kw-tooltip" $ do
-            (_, htmlBytes) <- renderStatic (rulesViewerWidgetWithConfig TabCoreRules (Just "Passive") never)
+            (_, htmlBytes) <- renderStatic (rulesViewerWidgetWithConfig TabCoreRules (Just "Crisis Time") never)
             let html = decodeUtf8 htmlBytes
             assertBool "Contains active-kw on target keyword" ("active-kw" `T.isInfixOf` html)
             assertBool "Contains game-kw-tooltip class" ("game-kw-tooltip" `T.isInfixOf` html)
@@ -96,11 +101,11 @@ tests =
                 htmlYellow = decodeUtf8 htmlYellowBytes
                 htmlBlue = decodeUtf8 htmlBlueBytes
             assertBool "Red has border-red-6" ("border-red-6" `T.isInfixOf` htmlRed)
-            assertBool "Red has rubyGrad square" ("rubyGrad" `T.isInfixOf` htmlRed)
+            assertBool "Red has ruby square" ("data-icon=\"ruby\"" `T.isInfixOf` htmlRed)
             assertBool "Yellow has border-yellow-5" ("border-yellow-5" `T.isInfixOf` htmlYellow)
-            assertBool "Yellow has topazGrad circle" ("topazGrad" `T.isInfixOf` htmlYellow)
+            assertBool "Yellow has topaz circle" ("data-icon=\"topaz\"" `T.isInfixOf` htmlYellow)
             assertBool "Blue has border-blue-5" ("border-blue-5" `T.isInfixOf` htmlBlue)
-            assertBool "Blue has sapphireGrad diamond" ("sapphireGrad" `T.isInfixOf` htmlBlue)
+            assertBool "Blue has sapphire diamond" ("data-icon=\"sapphire\"" `T.isInfixOf` htmlBlue)
         , testCase
             "Card renderInline Wikilink with piped alias renders display on badge and canonical in tooltip"
             $ do

@@ -22,6 +22,7 @@ module Frontend.Render.Pandoc
   , renderInteractiveWikilink
   , renderInteractiveWikilinkText
   , renderCardBlock
+  , findMissingCardRefs
   , headerStyle
   , paraStyle
   , blockquoteStyle
@@ -30,6 +31,8 @@ module Frontend.Render.Pandoc
   , hrStyle
   , codeBlockStyle
   , inlineCodeStyle
+  , inlineDslStyle
+  , cardPopoverStyle
   , kwStaticStyle
   , kwBadgeStyle
   , tooltipCardStyle
@@ -39,11 +42,15 @@ import Control.Monad (forM_, unless)
 import Data.List.NonEmpty qualified as NE
 import Data.Map.Strict (Map)
 import Data.Map.Strict qualified as Map
+import Data.Maybe (isNothing)
 import Data.Text (Text)
 import Data.Text qualified as T
 import Reflex.Dom.Core hiding (Link, Space)
+import Text.Megaparsec (eof, parseMaybe)
 import Text.Pandoc.Definition
 
+import Core.Card (CustomCard, customCardNameText)
+import Core.DSL (toText)
 import Core.Glossary
   ( Glossary
   , GlossaryEntry (..)
@@ -53,38 +60,49 @@ import Core.Glossary
   , summaryText
   , toSlug
   )
-import Core.Language (TextStyle (..))
-import Core.NonEmptyText (getRawText)
-import Core.RichText (RichText, getInlines)
+import Core.RichText (getInlines)
 import Core.RichText qualified as CoreRichText
 import Core.Stats (Difficulty (..), StatValue (..))
 import Core.Util (tshow)
+import Frontend.Card (renderCustomCardWith)
 import Frontend.Render.Common (IconMode (..), renderResourceType)
+import Frontend.Render.Rules (tryRenderInlineDsl)
+import Frontend.Render.Wikilink
+  ( RenderMode (..)
+  , inlineCodeStyle
+  , kwBadgeStyle
+  , kwStaticStyle
+  , linkStyle
+  , renderInteractiveWikilinkContent
+  , strongStyle
+  , tooltipCardStyle
+  )
+import Frontend.Render.Wikilink qualified as Wikilink
+import Frontend.Rules.Data (lookupCard)
+import Frontend.Style qualified as Style (standardCardSize)
 import Frontend.Style.Common (classNames, divS, elS)
 import Frontend.Style.DSL qualified as S
-import Frontend.Svg (renderCircle, renderDiamond, renderSquare)
 
 --------------------------------------------------------------------------------
 -- Rendering Environment
 --------------------------------------------------------------------------------
 
-data RenderMode = RenderStatic | RenderInteractive
-  deriving (Show, Eq)
-
 data RenderEnv = RenderEnv
   { glossary :: Glossary
   , renderMode :: RenderMode
   , activeKeyword :: Maybe Text
+  , cardCatalog :: Map Text CustomCard
   }
   deriving (Show, Eq)
 
--- | Construct a default rendering environment with an empty glossary.
+-- | Construct a default rendering environment with an empty glossary and card catalog.
 defaultRenderEnv :: RenderMode -> RenderEnv
 defaultRenderEnv mode =
   RenderEnv
     { glossary = mkGlossary mempty
     , renderMode = mode
     , activeKeyword = Nothing
+    , cardCatalog = Map.empty
     }
 
 --------------------------------------------------------------------------------
@@ -189,27 +207,44 @@ codeTextPreStyle =
     <> S.textGoldBright
     <> S.textSm
 
-inlineCodeStyle :: S.Style
-inlineCodeStyle =
-  S.fontMono
-    <> S.textGoldBright
+inlineDslStyle :: S.Style
+inlineDslStyle =
+  S.cls "game-dsl-inline"
+    <> S.fontLora
+    <> S.text S.Gray 1
     <> S.textSm
-    <> S.px S.S1
+    <> S.px S.S2
     <> S.py S.S0_5
     <> S.rounded
     <> S.border1
-    <> S.borderStoneMed
+    <> S.css "border-solid" "border-style" "solid"
+    <> S.borderGoldMuted
     <> S.bgStoneDark
 
-strongStyle :: S.Style
-strongStyle =
-  S.fontBold
-    <> S.text S.Gray 1
+cardPopoverStyle :: S.Style
+cardPopoverStyle =
+  S.cls "game-card-popover"
+    <> S.absolute
+    <> S.z 50
+    <> S.hidden
+    <> S.groupHoverBlock
+    <> S.bottomFull
+    <> S.left0
+    <> S.mb S.S2
+    <> S.shadow2Xl
+    <> S.textLeft
 
-linkStyle :: S.Style
-linkStyle =
-  S.text S.Blue 4
-    <> S.hover S.underline
+missingCardChipStyle :: S.Style
+missingCardChipStyle =
+  S.bgStoneDark
+    <> S.border1
+    <> S.border S.Red 6
+    <> S.rounded
+    <> S.px S.S2
+    <> S.py S.S0_5
+    <> S.text S.Red 4
+    <> S.textSm
+    <> S.inlineBlock
 
 tableStyle :: S.Style
 tableStyle =
@@ -254,43 +289,6 @@ defDescStyle =
     <> S.mb S.S2
     <> S.text S.Gray 2
 
-kwStaticStyle :: S.Style
-kwStaticStyle =
-  S.textGoldBright
-    <> S.hover S.underline
-    <> S.cursorPointer
-
-kwBadgeStyle :: S.Style
-kwBadgeStyle =
-  S.bgStoneDark
-    <> S.border1
-    <> S.borderGoldMuted
-    <> S.rounded
-    <> S.px S.S2
-    <> S.py S.S0_5
-    <> S.textGoldBright
-    <> S.textSm
-    <> S.inlineBlock
-
-tooltipCardStyle :: S.Style
-tooltipCardStyle =
-  S.cls "game-kw-tooltip"
-    <> S.absolute
-    <> S.z 50
-    <> S.hidden
-    <> S.groupHoverBlock
-    <> S.bottomFull
-    <> S.left0
-    <> S.mb S.S2
-    <> S.w (S.Rem 18)
-    <> S.p S.S3
-    <> S.roundedLg
-    <> S.border1
-    <> S.borderGoldMuted
-    <> S.bgStoneDark
-    <> S.shadowXl
-    <> S.textLeft
-
 --------------------------------------------------------------------------------
 -- Helpers
 --------------------------------------------------------------------------------
@@ -328,29 +326,89 @@ isCardBlock :: Attr -> Bool
 isCardBlock (cId, classes, _) =
   "card" `elem` classes || cId == "card"
 
--- | Render a fenced card block.
--- Placeholder implementation for Phase 2, dispatching to card art renderer in Phase 4.
+-- | Extract the card identifier from a fenced ```card block.
+extractCardBlockId :: Attr -> Text -> Text
+extractCardBlockId (cId, classes, kvs) codeText =
+  case lookup "id" kvs of
+    Just cid -> T.strip cid
+    Nothing ->
+      let stripped = T.strip codeText
+          firstLine = case T.lines stripped of
+            (l : _) -> T.strip l
+            [] -> ""
+       in if not (T.null firstLine)
+            then firstLine
+            else
+              if not (T.null cId) && cId /= "card"
+                then cId
+                else case filter (/= "card") classes of
+                  (c : _) -> c
+                  [] -> "unknown"
+
+-- | Render a fenced card block by looking up the card in RenderEnv's cardCatalog.
 renderCardBlock :: (DomBuilder t m) => RenderEnv -> Attr -> Text -> m ()
-renderCardBlock _env (cId, classes, kvs) codeText = do
-  let cardId = case lookup "id" kvs of
-        Just cid -> cid
-        Nothing ->
-          let firstWord = case T.words (T.strip codeText) of
-                (w : _) -> w
-                [] -> ""
-           in if not (T.null firstWord)
-                then firstWord
-                else
-                  if not (T.null cId) && cId /= "card"
-                    then cId
-                    else case filter (/= "card") classes of
-                      (c : _) -> c
-                      [] -> "unknown"
-  elAttr "div" ("class" =: "card-embed" <> "data-card-id" =: cardId) $ do
-    divS (S.p S.S4 <> S.border1 <> S.borderGoldMuted <> S.roundedLg <> S.bgStoneDark <> S.my S.S3) $ do
-      elS "span" (S.fontCinzel <> S.textGoldBright <> S.textSm) $
-        text $
-          "Card: " <> cardId
+renderCardBlock env attr codeText = do
+  let cardId = extractCardBlockId attr codeText
+  case lookupCard cardId env.cardCatalog of
+    Just card ->
+      elAttr "div" ("class" =: ("card-embed " <> classNames (S.my S.S4)) <> "data-card-id" =: cardId) $
+        divS Style.standardCardSize $
+          renderCustomCardWith def card
+    Nothing ->
+      elAttr "div" ("class" =: "card-embed" <> "data-card-id" =: cardId) $ do
+        divS (S.p S.S4 <> S.border1 <> S.border S.Red 6 <> S.roundedLg <> S.bgStoneDark <> S.my S.S3) $ do
+          elS "span" (S.fontCinzel <> S.text S.Red 4 <> S.textSm) $
+            text $
+              "Unknown card: " <> cardId
+
+-- | Collect all [[card:...]] and ```card references in a Pandoc document that
+-- are missing from the provided card catalog.
+findMissingCardRefs :: Map Text CustomCard -> Pandoc -> [Text]
+findMissingCardRefs catalog (Pandoc _ blocks) = concatMap walkBlock blocks
+  where
+    checkKey k = [k | isNothing (lookupCard k catalog)]
+    walkBlock = \case
+      Plain inlines -> concatMap walkInline inlines
+      Para inlines -> concatMap walkInline inlines
+      LineBlock lines' -> concatMap (concatMap walkInline) lines'
+      CodeBlock attr codeText
+        | isCardBlock attr -> checkKey (extractCardBlockId attr codeText)
+        | otherwise -> []
+      BlockQuote bs -> concatMap walkBlock bs
+      OrderedList _ items -> concatMap (concatMap walkBlock) items
+      BulletList items -> concatMap (concatMap walkBlock) items
+      DefinitionList defs ->
+        concatMap (\(t, dss) -> concatMap walkInline t ++ concatMap (concatMap walkBlock) dss) defs
+      Header _ _ inlines -> concatMap walkInline inlines
+      Table _ _ _ (TableHead _ hrows) tbodys (TableFoot _ frows) ->
+        concatMap walkRow hrows
+          ++ concatMap (\(TableBody _ _ _ rows) -> concatMap walkRow rows) tbodys
+          ++ concatMap walkRow frows
+      Div _ bs -> concatMap walkBlock bs
+      Figure _ (Caption _ cbs) bs -> concatMap walkBlock cbs ++ concatMap walkBlock bs
+      _ -> []
+
+    walkRow (Row _ cells) = concatMap (\(Cell _ _ _ _ bs) -> concatMap walkBlock bs) cells
+
+    walkInline = \case
+      Emph is -> concatMap walkInline is
+      Underline is -> concatMap walkInline is
+      Strong is -> concatMap walkInline is
+      Strikeout is -> concatMap walkInline is
+      Superscript is -> concatMap walkInline is
+      Subscript is -> concatMap walkInline is
+      SmallCaps is -> concatMap walkInline is
+      Quoted _ is -> concatMap walkInline is
+      Cite _ is -> concatMap walkInline is
+      Link attr is (url, _)
+        | isWikilink attr
+        , Just cardKey <- T.stripPrefix "card:" url ->
+            checkKey cardKey ++ concatMap walkInline is
+        | otherwise -> concatMap walkInline is
+      Image _ is _ -> concatMap walkInline is
+      Note bs -> concatMap walkBlock bs
+      Span _ is -> concatMap walkInline is
+      _ -> []
 
 -- | Convert Pandoc ListAttributes to HTML ol attributes.
 orderedListAttrs :: ListAttributes -> Map Text Text
@@ -383,7 +441,8 @@ renderBlock env = \case
   Plain inlines ->
     renderInlines env inlines
   Para inlines ->
-    elS "p" paraStyle $ renderInlines env inlines
+    let paraTag = if containsCardLink inlines then "div" else "p"
+     in elS paraTag paraStyle $ renderInlines env inlines
   LineBlock lines' ->
     forM_ lines' $ \lineInlines -> do
       renderInlines env lineInlines
@@ -457,34 +516,26 @@ renderBlock env = \case
 isWikilink :: Attr -> Bool
 isWikilink (_, classes, _) = "wikilink" `elem` classes
 
--- | Colors of Action associated with keyword terms.
-data ActionColor = RedAction | YellowAction | BlueAction
-  deriving (Show, Eq)
-
-termActionColor :: Text -> Maybe GlossaryEntry -> Maybe ActionColor
-termActionColor term mEntry
-  | norm == "red" || slug == Just "red" || canon == Just "red" = Just RedAction
-  | norm == "yellow" || slug == Just "yellow" || canon == Just "yellow" = Just YellowAction
-  | norm == "blue" || slug == Just "blue" || canon == Just "blue" = Just BlueAction
-  | otherwise = Nothing
+-- | Check whether a list of Pandoc inlines contains a [[card:...]] link.
+-- Used to avoid placing block-level card popover markup inside an HTML <p>,
+-- which browsers would otherwise auto-close and split across lines.
+containsCardLink :: [Inline] -> Bool
+containsCardLink = any go
   where
-    norm = T.toLower (T.strip term)
-    slug = fmap (.slug) mEntry
-    canon = fmap (T.toLower . (.canonical)) mEntry
-
-renderActionColorChip :: (DomBuilder t m) => ActionColor -> m ()
-renderActionColorChip = \case
-  RedAction ->
-    divS (S.w S.S6 <> S.h S.S6 <> S.border1 <> S.border S.Red 6 <> S.rounded <> S.p S.S0_5 <> S.my S.S1) $
-      renderSquare (S.text S.Red 6) Nothing
-  YellowAction ->
-    divS
-      (S.w S.S6 <> S.h S.S6 <> S.border1 <> S.border S.Yellow 5 <> S.rounded <> S.p S.S0_5 <> S.my S.S1)
-      $ renderCircle (S.text S.Yellow 5) Nothing
-  BlueAction ->
-    divS
-      (S.w S.S6 <> S.h S.S6 <> S.border1 <> S.border S.Blue 5 <> S.rounded <> S.p S.S0_5 <> S.my S.S1)
-      $ renderDiamond (S.text S.Blue 5) Nothing
+    go = \case
+      Link attr is (url, _) ->
+        (isWikilink attr && "card:" `T.isPrefixOf` url) || containsCardLink is
+      Emph is -> containsCardLink is
+      Underline is -> containsCardLink is
+      Strong is -> containsCardLink is
+      Strikeout is -> containsCardLink is
+      Superscript is -> containsCardLink is
+      Subscript is -> containsCardLink is
+      SmallCaps is -> containsCardLink is
+      Quoted _ is -> containsCardLink is
+      Cite _ is -> containsCardLink is
+      Span _ is -> containsCardLink is
+      _ -> False
 
 -- | Render a resolved or unresolved wikilink according to the current RenderMode.
 renderWikilink :: (DomBuilder t m) => RenderEnv -> Text -> [Inline] -> Maybe GlossaryEntry -> m ()
@@ -512,74 +563,69 @@ renderStaticWikilink env target inlines mEntry = do
       then text target
       else renderInlines env inlines
 
--- | Render RichText inside a tooltip hover card, rendering keyword references
--- as styled highlight spans rather than spawning nested interactive popovers.
-renderTooltipRichText :: (DomBuilder t m) => RichText -> m ()
-renderTooltipRichText rt = mapM_ renderTooltipInline (NE.toList (getInlines rt))
-
-renderTooltipInline :: (DomBuilder t m) => CoreRichText.Inline -> m ()
-renderTooltipInline = \case
-  CoreRichText.TextRun mStyle content ->
-    case mStyle of
-      Nothing -> text (getRawText content)
-      Just Bold -> elS "strong" strongStyle $ text (getRawText content)
-      Just Italic -> el "em" $ text (getRawText content)
-      Just GameKeyword -> elS "code" inlineCodeStyle $ text (getRawText content)
-  CoreRichText.Wikilink target mLabel ->
-    let displayTxt = maybe (getRawText target) getRawText mLabel
-     in elS "span" (S.textGoldBright <> S.fontBold) (text displayTxt)
-  CoreRichText.MarkdownLink target label ->
-    elAttr
-      "a"
-      ("href" =: getRawText target <> "class" =: classNames linkStyle)
-      (text (getRawText label))
-  CoreRichText.Break ->
-    el "br" (pure ())
-  CoreRichText.ColorValue v ->
-    renderResourceType IconInline v.color (Just (tshow v.value))
-  CoreRichText.DifficultyValue d ->
-    renderResourceType IconInline d.attribute (Just (tshow d.value))
-
 -- | Interactive mode rendering: emits an interactive popover / tooltip component
 -- with an inline badge chip and a hover/focus-revealed tooltip card.
 renderInteractiveWikilink
   :: (DomBuilder t m) => RenderEnv -> Text -> [Inline] -> Maybe GlossaryEntry -> m ()
-renderInteractiveWikilink env target inlines mEntry = do
-  let catName = maybe "Keyword" (.category) mEntry
-      mActionColor = termActionColor target mEntry
-      isActive = case env.activeKeyword of
-        Nothing -> False
-        Just "all" -> True
-        Just kw -> kw == target
-      wrapStyle =
-        S.relative
-          <> S.inlineBlock
-          <> S.cls "group"
-          <> S.cursorPointer
-          <> (if isActive then S.cls "active-kw" else mempty)
-      displayName = case mEntry of
-        Just entry | entry.canonical /= target -> entry.canonical <> " (" <> target <> ")"
-        _ -> target
-  elAttr "span" ("class" =: ("game-kw-interactive " <> classNames wrapStyle) <> "tabindex" =: "0") $ do
-    elAttr "span" ("class" =: ("game-kw-badge " <> classNames kwBadgeStyle)) $
-      if null inlines
-        then text target
-        else renderInlines env inlines
-    divS tooltipCardStyle $ do
-      divS (S.flexRow <> S.justifyBetween <> S.itemsCenter <> S.gap S.S2 <> S.mb S.S1) $ do
-        elS "span" (S.fontCinzel <> S.textGoldBright <> S.textSm <> S.fontBold) (text displayName)
-        elS "span" (S.textXs <> S.text S.Gray 4 <> S.uppercase <> S.trackingWider) (text catName)
-      forM_ mActionColor renderActionColorChip
-      divS (S.fontLora <> S.text S.Gray 2 <> S.leadingRelaxed <> S.textSm) $ do
-        case mEntry of
-          Just entry -> renderTooltipRichText entry.summary
-          Nothing -> text ("Rules keyword: " <> target)
+renderInteractiveWikilink env target inlines =
+  renderInteractiveWikilinkContent
+    env.activeKeyword
+    target
+    (if null inlines then text target else renderInlines env inlines)
 
 -- | Interactive mode rendering helper for plain text display labels.
 renderInteractiveWikilinkText
   :: (DomBuilder t m) => RenderEnv -> Text -> Text -> Maybe GlossaryEntry -> m ()
-renderInteractiveWikilinkText env target dispText =
-  renderInteractiveWikilink env target [Str dispText]
+renderInteractiveWikilinkText env =
+  Wikilink.renderInteractiveWikilinkText env.activeKeyword
+
+-- | Render a [[card:...]] wikilink with a pure-CSS hover/focus card popover.
+renderCardLink :: (DomBuilder t m) => RenderEnv -> Text -> [Inline] -> m ()
+renderCardLink env cardKey inlines =
+  case lookupCard cardKey env.cardCatalog of
+    Nothing ->
+      elAttr
+        "span"
+        ("class" =: ("game-card-missing " <> classNames missingCardChipStyle))
+        (text ("Unknown card: " <> cardKey))
+    Just card -> do
+      let wrapStyle = S.relative <> S.inlineBlock <> S.cls "group" <> S.cursorPointer
+          badgeContent =
+            if null inlines || stringifyInlines inlines == ("card:" <> cardKey)
+              then text (customCardNameText card)
+              else renderInlines env inlines
+      elAttr
+        "span"
+        ( "class" =: ("game-card-link " <> classNames wrapStyle)
+            <> "tabindex" =: "0"
+            <> "data-card-key" =: cardKey
+        )
+        $ do
+          elAttr "span" ("class" =: ("game-card-badge " <> classNames kwBadgeStyle)) badgeContent
+          divS cardPopoverStyle $
+            divS Style.standardCardSize $
+              renderCustomCardWith def card
+
+-- | Render a Pandoc Str, converting bare {Red}/{Yellow}/{Blue} or stat/difficulty
+-- tokens into inline SVG icons while preserving surrounding prose.
+renderProseStr :: (DomBuilder t m) => Text -> m ()
+renderProseStr t
+  | T.any (== '{') t =
+      case parseMaybe (CoreRichText.richTextParserWith [';'] <* eof) t of
+        Just rt | any isColorInline (NE.toList (getInlines rt)) ->
+          forM_ (NE.toList (getInlines rt)) $ \case
+            CoreRichText.ColorSymbol r -> renderResourceType IconInline r Nothing
+            CoreRichText.ColorValue v -> renderResourceType IconInline v.color (Just (tshow v.value))
+            CoreRichText.DifficultyValue d -> renderResourceType IconInline d.attribute (Just (tshow d.value))
+            other -> text (toText (CoreRichText.RichText (other NE.:| [])))
+        _ -> text t
+  | otherwise = text t
+  where
+    isColorInline = \case
+      CoreRichText.ColorSymbol _ -> True
+      CoreRichText.ColorValue _ -> True
+      CoreRichText.DifficultyValue _ -> True
+      _ -> False
 
 -- | Render a list of Pandoc inlines.
 renderInlines :: (DomBuilder t m) => RenderEnv -> [Inline] -> m ()
@@ -589,7 +635,7 @@ renderInlines env = mapM_ (renderInline env)
 renderInline :: (DomBuilder t m) => RenderEnv -> Inline -> m ()
 renderInline env = \case
   Str t ->
-    text t
+    renderProseStr t
   Emph inlines ->
     el "em" $ renderInlines env inlines
   Strong inlines ->
@@ -614,8 +660,13 @@ renderInline env = \case
     text "”"
   Cite _ inlines ->
     renderInlines env inlines
-  Code attr codeText ->
-    elSAttr "code" inlineCodeStyle attr (text codeText)
+  Code attr@(_, classes, _) codeText
+    | "literal" `elem` classes || "raw" `elem` classes ->
+        elSAttr "code" inlineCodeStyle attr (text codeText)
+    | Just dslWidget <- tryRenderInlineDsl codeText ->
+        elSAttr "span" inlineDslStyle attr dslWidget
+    | otherwise ->
+        elSAttr "code" inlineCodeStyle attr (text codeText)
   Space ->
     text " "
   SoftBreak ->
@@ -628,7 +679,9 @@ renderInline env = \case
     text rawText
   Link attr inlines (url, title)
     | isWikilink attr ->
-        renderWikilink env url inlines (lookupGlossary url env.glossary)
+        case T.stripPrefix "card:" url of
+          Just cardKey -> renderCardLink env cardKey inlines
+          Nothing -> renderWikilink env url inlines (lookupGlossary url env.glossary)
     | otherwise ->
         let extraAttrs =
               ("href" =: url)

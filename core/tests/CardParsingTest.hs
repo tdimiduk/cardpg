@@ -32,9 +32,9 @@ import Core.Card
   )
 import Core.DSL (parseText, toText)
 import Core.NonEmptyText (getRawText, unsafeNonEmptyText)
-import Core.RichText (unsafeSimpleString)
+import Core.RichText (Inline (..), RichText, getInlines, unsafeSimpleString)
 import Core.Rules (AttackDef (..), Requirement (..), Rule (..), TaskDef (..))
-import Core.Stats (Difficulty (..), ResourceType (..), StackPower (..), Stats (..))
+import Core.Stats (Difficulty (..), ResourceType (..), StackPower (..), StatValue (..), Stats (..))
 import Core.Time (Duration (..), TimeUnit (..))
 
 test_cardParsing :: IO TestTree
@@ -53,6 +53,7 @@ test_cardParsing = do
       , testGroup "Deck Entry Resolution" deckResolutionTests
       , testGroup "Actor File Parsing & Roundtrip" fileTests
       , testGroup "Attack & Task DSL Rules" attackAndTaskDslTests
+      , testGroup "RichText ColorSymbol Parsing & Roundtrip" colorSymbolRichTextTests
       ]
 
 sampleMasterYaml :: BS.ByteString
@@ -437,4 +438,30 @@ attackAndTaskDslTests =
             Left _ -> pure ()
             Right r -> assertFailure $ "Expected parse failure for malformed duration, but parsed: " ++ show r
       ]
+  ]
+
+colorSymbolRichTextTests :: [TestTree]
+colorSymbolRichTextTests =
+  [ testCase "Parses bare {Red}, {Yellow}, {Blue} as ColorSymbol and roundtrips" $ do
+      forM_
+        [ ("{Red}", Red)
+        , ("{Yellow}", Yellow)
+        , ("{Blue}", Blue)
+        ]
+        $ \(raw, expectedColor) -> do
+          case parseText raw :: Either String RichText of
+            Left err -> assertFailure $ "Failed parsing " ++ show raw ++ ": " ++ err
+            Right rt -> do
+              NE.toList (getInlines rt) @?= [ColorSymbol expectedColor]
+              toText rt @?= raw
+  , testCase "Does not interfere with {Red: 2}, {Blue} 9, or plain {unknown} braces" $ do
+      case parseText "{Red: 2} and {Blue} 9 and {unknown}" :: Either String RichText of
+        Left err -> assertFailure $ "Failed parsing mixed rich text: " ++ err
+        Right rt ->
+          NE.toList (getInlines rt)
+            @?= [ ColorValue (StatValue 2 Red)
+                , TextRun Nothing (unsafeNonEmptyText " and ")
+                , DifficultyValue (Difficulty Blue 9)
+                , TextRun Nothing (unsafeNonEmptyText " and {unknown}")
+                ]
   ]

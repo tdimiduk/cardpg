@@ -64,27 +64,32 @@ renderLabel (Just t) = do
     )
     $ text t
 
--- | Higher-order parameterized SVG shape builder that handles viewBox scaffolding, defs, and labeling.
+-- | Higher-order parameterized SVG shape builder that handles viewBox scaffolding and labeling.
+-- Avoids document-global <defs> IDs (gradients/filters) so icons render reliably even when
+-- earlier instances exist inside display:none containers (e.g., hidden tooltips or popovers).
 renderSvgShape
   :: (DomBuilder t m)
-  => Style
+  => Text
+  -- ^ Semantic icon identifier (emitted as data-icon)
+  -> Text
+  -- ^ Inline CSS filter (e.g. drop-shadow)
+  -> Style
   -- ^ Extra classes
   -> Maybe Text
   -- ^ Label text
   -> m ()
-  -- ^ Gradient and filter definitions
-  -> m ()
   -- ^ SVG shape rendering block (e.g. rect, circle, polygon)
   -> m ()
-renderSvgShape extraStyle mLabel defsBuilder shapeBuilder = do
+renderSvgShape iconName cssFilter extraStyle mLabel shapeBuilder = do
   let cls = classNames extraStyle
   svgEl
     "svg"
     ( "viewBox" =: "0 0 100 100"
         <> "class" =: cls
+        <> "data-icon" =: iconName
+        <> "style" =: ("filter: " <> cssFilter)
     )
     $ do
-      svgEl "defs" Map.empty defsBuilder
       shapeBuilder
       renderLabel mLabel
 
@@ -92,25 +97,12 @@ renderSvgShape extraStyle mLabel defsBuilder shapeBuilder = do
 renderSquare :: (DomBuilder t m) => Style -> Maybe Text -> m ()
 renderSquare extraStyle mLabel =
   renderSvgShape
+    "ruby"
+    "drop-shadow(0 2px 3px rgba(255, 75, 75, 0.5))"
     extraStyle
     mLabel
-    ( do
-        svgEl "radialGradient" ("id" =: "rubyGrad" <> "cx" =: "35%" <> "cy" =: "35%" <> "r" =: "60%") $ do
-          svgEl "stop" ("offset" =: "0%" <> "stop-color" =: "#ffa8a8") blank
-          svgEl "stop" ("offset" =: "60%" <> "stop-color" =: "#ff4b4b") blank
-          svgEl "stop" ("offset" =: "100%" <> "stop-color" =: "#c92a2a") blank
-        svgEl "filter" ("id" =: "rubyGlow") $
-          svgEl
-            "feDropShadow"
-            ( "dx" =: "0"
-                <> "dy" =: "2"
-                <> "stdDeviation" =: "3"
-                <> "flood-color" =: "#ff4b4b"
-                <> "flood-opacity" =: "0.5"
-            )
-            blank
-    )
-    ( svgEl
+    $ do
+      svgEl
         "rect"
         ( "x" =: "12.5"
             <> "y" =: "12.5"
@@ -118,72 +110,83 @@ renderSquare extraStyle mLabel =
             <> "height" =: "75"
             <> "rx" =: "12"
             <> "ry" =: "12"
-            <> "fill" =: "url(#rubyGrad)"
+            <> "fill" =: "#c92a2a"
             <> "stroke" =: "var(--color-gold-muted)"
             <> "stroke-width" =: "3"
-            <> "filter" =: "url(#rubyGlow)"
         )
         blank
-    )
+      svgEl
+        "rect"
+        ( "x" =: "17"
+            <> "y" =: "17"
+            <> "width" =: "60"
+            <> "height" =: "60"
+            <> "rx" =: "9"
+            <> "ry" =: "9"
+            <> "fill" =: "#ff4b4b"
+            <> "opacity" =: "0.85"
+        )
+        blank
+      svgEl
+        "ellipse"
+        ( "cx" =: "38"
+            <> "cy" =: "34"
+            <> "rx" =: "18"
+            <> "ry" =: "14"
+            <> "fill" =: "#ffa8a8"
+            <> "opacity" =: "0.55"
+        )
+        blank
 
 -- | Renders a circle icon (Topaz/Yellow).
 renderCircle :: (DomBuilder t m) => Style -> Maybe Text -> m ()
 renderCircle extraStyle mLabel =
   renderSvgShape
+    "topaz"
+    "drop-shadow(0 2px 3px rgba(245, 158, 11, 0.5))"
     extraStyle
     mLabel
-    ( do
-        svgEl "radialGradient" ("id" =: "topazGrad" <> "cx" =: "35%" <> "cy" =: "35%" <> "r" =: "60%") $ do
-          svgEl "stop" ("offset" =: "0%" <> "stop-color" =: "#ffec99") blank
-          svgEl "stop" ("offset" =: "75%" <> "stop-color" =: "#f59e0b") blank
-          svgEl "stop" ("offset" =: "100%" <> "stop-color" =: "#b45309") blank
-        svgEl "filter" ("id" =: "topazGlow") $
-          svgEl
-            "feDropShadow"
-            ( "dx" =: "0"
-                <> "dy" =: "2"
-                <> "stdDeviation" =: "3"
-                <> "flood-color" =: "#f59e0b"
-                <> "flood-opacity" =: "0.5"
-            )
-            blank
-    )
-    ( svgEl
+    $ do
+      svgEl
         "circle"
         ( "cx" =: "50"
             <> "cy" =: "50"
             <> "r" =: "40"
-            <> "fill" =: "url(#topazGrad)"
+            <> "fill" =: "#b45309"
             <> "stroke" =: "var(--color-gold-bright)"
             <> "stroke-width" =: "3"
-            <> "filter" =: "url(#topazGlow)"
         )
         blank
-    )
+      svgEl
+        "circle"
+        ( "cx" =: "47"
+            <> "cy" =: "47"
+            <> "r" =: "33"
+            <> "fill" =: "#f59e0b"
+            <> "opacity" =: "0.9"
+        )
+        blank
+      svgEl
+        "ellipse"
+        ( "cx" =: "39"
+            <> "cy" =: "36"
+            <> "rx" =: "16"
+            <> "ry" =: "12"
+            <> "fill" =: "#ffec99"
+            <> "opacity" =: "0.6"
+        )
+        blank
 
 -- | Renders a diamond icon (Sapphire/Blue).
 renderDiamond :: (DomBuilder t m) => Style -> Maybe Text -> m ()
 renderDiamond extraStyle mLabel =
   renderSvgShape
+    "sapphire"
+    "drop-shadow(0 2px 3px rgba(34, 139, 230, 0.5))"
     extraStyle
     mLabel
-    ( do
-        svgEl "radialGradient" ("id" =: "sapphireGrad" <> "cx" =: "35%" <> "cy" =: "35%" <> "r" =: "60%") $ do
-          svgEl "stop" ("offset" =: "0%" <> "stop-color" =: "#a5d8ff") blank
-          svgEl "stop" ("offset" =: "70%" <> "stop-color" =: "#228be6") blank
-          svgEl "stop" ("offset" =: "100%" <> "stop-color" =: "#1c7ed6") blank
-        svgEl "filter" ("id" =: "sapphireGlow") $
-          svgEl
-            "feDropShadow"
-            ( "dx" =: "0"
-                <> "dy" =: "2"
-                <> "stdDeviation" =: "3"
-                <> "flood-color" =: "#228be6"
-                <> "flood-opacity" =: "0.5"
-            )
-            blank
-    )
-    ( svgEl
+    $ do
+      svgEl
         "rect"
         ( "x" =: "19"
             <> "y" =: "19"
@@ -192,45 +195,56 @@ renderDiamond extraStyle mLabel =
             <> "rx" =: "8"
             <> "ry" =: "8"
             <> "transform" =: "rotate(45 50 50)"
-            <> "fill" =: "url(#sapphireGrad)"
+            <> "fill" =: "#1c7ed6"
             <> "stroke" =: "var(--color-silver-bright)"
             <> "stroke-width" =: "3"
-            <> "filter" =: "url(#sapphireGlow)"
         )
         blank
-    )
+      svgEl
+        "rect"
+        ( "x" =: "24"
+            <> "y" =: "24"
+            <> "width" =: "50"
+            <> "height" =: "50"
+            <> "rx" =: "6"
+            <> "ry" =: "6"
+            <> "transform" =: "rotate(45 50 50)"
+            <> "fill" =: "#228be6"
+            <> "opacity" =: "0.9"
+        )
+        blank
+      svgEl
+        "ellipse"
+        ( "cx" =: "42"
+            <> "cy" =: "36"
+            <> "rx" =: "14"
+            <> "ry" =: "11"
+            <> "fill" =: "#a5d8ff"
+            <> "opacity" =: "0.55"
+        )
+        blank
 
 -- | Renders a hexagon icon (Cost Hexagon).
 renderHexagon :: (DomBuilder t m) => Style -> Maybe Text -> m ()
 renderHexagon extraStyle mLabel =
   renderSvgShape
+    "hex"
+    "drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6))"
     extraStyle
     mLabel
-    ( do
-        svgEl
-          "linearGradient"
-          ("id" =: "hexGrad" <> "x1" =: "0%" <> "y1" =: "0%" <> "x2" =: "100%" <> "y2" =: "100%")
-          $ do
-            svgEl "stop" ("offset" =: "0%" <> "stop-color" =: "#1c1917") blank
-            svgEl "stop" ("offset" =: "100%" <> "stop-color" =: "#0c0a09") blank
-        svgEl "filter" ("id" =: "hexGlow") $
-          svgEl
-            "feDropShadow"
-            ( "dx" =: "0"
-                <> "dy" =: "3"
-                <> "stdDeviation" =: "4"
-                <> "flood-color" =: "#000000"
-                <> "flood-opacity" =: "0.6"
-            )
-            blank
-    )
-    ( svgEl
+    $ do
+      svgEl
         "polygon"
         ( "points" =: "50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5"
-            <> "fill" =: "url(#hexGrad)"
+            <> "fill" =: "#141110"
             <> "stroke" =: "var(--color-gold-bright)"
             <> "stroke-width" =: "4.5"
-            <> "filter" =: "url(#hexGlow)"
         )
         blank
-    )
+      svgEl
+        "polygon"
+        ( "points" =: "50,10 88,29 50,50 12,29"
+            <> "fill" =: "#292524"
+            <> "opacity" =: "0.45"
+        )
+        blank

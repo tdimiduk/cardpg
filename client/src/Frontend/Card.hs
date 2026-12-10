@@ -17,6 +17,7 @@ module Frontend.Card
   , renderTalentCardWith
   , renderConsequenceCardWith
   , renderEncounterCardWith
+  , renderCustomCardWith
   ) where
 
 import Data.Default (Default (..))
@@ -25,6 +26,7 @@ import Reflex.Dom.Core
 import Core.Card
   ( ConsequenceCard (..)
   , CoreCard (..)
+  , CustomCard (..)
   , EncounterCard (..)
   , ItemCard (..)
   , NatureCard (..)
@@ -232,3 +234,13 @@ renderEncounterCardWith settings c = divS (cardClasses settings) $ do
   componentS "rules" (textboxClasses settings) $ do
     renderRichText c.narrative
     mapM_ (mapM_ (el "p" . text)) c.options
+
+-- | Render any CustomCard variant with custom settings.
+renderCustomCardWith :: (DomBuilder t m) => CardSettings -> CustomCard -> m ()
+renderCustomCardWith settings = \case
+  CustomCore c -> renderCoreCardWith settings c
+  CustomItem c -> renderItemCardWith settings c
+  CustomNature c -> renderNatureCardWith settings c
+  CustomTalent c -> renderTalentCardWith settings c
+  CustomConsequence c -> renderConsequenceCardWith settings c
+  CustomEncounter c -> renderEncounterCardWith settings c

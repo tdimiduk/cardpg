@@ -39,13 +39,14 @@ iconResponsive =
     <> S.aspectSquare
     <> S.fontBold
 
--- | Inline icon (fits text line height)
+-- | Inline icon (fits text line height, vertically centered on text midline)
 iconInline :: Style
 iconInline =
   S.inlineBlock
-    <> S.css "h-0.8em" "height" "0.8em"
+    <> S.css "h-0.9em" "height" "0.9em"
     <> S.css "w-auto" "width" "auto"
-    <> S.alignTextBottom
+    <> S.css "align-middle" "vertical-align" "middle"
+    <> S.css "icon-inline-nudge" "margin-bottom" "0.1em"
 
 -- | Resource icon size
 resourceIcon :: Style

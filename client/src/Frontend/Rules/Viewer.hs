@@ -24,6 +24,7 @@ import Frontend.Render.Pandoc (RenderEnv (..), RenderMode (..), renderPandoc)
 import Frontend.Rules.Data
   ( RulesTab (..)
   , allRulesTabs
+  , embeddedCardCatalog
   , lookupDoc
   , rulesTabTitle
   )
@@ -179,7 +180,13 @@ rulesViewerWidgetWithConfig initialTab mActiveKw externalClose = do
             )
             $ do
               divS (S.maxW4Xl <> S.mxAuto) $ do
-                let env = RenderEnv{glossary = glossary, renderMode = RenderInteractive, activeKeyword = mActiveKw}
+                let env =
+                      RenderEnv
+                        { glossary = glossary
+                        , renderMode = RenderInteractive
+                        , activeKeyword = mActiveKw
+                        , cardCatalog = embeddedCardCatalog
+                        }
                 dyn_ $ ffor activeTabDyn $ \tab -> do
                   let docAst = lookupDoc tab
                   renderPandoc env docAst
@@ -193,6 +200,7 @@ rulesViewerWidgetWithConfig initialTab mActiveKw externalClose = do
 -- | Test ID helper for tab buttons.
 tabTestId :: RulesTab -> Text
 tabTestId TabCoreRules = "core-rules"
+tabTestId TabReadingTheCards = "reading-the-cards"
 tabTestId TabGlossary = "glossary"
 tabTestId TabColors = "colors"
 

@@ -11,25 +11,37 @@ module Frontend.Render.Rules
   , renderDifficulty
   , renderStatValue
   , renderResourceType
+  , tryRenderInlineDsl
   ) where
 
+import Data.List.NonEmpty qualified as NE
+import Data.Text (Text)
 import Reflex.Dom.Core hiding (Space)
+import Text.Megaparsec (eof, parseMaybe)
 
+import Core.DSL (tryChoice)
 import Core.Glossary (glossary, lookupGlossary)
 import Core.Language (TextStyle (..))
 import Core.Layout hiding (renderLayoutItem)
 import Core.NonEmptyText (getRawText)
-import Core.RichText (Inline (..), RichText (..), getInlines)
-import Core.Rules (AttackDef (..), Rule (..), layoutAttackDef, layoutRule)
+import Core.RichText (Inline (..), RichText (..), getInlines, richTextParser)
+import Core.Rules
+  ( AttackDef (..)
+  , Rule (..)
+  , attackParser
+  , generalParser
+  , layoutAttackDef
+  , layoutRule
+  , ongoingParser
+  , passiveParser
+  , taskParser
+  , triggerParser
+  )
 import Core.Stats (Difficulty (..), StatValue (..))
 import Core.Util (tshow)
 
 import Frontend.Render.Common (IconMode (..), renderResourceType)
-import Frontend.Render.Pandoc
-  ( RenderEnv (..)
-  , RenderMode (..)
-  , renderInteractiveWikilinkText
-  )
+import Frontend.Render.Wikilink (renderInteractiveWikilinkText)
 
 --------------------------------------------------------------------------------
 -- Core Rendering Primitives
@@ -55,6 +67,7 @@ renderInline (TextRun style content) =
     Just Bold -> el "b" $ text (getRawText content)
     Just Italic -> el "i" $ text (getRawText content)
     Just GameKeyword -> el "strong" $ text (getRawText content)
+renderInline (ColorSymbol r) = renderResourceType IconInline r Nothing
 renderInline (ColorValue v) = renderStatValue IconInline v
 renderInline (DifficultyValue d) = renderDifficulty IconInline d
 renderInline Break = el "br" $ pure ()
@@ -62,8 +75,7 @@ renderInline (Wikilink target mLabel) =
   let targetTxt = getRawText target
       displayTxt = maybe targetTxt getRawText mLabel
       mEntry = lookupGlossary targetTxt glossary
-      env = RenderEnv{glossary = glossary, renderMode = RenderInteractive, activeKeyword = Nothing}
-   in renderInteractiveWikilinkText env targetTxt displayTxt mEntry
+   in renderInteractiveWikilinkText Nothing targetTxt displayTxt mEntry
 renderInline (MarkdownLink target label) =
   elAttr "a" ("href" =: getRawText target) $ text (getRawText label)
 
@@ -101,3 +113,34 @@ renderAttackDef = renderLayout . layoutAttackDef
 -- | Render any Rule variant using Layout
 renderRule :: (DomBuilder t m) => Rule -> m ()
 renderRule rule = renderLayout (layoutRule rule)
+
+-- | Attempt to parse an inline code snippet as CardPG DSL (attack, structured rule,
+-- or rich text containing DSL symbols/wikilinks). Returns Nothing if the text is
+-- plain prose or a syntax template without concrete DSL tokens.
+tryRenderInlineDsl :: (DomBuilder t m) => Text -> Maybe (m ())
+tryRenderInlineDsl input =
+  case parseMaybe (attackParser <* eof) input of
+    Just atk -> Just (renderAttackDef atk)
+    Nothing ->
+      case parseMaybe (structuredRuleParser <* eof) input of
+        Just rule -> Just (renderRule rule)
+        Nothing ->
+          case parseMaybe (richTextParser <* eof) input of
+            Just rt | hasDslInline rt -> Just (renderRichText rt)
+            _ -> Nothing
+  where
+    structuredRuleParser =
+      tryChoice
+        [ RuleOngoing <$> ongoingParser
+        , RulePassive <$> passiveParser
+        , RuleTask <$> taskParser
+        , RuleTrigger <$> triggerParser
+        , RuleGeneral <$> generalParser
+        ]
+    hasDslInline rt = any isDslInline (NE.toList (getInlines rt))
+    isDslInline = \case
+      ColorSymbol _ -> True
+      ColorValue _ -> True
+      DifficultyValue _ -> True
+      Wikilink _ _ -> True
+      _ -> False

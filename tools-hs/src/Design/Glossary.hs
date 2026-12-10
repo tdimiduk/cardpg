@@ -175,6 +175,7 @@ validateGlossaryReferences entries =
             ++ "'"
         | inline <- NE.toList (getInlines e.summary)
         , Wikilink target _ <- [inline]
+        , not ("card:" `T.isPrefixOf` getRawText target)
         , isNothing (lookupGlossary (getRawText target) glossary)
         ]
    in concatMap checkEntry entries
@@ -213,6 +214,8 @@ ppInline = \case
       <> ")"
   Break ->
     "Break"
+  ColorSymbol r ->
+    "ColorSymbol " <> T.pack (show r)
   ColorValue v ->
     "ColorValue (" <> T.pack (show v) <> ")"
   DifficultyValue d ->

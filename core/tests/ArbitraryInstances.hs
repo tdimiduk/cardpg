@@ -108,6 +108,7 @@ instance Arbitrary Inline where
   arbitrary =
     oneof
       [ TextRun <$> arbitrary <*> arbitrary
+      , ColorSymbol <$> arbitrary
       , ColorValue <$> arbitrary
       , DifficultyValue <$> arbitrary
       , pure Break

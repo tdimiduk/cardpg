@@ -57,3 +57,8 @@ When authoring or editing rules documents, keep their explicit purpose and targe
    - Distinct game terms must be tagged using double-bracket wikilinks (e.g., `[[Strength]]`, `[[Defense]]`, `[[Colors]]`). All valid terms and their aliases are defined in `design/rules/keyword-glossary.md`.
    - Plurals should be written inside the brackets (e.g. `[[Colors]]`, `[[Consequences]]`, `[[Action Stacks]]`, `[[Approaches]]`) rather than splitting words with trailing suffixes; the keyword tooling automatically resolves regular plurals of canonical keywords and aliases.
    - Do not use inline code backticks (`` `Term` ``) or bold tags (`**Term**`) for game keywords. Use `keyword-mod normalize-all` to audit and normalize.
+
+5. **Card Links & DSL Syntax:**
+   - Bare color symbols in prose (`{Red}`, `{Yellow}`, `{Blue}`) and stat/difficulty tokens (`{Red: 2}`, `{Blue} 9`) render automatically as inline SVG icons.
+   - Inline code spans (`` `...` ``) that parse as CardPG attacks/rules or contain DSL tokens (`{Red}`, `{Blue} 9`, `[[Keyword]]`) render automatically with CardPG card formatting; plain code and syntax templates (e.g. `` `Attack {Color}: Strength = {Color} (+/- Mod)` ``) stay monospace. Append `{.literal}` (e.g. `` `Attack {Red}: Strength = {Red} + 2`{.literal} ``) to opt out and show raw syntax.
+   - Reference real cards from `data/cards/` with `[[card:<Name>]]` (or `[[card:<Name>|display text]]`) for a hover card popover, or a fenced ```` ```card ```` block containing the card name/ID for an inline card embed. Always inspect the actual YAML definition in `data/cards/` rather than guessing card text or stats; missing card references fail static rules generation and tests.

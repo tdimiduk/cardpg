@@ -10,7 +10,7 @@ import Control.Exception (SomeException, catch)
 import Control.Monad (forM, forM_, unless, void, when)
 import Control.Monad.Fix (MonadFix)
 import Control.Monad.IO.Class (MonadIO)
-import Data.Aeson (Result (..), Value (..), eitherDecodeFileStrict, fromJSON, toJSON)
+import Data.Aeson (Result (..), Value (..), eitherDecodeFileStrict, encode, fromJSON, toJSON)
 import Data.ByteString qualified as BS
 import Data.ByteString.Lazy qualified as BL
 import Data.Char (isAlphaNum)
@@ -38,6 +38,7 @@ import System.Directory
   , pathIsSymbolicLink
   , removePathForcibly
   )
+import System.Exit (exitFailure)
 import System.FilePath (takeBaseName, takeDirectory, takeExtension, (</>))
 import System.Process (callProcess)
 
@@ -61,6 +62,7 @@ import Core.Card
   , customCardFingerprint
   , customCardIdText
   , customCardNameText
+  , masterCardToCoreCard
   , resolveActorDeck
   )
 import Core.NonEmptyText (getRawText)
@@ -92,10 +94,11 @@ import Frontend.Game.Class (SessionState (..), runGameT)
 import Frontend.Game.Planning (StagingState (..))
 import Server.Config (loadDbConfig)
 import Server.DB (CustomCardRecord, CustomCardT (..), cardpgDb, customCards, initDB)
-import Server.Types (StorageBackend (..))
+import Server.Loader (loadLibrary)
+import Server.Types (CardLibrary (..), StorageBackend (..))
 
 import Core.Glossary (glossary)
-import Frontend.Render.Pandoc (RenderEnv (..), RenderMode (..), renderPandoc)
+import Frontend.Render.Pandoc (RenderEnv (..), RenderMode (..), findMissingCardRefs, renderPandoc)
 import Frontend.Rules.Data (RulesTab (..))
 import Frontend.Rules.Viewer (rulesViewerWidgetWithConfig)
 import Frontend.Style.Common
@@ -111,6 +114,7 @@ data Mode
   | Deck {deckPath :: FilePath, noSnapshot :: Bool}
   | Game {scenarioPath :: FilePath, noSnapshot :: Bool}
   | Rules {noSnapshot :: Bool, outputDirOverride :: Maybe FilePath}
+  | ExportCards {exportOutputPath :: FilePath}
   | SyncExport
   | SyncImport
 
@@ -175,6 +179,21 @@ optionsParser =
                 (OA.progDesc "Generate static rules documentation HTML and snapshots via Reflex DOM")
             )
           <> OA.command
+            "export-cards"
+            ( OA.info
+                ( ExportCards
+                    <$> OA.strOption
+                      ( OA.long "output"
+                          <> OA.short 'o'
+                          <> OA.metavar "PATH"
+                          <> OA.help "Output JSON path for exported card catalog"
+                          <> OA.value ("client" </> "static" </> "cards.json")
+                          <> OA.showDefault
+                      )
+                )
+                (OA.progDesc "Export all authored cards from data/cards/ to a normalized JSON catalog")
+            )
+          <> OA.command
             "sync-export"
             ( OA.info
                 (pure SyncExport)
@@ -206,6 +225,8 @@ main = do
           opts' = opts{outputDir = outDir}
       setupOutputDir outDir
       generateRules opts' ns (isJust mOutDir)
+    ExportCards outPath -> do
+      runExportCards opts outPath
     SyncExport -> do
       setupOutputDir opts.outputDir
       runSyncExport opts
@@ -642,16 +663,49 @@ data RuleDoc = RuleDoc
 ruleDocs :: [RuleDoc]
 ruleDocs =
   [ RuleDoc "Core Rules" "rules.json" "rules.html"
+  , RuleDoc "Reading the Cards" "reading-the-cards.json" "reading-the-cards.html"
   , RuleDoc "Keyword Glossary" "glossary-ast.json" "glossary.html"
   , RuleDoc "Colors of Action" "colors.json" "colors.html"
   ]
+
+buildCardCatalog :: CardLibrary -> Map.Map Text CustomCard
+buildCardCatalog lib =
+  Map.fromList $
+    concat
+      [ [(T.toLower mc.id, CustomCore (masterCardToCoreCard mc)) | mc <- Map.elems lib.masterCatalog]
+      , [ (T.toLower (getRawText mc.card.name), CustomCore (masterCardToCoreCard mc))
+        | mc <- Map.elems lib.masterCatalog
+        ]
+      , [(T.toLower (getRawText c.name), CustomNature c) | c <- lib.nature]
+      , [(T.toLower (getRawText c.name), CustomItem c) | c <- lib.items]
+      , [(T.toLower (getRawText c.name), CustomConsequence c) | c <- lib.consequences]
+      , [(T.toLower (getRawText c.name), CustomCore c) | c <- lib.statuses]
+      ]
+
+runExportCards :: Options -> FilePath -> IO ()
+runExportCards opts outPath = do
+  lib <- loadLibrary ("data" </> "cards")
+  let catalog = buildCardCatalog lib
+  createDirectoryIfMissing True (takeDirectory outPath)
+  BL.writeFile outPath (encode catalog)
+  unless opts.quiet $
+    putStrLn $
+      "Exported " <> show (Map.size catalog) <> " card index entries to " <> outPath
 
 generateRules :: Options -> Bool -> Bool -> IO ()
 generateRules opts skipSnapshot isCustomOutDir = do
   unless opts.quiet $ putStrLn "Generating static rules documentation..."
 
-  let env = RenderEnv{glossary = glossary, renderMode = RenderStatic, activeKeyword = Nothing}
-  forM_ ruleDocs $ \doc -> do
+  lib <- loadLibrary ("data" </> "cards")
+  let catalog = buildCardCatalog lib
+      env =
+        RenderEnv
+          { glossary = glossary
+          , renderMode = RenderStatic
+          , activeKeyword = Nothing
+          , cardCatalog = catalog
+          }
+  missingPerDoc <- forM ruleDocs $ \doc -> do
     let astCandidates =
           [ opts.outputDir </> doc.astJsonPath
           , "client" </> "static" </> doc.astJsonPath
@@ -662,12 +716,15 @@ generateRules opts skipSnapshot isCustomOutDir = do
       Nothing -> do
         putStrLn $
           "Error: AST JSON not found for " <> T.unpack doc.docTitle <> " (" <> doc.astJsonPath <> ")"
+        pure []
       Just astPath -> do
         mAst <- eitherDecodeFileStrict astPath
         case mAst of
           Left err -> do
             putStrLn $ "Error decoding AST JSON from " <> astPath <> ": " <> err
+            pure []
           Right (ast :: Pandoc) -> do
+            let missing = findMissingCardRefs catalog ast
             unless opts.quiet $ putStrLn $ "Rendering " <> T.unpack doc.docTitle <> "..."
             (_, bodyBytes) <- renderStatic (renderPandoc env ast)
             let outPath = opts.outputDir </> doc.outHtmlName
@@ -682,6 +739,14 @@ generateRules opts skipSnapshot isCustomOutDir = do
                   outPng = opts.outputDir </> takeBaseName doc.outHtmlName <> ".png"
               takeScreenshot absHtml outPng 1200 1600
               unless opts.quiet $ putStrLn $ "Snapshot saved to " <> outPng
+            pure [(doc.docTitle, ref) | ref <- missing]
+
+  let allMissing = concat missingPerDoc
+  unless (null allMissing) $ do
+    putStrLn "Error: Missing card references in rules documents:"
+    forM_ allMissing $ \(title, ref) ->
+      putStrLn $ "  - " <> T.unpack title <> ": " <> T.unpack ref
+    exitFailure
 
   -- Also generate an in-app rules viewer modal snapshot with the active keyword popup when not compiling docs to static
   unless isCustomOutDir $ do
@@ -689,7 +754,7 @@ generateRules opts skipSnapshot isCustomOutDir = do
         modalOutPng = opts.outputDir </> "rules_viewer_modal.png"
     writeStaticPage
       modalOutHtml
-      (void (rulesViewerWidgetWithConfig TabCoreRules (Just "Passive") never))
+      (void (rulesViewerWidgetWithConfig TabCoreRules (Just "Crisis Time") never))
     unless skipSnapshot $ do
       unless opts.quiet $ putStrLn "Taking screenshot for rules viewer modal..."
       currentDir <- getCurrentDirectory
@@ -742,6 +807,7 @@ renderDocPage docTitle renderedBody =
         , "<body class=\"" <> bodyClass <> "\">"
         , "  <nav class=\"" <> navClass <> "\">"
         , "    <a href=\"rules.html\" class=\"" <> navLinkClass <> "\">Core Rules</a>"
+        , "    <a href=\"reading-the-cards.html\" class=\"" <> navLinkClass <> "\">Reading the Cards</a>"
         , "    <a href=\"glossary.html\" class=\"" <> navLinkClass <> "\">Keyword Glossary</a>"
         , "    <a href=\"colors.html\" class=\"" <> navLinkClass <> "\">Colors of Action</a>"
         , "  </nav>"

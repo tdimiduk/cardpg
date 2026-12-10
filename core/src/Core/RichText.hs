@@ -38,7 +38,15 @@ import Core.NonEmptyText
   , takeWhilePNonEmpty
   , unsafeNonEmptyText
   )
-import Core.Stats (Difficulty (..), StatValue, difficultyParser, parseStatValue, toTextResourceType)
+import Core.Stats
+  ( Difficulty (..)
+  , ResourceType
+  , StatValue
+  , canonicalResource
+  , difficultyParser
+  , parseStatValue
+  , toTextResourceType
+  )
 import Core.Util (tshow)
 
 --------------------------------------------------------------------------------
@@ -50,6 +58,9 @@ data Inline
   = TextRun
       { style :: Maybe TextStyle
       , content :: NonEmptyText
+      }
+  | ColorSymbol
+      { resource :: ResourceType
       }
   | ColorValue
       { value :: StatValue
@@ -152,6 +163,7 @@ instance IsString RichText where
 toTextInline :: Inline -> Text
 toTextInline (TextRun (Just s) content) = wrapped (styleDelimiter s) $ getRawText content
 toTextInline (TextRun Nothing content) = getRawText content
+toTextInline (ColorSymbol r) = toTextResourceType r
 toTextInline (ColorValue power) = toText power
 toTextInline (DifficultyValue (Difficulty a v)) = toTextResourceType a <> " " <> tshow v
 toTextInline Break = "\n"
@@ -253,7 +265,9 @@ colorValueParser = do
   -- Lookahead to ensure we are parsing something that looks like a resource symbol
   -- to avoid consuming normal text that starts with '{' but isn't a resource.
   _ <- lookAhead (char '{')
-  (DifficultyValue <$> try difficultyParser) <|> (ColorValue <$> parseStatValue)
+  (DifficultyValue <$> try difficultyParser)
+    <|> (ColorValue <$> try parseStatValue)
+    <|> (ColorSymbol <$> canonicalResource)
 
 textParserStopAt :: [Char] -> Parser Inline
 textParserStopAt stopChars =
