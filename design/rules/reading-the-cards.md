@@ -59,6 +59,6 @@ These rules are always active as long as the card is in play (on the table or in
 
 ## Reading Symbols
 
-- **{Red} (Square):** Force, Endurance, Presence, Passion, Dominion.
-- **{Yellow} (Circle):** Speed, Precision, Perception, Cunning, Finesse.
-- **{Blue} (Diamond):** Intellect, Planning, Discipline, Lore, Intrigue.
+- **{Red} Red:** Force, Endurance, Presence, Passion, Dominion.
+- **{Yellow} Yellow:** Speed, Precision, Perception, Cunning, Finesse.
+- **{Blue} Blue:** Intellect, Planning, Discipline, Lore, Intrigue.

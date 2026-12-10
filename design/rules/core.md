@@ -15,9 +15,9 @@ Your character starts with a 24-card deck that serves as your skill pool, focus,
 
 The numbers in the upper left of each card are values for each of the three core [[Colors]]:
 
-- **Red (Square):** Force, Endurance, Presence, Passion, Dominion
-- **Yellow (Circle):** Speed, Precision, Perception, Cunning, Finesse
-- **Blue (Diamond):** Intellect, Planning, Discipline, Lore, Intrigue
+- **{Red} Red:** Force, Endurance, Presence, Passion, Dominion
+- **{Yellow} Yellow:** Speed, Precision, Perception, Cunning, Finesse
+- **{Blue} Blue:** Intellect, Planning, Discipline, Lore, Intrigue
 
 _(See [Colors of Action](colors-of-action.md) for how skills and activities map to each Color.)_
 
@@ -27,7 +27,7 @@ _(See [Colors of Action](colors-of-action.md) for how skills and activities map 
 - **Cost (Upper Right):** How many additional cards from hand are required to play this card as a [[Stack]].
 - **Rules Text:** Keyworded abilities and modifiers. If a card's rules text contradicts these core rules, the card takes precedence. _(See [Reading the Cards](reading-the-cards.md) for card syntax.)_
 
-To use a card's playable ability (such as an [[Attack]], [[Defend]], or [[Approach]]), play it as a [[Stack]] together with additional cards from hand equal to its printed [[Cost]]. Unless its text states otherwise, a [[Stack]] generates a [[Strength]] equal to the sum of the relevant [[Color]] across all cards in the [[Stack]] plus any printed modifier. Cards used to pay another card's [[Cost]] or played directly when facing a [[Challenge]] contribute only their value in the relevant [[Color]] (unless their rules text specifies otherwise).
+To use a card's playable ability (such as an [[Attack]], [[Defend]], or [[Approach]]), play it as a [[Stack]] together with additional cards from hand equal to its printed [[Cost]]. For example, a card might read `Attack {Red}: Strength = {Red} + 2`: this is a [[Red]] [[Attack]] with a [[Strength]] equal to the sum of the [[Red]] values across all cards in the [[Stack]], plus `2`. Cards used to pay another card's [[Cost]] or played directly when facing a [[Challenge]] contribute only their value in the relevant [[Color]] (unless their rules text specifies otherwise).
 
 ### Fatigue Cycle
 
@@ -48,7 +48,7 @@ Facing any [[Challenge]] follows two steps:
    - **Determine Severity:** Count the cards flipped from your deck. By default, your [[Consequence]]'s [[Severity]] equals the number of cards flipped (`1` Minor, `2` Moderate, `3` Severe, `4+` Catastrophic), unless a card modifies or replaces it. If [[Severity]] is reduced to `0` or less, you suffer no [[Consequence]].
    - **Draw Consequence:** Draw a [[Consequence]] card of that severity from the appropriate consequence deck and apply its effects (placing it on the table in front of you unless it specifies otherwise).
 
-> **Example:** Facing a `Red 7` Challenge, you play a card from hand with `Red 4` (`3` short). You flip from your deck: `Red 2` (total `6`), then `Red 3` (total `9` — met!). Because you flipped `2` cards, you succeed at the task and draw a Severity `2` (Moderate) [[Consequence]].
+> **Example:** Facing a {Red} 7 Challenge, you play a card from hand with {Red} 4 (`3` short). You flip from your deck: {Red} 2 (total `6`), then {Red} 3 (total `9` — met!). Because you flipped `2` cards, you succeed at the task and draw a Severity `2` (Moderate) [[Consequence]].
 
 ---
 
@@ -60,7 +60,7 @@ Outside of [[Crisis Time]], you do not hold a standing hand.
 
 Obstacles and hazards with meaningful stakes—deliberate tasks, exposure, or sudden hazards—are resolved by [Facing a Challenge](#2-facing-a-challenge). Once you know the Challenge's [[Color]] and [[Strength]]:
 
-1. **Form Your Hand:** Draw cards up to 4 from your deck one at a time, stopping whenever you choose (0` if caught asleep or helpless).
+1. **Form Your Hand:** Draw cards up to `4` from your deck one at a time, stopping whenever you choose (`0` if caught asleep or helpless).
 2. **Face the Challenge:** Resolve the challenge using your hand ([Section 2](#2-facing-a-challenge)).
 3. **Expend:** [[Expend]] your entire hand (including unused cards) and any flipped cards.
 
