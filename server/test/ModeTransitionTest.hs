@@ -13,7 +13,7 @@ import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (assertBool, testCase, (@?=))
 
 import Api.Request (ApiRequest (..))
-import Api.Types (Phase (..), PlayMode (..))
+import Api.Types (CrisisTransitionOptions (..), Phase (..), PlayMode (..))
 import Core.Card (ConsequenceCard (..))
 import Core.Card.Exploration (LocationId (..))
 import Core.NonEmptyText (unsafeNonEmptyText)
@@ -79,7 +79,7 @@ test_mode_transition =
 
           -- Transition to Crisis mode
           let ((crisisGame, updatesRes, events, logs), gen1) =
-                runState (processCommand (TransitionMode ModeCrisis) gameAtYard) gen0
+                runState (processCommand (TransitionMode ModeCrisis Nothing) gameAtYard) gen0
 
           crisisGame.playMode @?= ModeCrisis
           crisisGame.phase @?= Planning
@@ -108,7 +108,9 @@ test_mode_transition =
             [l] -> do
               assertBool "Lookout auto-planned" (isJust l.coreState.planned)
               case l.coreState.planned of
-                Just (PStandard (CardStack _ res)) -> (1 + length res) @?= 3
+                Just (PStandard (CardStack _ res) mTgt) -> do
+                  (1 + length res) @?= 3
+                  mTgt @?= Just valId
                 _ -> assertBool "Expected PStandard action" False
               l.spatial.rank @?= Just FrontRank
             _ -> assertBool "Lookout missing" False
@@ -117,7 +119,9 @@ test_mode_transition =
             [s] -> do
               assertBool "Sentry auto-planned" (isJust s.coreState.planned)
               case s.coreState.planned of
-                Just (PStandard (CardStack _ res)) -> (1 + length res) @?= 3
+                Just (PStandard (CardStack _ res) mTgt) -> do
+                  (1 + length res) @?= 3
+                  mTgt @?= Just valId
                 _ -> assertBool "Expected PStandard action" False
               s.spatial.rank @?= Just FrontRank
             _ -> assertBool "Sentry missing" False
@@ -140,13 +144,13 @@ test_mode_transition =
                 Nothing -> error "Missing worldState"
 
           let ((crisisGame, _, _, _), gen1) =
-                runState (processCommand (TransitionMode ModeCrisis) gameAtYard) gen0
+                runState (processCommand (TransitionMode ModeCrisis Nothing) gameAtYard) gen0
           crisisGame.playMode @?= ModeCrisis
           Map.size crisisGame.actors @?= 3
 
           -- Now manually transition back to Exploration mode
           let ((expGame, updatesRes, events, logs), gen2) =
-                runState (processCommand (TransitionMode ModeAdventuring) crisisGame) gen1
+                runState (processCommand (TransitionMode ModeAdventuring Nothing) crisisGame) gen1
 
           expGame.playMode @?= ModeAdventuring
           expGame.phase @?= Planning
@@ -173,7 +177,13 @@ test_mode_transition =
                 Nothing -> error "Missing worldState"
 
           let ((crisisGame, _, _, _), gen1) =
-                runState (processCommand (TransitionMode ModeCrisis) gameAtYard) gen0
+                runState (processCommand (TransitionMode ModeCrisis Nothing) gameAtYard) gen0
+
+          -- With useVigilance = False, PC draws 4 entry cards + 2 Round 1 Plan Step cards = 6
+          let (valId, _) = head (Map.toList initGame.actors)
+          case Map.lookup valId crisisGame.actors of
+            Just pc -> length pc.coreState.hand @?= 6
+            Nothing -> assertBool "PC missing in crisisGame" False
 
           let hostileIds = [aid | (aid, a) <- Map.toList crisisGame.actors, a.actorType /= "PC"]
           length hostileIds @?= 2
@@ -215,4 +225,36 @@ test_mode_transition =
               pc.coreState.hand @?= []
               pc.coreState.vigilancePool @?= []
             _ -> assertBool "Expected only PC remaining" False
+    , testCase
+        "Transition to Crisis with Surprise & Helpless options (useVigilance = False)"
+        $ do
+          modPath <- resolvePath "data/modules/crag_gallows"
+          (initGame, gen0) <- loadScenario modPath (Just 42)
+          initGame.useVigilance @?= False
+          let (valId, _) = head (Map.toList initGame.actors)
+              gameAtYard = case initGame.worldState of
+                Just ws -> initGame{worldState = Just (ws{focus = AtLocation (LocationId "loc_sorting_yard")})}
+                Nothing -> error "Missing worldState"
+
+          -- 1) Surprised (not helpless): draws 4 starting cards, skips Round 1 Plan Step (no +2 draw, PPass, surprised = True)
+          let surpriseOpts = CrisisTransitionOptions{surprisedActors = [valId], helplessActors = []}
+              ((surprisedGame, _, _, _), _) =
+                runState (processCommand (TransitionMode ModeCrisis (Just surpriseOpts)) gameAtYard) gen0
+          case Map.lookup valId surprisedGame.actors of
+            Just pc -> do
+              length pc.coreState.hand @?= 4
+              pc.coreState.surprised @?= True
+              pc.coreState.planned @?= Just PPass
+            Nothing -> assertBool "PC missing" False
+
+          -- 2) Helpless & Surprised: draws 0 starting cards, skips Round 1 Plan Step
+          let helplessOpts = CrisisTransitionOptions{surprisedActors = [valId], helplessActors = [valId]}
+              ((helplessGame, _, _, _), _) =
+                runState (processCommand (TransitionMode ModeCrisis (Just helplessOpts)) gameAtYard) gen0
+          case Map.lookup valId helplessGame.actors of
+            Just pc -> do
+              length pc.coreState.hand @?= 0
+              pc.coreState.surprised @?= True
+              pc.coreState.planned @?= Just PPass
+            Nothing -> assertBool "PC missing" False
     ]

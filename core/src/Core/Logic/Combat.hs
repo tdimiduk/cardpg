@@ -76,7 +76,7 @@ stackPower stack power =
 
 attackAction :: ChallengeId -> PlannedAction -> Either Text ActiveChallenge
 attackAction cid matPlan = case matPlan of
-  PStandard stack -> case getAttackRule stack.actionCard.content of
+  PStandard stack mTarget -> case getAttackRule stack.actionCard.content of
     Left err -> Left err
     Right attackRule ->
       Right $
@@ -88,10 +88,13 @@ attackAction cid matPlan = case matPlan of
           , challengeDomain = CombatTrauma
           , consequencePool = Nothing
           , timePerFlip = Nothing
+          , target = mTarget
           }
+  PTableAction _ _ -> Left "table action"
   PPass -> Left "pass action"
   PExploration _ -> Left "exploration action"
-  PNarrative (NarrativeStack{cards = cs, color = col}) ->
+  PRedacted _ -> Left "redacted plan"
+  PNarrative (NarrativeStack{cards = cs, color = col}) mTarget ->
     let
       rawTotal = sum [getStat col c.content.stats | c <- toList cs]
      in
@@ -104,6 +107,7 @@ attackAction cid matPlan = case matPlan of
           , challengeDomain = CombatTrauma
           , consequencePool = Nothing
           , timePerFlip = Nothing
+          , target = mTarget
           }
 
 -- | Helper: get table cards in active states (Equipped, Trait)

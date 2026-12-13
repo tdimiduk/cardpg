@@ -57,7 +57,7 @@ addStatus statusType destination = do
             LocationHand -> modify $ #coreState . #hand %~ (card :)
             LocationExpended -> modify $ #coreState . #expended %~ (card :)
             LocationDeck -> modify $ #coreState . #deck %~ (card :)
-          tell [ActionPlanned (PStandard (CardStack card []))]
+          tell [ActionPlanned (PStandard (CardStack card []) Nothing)]
           tell [StatusAdded statusType destination]
         _ -> return ()
 

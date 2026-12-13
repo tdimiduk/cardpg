@@ -3,7 +3,8 @@
 module Core.State where
 
 import Control.Applicative ((<|>))
-import Data.Aeson (FromJSON (..), withObject, (.!=), (.:), (.:?))
+import Data.Aeson (FromJSON (..), Value (..), genericParseJSON, withObject, (.!=), (.:), (.:?))
+import Data.Aeson.KeyMap qualified as KM
 import Data.Aeson.TH (deriveJSON, deriveToJSON)
 import Data.List.NonEmpty (NonEmpty, toList)
 import Data.Map.Strict (Map)
@@ -39,7 +40,8 @@ import Core.Card.Exploration
 import Core.Json (cardpgJsonDef)
 import Core.NonEmptyText (NonEmptyText)
 import Core.Primitives
-  ( CardInstanceId (..)
+  ( ActorId (..)
+  , CardInstanceId (..)
   , CardLocation
   , ChallengeId (..)
   , EquipSlot (..)
@@ -47,6 +49,8 @@ import Core.Primitives
   , TargetId (..)
   )
 import Core.RichText (RichText)
+import Core.Rules (Rule)
+import Core.Rules.Action (ActionDef)
 import Core.Rules.Task (TaskDef)
 import Core.Stats
   ( ResourceType
@@ -122,20 +126,55 @@ data ExplorationIntent
 
 $(deriveJSON cardpgJsonDef ''ExplorationIntent)
 
-data PlannedAction
-  = PStandard CardStack
-  | PNarrative NarrativeStack
-  | PPass
-  | PExploration ExplorationIntent
+data TableActionStack = TableActionStack
+  { tableCardId :: CardInstanceId
+  , tableCardName :: Text
+  , actionIndex :: Int
+  , actionDef :: ActionDef
+  , resources :: [CardInstance CoreCard]
+  }
   deriving stock (Show, Eq, Generic)
 
-$(deriveJSON cardpgJsonDef ''PlannedAction)
+$(deriveJSON cardpgJsonDef ''TableActionStack)
+
+data PlannedAction
+  = PStandard CardStack (Maybe ActorId)
+  | PTableAction TableActionStack (Maybe ActorId)
+  | PNarrative NarrativeStack (Maybe ActorId)
+  | PPass
+  | PExploration ExplorationIntent
+  | PRedacted Int
+  deriving stock (Show, Eq, Generic)
+
+$(deriveToJSON cardpgJsonDef ''PlannedAction)
+
+instance FromJSON PlannedAction where
+  parseJSON v@(Object o) = case KM.lookup "tag" o of
+    Just (String "PStandard") ->
+      genericParseJSON cardpgJsonDef v
+        <|> (PStandard <$> (o .: "contents") <*> pure Nothing)
+    Just (String "PNarrative") ->
+      genericParseJSON cardpgJsonDef v
+        <|> (PNarrative <$> (o .: "contents") <*> pure Nothing)
+    _ -> genericParseJSON cardpgJsonDef v
+  parseJSON v = genericParseJSON cardpgJsonDef v
 
 plannedActionCards :: PlannedAction -> [CardInstance CoreCard]
-plannedActionCards (PStandard (CardStack ac res)) = ac : res
-plannedActionCards (PNarrative (NarrativeStack cs _)) = toList cs
+plannedActionCards (PStandard (CardStack ac res) _) = ac : res
+plannedActionCards (PTableAction tas _) = tas.resources
+plannedActionCards (PNarrative (NarrativeStack cs _) _) = toList cs
 plannedActionCards PPass = []
 plannedActionCards (PExploration _) = []
+plannedActionCards (PRedacted _) = []
+
+plannedActionTarget :: PlannedAction -> Maybe ActorId
+plannedActionTarget (PStandard _ tgt) = tgt
+plannedActionTarget (PTableAction _ tgt) = tgt
+plannedActionTarget (PNarrative _ tgt) = tgt
+plannedActionTarget _ = Nothing
+
+defaultHandLimit :: Int
+defaultHandLimit = 6
 
 data ChallengeSource
   = CSAdHoc {name :: Text, description :: Maybe Text}
@@ -160,6 +199,7 @@ data ActiveChallenge = ActiveChallenge
   , challengeDomain :: ChallengeDomain
   , consequencePool :: Maybe (NonEmpty Text)
   , timePerFlip :: Maybe Duration
+  , target :: Maybe ActorId
   }
   deriving stock (Show, Eq, Generic)
 
@@ -174,7 +214,8 @@ instance FromJSON ActiveChallenge where
     dom <- o .:? "challengeDomain" .!= CombatTrauma
     pool <- o .:? "consequencePool"
     tpf <- o .:? "timePerFlip" <|> o .:? "timePerImpact"
-    pure $ ActiveChallenge cid src str col dom pool tpf
+    tgt <- o .:? "target"
+    pure $ ActiveChallenge cid src str col dom pool tpf tgt
 
 mkActiveChallenge :: ChallengeId -> ChallengeSource -> Int -> ResourceType -> ActiveChallenge
 mkActiveChallenge cid src str col =
@@ -186,11 +227,13 @@ mkActiveChallenge cid src str col =
     , challengeDomain = CombatTrauma
     , consequencePool = Nothing
     , timePerFlip = Nothing
+    , target = Nothing
     }
 
 data RevealedEffect
   = REPass
   | REChallenge ActiveChallenge
+  | RETableAction TableActionStack (Maybe ActorId)
   | REInvalid Text
   deriving stock (Show, Eq, Generic)
 
@@ -252,6 +295,7 @@ data CoreCardState = CoreCardState
   , vigilancePool :: [CardInstance CoreCard]
   , readiedCard :: Maybe (CardInstance CoreCard)
   , committedVigilance :: Bool
+  , surprised :: Bool
   }
   deriving stock (Show, Eq, Generic)
 
@@ -270,6 +314,7 @@ instance FromJSON CoreCardState where
     vigilancePool <- o .:? "vigilancePool" .!= []
     readiedCard <- o .:? "readiedCard"
     committedVigilance <- o .:? "committedVigilance" .!= False
+    surprised <- o .:? "surprised" .!= False
     pure CoreCardState{..}
 
 emptyCoreCardState :: CoreCardState
@@ -286,6 +331,7 @@ emptyCoreCardState =
     , vigilancePool = []
     , readiedCard = Nothing
     , committedVigilance = False
+    , surprised = False
     }
 
 data TableState = TableState
@@ -585,3 +631,9 @@ tableCardFlavor = \case
   TCItem ItemCard{flavor} -> flavor
   TCNature NatureCard{flavor} -> flavor
   TCTalent TalentCard{flavor} -> flavor
+
+tableCardRules :: TableCard -> [Rule]
+tableCardRules = \case
+  TCItem ItemCard{rules} -> maybe [] toList rules
+  TCNature _ -> []
+  TCTalent _ -> []

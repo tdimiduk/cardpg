@@ -4,6 +4,8 @@ module Api.Types
   ( -- * Game State Types
     Phase (..)
   , PlayMode (..)
+  , CrisisTransitionOptions (..)
+  , defaultCrisisTransitionOptions
   , StateUpdate (..)
   , ActorGameEvent (..)
   , ClientRole (..)
@@ -36,10 +38,22 @@ import Core.State
   )
 
 -- | The authoritative state for a game session
-data Phase = Planning | Resolution
+data Phase = Planning | Resolution | Cleanup
   deriving (Show, Eq, Generic)
 
 $(deriveJSON cardpgJsonDef ''Phase)
+
+-- | Options when transitioning into Crisis Time (Surprise & Helpless/Asleep states)
+data CrisisTransitionOptions = CrisisTransitionOptions
+  { surprisedActors :: [ActorId]
+  , helplessActors :: [ActorId]
+  }
+  deriving stock (Show, Eq, Ord, Generic)
+
+$(deriveJSON cardpgJsonDef ''CrisisTransitionOptions)
+
+defaultCrisisTransitionOptions :: CrisisTransitionOptions
+defaultCrisisTransitionOptions = CrisisTransitionOptions [] []
 
 -- | The overarching mode of play: adventuring time or tactical crisis rounds
 data PlayMode = ModeAdventuring | ModeCrisis

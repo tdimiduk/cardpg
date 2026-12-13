@@ -123,12 +123,12 @@ test_plannedActions =
       card2 = Identified c2 dummyCard
       card3 = Identified c3 dummyCard
 
-      planActionC1C2 = PStandard (CardStack card1 [card2])
+      planActionC1C2 = PStandard (CardStack card1 [card2]) Nothing
    in testGroup
         "Planned Actions Logic"
         [ testCase "plans an action successfully" $ do
             let initialState = mkActorState [card1, card2, card3]
-            let ((), finalState, events) = runLogic initialState (planAction c1 [c2])
+            let ((), finalState, events) = runLogic initialState (planAction c1 [c2] Nothing)
 
             -- Removed from hand
             finalState.coreState.hand @?= [card3]
@@ -155,9 +155,9 @@ test_plannedActions =
             length finalState.coreState.hand @?= 3
             finalState.coreState.planned @?= Nothing
 
-            -- We know the plan that was canceled is PStandard (CardStack c1 [c2])
+            -- We know the plan that was canceled is PStandard (CardStack c1 [c2]) Nothing
             -- because that's what we put in plannedState
-            let expectedCanceledPlan = PStandard (CardStack card1 [card2])
+            let expectedCanceledPlan = PStandard (CardStack card1 [card2]) Nothing
             assertBool "PlanCanceled missing" (PlanCanceled expectedCanceledPlan `elem` events)
         , testCase "expends planned actions" $ do
             let initialState = mkActorState [card3]

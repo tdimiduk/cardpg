@@ -6,6 +6,7 @@ module Core.Logic.Planning
   , planRankMove
   , applyPlannedMove
   , planAction
+  , planTableAction
   , planNarrative
   , cancelPlan
   , expendPlannedActions
@@ -15,16 +16,21 @@ module Core.Logic.Planning
   , bailOutChallenge
   , passAction
   , planExploration
+  , trimHandToLimit
+  , tableCardActions
+  , getActiveTableActions
   , PlanValidation (..)
   , validateStandardPlan
+  , validateTableActionPlan
   , validateNarrativePlan
   ) where
 
 import Control.Monad (unless, when)
 import Control.Monad.RWS (tell)
 import Control.Monad.State (get, modify)
-import Data.List (find, partition)
+import Data.List (find, nub, partition)
 import Data.List.NonEmpty (nonEmpty)
+import Data.Map.Strict qualified as Map
 
 import Control.Lens
 import Data.Generics.Labels ()
@@ -37,10 +43,14 @@ import Core.Card (CardInstance, CoreCard (..), Identified (..))
 import Core.Logic.Combat (attackAction, computeChallengeResolutionDetails)
 import Core.Logic.Monad (GameM (..), liftRandom)
 import Core.Logic.Status (addConsequenceForChallenge)
-import Core.Primitives (CardInstanceId (..))
+import Core.NonEmptyText (getRawText)
+import Core.Primitives (ActorId, CardInstanceId (..))
+import Core.Rules (ActionDef (..), Rule (..))
 import Core.State
   ( ActiveChallenge (..)
   , ActiveChallengeResolution (..)
+  , ActorState (..)
+  , AssetState (..)
   , BattleRank (..)
   , CardStack (..)
   , CoreCardState (..)
@@ -51,8 +61,13 @@ import Core.State
   , PlannedAction (..)
   , RevealedEffect (..)
   , SpatialState (..)
+  , TableActionStack (..)
+  , TableCard (..)
+  , TableState (..)
   , plannedActionCards
   , resolutionAllCards
+  , tableCardName
+  , tableCardRules
   )
 import Core.Stats (ResourceType (..))
 
@@ -93,89 +108,195 @@ applyPlannedMove = do
       modify $ #coreState . #expended %~ (card :)
       tell [ActorRankMoved newRank]
 
+-- | Extract indexed Crisis Action rules from a TableCard.
+tableCardActions :: TableCard -> [(Int, ActionDef)]
+tableCardActions tc =
+  zip [0 ..] [def | RuleAction def <- tableCardRules tc]
+
+-- | List all usable Table Card Actions from an actor's active (Equipped or Trait) assets.
+getActiveTableActions :: ActorState -> [(CardInstanceId, Text, Int, ActionDef)]
+getActiveTableActions actor =
+  [ (cid, getRawText (tableCardName tc), idx, def)
+  | (cid, (Identified _ tc, assetSt)) <- Map.toList actor.tableState.assets
+  , isActiveAsset assetSt
+  , (idx, def) <- tableCardActions tc
+  ]
+  where
+    isActiveAsset (Equipped _) = True
+    isActiveAsset Trait = True
+    isActiveAsset _ = False
+
 data PlanValidation
   = PlanValid PlannedAction
   | PlanIncomplete {cost :: Int, provided :: Int}
   | PlanInvalid Text
   deriving (Show, Eq)
 
-validateStandardPlan :: CardInstance CoreCard -> [CardInstance CoreCard] -> PlanValidation
-validateStandardPlan actionCard resourceCards =
-  let plan = PStandard (CardStack actionCard resourceCards)
+validateStandardPlan
+  :: CardInstance CoreCard -> [CardInstance CoreCard] -> Maybe ActorId -> PlanValidation
+validateStandardPlan actionCard resourceCards mTarget =
+  let plan = PStandard (CardStack actionCard resourceCards) mTarget
       cost = maybe 0 (\c -> fromMaybe 0 c.cost) (Just actionCard.content)
       provided = length resourceCards
    in if provided == cost
         then PlanValid plan
         else PlanIncomplete cost provided
 
-validateNarrativePlan :: [CardInstance CoreCard] -> ResourceType -> PlanValidation
-validateNarrativePlan cardIds color =
+validateTableActionPlan
+  :: CardInstanceId
+  -> Text
+  -> Int
+  -> ActionDef
+  -> [CardInstance CoreCard]
+  -> Maybe ActorId
+  -> PlanValidation
+validateTableActionPlan tcId tcName actIdx actDef resourceCards mTarget =
+  PlanValid $ PTableAction (TableActionStack tcId tcName actIdx actDef resourceCards) mTarget
+
+validateNarrativePlan
+  :: [CardInstance CoreCard] -> ResourceType -> Maybe ActorId -> PlanValidation
+validateNarrativePlan cardIds color mTarget =
   case nonEmpty cardIds of
     Nothing -> PlanInvalid "no cards selected"
-    Just neCards -> PlanValid $ PNarrative (NarrativeStack neCards color)
+    Just neCards -> PlanValid $ PNarrative (NarrativeStack neCards color) mTarget
 
-planAction :: CardInstanceId -> [CardInstanceId] -> GameM g ()
-planAction actionCardId resourceIds = do
-  currentHand <- use (#coreState . #hand)
-  let allIds = actionCardId : resourceIds
-      (found, remaining) = partition (\c -> c.id `elem` allIds) currentHand
-
-      maybeActionCard = find (\c -> c.id == actionCardId) found
-      resourceCards = filter (\c -> c.id `elem` resourceIds) found
-
-  case maybeActionCard of
-    Nothing ->
+planAction :: CardInstanceId -> [CardInstanceId] -> Maybe ActorId -> GameM g ()
+planAction actionCardId resourceIds mTarget = do
+  isSurprised <- use (#coreState . #surprised)
+  if isSurprised
+    then
       tell
-        [IllegalAction (IllegalActionDetails Nothing (Just "action card not in hand"))]
-    Just ac -> do
-      -- Validate cost locally first
-      if length found /= length allIds
+        [ IllegalAction
+            ( IllegalActionDetails
+                Nothing
+                (Just "Surprised actors skip Round 1's Plan Step and cannot declare an action")
+            )
+        ]
+    else do
+      currentHand <- use (#coreState . #hand)
+      let allIds = actionCardId : resourceIds
+          (found, remaining) = partition (\c -> c.id `elem` allIds) currentHand
+
+          maybeActionCard = find (\c -> c.id == actionCardId) found
+          resourceCards = filter (\c -> c.id `elem` resourceIds) found
+
+      case maybeActionCard of
+        Nothing ->
+          tell
+            [IllegalAction (IllegalActionDetails Nothing (Just "action card not in hand"))]
+        Just ac -> do
+          -- Validate cost locally first
+          if length found /= length allIds
+            then
+              tell
+                [ IllegalAction
+                    (IllegalActionDetails Nothing (Just "cards not in hand"))
+                ]
+            else do
+              let validation = validateStandardPlan ac resourceCards mTarget
+              case validation of
+                PlanValid plan -> do
+                  modify $ #coreState . #hand .~ remaining
+                  modify $ #coreState . #planned ?~ plan
+                  tell [ActionPlanned plan]
+                PlanIncomplete cost provided ->
+                  tell
+                    [ IllegalAction
+                        ( IllegalActionDetails
+                            Nothing
+                            (Just $ "incorrect resource cost: " <> showT provided <> "/" <> showT cost)
+                        )
+                    ]
+                PlanInvalid reason ->
+                  tell [IllegalAction (IllegalActionDetails Nothing (Just reason))]
+
+planTableAction :: CardInstanceId -> Int -> [CardInstanceId] -> Maybe ActorId -> GameM g ()
+planTableAction tableCardId actionIdx resourceIds mTarget = do
+  isSurprised <- use (#coreState . #surprised)
+  if isSurprised
+    then
+      tell
+        [ IllegalAction
+            ( IllegalActionDetails
+                Nothing
+                (Just "Surprised actors skip Round 1's Plan Step and cannot declare an action")
+            )
+        ]
+    else do
+      actor <- get
+      let mAction =
+            find
+              (\(cid, _, idx, _) -> cid == tableCardId && idx == actionIdx)
+              (getActiveTableActions actor)
+      case mAction of
+        Nothing ->
+          tell
+            [ IllegalAction
+                (IllegalActionDetails Nothing (Just "table card action not found or not active"))
+            ]
+        Just (_, tcName, _, actDef) -> do
+          let uniqueIds = nub resourceIds
+          if length uniqueIds /= length resourceIds
+            then
+              tell [IllegalAction (IllegalActionDetails Nothing (Just "duplicate resource cards selected"))]
+            else do
+              currentHand <- use (#coreState . #hand)
+              let (found, remaining) = partition (\c -> c.id `elem` uniqueIds) currentHand
+              if length found /= length uniqueIds
+                then
+                  tell [IllegalAction (IllegalActionDetails Nothing (Just "cards not in hand"))]
+                else do
+                  let validation = validateTableActionPlan tableCardId tcName actionIdx actDef found mTarget
+                  case validation of
+                    PlanValid plan -> do
+                      modify $ #coreState . #hand .~ remaining
+                      modify $ #coreState . #planned ?~ plan
+                      tell [ActionPlanned plan]
+                    PlanIncomplete cost provided ->
+                      tell
+                        [ IllegalAction
+                            ( IllegalActionDetails
+                                Nothing
+                                (Just $ "incorrect resource cost: " <> showT provided <> "/" <> showT cost)
+                            )
+                        ]
+                    PlanInvalid reason ->
+                      tell [IllegalAction (IllegalActionDetails Nothing (Just reason))]
+
+planNarrative :: [CardInstanceId] -> ResourceType -> Maybe ActorId -> GameM g ()
+planNarrative cardIds color mTarget = do
+  isSurprised <- use (#coreState . #surprised)
+  if isSurprised
+    then
+      tell
+        [ IllegalAction
+            ( IllegalActionDetails
+                Nothing
+                (Just "Surprised actors skip Round 1's Plan Step and cannot declare an action")
+            )
+        ]
+    else do
+      currentHand <- use (#coreState . #hand)
+      let (found, remaining) = partition (\c -> c.id `elem` cardIds) currentHand
+
+      if length found /= length cardIds
         then
           tell
             [ IllegalAction
                 (IllegalActionDetails Nothing (Just "cards not in hand"))
             ]
         else do
-          let validation = validateStandardPlan ac resourceCards
+          let validation = validateNarrativePlan found color mTarget
           case validation of
             PlanValid plan -> do
               modify $ #coreState . #hand .~ remaining
               modify $ #coreState . #planned ?~ plan
               tell [ActionPlanned plan]
-            PlanIncomplete cost provided ->
-              tell
-                [ IllegalAction
-                    ( IllegalActionDetails
-                        Nothing
-                        (Just $ "incorrect resource cost: " <> showT provided <> "/" <> showT cost)
-                    )
-                ]
+            PlanIncomplete _ _ ->
+              -- Narrative plans shouldn't be incomplete based on count in this logic, but handle exhaustive case
+              tell [IllegalAction (IllegalActionDetails Nothing (Just "narrative plan incomplete"))]
             PlanInvalid reason ->
               tell [IllegalAction (IllegalActionDetails Nothing (Just reason))]
-
-planNarrative :: [CardInstanceId] -> ResourceType -> GameM g ()
-planNarrative cardIds color = do
-  currentHand <- use (#coreState . #hand)
-  let (found, remaining) = partition (\c -> c.id `elem` cardIds) currentHand
-
-  if length found /= length cardIds
-    then
-      tell
-        [ IllegalAction
-            (IllegalActionDetails Nothing (Just "cards not in hand"))
-        ]
-    else do
-      let validation = validateNarrativePlan found color
-      case validation of
-        PlanValid plan -> do
-          modify $ #coreState . #hand .~ remaining
-          modify $ #coreState . #planned ?~ plan
-          tell [ActionPlanned plan]
-        PlanIncomplete _ _ ->
-          -- Narrative plans shouldn't be incomplete based on count in this logic, but handle exhaustive case
-          tell [IllegalAction (IllegalActionDetails Nothing (Just "narrative plan incomplete"))]
-        PlanInvalid reason ->
-          tell [IllegalAction (IllegalActionDetails Nothing (Just reason))]
 
 showT :: (Show a) => a -> Text.Text
 showT = Text.pack . show
@@ -194,14 +315,16 @@ plannedActionTo dst gameLog = do
 
 cancelPlan :: GameM g ()
 cancelPlan = do
-  plannedActionTo #hand PlanCanceled
-  modify $ #plannedMove .~ Nothing
-  maybeRankPlan <- use #plannedRank
-  case maybeRankPlan of
-    Nothing -> return ()
-    Just (_, card) -> do
-      modify $ #coreState . #hand %~ (card :)
-      modify $ #plannedRank .~ Nothing
+  isSurprised <- use (#coreState . #surprised)
+  unless isSurprised $ do
+    plannedActionTo #hand PlanCanceled
+    modify $ #plannedMove .~ Nothing
+    maybeRankPlan <- use #plannedRank
+    case maybeRankPlan of
+      Nothing -> return ()
+      Just (_, card) -> do
+        modify $ #coreState . #hand %~ (card :)
+        modify $ #plannedRank .~ Nothing
 
 revealPlannedActions :: (RandomGen g) => GameM g ()
 revealPlannedActions = do
@@ -212,12 +335,22 @@ revealPlannedActions = do
       cid <- liftRandom uniform
       let revealedEffect = case plan of
             PPass -> REPass
+            PTableAction tas mTarget -> RETableAction tas mTarget
             _ -> case attackAction cid plan of
               Right challenge -> REChallenge challenge
               Left err -> REInvalid err
 
       tell [ActionRevealed plan revealedEffect]
       modify $ #coreState . #revealed ?~ revealedEffect
+
+-- | Trim hand down to the given Hand Limit by expending excess cards from the end of hand.
+trimHandToLimit :: Int -> GameM g ()
+trimHandToLimit limit = do
+  curHand <- use (#coreState . #hand)
+  when (length curHand > limit) $ do
+    let (keep, excess) = splitAt limit curHand
+    modify $ #coreState . #hand .~ keep
+    modify $ #coreState . #expended %~ (excess ++)
 
 expendPlannedActions :: GameM g ()
 expendPlannedActions = plannedActionTo #expended PlanCanceled

@@ -5,7 +5,8 @@ module Frontend.Game.Sidebar where
 
 import Api.Types (ClientRole (..))
 import Control.Monad.IO.Class (MonadIO, liftIO)
-import Core.Primitives (ActorId (..))
+import Core.Primitives (ActorId (..), CardInstanceId)
+import Core.Rules.Action (ActionDef)
 import Core.State (ActorState (..), MapMode (..))
 import Data.Map qualified as Map
 import Data.Text (Text)
@@ -98,7 +99,13 @@ sidebarWidget
   -> Dynamic t ViewMode
   -> (Maybe (Text, ClientRole) -> IO ())
   -> Dynamic t (Maybe (Text, ClientRole))
-  -> m (Event t (Maybe ActorId), Event t ActorId, Event t ViewMode, Event t RulesTab)
+  -> m
+       ( Event t (Maybe ActorId)
+       , Event t ActorId
+       , Event t ViewMode
+       , Event t RulesTab
+       , Event t (CardInstanceId, Text, Int, ActionDef)
+       )
 sidebarWidget selectedActorId currentViewMode triggerIdentityUpdate identityDyn = do
   let effectiveSelectedActorIdDyn =
         zipDynWith
@@ -232,14 +239,14 @@ sidebarWidget selectedActorId currentViewMode triggerIdentityUpdate identityDyn 
               $ \actor -> text actor.name
             return (aid <$ e)
 
-          return (Just <$> switchDyn (fmap (leftmost . Map.elems) selectClick), never)
+          return (Just <$> switchDyn (fmap (leftmost . Map.elems) selectClick), never, never)
       Just aid -> do
         let mActorStateDyn = fmap (Map.lookup aid) actorsMapDyn
             widgetSelector = ffor mActorStateDyn $ \case
               Nothing -> do
                 divS (S.p S.S4 <> S.textCenter <> S.text S.Gray 5 <> S.italic <> S.textSm) $
                   text "Loading character details..."
-                return (never, never)
+                return (never, never, never)
               Just initialActorState -> do
                 let actorStateDyn = ffor actorsMapDyn $ \m -> fromMaybe initialActorState (Map.lookup aid m)
                 (minHeader, _) <- elS' "div" (S.cursorPointer <> S.hover (S.bg S.Gray 10) <> activeActorHeader) Map.empty $ do
@@ -265,17 +272,18 @@ sidebarWidget selectedActorId currentViewMode triggerIdentityUpdate identityDyn 
                 let actorExistsDyn = ffor actorsMapDyn $ \m -> Map.member aid m
                 let actorLostEvent = Nothing <$ ffilter not (updated actorExistsDyn)
 
-                resumeEvt <-
+                (resumeEvt, tableActionEvt) <-
                   divS (S.flex1 <> S.overflowYAuto <> S.p S.S2) $
                     actorDetailsWidget aid actorStateDyn
 
-                return (leftmost [deselectEvent, actorLostEvent], aid <$ resumeEvt)
+                return (leftmost [deselectEvent, actorLostEvent], aid <$ resumeEvt, tableActionEvt)
 
         dyContent2 <- dyn widgetSelector
-        contentEvents2 <- holdDyn (never, never) dyContent2
-        let selectionChange2 = switchDyn (fmap fst contentEvents2)
-            resumeDefense2 = switchDyn (fmap snd contentEvents2)
-        return (selectionChange2, resumeDefense2)
+        contentEvents2 <- holdDyn (never, never, never) dyContent2
+        let selectionChange2 = switchDyn (fmap (\(a, _, _) -> a) contentEvents2)
+            resumeDefense2 = switchDyn (fmap (\(_, b, _) -> b) contentEvents2)
+            tableAction2 = switchDyn (fmap (\(_, _, c) -> c) contentEvents2)
+        return (selectionChange2, resumeDefense2, tableAction2)
 
     -- Footer with Rules & Reference and Switch Profile buttons
     (rulesRefClick, switchProfileClick) <-
@@ -313,9 +321,10 @@ sidebarWidget selectedActorId currentViewMode triggerIdentityUpdate identityDyn 
         liftIO $ triggerIdentityUpdate Nothing
 
     -- Extract events
-    contentEvents <- holdDyn (never, never) dyContent
-    let selectionChange = switchDyn (fmap fst contentEvents)
-        resumeDefense = switchDyn (fmap snd contentEvents)
+    contentEvents <- holdDyn (never, never, never) dyContent
+    let selectionChange = switchDyn (fmap (\(a, _, _) -> a) contentEvents)
+        resumeDefense = switchDyn (fmap (\(_, b, _) -> b) contentEvents)
+        tableActionEvt = switchDyn (fmap (\(_, _, c) -> c) contentEvents)
         openRulesTabEvt = leftmost [rulesRowClick, TabCoreRules <$ rulesRefClick]
 
-    return (selectionChange, resumeDefense, ddChange, openRulesTabEvt)
+    return (selectionChange, resumeDefense, ddChange, openRulesTabEvt, tableActionEvt)

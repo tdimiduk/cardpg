@@ -5,9 +5,13 @@
 module Server.Engine
   ( runActorAction
   , concludeRound
+  , cleanupCrisisRound
+  , beginNextCrisisRound
+  , actorsExceedingHandLimit
   , revealPlannedActions
   , autoPlanForNPCs
   , transitionToCrisis
+  , transitionToCrisisWithOptions
   , transitionToExploration
   , spawnLocationEncounter
   , lookupExplorationAction
@@ -15,7 +19,7 @@ module Server.Engine
   ) where
 
 import Control.Lens (at, ix, use, (%~), (&), (.~), (?~))
-import Control.Monad (foldM, replicateM, when)
+import Control.Monad (foldM, replicateM, replicateM_, unless, when)
 import Control.Monad.RWS (modify, runRWST, tell)
 import Control.Monad.State (State, get, put, runState, state)
 import Data.Generics.Labels ()
@@ -27,7 +31,12 @@ import Data.Text (Text)
 import System.Random (RandomGen, StdGen)
 import System.Random.Stateful (uniform)
 
-import Api.Types (Phase (..), PlayMode (..))
+import Api.Types
+  ( CrisisTransitionOptions (..)
+  , Phase (..)
+  , PlayMode (..)
+  , defaultCrisisTransitionOptions
+  )
 import Core.Card (Identified (..))
 import Core.Card.Exploration
   ( ActionScope (..)
@@ -67,6 +76,7 @@ import Core.State
   , TableState (..)
   , TeamworkProgress (..)
   , WorldState (..)
+  , defaultHandLimit
   , emptyCoreCardState
   )
 import Core.Time (Duration (..), TimeUnit (..), toMinutes)
@@ -96,7 +106,16 @@ concludeRound game = case game.playMode of
     pure (g, us, evs, [])
 
 concludeCrisisRound :: GameState -> State StdGen (GameState, [StateUpdate], [ActorGameEvent])
-concludeCrisisRound game = foldM step (game, [], []) (Map.keys game.actors)
+concludeCrisisRound game = do
+  (g1, u1, e1) <- cleanupCrisisRound game
+  (g2, u2, e2) <- beginNextCrisisRound g1
+  let dedupUpdates = Map.elems $ Map.fromList [(u.actorId, u) | u <- u1 ++ u2]
+  pure (g2, dedupUpdates, e1 ++ e2)
+
+-- | Crisis Cleanup Step: end defense, apply planned moves, expend planned actions,
+-- clear Round 1 surprise flags, and auto-trim NPC hands to the default Hand Limit (6).
+cleanupCrisisRound :: GameState -> State StdGen (GameState, [StateUpdate], [ActorGameEvent])
+cleanupCrisisRound game = foldM step (game, [], []) (Map.keys game.actors)
   where
     step (g, updates, events) actorId = do
       -- 1. End Defense
@@ -111,28 +130,61 @@ concludeCrisisRound game = foldM step (game, [], []) (Map.keys game.actors)
       (maybeExpendEvents, gAfterExpend) <- runActorAction actorId Logic.expendPlannedActions gAfterMove
       let disEvents = maybe [] (map (ActorGameEvent (Just actorId))) maybeExpendEvents
 
-      -- 4. Draw Cards
-      (maybeDrawEvents, gAfterDraw) <-
+      -- 4. Clear surprise flag & auto-trim non-PC hands to Hand Limit
+      (maybeCleanupEvents, gAfterCleanup) <-
         case Map.lookup actorId gAfterExpend.actors of
-          Just actor
-            | not (Logic.isDefeated actor) ->
-                runActorAction actorId (Logic.drawCard >> Logic.drawCard) gAfterExpend
-          _ -> return (Nothing, gAfterExpend)
-      let drwEvents = maybe [] (map (ActorGameEvent (Just actorId))) maybeDrawEvents
+          Just actor ->
+            runActorAction
+              actorId
+              ( do
+                  modify $ #coreState . #surprised .~ False
+                  when (actor.actorType /= "PC") $ Logic.trimHandToLimit defaultHandLimit
+              )
+              gAfterExpend
+          Nothing -> return (Nothing, gAfterExpend)
+      let clnEvents = maybe [] (map (ActorGameEvent (Just actorId))) maybeCleanupEvents
 
       let hasUpdates =
             isJust maybeDefenseEvents
               || isJust maybeMoveEvents
               || isJust maybeExpendEvents
-              || isJust maybeDrawEvents
+              || isJust maybeCleanupEvents
 
-      let allEvents = events ++ defEvents ++ movEvents ++ disEvents ++ drwEvents
+      let allEvents = events ++ defEvents ++ movEvents ++ disEvents ++ clnEvents
 
       if hasUpdates
+        then case Map.lookup actorId gAfterCleanup.actors of
+          Just actor -> return (gAfterCleanup, updates ++ [StateUpdate actorId actor], allEvents)
+          Nothing -> return (gAfterCleanup, updates, allEvents)
+        else return (gAfterCleanup, updates, allEvents)
+
+-- | Crisis Plan Step draw: each non-defeated participant draws 2 cards for the new round.
+beginNextCrisisRound :: GameState -> State StdGen (GameState, [StateUpdate], [ActorGameEvent])
+beginNextCrisisRound game = foldM step (game, [], []) (Map.keys game.actors)
+  where
+    step (g, updates, events) actorId = do
+      (maybeDrawEvents, gAfterDraw) <-
+        case Map.lookup actorId g.actors of
+          Just actor
+            | not (Logic.isDefeated actor) ->
+                runActorAction actorId (Logic.drawCard >> Logic.drawCard) g
+          _ -> return (Nothing, g)
+      let drwEvents = maybe [] (map (ActorGameEvent (Just actorId))) maybeDrawEvents
+      if isJust maybeDrawEvents
         then case Map.lookup actorId gAfterDraw.actors of
-          Just actor -> return (gAfterDraw, updates ++ [StateUpdate actorId actor], allEvents)
-          Nothing -> return (gAfterDraw, updates, allEvents)
-        else return (gAfterDraw, updates, allEvents)
+          Just actor -> return (gAfterDraw, updates ++ [StateUpdate actorId actor], events ++ drwEvents)
+          Nothing -> return (gAfterDraw, updates, events ++ drwEvents)
+        else return (gAfterDraw, updates, events ++ drwEvents)
+
+-- | Non-defeated PCs currently holding more cards than defaultHandLimit (6).
+actorsExceedingHandLimit :: GameState -> [(ActorId, ActorState)]
+actorsExceedingHandLimit game =
+  [ (aid, act)
+  | (aid, act) <- Map.toList game.actors
+  , act.actorType == "PC"
+  , not (Logic.isDefeated act)
+  , length act.coreState.hand > defaultHandLimit
+  ]
 
 -- | Conclude an exploration round:
 -- 1. Ends defense for all actors.
@@ -352,6 +404,7 @@ mkChallengeFromExplorationAction ws act = case act.challenge of
           , challengeDomain = domain
           , consequencePool = fmap (fmap keywordToText) cDef.consequences
           , timePerFlip = act.timePerFlip
+          , target = Nothing
           }
 
 -- | Mode-aware reveal of planned actions.
@@ -458,13 +511,22 @@ revealExplorationPlans game = case game.worldState of
 autoPlanForNPCs :: GameState -> State StdGen (GameState, [ActorGameEvent])
 autoPlanForNPCs game = foldM step (game, []) (Map.keys game.actors)
   where
+    livingPCIds g =
+      [ aid
+      | (aid, a) <- Map.toList g.actors
+      , a.actorType == "PC"
+      , not (Logic.isDefeated a)
+      ]
     step (g, currentEvents) actorId =
       case Map.lookup actorId g.actors of
         Nothing -> return (g, currentEvents)
         Just actor ->
-          if actor.actorType /= "PC" && isNothing actor.coreState.planned
+          if actor.actorType /= "PC"
+            && isNothing actor.coreState.planned
+            && not actor.coreState.surprised
+            && not (Logic.isDefeated actor)
             then do
-              (maybeEvents, newG) <- runActorAction actorId Logic.planBestAvailableAction g
+              (maybeEvents, newG) <- runActorAction actorId (Logic.planBestAvailableAction (livingPCIds g)) g
               case maybeEvents of
                 Nothing -> return (newG, currentEvents)
                 Just events -> do
@@ -600,25 +662,41 @@ spawnLocationEncounter g =
                   u = StateUpdate newAid defaultAct
               pure (g', curUpdates ++ [u], curEvents)
 
--- | Transition game state from Exploration to Crisis mode:
--- 1. Moves PC vigilance pool + readied cards into Round 1 hand.
--- 2. Spawns location encounter actors (if at an encounter node).
--- 3. Sets mapMode to MapModeRank if any hostile has coordinates (0, 0).
--- 4. Runs NPC auto-planning for Round 1.
+-- | Transition game state from Exploration to Crisis mode with default options.
 transitionToCrisis :: GameState -> State StdGen (GameState, [StateUpdate], [ActorGameEvent])
-transitionToCrisis game = do
-  -- 1. For each PC, commit vigilance pool + readiedCard into hand
+transitionToCrisis = transitionToCrisisWithOptions defaultCrisisTransitionOptions
+
+-- | Transition game state from Exploration to Crisis mode:
+-- 1. Prepares PC hands: commits Vigilance pool when useVigilance == True, otherwise draws 4 cards
+--    (0 if helpless) plus 2 cards for Round 1 Plan Step (skipped if surprised).
+-- 2. Marks surprised actors (auto-pass, skip Round 1 Plan Step).
+-- 3. Spawns location encounter actors (if at an encounter node).
+-- 4. Sets mapMode to MapModeRank if any hostile has coordinates (0, 0).
+-- 5. Runs NPC auto-planning for Round 1.
+transitionToCrisisWithOptions
+  :: CrisisTransitionOptions
+  -> GameState
+  -> State StdGen (GameState, [StateUpdate], [ActorGameEvent])
+transitionToCrisisWithOptions opts game = do
+  -- 1. Prepare PC starting hands & Round 1 Plan Step draw / Surprise
   (g1, pcUpdates, pcEvents) <- foldM stepPC (game, [], []) (Map.keys game.actors)
 
   -- 2. Spawn encounters if any at current location
   (g2, spawnUpdates, spawnEvents) <- spawnLocationEncounter g1
 
-  -- 3. Check for rank mode: if any actor has x == 0 && y == 0, set mapMode = Just MapModeRank
-  let allActors = Map.elems g2.actors
-      shouldRank = any (\a -> a.spatial.posX == 0 && a.spatial.posY == 0) allActors
-      effectiveMapMode = if shouldRank then Just MapModeRank else g2.mapMode
+  -- 3. Apply Surprise to any non-PC actor listed in opts.surprisedActors
+  let applySurpriseIfListed aid act =
+        if aid `elem` opts.surprisedActors
+          then act & #coreState . #surprised .~ True & #coreState . #planned ?~ PPass
+          else act
+      g2Surprised = g2 & #actors %~ Map.mapWithKey applySurpriseIfListed
 
-  -- 4. Update actor ranks if in rank mode
+  -- 4. Check for rank mode: if any actor has x == 0 && y == 0, set mapMode = Just MapModeRank
+  let allActors = Map.elems g2Surprised.actors
+      shouldRank = any (\a -> a.spatial.posX == 0 && a.spatial.posY == 0) allActors
+      effectiveMapMode = if shouldRank then Just MapModeRank else g2Surprised.mapMode
+
+  -- 5. Update actor ranks if in rank mode
   let updateRank a =
         if effectiveMapMode == Just MapModeRank && isNothing a.spatial.rank
           then
@@ -626,14 +704,14 @@ transitionToCrisis game = do
              in a & #spatial . #rank ?~ r
           else a
       g3 =
-        g2
+        g2Surprised
           & #actors %~ Map.map updateRank
           & #mapMode .~ effectiveMapMode
           & #playMode .~ ModeCrisis
           & #phase .~ Planning
-          & #roundNumber .~ (if g2.playMode == ModeCrisis then g2.roundNumber else 1)
+          & #roundNumber .~ (if g2Surprised.playMode == ModeCrisis then g2Surprised.roundNumber else 1)
 
-  -- 5. Auto-plan for NPCs in crisis
+  -- 6. Auto-plan for NPCs in crisis
   (g4, planEvents) <- autoPlanForNPCs g3
 
   let allUpdates = pcUpdates ++ spawnUpdates ++ [StateUpdate aid act | (aid, act) <- Map.toList g4.actors]
@@ -644,10 +722,21 @@ transitionToCrisis game = do
   where
     stepPC (g, us, evs) aid =
       case Map.lookup aid g.actors of
-        Just act | act.actorType == "PC" && g.useVigilance -> do
-          (mEvs, g') <- runActorAction aid commitVigilanceToCrisis g
+        Just act | act.actorType == "PC" -> do
+          let isHelpless = aid `elem` opts.helplessActors
+              isSurprised = aid `elem` opts.surprisedActors
+              pcAction = do
+                if g.useVigilance
+                  then commitVigilanceToCrisis
+                  else do
+                    unless isHelpless $ replicateM_ 4 Logic.drawCard
+                    unless isSurprised $ replicateM_ 2 Logic.drawCard
+                when isSurprised $ do
+                  modify $ #coreState . #surprised .~ True
+                  Logic.passAction
+          (mEvs, g') <- runActorAction aid pcAction g
           let actEvs = maybe [] (map (ActorGameEvent (Just aid))) mEvs
-          let u = case Map.lookup aid g'.actors of
+              u = case Map.lookup aid g'.actors of
                 Just updated -> [StateUpdate aid updated]
                 Nothing -> []
           pure (g', us ++ u, evs ++ actEvs)

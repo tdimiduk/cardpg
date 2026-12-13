@@ -51,6 +51,7 @@ import Core.DSL (toText)
 import Core.NonEmptyText (getRawText)
 import Core.Primitives (ActorId (..), ChallengeId (..))
 import Core.Rules ()
+import Core.Rules.Action (ActionDef (..))
 import Core.State
   ( ActiveChallenge (..)
   , ActiveChallengeResolution (..)
@@ -61,6 +62,7 @@ import Core.State
   , NarrativeStack (..)
   , PlannedAction (..)
   , RevealedEffect (..)
+  , TableActionStack (..)
   )
 import Core.Stats (ResourceType (..), getStat)
 import Server.Config (Config (..), loadConfig)
@@ -537,21 +539,24 @@ renderRound allEvents combatants lookupName handByChal stacksByChal flipsByChal 
               rawStacks = Map.findWithDefault [] cid stacksByChal
               rawFlips = Map.findWithDefault [] cid flipsByChal
               mEnded = Map.lookup cid endedByChal
-              -- Target inference:
-              -- 1) Any actor who committed hand cards, played a stack, or flipped referencing cid
+              -- Target resolution:
+              -- 0) Authoritative revealed target from ActiveChallenge.target
+              -- 1) Fallback: any actor who committed hand cards, played a stack, or flipped referencing cid
+              -- 2) Fallback: in 1v1 encounter, the other combatant
               defendersFromEvents =
                 mapMaybe fst rawHand ++ mapMaybe fst rawStacks ++ mapMaybe fst rawFlips
-              inferredDefender = case defendersFromEvents of
-                (d : _) -> Just d
-                [] ->
-                  -- 2) In 1v1 encounter, other combatant
-                  if length combatants == 2
-                    then case mAttacker of
-                      Just att -> case filter (\(_, aid) -> aid /= att) combatants of
-                        [(_, otherAid)] -> Just otherAid
-                        _ -> Nothing
-                      Nothing -> Nothing
-                    else Nothing
+              inferredDefender = case chal.target of
+                Just (ActorId u) -> Just (UUID.toText u)
+                Nothing -> case defendersFromEvents of
+                  (d : _) -> Just d
+                  [] ->
+                    if length combatants == 2
+                      then case mAttacker of
+                        Just att -> case filter (\(_, aid) -> aid /= att) combatants of
+                          [(_, otherAid)] -> Just otherAid
+                          _ -> Nothing
+                        Nothing -> Nothing
+                      else Nothing
 
               -- Compute cumulative flips
               computedFlips = computeCumulativeFlips chal.challengeColor (map snd rawFlips)
@@ -662,15 +667,20 @@ getActorDeclaration aid events =
 
 extractPlanCards :: PlannedAction -> (Text, [Text])
 extractPlanCards = \case
-  PStandard (CardStack ac res) ->
+  PStandard (CardStack ac res) _ ->
     (getRawText ac.content.name, [getRawText r.content.name | r <- res])
-  PNarrative (NarrativeStack cs _) ->
+  PTableAction tas _ ->
+    ( tas.tableCardName <> ": " <> getRawText tas.actionDef.name
+    , [getRawText r.content.name | r <- tas.resources]
+    )
+  PNarrative (NarrativeStack cs _) _ ->
     let cList = NE.toList cs
      in case cList of
           [] -> ("Narrative Action", [])
           (h : rest) -> (getRawText h.content.name, [getRawText r.content.name | r <- rest])
   PPass -> ("Passed", [])
   PExploration _ -> ("Exploration Action", [])
+  PRedacted _ -> ("Secret Action", [])
 
 computeCumulativeFlips :: ResourceType -> [CardInstance CoreCard] -> [DefenseFlip]
 computeCumulativeFlips col cards =

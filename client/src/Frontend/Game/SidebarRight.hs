@@ -138,15 +138,13 @@ buildDefenseLogsMap logs =
 -- | Render a single log entry. Challenge entries are clickable and return
 -- an Event t DefenseTarget for opening the defense panel.
 renderLogEntry
-  :: ( DomBuilder t m
-     , PostBuild t m
-     , MonadHold t m
-     )
+  :: (GameWidget t m)
   => Dynamic t (Map.Map T.Text LogEntry)
   -- ^ Defense logs lookup map
   -> Dynamic t LogEntry
   -> m (Event t DefenseTarget)
 renderLogEntry defenseLogsMapDyn logDyn = do
+  actorsDyn <- askActors
   dynE $ ffor logDyn $ \logEntry -> case logEntry.payload of
     LogChallenge challenge plannedAction -> do
       let attackerName = senderName logEntry.sender
@@ -160,7 +158,7 @@ renderLogEntry defenseLogsMapDyn logDyn = do
           challengeIdText = tshow challenge.id
           defenseLogDyn = fmap (Map.lookup challengeIdText) defenseLogsMapDyn
 
-      challengeLogItem defenseTarget defenseLogDyn
+      challengeLogItem actorsDyn defenseTarget defenseLogDyn
     LogDefense{} ->
       return never
     LogInfo c -> do
@@ -255,10 +253,11 @@ renderLogEntry defenseLogsMapDyn logDyn = do
 -- Returns Event that fires with DefenseTarget when clicked.
 challengeLogItem
   :: (DomBuilder t m, PostBuild t m)
-  => DefenseTarget
+  => Dynamic t (Map.Map ActorId ActorState)
+  -> DefenseTarget
   -> Dynamic t (Maybe LogEntry)
   -> m (Event t DefenseTarget)
-challengeLogItem defenseTarget mDefenseLogDyn = do
+challengeLogItem actorsDyn defenseTarget mDefenseLogDyn = do
   let challenge = defenseTarget.challenge
 
   -- Challenge container — clickable, styled as a red-accented dark stone slab
@@ -304,9 +303,17 @@ challengeLogItem defenseTarget mDefenseLogDyn = do
           text ("Power: " <> tshow challenge.challengeStrength)
         renderResourceType IconInline challenge.challengeColor Nothing
 
-    -- Attacker name
-    divS (S.textXs <> S.text S.Gray 4 <> S.mb S.S1) $
+    -- Attacker & revealed Target
+    divS (S.textXs <> S.text S.Gray 4 <> S.mb S.S1) $ do
       text ("By: " <> defenseTarget.attackerName)
+      case challenge.target of
+        Nothing -> blank
+        Just tgtId -> do
+          text " → "
+          elS "span" (S.text S.Red 3 <> S.fontBold) $
+            dynText $
+              ffor actorsDyn $ \actors ->
+                maybe "Unknown" (.name) (Map.lookup tgtId actors)
 
     -- Inline defense summary (if there is one)
     dyn_ $ ffor mDefenseLogDyn $ \case

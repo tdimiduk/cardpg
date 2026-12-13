@@ -15,7 +15,7 @@ import Data.Maybe (fromMaybe)
 import System.Random (StdGen)
 import System.Random.Stateful (uniform)
 
-import Api.Types (PlayMode (..))
+import Api.Types (PlayMode (..), defaultCrisisTransitionOptions)
 import Core.Card (CoreCard (..), Identified (..))
 import Core.Card.Exploration
   ( ClockDeckId (..)
@@ -47,17 +47,22 @@ import Core.State
   , RevealedEffect (..)
   , TeamworkProgress (..)
   , WorldState (..)
+  , defaultHandLimit
   )
 import Core.Stats (getStat)
 import Core.Time (formatExpeditionTime)
 import Data.Text (Text, pack)
 import Server.ChatParser (ChallengeDetails (..), ChatCommand (..), parseChatCommand)
 import Server.Engine
-  ( autoPlanForNPCs
+  ( actorsExceedingHandLimit
+  , autoPlanForNPCs
+  , beginNextCrisisRound
+  , cleanupCrisisRound
   , concludeRound
   , revealPlannedActions
   , runActorAction
   , transitionToCrisis
+  , transitionToCrisisWithOptions
   , transitionToExploration
   )
 import Server.Presenter (eventToLogs, explorationEventToLog)
@@ -122,32 +127,83 @@ processCommand cmd game =
               let allLogs = newLogs ++ explLogs
                   finalGame = newGame & #history %~ (++ allLogs)
               return (finalGame, Right updates, roundEvents ++ [roundStartEvent], allLogs)
-        ModeCrisis -> do
-          (newGame, updates, roundEvents, _) <- concludeRound game
-          let hostiles = filter (\a -> a.actorType /= "PC") (Map.elems newGame.actors)
-          if not (null hostiles) && all Logic.isDefeated hostiles
-            then do
-              (expGame, expUpdates, expEvents) <- transitionToExploration newGame
-              logEntry <- mkLogEntry SenderSystem (LogInfo "All hostiles defeated. Resuming exploration mode.")
-              let allUpdates = updates ++ expUpdates
-                  allEvents = roundEvents ++ expEvents
-                  finalGame = expGame & #history %~ (++ [logEntry])
-              return (finalGame, Right allUpdates, allEvents, [logEntry])
-            else do
-              (gameWithPlan, planEvents) <- autoPlanForNPCs newGame
-              let newRound = game.roundNumber + 1
-              let planningGame =
-                    gameWithPlan
-                      & #phase .~ Planning
-                      & #roundNumber .~ newRound
-              let roundStartEvent = ActorGameEvent Nothing (RoundStarted newRound)
-              let payloads =
-                    concatMap
-                      (\(ActorGameEvent aid evt) -> eventToLogs aid evt planningGame)
-                      (roundEvents ++ [roundStartEvent])
-              newLogs <- mapM (\(p, aid) -> mkLogEntry (resolveSender aid game) p) payloads
-              let finalGame = planningGame & #history %~ (++ newLogs)
-              return (finalGame, Right updates, planEvents ++ roundEvents ++ [roundStartEvent], newLogs)
+        ModeCrisis -> case game.phase of
+          Cleanup ->
+            case actorsExceedingHandLimit game of
+              over@(_ : _) -> do
+                let names = map (\(_, a) -> a.name) over
+                    msg =
+                      "Hand limit ("
+                        <> pack (show defaultHandLimit)
+                        <> ") exceeded by "
+                        <> pack (show names)
+                        <> "; expend excess cards before starting the next round."
+                return (game, Left msg, [], [])
+              [] -> do
+                (drawnGame, drawUpdates, drawEvents) <- beginNextCrisisRound game
+                (gameWithPlan, planEvents) <- autoPlanForNPCs drawnGame
+                let newRound = game.roundNumber + 1
+                    planningGame =
+                      gameWithPlan
+                        & #phase .~ Planning
+                        & #roundNumber .~ newRound
+                    roundStartEvent = ActorGameEvent Nothing (RoundStarted newRound)
+                    payloads =
+                      concatMap
+                        (\(ActorGameEvent aid evt) -> eventToLogs aid evt planningGame)
+                        (drawEvents ++ [roundStartEvent])
+                newLogs <- mapM (\(p, aid) -> mkLogEntry (resolveSender aid game) p) payloads
+                let finalGame = planningGame & #history %~ (++ newLogs)
+                return (finalGame, Right drawUpdates, planEvents ++ drawEvents ++ [roundStartEvent], newLogs)
+          _ -> do
+            (cleanedGame, cleanUpdates, cleanEvents) <- cleanupCrisisRound game
+            let hostiles = filter (\a -> a.actorType /= "PC") (Map.elems cleanedGame.actors)
+            if not (null hostiles) && all Logic.isDefeated hostiles
+              then do
+                (expGame, expUpdates, expEvents) <- transitionToExploration cleanedGame
+                logEntry <- mkLogEntry SenderSystem (LogInfo "All hostiles defeated. Resuming exploration mode.")
+                let allUpdates = cleanUpdates ++ expUpdates
+                    allEvents = cleanEvents ++ expEvents
+                    finalGame = expGame & #history %~ (++ [logEntry])
+                return (finalGame, Right allUpdates, allEvents, [logEntry])
+              else case actorsExceedingHandLimit cleanedGame of
+                (_ : _) -> do
+                  let cleanupGame = cleanedGame & #phase .~ Cleanup
+                      cleanPayloads =
+                        concatMap
+                          (\(ActorGameEvent aid evt) -> eventToLogs aid evt cleanupGame)
+                          cleanEvents
+                  cleanLogs <- mapM (\(p, aid) -> mkLogEntry (resolveSender aid game) p) cleanPayloads
+                  limitLog <-
+                    mkLogEntry
+                      SenderSystem
+                      ( LogInfo $
+                          "Cleanup Step: Expend down to Hand Limit ("
+                            <> pack (show defaultHandLimit)
+                            <> ") before the next round."
+                      )
+                  let allLogs = cleanLogs ++ [limitLog]
+                      finalGame = cleanupGame & #history %~ (++ allLogs)
+                  return (finalGame, Right cleanUpdates, cleanEvents, allLogs)
+                [] -> do
+                  (drawnGame, drawUpdates, drawEvents) <- beginNextCrisisRound cleanedGame
+                  (gameWithPlan, planEvents) <- autoPlanForNPCs drawnGame
+                  let newRound = game.roundNumber + 1
+                      planningGame =
+                        gameWithPlan
+                          & #phase .~ Planning
+                          & #roundNumber .~ newRound
+                      roundEvents = cleanEvents ++ drawEvents
+                      roundStartEvent = ActorGameEvent Nothing (RoundStarted newRound)
+                      payloads =
+                        concatMap
+                          (\(ActorGameEvent aid evt) -> eventToLogs aid evt planningGame)
+                          (roundEvents ++ [roundStartEvent])
+                  newLogs <- mapM (\(p, aid) -> mkLogEntry (resolveSender aid game) p) payloads
+                  let allUpdates =
+                        Map.elems $ Map.fromList [(u.actorId, u) | u <- cleanUpdates ++ drawUpdates]
+                      finalGame = planningGame & #history %~ (++ newLogs)
+                  return (finalGame, Right allUpdates, planEvents ++ roundEvents ++ [roundStartEvent], newLogs)
     SendChat maybeAid content -> do
       case parseChatCommand content of
         CmdChallenge (ChallengeDetails color val name desc) -> do
@@ -164,6 +220,7 @@ processCommand cmd game =
                   , challengeDomain = CombatTrauma
                   , consequencePool = Nothing
                   , timePerFlip = Nothing
+                  , target = Nothing
                   }
           let logPayload =
                 LogChallenge
@@ -296,19 +353,30 @@ processCommand cmd game =
               & (#mapMode ?~ mode)
               & #history %~ (++ [logEntry])
       return (finalGame, Right [], [], [logEntry])
-    PlanAction tid actionId resourceIds ->
+    PlanAction tid actionId resourceIds mTarget ->
       runStandard
         tid
         ( Logic.planAction
             actionId
             resourceIds
+            mTarget
         )
-    PlanNarrative tid cardIds color ->
+    PlanTableAction tid tcId actIdx resourceIds mTarget ->
+      runStandard
+        tid
+        ( Logic.planTableAction
+            tcId
+            actIdx
+            resourceIds
+            mTarget
+        )
+    PlanNarrative tid cardIds color mTarget ->
       runStandard
         tid
         ( Logic.planNarrative
             cardIds
             color
+            mTarget
         )
     CancelPlan tid -> runStandard tid Logic.cancelPlan
     Reshuffle tid -> runStandard tid Logic.reshuffleDeck
@@ -525,10 +593,11 @@ processCommand cmd game =
                     else
                       return (gameWithLogs, Right [], [], allLogs)
                 _ -> return (gameWithLogs, Right [], [], allLogs)
-    TransitionMode mode -> do
+    TransitionMode mode mOpts -> do
       case mode of
         ModeCrisis -> do
-          (newGame, updates, events) <- transitionToCrisis game
+          let opts = fromMaybe defaultCrisisTransitionOptions mOpts
+          (newGame, updates, events) <- transitionToCrisisWithOptions opts game
           logEntry <- mkLogEntry SenderSystem (LogInfo "Play mode switched to Crisis Time")
           let finalGame = newGame & #history %~ (++ [logEntry])
           return (finalGame, Right updates, events, [logEntry])

@@ -17,19 +17,21 @@ import System.Random (mkStdGen)
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (assertBool, testCase, (@?=))
 
-import Core.Card (ConsequenceCard (..), CoreCard (..), Identified (..), Stats (..))
+import Core.Card (ConsequenceCard (..), CoreCard (..), Identified (..), Stats (..), emptyItemCard)
 import Core.Logic.Deck (drawCard)
-import Core.NonEmptyText (mkNonEmptyText)
+import Core.NonEmptyText (mkNonEmptyText, unsafeNonEmptyText)
 import Core.Primitives
   ( ActorId (..)
   , CardInstanceId (..)
   , ChallengeId (..)
+  , EquipSlot (..)
   )
-import Core.Rules (AttackDef (..), DefendDef (..), Rule (..))
+import Core.Rules (ActionDef (..), AttackDef (..), DefendDef (..), Rule (..))
 import Core.State
   ( ActiveChallenge (..)
   , ActiveChallengeResolution (..)
   , ActorState (..)
+  , AssetState (..)
   , CardStack (..)
   , ChallengeResolutionDetails (..)
   , ChallengeSource (..)
@@ -37,7 +39,10 @@ import Core.State
   , GameEnv (..)
   , GameEvent (..)
   , PlannedAction (..)
+  , RevealedEffect (..)
   , SpatialState (..)
+  , TableActionStack (..)
+  , TableCard (..)
   , TableState (..)
   , emptyCoreCardState
   , mkActiveChallenge
@@ -45,8 +50,9 @@ import Core.State
 import Core.Stats (ResourceType (..), StackPower (..))
 import Data.List.NonEmpty (NonEmpty (..))
 
+import Api.Reflex (GameView (..))
 import Api.Request qualified as Req
-import Api.Types (ClientRole (..))
+import Api.Types (ClientRole (..), Phase (..))
 import Control.Concurrent (newMVar, readMVar)
 import Server.Config (Config (..), DBConfig (..))
 import Server.DB
@@ -62,7 +68,7 @@ import Server.DB.Schema (GameEventRecordT (..), GameT (..))
 import Server.Dispatch (processCommand)
 import Server.Engine (runActorAction)
 import Server.Game (GameState (..), addActor, emptyGame)
-import Server.ReflexConnection (checkPermission, handleGameCommand)
+import Server.ReflexConnection (checkPermission, handleGameCommand, makeGameViewFor)
 import Server.Types
   ( ActorGameEvent (..)
   , Client (..)
@@ -70,7 +76,6 @@ import Server.Types
   , LogId (..)
   , LogPayload (..)
   , LogSender (..)
-  , Phase (..)
   , ServerState (..)
   , StateUpdate (..)
   , newServerState
@@ -324,7 +329,7 @@ test_game =
           Nothing -> assertBool "NPC state lost" False
           Just st -> do
             case st.coreState.planned of
-              Just (PStandard stack) -> do
+              Just (PStandard stack _) -> do
                 stack.actionCard.id @?= actionCid
                 length stack.resources @?= 1
                 case stack.resources of
@@ -342,6 +347,7 @@ test_game =
         let game0 = emptyGame env
 
         let actorId = ActorId (read "00000000-0000-0000-0000-000000000001")
+        let targetId = ActorId (read "00000000-0000-0000-0000-000000000010")
         let actionCid = CardInstanceId (read "00000000-0000-0000-0000-000000000002")
         let resCid = CardInstanceId (read "00000000-0000-0000-0000-000000000003")
 
@@ -358,18 +364,20 @@ test_game =
 
         let game1 = addActor actorId actorState game0
 
-        -- Send PlanAction Intent with Strings wrapping UUIDs
+        -- Send PlanAction Intent with secret target
         let cmd =
               Req.PlanAction
                 actorId
                 actionCid
                 [resCid]
+                (Just targetId)
 
         let ((_game2, _, actions, _), _) = runState (processCommand cmd game1) gen
 
         case actions of
-          [ActorGameEvent _ (ActionPlanned (PStandard stack))] -> do
+          [ActorGameEvent _ (ActionPlanned (PStandard stack mTgt))] -> do
             stack.actionCard.id @?= actionCid
+            mTgt @?= Just targetId
             case stack.resources of
               [res] -> res.id @?= resCid
               _ -> assertBool "Expected one resource" False
@@ -699,6 +707,130 @@ test_game =
               a.coreState.defending @?= Nothing
               length a.coreState.expended @?= 3
             Nothing -> assertBool "Actor missing" False
+    , testCase
+        "Per-Client Redaction: hides other actors' planned actions & targets during Planning, reveals in Resolution"
+        $ do
+          let env = GameEnv (mockCard "Fatigue") Map.empty Map.empty
+              p1Id = ActorId (read "00000000-0000-0000-0000-000000000001")
+              p2Id = ActorId (read "00000000-0000-0000-0000-000000000002")
+              c1Id = CardInstanceId (read "00000000-0000-0000-0000-000000000011")
+              c1 = Identified c1Id (mockAttackCard "Slash" Red 0)
+              p1 =
+                emptyActorState
+                  { name = "P1"
+                  , coreState = emptyCoreCardState{planned = Just (PStandard (CardStack c1 []) (Just p2Id))}
+                  }
+              p2 = emptyActorState{name = "P2", coreState = emptyCoreCardState{planned = Just PPass}}
+              gamePlan = addActor p2Id p2 (addActor p1Id p1 (emptyGame env))
+          backend <- initInMemoryDB
+          let cfg =
+                Config
+                  { dbConfig = DBConfig "" "" "" ""
+                  , port = 3004
+                  , cardsDir = "data/cards"
+                  , scenarioFile = "data/scenarios/starter.yaml"
+                  , savedGameFile = Nothing
+                  , useInMemoryDB = True
+                  , useGargoyle = False
+                  , seed = Just 42
+                  , gameId = "test-redact"
+                  }
+              srvPlan = newServerState backend gamePlan (mkStdGen 1) cfg []
+
+          -- RolePlayer p2Id sees p1Id's plan redacted as PRedacted 1, but sees own PPass
+          let viewP2 = makeGameViewFor (RolePlayer p2Id) srvPlan
+          fmap (.coreState.planned) (Map.lookup p1Id viewP2.actors) @?= Just (Just (PRedacted 1))
+          fmap (.coreState.planned) (Map.lookup p2Id viewP2.actors) @?= Just (Just PPass)
+
+          -- RoleGM sees full unredacted plan and secret target
+          let viewGM = makeGameViewFor RoleGM srvPlan
+          fmap (.coreState.planned) (Map.lookup p1Id viewGM.actors)
+            @?= Just (Just (PStandard (CardStack c1 []) (Just p2Id)))
+
+          -- In Resolution phase, RolePlayer p2Id sees full revealed plan
+          let srvRes = srvPlan & #gameState .~ (gamePlan & #phase .~ Resolution)
+              viewP2Res = makeGameViewFor (RolePlayer p2Id) srvRes
+          fmap (.coreState.planned) (Map.lookup p1Id viewP2Res.actors)
+            @?= Just (Just (PStandard (CardStack c1 []) (Just p2Id)))
+    , testCase "Table Card Action Dispatch: PlanTableAction + StartResolution reveals RETableAction" $ do
+        let env = GameEnv (mockCard "Fatigue") Map.empty Map.empty
+            p1Id = ActorId (read "00000000-0000-0000-0000-000000000001")
+            npcId = ActorId (read "00000000-0000-0000-0000-000000000002")
+            tcId = CardInstanceId (read "00000000-0000-0000-0000-000000000050")
+            r1Id = CardInstanceId (read "00000000-0000-0000-0000-000000000051")
+            actDef = ActionDef (unsafeNonEmptyText "Shield Bash") Nothing "Shove target."
+            shieldItem = emptyItemCard (unsafeNonEmptyText "Tower Shield") & #rules ?~ (RuleAction actDef :| [])
+            r1 = Identified r1Id (mockCard "Grip")
+            p1 =
+              emptyActorState
+                { name = "Knight"
+                , coreState = emptyCoreCardState{hand = [r1]}
+                , tableState =
+                    TableState (Map.singleton tcId (Identified tcId (TCItem shieldItem), Equipped SlotOffHand)) []
+                }
+            npc = emptyActorState{name = "Goblin", actorType = "Monster"}
+            g0 = addActor npcId npc (addActor p1Id p1 (emptyGame env))
+            ((g1, _, _, _), gen1) = runState (processCommand (Req.PlanTableAction p1Id tcId 0 [r1Id] (Just npcId)) g0) (mkStdGen 1)
+            ((g2, _, _, logs2), _) = runState (processCommand Req.StartResolution g1) gen1
+        case Map.lookup p1Id g2.actors of
+          Just a -> case a.coreState.revealed of
+            Just (RETableAction tas mTgt) -> do
+              tas.tableCardName @?= "Tower Shield"
+              mTgt @?= Just npcId
+            other -> assertBool ("Expected RETableAction, got " <> show other) False
+          Nothing -> assertBool "Actor missing" False
+        assertBool "Resolution log emitted for Table Card Action" (not (null logs2))
+    , testCase "Crisis Cleanup Step: enforces Hand Limit (6) before advancing to next round" $ do
+        let env = GameEnv (mockCard "Fatigue") Map.empty Map.empty
+            p1Id = ActorId (read "00000000-0000-0000-0000-000000000001")
+            npcId = ActorId (read "00000000-0000-0000-0000-000000000002")
+            handCards =
+              [ Identified (CardInstanceId (read $ "00000000-0000-0000-0000-00000000001" <> show i)) (mockCard "C")
+              | i <- [1 .. 8 :: Int]
+              ]
+            deckCards =
+              [ Identified (CardInstanceId (read $ "00000000-0000-0000-0000-00000000002" <> show i)) (mockCard "D")
+              | i <- [1 .. 4 :: Int]
+              ]
+            p1 =
+              emptyActorState
+                { name = "Hero"
+                , actorType = "PC"
+                , coreState = emptyCoreCardState{hand = handCards, deck = deckCards}
+                }
+            npc =
+              emptyActorState
+                { name = "Wolf"
+                , actorType = "Monster"
+                , coreState = emptyCoreCardState{deck = deckCards}
+                }
+            gRes = (addActor npcId npc (addActor p1Id p1 (emptyGame env))){phase = Resolution, roundNumber = 1}
+
+        -- EndRound from Resolution enters Cleanup because Hero has 8 cards (> 6)
+        let ((gCleanup, _, _, _), gen1) = runState (processCommand Req.EndRound gRes) (mkStdGen 1)
+        gCleanup.phase @?= Cleanup
+        gCleanup.roundNumber @?= 1
+
+        -- EndRound during Cleanup is rejected while Hero still has > 6 cards
+        let ((gBlocked, resBlocked, _, _), gen2) = runState (processCommand Req.EndRound gCleanup) gen1
+        gBlocked.phase @?= Cleanup
+        case resBlocked of
+          Left _ -> pure ()
+          Right _ -> assertBool "Expected Left when hand limit exceeded" False
+
+        -- Hero expends 2 cards down to 6
+        let toExpend = map (.id) (take 2 handCards)
+            ((gTrimmed, _, _, _), gen3) = runState (processCommand (Req.DiscardCards p1Id toExpend) gBlocked) gen2
+        fmap (length . (.coreState.hand)) (Map.lookup p1Id gTrimmed.actors) @?= Just 6
+
+        -- EndRound during Cleanup now succeeds: advances to Round 2 Planning and draws 2 cards
+        let ((gNext, resNext, _, _), _) = runState (processCommand Req.EndRound gTrimmed) gen3
+        case resNext of
+          Right _ -> pure ()
+          Left err -> assertBool ("Expected Right, got Left " <> show err) False
+        gNext.phase @?= Planning
+        gNext.roundNumber @?= 2
+        fmap (length . (.coreState.hand)) (Map.lookup p1Id gNext.actors) @?= Just 8
     ]
 
 -- Helpers
@@ -737,9 +869,9 @@ mockCard name' =
     }
 
 mockAttackCard :: Text -> ResourceType -> Int -> CoreCard
-mockAttackCard _name' color cost' =
+mockAttackCard name' color cost' =
   CoreCard
-    { name = undefined
+    { name = unsafeNonEmptyText name'
     , cost = Just cost'
     , tags = Nothing
     , stats = Stats 1 1 1
@@ -757,9 +889,9 @@ mockAttackCard _name' color cost' =
     }
 
 mockResCard :: Text -> CoreCard
-mockResCard _name' =
+mockResCard name' =
   CoreCard
-    { name = undefined
+    { name = unsafeNonEmptyText name'
     , cost = Nothing
     , tags = Nothing
     , stats = Stats 5 5 5

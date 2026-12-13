@@ -366,7 +366,7 @@ mapBoardWidget
   => Dynamic t (Maybe ActorId) -- Selected Actor
   -> Dynamic t (Maybe StagingState) -- Active Staging State
   -> Dynamic t (Maybe RankMoveStaging) -- Active Rank Move Staging State
-  -> m (Event t (Maybe ActorId), Event t BattleRank) -- Selection and Rank Move clicks
+  -> m (Event t (Maybe ActorId), Event t BattleRank, Event t ActorId) -- Selection, Rank Move, and Secret Target clicks
 mapBoardWidget selectedActorId stagingStateDyn rankMoveStagingDyn = componentS "map-board-container" (S.flexCol <> S.flex1 <> S.wFull <> S.relative) $ do
   actorsMapDyn <- askActors
   phaseDyn <- askPhase
@@ -400,9 +400,27 @@ mapBoardWidget selectedActorId stagingStateDyn rankMoveStagingDyn = componentS "
           return (selectEvt, rankMoveEvt)
 
   evDyn <- prerender serverSide clientSide
-  let selectEvt = switch (current (fmap fst evDyn))
+  let rawSelectEvt = switch (current (fmap fst evDyn))
       rankMoveEvt = switch (current (fmap snd evDyn))
-  return (selectEvt, rankMoveEvt)
+      -- When staging an action, clicking another actor selects them as the secret target
+      -- instead of switching the active actor.
+      targetClickEvt =
+        attachWithMaybe
+          ( \(mSel, mStg) mClicked -> case (mStg, mClicked) of
+              (Just _, Just clickedAid) | Just clickedAid /= mSel -> Just clickedAid
+              _ -> Nothing
+          )
+          (current (zipDyn selectedActorId stagingStateDyn))
+          rawSelectEvt
+      selectEvt =
+        attachWithMaybe
+          ( \(mSel, mStg) mClicked -> case (mStg, mClicked) of
+              (Just _, Just clickedAid) | Just clickedAid /= mSel -> Nothing
+              _ -> Just mClicked
+          )
+          (current (zipDyn selectedActorId stagingStateDyn))
+          rawSelectEvt
+  return (selectEvt, rankMoveEvt, targetClickEvt)
 
 -- | Renders the static Grid map board (for SSR)
 renderStaticGridBoard
@@ -717,10 +735,12 @@ renderInteractiveRankBoard selectedActorId stagingStateDyn rankMoveStagingDyn ac
                       plannedCount = case planned of
                         Nothing -> 0
                         Just p -> case p of
-                          PStandard (CardStack _ res) -> 1 + length (res :: [CardInstance CoreCard])
-                          PNarrative (NarrativeStack cs _) -> length (cs :: NonEmpty (CardInstance CoreCard))
+                          PStandard (CardStack _ res) _ -> 1 + length (res :: [CardInstance CoreCard])
+                          PTableAction tas _ -> length tas.resources
+                          PNarrative (NarrativeStack cs _) _ -> length (cs :: NonEmpty (CardInstance CoreCard))
                           PPass -> 0
                           PExploration _ -> 0
+                          PRedacted n -> n
                    in if phase == Planning then handSize + plannedCount else handSize
 
             let tokenWrapperStyle =
@@ -839,10 +859,12 @@ renderInteractiveGridBoard selectedActorId actorsMapDyn phaseDyn = do
                 plannedCount = case planned of
                   Nothing -> 0
                   Just p -> case p of
-                    PStandard (CardStack _ res) -> 1 + length (res :: [CardInstance CoreCard])
-                    PNarrative (NarrativeStack cs _) -> length (cs :: NonEmpty (CardInstance CoreCard))
+                    PStandard (CardStack _ res) _ -> 1 + length (res :: [CardInstance CoreCard])
+                    PTableAction tas _ -> length tas.resources
+                    PNarrative (NarrativeStack cs _) _ -> length (cs :: NonEmpty (CardInstance CoreCard))
                     PPass -> 0
                     PExploration _ -> 0
+                    PRedacted n -> n
              in if phase == Planning then handSize + plannedCount else handSize
 
       let tokenAttrsDyn = (,,,) <$> spatialDyn <*> isSelectedDyn <*> isDefeatedDyn <*> actorDyn

@@ -14,7 +14,7 @@ import Core.Stats (ResourceType)
 import Core.Time (Duration)
 import Data.Aeson (Value)
 
-import Api.Types (ClientRole, PlayMode, StateUpdate)
+import Api.Types (ClientRole, CrisisTransitionOptions, PlayMode, StateUpdate)
 
 data ApiRequest a where
   Join :: Text -> ApiRequest (Either Text UUID)
@@ -35,9 +35,24 @@ data ApiRequest a where
   PlanRankMove :: ActorId -> BattleRank -> CardInstanceId -> ApiRequest (Either Text [StateUpdate])
   SetMapMode :: MapMode -> ApiRequest (Either Text [StateUpdate])
   PlanAction
-    :: ActorId -> CardInstanceId -> [CardInstanceId] -> ApiRequest (Either Text [StateUpdate])
+    :: ActorId
+    -> CardInstanceId
+    -> [CardInstanceId]
+    -> Maybe ActorId
+    -> ApiRequest (Either Text [StateUpdate])
+  PlanTableAction
+    :: ActorId
+    -> CardInstanceId
+    -> Int
+    -> [CardInstanceId]
+    -> Maybe ActorId
+    -> ApiRequest (Either Text [StateUpdate])
   PlanNarrative
-    :: ActorId -> [CardInstanceId] -> ResourceType -> ApiRequest (Either Text [StateUpdate])
+    :: ActorId
+    -> [CardInstanceId]
+    -> ResourceType
+    -> Maybe ActorId
+    -> ApiRequest (Either Text [StateUpdate])
   CancelPlan :: ActorId -> ApiRequest (Either Text [StateUpdate])
   StartResolution :: ApiRequest (Either Text [StateUpdate])
   EndDefense :: ActorId -> ApiRequest (Either Text [StateUpdate])
@@ -65,7 +80,8 @@ data ApiRequest a where
   InitiateTask :: ActorId -> CardInstanceId -> Int -> ApiRequest (Either Text [StateUpdate])
   AdvanceTimeManual :: Duration -> ApiRequest (Either Text [StateUpdate])
   DrawClockManual :: ClockDeckId -> ApiRequest (Either Text [StateUpdate])
-  TransitionMode :: PlayMode -> ApiRequest (Either Text [StateUpdate])
+  TransitionMode
+    :: PlayMode -> Maybe CrisisTransitionOptions -> ApiRequest (Either Text [StateUpdate])
 
 deriveGShow ''ApiRequest
 deriveGEq ''ApiRequest

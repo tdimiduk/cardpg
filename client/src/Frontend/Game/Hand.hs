@@ -2,6 +2,7 @@
 {-# LANGUAGE OverloadedRecordDot #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecursiveDo #-}
+{-# LANGUAGE ScopedTypeVariables #-}
 
 module Frontend.Game.Hand where
 
@@ -11,20 +12,27 @@ import Control.Monad.IO.Class (MonadIO)
 import Data.List (find)
 import Data.Map qualified as Map
 import Data.Maybe (fromMaybe, isJust)
+import Data.Set (Set)
+import Data.Set qualified as Set
+import Data.Text (Text)
 import Data.Text qualified as T
 import Reflex.Dom.Core hiding (button)
 
 import Core.Card (CardInstance, CoreCard (..), Identified (..))
 
 import Core.Primitives (ActorId, CardInstanceId)
+import Core.Rules.Action (ActionDef)
 import Core.State
   ( ActorState (..)
   , BattleRank
   , CardStack (..)
   , CoreCardState (..)
   , PlannedAction (..)
+  , TableActionStack (..)
+  , defaultHandLimit
   , plannedActionCards
   )
+import Core.Util (tshow)
 import Frontend.Card (CardDisplayMode (..), CardSettings (..), renderCoreCardWith)
 import Frontend.Game.Class
 import Frontend.Game.Defense (DefenseTarget (..))
@@ -72,13 +80,17 @@ handWidget
   -- ^ Optional initial staging state
   -> Event t BattleRank
   -- ^ Start rank move staging
+  -> Event t (CardInstanceId, Text, Int, ActionDef)
+  -- ^ Start table card action staging
+  -> Event t ActorId
+  -- ^ Secret target click from MapBoard
   -> Dynamic t (Maybe DefenseTarget)
   -- ^ Active defense target (routes hand clicks to defense staging when open and 0 flips)
   -> Dynamic t DefenseStagingState
   -- ^ Shared defense staging state (owned by defenseModalWidget)
   -> Dynamic t (Identified ActorId ActorState)
   -> m (Dynamic t (Maybe StagingState), Dynamic t (Maybe RankMoveStaging), Event t CardInstanceId)
-handWidget mInitialStaging rankMoveClickEvt defenseTargetDyn defenseStagingDyn actorDyn = do
+handWidget mInitialStaging rankMoveClickEvt tableActionClickEvt mapTargetClickEvt defenseTargetDyn defenseStagingDyn actorDyn = do
   let safeActor = (.content) <$> actorDyn
       actorId = (.id) <$> actorDyn
       handDyn = (.coreState.hand) <$> safeActor
@@ -87,13 +99,34 @@ handWidget mInitialStaging rankMoveClickEvt defenseTargetDyn defenseStagingDyn a
   phaseDyn <- askPhase
   keyMapDyn <- buildStableKeyMap (.id) handDyn
 
+  let cleanupModeDyn = ffor2 phaseDyn safeActor $ \ph act ->
+        ph == Cleanup && length act.coreState.hand > defaultHandLimit
+
   rec (stagingState, validation) <-
         mkPlanBuilderLogic
           mInitialStaging
           safeActor
           selectEvt
+          tableActionClickEvt
           toggleEvt
-          (leftmost [clearEvt, void rankMoveClickEvt, void (ffilter id (updated defenseModeDyn))])
+          (leftmost [stagingTargetEvt, Just <$> mapTargetClickEvt])
+          ( leftmost
+              [ clearEvt
+              , void rankMoveClickEvt
+              , void (ffilter id (updated defenseModeDyn))
+              , void (ffilter id (updated cleanupModeDyn))
+              ]
+          )
+
+      -- Cleanup hand-limit selection state
+      let cleanupUpdateEvt =
+            leftmost
+              [ ffor cleanupCardClickEvt $ \cid cur ->
+                  if Set.member cid cur then Set.delete cid cur else Set.insert cid cur
+              , const Set.empty <$ cleanupExpendEvt
+              , const Set.empty <$ ffilter not (updated cleanupModeDyn)
+              ]
+      cleanupSelectedDyn <- foldDyn ($) Set.empty cleanupUpdateEvt
 
       -- Rank Move Staging logic
       let rankMoveUpdateEvt =
@@ -109,13 +142,16 @@ handWidget mInitialStaging rankMoveClickEvt defenseTargetDyn defenseStagingDyn a
 
       -- Derived View Models
       let plannedActionDyn = (.coreState.planned) <$> safeActor
-          stagingStackDyn = zipDynWith buildStagingStack safeActor stagingState
+          stagedPlanDyn = zipDynWith buildStagedPlan safeActor stagingState
 
       -- Render UI
       ( selectEvt
         , toggleEvt
         , discardEvt
         , defClickEvt
+        , cleanupCardClickEvt
+        , cleanupExpendEvt
+        , stagingTargetEvt
         , cancelRankMoveEvt
         , commitRankMoveEvt
         , clearEvt
@@ -136,11 +172,11 @@ handWidget mInitialStaging rankMoveClickEvt defenseTargetDyn defenseStagingDyn a
           )
           $ do
             -- Layer 1: Main Layout (Flex Row) merged into parent
-            (sel, tog, disc, defClk, overlayEvts, rankMoveOverlayEvts) <- do
+            (sel, tog, disc, defClk, clnClk, clnExp, overlayEvts, rankMoveOverlayEvts) <- do
               -- Left: Planned Action or No Action Button
               noActionClick <- divS (S.flex1 <> S.flex <> S.justifyCenter) $ do
-                dynE $ ffor ((,,,) <$> actorId <*> plannedActionDyn <*> stagingState <*> phaseDyn) $ \case
-                  (_, Nothing, Nothing, Planning) -> do
+                dynE $ ffor ((,,,,) <$> actorId <*> safeActor <*> plannedActionDyn <*> stagingState <*> phaseDyn) $ \case
+                  (_, act, Nothing, Nothing, Planning) | not act.coreState.surprised -> do
                     button
                       def
                         { variant = VariantSecondary
@@ -152,7 +188,7 @@ handWidget mInitialStaging rankMoveClickEvt defenseTargetDyn defenseStagingDyn a
                       $ do
                         divS (S.w S.S4 <> S.h S.S4) iconSkipForward
                         text "No Action"
-                  (aid, Just plan, _, _) -> do
+                  (aid, _, Just plan, _, _) -> do
                     plannedActionWidget (Identified aid plan)
                     return never
                   _ -> do
@@ -164,38 +200,46 @@ handWidget mInitialStaging rankMoveClickEvt defenseTargetDyn defenseStagingDyn a
               _ <- requestGame passReq
 
               -- Center: Hand & Staging Container
-              (s, t, d, dc, oEvts, rmsOverlay) <-
+              (s, t, d, dc, cc, ce, oEvts, rmsOverlay) <-
                 divS (S.relative <> S.flexCol <> S.itemsCenter <> S.pointerEventsNone <> S.gap S.S4) $ do
                   -- Layer 2: Action Staging Overlay
-                  o <- dyn $ ffor (zipDyn actorId stagingStackDyn) $ \case
-                    (aid, Just stk) -> stagingWidget aid (constDyn stk) validation
-                    _ -> return (StagingEvents never never never)
+                  o <- dyn $ ffor (zipDyn actorId stagedPlanDyn) $ \case
+                    (aid, Just sp) -> stagingWidget aid (constDyn sp) validation
+                    _ -> return (StagingEvents never never never never)
 
                   -- Layer 2b: Rank Move Staging Overlay
                   rmsOv <- dyn $ ffor (zipDyn actorId rankMoveStaging) $ \case
                     (aid, Just rms) -> rankMoveStagingWidget aid (constDyn rms) safeActor
                     _ -> return (never, never)
 
+                  -- Layer 2c: Cleanup Hand Limit Overlay
+                  clnExpEv <- dynE $ ffor (zipDyn cleanupModeDyn actorId) $ \case
+                    (True, aid) -> cleanupHandLimitWidget aid safeActor cleanupSelectedDyn
+                    _ -> pure never
+
                   -- Center: Hand Cards
-                  (handS, handT, handD, handDef) <-
+                  (handS, handT, handD, handDef, handCln) <-
                     handCardsWidget
                       safeActor
-                      stagingStackDyn
+                      stagedPlanDyn
                       rankMoveStaging
                       defenseModeDyn
                       defenseStagingDyn
+                      cleanupModeDyn
+                      cleanupSelectedDyn
                       plannedActionDyn
                       keyMapDyn
 
-                  return (handS, handT, handD, handDef, o, rmsOv)
+                  return (handS, handT, handD, handDef, handCln, clnExpEv, o, rmsOv)
 
               -- Right: Spacer
               divS S.flex1 blank
 
-              return (s, t, d, dc, oEvts, rmsOverlay)
+              return (s, t, d, dc, cc, ce, oEvts, rmsOverlay)
 
             cancel <- switchHold never ((.cancel) <$> overlayEvts)
             unstageResource' <- switchHold never ((.unstage) <$> overlayEvts)
+            targetSel <- switchHold never ((.selectTarget) <$> overlayEvts)
             commit <- switchHold never ((.commit) <$> overlayEvts)
             cancelRankMove <- switchHold never (fst <$> rankMoveOverlayEvts)
             commitRankMove <- switchHold never (snd <$> rankMoveOverlayEvts)
@@ -205,12 +249,61 @@ handWidget mInitialStaging rankMoveClickEvt defenseTargetDyn defenseStagingDyn a
               , leftmost [tog, unstageResource']
               , disc
               , defClk
+              , clnClk
+              , clnExp
+              , targetSel
               , cancelRankMove
               , commitRankMove
               , leftmost [cancel, commit]
               )
 
   return (stagingState, rankMoveStaging, defClickEvt)
+
+cleanupHandLimitWidget
+  :: forall t m
+   . (GameWidget t m)
+  => ActorId
+  -> Dynamic t ActorState
+  -> Dynamic t (Set CardInstanceId)
+  -> m (Event t ())
+cleanupHandLimitWidget actorId actorDyn selectedDyn =
+  componentS "cleanup-hand-limit" FS.altarStagingPanel $ do
+    divS (S.flexCol <> S.itemsCenter <> S.gap S.S1) $ do
+      divS
+        ( S.cls "fantasy-font"
+            <> S.textSm
+            <> S.fontBold
+            <> textGoldBright
+            <> S.uppercase
+            <> S.trackingWider
+        )
+        $ text ("Cleanup: Hand Limit (" <> tshow defaultHandLimit <> ")")
+      divS (S.text S.Amber 3 <> S.textXs) $
+        dynText $
+          ffor2 actorDyn selectedDyn $ \act sel ->
+            let excess = max 0 (length act.coreState.hand - defaultHandLimit)
+             in "Expend at least "
+                  <> tshow excess
+                  <> " card(s) ("
+                  <> tshow (Set.size sel)
+                  <> " selected)"
+    let disableExpendDyn = Set.null <$> selectedDyn
+    expendClick <-
+      button
+        (def :: ButtonConfig t)
+          { variant = VariantPrimary
+          , size = SizeSmall
+          , disabled = disableExpendDyn
+          , testId = Just "cleanup-expend-btn"
+          }
+        $ text "Expend Selected"
+    let expendReq =
+          attachWith
+            (\sel _ -> Req.DiscardCards actorId (Set.toList sel))
+            (current selectedDyn)
+            expendClick
+    _ <- requestGame expendReq
+    pure expendClick
 
 rankMoveStagingWidget
   :: (GameWidget t m)
@@ -305,25 +398,35 @@ rankMoveStagingWidget actorId rmsDyn actorDyn = do
 handCardsWidget
   :: (DomBuilder t m, PostBuild t m, MonadFix m, MonadHold t m)
   => Dynamic t ActorState
-  -> Dynamic t (Maybe CardStack)
-  -- ^ Staging Stack (defines staging mode)
+  -> Dynamic t (Maybe StagedPlan)
+  -- ^ Staged Plan (defines staging mode)
   -> Dynamic t (Maybe RankMoveStaging)
   -- ^ Rank Move Staging
   -> Dynamic t Bool
   -- ^ Defense staging active
   -> Dynamic t DefenseStagingState
   -- ^ Defense staging state
+  -> Dynamic t Bool
+  -- ^ Cleanup hand-limit mode active
+  -> Dynamic t (Set CardInstanceId)
+  -- ^ Cards selected for cleanup expending
   -> Dynamic t (Maybe PlannedAction)
   -- ^ Planned Action (defines hidden cards)
   -> Dynamic t (Map.Map CardInstanceId Int)
   -- ^ Stable sequence mappings for cards
-  -> m (Event t CardInstanceId, Event t CardInstanceId, Event t CardInstanceId, Event t CardInstanceId)
-handCardsWidget actor stagingStack rankMoveStaging defenseModeDyn defenseStagingDyn plannedAction keyMapDyn = do
+  -> m
+       ( Event t CardInstanceId
+       , Event t CardInstanceId
+       , Event t CardInstanceId
+       , Event t CardInstanceId
+       , Event t CardInstanceId
+       )
+handCardsWidget actor stagedPlan rankMoveStaging defenseModeDyn defenseStagingDyn cleanupModeDyn cleanupSelectedDyn plannedAction keyMapDyn = do
   divS (S.flex <> S.justifyCenter <> S.itemsEnd <> S.px S.S4 <> S.pointerEventsAuto) $ do
     let visibleHand =
-          (\a stk plan -> filter (isCardVisible stk plan) a.coreState.hand)
+          (\a sp plan -> filter (isCardVisible sp plan) a.coreState.hand)
             <$> actor
-            <*> stagingStack
+            <*> stagedPlan
             <*> plannedAction
 
         keyedHandMapDyn =
@@ -340,14 +443,19 @@ handCardsWidget actor stagingStack rankMoveStaging defenseModeDyn defenseStaging
     cardClicksDyn <- divS (S.flex <> S.itemsEnd <> S.transitionOpacity <> S.duration200) $ do
       listWithKey keyedHandMapDyn $ \_key cardDyn -> do
         let isCandidate =
-              (\stk inDef c -> inDef || checkResourceCandidate stk c)
-                <$> stagingStack
+              (\sp inDef inCln c -> inDef || inCln || checkResourceCandidate sp c)
+                <$> stagedPlan
                 <*> defenseModeDyn
+                <*> cleanupModeDyn
                 <*> cardDyn
-            isSelected = checkIsSelected <$> stagingStack <*> cardDyn
+            isSelected = checkIsSelected <$> stagedPlan <*> cardDyn
             isDefSelected =
               (\defSt c -> c.id `elem` allStagedDefenseIds defSt)
                 <$> defenseStagingDyn
+                <*> cardDyn
+            isCleanupSelected =
+              (\sel c -> Set.member c.id sel)
+                <$> cleanupSelectedDyn
                 <*> cardDyn
             isDiscardSelected = ffor2 rankMoveStaging cardDyn $ \rms card ->
               case rms of
@@ -356,21 +464,23 @@ handCardsWidget actor stagingStack rankMoveStaging defenseModeDyn defenseStaging
 
         let finalClassDyn =
               ffor
-                ( (,,,,)
+                ( (,,,,,)
                     <$> isCandidate
                     <*> isSelected
                     <*> isDefSelected
                     <*> isDiscardSelected
-                    <*> ((,,) <$> stagingStack <*> rankMoveStaging <*> defenseModeDyn)
+                    <*> isCleanupSelected
+                    <*> ((,,,) <$> stagedPlan <*> rankMoveStaging <*> defenseModeDyn <*> cleanupModeDyn)
                 )
-                $ \(cand, sel, defSel, discSel, (stk, rms, inDef)) ->
+                $ \(cand, sel, defSel, discSel, clnSel, (sp, rms, inDef, inCln)) ->
                   let
-                    inStaging = isJust stk
+                    inStaging = isJust sp
                     inRankStaging = isJust rms
                     baseStyle = if cand then resourceCandidateStyle else cardHoverStyle
 
                     -- Interaction highlights
                     extraStyle
+                      | inCln = if clnSel then FS.ringDiscard else mempty
                       | inDef = if defSel then S.cls "staged-gold-ring" else mempty
                       | inStaging = if sel then S.cls "staged-gold-ring" else mempty
                       | inRankStaging = if discSel then FS.ringDiscard else mempty
@@ -391,59 +501,70 @@ handCardsWidget actor stagingStack rankMoveStaging defenseModeDyn defenseStaging
             Map.elems $ Map.mapWithKey (\_ (clickEvt, cardDyn) -> tag (current (fmap (.id) cardDyn)) clickEvt) m
         flatClickId = switchDyn (leftmost <$> clickEventsMapDyn)
 
+    -- Cleanup Click Event: fires when cleanup hand-limit mode is active
+    let cleanupClickEvent =
+          attachWithMaybe
+            (\inCln cid -> if inCln then Just cid else Nothing)
+            (current cleanupModeDyn)
+            flatClickId
+
     -- Defense Click Event: fires when defense staging mode is active
     let defenseClickEvent =
           attachWithMaybe
-            (\inDef cid -> if inDef then Just cid else Nothing)
-            (current defenseModeDyn)
+            (\(inDef, inCln) cid -> if inDef && not inCln then Just cid else Nothing)
+            (current ((,) <$> defenseModeDyn <*> cleanupModeDyn))
             flatClickId
 
-    -- Select Action Event: Only fires when NEITHER defense, action staging, nor rank move staging is active
+    -- Select Action Event: Only fires when NEITHER cleanup, defense, action staging, nor rank move staging is active
     let selectEvent =
           attachWithMaybe
-            (\(stk, rms, inDef) cid -> if isJust stk || isJust rms || inDef then Nothing else Just cid)
-            (current ((,,) <$> stagingStack <*> rankMoveStaging <*> defenseModeDyn))
+            ( \(sp, rms, inDef, inCln) cid ->
+                if isJust sp || isJust rms || inDef || inCln then Nothing else Just cid
+            )
+            (current ((,,,) <$> stagedPlan <*> rankMoveStaging <*> defenseModeDyn <*> cleanupModeDyn))
             flatClickId
 
-    -- Toggle Event: Only fires when IN action staging mode (and not defense mode)
+    -- Toggle Event: Only fires when IN action staging mode (and not defense/cleanup mode)
     let toggleEvent =
           attachWithMaybe
-            (\(stk, inDef) cid -> if isJust stk && not inDef then Just cid else Nothing)
-            (current ((,) <$> stagingStack <*> defenseModeDyn))
+            (\(sp, inDef, inCln) cid -> if isJust sp && not inDef && not inCln then Just cid else Nothing)
+            (current ((,,) <$> stagedPlan <*> defenseModeDyn <*> cleanupModeDyn))
             flatClickId
 
-    -- Select Discard Event: Only fires when rank move staging is active (and not defense mode)
+    -- Select Discard Event: Only fires when rank move staging is active (and not defense/cleanup mode)
     let discardEvent =
           attachWithMaybe
-            (\(rms, inDef) cid -> if isJust rms && not inDef then Just cid else Nothing)
-            (current ((,) <$> rankMoveStaging <*> defenseModeDyn))
+            (\(rms, inDef, inCln) cid -> if isJust rms && not inDef && not inCln then Just cid else Nothing)
+            (current ((,,) <$> rankMoveStaging <*> defenseModeDyn <*> cleanupModeDyn))
             flatClickId
 
-    return (selectEvent, toggleEvent, discardEvent, defenseClickEvent)
+    return (selectEvent, toggleEvent, discardEvent, defenseClickEvent, cleanupClickEvent)
 
 -- Additional atoms needed
 -- Re-export styles from Frontend.Style as transformers
 cardHandWidth :: Style
 cardHandWidth = FS.cardHandWidth
 
-isCardVisible :: Maybe CardStack -> Maybe PlannedAction -> CardInstance CoreCard -> Bool
-isCardVisible stagingStack plannedAction c =
+isCardVisible :: Maybe StagedPlan -> Maybe PlannedAction -> CardInstance CoreCard -> Bool
+isCardVisible stagedPlan plannedAction c =
   let hiddenInPlan = case plannedAction of
         Just plan -> c.id `elem` map (.id) (plannedActionCards plan)
         Nothing -> False
-      hiddenInStaging = case stagingStack of
-        Just s -> c.id == s.actionCard.id
-        Nothing -> False
+      hiddenInStaging = case stagedPlan of
+        Just (StagedCoreStack s _) -> c.id == s.actionCard.id
+        _ -> False
    in not hiddenInPlan && not hiddenInStaging
 
 -- | Check if a card is a valid resource candidate (not the action itself)
-checkResourceCandidate :: Maybe CardStack -> CardInstance CoreCard -> Bool
-checkResourceCandidate stk c = case stk of
-  Just s -> c.id /= s.actionCard.id
+checkResourceCandidate :: Maybe StagedPlan -> CardInstance CoreCard -> Bool
+checkResourceCandidate sp c = case sp of
+  Just (StagedCoreStack s _) -> c.id /= s.actionCard.id
+  Just (StagedTableStack _ _) -> True
   Nothing -> False
 
 -- | Check if a card is currently selected as a resource in staging
-checkIsSelected :: Maybe CardStack -> CardInstance CoreCard -> Bool
-checkIsSelected stk c = case stk of
-  Just s -> any (\r -> r.id == c.id) s.resources
+checkIsSelected :: Maybe StagedPlan -> CardInstance CoreCard -> Bool
+checkIsSelected sp c = case sp of
+  Just (StagedCoreStack s _) -> any (\r -> r.id == c.id) s.resources
+  Just (StagedTableStack tas _) -> any (\r -> r.id == c.id) tas.resources
   Nothing -> False

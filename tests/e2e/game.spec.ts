@@ -60,6 +60,13 @@ test("can select Vallhach actor and plan an action", async ({ loadedPage }) => {
   await cardNames.filter({ hasText: "Overheated" }).click();
   await cardNames.filter({ hasText: "Chain Lightning" }).click();
 
+  // 3. Select secret target (Wolf) via the staging target picker
+  const targetPicker = loadedPage.getByTestId("staging-target-picker");
+  await expect(targetPicker).toBeVisible();
+  const wolfTargetOption = loadedPage.getByTestId("target-option-Wolf");
+  await expect(wolfTargetOption).toBeVisible();
+  await wolfTargetOption.click();
+
   const commitButton = loadedPage.getByTestId("staging-commit");
   // Should be ready now
   await expect(commitButton).toBeEnabled();
@@ -67,8 +74,9 @@ test("can select Vallhach actor and plan an action", async ({ loadedPage }) => {
   // Commit
   await commitButton.click();
 
-  // Confirm planned action appears
+  // Confirm planned action and secret target badge appear
   await expect(loadedPage.getByTestId("planned-action-card")).toBeVisible();
+  await expect(loadedPage.getByText("Target: Wolf")).toBeVisible();
 });
 
 test("can select Vallhach actor and plan a movement on the mapboard grid", async ({

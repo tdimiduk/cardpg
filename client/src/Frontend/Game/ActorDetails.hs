@@ -5,10 +5,12 @@ module Frontend.Game.ActorDetails
   ( actorDetailsWidget
   ) where
 
+import Data.Text (Text)
 import Reflex.Dom.Core hiding (button)
 import Prelude hiding (filter, id, map)
 
-import Core.Primitives (ActorId)
+import Core.Primitives (ActorId, CardInstanceId)
+import Core.Rules.Action (ActionDef)
 import Core.State (ActorState (..), CoreCardState (..))
 
 import Frontend.Game.ActorDetails.Assets (equippedWidget, traitsWidget)
@@ -27,7 +29,7 @@ actorDetailsWidget
   :: (GameWidget t m, Adjustable t m, Prerender t m)
   => ActorId
   -> Dynamic t ActorState
-  -> m (Event t ())
+  -> m (Event t (), Event t (CardInstanceId, Text, Int, ActionDef))
 actorDetailsWidget actorId actorState = componentS "actor-details" (S.flexCol <> S.gap S.S2 <> S.wFull) $ do
   deckWidget actorId actorState
 
@@ -35,7 +37,7 @@ actorDetailsWidget actorId actorState = componentS "actor-details" (S.flexCol <>
 
   consequencesWidget actorId actorState
 
-  equippedWidget actorState
+  tableActionEvt <- equippedWidget actorState
 
   traitsWidget actorState
 
@@ -44,7 +46,7 @@ actorDetailsWidget actorId actorState = componentS "actor-details" (S.flexCol <>
   isDefendingDyn <- holdUniqDyn $ ffor actorState $ \as -> case as.coreState.defending of
     Just _ -> True
     Nothing -> False
-  dynE $ ffor isDefendingDyn $ \case
+  resumeEvt <- dynE $ ffor isDefendingDyn $ \case
     False -> return never
     True ->
       button
@@ -53,3 +55,4 @@ actorDetailsWidget actorId actorState = componentS "actor-details" (S.flexCol <>
           , fullWidth = True
           }
         $ text "Resume Defense"
+  pure (resumeEvt, tableActionEvt)

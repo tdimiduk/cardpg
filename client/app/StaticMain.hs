@@ -91,7 +91,7 @@ import Frontend.Card
 import Frontend.Catalog (catalogWidget)
 import Frontend.Game.ActorDetails.DeckViewer (DeckViewData (..), deckViewerModal)
 import Frontend.Game.Class (SessionState (..), runGameT)
-import Frontend.Game.Planning (StagingState (..))
+import Frontend.Game.Planning (StagingSource (..), StagingState (..))
 import Server.Config (loadDbConfig)
 import Server.DB (CustomCardRecord, CustomCardT (..), cardpgDb, customCards, initDB)
 import Server.Loader (loadLibrary)
@@ -499,8 +499,9 @@ mockGameWidgetWithStaging gameState = do
             Just actId ->
               Just $
                 StagingState
-                  { stagedActionId = actId
+                  { stagedSource = StageCoreCard actId
                   , stagedResourceIds = Set.fromList (catMaybes [mResource1, mResource2])
+                  , stagedTargetId = Nothing
                   }
       mockGameWidget mockStagingState (Just aid) gameState Planning
 

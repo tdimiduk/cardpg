@@ -767,6 +767,7 @@ mkChallengeFromTask avail = case avail.taskDef.check of
           , challengeDomain = PhysicalLabor ["Task"]
           , consequencePool = Nothing
           , timePerFlip = Nothing
+          , target = Nothing
           }
 
 -- | Execute a non-challenge Task (e.g., Fatigue's Sleep/Light Rest).

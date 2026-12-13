@@ -6,22 +6,27 @@ module Core.Logic.Bot
   ) where
 
 import Control.Lens
+import Control.Monad.State (get)
 import Data.Generics.Labels ()
 import Data.List (sortOn)
+import Data.Maybe (listToMaybe)
 import Data.Ord (Down (..))
 
 import Core.Card (CoreCard (..), Identified (..), Stats (..))
 import Core.Logic.Combat (getAttackRule)
 import Core.Logic.Monad (GameM (..))
-import Core.Logic.Planning (passAction, planAction)
+import Core.Logic.Planning (getActiveTableActions, passAction, planAction, planTableAction)
+import Core.Primitives (ActorId)
 import Core.Rules (AttackDef (..))
 import Core.Stats (ResourceType (..), StackPower (..))
 
-planBestAvailableAction :: GameM g ()
-planBestAvailableAction = do
+planBestAvailableAction :: [ActorId] -> GameM g ()
+planBestAvailableAction candidateTargets = do
+  actor <- get
   hand <- use (#coreState . #hand)
 
-  let cardsInHand = [(c.id, c.content) | c <- hand]
+  let mTarget = listToMaybe candidateTargets
+      cardsInHand = [(c.id, c.content) | c <- hand]
 
   -- Find candidates: Cards with a cost and a valid attack rule
   let candidates =
@@ -33,7 +38,6 @@ planBestAvailableAction = do
         ]
 
   case candidates of
-    [] -> passAction
     ((actionCid, cost, attackRule) : _) -> do
       -- Found an action to play
       -- Determine controlling color
@@ -53,4 +57,8 @@ planBestAvailableAction = do
       let selectedResources = take cost sortedResources
       let resourceIds = map fst selectedResources
 
-      planAction actionCid resourceIds
+      planAction actionCid resourceIds mTarget
+    [] ->
+      case getActiveTableActions actor of
+        ((tcId, _, actIdx, _) : _) -> planTableAction tcId actIdx [] mTarget
+        [] -> passAction

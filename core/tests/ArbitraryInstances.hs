@@ -359,6 +359,14 @@ instance Arbitrary ExplorationIntent where
   arbitrary = genericArbitrary uniform
   shrink = genericShrink
 
+instance Arbitrary ActorId where
+  arbitrary = ActorId <$> arbitrary
+  shrink (ActorId u) = ActorId <$> shrink u
+
+instance Arbitrary TableActionStack where
+  arbitrary = genericArbitrary uniform
+  shrink = genericShrink
+
 instance Arbitrary PlannedAction where
   arbitrary = genericArbitrary uniform
   shrink = genericShrink

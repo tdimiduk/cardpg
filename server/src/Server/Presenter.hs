@@ -24,6 +24,7 @@ import Core.DSL (toText)
 import Core.Logic.Combat (computeChallengeResolutionDetails)
 import Core.NonEmptyText (getRawText)
 import Core.Primitives (ActorId (..))
+import Core.Rules.Action (ActionDef (..))
 import Core.State
   ( ActiveChallenge (..)
   , ActiveChallengeResolution (..)
@@ -36,6 +37,7 @@ import Core.State
   , GameEvent (..)
   , IllegalActionDetails (..)
   , RevealedEffect (..)
+  , TableActionStack (..)
   , resolutionAllCards
   )
 import Core.Time (formatExpeditionTime)
@@ -71,6 +73,26 @@ eventToLogs maybeActorId event game =
         ActionRevealed plan effect -> case effect of
           REChallenge challenge ->
             [mkSystemLog (LogChallenge challenge plan)]
+          RETableAction tas mTarget ->
+            let targetTxt = case mTarget >>= flip Map.lookup game.actors of
+                  Just tgtActor -> " targeting " <> tgtActor.name
+                  Nothing -> ""
+                resTxt =
+                  if null tas.resources
+                    then ""
+                    else " (committed " <> T.pack (show (length tas.resources)) <> " card(s))"
+             in [ mkSystemLog
+                    ( LogInfo $
+                        actorName
+                          <> " used "
+                          <> tas.tableCardName
+                          <> " — "
+                          <> getRawText tas.actionDef.name
+                          <> targetTxt
+                          <> resTxt
+                          <> "."
+                    )
+                ]
           REPass -> [mkSystemLog (LogInfo $ actorName <> " passed.")]
           REInvalid msg -> [mkSystemLog (LogInfo $ "Invalid Action for " <> actorName <> ": " <> msg)]
         IllegalAction (IllegalActionDetails _ (Just reason)) -> [mkSystemLog (LogError $ "Illegal Action for " <> actorName <> ": " <> reason)]

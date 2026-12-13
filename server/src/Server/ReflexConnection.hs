@@ -64,7 +64,15 @@ import Api.Types
   , LogEntry (..)
   , LogPayload (..)
   , LogSender (..)
+  , Phase (..)
   , StateUpdate (..)
+  )
+import Core.Primitives (ActorId)
+import Core.State
+  ( ActorState (..)
+  , CoreCardState (..)
+  , PlannedAction (..)
+  , plannedActionCards
   )
 
 application :: MVar ServerState -> ServerApp
@@ -117,7 +125,7 @@ application state pending = do
   -- Send Welcome
   (msgs, _) <-
     readMVar state >>= \s -> do
-      let view = makeGameView s
+      let view = makeGameViewFor client.role s
       let ph = s.gameState.phase
       return ([PushWelcome finalClientId view s.gameState.history ph], s.clients)
 
@@ -128,9 +136,7 @@ application state pending = do
     else T.putStrLn $ "Client reconnected: " <> client.name
 
   -- Broadcast update to others because activeClients changed
-  readMVar state >>= \s -> do
-    let view = makeGameView s
-    broadcastReflex (PushUpdate view Nothing) s.clients
+  readMVar state >>= \s -> broadcastGameUpdate s Nothing
 
   withPingThread conn 30 (return ()) $ do
     flip finally (disconnect finalClientId socketId state) $ do
@@ -144,8 +150,18 @@ disconnect clientId socketId state = do
 
   -- Broadcast updated client list
   s <- readMVar state
-  let view = makeGameView s
-  broadcastReflex (PushUpdate view Nothing) s.clients
+  broadcastGameUpdate s Nothing
+
+broadcastGameUpdate :: ServerState -> Maybe Phase -> IO ()
+broadcastGameUpdate s mPhase = do
+  forM_ (Map.elems s.clients) $ \client -> do
+    let view = makeGameViewFor client.role s
+        msgBytes = encode (WsMsgPush (PushUpdate view mPhase))
+    forM_ client.conns $ \socket -> do
+      result <- try (sendTextData socket.conn msgBytes) :: IO (Either ConnectionException ())
+      case result of
+        Left err -> T.putStrLn $ "Send failed: " <> T.pack (show err)
+        Right _ -> return ()
 
 broadcastReflex :: ServerPush -> Map.Map UUID Client -> IO ()
 broadcastReflex msg clients = do
@@ -185,17 +201,31 @@ talk client socket state = forever $ do
 getClientInfoMap :: Map.Map UUID Client -> Map.Map UUID ClientInfo
 getClientInfoMap = Map.map (\c -> ClientInfo{name = c.name, role = c.role})
 
-makeGameView :: ServerState -> GameView
-makeGameView s =
-  GameView
-    { actors = s.gameState.actors
-    , mapMode = s.gameState.mapMode
-    , activeClients = getClientInfoMap s.clients
-    , canUndoPhase = not (null s.checkpoints)
-    , playMode = s.gameState.playMode
-    , worldState = s.gameState.worldState
-    , useVigilance = s.gameState.useVigilance
-    }
+-- | Redact secret planned actions and targets for actors the viewer does not own during Planning.
+redactActorFor :: Phase -> ClientRole -> ActorId -> ActorState -> ActorState
+redactActorFor phase role aid actor
+  | phase /= Planning = actor
+  | role == RoleGM = actor
+  | role == RolePlayer aid = actor
+  | otherwise = case actor.coreState.planned of
+      Nothing -> actor
+      Just plan ->
+        actor
+          & #coreState . #planned ?~ PRedacted (length (plannedActionCards plan))
+
+makeGameViewFor :: ClientRole -> ServerState -> GameView
+makeGameViewFor role s =
+  let redactedActors =
+        Map.mapWithKey (redactActorFor s.gameState.phase role) s.gameState.actors
+   in GameView
+        { actors = redactedActors
+        , mapMode = s.gameState.mapMode
+        , activeClients = getClientInfoMap s.clients
+        , canUndoPhase = not (null s.checkpoints)
+        , playMode = s.gameState.playMode
+        , worldState = s.gameState.worldState
+        , useVigilance = s.gameState.useVigilance
+        }
 
 handleJoin :: Client -> Text -> MVar ServerState -> IO (Either Text UUID)
 handleJoin client name state = do
@@ -205,8 +235,7 @@ handleJoin client name state = do
 
   -- Broadcast updated client list
   s <- readMVar state
-  let view = makeGameView s
-  broadcastReflex (PushUpdate view Nothing) s.clients
+  broadcastGameUpdate s Nothing
 
   pure (Right client.id)
 
@@ -216,10 +245,9 @@ handleSetRole client role state = do
     pure (s & #clients . at client.id . _Just . #role .~ role)
   T.putStrLn $ "Client " <> client.name <> " set role to: " <> T.pack (show role)
 
-  -- Broadcast updated client list
+  -- Broadcast updated client list (and per-role redacted game view)
   s <- readMVar state
-  let view = makeGameView s
-  broadcastReflex (PushUpdate view Nothing) s.clients
+  broadcastGameUpdate s Nothing
 
   pure (Right ())
 
@@ -243,8 +271,9 @@ checkPermission role cmd =
         Req.Defend aid _ -> aid == actorId
         Req.PlanMove aid _ _ -> aid == actorId
         Req.PlanRankMove aid _ _ -> aid == actorId
-        Req.PlanAction aid _ _ -> aid == actorId
-        Req.PlanNarrative aid _ _ -> aid == actorId
+        Req.PlanAction aid _ _ _ -> aid == actorId
+        Req.PlanTableAction aid _ _ _ _ -> aid == actorId
+        Req.PlanNarrative aid _ _ _ -> aid == actorId
         Req.CancelPlan aid -> aid == actorId
         Req.EndDefense aid -> aid == actorId
         Req.Reshuffle aid -> aid == actorId
@@ -270,7 +299,7 @@ checkPermission role cmd =
         Req.SaveCustomCard _ _ -> False
         Req.AdvanceTimeManual _ -> False
         Req.DrawClockManual _ -> False
-        Req.TransitionMode _ -> False
+        Req.TransitionMode _ _ -> False
 
 handleGameCommand :: Client -> MVar ServerState -> Req.ApiRequest a -> IO a
 handleGameCommand client state cmd = do
@@ -293,6 +322,7 @@ handleGameCommand client state cmd = do
         Req.PlanRankMove{} -> pure (Left "Permission denied")
         Req.SetMapMode _ -> pure (Left "Permission denied")
         Req.PlanAction{} -> pure (Left "Permission denied")
+        Req.PlanTableAction{} -> pure (Left "Permission denied")
         Req.PlanNarrative{} -> pure (Left "Permission denied")
         Req.CancelPlan _ -> pure (Left "Permission denied")
         Req.StartResolution -> pure (Left "Permission denied")
@@ -361,9 +391,8 @@ handleGameCommand client state cmd = do
           Nothing -> pure ()
           Just (restoredGame :: GameState) -> do
             s <- readMVar state
-            let view = makeGameView s
             broadcastReflex (PushResetLogs restoredGame.history) s.clients
-            broadcastReflex (PushUpdate view (Just restoredGame.phase)) s.clients
+            broadcastGameUpdate s (Just restoredGame.phase)
 
         pure ret
       _ -> do
@@ -393,10 +422,8 @@ handleGameCommand client state cmd = do
 
           return (s', (ret, newLogs))
 
-        -- Broadcast updates to others
-        readMVar state >>= \s -> do
-          let view = makeGameView s
-          broadcastReflex (PushUpdate view (Just s.gameState.phase)) s.clients
+        -- Broadcast per-client redacted updates
+        readMVar state >>= \s -> broadcastGameUpdate s (Just s.gameState.phase)
 
         -- Broadcast new logs
         T.putStrLn $ "Processing " <> T.pack (show (length newLog)) <> " new logs."

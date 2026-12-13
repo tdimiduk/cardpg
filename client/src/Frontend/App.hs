@@ -32,6 +32,7 @@ import Api.Reflex (ClientInfo (..), GameView (..), ServerPush (..), WsMessage (.
 import Api.Request qualified as Req
 import Api.Types (ClientRole (..), Phase (..), PlayMode (..))
 import Core.Primitives (ActorId (..), CardInstanceId, Identified (..))
+import Core.Rules.Action (ActionDef)
 import Core.State
   ( ActiveChallenge (..)
   , ActiveChallengeResolution (..)
@@ -328,7 +329,7 @@ uiWidget mStaging initialActorId triggerIdentityUpdate identityDyn = componentS 
       _ <- requestGame mapModeRequestEvt
       viewModeUserEvt <- divS appRoot $ do
         rec selectedActorId <- holdDyn initialActorId (leftmost [sidebarActiveChange, mapActiveChange])
-            (sidebarActiveChange, resumeDefenseEvt, viewModeUserEvt', openRulesTabEvt) <-
+            (sidebarActiveChange, resumeDefenseEvt, viewModeUserEvt', openRulesTabEvt, tableActionEvt) <-
               sidebarWidget selectedActorId currentViewModeDyn triggerIdentityUpdate identityDyn
             (mapActiveChange, defenseHandClickEvt) <-
               mainContentWidget
@@ -338,6 +339,7 @@ uiWidget mStaging initialActorId triggerIdentityUpdate identityDyn = componentS 
                 identityDyn
                 defenseTargetDyn
                 defenseStagingDyn
+                tableActionEvt
 
             -- Right Sidebar — now returns Event t DefenseTarget from challenge clicks
             let effectiveSelectedActorIdDyn =
@@ -523,9 +525,11 @@ mapWidget
   -> Dynamic t (Maybe ActorId)
   -> Dynamic t (Maybe DefenseTarget)
   -> Dynamic t DefenseStagingState
+  -> Event t (CardInstanceId, Text, Int, ActionDef)
   -> m (Event t (Maybe ActorId), Event t CardInstanceId)
-mapWidget mStaging selectedActorId defenseTargetDyn defenseStagingDyn = do
-  rec (mapChange, rankMoveClickEvt) <- mapBoardWidget selectedActorId stagingStateDyn rankMoveStagingDyn
+mapWidget mStaging selectedActorId defenseTargetDyn defenseStagingDyn tableActionEvt = do
+  rec (mapChange, rankMoveClickEvt, mapTargetClickEvt) <-
+        mapBoardWidget selectedActorId stagingStateDyn rankMoveStagingDyn
 
       actorsMapDyn <- askActors
       pb <- getPostBuild
@@ -545,7 +549,14 @@ mapWidget mStaging selectedActorId defenseTargetDyn defenseStagingDyn = do
               Just (Identified i c) -> do
                 let actorDyn = ffor actorsMapDyn $ \actors ->
                       fromMaybe (Identified i c) (identifiedLookup i actors)
-                handWidget mStaging rankMoveClickEvt defenseTargetDyn defenseStagingDyn actorDyn
+                handWidget
+                  mStaging
+                  rankMoveClickEvt
+                  tableActionEvt
+                  mapTargetClickEvt
+                  defenseTargetDyn
+                  defenseStagingDyn
+                  actorDyn
 
       stagingStateDyn <- holdUniqDyn ((\(s, _, _) -> s) =<< handWidgetResDyn)
       rankMoveStagingDyn <- holdUniqDyn ((\(_, r, _) -> r) =<< handWidgetResDyn)
@@ -592,7 +603,7 @@ explorationWidget selectedActorId defenseTargetDyn defenseStagingDyn = do
         uniqShowHandDyn <- holdUniqDyn showHandDyn
         initShow <- sample (current uniqShowHandDyn)
         let renderHandIf True = do
-              (_, _, defClick) <- handWidget Nothing never defenseTargetDyn defenseStagingDyn actorDyn
+              (_, _, defClick) <- handWidget Nothing never never never defenseTargetDyn defenseStagingDyn actorDyn
               pure defClick
             renderHandIf False = pure never
         handDefClickDyn <- widgetHold (renderHandIf initShow) (renderHandIf <$> updated uniqShowHandDyn)
@@ -612,8 +623,9 @@ mainContentWidget
   -> Dynamic t (Maybe (Text, ClientRole))
   -> Dynamic t (Maybe DefenseTarget)
   -> Dynamic t DefenseStagingState
+  -> Event t (CardInstanceId, Text, Int, ActionDef)
   -> m (Event t (Maybe ActorId), Event t CardInstanceId)
-mainContentWidget mStaging selectedActorId currentViewModeDyn identityDyn defenseTargetDyn defenseStagingDyn =
+mainContentWidget mStaging selectedActorId currentViewModeDyn identityDyn defenseTargetDyn defenseStagingDyn tableActionEvt =
   componentS "main-content" mainContent $ do
     chronometerBarWidget
     let effectiveSelectedActorIdDyn =
@@ -635,7 +647,7 @@ mainContentWidget mStaging selectedActorId currentViewModeDyn identityDyn defens
               ModeAdventuring -> ViewExploration
 
     let crisisWidgetBranch =
-          mapWidget mStaging effectiveSelectedActorIdDyn defenseTargetDyn defenseStagingDyn
+          mapWidget mStaging effectiveSelectedActorIdDyn defenseTargetDyn defenseStagingDyn tableActionEvt
         explorationWidgetBranch =
           explorationWidget effectiveSelectedActorIdDyn defenseTargetDyn defenseStagingDyn
         editorWidgetBranch = do

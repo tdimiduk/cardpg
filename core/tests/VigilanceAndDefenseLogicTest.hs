@@ -242,6 +242,7 @@ test_vigilanceAndDefenseLogic =
                     , challengeDomain = PhysicalLabor ["Travel"]
                     , consequencePool = Just ("Fatigue" :| [])
                     , timePerFlip = Nothing
+                    , target = Nothing
                     }
 
             let (_, actorAfter, events) = runActor mkTestEnv actor0 (addConsequenceForChallenge (Just fatigueChallenge) Nothing)
@@ -261,6 +262,7 @@ test_vigilanceAndDefenseLogic =
                     , challengeDomain = EnvironmentalHazard ["Descent"]
                     , consequencePool = Just ("Legs" :| [])
                     , timePerFlip = Nothing
+                    , target = Nothing
                     }
 
             let (_, actorAfter, events) = runActor mkTestEnv actor0 (addConsequenceForChallenge (Just legStrainChallenge) (Just 1))
@@ -287,6 +289,7 @@ test_vigilanceAndDefenseLogic =
                     , challengeDomain = PhysicalLabor ["Timber", "Breach"]
                     , consequencePool = Just ("Fatigue" :| [])
                     , timePerFlip = Just (Duration 5 Minute)
+                    , target = Nothing
                     }
                 initWs =
                   WorldState
@@ -353,6 +356,7 @@ test_vigilanceAndDefenseLogic =
                     , challengeDomain = PhysicalLabor ["Climb"]
                     , consequencePool = Nothing
                     , timePerFlip = Nothing
+                    , target = Nothing
                     }
             let (_, a1, _) = runActor mkTestEnv actor0 (formHandDraw chal)
             assertEqual "1 card in hand" 1 (length a1.coreState.hand)
@@ -381,6 +385,7 @@ test_vigilanceAndDefenseLogic =
                       , challengeDomain = PhysicalLabor []
                       , consequencePool = Nothing
                       , timePerFlip = Nothing
+                      , target = Nothing
                       }
               let (_, a2, _) = runActor mkTestEnv actor0 (formHandDraw chal >> formHandDraw chal >> stopFormingHand chal)
               assertEqual "2 cards in hand" 2 (length a2.coreState.hand)
@@ -402,6 +407,7 @@ test_vigilanceAndDefenseLogic =
                     , challengeDomain = PhysicalLabor []
                     , consequencePool = Nothing
                     , timePerFlip = Nothing
+                    , target = Nothing
                     }
             let (_, aDrawn, _) = runActor mkTestEnv actor0 (formHandDraw chal >> formHandDraw chal)
             let (_, aBailed, evs) = runActor mkTestEnv aDrawn (bailOutChallenge chal)
@@ -424,6 +430,7 @@ test_vigilanceAndDefenseLogic =
                     , challengeDomain = EnvironmentalHazard []
                     , consequencePool = Nothing
                     , timePerFlip = Nothing
+                    , target = Nothing
                     }
             let (_, aFlipped, _) = runActor mkTestEnv actor0 (flipCardForChallenge chal)
             let (_, aBailed, evs) = runActor mkTestEnv aFlipped (bailOutChallenge chal)

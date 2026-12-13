@@ -19,7 +19,7 @@ import Api.Types (ActorGameEvent (..))
 import Core.Card (AttackDef (..), ConsequenceCard (..), CoreCard (..), Identified (..), Stats (..))
 import Core.DSL (parseText)
 import Core.NonEmptyText (unsafeNonEmptyText)
-import Core.Primitives (CardInstanceId (..), ChallengeId (..))
+import Core.Primitives (ActorId (..), CardInstanceId (..), ChallengeId (..))
 import Core.Rules (Rule)
 import Core.State
   ( ActiveChallenge (..)
@@ -94,7 +94,7 @@ test_export_trace =
         let wolfId = UUID.toText (mkId 1)
             vallhachId = UUID.toText (mkId 2)
             wolfCard = Identified (CardInstanceId (mkId 10)) (mkCoreCard "Bite" (Stats 4 2 2))
-            wolfPlan = PStandard (CardStack wolfCard [])
+            wolfPlan = PStandard (CardStack wolfCard []) Nothing
             wolfChal = mkActiveChallenge (ChallengeId (mkId 100)) (CSCard (CardInstanceId (mkId 10))) 18 Red
 
             events =
@@ -153,7 +153,7 @@ test_export_trace =
         let wolfId = UUID.toText (mkId 1)
             vallhachId = UUID.toText (mkId 2)
             wolfCard = Identified (CardInstanceId (mkId 10)) (mkCoreCard "Bite" (Stats 4 2 2))
-            wolfPlan = PStandard (CardStack wolfCard [])
+            wolfPlan = PStandard (CardStack wolfCard []) Nothing
             wolfChal = mkActiveChallenge (ChallengeId (mkId 100)) (CSCard (CardInstanceId (mkId 10))) 18 Red
             defCard1 = Identified (CardInstanceId (mkId 20)) (mkCoreCard "Overheated" (Stats 5 2 2))
             defCard2 = Identified (CardInstanceId (mkId 21)) (mkCoreCard "Fireball" (Stats 3 1 4))
@@ -234,7 +234,7 @@ test_export_trace =
     , testCase "1v1 Target Inference: Infers other combatant when no defense flips yet" $ do
         let wolfId = UUID.toText (mkId 1)
             wolfCard = Identified (CardInstanceId (mkId 10)) (mkCoreCard "Bite" (Stats 4 2 2))
-            wolfPlan = PStandard (CardStack wolfCard [])
+            wolfPlan = PStandard (CardStack wolfCard []) Nothing
             wolfChal = mkActiveChallenge (ChallengeId (mkId 100)) (CSCard (CardInstanceId (mkId 10))) 10 Red
 
             events =
@@ -265,6 +265,65 @@ test_export_trace =
         assertBool
           "Pending resolution shown when no flips occurred"
           (T.isInfixOf "Pending resolution" trace)
+    , testCase "Authoritative Target: uses ActiveChallenge.target in 3-combatant encounter" $ do
+        let wolfId = UUID.toText (mkId 1)
+            valActorId = ActorId (mkId 2)
+            valId = UUID.toText (mkId 2)
+            garId = UUID.toText (mkId 3)
+            wolfCard = Identified (CardInstanceId (mkId 10)) (mkCoreCard "Bite" (Stats 4 2 2))
+            wolfPlan = PStandard (CardStack wolfCard []) (Just valActorId)
+            wolfChal =
+              (mkActiveChallenge (ChallengeId (mkId 100)) (CSCard (CardInstanceId (mkId 10))) 10 Red)
+                { target = Just valActorId
+                }
+            defCard = Identified (CardInstanceId (mkId 20)) (mkCoreCard "Dodge" (Stats 2 3 1))
+            events =
+              [ GameEventRecord
+                  (SqlSerial 1)
+                  "game-3"
+                  1
+                  testTime
+                  (Just wolfId)
+                  "ActionRevealed"
+                  (PgJSONB (toJSON (ActionRevealed wolfPlan (REChallenge wolfChal))))
+              , GameEventRecord
+                  (SqlSerial 2)
+                  "game-3"
+                  1
+                  testTime
+                  (Just valId)
+                  "ActionRevealed"
+                  (PgJSONB (toJSON (ActionRevealed PPass REPass)))
+              , GameEventRecord
+                  (SqlSerial 3)
+                  "game-3"
+                  1
+                  testTime
+                  (Just garId)
+                  "ActionRevealed"
+                  (PgJSONB (toJSON (ActionRevealed PPass REPass)))
+              , GameEventRecord
+                  (SqlSerial 4)
+                  "game-3"
+                  1
+                  testTime
+                  (Just valId)
+                  "CardFlippedForChallenge"
+                  (PgJSONB (toJSON (CardFlippedForChallenge wolfChal defCard)))
+              ]
+            gameRec =
+              Game
+                { gameId = "game-3"
+                , scenarioName = "skirmish"
+                , gameStatus = "Active"
+                , actorNames = PgJSONB ["Wolf", "Vallhach", "Galand"]
+                , currentRound = 1
+                , gameState = PgJSONB (toJSON ())
+                , gameStartedAt = testTime
+                , gameUpdatedAt = testTime
+                }
+            trace = generateTrace gameRec Nothing events
+        assertBool "Authoritative defender Vallhach shown" (T.isInfixOf "Defender (Vallhach)" trace)
     , testCase "In-Memory Event Counts" $ do
         backend <- initInMemoryDB
         let env = GameEnv (mkCoreCard "fatigue" (Stats 0 0 0)) Map.empty Map.empty

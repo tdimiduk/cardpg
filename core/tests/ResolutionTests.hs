@@ -64,12 +64,12 @@ test_resolutionCycle = testCase "Full Resolution Cycle" $ do
         }
 
   -- 1. Plan Action (c1 with c2 as resource)
-  let planAction = Logic.planAction c1Id [c2Id]
+  let planAction = Logic.planAction c1Id [c2Id] Nothing
       ((_, actorAfterPlan, _), _) = runState (runRWST (runGameM planAction) env initialActor) gen
 
   -- Verify plan
   case actorAfterPlan.coreState.planned of
-    Just (PStandard (CardStack ac res)) -> do
+    Just (PStandard (CardStack ac res) _) -> do
       assertEqual "Action card correct" c1Id ac.id
       assertEqual "Resource card correct" [c2Id] (map (.id) res)
     Just _ -> assertFailure "unexpected action planned"

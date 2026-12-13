@@ -185,6 +185,7 @@ tests =
                       , challengeDomain = PhysicalLabor ["Leverage"]
                       , consequencePool = Just (NE.fromList ["Fatigue"])
                       , timePerFlip = Just (Duration 10 Minute)
+                      , target = Nothing
                       }
                   target =
                     DefenseTarget
@@ -244,6 +245,7 @@ tests =
                       , challengeDomain = CombatTrauma
                       , consequencePool = Nothing
                       , timePerFlip = Nothing
+                      , target = Nothing
                       }
                   res =
                     ActiveChallengeResolution
@@ -307,6 +309,7 @@ tests =
                       , challengeDomain = CombatTrauma
                       , consequencePool = Nothing
                       , timePerFlip = Nothing
+                      , target = Nothing
                       }
                   baseActor = mkSampleActor 0 [] Nothing
                   actor = baseActor{coreState = baseActor.coreState{hand = [defCard, sampleCard1]}}
@@ -349,6 +352,7 @@ tests =
                     , challengeDomain = CombatTrauma
                     , consequencePool = Nothing
                     , timePerFlip = Nothing
+                    , target = Nothing
                     }
                 baseActor = mkSampleActor 0 [] Nothing
                 actor = baseActor{coreState = baseActor.coreState{hand = [sampleCard1]}}
@@ -388,6 +392,7 @@ tests =
                       , challengeDomain = PhysicalLabor ["Travel"]
                       , consequencePool = Just (NE.fromList ["Fatigue"])
                       , timePerFlip = Nothing
+                      , target = Nothing
                       }
                   target =
                     DefenseTarget
