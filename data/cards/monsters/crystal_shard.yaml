@@ -35,5 +35,21 @@ items: []
 name: Crystal Shard
 nature:
 - name: Crystal Shard
+  severity_table:
+    bands:
+    - max_flips: 1
+      min_flips: 1
+      severity: 0
+    - max_flips: 3
+      min_flips: 2
+      severity: 1
+    - max_flips: 5
+      min_flips: 4
+      severity: 2
+    - max_flips: 7
+      min_flips: 6
+      severity: 3
+    - min_flips: 8
+      severity: 4
 tags:
 - monster

@@ -86,10 +86,11 @@
     yellow: 0
   tags:
   - Monster
-- id: blindsight
+- cost: 0
+  id: blindsight
   name: blindsight
   rules:
-  - get +2 to defend against light based attacks
+  - 'Defend: +2 Strength against light-based attacks'
   rules_status: current
   stats:
     blue: 5
@@ -331,9 +332,9 @@
 - id: close-wounds
   name: Close wounds
   rules:
-  - |-
-    Spend to recover 1 minor wound or
-    spend 3 to recover 1 major wound
+  - 'Spend to recover 1 minor wound or
+
+    spend 3 to recover 1 major wound'
   rules_status: current
   stats:
     blue: 6
@@ -525,10 +526,11 @@
     yellow: 2
   tags:
   - Monster
-- id: hard-rock
+- cost: 0
+  id: hard-rock
   name: Hard Rock
   rules:
-  - Gets +4 when defending
+  - 'Defend: +4 Strength to this defense'
   rules_status: current
   stats:
     blue: 4
@@ -575,7 +577,7 @@
   id: incorporeal
   name: Incorporeal
   rules:
-  - 'Defend: Ignore an attack'
+  - 'Defend: Ignore an incoming attack'
   rules_status: current
   stats:
     blue: 7
@@ -583,9 +585,9 @@
     yellow: 3
   tags:
   - Monster
-- attack: |-
-    {Red}: Str = {Red} + 3 → ignore armor
-    basic wound
+- attack: '{Red}: Str = {Red} + 3 → ignore armor
+
+    basic wound'
   cost: 4
   id: life-leech
   legacy_notes: Uses legacy armor syntax; Uses legacy wound phrasing (basic wound)
@@ -672,9 +674,9 @@
     yellow: 3
   tags:
   - Monster
-- attack: |-
-    {Red}: Str = {Red} → or |y|
-    basic wound
+- attack: '{Red}: Str = {Red} → or |y|
+
+    basic wound'
   cost: 1
   id: orange
   legacy_notes: Uses shorthand color syntax (|[xyzb]|); Uses legacy wound phrasing
@@ -770,12 +772,12 @@
     yellow: 4
   tags:
   - Monster
-- id: purple
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 1
+  id: purple
   name: Purple
   rules:
-  - 'Defend: |x|, |y|, or |z| with |x|, |y|, or |z|'
-  rules_status: outdated
+  - 'Defend {Red} | {Yellow} | {Blue}: Defend any Color with any Color'
+  rules_status: current
   stats:
     blue: 6
     red: 4
@@ -890,13 +892,12 @@
     yellow: 0
   tags:
   - Monster
-- id: shield-weakness
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 1
+  id: shield-weakness
   name: Shield Weakness
   rules:
-  - 'Defend : |x| or |z| with |x|'
-  - 'State : Attacker next attack at -4 strength'
-  rules_status: outdated
+  - 'Defend {Red} | {Blue}: Strength = {Red} → Attacker''s next Attack has -4 Strength'
+  rules_status: current
   stats:
     blue: 3
     red: 4
@@ -1164,11 +1165,12 @@
     yellow: 5
   tags:
   - Monster
-- id: thick-hide
+- cost: 1
+  id: thick-hide
   name: Thick hide
   rules:
-  - 'defend: this and all resources spent with it remain as state and spend to protect
-    against the next attack as well'
+  - 'Defend: This Stack remains in play to defend against the next incoming attack
+    as well'
   rules_status: current
   stats:
     blue: 4
@@ -1245,10 +1247,11 @@
     yellow: 3
   tags:
   - Monster
-- id: water-breathing
+- cost: 0
+  id: water-breathing
   name: Water breathing
   rules:
-  - Get +4 to defend water based attacks from anywhere
+  - 'Defend: +4 Strength against water-based attacks'
   rules_status: current
   stats:
     blue: 5
@@ -1265,9 +1268,9 @@
     yellow: 3
   tags:
   - Monster
-- attack: |-
-    {Red}: Str = {Red} → ignore armor
-    -1,-2,-4 to red on all cards
+- attack: '{Red}: Str = {Red} → ignore armor
+
+    -1,-2,-4 to red on all cards'
   cost: 0
   id: weakening-poke
   legacy_notes: Uses legacy armor syntax
@@ -1279,9 +1282,9 @@
     yellow: 4
   tags:
   - Monster
-- attack: |-
-    {Red}: Str = {Red} → ignore armor
-    -1,-2,-4 to red on all cards
+- attack: '{Red}: Str = {Red} → ignore armor
+
+    -1,-2,-4 to red on all cards'
   cost: 2
   id: weakening-whack
   legacy_notes: Uses legacy armor syntax

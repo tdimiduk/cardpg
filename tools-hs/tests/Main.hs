@@ -314,7 +314,14 @@ test_legacyClassifier =
         assertBool
           "Detects defend from anywhere"
           (checkLegacyDefense "+ 3 when used to defend from anywhere")
-        assertBool "Ignores regular defend" (not (checkLegacyDefense "defend against attack"))
+        assertBool "Detects Defense:" (checkLegacyDefense "Defense: Flip 2 cards")
+        assertBool "Detects Defense Strength" (checkLegacyDefense "When calculating Defense Strength")
+        assertBool "Ignores regular defend" (not (checkLegacyDefense "Defend {Red}: Strength = {Red} + 1"))
+    , testCase "Detects legacy terminology" $ do
+        assertBool "Detects discard" (checkLegacyTerminology "Target discards their hand")
+        assertBool "Detects +1 impact" (checkLegacyTerminology "add +1 Impact to the stack")
+        assertBool "Detects play as state" (checkLegacyTerminology "Action: play as state")
+        assertBool "Ignores modern expend" (not (checkLegacyTerminology "Expend 1 card from hand"))
     , testCase "Detects obsolete consequence tiers" $ do
         assertBool "Detects minor:" (checkObsoleteTiers "Minor: Target is staggered")
         assertBool "Detects major:" (checkObsoleteTiers "Major: Target is stunned")

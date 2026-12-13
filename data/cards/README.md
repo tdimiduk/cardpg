@@ -34,14 +34,14 @@ Refer to the Haskell types (`CoreCard`, `MasterCard`, `ItemCard`, `NatureCard`, 
 
 - **Deck Cards (`CoreCard`)**:
   - Must have `stats` (Red/Yellow/Blue).
-  - Use `rules` for active abilities (Attack, Defend, Action).
-  - Use `cost` for play cost.
+  - Use `rules` for active abilities (`Attack`, `Defend`, `Approach`, `Action`, `Task`, `When`, `Passive:`, `Ongoing`).
+  - Use `cost` for play cost (additional hand cards required to form a Stack).
 
-- **Table Cards (`ItemCard`, `NatureCard`)**:
-  - Represent permanent state (Equipment, Monsters, Characters).
-  - Use `defense` and `resilience` for durability.
-  - Use `burden` to set the metabolic cost.
-  - Use `traits` and `passive` for static effects.
+- **Table Cards (`ItemCard`, `NatureCard`, `TalentCard`, `ConsequenceCard`)**:
+  - Represent persistent state on the table (Equipment, Creature Natures, Talents, Conditions).
+  - Use `severity_table` (`bands` with `min_flips`, optional `max_flips`, `severity`; optional `applies_to` tags) to modify how deck flips map to Consequence Severity.
+  - Use `tags`, `passive`, and `rules` for static effects and table actions.
+  - Consequence cards use `severity` (`1` Minor, `2` Moderate, `3` Severe, `4` Catastrophic) and optional `defeats_actor: true`.
 
 ## Syntax Reference
 
@@ -51,19 +51,21 @@ This section defines the **strict syntax** required by the parser.
 - **Resources**: `{Red}`, `{Yellow}`, `{Blue}`
 - **Attack**: `Attack {Color}: Strength = {Color} (+/- Mod)`
   - _Example:_ `Attack {Red}: Strength = {Red} + 2`
-- **Defend**: `Defend {Color} (| {Color})*: Strength = {Color} (+/- Mod)`
+- **Defend**: `Defend {Color} (| {Color})*: Strength = {Color} (+/- Mod) [-> Effect]`
   - _Example:_ `Defend {Red}: Strength = {Red}`
   - _Example:_ `Defend {Red} | {Yellow}: Strength = {Yellow} + 1`
+- **Approach**: `Approach {Color} (| {Color})*: Strength = {Color} (+/- Mod) [-> Effect]`
+  - _Example:_ `Approach {Yellow}: Strength = {Yellow} + 2`
 - **Action**: `Action: [Name] (Spend {Color} [Cost]) -> [Effect]`
   - _Example:_ `Action: Push Through (Spend {Red} 10) -> Remove this`
-- **Task**: `Task: [Name] (Check {Color} [Diff]; Time [Duration]; Cost [Narrative]) -> [Effect]`
+- **Task**: `Task: [Name] (Check {Color} [Diff]; Time [Duration]; Cost [Narrative]; Requires [Reqs]) -> [Effect]`
   - _Example:_ `Task: First Aid (Check {Blue} 3; Time 1 min) -> Remove this`
 - **Trigger**: `When [Trigger] -> [Effect]`
-  - _Example:_ `When removed -> Add 1 Wound`
+  - _Example:_ `When removed -> Add 1 Injury to your expended pile`
 - **Passive**: `Passive: [Bonus] [Condition]`
   - _Example:_ `Passive: +2 {Red} when attacking`
-- **Stance**: `Stance ([Duration]) -> [Effect]`
-- **Channel**: `Channel ([Duration]) -> [Effect]`
+- **Ongoing**: `Ongoing ([Duration or Condition]) -> [Effect]`
+  - _Example:_ `Ongoing (1 min) -> +1 Strength to all attacks`
 
 ## Directory Structure
 

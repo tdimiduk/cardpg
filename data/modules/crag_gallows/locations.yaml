@@ -119,7 +119,7 @@
 
     - name: "Methodical Deconstruction"
       time: "30 min"
-      time_per_impact: "10 min"
+      time_per_flip: "10 min"
       color: "Red"
       strength: 16
       consequences:

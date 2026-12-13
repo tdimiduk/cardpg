@@ -106,13 +106,13 @@
     yellow: 2
   tags:
   - Arcane
-- id: flicker
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 1
+  id: flicker
   name: Flicker
   rules:
-  - 'defend |x|, |y|, |z|: strength = |z|'
-  - 'You may Defend |x|, |y|, |z|: |z| for all attacks this turn'
-  rules_status: outdated
+  - 'Defend {Red} | {Yellow} | {Blue}: Strength = {Blue} → Applies to all incoming
+    attacks this round'
+  rules_status: current
   stats:
     blue: 5
     red: 1
@@ -323,10 +323,11 @@
     yellow: 2
   tags:
   - Arcane
-- id: shield-of-force
+- cost: 1
+  id: shield-of-force
   name: Shield of Force
   rules:
-  - When you defend with this, recover to hand all other cards used in the defense
+  - 'Defend: Recover all other cards in this Stack to hand'
   rules_status: current
   stats:
     blue: 2

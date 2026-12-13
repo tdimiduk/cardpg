@@ -27,6 +27,19 @@ items: []
 name: Troll
 nature:
 - name: Troll
-  passive: recover 1 cards to bottom of deck per ukpeep
+  passive: Recover 1 card to bottom of deck each round
+  severity_table:
+    bands:
+    - max_flips: 3
+      min_flips: 1
+      severity: 1
+    - max_flips: 6
+      min_flips: 4
+      severity: 2
+    - max_flips: 9
+      min_flips: 7
+      severity: 3
+    - min_flips: 10
+      severity: 4
 tags:
 - monster

@@ -1,9 +1,9 @@
 - name: Strained Offense
   notes: Models minor muscle strain or poor positioning requiring extra effort.
-  passive: You must discard a card to perform an Attack Action.
+  passive: You must expend an additional card from hand to declare an Attack.
   rules:
   - 'Task: First Aid (Check {Blue} 3; Time 1 min; Cost Bandage) → Remove this'
-  - When removed → Add 1 Wound to your expended pile
+  - When removed → Add 1 Injury to your expended pile
   severity: 1
   tags:
   - Combat
@@ -31,20 +31,20 @@
   - General
   - Status_Effect
 - name: Compromised Leverage
-  notes: A severe penalty to offense.
+  notes: A serious penalty to offense.
   passive: When calculating Attack Strength, treat the highest value card in your
     stack as 0
   rules:
-  - 'Task: Set and Bind Wound (Check {Blue} 10; Time 1 hour) → Remove this'
-  - When removed → Add 2 Wounds to your expended pile
+  - 'Task: Set and Bind Injury (Check {Blue} 10; Time 1 hour) → Remove this'
+  - When removed → Add 2 Injury cards to your expended pile
   severity: 2
   tags:
   - Combat
   - Condition
 - name: Breached Guard
-  notes: A severe penalty to defense.
-  passive: When calculating Defense Strength, treat the highest value card in your
-    stack as 0
+  notes: A serious penalty to defense.
+  passive: When defending against an Attack, treat the highest value card you play
+    from hand or divert as 0.
   rules:
   - 'Task: Hammer Out (Check {Red} 8; Time 1 hour; Cost Hammer) → Remove this'
   - 'Task: Careful Repair (Check {Yellow} 12; Time 4 hours; Cost Repair Tools) → Remove
@@ -69,6 +69,36 @@
   - Status_Effect
 - defeats_actor: true
   effects:
-  - You are unconsious or dying and on longer a meaningful participant in this fight
+  - You are unconscious or incapacitated and no longer a meaningful participant in
+    this Crisis.
   name: Taken Out
   severity: 3
+  tags:
+  - Combat
+  - Condition
+- defeats_actor: true
+  effects:
+  - You collapse with a life-threatening injury and are immediately defeated. Without
+    urgent stabilization, your condition worsens fatally.
+  name: Mortal Injury
+  notes: Catastrophic combat trauma requiring immediate field stabilization.
+  rules:
+  - 'Task: Emergency Stabilization (Check {Blue} 12; Time 15 min; Cost Medical Kit)
+    → Replace with Major Trauma'
+  severity: 4
+  tags:
+  - Combat
+  - Condition
+- defeats_actor: true
+  effects:
+  - Your guard and resolve shatter completely. You are defeated and cannot act until
+    rescued or recovered in safety.
+  name: Shattered
+  notes: Catastrophic overwhelm removing the actor from the Crisis.
+  rules:
+  - 'Task: Extended Recovery (Time 24 hours; Requires Haven) → Remove this'
+  - When removed → Add 2 Injury cards to your expended pile
+  severity: 4
+  tags:
+  - Combat
+  - Condition

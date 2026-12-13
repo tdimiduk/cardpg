@@ -7,6 +7,7 @@ module ManageCards.Classifier
   , checkLegacyDefense
   , checkObsoleteTiers
   , checkLegacyWounds
+  , checkLegacyTerminology
   , extractCardTexts
   ) where
 
@@ -49,23 +50,37 @@ checkLegacyArmor txt =
         (_, rest) | not (T.null rest) -> "armor" `T.isInfixOf` rest
         _ -> False
 
--- | Legacy defense wording: 'defend from anywhere' (case-insensitive)
+-- | Legacy defense wording: 'defend from anywhere', 'defense:', 'defense strength' (case-insensitive)
 checkLegacyDefense :: Text -> Bool
 checkLegacyDefense txt =
-  "defend from anywhere" `T.isInfixOf` T.toLower txt
+  let lt = T.toLower txt
+   in "defend from anywhere" `T.isInfixOf` lt
+        || "defense:" `T.isInfixOf` lt
+        || "defense strength" `T.isInfixOf` lt
 
--- | Obsolete consequence tiers: 'Minor:', 'Major:', 'Critical:' (case-insensitive)
+-- | Obsolete consequence tiers: 'Minor:', 'Major:', 'Critical:', 'Grave:' (case-insensitive)
 checkObsoleteTiers :: Text -> Bool
 checkObsoleteTiers txt =
   let lt = T.toLower txt
    in "minor:" `T.isInfixOf` lt
         || "major:" `T.isInfixOf` lt
         || "critical:" `T.isInfixOf` lt
+        || "grave:" `T.isInfixOf` lt
 
 -- | Legacy wound phrasing: 'basic wound' (case-insensitive)
 checkLegacyWounds :: Text -> Bool
 checkLegacyWounds txt =
   "basic wound" `T.isInfixOf` T.toLower txt
+
+-- | Legacy terminology replaced in Core Rules: 'discard', '+1 impact', 'resilience', 'unburdened', 'play as state'
+checkLegacyTerminology :: Text -> Bool
+checkLegacyTerminology txt =
+  let lt = T.toLower txt
+   in "discard" `T.isInfixOf` lt
+        || "+1 impact" `T.isInfixOf` lt
+        || "resilience" `T.isInfixOf` lt
+        || "unburdened" `T.isInfixOf` lt
+        || "play as state" `T.isInfixOf` lt
 
 -- | Classify a card according to legacy heuristics.
 classifyLegacy :: CoreCard -> (RulesStatus, Maybe Text)
@@ -74,9 +89,12 @@ classifyLegacy card =
       reasons =
         ["Uses shorthand color syntax (|[xyzb]|)" | any checkShorthandColor texts]
           ++ ["Uses legacy armor syntax" | any checkLegacyArmor texts]
-          ++ ["Uses legacy defense wording (defend from anywhere)" | any checkLegacyDefense texts]
-          ++ ["Uses obsolete consequence tiers (Minor/Major/Critical)" | any checkObsoleteTiers texts]
+          ++ ["Uses legacy defense wording (defend from anywhere / Defense:)" | any checkLegacyDefense texts]
+          ++ ["Uses obsolete consequence tiers (Minor/Major/Critical/Grave)" | any checkObsoleteTiers texts]
           ++ ["Uses legacy wound phrasing (basic wound)" | any checkLegacyWounds texts]
+          ++ [ "Uses legacy rules terminology (discard/impact/resilience/play as state)"
+             | any checkLegacyTerminology texts
+             ]
    in case reasons of
         [] -> (RulesCurrent, Nothing)
         rs -> (RulesOutdated, Just (T.intercalate "; " rs))

@@ -277,12 +277,12 @@
     yellow: 5
   tags:
   - Beast
-- id: fly-into-the-shadows
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 0
+  id: fly-into-the-shadows
   name: Fly into the shadows
   rules:
-  - 'Action: Defend |x| or |y| with |y| + 3'
-  rules_status: outdated
+  - 'Defend {Red} | {Yellow}: Strength = {Yellow} + 3'
+  rules_status: current
   stats:
     blue: 5
     red: 2
@@ -453,9 +453,9 @@
     yellow: 5
   tags:
   - Beast
-- attack: |-
-    {Blue}: Str = {Red} → ignore armor
-    Discard 1/2/4 cards
+- attack: '{Blue}: Str = {Red} → ignore armor
+
+    Discard 1/2/4 cards'
   cost: 0
   id: roar
   legacy_notes: Uses legacy armor syntax
@@ -562,10 +562,11 @@
     yellow: 6
   tags:
   - Beast
-- id: strong-lattice
+- cost: 0
+  id: strong-lattice
   name: Strong lattice
   rules:
-  - get + 3 when defending from anywhere
+  - 'Defend: +3 Strength to this defense'
   rules_status: current
   stats:
     blue: 4

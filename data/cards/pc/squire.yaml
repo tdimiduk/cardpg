@@ -37,6 +37,24 @@ items:
   - pierce
   - large weapon
 - name: Breastplate and Mail
+  severity_table:
+    applies_to:
+    - Combat
+    bands:
+    - max_flips: 1
+      min_flips: 1
+      severity: 0
+    - max_flips: 3
+      min_flips: 2
+      severity: 1
+    - max_flips: 5
+      min_flips: 4
+      severity: 2
+    - max_flips: 8
+      min_flips: 6
+      severity: 3
+    - min_flips: 9
+      severity: 4
   tags:
   - Equipped
   - armored

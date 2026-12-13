@@ -43,6 +43,19 @@ items: []
 name: Infernal Troglodyte
 nature:
 - name: Infernal Troglodyte
+  severity_table:
+    bands:
+    - max_flips: 2
+      min_flips: 1
+      severity: 1
+    - max_flips: 4
+      min_flips: 3
+      severity: 2
+    - max_flips: 6
+      min_flips: 5
+      severity: 3
+    - min_flips: 7
+      severity: 4
   tags:
   - claws
   - teeth

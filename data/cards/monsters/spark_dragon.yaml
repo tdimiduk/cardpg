@@ -36,6 +36,19 @@ items: []
 name: Spark Dragon
 nature:
 - name: Spark Dragon
+  severity_table:
+    bands:
+    - max_flips: 2
+      min_flips: 1
+      severity: 1
+    - max_flips: 4
+      min_flips: 3
+      severity: 2
+    - max_flips: 7
+      min_flips: 5
+      severity: 3
+    - min_flips: 8
+      severity: 4
   tags:
   - Lightning
   - Fire

@@ -7,12 +7,12 @@
     yellow: 2
   tags:
   - Martial
-- id: armor-deflect
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 0
+  id: armor-deflect
   name: Armor Deflect
   rules:
-  - '|x| or |y| +2 defense from anywhere if you have deflecting armor'
-  rules_status: outdated
+  - 'Defend {Red} | {Yellow}: Strength = {Red} + 2 → Requires deflecting armor'
+  rules_status: current
   stats:
     blue: 2
     red: 2
@@ -120,7 +120,7 @@
   id: bouy-spirits
   name: Bouy Spirits
   rules:
-  - 'Action: An ally recovers 2 cards from spent to hand'
+  - 'Action: An ally recovers 2 cards from expended pile to hand'
   rules_status: current
   stats:
     blue: 3
@@ -153,13 +153,12 @@
     yellow: 3
   tags:
   - Martial
-- id: bravery
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|); Uses legacy defense wording
-    (defend from anywhere)
+- cost: 0
+  id: bravery
   name: Bravery
   rules:
-  - '|z| + 3 when used to defend from anywhere'
-  rules_status: outdated
+  - 'Defend {Blue}: Strength = {Blue} + 3'
+  rules_status: current
   stats:
     blue: 4
     red: 4
@@ -205,12 +204,12 @@
     yellow: 4
   tags:
   - Martial
-- id: chivalry
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 0
+  id: chivalry
   name: Chivalry
   rules:
-  - '|z| + 3 when defending from anywhere'
-  rules_status: outdated
+  - 'Defend {Blue}: Strength = {Blue} + 3'
+  rules_status: current
   stats:
     blue: 3
     red: 4
@@ -253,9 +252,9 @@
     yellow: 3
   tags:
   - Martial
-- attack: |-
-    {Red}: Str = {Red} + 2 → non |x| defends at -2
-    crushing wound
+- attack: '{Red}: Str = {Red} + 2 → non |x| defends at -2
+
+    crushing wound'
   cost: 3
   id: crush-through
   legacy_notes: Uses shorthand color syntax (|[xyzb]|)
@@ -267,9 +266,9 @@
     yellow: 2
   tags:
   - Martial
-- attack: |-
-    {Red}: Str = {Red} + 1 → ignore one armor
-    basic wound
+- attack: '{Red}: Str = {Red} + 1 → ignore one armor
+
+    basic wound'
   cost: 2
   id: crushing-blow
   legacy_notes: Uses legacy armor syntax; Uses legacy wound phrasing (basic wound)
@@ -281,9 +280,9 @@
     yellow: 2
   tags:
   - Martial
-- attack: |-
-    {Blue}: Str = {Blue} + 4 → Minor magic attacks at half strength
-    major magic attacks at 0 strength
+- attack: '{Blue}: Str = {Blue} + 4 → Minor magic attacks at half strength
+
+    major magic attacks at 0 strength'
   cost: 4
   id: crystal-crush
   name: Crystal crush
@@ -306,9 +305,9 @@
     yellow: 2
   tags:
   - Martial
-- attack: |-
-    {Blue}: Str = {Red} + 3 → no armor
-    Target discards 1/3/All cards
+- attack: '{Blue}: Str = {Red} + 3 → no armor
+
+    Target discards 1/3/All cards'
   cost: 1
   id: demoralize
   legacy_notes: Uses legacy armor syntax
@@ -390,12 +389,12 @@
     yellow: 2
   tags:
   - Martial
-- id: dragon-scale
-  legacy_notes: Uses legacy defense wording (defend from anywhere)
+- cost: 0
+  id: dragon-scale
   name: Dragon scale
   rules:
-  - get + 2 to defend from anywhere
-  rules_status: outdated
+  - 'Defend: +2 Strength to this defense'
+  rules_status: current
   stats:
     blue: 3
     red: 3
@@ -489,24 +488,24 @@
     yellow: 2
   tags:
   - Martial
-- id: endure
-  legacy_notes: Uses legacy defense wording (defend from anywhere)
+- cost: 0
+  id: endure
   name: Endure
   rules:
-  - strength +2 when used to defend from anywhere
-  rules_status: outdated
+  - 'Defend: +2 Strength to this defense'
+  rules_status: current
   stats:
     blue: 2
     red: 3
     yellow: 2
   tags:
   - Martial
-- id: endure-2
-  legacy_notes: Uses legacy defense wording (defend from anywhere)
+- cost: 0
+  id: endure-2
   name: Endure
   rules:
-  - strength +4 when used to defend from anywhere
-  rules_status: outdated
+  - 'Defend: +4 Strength to this defense'
+  rules_status: current
   stats:
     blue: 0
     red: 1
@@ -563,12 +562,12 @@
     yellow: 3
   tags:
   - Martial
-- id: fend-off
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 1
+  id: fend-off
   name: Fend Off
   rules:
-  - 'defend |x|, |y|, or |z|: strength = |x|+1'
-  rules_status: outdated
+  - 'Defend {Red} | {Yellow} | {Blue}: Strength = {Red} + 1'
+  rules_status: current
   stats:
     blue: 2
     red: 3
@@ -579,9 +578,8 @@
   id: fire-armor
   name: Fire armor
   rules:
-  - 'action: place this as state'
-  - you can use this as a resource on defense without expending it. If you take a
-    red wound, fatigue this instead.
+  - Ongoing (While in play) → May contribute to defense without expending; if you
+    suffer a {Red} Consequence, expend this instead.
   rules_status: current
   stats:
     blue: 1
@@ -668,10 +666,11 @@
     yellow: 3
   tags:
   - Martial
-- id: frantic-defense
+- cost: 0
+  id: frantic-defense
   name: Frantic Defense
   rules:
-  - 'Defense: Flip 2 cards and add to this defense'
+  - 'Defend: Flip 2 cards from your deck and add their values to this defense'
   rules_status: current
   stats:
     blue: 1
@@ -777,13 +776,13 @@
     yellow: 2
   tags:
   - Martial
-- id: hide-behind-shield
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 1
+  id: hide-behind-shield
   name: Hide behind shield
   rules:
-  - 'defend |x| or |y|: strength |x|+3, use this (with different resources) against
-    any number of attacks. Do not draw this turn'
-  rules_status: outdated
+  - 'Defend {Red} | {Yellow}: Strength = {Red} + 3 → Applies against any number of
+    incoming attacks this round (using separate cards); skip drawing next Plan Step'
+  rules_status: current
   stats:
     blue: 2
     red: 4
@@ -860,10 +859,8 @@
     yellow: 0
   tags:
   - Martial
-- attack: |-
-    {Red}: Str = {Red} + 2 → Minor: knockdown
-     Major: knockdown + stun 2
-    Critical: knockdown + stun 6
+- attack: "{Red}: Str = {Red} + 2 → Minor: knockdown\n Major: knockdown + stun 2\n\
+    Critical: knockdown + stun 6"
   cost: 2
   id: knockdown
   legacy_notes: Uses obsolete consequence tiers (Minor/Major/Critical)
@@ -946,10 +943,11 @@
     yellow: 3
   tags:
   - Martial
-- id: lightning-dodge
+- cost: 0
+  id: lightning-dodge
   name: Lightning Dodge
   rules:
-  - Use {yellow} + {red} for {Red} defense
+  - 'Defend {Red}: Add both {Yellow} and {Red} values of this card to this defense'
   rules_status: current
   stats:
     blue: 2
@@ -978,22 +976,12 @@
     yellow: 1
   tags:
   - Martial
-- id: make-opportunity
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 0
+  id: make-opportunity
   name: Make Opportunity
   rules:
-  - 'defend |x|: strength = |x| you may use this as a resource to attack next turn'
-  rules_status: outdated
-  stats:
-    blue: 3
-    red: 3
-    yellow: 3
-  tags:
-  - Martial
-- id: make-opportunity-2
-  name: Make Opportunity
-  rules:
-  - 'defend: you may use this as a resource to attack next turn'
+  - 'Defend {Red}: Strength = {Red} → May keep this card to use as a resource on an
+    Attack next round'
   rules_status: current
   stats:
     blue: 3
@@ -1001,9 +989,21 @@
     yellow: 3
   tags:
   - Martial
-- attack: |-
-    {Blue}: Str = {Blue} + 3 → ignore armor
-    Minor discard their hand
+- cost: 0
+  id: make-opportunity-2
+  name: Make Opportunity
+  rules:
+  - 'Defend: May keep this card to use as a resource on an Attack next round'
+  rules_status: current
+  stats:
+    blue: 3
+    red: 3
+    yellow: 3
+  tags:
+  - Martial
+- attack: '{Blue}: Str = {Blue} + 3 → ignore armor
+
+    Minor discard their hand'
   cost: 1
   id: make-sneeze
   legacy_notes: Uses legacy armor syntax
@@ -1059,9 +1059,9 @@
     yellow: 2
   tags:
   - Martial
-- attack: |-
-    {Blue}: Str = {Blue} + 3 → ignore armor
-    Discard 1 /3/All cards
+- attack: '{Blue}: Str = {Blue} + 3 → ignore armor
+
+    Discard 1 /3/All cards'
   cost: 1
   id: mind-games
   legacy_notes: Uses legacy armor syntax
@@ -1097,10 +1097,11 @@
     yellow: 2
   tags:
   - Martial
-- id: moon-forcefield
+- cost: 0
+  id: moon-forcefield
   name: Moon Forcefield
   rules:
-  - get +4 when used to block a attack
+  - 'Defend: +4 Strength to this defense'
   rules_status: current
   stats:
     blue: 5
@@ -1108,10 +1109,11 @@
     yellow: 3
   tags:
   - Martial
-- id: nobility
+- cost: 0
+  id: nobility
   name: Nobility
   rules:
-  - Use this card to invoke your noble privileges
+  - 'Approach {Red} | {Blue}: Invoke your noble privileges'
   rules_status: current
   stats:
     blue: 3
@@ -1119,27 +1121,25 @@
     yellow: 2
   tags:
   - Martial
-- id: not-there-anymore
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 1
+  id: not-there-anymore
   name: Not there anymore
   rules:
-  - |-
-    Defend |x|: strength |y|
-    you can use this whole defense against any number of attacks this round
-  rules_status: outdated
+  - 'Defend {Red}: Strength = {Yellow} → Applies this entire defense against all incoming
+    attacks this round'
+  rules_status: current
   stats:
     blue: 3
     red: 2
     yellow: 4
   tags:
   - Martial
-- id: opportune-shield-placement
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|); Uses legacy defense wording
-    (defend from anywhere)
+- cost: 0
+  id: opportune-shield-placement
   name: Opportune Shield Placement
   rules:
-  - '|x| and |y| +3 when used to defend from anywhere if you have a shield'
-  rules_status: outdated
+  - 'Defend {Red} | {Yellow}: +3 Strength to this defense if you have a shield'
+  rules_status: current
   stats:
     blue: 2
     red: 2
@@ -1170,10 +1170,8 @@
     yellow: 3
   tags:
   - Martial
-- attack: |-
-    {Red}: Str = {Red} + 3 → Minor: daze 1
-     Major: Minor wound
-    Critical: major wound
+- attack: "{Red}: Str = {Red} + 3 → Minor: daze 1\n Major: Minor wound\nCritical:\
+    \ major wound"
   cost: 0
   id: opportunistic-kick-2
   legacy_notes: Uses obsolete consequence tiers (Minor/Major/Critical)
@@ -1197,7 +1195,7 @@
 - id: pain-drives-me
   name: Pain drives me
   rules:
-  - 'If this card is part of a defense where you take a wound: draw 2 cards'
+  - When you suffer a Consequence while defending with this → Draw 2 cards
   rules_status: current
   stats:
     blue: 1
@@ -1205,12 +1203,12 @@
     yellow: 1
   tags:
   - Martial
-- id: parry
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 1
+  id: parry
   name: Parry
   rules:
-  - 'defend |x| or |y|: strength |y| + 1'
-  rules_status: outdated
+  - 'Defend {Red} | {Yellow}: Strength = {Yellow} + 1'
+  rules_status: current
   stats:
     blue: 3
     red: 3
@@ -1237,9 +1235,9 @@
     yellow: 2
   tags:
   - Martial
-- attack: |-
-    {Red}: Str = {Blue} + 2 → ignore armor
-    minor: slow 2, major: slow 5, slow 24
+- attack: '{Red}: Str = {Blue} + 2 → ignore armor
+
+    minor: slow 2, major: slow 5, slow 24'
   cost: 2
   id: plant-trap
   legacy_notes: Uses legacy armor syntax; Uses obsolete consequence tiers (Minor/Major/Critical)
@@ -1283,9 +1281,9 @@
     yellow: 2
   tags:
   - Martial
-- attack: |-
-    {Yellow}: Str = {Yellow} → ignore 1 armor
-    basic wound
+- attack: '{Yellow}: Str = {Yellow} → ignore 1 armor
+
+    basic wound'
   cost: 2
   id: precise-strike
   legacy_notes: Uses legacy armor syntax; Uses legacy wound phrasing (basic wound)
@@ -1408,9 +1406,9 @@
     yellow: 1
   tags:
   - Martial
-- attack: |-
-    {Red}: Str = {Red} → ignore armor
-    stun 2/5/10
+- attack: '{Red}: Str = {Red} → ignore armor
+
+    stun 2/5/10'
   cost: 1
   id: ring-the-bell
   legacy_notes: Uses legacy armor syntax
@@ -1494,67 +1492,64 @@
     yellow: 2
   tags:
   - Martial
-- id: shield-block
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 1
+  id: shield-block
   name: Shield Block
   rules:
-  - 'defend |x| or |y|: strength = |x|'
-  - recover 1 resource to hand
-  rules_status: outdated
+  - 'Defend {Red} | {Yellow}: Strength = {Red} → Recover 1 card from this Stack to
+    hand'
+  rules_status: current
   stats:
     blue: 3
     red: 3
     yellow: 2
   tags:
   - Martial
-- id: shield-deflect
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 1
+  id: shield-deflect
   name: Shield Deflect
   rules:
-  - 'defend |x| or |y|: strength = |x|'
-  - you can save 1 resource from this and use it on attack next turn
-  rules_status: outdated
+  - 'Defend {Red} | {Yellow}: Strength = {Red} → Save 1 card from this Stack to use
+    as a resource on an Attack next round'
+  rules_status: current
   stats:
     blue: 2
     red: 2
     yellow: 4
   tags:
   - Martial
-- id: shield-sacrifice
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 1
+  id: shield-sacrifice
   name: Shield Sacrifice
   rules:
-  - 'defend |x| or |y|: strength = |x|'
-  - if your shield is undamaged, you can damage your shield to downgrade any wound
-    you recieve from this attack by 1 level
-  rules_status: outdated
+  - 'Defend {Red} | {Yellow}: Strength = {Red} → If your shield is undamaged, damage
+    it to reduce the Consequence Severity by 1'
+  rules_status: current
   stats:
     blue: 4
     red: 3
     yellow: 3
   tags:
   - Martial
-- id: shield-wings
-  legacy_notes: Uses legacy defense wording (defend from anywhere)
+- cost: 0
+  id: shield-wings
   name: Shield Wings
   rules:
-  - get + 3 to defend from anywhere
-  rules_status: outdated
+  - 'Defend: +3 Strength to this defense'
+  rules_status: current
   stats:
     blue: 2
     red: 2
     yellow: 3
   tags:
   - Martial
-- id: shielded-stance
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 1
+  id: shielded-stance
   name: Shielded Stance
   rules:
-  - 'action: play as state'
-  - 'you may defend |x| or |y|: strength = |x| + 1 at will. You can use shielded stance
-    as a resource for one of these defenses, but then you expend it. expend when you
-    attack.'
-  rules_status: outdated
+  - 'Ongoing (Until you declare an Attack) → You may play Defend {Red} | {Yellow}:
+    Strength = {Red} + 1; expend this card to include it in a defense.'
+  rules_status: current
   stats:
     blue: 2
     red: 2
@@ -1651,13 +1646,12 @@
     yellow: 4
   tags:
   - Martial
-- id: spikes
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 0
+  id: spikes
   name: Spikes
   rules:
-  - 'Action: put out to defend'
-  - Next time some one attacks you attack them |x| strength 6
-  rules_status: outdated
+  - 'Defend: Counterattack the attacker with {Red} Strength 6'
+  rules_status: current
   stats:
     blue: 2
     red: 4
@@ -1737,23 +1731,23 @@
     yellow: 1
   tags:
   - Martial
-- id: star-scales
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 0
+  id: star-scales
   name: Star scales
   rules:
-  - 'Action: put out to defend'
-  - Next time some one attacks you attack them |x| strength 6
-  rules_status: outdated
+  - 'Defend: Counterattack the attacker with {Red} Strength 6'
+  rules_status: current
   stats:
     blue: 2
     red: 4
     yellow: 3
   tags:
   - Martial
-- id: star-shield
+- cost: 0
+  id: star-shield
   name: Star shield
   rules:
-  - get +4 when used to block a magic attack
+  - 'Defend: +4 Strength against magical attacks'
   rules_status: current
   stats:
     blue: 5
@@ -1786,11 +1780,9 @@
     yellow: 1
   tags:
   - Martial
-- attack: |-
-    {Blue}: Str = {Blue} + 3 → ignore armor, ranged
-    Minor: Stun 2
-     Major: cannot attack or draw until attacked or someone uses an action discard
-    Critical: unconsious
+- attack: "{Blue}: Str = {Blue} + 3 → ignore armor, ranged\nMinor: Stun 2\n Major:\
+    \ cannot attack or draw until attacked or someone uses an action discard\nCritical:\
+    \ unconsious"
   cost: 2
   id: starry-night
   legacy_notes: Uses legacy armor syntax; Uses obsolete consequence tiers (Minor/Major/Critical)
@@ -1851,9 +1843,9 @@
     yellow: 1
   tags:
   - Martial
-- attack: |-
-    {Red}: Str = {Red} + 2 → ignore 1 armor
-    Armor damage (on any success)
+- attack: '{Red}: Str = {Red} + 2 → ignore 1 armor
+
+    Armor damage (on any success)'
   cost: 2
   id: sunder-armor
   legacy_notes: Uses legacy armor syntax
@@ -1913,13 +1905,13 @@
     yellow: 3
   tags:
   - Martial
-- id: sweeping-defense
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 1
+  id: sweeping-defense
   name: Sweeping defense
   rules:
-  - 'defend |x| or |y|: strength = |x|+1'
-  - You may apply sweeping defense against 2 attacks (use seperate resources for each)
-  rules_status: outdated
+  - 'Defend {Red} | {Yellow}: Strength = {Red} + 1 → Applies against up to 2 incoming
+    attacks this round (using separate cards for each)'
+  rules_status: current
   stats:
     blue: 2
     red: 3
@@ -1949,14 +1941,12 @@
     yellow: 2
   tags:
   - Martial
-- id: take-it
-  legacy_notes: Uses legacy defense wording (defend from anywhere)
+- cost: 0
+  id: take-it
   name: Take it
   rules:
-  - |-
-    strength +4 when used to defend from anywhere
-    you suffer at least a minor success an action when you defend with this
-  rules_status: outdated
+  - 'Defend: +4 Strength to this defense; suffer at least a Minor (Severity 1) Consequence'
+  rules_status: current
   stats:
     blue: 2
     red: 3
@@ -2050,9 +2040,10 @@
     yellow: 2
   tags:
   - Martial
-- attack: |-
-    {Blue}: Str = {Yellow} + 1 → ignore armor
-    Target must expend 1/2/4 cards to attack next turn, you draw a card if they do not
+- attack: '{Blue}: Str = {Yellow} + 1 → ignore armor
+
+    Target must expend 1/2/4 cards to attack next turn, you draw a card if they do
+    not'
   cost: 0
   id: trick
   legacy_notes: Uses legacy armor syntax
@@ -2064,10 +2055,8 @@
     yellow: 3
   tags:
   - Martial
-- attack: |-
-    {Yellow}: Str = {Yellow} + 3 → Minor: knockdown
-     Major: knockdown + stun 2
-    Critical: knockdown + stun 6
+- attack: "{Yellow}: Str = {Yellow} + 3 → Minor: knockdown\n Major: knockdown + stun\
+    \ 2\nCritical: knockdown + stun 6"
   cost: 1
   id: trip
   legacy_notes: Uses obsolete consequence tiers (Minor/Major/Critical)
@@ -2146,9 +2135,10 @@
     yellow: 4
   tags:
   - Martial
-- attack: |-
-    {Yellow}: Str = {Blue} + 4 → attack all within small area
-    minor: knockdown, major: knockdown + daze, critical: knockdown + daze 2 + stun 2
+- attack: '{Yellow}: Str = {Blue} + 4 → attack all within small area
+
+    minor: knockdown, major: knockdown + daze, critical: knockdown + daze 2 + stun
+    2'
   cost: 3
   id: wave
   legacy_notes: Uses obsolete consequence tiers (Minor/Major/Critical)

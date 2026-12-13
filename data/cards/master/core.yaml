@@ -39,24 +39,24 @@
     yellow: 3
   tags:
   - Core
-- id: dodge
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 1
+  id: dodge
   name: Dodge
   rules:
-  - Defend |x| or |y| with |y| +1
-  rules_status: outdated
+  - 'Defend {Red} | {Yellow}: Strength = {Yellow} + 1'
+  rules_status: current
   stats:
     blue: 2
     red: 4
     yellow: 5
   tags:
   - Core
-- id: dodge-2
-  legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+- cost: 0
+  id: dodge-2
   name: Dodge
   rules:
-  - Defend |x| or |y| with |y| from anywhere
-  rules_status: outdated
+  - 'Defend {Red} | {Yellow}: Strength = {Yellow}'
+  rules_status: current
   stats:
     blue: 2
     red: 3

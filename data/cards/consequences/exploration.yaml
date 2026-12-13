@@ -1,8 +1,8 @@
 - name: Aching Quads (DOMS)
   notes: Delayed onset muscle soreness from eccentric strain during steep descents
     or forced marching.
-  passive: When you flip cards to meet Strength during physical checks, add +1 Impact
-    to your flipped stack.
+  passive: When you flip one or more cards during a physical Challenge, increase the
+    resulting Consequence Severity by 1.
   rules:
   - 'Task: Rest Day (Time 24 hours; Requires Haven) → Remove this'
   - 'Task: Salve and Massage (Check {Blue} 6; Time 30 min) → Remove this'
@@ -16,9 +16,9 @@
 - name: Lumbar Pack Strain
   notes: Spasmodic strain in erector spinae and trapezius from prolonged heavy ruck
     carriage.
-  passive: Add one extra Fatigue card to your deck during during Fatigue Cycles.
+  passive: Add one extra Fatigue card to your deck during Fatigue Cycles.
   rules:
-  - 'Task: Unburdened Rest (Time 1 day; Requires Unburdened) → Remove this'
+  - 'Task: Light Rest (Time 1 day; Requires Shelter, no heavy pack) → Remove this'
   - 'Task: Spinal Realignment (Check {Blue} 8; Time 15 min) → Remove this'
   severity: 1
   tags:
@@ -30,7 +30,7 @@
 - name: Friction Blister ("Hot Spot")
   notes: Repetitive mechanical shear strain cleaving the stratum spinosum (Rushton
     2024).
-  passive: When you move or reposition during Crisis Time, discard 1 card from hand.
+  passive: When you move or reposition during Crisis Time, expend 1 card from hand.
   rules:
   - 'Task: Dress and Pad (Time 5 min; Cost Clean Cloth) → Remove this'
   severity: 1
@@ -78,8 +78,8 @@
 - name: Grade II Ankle Sprain
   notes: Partial ATFL ligament tear and mechanoreceptor loss causing postural sway
     (Mattacola 2002).
-  passive: Walking speed halved. You cannot run or carry heavy gear. All agility checks
-    require +2 flips.
+  passive: Walking speed halved. You cannot run or carry heavy gear. Increase Consequence
+    Severity by 1 on {Yellow} traversal Challenges.
   rules:
   - 'Task: Rigid Splinting (Check {Blue} 8; Time 30 min; Cost Splint + Bandages) →
     Remove this'
@@ -110,8 +110,8 @@
 - name: Heat Exhaustion
   notes: Core temperature elevation with peripheral vasodilation and electrolyte loss;
     dizziness, nausea.
-  passive: Work capacity reduced by half. You must discard 1 card at the start of
-    each Crisis round.
+  passive: Work capacity reduced by half. You must expend 1 card at the start of each
+    Crisis round.
   rules:
   - 'Task: Cool Shade and Saline Rehydration (Time 12 hours; Requires cool shade,
     resting with salt and water) → Remove this'
@@ -138,3 +138,50 @@
   - Physical
   - Feet
   - Environmental
+- name: Fractured Limb
+  notes: Closed bone fracture from a hard fall or crushing hazard, preventing load-bearing
+    until immobilized.
+  passive: You cannot march unassisted or use the affected limb. All physical Challenges
+    have +4 Strength.
+  rules:
+  - 'Task: Set and Splint Fracture (Check {Blue} 10; Time 1 hour; Cost Splint + Bandages)
+    → Replace with Grade II Ankle Sprain'
+  - When removed → Add 2 Injury cards to your expended pile
+  severity: 3
+  tags:
+  - Exploration
+  - Condition
+  - Physical
+  - Traversal
+- defeats_actor: true
+  effects:
+  - Core temperature drops below 28°C. You lose consciousness and cannot act without
+    immediate rescue and gentle rewarming.
+  name: Severe Hypothermia
+  notes: Deep hypothermic collapse with severe bradycardia and unconsciousness (Giesbrecht
+    2000).
+  rules:
+  - 'Task: Gentle Core Rewarming (Check {Blue} 10; Time 8 hours; Requires Shelter,
+    Campfire, dry insulation) → Replace with Moderate Hypothermia'
+  severity: 4
+  tags:
+  - Exploration
+  - Condition
+  - Environmental
+  - Cold
+- defeats_actor: true
+  effects:
+  - Thermoregulation fails with delirium and collapse. You are incapacitated and require
+    immediate rapid cooling and evacuation.
+  name: Exertional Heat Stroke
+  notes: Core temperature >40°C with central nervous system dysfunction requiring
+    urgent cooling.
+  rules:
+  - 'Task: Rapid Cooling and Rehydration (Check {Blue} 10; Time 4 hours; Requires
+    Shelter, cool water immersion) → Replace with Heat Exhaustion'
+  severity: 4
+  tags:
+  - Exploration
+  - Condition
+  - Environmental
+  - Heat

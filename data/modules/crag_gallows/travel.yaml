@@ -28,7 +28,7 @@
         - "StandardPace"
         - "Travel"
         - "Exertion"
-      narrative: "Pick footsteps carefully through loose slate and low brambles. Flip to meet hiking exertion, plus standard vigilance flushes."
+      narrative: "Pick footsteps carefully through loose slate and low brambles. Draw and flip to meet hiking exertion, keeping watch on the slope."
 
     - name: "Agile Scree Scramble"
       time: "20 min"
