@@ -26,7 +26,7 @@ The central objective of CardPG systems design is that the **mechanically optima
 - **Deck as Life (Card Economy):** Hand/deck are resources; immediate effort is paid via discards; cumulative attrition pollutes the deck with Fatigue, Wound, or Strain cards.
 - **Success at a Cost:** Avoid binary pass/fail; frame outcomes around trade-offs (_"What are you willing to pay to succeed?"_).
 - **Digital-First Playtesting & Physical Streamlining:** Do not prematurely block VTT-expressive mechanics on physical-tabletop ergonomics, while preserving a plausible path to physical streamlining later (identical card backs for shuffled decks; manageable tracking overhead, <3 ongoing status tokens per actor in physical play).
-- **Scale-Invariance:** Core resolution (`Strength`, defensive flips, `Impact`, `Defense`, `Resilience`) functions identically across orders of magnitude and macro-scales.
+- **Scale-Invariance:** Core resolution (`Strength`, hand plays, blind deck flips, `Severity`, and `Severity Tables`) functions identically across orders of magnitude and macro-scales.
 
 ## 4. Workflows, Standards & CLI Hygiene
 
