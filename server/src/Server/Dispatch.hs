@@ -367,44 +367,56 @@ processCommand cmd game =
         then return (game, Left "Vigilance module is not enabled", [], [])
         else runStandard tid Logic.commitVigilancePool
     FormHandDraw tid cid ->
-      case findChallengeById cid game.history of
-        Just challenge -> runStandard tid (Logic.formHandDraw challenge)
-        Nothing -> return (game, Left "Challenge not found", [], [])
+      if game.playMode /= ModeAdventuring
+        then return (game, Left "Form Your Hand is only available in Adventuring Time", [], [])
+        else
+          if game.useVigilance
+            then return (game, Left "Form Your Hand is disabled when Vigilance module is enabled", [], [])
+            else case findChallengeById cid game.history of
+              Just challenge -> runStandard tid (Logic.formHandDraw challenge)
+              Nothing -> return (game, Left "Challenge not found", [], [])
     StopFormingHand tid cid ->
-      case findChallengeById cid game.history of
-        Just challenge -> runStandard tid (Logic.stopFormingHand challenge)
-        Nothing -> return (game, Left "Challenge not found", [], [])
+      if game.playMode /= ModeAdventuring
+        then return (game, Left "Form Your Hand is only available in Adventuring Time", [], [])
+        else
+          if game.useVigilance
+            then return (game, Left "Form Your Hand is disabled when Vigilance module is enabled", [], [])
+            else case findChallengeById cid game.history of
+              Just challenge -> runStandard tid (Logic.stopFormingHand challenge)
+              Nothing -> return (game, Left "Challenge not found", [], [])
     BailOutChallenge tid cid ->
-      case findChallengeById cid game.history of
-        Just challenge -> do
-          (maybeEvents, newGame) <- runActorAction tid (Logic.bailOutChallenge challenge) game
-          case maybeEvents of
-            Nothing -> return (game, Right [], [], [])
-            Just events -> do
-              let updatedActorState = case Map.lookup tid newGame.actors of
-                    Just a -> a
-                    Nothing -> error "Actor missing after update"
-                  actorEvents = map (ActorGameEvent (Just tid)) events
-                  stateUpdates = [StateUpdate tid updatedActorState]
-                  payloads = concatMap (\evt -> eventToLogs (Just tid) evt newGame) events
-              newLogs <- mapM (\(p, aid) -> mkLogEntry (resolveSender aid game) p) payloads
-              let anyStillDefending =
-                    any
-                      ( \a -> case a.coreState.defending of
-                          Just res -> res.activeChallenge.id == cid
-                          Nothing -> False
-                      )
-                      (Map.elems newGame.actors)
-                  finalWorldState = case newGame.worldState of
-                    Just ws
-                      | not anyStillDefending
-                      , Just tp <- ws.activeTeamworkChallenge
-                      , tp.activeChallenge.id == cid ->
-                          Just (ws & #activeTeamworkChallenge .~ Nothing)
-                    other -> other
-                  finalGame = (newGame & #worldState .~ finalWorldState) & #history %~ (++ newLogs)
-              return (finalGame, Right stateUpdates, actorEvents, newLogs)
-        Nothing -> return (game, Left "Challenge not found", [], [])
+      if game.playMode /= ModeAdventuring
+        then return (game, Left "Bail Out is only available in Adventuring Time", [], [])
+        else case findChallengeById cid game.history of
+          Just challenge -> do
+            (maybeEvents, newGame) <- runActorAction tid (Logic.bailOutChallenge challenge) game
+            case maybeEvents of
+              Nothing -> return (game, Right [], [], [])
+              Just events -> do
+                let updatedActorState = case Map.lookup tid newGame.actors of
+                      Just a -> a
+                      Nothing -> error "Actor missing after update"
+                    actorEvents = map (ActorGameEvent (Just tid)) events
+                    stateUpdates = [StateUpdate tid updatedActorState]
+                    payloads = concatMap (\evt -> eventToLogs (Just tid) evt newGame) events
+                newLogs <- mapM (\(p, aid) -> mkLogEntry (resolveSender aid game) p) payloads
+                let anyStillDefending =
+                      any
+                        ( \a -> case a.coreState.defending of
+                            Just res -> res.activeChallenge.id == cid
+                            Nothing -> False
+                        )
+                        (Map.elems newGame.actors)
+                    finalWorldState = case newGame.worldState of
+                      Just ws
+                        | not anyStillDefending
+                        , Just tp <- ws.activeTeamworkChallenge
+                        , tp.activeChallenge.id == cid ->
+                            Just (ws & #activeTeamworkChallenge .~ Nothing)
+                      other -> other
+                    finalGame = (newGame & #worldState .~ finalWorldState) & #history %~ (++ newLogs)
+                return (finalGame, Right stateUpdates, actorEvents, newLogs)
+          Nothing -> return (game, Left "Challenge not found", [], [])
     InitiateTask tid cardId taskIdx ->
       if game.playMode /= ModeAdventuring
         then return (game, Left "Tasks can only be initiated in Adventuring Time", [], [])

@@ -282,7 +282,7 @@ tests =
         assertBool "Displays Challenge Red 3" ("Red 3" `T.isInfixOf` html)
         assertBool "Displays Challenge consequence Fatigue" ("Fatigue" `T.isInfixOf` html)
         assertBool "Displays Action Time" ("⏱️ 10m" `T.isInfixOf` html)
-        assertBool "Displays Caloric timePerImpact" ("+5m / flip" `T.isInfixOf` html)
+        assertBool "Displays Caloric timePerFlip" ("+5m / flip" `T.isInfixOf` html)
         assertBool "Displays Loud Badge" ("[LOUD]" `T.isInfixOf` html)
         assertBool "Displays Planner Valerius" ("Valerius" `T.isInfixOf` html)
         assertBool "Displays Cancel Intent on planned action" ("Cancel Intent" `T.isInfixOf` html)
