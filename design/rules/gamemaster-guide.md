@@ -42,6 +42,18 @@ Your most frequent and important task in [[Adventuring Time]] is adjudicating [[
 
 **GM Note:** If a task seems too broad (e.g., _"I storm the castle"_), either work with the player to identify an immediate first step or assign a prohibitively high [[Strength]] (e.g., `200+`) to signal macro-entity / campaign-scale difficulty.
 
+#### Situational Severity Tables
+
+By default, every flipped card raises [[Consequence]] [[Severity]] one-for-one (`1` Minor · `2` Moderate · `3` Severe · `4+` Catastrophic). When a challenge's situation, equipment, or player preparation clearly cushions the fallout—or caps how badly things can go—you may declare an alternate [[Severity Table]] before cards are drawn:
+
+| Curve Preset           | [[Severity Table]]                                              | Typical Narrative Context                                                    |
+| :--------------------- | :-------------------------------------------------------------- | :--------------------------------------------------------------------------- |
+| **Exposed / Lethal**   | `1` Minor · `2` Moderate · `3` Severe · `4+` Catastrophic       | Free-soloing a sheer cliff, disarming a hair-trigger trap, hostile ambush.   |
+| **Mitigated / Robust** | `1–2` Minor · `3–4` Moderate · `5–6` Severe · `7+` Catastrophic | Belayed climb, standard lockpicking, guarded negotiation with a fallback.    |
+| **Safe / Low-Stakes**  | `1` None · `2–3` Minor · `4–5` Moderate · `6+` Severe           | Unhurried research, routine craftwork, low-stakes persuasion (often capped). |
+
+Reward players who describe concrete precautions (_"I'm tied off on a belay rope"_, _"I have a fallback cover story"_) by stretching the [[Severity Table]] or capping maximum [[Severity]] rather than making difficult tasks effortless.
+
 #### Behind the Curtain: The Math of `Strength`
 
 When improvising numbers relative to a specific character's tier, use this quick rule of thumb (where `Deck Avg` is roughly **`3`** for a starting character's strong Color, **`~4.5`** for a Grounded Master, and **`~6`–`7.5`** for a Heroic Master):
