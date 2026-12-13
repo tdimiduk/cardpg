@@ -9,9 +9,6 @@ module Frontend.Style.Common
   , iconBlock
   , iconResponsive
   , iconInline
-  , resourceIcon
-  , resourceTextBase
-  , resourceTextPrint
   , textGoldBright
   , textGoldMuted
   , textCrimsonLight
@@ -47,18 +44,6 @@ iconInline =
     <> S.css "w-auto" "width" "auto"
     <> S.css "align-middle" "vertical-align" "middle"
     <> S.css "icon-inline-nudge" "margin-bottom" "0.1em"
-
--- | Resource icon size
-resourceIcon :: Style
-resourceIcon = S.w S.S4 <> S.h S.S4
-
--- | Resource text base (bold, light gray for screen)
-resourceTextBase :: Style
-resourceTextBase = S.fontBold <> S.text S.Gray 2
-
--- | Resource text for print (black/dark gray)
-resourceTextPrint :: Style
-resourceTextPrint = S.media "print" S.textBlack
 
 textCrimsonLight :: Style
 textCrimsonLight = S.css "text-crimson-light" "color" "#fca5a5"

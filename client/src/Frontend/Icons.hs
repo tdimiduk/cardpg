@@ -2,8 +2,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Frontend.Icons
-  ( Icon
-  , iconClose
+  ( iconClose
   , iconDeck
   , iconRefresh
   , iconDefense
@@ -20,9 +19,6 @@ import Reflex.Dom.Core
 
 import Frontend.Svg (svgEl, svgPath)
 import Frontend.Svg.Path (CubicBezier, Vec2, mkPath, moveRel, moveTo, neg, negC)
-
--- | An Icon is just a widget that renders an SVG.
-type Icon t m = (DomBuilder t m) => m ()
 
 -- | Helper to wrap content in a standard 24x24 SVG.
 iconBase :: (DomBuilder t m) => Text -> m () -> m ()

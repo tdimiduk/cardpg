@@ -5,7 +5,6 @@ module Core.RichText
   ( Inline (..)
   , RichText (..)
   , Block (..)
-  , CardBody
   , getInlines
   , mkRichText
   , unsafeSimpleString
@@ -141,8 +140,6 @@ data Block
   | Rule
   | BulletList [RichText]
   deriving stock (Eq, Show, Generic)
-
-type CardBody = [Block]
 
 $(deriveJSON cardpgJsonDef ''Inline)
 $(deriveJSON cardpgJsonDef ''Block)

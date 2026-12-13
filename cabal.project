@@ -56,3 +56,6 @@ package client
 
 package reflex-atomic-css
   ghc-options: -fwrite-ide-info
+
+package tools-hs
+  ghc-options: -fwrite-ide-info

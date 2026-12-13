@@ -21,9 +21,9 @@ if [ -n "$hie_dir" ]; then
       hie_args+=(--hie-directory "$pkg_dir")
     fi
   done
-  weeder "${hie_args[@]}" +RTS -A64m -RTS
+  weeder --require-hs-files "${hie_args[@]}" +RTS -A64m -RTS
 else
   echo "No compilation artifacts found for GHC $ghc_ver. Running weeder in default mode."
-  weeder
+  weeder --require-hs-files
 fi
 

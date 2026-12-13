@@ -646,24 +646,6 @@ tableCardSeverityTable = \case
   TCNature NatureCard{severityTable} -> severityTable
   TCTalent TalentCard{severityTable} -> severityTable
 
-tableCardTags :: TableCard -> Maybe (NonEmpty Keyword)
-tableCardTags = \case
-  TCItem ItemCard{tags} -> tags
-  TCNature NatureCard{tags} -> tags
-  TCTalent TalentCard{tags} -> tags
-
-tableCardPassive :: TableCard -> Maybe Text
-tableCardPassive = \case
-  TCItem ItemCard{passive} -> passive
-  TCNature NatureCard{passive} -> passive
-  TCTalent TalentCard{passive} -> passive
-
-tableCardFlavor :: TableCard -> Maybe RichText
-tableCardFlavor = \case
-  TCItem ItemCard{flavor} -> flavor
-  TCNature NatureCard{flavor} -> flavor
-  TCTalent TalentCard{flavor} -> flavor
-
 tableCardRules :: TableCard -> [Rule]
 tableCardRules = \case
   TCItem ItemCard{rules} -> maybe [] toList rules

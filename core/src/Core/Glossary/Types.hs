@@ -10,8 +10,6 @@ module Core.Glossary.Types
   , Glossary (..)
   , mkGlossary
   , fromList
-  , fromMap
-  , toMap
   , lookupGlossary
   , canonicalSlug
   , pluralize
@@ -128,14 +126,6 @@ normalizeKey = T.toLower . T.strip
 fromList :: [GlossaryEntry] -> Glossary
 fromList entriesList =
   mkGlossary $ Map.fromList [(e.slug, e) | e <- entriesList]
-
--- | Synonym for 'mkGlossary'.
-fromMap :: Map Text GlossaryEntry -> Glossary
-fromMap = mkGlossary
-
--- | Extract the underlying map of slug -> 'GlossaryEntry'.
-toMap :: Glossary -> Map Text GlossaryEntry
-toMap g = g.entries
 
 -- | Return all entries in the glossary.
 allEntries :: Glossary -> [GlossaryEntry]

@@ -6,7 +6,6 @@ module Design.Glossary
   ( parseGlossaryEntries
   , parseGlossaryText
   , parseGlossaryFile
-  , parseGlossaryEntriesFile
   , validateGlossaryReferences
   , generateGlossaryHaskellSource
   , updateOrVerifyGlossary
@@ -66,15 +65,6 @@ parseGlossaryFile path = do
     else do
       content <- TIO.readFile path
       pure $ parseGlossaryText content
-
-parseGlossaryEntriesFile :: FilePath -> IO (Either String [GlossaryEntry])
-parseGlossaryEntriesFile path = do
-  exists <- doesFileExist path
-  if not exists
-    then pure (Left $ "Glossary file not found: " ++ path)
-    else do
-      content <- TIO.readFile path
-      pure $ parseGlossaryEntries content
 
 parseGlossaryEntries :: Text -> Either String [GlossaryEntry]
 parseGlossaryEntries input = case parse glossaryDocParser "" input of

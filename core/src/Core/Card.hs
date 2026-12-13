@@ -23,13 +23,11 @@ module Core.Card
   , DeckEntry (..)
   , CardReference (..)
   , ActorDefinition (..)
-  , ActorRawDefinition
   , actorDeckCards
   , resolveDeckEntry
   , resolveActorDeck
   , applyOverrides
   , masterCardToCoreCard
-  , coreCardToMasterCard
   , CustomCard (..)
   , customCardNameText
   , customCardCategoryText
@@ -490,8 +488,6 @@ data ActorDefinition = ActorDefinition
   }
   deriving stock (Eq, Show, Generic)
 
-type ActorRawDefinition = ActorDefinition
-
 $(deriveJSON cardpgJsonDef ''ActorDefinition)
 
 -- | Extract all inline CoreCards from an ActorDefinition.
@@ -569,17 +565,6 @@ applyDeltas deltas base =
 -- | Convert a MasterCard to a CoreCard with default values.
 masterCardToCoreCard :: MasterCard -> CoreCard
 masterCardToCoreCard m = m.card
-
--- | Convert a CoreCard to a canonical MasterCard.
-coreCardToMasterCard :: Text -> CoreCard -> MasterCard
-coreCardToMasterCard cardId c =
-  MasterCard
-    { id = cardId
-    , card = c
-    , rulesStatus = Just RulesCurrent
-    , legacyNotes = Nothing
-    , milestones = Nothing
-    }
 
 -- | A wrapper for any type of authored card.
 data CustomCard

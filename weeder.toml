@@ -3,32 +3,26 @@
 
 # Entry points for the project
 roots = [
-  # Main executables
-  "^Main.main$",
-  "^ClientMain.main$",
-  "server:exe:server",
-  "server:exe:server-devel",
-  "client:exe:client",
-  "client:exe:cardpg-static",
+  # Main executables & test suites
+  "^Main\\.main$",
+  "^ClientMain\\.main$",
+  "^Paths_.*",
 
-  # Tests are entry points
-  "core:test:core-test",
-  "server:test:server-test",
-  "client:test:client-test",
-
-  # Library Public APIs (protect core and api layers)
-  "^Core\\..*$",
-  "^Api\\..*$",
-  "^Reflex\\.AtomicCss\\..*$",
-  "^Frontend\\.Rules\\..*$",
-  "^Frontend\\.Render\\..*$",
-
-  # Development and Testing helper patterns
+  # Development hot-reload entry points
   "^Frontend\\.Devel\\..*$",
+
+  # QuickCheck properties (including temporarily disabled roundtrip tests)
   "\\.prop_[a-zA-Z0-9_]+$",
 
-  # Style and design system vocabularies
-  "^Frontend\\.Style\\..*$",
+  # Generic atomic CSS library vocabulary (keep Reflex.AtomicCss.Parser checked)
+  "^Reflex\\.AtomicCss\\.Core\\..*$",
+  "^Reflex\\.AtomicCss\\.DSL\\..*$",
+  "^Reflex\\.AtomicCss\\.Layout\\..*$",
+
+  # Exploration domain helpers pending UI/server wiring
+  "^Core\\.Logic\\.Exploration\\.isActionEnabled$",
+  "^Core\\.Logic\\.Exploration\\.extinguishLight$",
 ]
 
 type-class-roots = true
+unused-types = true

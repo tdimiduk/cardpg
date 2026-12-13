@@ -49,6 +49,7 @@ import Core.State
   , CoreCardState (..)
   , GameEvent (..)
   , IllegalActionDetails (..)
+  , mkChallengeResolution
   )
 import Core.Util (shuffleListM)
 
@@ -162,7 +163,7 @@ stopFormingHand challenge = do
       Nothing -> do
         modify $
           #coreState . #defending
-            %~ Map.insert challenge.id (ActiveChallengeResolution challenge [] Nothing [] 0 True)
+            %~ Map.insert challenge.id (mkChallengeResolution challenge)
         tell [HandFormingStopped challenge 0]
 
 -- | Lock defense allocation across all incoming threats before flipping from deck.

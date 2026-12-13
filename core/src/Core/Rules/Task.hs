@@ -9,7 +9,6 @@
 module Core.Rules.Task
   ( Requirement (..)
   , TaskDef (..)
-  , emptyTaskDef
   , recognizedRequirementKeywords
   , taskParser
   , layoutTaskDef
@@ -72,17 +71,6 @@ data TaskDef = TaskDef
   deriving (Show, Eq, Generic)
 
 $(deriveJSON cardpgJsonDef ''TaskDef)
-
-emptyTaskDef :: NonEmptyText -> RichText -> TaskDef
-emptyTaskDef n eff =
-  TaskDef
-    { name = n
-    , check = Nothing
-    , time = Nothing
-    , cost = Nothing
-    , requirements = []
-    , effect = eff
-    }
 
 layoutRequirement :: Requirement -> [LayoutItem]
 layoutRequirement (RequiredKeyword kw) = [Literal (keywordToText kw)]

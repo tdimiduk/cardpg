@@ -20,7 +20,6 @@ module Frontend.Render.Pandoc
   , renderWikilink
   , renderStaticWikilink
   , renderInteractiveWikilink
-  , renderInteractiveWikilinkText
   , renderCardBlock
   , findMissingCardRefs
   , headerStyle
@@ -571,12 +570,6 @@ renderInteractiveWikilink env target inlines =
     env.activeKeyword
     target
     (if null inlines then text target else renderInlines env inlines)
-
--- | Interactive mode rendering helper for plain text display labels.
-renderInteractiveWikilinkText
-  :: (DomBuilder t m) => RenderEnv -> Text -> Text -> Maybe GlossaryEntry -> m ()
-renderInteractiveWikilinkText env =
-  Wikilink.renderInteractiveWikilinkText env.activeKeyword
 
 -- | Render a [[card:...]] wikilink with a pure-CSS hover/focus card popover.
 renderCardLink :: (DomBuilder t m) => RenderEnv -> Text -> [Inline] -> m ()

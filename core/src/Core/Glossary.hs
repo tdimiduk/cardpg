@@ -20,8 +20,6 @@ module Core.Glossary
     -- * Construction and Conversion
   , mkGlossary
   , fromList
-  , fromMap
-  , toMap
   , allEntries
   ) where
 

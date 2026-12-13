@@ -6,7 +6,6 @@ module Core.Keyword
   , mkKeyword
   , unsafeKeyword
   , keywordToText
-  , keywordParser
   ) where
 
 import Control.Monad (mzero)
@@ -14,15 +13,12 @@ import Data.Aeson (FromJSON (..), ToJSON (..), withText)
 import Data.String (IsString (..))
 import Data.Text (Text)
 import Data.Text qualified as T
-import Data.Void (Void)
 import GHC.Generics (Generic)
-import Text.Megaparsec (Parsec, Token)
 
 import Core.NonEmptyText
   ( NonEmptyText
   , getRawText
   , strippedNonEmptyText
-  , takeWhilePNonEmptyStripped
   , unsafeNonEmptyText
   )
 
@@ -49,6 +45,3 @@ instance ToJSON Keyword where
 instance FromJSON Keyword where
   parseJSON = withText "Keyword" $ \t ->
     maybe mzero pure (mkKeyword t)
-
-keywordParser :: Maybe String -> (Token Text -> Bool) -> Parsec Void Text Keyword
-keywordParser name p = Keyword <$> takeWhilePNonEmptyStripped name p

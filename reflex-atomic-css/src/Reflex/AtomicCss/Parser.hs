@@ -10,7 +10,6 @@ module Reflex.AtomicCss.Parser
   , scanContent
   , parseAny
   , parseParam
-  , tryParam
   , parseSize
   , parseInt
   , parseNumber
@@ -399,18 +398,6 @@ parseParam = do
       space1
       applyFn <$> parser
     Nothing -> fail $ "Not a known parameterized style: " ++ T.unpack ident
-
-tryParam :: ParamFn -> Parser [Prop]
-tryParam (ParamFn name p applyFn) = do
-  let callParser = do
-        optionalSPrefix
-        _ <- string name
-        notFollowedBy (satisfy (\c -> isAlphaNum c || c == '_'))
-        space1
-        p
-
-  arg <- (char '(' *> space *> callParser <* space <* char ')') <|> callParser
-  return $ applyFn arg
 
 -- | Parsers
 parseSize :: Parser S.Size
