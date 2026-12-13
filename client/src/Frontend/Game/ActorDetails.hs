@@ -15,6 +15,7 @@ import Frontend.Game.ActorDetails.Assets (equippedWidget, traitsWidget)
 import Frontend.Game.ActorDetails.Consequences (consequencesWidget)
 import Frontend.Game.ActorDetails.Deck (deckWidget)
 import Frontend.Game.ActorDetails.Stats (statsWidget)
+import Frontend.Game.ActorDetails.Tasks (tasksWidget)
 import Frontend.Game.Class (GameWidget)
 import Frontend.Util (dynE)
 
@@ -37,6 +38,8 @@ actorDetailsWidget actorId actorState = componentS "actor-details" (S.flexCol <>
   equippedWidget actorState
 
   traitsWidget actorState
+
+  tasksWidget actorId actorState
 
   isDefendingDyn <- holdUniqDyn $ ffor actorState $ \as -> case as.coreState.defending of
     Just _ -> True

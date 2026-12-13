@@ -350,7 +350,7 @@ testLocationParsing path = do
           let a4 = acts !! 3
           getRawText a4.name @?= "Methodical Deconstruction"
           a4.time @?= Duration 30 Minute
-          a4.timePerImpact @?= Just (Duration 10 Minute)
+          a4.timePerFlip @?= Just (Duration 10 Minute)
           a4.scope @?= ScopeTeamwork
           case a4.challenge of
             Nothing -> assertFailure "Expected challenge on Methodical Deconstruction"

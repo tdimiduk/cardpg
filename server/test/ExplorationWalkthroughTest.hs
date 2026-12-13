@@ -5,8 +5,11 @@
 module ExplorationWalkthroughTest (test_exploration_walkthrough) where
 
 import Control.Monad.State (runState)
+import Data.Either (isLeft)
+import Data.List.NonEmpty (NonEmpty (..))
 import Data.Map.Strict qualified as Map
 import Data.Maybe (isJust)
+import Data.UUID qualified as UUID
 import System.Directory (doesDirectoryExist, doesFileExist)
 import System.FilePath ((</>))
 import Test.Tasty (TestTree, testGroup)
@@ -14,14 +17,19 @@ import Test.Tasty.HUnit (assertBool, testCase, (@?=))
 
 import Api.Request (ApiRequest (..))
 import Api.Types (Phase (..), PlayMode (..))
-import Core.Card (CoreCard (..), Identified (..))
+import Core.Card (ConsequenceCard (..), CoreCard (..), Identified (..))
 import Core.Card.Exploration
   ( ClockDeckId (..)
   , ExitStatus (..)
   , LocationId (..)
   , TravelId (..)
   )
+import Core.Hardcoded (fatigueCard)
 import Core.NonEmptyText (unsafeNonEmptyText)
+import Core.Primitives (CardInstanceId (..))
+import Core.RichText (unsafeSimpleString)
+import Core.Rules (Rule (..))
+import Core.Rules.Task (TaskDef (..))
 import Core.State
   ( ActiveChallenge (..)
   , ActorState (..)
@@ -33,8 +41,10 @@ import Core.State
   , LocationRuntimeState (..)
   , MapMode (..)
   , RevealedEffect (..)
+  , TableState (..)
   , WorldState (..)
   )
+import Core.Stats (Difficulty (..), ResourceType (..))
 import Core.Time (Duration (..), ExpeditionTime (..), TimeUnit (..))
 import Server.Dispatch (processCommand)
 import Server.Game (GameState (..))
@@ -58,15 +68,19 @@ test_exploration_walkthrough =
           modPath <- resolvePath "data/modules/crag_gallows"
           (initGame, gen0) <- loadScenario modPath (Just 42)
 
-          -- 1. Initial State: haven_crow_roost
+          -- 1. Initial State: haven_crow_roost (default useVigilance = False)
           initGame.playMode @?= ModeAdventuring
+          initGame.useVigilance @?= False
           initGame.phase @?= Planning
           initGame.roundNumber @?= 1
 
           let (valId, valInit) = head (Map.toList initGame.actors)
           valInit.coreState.hand @?= []
-          valInit.coreState.vigilanceDial @?= 2
-          length valInit.coreState.vigilancePool @?= 2
+          valInit.coreState.vigilancePool @?= []
+
+          -- Vigilance commands rejected when useVigilance = False
+          let ((_, vigRes, _, _), _) = runState (processCommand (SetVigilanceDial valId 3) initGame) gen0
+          assertBool "SetVigilanceDial rejected when useVigilance is False" (isLeft vigRes)
 
           case initGame.worldState of
             Nothing -> assertBool "Missing worldState" False
@@ -111,9 +125,16 @@ test_exploration_walkthrough =
           ch.challengeStrength @?= 10
           let chalId = ch.id
 
-          -- Vallhach defends against pace exertion
+          -- Vallhach forms hand (draws 2 cards) then flips from deck against pace exertion
+          let ((gFormed1, _, _, _), gen5a) =
+                runState (processCommand (FormHandDraw valId chalId) gResPace) gen5
+          let ((gFormed2, _, _, _), gen5b) =
+                runState (processCommand (FormHandDraw valId chalId) gFormed1) gen5a
+          let Just valFormed = Map.lookup valId gFormed2.actors
+          length valFormed.coreState.hand @?= 2
+
           let ((gDefended, _, _, _), gen6) =
-                runState (processCommand (Defend valId chalId) gResPace) gen5
+                runState (processCommand (Defend valId chalId) gFormed2) gen5b
           let Just valDefending = Map.lookup valId gDefended.actors
           assertBool "Vallhach has active defense" (isJust valDefending.coreState.defending)
 
@@ -128,7 +149,7 @@ test_exploration_walkthrough =
                 valFatigued.coreState.expended
             )
 
-          -- Conclude pace: travel completes, party arrives at site_timber_cut, time advances by 45 min
+          -- Conclude pace: travel completes, party arrives at site_timber_cut, time advances by 45 min, unused hand expended
           let ((gAfterPace, _, _, _), gen8) =
                 runState (processCommand EndRound gWithFatigue) gen7
           gAfterPace.playMode @?= ModeAdventuring
@@ -140,9 +161,9 @@ test_exploration_walkthrough =
               ws.focus @?= AtLocation (LocationId "site_timber_cut")
               ws.time @?= ExpeditionTime (480 + 45) -- 08:45 AM
 
-          -- PC vigilance refilled to dial
+          -- PC hand is expended and vigilancePool stays empty (useVigilance = False)
           let Just valAfterPace = Map.lookup valId gAfterPace.actors
-          length valAfterPace.coreState.vigilancePool @?= 2
+          valAfterPace.coreState.vigilancePool @?= []
           valAfterPace.coreState.hand @?= []
 
           -- 4. Move from site_timber_cut to loc_barricaded_portal (direct exit, 5 min)
@@ -205,9 +226,8 @@ test_exploration_walkthrough =
           gCrisis.roundNumber @?= 1
           gCrisis.mapMode @?= Just MapModeRank
 
-          -- Verify Vallhach hand has cards committed from vigilance
+          -- Verify Vallhach vigilancePool remains empty (useVigilance = False)
           let Just valCrisis = Map.lookup valId gCrisis.actors
-          length valCrisis.coreState.hand @?= 2
           valCrisis.coreState.vigilancePool @?= []
 
           -- Verify goblins spawned and auto-planned (includes dynamic clock spawns)
@@ -236,4 +256,66 @@ test_exploration_walkthrough =
           Just ws -> do
             let deck = ws.clockDecks Map.! ClockDeckId "wilderness_clock"
             length deck.discardPile @?= 1
+    , testCase
+        "Adventuring Tasks: InitiateTask resolves Fatigue Sleep (advances time & removes card) and First Aid Check (creates Challenge)"
+        $ do
+          modPath <- resolvePath "data/modules/crag_gallows"
+          (initGame, gen0) <- loadScenario modPath (Just 101)
+          let (valId, val0) = head (Map.toList initGame.actors)
+              fatId = CardInstanceId (UUID.fromWords 8 8 8 1)
+              injId = CardInstanceId (UUID.fromWords 8 8 8 2)
+              fatInst = Identified fatId fatigueCard
+              injCard =
+                ConsequenceCard
+                  { name = unsafeNonEmptyText "Deep Cut"
+                  , tags = Nothing
+                  , passive = Nothing
+                  , effects = Nothing
+                  , severity = 1
+                  , defeatsActor = False
+                  , notes = Nothing
+                  , rules =
+                      Just
+                        ( RuleTask
+                            TaskDef
+                              { name = unsafeNonEmptyText "First Aid"
+                              , check = Just (Difficulty Blue 3)
+                              , time = Just (Duration 10 Minute)
+                              , cost = Nothing
+                              , requirements = []
+                              , effect = unsafeSimpleString "Remove this"
+                              }
+                            :| []
+                        )
+                  }
+              valWithCards =
+                val0
+                  { coreState = val0.coreState{expended = [fatInst]}
+                  , tableState = val0.tableState{consequences = [Identified injId injCard]}
+                  }
+              gWithCards = initGame{actors = Map.insert valId valWithCards initGame.actors}
+
+          -- 1. Simple Task: Fatigue Sleep (2 hours, no check) -> advances time by 120 min and removes Fatigue
+          let ((gAfterSleep, sleepRes, _, _), gen1) =
+                runState (processCommand (InitiateTask valId fatId 0) gWithCards) gen0
+          assertBool "Sleep task succeeded" (not (isLeft sleepRes))
+          case gAfterSleep.worldState of
+            Nothing -> assertBool "Missing worldState" False
+            Just ws -> ws.time @?= ExpeditionTime (480 + 120)
+          let Just valAfterSleep = Map.lookup valId gAfterSleep.actors
+          valAfterSleep.coreState.expended @?= []
+
+          -- 2. Challenge Task: First Aid (Check Blue 3, Time 10 min) -> advances time by 10 min & starts Challenge
+          let ((gAfterAid, aidRes, _, _), _) =
+                runState (processCommand (InitiateTask valId injId 0) gAfterSleep) gen1
+          assertBool "First Aid task succeeded" (not (isLeft aidRes))
+          gAfterAid.phase @?= Resolution
+          case gAfterAid.worldState of
+            Nothing -> assertBool "Missing worldState" False
+            Just ws -> ws.time @?= ExpeditionTime (480 + 120 + 10)
+          case Map.lookup valId gAfterAid.actors >>= (.coreState.revealed) of
+            Just (REChallenge ch) -> do
+              ch.challengeColor @?= Blue
+              ch.challengeStrength @?= 3
+            other -> assertBool ("Expected REChallenge from Task, got: " ++ show other) False
     ]

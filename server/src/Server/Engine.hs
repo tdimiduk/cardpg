@@ -15,7 +15,7 @@ module Server.Engine
   ) where
 
 import Control.Lens (at, ix, use, (%~), (&), (.~), (?~))
-import Control.Monad (foldM, replicateM)
+import Control.Monad (foldM, replicateM, when)
 import Control.Monad.RWS (modify, runRWST, tell)
 import Control.Monad.State (State, get, put, runState, state)
 import Data.Generics.Labels ()
@@ -217,22 +217,22 @@ concludeExplorationRound game = do
       -- d) Duration, Clock interrupts and time advancement
       let maxActionMins = if null mExecutedActions then 0 else maximum [toMinutes a.time | a <- mExecutedActions]
           travMins = toMinutes travTime
-          extraImpactMins = maybe 0 (\tp -> toMinutes tp.totalImpactTimeAdded) ws.activeTeamworkChallenge
-          totalMins = maxActionMins + travMins + extraImpactMins
+          extraFlipMins = maybe 0 (\tp -> toMinutes tp.totalFlipTimeAdded) ws.activeTeamworkChallenge
+          totalMins = maxActionMins + travMins + extraFlipMins
           deltaDur = Duration totalMins Minute
           allTags = concat [maybe [] NE.toList a.tags | a <- mExecutedActions]
           mInterrupt = listToMaybe [i | a <- mExecutedActions, Just i <- [a.interrupt]]
 
       (ws4, clockEvs) <-
         if totalMins > 0
-          then LogicExpl.advanceTimeWithInterrupt deltaDur allTags mInterrupt ws3
+          then LogicExpl.advanceTimeWithOptions g1.useVigilance deltaDur allTags mInterrupt ws3
           else pure (ws3, [])
 
       -- e) Clear active teamwork challenge
       let wsFinal = LogicExpl.clearTeamworkChallenge ws4
           g2 = g1 & #worldState ?~ wsFinal
 
-      -- 4. Vigilance flush and clean planned/revealed for PCs
+      -- 4. Vigilance flush (if enabled) or expend remaining hand, and clean planned/revealed for PCs
       (g3, pcUpdates, pcEvents) <- foldM flushPC (g2, [], []) (Map.keys g2.actors)
 
       -- 5. Exploration log payloads
@@ -263,7 +263,7 @@ concludeExplorationRound game = do
           pure (finalG, allUpdates, allEvents, explPayloads)
   where
     endDefenseStep (curG, curUs, curEvs) aid = do
-      (mEvs, g') <- runActorAction aid Logic.endDefense curG
+      (mEvs, g') <- runActorAction aid (Logic.endDefenseWithHandExpend (not curG.useVigilance)) curG
       let evs = maybe [] (map (ActorGameEvent (Just aid))) mEvs
           u = case Map.lookup aid g'.actors of
             Just act -> [StateUpdate aid act]
@@ -274,7 +274,10 @@ concludeExplorationRound game = do
       case Map.lookup aid curG.actors of
         Just act | act.actorType == "PC" -> do
           (mEvs1, g1') <- runActorAction aid Logic.expendPlannedActions curG
-          (mEvs2, g2') <- runActorAction aid (Logic.flushVigilanceCycle False) g1'
+          (mEvs2, g2') <-
+            if curG.useVigilance
+              then runActorAction aid (Logic.flushVigilanceCycle False) g1'
+              else runActorAction aid Logic.expendHand g1'
           let evs =
                 maybe [] (map (ActorGameEvent (Just aid))) mEvs1
                   ++ maybe [] (map (ActorGameEvent (Just aid))) mEvs2
@@ -348,7 +351,7 @@ mkChallengeFromExplorationAction ws act = case act.challenge of
           , challengeColor = cDef.color
           , challengeDomain = domain
           , consequencePool = fmap (fmap keywordToText) cDef.consequences
-          , timePerImpact = act.timePerImpact
+          , timePerFlip = act.timePerFlip
           }
 
 -- | Mode-aware reveal of planned actions.
@@ -485,16 +488,16 @@ commitVigilanceToCrisis = do
   modify $ #coreState . #committedVigilance .~ False
   tell [VigilanceCommitted]
 
--- | Reset PC state when leaving crisis mode: expend hand and sync vigilance pool to dial.
-resetPCToExploration :: (RandomGen g) => GameM g ()
-resetPCToExploration = do
+-- | Reset PC state when leaving crisis mode: expend hand and, when Vigilance is enabled, sync vigilance pool to dial.
+resetPCToExploration :: (RandomGen g) => Bool -> GameM g ()
+resetPCToExploration useVig = do
   handCards <- use (#coreState . #hand)
   modify $ #coreState . #expended %~ (handCards ++)
   modify $ #coreState . #hand .~ []
   modify $ #coreState . #planned .~ Nothing
   modify $ #coreState . #revealed .~ Nothing
   modify $ #coreState . #committedVigilance .~ False
-  Logic.syncVigilanceToDial
+  when useVig Logic.syncVigilanceToDial
 
 -- | Instantiate a fresh ActorState clone from a template with new IDs and specified coordinates.
 freshActorState :: ActorState -> Text -> Int -> Int -> Maybe Int -> State StdGen ActorState
@@ -641,7 +644,7 @@ transitionToCrisis game = do
   where
     stepPC (g, us, evs) aid =
       case Map.lookup aid g.actors of
-        Just act | act.actorType == "PC" -> do
+        Just act | act.actorType == "PC" && g.useVigilance -> do
           (mEvs, g') <- runActorAction aid commitVigilanceToCrisis g
           let actEvs = maybe [] (map (ActorGameEvent (Just aid))) mEvs
           let u = case Map.lookup aid g'.actors of
@@ -651,12 +654,12 @@ transitionToCrisis game = do
         _ -> pure (g, us, evs)
 
 -- | Transition game state from Crisis back to Exploration mode:
--- 1. Moves PC hands to discard and refills vigilance pools up to dial.
+-- 1. Moves PC hands to expended and (if Vigilance enabled) refills vigilance pools up to dial.
 -- 2. Removes defeated hostile NPCs from the active arena.
 -- 3. Resets mapMode to Nothing and phase to Planning.
 transitionToExploration :: GameState -> State StdGen (GameState, [StateUpdate], [ActorGameEvent])
 transitionToExploration game = do
-  -- 1. For each PC, discard hand to discard and sync vigilance to dial
+  -- 1. For each PC, expend hand and optionally sync vigilance to dial
   (g1, pcUpdates, pcEvents) <- foldM stepPC (game, [], []) (Map.keys game.actors)
 
   -- 2. Remove defeated hostiles (or all hostiles)
@@ -676,7 +679,7 @@ transitionToExploration game = do
     stepPC (g, us, evs) aid =
       case Map.lookup aid g.actors of
         Just act | act.actorType == "PC" -> do
-          (mEvs, g') <- runActorAction aid resetPCToExploration g
+          (mEvs, g') <- runActorAction aid (resetPCToExploration g.useVigilance) g
           let actEvs = maybe [] (map (ActorGameEvent (Just aid))) mEvs
           let u = case Map.lookup aid g'.actors of
                 Just updated -> [StateUpdate aid updated]

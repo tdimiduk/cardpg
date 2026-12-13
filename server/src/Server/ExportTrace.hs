@@ -39,17 +39,24 @@ import System.Process (readProcessWithExitCode)
 import Text.Printf (printf)
 
 import Api.Types (LogPayload (..))
-import Core.Card (CardInstance, ConsequenceCard (..), CoreCard (..), Identified (..), keywordToText)
+import Core.Card
+  ( CardInstance
+  , ConsequenceCard (..)
+  , CoreCard (..)
+  , Identified (..)
+  , keywordToText
+  , severityLabel
+  )
 import Core.DSL (toText)
 import Core.NonEmptyText (getRawText)
 import Core.Primitives (ActorId (..), ChallengeId (..))
 import Core.Rules ()
 import Core.State
   ( ActiveChallenge (..)
-  , ActiveDefense (..)
+  , ActiveChallengeResolution (..)
   , ActorState (..)
   , CardStack (..)
-  , DefenseDetails (..)
+  , ChallengeResolutionDetails (..)
   , GameEvent (..)
   , NarrativeStack (..)
   , PlannedAction (..)
@@ -276,8 +283,10 @@ data InternalEvent
   = EvActionRevealed PlannedAction RevealedEffect
   | EvActionPlanned PlannedAction
   | EvPlanCanceled PlannedAction
-  | EvCardDefended ActiveChallenge (CardInstance CoreCard)
-  | EvDefenseEnded ActiveDefense DefenseDetails
+  | EvHandCardsCommitted ActiveChallenge [CardInstance CoreCard]
+  | EvChallengeStackPlayed ActiveChallenge CardStack
+  | EvCardFlippedForChallenge ActiveChallenge (CardInstance CoreCard)
+  | EvChallengeResolved ActiveChallengeResolution ChallengeResolutionDetails
   | EvConsequenceAdded (CardInstance ConsequenceCard)
   | EvCardDrawn (CardInstance CoreCard)
   | EvRoundStarted Int
@@ -302,11 +311,17 @@ parseRecord r =
         "PlanCanceled" -> case fromJSON val of
           Success (PlanCanceled plan) -> EvPlanCanceled plan
           _ -> EvOther r.eventType val
-        "CardDefended" -> case fromJSON val of
-          Success (CardDefended chal card) -> EvCardDefended chal card
+        "HandCardsCommitted" -> case fromJSON val of
+          Success (HandCardsCommitted chal cards) -> EvHandCardsCommitted chal cards
           _ -> EvOther r.eventType val
-        "DefenseEnded" -> case fromJSON val of
-          Success (DefenseEnded def details) -> EvDefenseEnded def details
+        "ChallengeStackPlayed" -> case fromJSON val of
+          Success (ChallengeStackPlayed chal stack) -> EvChallengeStackPlayed chal stack
+          _ -> EvOther r.eventType val
+        "CardFlippedForChallenge" -> case fromJSON val of
+          Success (CardFlippedForChallenge chal card) -> EvCardFlippedForChallenge chal card
+          _ -> EvOther r.eventType val
+        "ChallengeResolved" -> case fromJSON val of
+          Success (ChallengeResolved res details) -> EvChallengeResolved res details
           _ -> EvOther r.eventType val
         "ConsequenceAdded" -> case fromJSON val of
           Success (ConsequenceAdded card) -> EvConsequenceAdded card
@@ -334,9 +349,11 @@ data ChallengeResolution = ChallengeResolution
   { challenge :: ActiveChallenge
   , attackerId :: Maybe Text
   , defenderId :: Maybe Text
+  , handCardsCommitted :: [CardInstance CoreCard]
+  , stacksPlayed :: [CardStack]
   , defenseFlips :: [DefenseFlip]
   , consequences :: [CardInstance ConsequenceCard]
-  , endedDetails :: Maybe DefenseDetails
+  , endedDetails :: Maybe ChallengeResolutionDetails
   }
 
 data ActorDeclaration
@@ -397,23 +414,41 @@ generateTrace gRec mGameState eventRecords =
       totalRounds = max (fromIntegral gRec.currentRound) (fromIntegral maxRecordRound)
       rounds = [1 .. totalRounds]
 
-      -- Global map of defense flips by challenge ID
+      -- Global maps of challenge resolution events by challenge ID
+      handByChallenge :: Map ChallengeId [(Maybe Text, CardInstance CoreCard)]
+      handByChallenge =
+        Map.fromListWith
+          (flip (++))
+          [ (chal.id, [(p.actorId, c) | c <- cards])
+          | p <- parsedEvents
+          , EvHandCardsCommitted chal cards <- [p.event]
+          ]
+
+      stacksByChallenge :: Map ChallengeId [(Maybe Text, CardStack)]
+      stacksByChallenge =
+        Map.fromListWith
+          (flip (++))
+          [ (chal.id, [(p.actorId, stack)])
+          | p <- parsedEvents
+          , EvChallengeStackPlayed chal stack <- [p.event]
+          ]
+
       flipsByChallenge :: Map ChallengeId [(Maybe Text, CardInstance CoreCard)]
       flipsByChallenge =
         Map.fromListWith
           (flip (++))
           [ (chal.id, [(p.actorId, card)])
           | p <- parsedEvents
-          , EvCardDefended chal card <- [p.event]
+          , EvCardFlippedForChallenge chal card <- [p.event]
           ]
 
-      -- Global map of DefenseEnded details by challenge ID
-      endedByChallenge :: Map ChallengeId DefenseDetails
+      -- Global map of ChallengeResolved details by challenge ID
+      endedByChallenge :: Map ChallengeId ChallengeResolutionDetails
       endedByChallenge =
         Map.fromList
-          [ (c.id, details)
+          [ (res.activeChallenge.id, details)
           | p <- parsedEvents
-          , EvDefenseEnded (ActiveDefense c _) details <- [p.event]
+          , EvChallengeResolved res details <- [p.event]
           ]
 
       -- Render Header
@@ -445,7 +480,18 @@ generateTrace gRec mGameState eventRecords =
       roundsMd =
         T.intercalate
           "\n---\n\n"
-          (map (renderRound parsedEvents combatants lookupActorName flipsByChallenge endedByChallenge) rounds)
+          ( map
+              ( renderRound
+                  parsedEvents
+                  combatants
+                  lookupActorName
+                  handByChallenge
+                  stacksByChallenge
+                  flipsByChallenge
+                  endedByChallenge
+              )
+              rounds
+          )
    in headerMd <> "\n" <> roundsMd
 
 renderRound
@@ -453,10 +499,12 @@ renderRound
   -> [(Text, Text)]
   -> (Maybe Text -> Text)
   -> Map ChallengeId [(Maybe Text, CardInstance CoreCard)]
-  -> Map ChallengeId DefenseDetails
+  -> Map ChallengeId [(Maybe Text, CardStack)]
+  -> Map ChallengeId [(Maybe Text, CardInstance CoreCard)]
+  -> Map ChallengeId ChallengeResolutionDetails
   -> Int
   -> Text
-renderRound allEvents combatants lookupName flipsByChal endedByChal roundIdx =
+renderRound allEvents combatants lookupName handByChal stacksByChal flipsByChal endedByChal roundIdx =
   let rNum = fromIntegral roundIdx :: Int32
       roundEvents = filter (\e -> e.roundNum == rNum) allEvents
 
@@ -485,12 +533,15 @@ renderRound allEvents combatants lookupName flipsByChal endedByChal roundIdx =
       -- Target Inference for each challenge
       reconstructedChallenges :: [ChallengeResolution]
       reconstructedChallenges =
-        [ let rawFlips = Map.findWithDefault [] cid flipsByChal
+        [ let rawHand = Map.findWithDefault [] cid handByChal
+              rawStacks = Map.findWithDefault [] cid stacksByChal
+              rawFlips = Map.findWithDefault [] cid flipsByChal
               mEnded = Map.lookup cid endedByChal
               -- Target inference:
-              -- 1) Any actor who emitted CardDefended referencing cid
-              defendersFromFlips = mapMaybe fst rawFlips
-              inferredDefender = case defendersFromFlips of
+              -- 1) Any actor who committed hand cards, played a stack, or flipped referencing cid
+              defendersFromEvents =
+                mapMaybe fst rawHand ++ mapMaybe fst rawStacks ++ mapMaybe fst rawFlips
+              inferredDefender = case defendersFromEvents of
                 (d : _) -> Just d
                 [] ->
                   -- 2) In 1v1 encounter, other combatant
@@ -520,6 +571,8 @@ renderRound allEvents combatants lookupName flipsByChal endedByChal roundIdx =
                 { challenge = chal
                 , attackerId = mAttacker
                 , defenderId = inferredDefender
+                , handCardsCommitted = map snd rawHand
+                , stacksPlayed = map snd rawStacks
                 , defenseFlips = computedFlips
                 , consequences = consList
                 , endedDetails = mEnded
@@ -529,7 +582,7 @@ renderRound allEvents combatants lookupName flipsByChal endedByChal roundIdx =
 
       -- Render Round Sections
       planStepMd = renderPlanStep declarations
-      impactStepMd = renderImpactStep lookupName reconstructedChallenges
+      resolutionStepMd = renderChallengeResolutionStep lookupName reconstructedChallenges
       consequencesStepMd = renderConsequencesStep lookupName reconstructedChallenges
       wrapUpStepMd = renderWrapUpStep lookupName roundEvents roundIdx (null roundChallenges)
    in T.unlines
@@ -539,9 +592,9 @@ renderRound allEvents combatants lookupName flipsByChal endedByChal roundIdx =
         , ""
         , T.stripEnd planStepMd
         , ""
-        , "#### 2. Resolution: Step 1 - Determine Impact"
+        , "#### 2. Resolution: Step 1 - Facing the Challenge"
         , ""
-        , T.stripEnd impactStepMd
+        , T.stripEnd resolutionStepMd
         , ""
         , "#### 3. Resolution: Step 2 - Consequences"
         , ""
@@ -662,24 +715,53 @@ renderPlanStep decls =
       | (name, _, decl) <- decls
       ]
 
-renderImpactStep :: (Maybe Text -> Text) -> [ChallengeResolution] -> Text
-renderImpactStep lookupName chalRess
+hasResolutionActivity :: ChallengeResolution -> Bool
+hasResolutionActivity chal =
+  not (null chal.handCardsCommitted)
+    || not (null chal.stacksPlayed)
+    || not (null chal.defenseFlips)
+    || case chal.endedDetails of
+      Just _ -> True
+      Nothing -> False
+
+renderChallengeResolutionStep :: (Maybe Text -> Text) -> [ChallengeResolution] -> Text
+renderChallengeResolutionStep lookupName chalRess
   | null chalRess = "- No attacks to resolve.\n"
-  | all (null . (.defenseFlips)) chalRess = "- Pending resolution.\n"
+  | not (any hasResolutionActivity chalRess) = "- Pending resolution.\n"
   | otherwise =
       T.unlines
-        [ if null chal.defenseFlips
+        [ if not (hasResolutionActivity chal)
             then "- Defense against " <> lookupName chal.attackerId <> "'s attack pending resolution."
             else
               let defLabel = case chal.defenderId of
                     Just _ -> "Defender (" <> lookupName chal.defenderId <> ")"
                     Nothing -> "Defender"
-                  flipsCount = length chal.defenseFlips
-                  impactCount = case chal.endedDetails of
-                    Just d -> d.impact
-                    Nothing -> flipsCount
                   colorTxt = T.pack (show chal.challenge.challengeColor)
                   strTxt = T.pack (show chal.challenge.challengeStrength)
+                  handLines =
+                    [ "  - Hand: `"
+                        <> getRawText c.content.name
+                        <> "` ({"
+                        <> colorTxt
+                        <> ": "
+                        <> T.pack (show (getStat chal.challenge.challengeColor c.content.stats))
+                        <> "})"
+                    | c <- chal.handCardsCommitted
+                    ]
+                  stackLines =
+                    [ "  - Stack: `"
+                        <> getRawText s.actionCard.content.name
+                        <> "`"
+                        <> ( if null s.resources
+                               then ""
+                               else
+                                 " + "
+                                   <> T.intercalate
+                                     ", "
+                                     ["`" <> getRawText r.content.name <> "`" | r <- s.resources]
+                           )
+                    | s <- chal.stacksPlayed
+                    ]
                   flipsLines =
                     [ "  - Flip "
                         <> T.pack (show idx)
@@ -693,11 +775,31 @@ renderImpactStep lookupName chalRess
                         <> T.pack (show f.cumulativeVal)
                     | (idx, f) <- zip [1 :: Int ..] chal.defenseFlips
                     ]
+                  flipsCount = maybe (length chal.defenseFlips) (.flippedCount) chal.endedDetails
+                  sevVal = maybe flipsCount (.severity) chal.endedDetails
+                  totalStrLine = case chal.endedDetails of
+                    Just d ->
+                      [ "- **Total Strength**: "
+                          <> T.pack (show d.totalStrength)
+                          <> " / "
+                          <> strTxt
+                          <> " ("
+                          <> colorTxt
+                          <> ")"
+                      ]
+                    Nothing -> []
                in T.unlines
-                    ( ["- " <> defLabel <> " flips cards against **" <> colorTxt <> " " <> strTxt <> "**:"]
+                    ( ["- " <> defLabel <> " faces **" <> colorTxt <> " " <> strTxt <> "**:"]
+                        ++ handLines
+                        ++ stackLines
                         ++ flipsLines
+                        ++ totalStrLine
                         ++ [ "- **Total Flipped Cards**: " <> T.pack (show flipsCount) <> " cards."
-                           , "- **Impact Generated**: **" <> T.pack (show impactCount) <> " Impact**."
+                           , "- **Resulting Severity**: **Severity "
+                               <> T.pack (show sevVal)
+                               <> " ("
+                               <> severityLabel sevVal
+                               <> ")**."
                            ]
                     )
         | chal <- chalRess
@@ -706,7 +808,7 @@ renderImpactStep lookupName chalRess
 renderConsequencesStep :: (Maybe Text -> Text) -> [ChallengeResolution] -> Text
 renderConsequencesStep lookupName chalRess =
   let allCons = [(chal.defenderId, c) | chal <- chalRess, c <- chal.consequences]
-   in if null chalRess || all (\c -> null c.defenseFlips && null c.consequences) chalRess
+   in if null chalRess || all (\c -> not (hasResolutionActivity c) && null c.consequences) chalRess
         then "- Pending resolution.\n"
         else
           if null allCons

@@ -14,7 +14,7 @@ import Api.Types
   , LogPayload (..)
   , LogSender (..)
   )
-import Core.Card (ConsequenceCard (..), CoreCard (..), Identified (..))
+import Core.Card (ConsequenceCard (..), CoreCard (..), Identified (..), severityLabel)
 import Core.NonEmptyText (getRawText)
 import Core.Primitives (ActorId)
 import Core.State
@@ -379,18 +379,30 @@ renderInlineDefenseSummary defLog = case defLog.payload of
                   cards
         _ -> blank
 
-      -- Impact summary (when ended)
+      -- Challenge resolution summary (when ended)
       case (ended, mDetails) of
         (True, Just details) ->
           divS
-            (S.flex <> S.gap S.S3 <> S.mt S.S2 <> S.textXs <> S.bgAlpha S.Black 12 20 <> S.p S.S1 <> S.rounded)
+            ( S.flex
+                <> S.flexWrap
+                <> S.gap S.S2
+                <> S.mt S.S2
+                <> S.textXs
+                <> S.bgAlpha S.Black 12 20
+                <> S.p S.S1
+                <> S.rounded
+            )
             $ do
               divS (S.text S.Gray 3) $ do
-                text "Impact: "
-                elS "span" (S.textWhite <> S.fontBold) $ text (tshow details.impact)
+                text "Strength: "
+                elS "span" (S.textWhite <> S.fontBold) $ text (tshow details.totalStrength)
               divS (S.text S.Gray 3) $ do
-                text "Cons: "
-                elS "span" (S.textWhite <> S.fontBold) $ text (tshow details.consequencesFromDefense)
+                text "Flipped: "
+                elS "span" (S.textWhite <> S.fontBold) $ text (tshow details.flippedCount)
+              divS (S.text S.Gray 3) $ do
+                text "Severity: "
+                elS "span" (S.textWhite <> S.fontBold) $
+                  text (tshow details.severity <> " (" <> severityLabel details.severity <> ")")
         _ -> blank
   _ -> blank
 

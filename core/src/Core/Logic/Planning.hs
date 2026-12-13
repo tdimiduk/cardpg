@@ -11,6 +11,8 @@ module Core.Logic.Planning
   , expendPlannedActions
   , revealPlannedActions
   , endDefense
+  , endDefenseWithHandExpend
+  , bailOutChallenge
   , passAction
   , planExploration
   , PlanValidation (..)
@@ -18,6 +20,7 @@ module Core.Logic.Planning
   , validateNarrativePlan
   ) where
 
+import Control.Monad (unless, when)
 import Control.Monad.RWS (tell)
 import Control.Monad.State (get, modify)
 import Data.List (find, partition)
@@ -31,11 +34,13 @@ import Data.Text qualified as Text
 import System.Random (RandomGen, uniform)
 
 import Core.Card (CardInstance, CoreCard (..), Identified (..))
-import Core.Logic.Combat (attackAction, computeDefenseDetails)
+import Core.Logic.Combat (attackAction, computeChallengeResolutionDetails)
 import Core.Logic.Monad (GameM (..), liftRandom)
+import Core.Logic.Status (addConsequenceForChallenge)
 import Core.Primitives (CardInstanceId (..))
 import Core.State
-  ( ActiveDefense (..)
+  ( ActiveChallenge (..)
+  , ActiveChallengeResolution (..)
   , BattleRank (..)
   , CardStack (..)
   , CoreCardState (..)
@@ -47,6 +52,7 @@ import Core.State
   , RevealedEffect (..)
   , SpatialState (..)
   , plannedActionCards
+  , resolutionAllCards
   )
 import Core.Stats (ResourceType (..))
 
@@ -217,23 +223,66 @@ expendPlannedActions :: GameM g ()
 expendPlannedActions = plannedActionTo #expended PlanCanceled
 
 endDefense :: GameM g ()
-endDefense = do
+endDefense = endDefenseWithHandExpend False
+
+-- | Conclude the active challenge resolution, expending all resolution cards.
+-- When @expendRemainingHand@ is True (Adventuring Time without Vigilance),
+-- also expends all unused cards remaining in hand.
+endDefenseWithHandExpend :: Bool -> GameM g ()
+endDefenseWithHandExpend expendRemainingHand = do
   maybeDefense <- use (#coreState . #defending)
   case maybeDefense of
-    Nothing -> return ()
-    Just (ActiveDefense _ stack) -> do
-      state <- get -- Capture state while defending is still active to read defense cards
-      let defenseDetails = computeDefenseDetails state
+    Nothing ->
+      when expendRemainingHand $ do
+        remHand <- use (#coreState . #hand)
+        unlessNull remHand $ do
+          modify $ #coreState . #hand .~ []
+          modify $ #coreState . #expended %~ (remHand ++)
+    Just res -> do
+      state <- get
+      let details = computeChallengeResolutionDetails (Just res.activeChallenge) state
+          allCards = resolutionAllCards res
 
       modify $ #coreState . #defending .~ Nothing
-      modify $ #coreState . #expended %~ (stack ++)
+      modify $ #coreState . #expended %~ (allCards ++)
 
-      -- We need to reconstruct ActiveDefense from state or use what we matched
-      -- 'stack' is just cards. 'defending' in state is 'Maybe ActiveDefense'
-      -- The 'ActiveDefense' we matched is what we want.
-      let activeDef = fromMaybe (error "Defense state inconsistent") $ state ^. (#coreState . #defending)
+      when expendRemainingHand $ do
+        remHand <- use (#coreState . #hand)
+        unlessNull remHand $ do
+          modify $ #coreState . #hand .~ []
+          modify $ #coreState . #expended %~ (remHand ++)
 
-      tell [DefenseEnded activeDef defenseDetails]
+      tell [ChallengeResolved res details]
+  where
+    unlessNull xs = unless (null xs)
+
+-- | Adventuring Time "Bail Out": abandon an attempt while forming hand (no consequence,
+-- drawn cards expended) or after any deck flip (suffer consequence for cards flipped so far,
+-- expend all resolution & hand cards).
+bailOutChallenge :: (RandomGen g) => ActiveChallenge -> GameM g ()
+bailOutChallenge challenge = do
+  maybeDefense <- use (#coreState . #defending)
+  case maybeDefense of
+    Just res
+      | res.activeChallenge.id /= challenge.id ->
+          tell
+            [ IllegalAction
+                (IllegalActionDetails Nothing (Just "Another challenge resolution is already in progress"))
+            ]
+    _ -> do
+      let flippedCount = maybe 0 (length . (.flippedCards)) maybeDefense
+      when (flippedCount > 0) $
+        addConsequenceForChallenge (Just challenge) Nothing
+
+      let resCards = maybe [] resolutionAllCards maybeDefense
+      remHand <- use (#coreState . #hand)
+      modify $ #coreState . #defending .~ Nothing
+      modify $ #coreState . #hand .~ []
+      modify $ #coreState . #expended %~ ((resCards ++ remHand) ++)
+      modify $ #coreState . #planned .~ Nothing
+      modify $ #coreState . #revealed .~ Nothing
+
+      tell [ChallengeBailedOut challenge flippedCount]
 
 passAction :: GameM g ()
 passAction = do

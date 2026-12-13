@@ -19,6 +19,7 @@ module Core.Logic.Exploration
     -- * State Transitions
   , advanceTimeAndTriggerClocks
   , advanceTimeWithInterrupt
+  , advanceTimeWithOptions
   , drawClockCard
   , applyClockEffect
   , applyClockEventEffects
@@ -31,20 +32,31 @@ module Core.Logic.Exploration
   , completeTravel
   , startTeamworkChallenge
   , contributeToTeamworkChallenge
+  , contributeHandStrengthToTeamwork
   , clearTeamworkChallenge
+
+    -- * Tasks
+  , listAvailableTasks
+  , findAvailableTask
+  , mkChallengeFromTask
+  , executeSimpleTask
   ) where
 
 import Control.Lens (at, ix, (%~), (&), (.~), (?~), _Just)
-import Control.Monad.State (State)
+import Control.Monad (when)
+import Control.Monad.RWS (tell)
+import Control.Monad.State (State, modify, state)
 import Data.Generics.Labels ()
-import Data.List (partition)
+import Data.List (find, partition)
+import Data.List.NonEmpty (NonEmpty, toList)
 import Data.Map.Strict (Map)
 import Data.Map.Strict qualified as Map
 import Data.Maybe (fromMaybe)
 import Data.Text (Text)
-import System.Random (StdGen)
+import Data.Text qualified as T
+import System.Random (RandomGen, StdGen, uniform)
 
-import Core.Card (CardInstance, CoreCard (..), Identified (..))
+import Core.Card (CardInstance, ConsequenceCard (..), CoreCard (..), Identified (..), ItemCard (..))
 import Core.Card.Exploration
   ( ChallengeModifier (..)
   , ClockConfig (..)
@@ -62,19 +74,34 @@ import Core.Card.Exploration
   , TravelCard (..)
   , TravelRoute (..)
   )
+import Core.DSL (toText)
+import Core.Logic.Monad (GameM)
+import Core.NonEmptyText (getRawText)
+import Core.Primitives (CardInstanceId)
+import Core.Rules (Rule (..))
+import Core.Rules.Task (TaskDef (..))
 import Core.State
   ( ActiveChallenge (..)
   , ActiveClockEffect (..)
+  , ActorState (..)
+  , AvailableTask (..)
+  , ChallengeDomain (..)
+  , ChallengeSource (..)
   , ClockDeckState (..)
+  , CoreCardState (..)
   , Direction (..)
   , ExplorationEvent (..)
   , ExplorationFocus (..)
+  , GameEvent (..)
   , LightSourceState (..)
   , LocationRuntimeState (..)
+  , TableCard (..)
+  , TableState (..)
+  , TaskZone (..)
   , TeamworkProgress (..)
   , WorldState (..)
   )
-import Core.Stats (ResourceType, getStat)
+import Core.Stats (Difficulty (..), ResourceType, getStat)
 import Core.Time
   ( Duration (..)
   , ExpeditionTime (..)
@@ -480,19 +507,20 @@ completeTravel ws = case ws.focus of
             evs = [PartyMoved ws.focus newFocus]
          in Right (ws', evs)
 
--- | Apply scheduled boundary ticks, firing EffortCycleFlush and drawing clock cards.
+-- | Apply scheduled boundary ticks, optionally firing EffortCycleFlush and drawing clock cards.
 applyScheduledTicks
-  :: Int
+  :: Bool
+  -> Int
   -> Maybe ClockDeckId
   -> WorldState
   -> State StdGen (WorldState, [ExplorationEvent])
-applyScheduledTicks count mGovClock startWs =
+applyScheduledTicks emitEffortFlush count mGovClock startWs =
   go count startWs []
   where
     go n curWs accEvs
       | n <= 0 = pure (curWs, accEvs)
       | otherwise = do
-          let flushEv = [EffortCycleFlushed]
+          let flushEv = [EffortCycleFlushed | emitEffortFlush]
           case mGovClock of
             Nothing ->
               go (n - 1) curWs (accEvs ++ flushEv)
@@ -505,14 +533,16 @@ applyScheduledTicks count mGovClock startWs =
                   let (wsAfterEffects, effEvs) = applyClockEventEffects card wsAfterDraw
                   go (n - 1) wsAfterEffects (accEvs ++ flushEv ++ drawEvs ++ effEvs)
 
--- | Advance expedition time with support for explicit interrupt clock triggers.
-advanceTimeWithInterrupt
-  :: Duration
+-- | Advance expedition time with explicit control over EffortCycleFlush (Vigilance module)
+-- and explicit interrupt clock triggers.
+advanceTimeWithOptions
+  :: Bool
+  -> Duration
   -> [Text]
   -> Maybe ClockDeckId
   -> WorldState
   -> State StdGen (WorldState, [ExplorationEvent])
-advanceTimeWithInterrupt delta tags mExplicitInterrupt ws = do
+advanceTimeWithOptions emitEffortFlush delta tags mExplicitInterrupt ws = do
   let m_start = ws.time.totalMinutes
       durMins = toMinutes delta
       m_end = m_start + durMins
@@ -549,7 +579,7 @@ advanceTimeWithInterrupt delta tags mExplicitInterrupt ws = do
           pure (wsAfterEffects, drawEvs ++ effEvs)
     Nothing -> pure (ws1, [])
 
-  -- 5. Scheduled clock ticks & EffortCycleFlush across boundary ticks
+  -- 5. Scheduled clock ticks & optional EffortCycleFlush across boundary ticks
   let mGovClock = getActiveGoverningClock ws2
   let tickInterval = case mGovClock of
         Just cid -> case Map.lookup cid ws2.clockDecks of
@@ -559,10 +589,19 @@ advanceTimeWithInterrupt delta tags mExplicitInterrupt ws = do
 
   let ticksCrossed = clockTicksCrossed (ExpeditionTime m_start) delta tickInterval
 
-  (wsFinal, scheduledEvs) <- applyScheduledTicks ticksCrossed mGovClock ws2
+  (wsFinal, scheduledEvs) <- applyScheduledTicks emitEffortFlush ticksCrossed mGovClock ws2
 
   let allEvents = timeEv ++ lightEvs ++ expiredEvs ++ immediateEvs ++ scheduledEvs
   pure (wsFinal, allEvents)
+
+-- | Advance expedition time with support for explicit interrupt clock triggers (emitting EffortCycleFlushed).
+advanceTimeWithInterrupt
+  :: Duration
+  -> [Text]
+  -> Maybe ClockDeckId
+  -> WorldState
+  -> State StdGen (WorldState, [ExplorationEvent])
+advanceTimeWithInterrupt = advanceTimeWithOptions True
 
 -- | Pure state transition advancing expedition time, updating fuel/timed effects,
 -- and triggering Loud interrupts and scheduled clock ticks.
@@ -581,7 +620,7 @@ startTeamworkChallenge ch ws =
           { activeChallenge = ch
           , totalStrengthContributed = 0
           , totalCardsFlipped = 0
-          , totalImpactTimeAdded = Duration 0 Minute
+          , totalFlipTimeAdded = Duration 0 Minute
           , participatingActors = []
           }
    in ws & #activeTeamworkChallenge ?~ tp
@@ -592,7 +631,7 @@ clearTeamworkChallenge ws = ws & #activeTeamworkChallenge .~ Nothing
 
 -- | Record card flips contributed by an actor toward the active teamwork challenge.
 -- Returns updated WorldState, whether the challenge strength target has been reached,
--- and any additional time accumulated from timePerImpact.
+-- and any additional time accumulated from timePerFlip.
 contributeToTeamworkChallenge
   :: Text
   -> [CardInstance CoreCard]
@@ -606,9 +645,9 @@ contributeToTeamworkChallenge actorName flippedCards ws =
           color = ch.challengeColor
           addedStr = sum [getStat color c.content.stats | c <- flippedCards]
           numCards = length flippedCards
-          extraMins = numCards * maybe 0 toMinutes ch.timePerImpact
+          extraMins = numCards * maybe 0 toMinutes ch.timePerFlip
           extraDur = Duration extraMins Minute
-          currentExtra = toMinutes tp.totalImpactTimeAdded
+          currentExtra = toMinutes tp.totalFlipTimeAdded
           newTotalExtra = Duration (currentExtra + extraMins) Minute
 
           newStrength = tp.totalStrengthContributed + addedStr
@@ -625,8 +664,127 @@ contributeToTeamworkChallenge actorName flippedCards ws =
                        t
                          & #totalStrengthContributed .~ newStrength
                          & #totalCardsFlipped .~ newCardsFlipped
-                         & #totalImpactTimeAdded .~ newTotalExtra
+                         & #totalFlipTimeAdded .~ newTotalExtra
                          & #participatingActors .~ newActors
                    )
           isComplete = newStrength >= ch.challengeStrength
        in (ws', isComplete, extraDur)
+
+-- | Record hand/stack strength contributed by an actor toward the active teamwork challenge
+-- without incrementing flipped-card count or flip time.
+contributeHandStrengthToTeamwork
+  :: Text
+  -> Int
+  -> WorldState
+  -> (WorldState, Bool)
+contributeHandStrengthToTeamwork actorName addedStr ws =
+  case ws.activeTeamworkChallenge of
+    Nothing -> (ws, False)
+    Just tp ->
+      let ch = tp.activeChallenge
+          newStrength = tp.totalStrengthContributed + addedStr
+          newActors =
+            if actorName `elem` tp.participatingActors
+              then tp.participatingActors
+              else tp.participatingActors ++ [actorName]
+          ws' =
+            ws
+              & #activeTeamworkChallenge . _Just
+                %~ ( \t ->
+                       t
+                         & #totalStrengthContributed .~ newStrength
+                         & #participatingActors .~ newActors
+                   )
+          isComplete = newStrength >= ch.challengeStrength
+       in (ws', isComplete)
+
+--------------------------------------------------------------------------------
+-- Tasks (Adventuring Time)
+--------------------------------------------------------------------------------
+
+extractRuleTasks :: CardInstanceId -> Text -> TaskZone -> Maybe (NonEmpty Rule) -> [AvailableTask]
+extractRuleTasks cid cardName zone mRules =
+  let ruleList = maybe [] toList mRules
+      taskDefs = [td | RuleTask td <- ruleList]
+   in [ AvailableTask
+          { sourceCardId = cid
+          , sourceCardName = cardName
+          , sourceZone = zone
+          , taskIndex = idx
+          , taskDef = td
+          }
+      | (idx, td) <- zip [0 ..] taskDefs
+      ]
+
+-- | List all Task: abilities available to an actor across Table Cards (Items & Consequences),
+-- Deck, and Expended Pile.
+listAvailableTasks :: ActorState -> [AvailableTask]
+listAvailableTasks actor =
+  let assetTasks =
+        concat
+          [ case card.content of
+              TCItem item -> extractRuleTasks card.id (getRawText item.name) TaskZoneTableAsset item.rules
+              _ -> []
+          | (_, (card, _)) <- Map.toList actor.tableState.assets
+          ]
+      conseqTasks =
+        concat
+          [ extractRuleTasks c.id (getRawText c.content.name) TaskZoneConsequence c.content.rules
+          | c <- actor.tableState.consequences
+          ]
+      deckTasks =
+        concat
+          [ extractRuleTasks c.id (getRawText c.content.name) TaskZoneDeck c.content.rules
+          | c <- actor.coreState.deck
+          ]
+      expendedTasks =
+        concat
+          [ extractRuleTasks c.id (getRawText c.content.name) TaskZoneExpended c.content.rules
+          | c <- actor.coreState.expended
+          ]
+   in assetTasks ++ conseqTasks ++ deckTasks ++ expendedTasks
+
+-- | Look up a specific AvailableTask on an actor by source card ID and task index.
+findAvailableTask :: CardInstanceId -> Int -> ActorState -> Maybe AvailableTask
+findAvailableTask cid idx actor =
+  find (\t -> t.sourceCardId == cid && t.taskIndex == idx) (listAvailableTasks actor)
+
+-- | Construct an ActiveChallenge for a Task that specifies a Color & Strength Check.
+mkChallengeFromTask :: (RandomGen g) => AvailableTask -> State g (Maybe ActiveChallenge)
+mkChallengeFromTask avail = case avail.taskDef.check of
+  Nothing -> pure Nothing
+  Just (Difficulty color strength) -> do
+    cid <- state uniform
+    let label = getRawText avail.taskDef.name <> " (" <> avail.sourceCardName <> ")"
+        desc = Just (toText avail.taskDef.effect)
+    pure $
+      Just
+        ActiveChallenge
+          { id = cid
+          , source = CSAdHoc label desc
+          , challengeStrength = strength
+          , challengeColor = color
+          , challengeDomain = PhysicalLabor ["Task"]
+          , consequencePool = Nothing
+          , timePerFlip = Nothing
+          }
+
+-- | Execute a non-challenge Task (e.g., Fatigue's Sleep/Light Rest).
+-- If the effect text removes the card ("remove this"), removes the source card from its zone.
+executeSimpleTask :: AvailableTask -> GameM g ()
+executeSimpleTask avail = do
+  let effLower = T.toLower (toText avail.taskDef.effect)
+      removesSelf = "remove this" `T.isInfixOf` effLower
+      label = getRawText avail.taskDef.name <> " (" <> avail.sourceCardName <> ")"
+  when removesSelf $ case avail.sourceZone of
+    TaskZoneDeck -> do
+      modify $ #coreState . #deck %~ filter (\c -> c.id /= avail.sourceCardId)
+      tell [StatusRemoved avail.sourceCardName "deck"]
+    TaskZoneExpended -> do
+      modify $ #coreState . #expended %~ filter (\c -> c.id /= avail.sourceCardId)
+      tell [StatusRemoved avail.sourceCardName "expended"]
+    TaskZoneConsequence -> do
+      modify $ #tableState . #consequences %~ filter (\c -> c.id /= avail.sourceCardId)
+      tell [ConsequenceRemoved avail.sourceCardName]
+    TaskZoneTableAsset -> pure ()
+  tell [TaskInitiated label Nothing]

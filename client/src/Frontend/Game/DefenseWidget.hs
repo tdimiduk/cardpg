@@ -1,46 +1,55 @@
+{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedRecordDot #-}
 {-# LANGUAGE OverloadedStrings #-}
 
--- | The interactive defense resolution panel.
+-- | The interactive challenge resolution panel.
 --
 -- Rendered as a floating overlay (bottom-right, anchored above the right
--- sidebar) matching the React client's DefenseModal. Styled as a Dark Fantasy
--- Obsidian Altar per the design language.
+-- sidebar). Styled as a Dark Fantasy Obsidian Altar per the design language.
 module Frontend.Game.DefenseWidget
   ( defenseWidget
   ) where
 
 import Control.Monad (forM_)
-import Data.Maybe (isJust)
+import Data.List (find)
+import Data.Maybe (fromMaybe, isJust, isNothing, mapMaybe)
 import Data.Text (Text)
-import Reflex.Dom.Core hiding (button)
+import Reflex.Dom.Core hiding (button, mapMaybe)
 
 import Api.Types (PlayMode (..))
-import Core.Card (CardInstance, CoreCard (..), Identified (..))
-import Core.Logic.Combat
-  ( computeDefenseForChallenge
-  , computeNextSeverity
-  , computeResilience
+import Core.Card
+  ( CardInstance
+  , CoreCard (..)
+  , Identified (..)
+  , formatSeverityTable
+  , severityLabel
   )
+import Core.Logic.Combat (applicableChallengeRule)
 import Core.NonEmptyText (getRawText)
 import Core.State
   ( ActiveChallenge (..)
-  , ActiveDefense (..)
+  , ActiveChallengeResolution (..)
   , ActorState (..)
+  , CardStack (..)
   , ChallengeDomain (..)
+  , ChallengeResolutionDetails (..)
   , ChallengeSource (..)
   , CoreCardState (..)
-  , DefenseDetails (..)
-  , TableState (..)
   )
-import Core.Stats (Stats (..))
+import Core.Stats (getStat)
 import Core.Time (canonicalDurationText, fromMinutes, toMinutes)
 import Core.Util (tshow)
 
 import Frontend.Card (CardDisplayMode (..), CardSettings (..), renderCoreCardWith)
 import Frontend.Game.Class
-import Frontend.Game.Defense (DefenseAction (..), DefenseTarget (..), defensePreview)
-import Frontend.Icons (iconClose, iconDefense, iconResilience)
+import Frontend.Game.Defense (DefenseAction (..), DefenseTarget (..), challengeResolutionPreview)
+import Frontend.Game.DefenseStaging
+  ( DefenseStagingPreview (..)
+  , DefenseStagingState (..)
+  , defenseStagingPreview
+  , isDefenseStagingActive
+  )
+import Frontend.Icons (iconClose, iconDefense)
 import Frontend.Render.Common (IconMode (..), renderResourceType)
 import Frontend.Style.Common
   ( Style
@@ -48,6 +57,7 @@ import Frontend.Style.Common
   , classNames
   , divS
   , elS
+  , testId
   , textCrimsonLight
   , textEmerald
   , textGoldBright
@@ -165,7 +175,19 @@ statsBreakdown =
     <> S.flexCol
     <> S.gap S.S1
 
--- | Flipped cards area.
+-- | "From Hand" staging section inside the defense widget.
+fromHandPanel :: Style
+fromHandPanel =
+  S.p S.S3
+    <> S.css "bg-obsidian-textbox" "background-color" "rgba(18, 16, 15, 0.85)"
+    <> S.borderB
+    <> S.border S.Gray 10
+    <> S.flexCol
+    <> S.gap S.S2
+    <> S.overflowYAuto
+    <> S.css "max-h-40" "max-height" "10rem"
+
+-- | Committed & flipped cards area.
 cardsArea :: Style
 cardsArea =
   S.p S.S3
@@ -173,7 +195,7 @@ cardsArea =
     <> S.borderB
     <> S.border S.Gray 10
     <> S.overflowYAuto
-    <> S.css "max-h-24" "max-height" "6rem"
+    <> S.css "max-h-32" "max-height" "8rem"
 
 -- | Action bar at the bottom.
 actionBar :: Style
@@ -193,10 +215,6 @@ statLabel =
     <> S.text S.Gray 5
     <> S.css "tracking" "letter-spacing" "0.05em"
 
--- | Large stat number.
-statValue :: Style
-statValue = S.textXl <> S.fontBold
-
 -- | Consequence severity override mini-button.
 severityMiniBtn :: Style
 severityMiniBtn =
@@ -211,30 +229,31 @@ severityMiniBtn =
     <> S.border S.Gray 9
     <> S.cursorPointer
     <> S.w S.S5
-    <> S.h S.S5
+    <> S.h S.S4
 
 -- ---------------------------------------------------------------------------
 -- Widget
 -- ---------------------------------------------------------------------------
 
--- | The defense resolution floating panel.
---
--- Takes a Dynamic describing what we're defending against and the current
--- state of the defending actor. Returns events for all user interactions,
--- including requesting API calls and closing the panel.
---
--- The caller (App.hs) is responsible for:
---   - Rendering this widget conditionally (when there is an active DefenseTarget)
---   - Routing DefenseAction events to API requests
 defenseWidget
   :: (GameWidget t m)
   => Dynamic t DefenseTarget
   -- ^ The challenge being defended against
   -> Dynamic t ActorState
   -- ^ The defending actor's live state
+  -> Dynamic t DefenseStagingState
+  -- ^ Cards currently staged from hand for this defense
   -> m (Event t DefenseAction)
-defenseWidget targetDyn actorDyn = do
+defenseWidget targetDyn actorDyn stagingDyn = do
   playModeDyn <- askPlayMode
+  useVigilanceDyn <- askUseVigilance
+  let detailsDyn =
+        ffor2 targetDyn actorDyn $ \target actor ->
+          challengeResolutionPreview (Just target.challenge) actor
+      stagingPreviewDyn =
+        ffor3 targetDyn actorDyn stagingDyn $ \target actor st ->
+          defenseStagingPreview target.challenge actor st
+
   divS floatingContainer $ do
     divS widgetPanel $ do
       -- 1. Header
@@ -247,23 +266,25 @@ defenseWidget targetDyn actorDyn = do
           divS (attackAccentBase <> accentStyle) blank
         challengeBannerContent targetDyn
 
-      -- 3. Defense Stats
+      -- 3. Challenge Progress & Severity Breakdown
       divS statsPanel $
-        defenseStatsContent targetDyn actorDyn
+        defenseStatsContent targetDyn detailsDyn stagingPreviewDyn
 
-      -- 4. Flipped Cards Strip
-      divS cardsArea $
-        flippedCardsStrip actorDyn
+      -- 4. "From Hand" Staging Area (active while 0 deck cards have been flipped)
+      fromHandEvts <- fromHandSection targetDyn actorDyn stagingDyn stagingPreviewDyn
 
-      -- 5. Action Bar
+      -- 5. Committed & Flipped Cards Strip
+      resolutionCardsStrip targetDyn actorDyn
+
+      -- 6. Action Bar
       actionEvts <-
         divS actionBar $
-          defenseActionBar targetDyn actorDyn playModeDyn
+          defenseActionBar targetDyn actorDyn detailsDyn stagingPreviewDyn playModeDyn useVigilanceDyn
 
-      -- 6. Footer
+      -- 7. Footer
       endEvt <- defenseFooter targetDyn playModeDyn
 
-      return $ leftmost [ClosePanel <$ closeEvt, actionEvts, endEvt]
+      return $ leftmost [ClosePanel <$ closeEvt, fromHandEvts, actionEvts, endEvt]
 
 -- | Header with title and close button.
 widgetHeader
@@ -387,118 +408,98 @@ challengeBannerContent targetDyn = do
               text "By: "
               text t.attackerName
 
--- | Pure helper to compute defense breakdown description (temporary bridge until Thread 2).
-describeDefenseSource :: Maybe ActiveChallenge -> TableState -> (Int, Text)
-describeDefenseSource mChallenge tblSt =
-  let finalDef = computeDefenseForChallenge mChallenge tblSt
-   in case mChallenge of
-        Just ch -> case ch.challengeDomain of
-          CombatTrauma -> (finalDef, "Default Severity Table")
-          PhysicalLabor _ -> (finalDef, "Default Severity Table")
-          EnvironmentalHazard _ -> (finalDef, "Default Severity Table")
-        Nothing -> (finalDef, "Default Severity Table")
-
--- | Defense stats breakdown panel, computed client-side from core logic.
+-- | Challenge Progress & Severity Table breakdown panel.
 defenseStatsContent
   :: (DomBuilder t m, PostBuild t m)
   => Dynamic t DefenseTarget
-  -> Dynamic t ActorState
+  -> Dynamic t ChallengeResolutionDetails
+  -> Dynamic t DefenseStagingPreview
   -> m ()
-defenseStatsContent targetDyn actorDyn = do
-  let detailsDyn = ffor actorDyn defensePreview
-      breakdownDyn = ffor2 targetDyn actorDyn $ \target actor ->
-        describeDefenseSource (Just target.challenge) actor.tableState
-      defenseDyn = fmap fst breakdownDyn
-      defenseSourceTextDyn = fmap snd breakdownDyn
-      resilienceDyn = ffor actorDyn (computeResilience . (.tableState))
-
+defenseStatsContent targetDyn detailsDyn previewDyn = do
   divS statsBreakdown $ do
-    -- Per-color totals row
-    divS
-      ( S.flex
-          <> S.justifyBetween
-          <> S.itemsCenter
-          <> S.textSm
-          <> S.text S.Gray 4
-          <> S.pb S.S1
-          <> S.borderB
-          <> S.border S.Gray 10
-      )
-      $ do
-        divS (S.flex <> S.gap S.S3) $ do
-          -- Red
-          divS (S.flex <> S.itemsCenter <> S.gap S.S1) $ do
-            divS (S.w S.S2 <> S.h S.S2 <> S.rounded <> S.bg S.Red 6) blank
-            dynText $ ffor detailsDyn $ \d -> tshow d.values.red
-          -- Yellow
-          divS (S.flex <> S.itemsCenter <> S.gap S.S1) $ do
-            divS
-              (S.w S.S2 <> S.h S.S2 <> S.roundedFull <> S.bg S.Yellow 5)
-              blank
-            dynText $ ffor detailsDyn $ \d -> tshow d.values.yellow
-          -- Blue
-          divS (S.flex <> S.itemsCenter <> S.gap S.S1) $ do
-            divS
-              ( S.w S.S2
-                  <> S.h S.S2
-                  <> S.css "rotate-45" "transform" "rotate(45deg)"
-                  <> S.bg S.Blue 5
-              )
-              blank
-            dynText $ ffor detailsDyn $ \d -> tshow d.values.blue
-        elS "span" (S.text S.Gray 7 <> S.fontMono) $ text "Totals"
+    -- 1. Total Strength (Committed + Staged) / Challenge Strength + Status Badge
+    dyn_ $ ffor3 targetDyn detailsDyn previewDyn $ \target details preview -> do
+      let ch = target.challenge
+          stagedVal = preview.stagedStrength
+          combined = details.totalStrength + stagedVal
+          combinedMet =
+            details.isMet
+              || (combined >= ch.challengeStrength && (not preview.hasStaged || preview.isStackValid))
+          remainingShortfall = max 0 (ch.challengeStrength - combined)
+      divS (S.flex <> S.justifyBetween <> S.itemsCenter <> S.pb S.S1 <> S.borderB <> S.border S.Gray 10) $ do
+        divS (S.flexCol <> S.gap S.S0_5) $ do
+          divS (S.flex <> S.itemsCenter <> S.gap S.S1 <> S.textSm <> S.fontBold <> S.textWhite) $ do
+            text $ "Strength: " <> tshow combined <> " / " <> tshow ch.challengeStrength
+            renderResourceType IconInline ch.challengeColor Nothing
+          divS (S.textXs <> S.text S.Gray 5) $ do
+            if stagedVal > 0
+              then do
+                elS "span" (textGoldBright <> S.fontBold) $
+                  text ("Staged +" <> tshow stagedVal)
+                text " · "
+              else blank
+            text $
+              "Hand "
+                <> tshow details.handContribution
+                <> " + Stack "
+                <> tshow details.stackContribution
+                <> " + Flipped "
+                <> tshow details.flippedContribution
 
-    -- Net stats row: defense, resilience, net impact
-    divS (S.flex <> S.justifyBetween <> S.itemsCenter <> S.pt S.S1) $ do
-      divS (S.flex <> S.gap S.S4) $ do
-        -- Defense
-        divS (S.flexCol <> S.itemsCenter) $ do
-          divS (S.w S.S5 <> S.h S.S5 <> S.text S.Gray 4) iconDefense
-          dynText $ ffor defenseDyn tshow
-          elS "span" statLabel $ text "DEF"
-        -- Resilience
-        divS (S.flexCol <> S.itemsCenter) $ do
-          divS (S.w S.S5 <> S.h S.S5 <> textEmerald) iconResilience
-          dynText $ ffor resilienceDyn tshow
-          elS "span" statLabel $ text "RES"
-      -- Net impact + consequence count
-      divS (S.flexCol <> S.itemsEnd) $ do
-        elS "span" statLabel $ text "Net Impact"
-        divS (S.flex <> S.itemsCenter <> S.gap S.S2) $ do
-          dyn_ $ ffor detailsDyn $ \d ->
+        if combinedMet
+          then
             elS
               "span"
-              ( statValue
-                  <> if d.impact > 0 then textCrimsonLight else S.text S.Blue 4
+              ( S.textXs
+                  <> S.px S.S2
+                  <> S.py S.S0_5
+                  <> S.rounded
+                  <> S.bg S.Green 9
+                  <> textEmerald
+                  <> S.fontBold
               )
-              $ text (tshow d.impact)
-          dyn_ $ ffor detailsDyn $ \d ->
-            if d.consequencesFromDefense > 0
-              then
-                elS
-                  "span"
-                  ( S.textXs
-                      <> bgCrimsonDim
-                      <> textCrimsonLight
-                      <> S.px S.S1
-                      <> S.rounded
-                      <> S.border1
-                      <> S.border S.Red 9
-                  )
-                  $ text ("+" <> tshow d.consequencesFromDefense <> " Conseq")
-              else blank
+              $ text "Strength Met"
+          else
+            elS
+              "span"
+              ( S.textXs
+                  <> S.px S.S2
+                  <> S.py S.S0_5
+                  <> S.rounded
+                  <> bgCrimsonDim
+                  <> textCrimsonLight
+                  <> S.fontBold
+              )
+              $ text ("Need " <> tshow remainingShortfall <> " more")
 
-    -- Active defense source indicator
-    divS (S.flex <> S.itemsCenter <> S.gap S.S1 <> S.textXs <> S.text S.Gray 5 <> S.pt S.S1) $ do
-      elS "span" (S.text S.Gray 6) $ text "Defense Mode: "
-      dynText defenseSourceTextDyn
+    -- 2. Flipped Count & Resulting Severity
+    dyn_ $ ffor detailsDyn $ \details -> do
+      let sevText = tshow details.severity <> " (" <> severityLabel details.severity <> ")"
+          sevStyle = if details.severity > 0 then textCrimsonLight else textEmerald
+      divS (S.flex <> S.justifyBetween <> S.itemsCenter <> S.pt S.S1) $ do
+        divS (S.flex <> S.itemsCenter <> S.gap S.S1 <> S.textXs <> S.text S.Gray 4) $ do
+          elS "span" statLabel $ text "Flipped:"
+          elS "span" (S.textSm <> S.fontBold <> S.textWhite) $ text (tshow details.flippedCount)
+        divS (S.flex <> S.itemsCenter <> S.gap S.S1 <> S.textXs) $ do
+          elS "span" statLabel $ text "Severity:"
+          elS "span" (S.textSm <> S.fontBold <> sevStyle) $ text sevText
 
-    -- Accumulated time per impact (if challenge has timePerImpact)
+    -- 3. Active Severity Table source & bands
+    dyn_ $ ffor detailsDyn $ \details -> do
+      let srcLabel = fromMaybe "Default" details.severityTableSource
+      divS (S.flexCol <> S.gap S.S0_5 <> S.pt S.S1 <> S.borderT <> S.border S.Gray 10 <> S.textXs) $ do
+        divS (S.flex <> S.itemsCenter <> S.gap S.S1) $ do
+          elS "span" (S.text S.Gray 6) $ text "Severity Table:"
+          elS "span" (S.fontBold <> textGoldBright) $ text srcLabel
+        divS (S.text S.Gray 4) $
+          text (formatSeverityTable details.activeSeverityTable)
+
+    -- 4. Accumulated time per flip (if challenge has timePerFlip)
     dyn_ $ ffor2 targetDyn detailsDyn $ \target details ->
-      case target.challenge.timePerImpact of
+      case target.challenge.timePerFlip of
         Nothing -> blank
         Just tpi -> do
-          let elapsedMins = details.impact * toMinutes tpi
+          let elapsedMins = details.flippedCount * toMinutes tpi
               elapsedDur = fromMinutes elapsedMins
           divS
             ( S.flex
@@ -516,62 +517,382 @@ defenseStatsContent targetDyn actorDyn = do
                 text (canonicalDurationText elapsedDur)
                 elS "span" (S.text S.Gray 5) $ text ("(" <> canonicalDurationText tpi <> " / flip)")
 
--- | Strip of cards that have been flipped for defense.
-flippedCardsStrip
-  :: (DomBuilder t m, PostBuild t m)
-  => Dynamic t ActorState
-  -> m ()
-flippedCardsStrip actorDyn = do
-  let defendingCardsDyn = ffor actorDyn $ \as ->
-        case as.coreState.defending of
-          Just (ActiveDefense _ cards) -> cards
-          Nothing -> []
+-- | "From Hand" staging area embedded directly inside the Defense Widget.
+-- Shown while no deck cards have been flipped yet; cards are staged by
+-- clicking them in the hand and committed automatically when flipping/committing.
+fromHandSection
+  :: (GameWidget t m)
+  => Dynamic t DefenseTarget
+  -> Dynamic t ActorState
+  -> Dynamic t DefenseStagingState
+  -> Dynamic t DefenseStagingPreview
+  -> m (Event t DefenseAction)
+fromHandSection targetDyn actorDyn stagingDyn previewDyn = do
+  let sectionStateDyn =
+        (,,,) <$> targetDyn <*> actorDyn <*> stagingDyn <*> previewDyn
+  evtsDyn <- dyn $ ffor sectionStateDyn $ \(target, actor, st, preview) ->
+    if not (isDefenseStagingActive (Just target) actor)
+      then pure never
+      else elAttr "div" ("class" =: classNames fromHandPanel <> testId "defense-from-hand") $ do
+        let ch = target.challenge
+            lookupHand cid = find (\c -> c.id == cid) actor.coreState.hand
+            stagedHandCards' = mapMaybe lookupHand st.stagedHandCards
+            mStagedAction = st.stagedStackAction >>= lookupHand
+            stagedResCards = mapMaybe lookupHand st.stagedStackResources
+            alreadyPlayedStack = case actor.coreState.defending of
+              Just res | res.activeChallenge.id == ch.id -> isJust res.playedStack
+              _ -> False
+            canPromoteAny = not alreadyPlayedStack && isNothing st.stagedStackAction
 
-  dyn_ $ ffor defendingCardsDyn $ \cards ->
-    if null cards
+        -- Header row: "From Hand" + staged bonus badge + Clear button
+        clearEvt <- divS (S.flex <> S.itemsCenter <> S.justifyBetween) $ do
+          divS (S.flex <> S.itemsCenter <> S.gap S.S2) $ do
+            elS "span" (S.textXs <> S.uppercase <> S.fontBold <> textGoldBright) $
+              text "From Hand"
+            if preview.stagedStrength > 0
+              then
+                elS
+                  "span"
+                  ( S.textXs
+                      <> S.px S.S1
+                      <> S.py S.S0_5
+                      <> S.rounded
+                      <> S.bg S.Yellow 10
+                      <> textGoldBright
+                      <> S.fontBold
+                  )
+                  $ text ("+" <> tshow preview.stagedStrength)
+              else blank
+          if preview.hasStaged
+            then do
+              clr <-
+                button
+                  def
+                    { variant = VariantGhost
+                    , size = SizeSmall
+                    , testId = Just "defense-from-hand-clear"
+                    , extraStyle = S.textXs <> S.text S.Gray 5 <> S.hover (S.text S.Gray 2)
+                    }
+                  $ text "Clear"
+              pure (ClearStagedHand <$ clr)
+            else pure never
+
+        if not preview.hasStaged
+          then do
+            divS
+              ( S.border1
+                  <> S.border S.Gray 8
+                  <> S.css "border-dashed" "border-style" "dashed"
+                  <> S.rounded
+                  <> S.p S.S2
+                  <> S.textCenter
+                  <> S.textXs
+                  <> S.text S.Gray 5
+                  <> S.italic
+              )
+              $ text
+              $ if null actor.coreState.hand
+                then "No cards in hand to stage"
+                else "Click cards in hand to build defense before flipping"
+            pure clearEvt
+          else do
+            -- Staged Defend / Approach stack (if any)
+            stackEvts <- case mStagedAction of
+              Nothing -> pure never
+              Just ac -> do
+                let costVal = fromMaybe 0 ac.content.cost
+                    provided = length stagedResCards
+                    isComplete = provided == costVal
+                    ruleLabel = case applicableChallengeRule ch ac.content of
+                      Just (Right _) -> "Approach Stack"
+                      _ -> "Defend Stack"
+                divS
+                  ( S.flexCol
+                      <> S.gap S.S1
+                      <> S.p S.S2
+                      <> S.rounded
+                      <> S.bgAlpha S.Yellow 12 20
+                      <> S.border1
+                      <> S.borderAlpha S.Yellow 9 40
+                  )
+                  $ do
+                    demoteEvt <- divS (S.flex <> S.itemsCenter <> S.justifyBetween <> S.textXs) $ do
+                      divS (S.flex <> S.itemsCenter <> S.gap S.S1 <> textGoldBright <> S.fontBold) $ do
+                        text $ ruleLabel <> " " <> tshow provided <> "/" <> tshow costVal
+                        if isComplete then text " ✓" else blank
+                      dem <-
+                        button
+                          def
+                            { variant = VariantGhost
+                            , size = SizeSmall
+                            , testId = Just "defense-staging-demote"
+                            , extraStyle = S.textXs <> S.text S.Gray 4 <> S.hover (S.text S.Gray 2)
+                            }
+                          $ text "Use as Color"
+                      pure (DemoteStack <$ dem)
+
+                    chipsEvt <- divS (S.flex <> S.flexWrap <> S.gap S.S1) $ do
+                      actUnstage <-
+                        renderStagedChip "defense-staged-action" textGoldBright (S.borderAlpha S.Yellow 6 70) ac Nothing
+                      resUnstages <-
+                        mapM
+                          ( \r ->
+                              renderStagedChip
+                                "defense-staged-resource"
+                                (S.text S.Gray 3)
+                                (S.borderAlpha S.Gray 7 70)
+                                r
+                                Nothing
+                          )
+                          stagedResCards
+                      pure $ leftmost (actUnstage : resUnstages)
+
+                    if not isComplete
+                      then
+                        divS (S.textXs <> S.text S.Amber 4 <> S.italic) $
+                          text $
+                            "Click " <> tshow (costVal - provided) <> " more card(s) in hand to pay Cost"
+                      else blank
+
+                    pure $ leftmost [demoteEvt, chipsEvt]
+
+            -- Staged direct hand cards (Color value, no Cost)
+            handEvts <-
+              if null stagedHandCards'
+                then pure never
+                else divS (S.flex <> S.flexWrap <> S.gap S.S1) $ do
+                  evts <- mapM (renderStagedHandChip ch canPromoteAny) stagedHandCards'
+                  pure (leftmost evts)
+
+            pure $ leftmost [clearEvt, stackEvts, handEvts]
+
+  switchHold never evtsDyn
+
+-- | Render a clickable staged card chip (click to unstage).
+renderStagedChip
+  :: (DomBuilder t m)
+  => Text
+  -> Style
+  -> Style
+  -> CardInstance CoreCard
+  -> Maybe Int
+  -> m (Event t DefenseAction)
+renderStagedChip tid textStyle borderStyle (Identified cid card) mStatVal = do
+  let chipStyle =
+        S.textXs
+          <> S.css "bg-stone-dark" "background-color" "var(--color-stone-dark)"
+          <> textStyle
+          <> S.px S.S2
+          <> S.py S.S0_5
+          <> S.rounded
+          <> S.border1
+          <> borderStyle
+          <> S.cursorPointer
+          <> S.hover (S.bg S.Gray 9)
+          <> S.flex
+          <> S.itemsCenter
+          <> S.gap S.S1
+  (e, _) <- elAttr' "span" ("class" =: classNames chipStyle <> testId tid) $ do
+    text (getRawText card.name)
+    forM_ mStatVal $ \v ->
+      elS "span" (S.fontBold <> textGoldBright) $ text ("+" <> tshow v)
+    elS "span" (S.text S.Gray 5) $ text "×"
+  pure (UnstageCard cid <$ domEvent Click e)
+
+-- | Render a staged direct hand card chip plus optional "Play as Defend/Approach" button.
+renderStagedHandChip
+  :: (GameWidget t m)
+  => ActiveChallenge
+  -> Bool
+  -> CardInstance CoreCard
+  -> m (Event t DefenseAction)
+renderStagedHandChip ch canPromote card =
+  divS (S.flex <> S.itemsCenter <> S.gap S.S1) $ do
+    let val = getStat ch.challengeColor card.content.stats
+    unstageEvt <-
+      renderStagedChip
+        "defense-staged-hand-card"
+        (S.text S.Green 3)
+        (S.borderAlpha S.Green 9 60)
+        card
+        (Just val)
+    promoteEvt <-
+      if canPromote && isJust card.content.cost
+        then case applicableChallengeRule ch card.content of
+          Just rule -> do
+            let btnLabel :: Text
+                btnLabel = case rule of
+                  Left _ -> "Play as Defend"
+                  Right _ -> "Play as Approach"
+            click <-
+              button
+                def
+                  { variant = VariantSecondary
+                  , size = SizeSmall
+                  , testId = Just "defense-staging-promote"
+                  , extraStyle = S.textXs
+                  }
+                $ text btnLabel
+            pure (PromoteCardToStack card.id <$ click)
+          Nothing -> pure never
+        else pure never
+    pure $ leftmost [unstageEvt, promoteEvt]
+
+-- | Strip of committed hand cards, played stack, and flipped deck cards.
+resolutionCardsStrip
+  :: (DomBuilder t m, PostBuild t m)
+  => Dynamic t DefenseTarget
+  -> Dynamic t ActorState
+  -> m ()
+resolutionCardsStrip targetDyn actorDyn = do
+  dyn_ $ ffor2 targetDyn actorDyn $ \target as -> do
+    let mRes = case as.coreState.defending of
+          Just res | res.activeChallenge.id == target.challenge.id -> Just res
+          _ -> Nothing
+        hCards = maybe [] (.handCards) mRes
+        mStack = mRes >>= (.playedStack)
+        fCards = maybe [] (.flippedCards) mRes
+        hasAny = not (null hCards) || isJust mStack || not (null fCards)
+        stagingActive = isDefenseStagingActive (Just target) as
+
+    if not hasAny
       then
-        divS (S.textCenter <> S.textXs <> S.text S.Gray 7 <> S.italic <> S.py S.S2) $
-          text "Use your deck to defend..."
-      else
-        divS (S.flex <> S.flexWrap <> S.gap S.S1) $
-          mapM_ renderDefenseCardChip cards
+        if stagingActive
+          then blank
+          else
+            divS cardsArea $
+              divS (S.textCenter <> S.textXs <> S.text S.Gray 7 <> S.italic <> S.py S.S2) $
+                text "Flip from Deck to defend..."
+      else divS cardsArea $
+        divS (S.flexCol <> S.gap S.S2) $ do
+          if not (null hCards)
+            then renderCardGroup "Committed Hand Cards" (S.text S.Green 3) (S.borderAlpha S.Green 9 50) hCards
+            else blank
+          case mStack of
+            Just stk ->
+              renderCardGroup
+                "Played Stack"
+                textGoldBright
+                (S.borderAlpha S.Yellow 9 50)
+                (stk.actionCard : stk.resources)
+            Nothing -> blank
+          if not (null fCards)
+            then renderCardGroup "Flipped from Deck" (S.text S.Blue 3) (S.borderAlpha S.Blue 9 50) fCards
+            else blank
 
--- | A small chip representing one flipped defense card.
-renderDefenseCardChip
-  :: (DomBuilder t m, PostBuild t m)
-  => CardInstance CoreCard
+renderCardGroup
+  :: (DomBuilder t m)
+  => Text
+  -> Style
+  -> Style
+  -> [CardInstance CoreCard]
   -> m ()
-renderDefenseCardChip (Identified _ card) =
+renderCardGroup groupTitle textStyle borderStyle cards =
+  divS (S.flexCol <> S.gap S.S1) $ do
+    elS "span" (S.textXs <> S.uppercase <> S.text S.Gray 5 <> S.fontBold) $ text groupTitle
+    divS (S.flex <> S.flexWrap <> S.gap S.S1) $
+      mapM_ (renderDefenseCardChip textStyle borderStyle) cards
+
+-- | A small chip representing one committed or flipped card.
+renderDefenseCardChip
+  :: (DomBuilder t m)
+  => Style
+  -> Style
+  -> CardInstance CoreCard
+  -> m ()
+renderDefenseCardChip textStyle borderStyle (Identified _ card) =
   elS
     "span"
     ( S.textXs
         <> S.css "bg-stone-dark" "background-color" "var(--color-stone-dark)"
-        <> S.text S.Blue 3
+        <> textStyle
         <> S.px S.S2
         <> S.py S.S0_5
         <> S.rounded
         <> S.border1
-        <> S.borderAlpha S.Blue 9 50
+        <> borderStyle
     )
     $ text (getRawText card.name)
 
--- | Action bar: Commit Vigilance (Exploration) + Flip Card + Take Consequence.
+-- | Action bar: Form Hand / Commit Vigilance (Adventuring) + Flip/Commit + Take Consequence.
 defenseActionBar
-  :: (GameWidget t m)
+  :: forall t m
+   . (GameWidget t m)
   => Dynamic t DefenseTarget
   -> Dynamic t ActorState
+  -> Dynamic t ChallengeResolutionDetails
+  -> Dynamic t DefenseStagingPreview
   -> Dynamic t PlayMode
+  -> Dynamic t Bool
   -> m (Event t DefenseAction)
-defenseActionBar targetDyn actorDyn playModeDyn = do
-  let nextSevDyn = ffor actorDyn (computeNextSeverity . (.tableState))
-      cidDyn = fmap (\t -> t.challenge.id) targetDyn
-      canCommitVigilanceDyn = ffor2 playModeDyn actorDyn $ \pm as ->
+defenseActionBar targetDyn actorDyn detailsDyn previewDyn playModeDyn useVigilanceDyn = do
+  let cidDyn = fmap (\t -> t.challenge.id) targetDyn
+      canCommitVigilanceDyn = ffor3 playModeDyn useVigilanceDyn actorDyn $ \pm useVig as ->
         pm == ModeAdventuring
+          && useVig
           && (not (null as.coreState.vigilancePool) || isJust as.coreState.readiedCard)
       vigilanceCountDyn = ffor actorDyn $ \as ->
         length as.coreState.vigilancePool + maybe 0 (const 1) as.coreState.readiedCard
 
-  -- Optional: Commit Vigilance Pool button when in Exploration Mode
+      formHandStateDyn = ffor3 playModeDyn useVigilanceDyn (zipDyn targetDyn actorDyn) $ \pm useVig (target, as) ->
+        let mRes = case as.coreState.defending of
+              Just r | r.activeChallenge.id == target.challenge.id -> Just r
+              _ -> Nothing
+            drawn = maybe 0 (.drawnCount) mRes
+            formed = maybe False (.handFormed) mRes
+            canForm = pm == ModeAdventuring && not useVig && not formed && drawn < 4
+         in (canForm, drawn)
+
+      primaryActionStateDyn = ffor3 targetDyn detailsDyn previewDyn $ \target details preview ->
+        let combinedMet =
+              details.totalStrength + preview.stagedStrength >= target.challenge.challengeStrength
+         in if preview.hasStaged
+              then
+                if not preview.isStackValid
+                  then ("Complete Stack" :: Text, True, CommitStagedHand)
+                  else
+                    if combinedMet
+                      then ("Commit Hand Defense", False, CommitStagedHand)
+                      else ("Commit & Flip", False, FlipCard)
+              else ("Flip from Deck", details.isMet, FlipCard)
+
+      primaryLabelDyn = fmap (\(lbl, _, _) -> lbl) primaryActionStateDyn
+      primaryDisabledDyn = fmap (\(_, dis, _) -> dis) primaryActionStateDyn
+      primaryActionDyn = fmap (\(_, _, act) -> act) primaryActionStateDyn
+
+      conseqDisabledDyn = fmap (\d -> d.severity <= 0) detailsDyn
+
+  -- Adventuring Time (core): Form Your Hand (draw up to 4 one-at-a-time, or Stop Drawing)
+  formHandEvts <-
+    dyn $ ffor formHandStateDyn $ \(canForm, drawn) ->
+      if not canForm
+        then return never
+        else elAttr
+          "div"
+          ("class" =: classNames (S.flex <> S.gap S.S2 <> S.wFull <> S.mb S.S1) <> testId "defense-form-hand")
+          $ do
+            drawClick <-
+              button
+                def
+                  { variant = VariantSecondary
+                  , size = SizeSmall
+                  , extraStyle = S.flex1
+                  , testId = Just "defense-form-hand-draw"
+                  }
+                $ text ("Draw Card (" <> tshow drawn <> "/4)")
+            stopClick <-
+              button
+                def
+                  { variant = VariantGhost
+                  , size = SizeSmall
+                  , extraStyle = S.textXs <> S.text S.Gray 4 <> S.hover (S.text S.Gray 2)
+                  , testId = Just "defense-form-hand-stop"
+                  }
+                $ text "Stop Drawing"
+            return $ leftmost [FormHandDrawAction <$ drawClick, StopFormingHandAction <$ stopClick]
+  formHandEvt <- switchHold never formHandEvts
+
+  -- Optional: Commit Vigilance Pool button when in Adventuring Mode with Vigilance module enabled
   commitEvts <-
     dyn $ ffor canCommitVigilanceDyn $ \canCommit ->
       if canCommit
@@ -593,41 +914,47 @@ defenseActionBar targetDyn actorDyn playModeDyn = do
         else return never
   commitEvt <- switchHold never commitEvts
 
-  -- Flip Card + Consequence row
+  -- Flip/Commit + Consequence row
   mainRowEvts <- divS (S.flex <> S.gap S.S2 <> S.wFull) $ do
-    -- Flip Card button (primary defense action)
-    flipEvt <-
+    -- Primary Flip / Commit & Flip / Commit Hand Defense button
+    flipClickEvt <-
       button
-        def
+        (def :: ButtonConfig t)
           { variant = VariantPrimary
+          , disabled = primaryDisabledDyn
           , extraStyle = S.flex1
           , size = SizeSmall
+          , testId = Just "defense-flip-btn"
           }
         $ divS (S.flex <> S.itemsCenter <> S.justifyCenter <> S.gap S.S1)
         $ do
           divS (S.w S.S4 <> S.h S.S4 <> S.text S.Blue 3) iconDefense
-          text "Flip Card"
+          dynText primaryLabelDyn
+
+    let primaryActionEvt = tag (current primaryActionDyn) flipClickEvt
 
     -- Consequence + severity overrides
     conseqEvts <- divS (S.flex <> S.gap S.S1) $ do
-      -- Main "Take Consequence" button (auto-severity)
+      -- Main "Take Consequence" button (auto-severity, disabled when severity <= 0)
       mainConsEvt <-
         button
-          def
+          (def :: ButtonConfig t)
             { variant = VariantDestructive
+            , disabled = conseqDisabledDyn
             , extraStyle = S.flex1 <> S.css "rounded-l" "border-radius" "var(--radius-2) 0 0 var(--radius-2)"
             , size = SizeSmall
+            , testId = Just "defense-conseq-btn"
             }
           $ divS (S.flexCol <> S.itemsCenter)
           $ do
             text "Take Conseq"
             divS (S.textXs <> S.opacity50) $ do
-              text "Sev "
-              dynText (fmap tshow nextSevDyn)
+              dynText $ ffor detailsDyn $ \d ->
+                "Sev " <> tshow d.severity <> " (" <> severityLabel d.severity <> ")"
 
-      let takeAutoConsEvt = tagPromptlyDyn (fmap (TakeConsequence Nothing . Just) cidDyn) mainConsEvt
+      let takeAutoConsEvt = tag (current (fmap (TakeConsequence Nothing . Just) cidDyn)) mainConsEvt
 
-      -- Severity override mini-buttons [3, 2, 1]
+      -- GM Severity override mini-buttons [4, 3, 2, 1]
       sevEvts <- divS (S.flexCol <> S.w S.S5) $ do
         evts <-
           mapM
@@ -637,18 +964,18 @@ defenseActionBar targetDyn actorDyn playModeDyn = do
                     "button"
                     ("class" =: classNames severityMiniBtn)
                     $ text (tshow sev)
-                return (tagPromptlyDyn (fmap (TakeConsequence (Just sev) . Just) cidDyn) (domEvent Click e))
+                return (tag (current (fmap (TakeConsequence (Just sev) . Just) cidDyn)) (domEvent Click e))
             )
-            [3 :: Int, 2, 1]
+            [4 :: Int, 3, 2, 1]
         return (leftmost evts)
 
       return $ leftmost [takeAutoConsEvt, sevEvts]
 
-    return $ leftmost [FlipCard <$ flipEvt, conseqEvts]
+    return $ leftmost [primaryActionEvt, conseqEvts]
 
-  return $ leftmost [commitEvt, mainRowEvts]
+  return $ leftmost [formHandEvt, commitEvt, mainRowEvts]
 
--- | Footer with "Abort Action" (in exploration) and "Clear / End Defense".
+-- | Footer with "Bail Out" (in Adventuring Time) and "Clear / End Defense".
 defenseFooter
   :: (GameWidget t m)
   => Dynamic t DefenseTarget
@@ -666,21 +993,22 @@ defenseFooter targetDyn playModeDyn = do
         <> S.itemsCenter
     )
     $ do
-      abortEvts <-
+      bailEvts <-
         dyn $ ffor2 playModeDyn targetDyn $ \pm target ->
           if pm == ModeAdventuring
             then do
-              abClick <-
+              bailClick <-
                 button
                   def
                     { variant = VariantGhost
                     , size = SizeSmall
                     , extraStyle = S.textXs <> textCrimsonLight <> S.hover (S.bg S.Red 9)
+                    , testId = Just "defense-bail-out-btn"
                     }
-                  $ text "Abort Action"
-              return (AbortChallengeAction target.challenge.id <$ abClick)
+                  $ text "Bail Out"
+              return (BailOutAction target.challenge.id <$ bailClick)
             else return never
-      abortEvt <- switchHold never abortEvts
+      bailEvt <- switchHold never bailEvts
 
       endEvt <-
         button
@@ -690,4 +1018,4 @@ defenseFooter targetDyn playModeDyn = do
             , extraStyle = S.textXs <> S.text S.Gray 6 <> S.hover (S.text S.Gray 3)
             }
           $ text "Clear / End Defense"
-      return $ leftmost [abortEvt, EndDefense <$ endEvt]
+      return $ leftmost [bailEvt, EndDefense <$ endEvt]

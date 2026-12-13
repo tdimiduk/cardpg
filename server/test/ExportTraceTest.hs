@@ -185,16 +185,16 @@ test_export_trace =
                   1
                   testTime
                   (Just vallhachId)
-                  "CardDefended"
-                  (PgJSONB (toJSON (CardDefended wolfChal defCard1)))
+                  "CardFlippedForChallenge"
+                  (PgJSONB (toJSON (CardFlippedForChallenge wolfChal defCard1)))
               , GameEventRecord
                   (SqlSerial 4)
                   "game-1"
                   1
                   testTime
                   (Just vallhachId)
-                  "CardDefended"
-                  (PgJSONB (toJSON (CardDefended wolfChal defCard2)))
+                  "CardFlippedForChallenge"
+                  (PgJSONB (toJSON (CardFlippedForChallenge wolfChal defCard2)))
               , GameEventRecord
                   (SqlSerial 5)
                   "game-1"
@@ -226,7 +226,9 @@ test_export_trace =
           "Contains Flip 2 with cumulative 8"
           (T.isInfixOf "Flip 2: `Fireball` ({Red: 3}) -> Cumulative: 8" trace)
         assertBool "Contains Total Flipped Cards" (T.isInfixOf "Total Flipped Cards**: 2 cards." trace)
-        assertBool "Contains Impact Generated" (T.isInfixOf "Impact Generated**: **2 Impact**." trace)
+        assertBool
+          "Contains Resulting Severity"
+          (T.isInfixOf "Resulting Severity**: **Severity 2 (Moderate)**." trace)
         assertBool "Contains Consequence name and tier" (T.isInfixOf "**`Rattled Guard`** (Tier 1" trace)
         assertBool "Contains Consequence passive" (T.isInfixOf "_Passive_: Impact of Defense +1" trace)
     , testCase "1v1 Target Inference: Infers other combatant when no defense flips yet" $ do

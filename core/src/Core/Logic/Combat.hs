@@ -1,47 +1,62 @@
 {-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE OverloadedRecordDot #-}
+{-# LANGUAGE OverloadedStrings #-}
 
 module Core.Logic.Combat
   ( attackAction
   , getAttackRule
   , stackPower
-  , calculateResilience
-  , computeDefense
-  , computeDefenseForChallenge
-  , computeTagDefense
-  , computeResilience
-  , computeNextSeverity
-  , computeDefenseDetails
   , getActiveTableCards
+  , activeSeverityTables
+  , challengeMatchesSeverityTable
+  , selectSeverityTable
+  , computeSeverity
+  , applicableChallengeRule
+  , validateChallengeStack
+  , computeStackContribution
+  , computeChallengeResolutionDetails
   ) where
 
+import Control.Applicative ((<|>))
 import Control.Lens
 import Data.Generics.Labels ()
+import Data.List (minimumBy)
 import Data.List.NonEmpty (NonEmpty (..), toList)
 import Data.Map.Strict qualified as Map
+import Data.Maybe (isJust, isNothing, mapMaybe)
+import Data.Ord (comparing)
 import Data.Text (Text)
+import Data.Text qualified as T
 
 import Core.Card
-  ( CoreCard (..)
+  ( CardInstance
+  , CoreCard (..)
   , Identified (..)
+  , SeverityTable (..)
+  , defaultSeverityTable
+  , lookupSeverityTable
   )
-import Core.Logic.Monad (GameM (..))
+import Core.Keyword (keywordToText)
+import Core.NonEmptyText (getRawText)
 import Core.Primitives (ChallengeId)
-import Core.Rules (AttackDef (..))
+import Core.Rules (ApproachDef (..), AttackDef (..), DefendDef (..), Rule (..))
 import Core.State
   ( ActiveChallenge (..)
-  , ActiveDefense (..)
+  , ActiveChallengeResolution (..)
   , ActorState (..)
   , AssetState (..)
   , CardStack (..)
   , ChallengeDomain (..)
+  , ChallengeResolutionDetails (..)
   , ChallengeSource (..)
   , CoreCardState (..)
-  , DefenseDetails (..)
   , NarrativeStack (..)
   , PlannedAction (..)
   , TableCard (..)
   , TableState (..)
+  , resolutionAllCards
+  , tableCardName
+  , tableCardSeverityTable
   )
 import Core.Stats (ResourceType (..), StackPower (..), Stats (..), getStat)
 
@@ -72,25 +87,23 @@ attackAction cid matPlan = case matPlan of
           , challengeColor = attackRule.resistedBy
           , challengeDomain = CombatTrauma
           , consequencePool = Nothing
-          , timePerImpact = Nothing
+          , timePerFlip = Nothing
           }
   PPass -> Left "pass action"
   PExploration _ -> Left "exploration action"
   PNarrative (NarrativeStack{cards = cs, color = col}) ->
-    -- Narrative Action Logic
     let
-      -- Helper to get stat based on color
       rawTotal = sum [getStat col c.content.stats | c <- toList cs]
      in
       Right $
         ActiveChallenge
           { id = cid
-          , source = CSCard (let (h :| _) = cs in h.id) -- Safe as narrative stack must have cards
-          , challengeStrength = rawTotal -- Modifier 0 for now
-          , challengeColor = col -- Defense matches Action Color
+          , source = CSCard (let (h :| _) = cs in h.id)
+          , challengeStrength = rawTotal
+          , challengeColor = col
           , challengeDomain = CombatTrauma
           , consequencePool = Nothing
-          , timePerImpact = Nothing
+          , timePerFlip = Nothing
           }
 
 -- | Helper: get table cards in active states (Equipped, Trait)
@@ -105,66 +118,158 @@ getActiveTableCards tblSt =
     isActive Trait = True
     isActive _ = False
 
--- | Temporary bridge until Thread 2 replaces Combat.hs with SeverityTable-based resolution.
-computeDefense :: TableState -> Int
-computeDefense _ = 1
+-- | Extract (cardName, SeverityTable) for all active (Equipped / Trait) Table Cards.
+activeSeverityTables :: TableState -> [(Text, SeverityTable)]
+activeSeverityTables tblSt =
+  mapMaybe
+    ( \tc -> do
+        tbl <- tableCardSeverityTable tc
+        pure (getRawText (tableCardName tc), tbl)
+    )
+    (getActiveTableCards tblSt)
 
--- | Temporary bridge until Thread 2 replaces Combat.hs with SeverityTable-based resolution.
-computeDefenseForChallenge :: Maybe ActiveChallenge -> TableState -> Int
-computeDefenseForChallenge _ _ = 1
+-- | Check whether a SeverityTable applies to a given ActiveChallenge.
+challengeMatchesSeverityTable :: Maybe ActiveChallenge -> SeverityTable -> Bool
+challengeMatchesSeverityTable mChallenge tbl = case tbl.appliesTo of
+  Nothing -> True
+  Just kws -> case mChallenge of
+    Nothing -> False
+    Just ch ->
+      let applies = map (T.toLower . T.strip . keywordToText) (toList kws)
+          domainTerms = case ch.challengeDomain of
+            CombatTrauma -> ["combat", "physical", "trauma", "attack"]
+            PhysicalLabor tags -> "labor" : "physical" : map (T.toLower . T.strip) tags
+            EnvironmentalHazard tags -> "hazard" : "environmental" : map (T.toLower . T.strip) tags
+          poolTerms = maybe [] (map (T.toLower . T.strip) . toList) ch.consequencePool
+          challengeTerms = domainTerms ++ poolTerms
+       in any (`elem` challengeTerms) applies
 
--- | Temporary bridge until Thread 2 replaces Combat.hs with SeverityTable-based resolution.
-computeTagDefense :: [Text] -> TableState -> Int
-computeTagDefense _ _ = 1
+-- | Choose the matching SeverityTable yielding the lowest severity for flippedCount,
+-- falling back to (Nothing, defaultSeverityTable).
+selectSeverityTable :: Maybe ActiveChallenge -> TableState -> Int -> (Maybe Text, SeverityTable)
+selectSeverityTable mChallenge tblSt flippedCount =
+  let matching =
+        [ (Just nm, tbl)
+        | (nm, tbl) <- activeSeverityTables tblSt
+        , challengeMatchesSeverityTable mChallenge tbl
+        ]
+      probe = max 1 flippedCount
+      candidates = matching ++ [(Nothing, defaultSeverityTable)]
+   in minimumBy (comparing (\(_, tbl) -> lookupSeverityTable tbl probe)) candidates
 
--- | Temporary bridge until Thread 2 replaces Combat.hs with SeverityTable-based resolution.
-computeResilience :: TableState -> Int
-computeResilience _ = 1
+-- | Compute the resulting Consequence Severity for a given number of deck flips.
+computeSeverity :: Maybe ActiveChallenge -> TableState -> Int -> Int
+computeSeverity mChallenge tblSt flippedCount =
+  let (_, tbl) = selectSeverityTable mChallenge tblSt flippedCount
+   in lookupSeverityTable tbl flippedCount
 
--- | Pure function to compute next consequence severity from table state
-computeNextSeverity :: TableState -> Int
-computeNextSeverity tblSt =
-  let res = computeResilience tblSt
-      currentCons = length tblSt.consequences
-   in if res > 0
-        then (currentCons `div` res) + 1
-        else currentCons + 1
+-- | Find the first applicable Defend or Approach rule on a CoreCard for a challenge.
+applicableChallengeRule :: ActiveChallenge -> CoreCard -> Maybe (Either DefendDef ApproachDef)
+applicableChallengeRule challenge card =
+  let ruleList = maybe [] toList card.rules
+   in case challenge.challengeDomain of
+        PhysicalLabor _ ->
+          case [a | RuleApproach a <- ruleList, matchesApproach a] of
+            (a : _) -> Just (Right a)
+            [] -> Nothing
+        _ ->
+          case [d | RuleDefend d <- ruleList, matchesDefend d] of
+            (d : _) -> Just (Left d)
+            [] -> Nothing
+  where
+    matchesDefend d =
+      null d.colors || challenge.challengeColor `elem` d.colors || isJust d.effect
+    matchesApproach a =
+      null a.colors || challenge.challengeColor `elem` a.colors || isJust a.effect
 
--- | Monadic version for use in GameM context (backwards compatibility)
-calculateResilience :: GameM g Int
-calculateResilience = do
-  tblSt <- use #tableState
-  return $ computeResilience tblSt
+-- | Validate that an action card and resource cards form a legal Defend or Approach stack.
+validateChallengeStack
+  :: ActiveChallenge
+  -> CardInstance CoreCard
+  -> [CardInstance CoreCard]
+  -> Either Text (CardStack, Either DefendDef ApproachDef)
+validateChallengeStack challenge actionCard resources =
+  case actionCard.content.cost of
+    Nothing ->
+      Left "Card has no play cost and cannot be played as a stack"
+    Just c ->
+      if length resources /= c
+        then
+          Left $
+            "Incorrect resource cost: "
+              <> T.pack (show (length resources))
+              <> "/"
+              <> T.pack (show c)
+        else case applicableChallengeRule challenge actionCard.content of
+          Nothing ->
+            Left "Card has no applicable Defend or Approach rule for this challenge"
+          Just rule ->
+            Right (CardStack actionCard resources, rule)
 
-computeDefenseDetails :: ActorState -> DefenseDetails
-computeDefenseDetails ActorState{coreState, tableState} =
-  let
-    CoreCardState{defending} = coreState
-    TableState{consequences} = tableState
+-- | Compute the Strength contributed by a played Defend or Approach stack.
+computeStackContribution :: ActiveChallenge -> CardStack -> Int
+computeStackContribution challenge stack =
+  case applicableChallengeRule challenge stack.actionCard.content of
+    Just (Left d) | Just sp <- d.power -> stackPower stack sp
+    Just (Right a) | Just sp <- a.power -> stackPower stack sp
+    _ ->
+      sum
+        [ getStat challenge.challengeColor c.content.stats
+        | c <- stack.actionCard : stack.resources
+        ]
 
-    mChallenge = fmap (\(ActiveDefense ch _) -> ch) defending
-    defStat = computeDefenseForChallenge mChallenge tableState
-    resStat = computeResilience tableState
+-- | Compute live ChallengeResolutionDetails for an actor facing an optional ActiveChallenge.
+computeChallengeResolutionDetails
+  :: Maybe ActiveChallenge
+  -> ActorState
+  -> ChallengeResolutionDetails
+computeChallengeResolutionDetails mChallenge ActorState{coreState, tableState} =
+  let mRes = case coreState.defending of
+        Just res
+          | isNothing mChallenge || Just res.activeChallenge.id == fmap (.id) mChallenge ->
+              Just res
+        _ -> Nothing
 
-    defendingCards = case defending of
-      Nothing -> []
-      Just (ActiveDefense _ cards) -> cards
+      effChallenge = mChallenge <|> fmap (.activeChallenge) mRes
+      hCards = maybe [] (.handCards) mRes
+      mStack = mRes >>= (.playedStack)
+      fCards = maybe [] (.flippedCards) mRes
+      allCards = maybe [] resolutionAllCards mRes
 
-    defRed = sum [getStat Red content.stats | Identified _ content <- defendingCards]
-    defYellow = sum [getStat Yellow content.stats | Identified _ content <- defendingCards]
-    defBlue = sum [getStat Blue content.stats | Identified _ content <- defendingCards]
+      defRed = sum [getStat Red c.content.stats | c <- allCards]
+      defYellow = sum [getStat Yellow c.content.stats | c <- allCards]
+      defBlue = sum [getStat Blue c.content.stats | c <- allCards]
 
-    impactVal = length defendingCards
-    consequencesVal = if defStat > 0 then impactVal `div` defStat else impactVal
-    currentConsequences = length consequences
-    nextSeverityVal =
-      if resStat > 0
-        then ((currentConsequences + consequencesVal) `div` resStat) + 1
-        else currentConsequences + consequencesVal + 1
-   in
-    DefenseDetails
-      { values = Stats{red = defRed, yellow = defYellow, blue = defBlue}
-      , impact = impactVal
-      , consequencesFromDefense = consequencesVal
-      , nextSeverity = nextSeverityVal
-      }
+      handContrib = case effChallenge of
+        Just ch -> sum [getStat ch.challengeColor c.content.stats | c <- hCards]
+        Nothing -> 0
+      stackContrib = case (effChallenge, mStack) of
+        (Just ch, Just st) -> computeStackContribution ch st
+        _ -> 0
+      flippedContrib = case effChallenge of
+        Just ch -> sum [getStat ch.challengeColor c.content.stats | c <- fCards]
+        Nothing -> 0
+
+      totalStr = handContrib + stackContrib + flippedContrib
+      targetStr = maybe 0 (.challengeStrength) effChallenge
+      shortfallVal = max 0 (targetStr - totalStr)
+      metVal = case effChallenge of
+        Just ch -> totalStr >= ch.challengeStrength
+        Nothing -> False
+
+      fCount = length fCards
+      (sevSrc, sevTbl) = selectSeverityTable effChallenge tableState fCount
+      sevVal = lookupSeverityTable sevTbl fCount
+   in ChallengeResolutionDetails
+        { values = Stats{red = defRed, yellow = defYellow, blue = defBlue}
+        , handContribution = handContrib
+        , stackContribution = stackContrib
+        , flippedContribution = flippedContrib
+        , totalStrength = totalStr
+        , shortfall = shortfallVal
+        , isMet = metVal
+        , flippedCount = fCount
+        , severity = sevVal
+        , activeSeverityTable = sevTbl
+        , severityTableSource = sevSrc
+        }

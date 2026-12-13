@@ -9,6 +9,7 @@ import Control.Monad.State (runState)
 import Data.List.NonEmpty (NonEmpty (..))
 import Data.Map.Strict qualified as Map
 import Data.Text (Text)
+import Data.Text qualified as T
 import System.Random (RandomGen, mkStdGen)
 import Test.Tasty
 import Test.Tasty.HUnit
@@ -20,20 +21,27 @@ import Core.Card
   , Identified (..)
   , emptyCoreCard
   )
+import Core.Hardcoded (fatigueCard)
 import Core.Keyword (Keyword, unsafeKeyword)
 import Core.Logic.Deck
   ( commitVigilancePool
+  , flipCardForChallenge
   , flushVigilanceCycle
+  , formHandDraw
   , searchDeckForReadiedCard
   , setVigilanceDial
+  , stopFormingHand
   , syncVigilanceToDial
   )
 import Core.Logic.Exploration
   ( clearTeamworkChallenge
   , contributeToTeamworkChallenge
+  , executeSimpleTask
+  , listAvailableTasks
   , startTeamworkChallenge
   )
 import Core.Logic.Monad (GameM, runGameM)
+import Core.Logic.Planning (bailOutChallenge, endDefenseWithHandExpend)
 import Core.Logic.Status (addConsequenceForChallenge)
 import Core.NonEmptyText (getRawText, unsafeNonEmptyText)
 import Core.Primitives
@@ -42,7 +50,9 @@ import Core.Primitives
   )
 import Core.State
   ( ActiveChallenge (..)
+  , ActiveChallengeResolution (..)
   , ActorState (..)
+  , AvailableTask (..)
   , ChallengeDomain (..)
   , ChallengeSource (..)
   , CoreCardState (..)
@@ -52,6 +62,7 @@ import Core.State
   , LightSourceState (..)
   , SpatialState (..)
   , TableState (..)
+  , TaskZone (..)
   , TeamworkProgress (..)
   , WorldState (..)
   , emptyCoreCardState
@@ -230,7 +241,7 @@ test_vigilanceAndDefenseLogic =
                     , challengeColor = Red
                     , challengeDomain = PhysicalLabor ["Travel"]
                     , consequencePool = Just ("Fatigue" :| [])
-                    , timePerImpact = Nothing
+                    , timePerFlip = Nothing
                     }
 
             let (_, actorAfter, events) = runActor mkTestEnv actor0 (addConsequenceForChallenge (Just fatigueChallenge) Nothing)
@@ -249,7 +260,7 @@ test_vigilanceAndDefenseLogic =
                     , challengeColor = Yellow
                     , challengeDomain = EnvironmentalHazard ["Descent"]
                     , consequencePool = Just ("Legs" :| [])
-                    , timePerImpact = Nothing
+                    , timePerFlip = Nothing
                     }
 
             let (_, actorAfter, events) = runActor mkTestEnv actor0 (addConsequenceForChallenge (Just legStrainChallenge) (Just 1))
@@ -275,7 +286,7 @@ test_vigilanceAndDefenseLogic =
                     , challengeColor = Red
                     , challengeDomain = PhysicalLabor ["Timber", "Breach"]
                     , consequencePool = Just ("Fatigue" :| [])
-                    , timePerImpact = Just (Duration 5 Minute)
+                    , timePerFlip = Just (Duration 5 Minute)
                     }
                 initWs =
                   WorldState
@@ -321,11 +332,118 @@ test_vigilanceAndDefenseLogic =
               Just tp2 -> do
                 assertEqual "Contributed strength reaches 6" 6 tp2.totalStrengthContributed
                 assertEqual "Total cards flipped is 3" 3 tp2.totalCardsFlipped
-                assertEqual "Total accumulated impact time is 15 min" (Duration 15 Minute) tp2.totalImpactTimeAdded
+                assertEqual "Total accumulated flip time is 15 min" (Duration 15 Minute) tp2.totalFlipTimeAdded
                 assertEqual "Both actors participated" ["Galand", "Vesper"] tp2.participatingActors
 
             -- 4. Clear challenge
             let wsFinal = clearTeamworkChallenge ws3
             assertEqual "Teamwork challenge cleared" Nothing wsFinal.activeTeamworkChallenge
+        ]
+    , testGroup
+        "Core Adventuring Time (Form Hand, Bail Out, Expend & Tasks)"
+        [ testCase "formHandDraw draws up to 4 cards one at a time, then rejects 5th draw" $ do
+            let cards = [mkCard i ("Card" <> T.pack (show i)) (Stats 1 1 1) | i <- [1 .. 6]]
+                actor0 = mkBaseActor cards
+                chal =
+                  ActiveChallenge
+                    { id = ChallengeId (UUID.fromWords 0 0 5 1)
+                    , source = CSAdHoc "Climb Cliff" Nothing
+                    , challengeStrength = 5
+                    , challengeColor = Red
+                    , challengeDomain = PhysicalLabor ["Climb"]
+                    , consequencePool = Nothing
+                    , timePerFlip = Nothing
+                    }
+            let (_, a1, _) = runActor mkTestEnv actor0 (formHandDraw chal)
+            assertEqual "1 card in hand" 1 (length a1.coreState.hand)
+            assertEqual "drawnCount = 1" (Just 1) (fmap (.drawnCount) a1.coreState.defending)
+            assertEqual "handFormed = False" (Just False) (fmap (.handFormed) a1.coreState.defending)
+
+            let (_, a4, _) = runActor mkTestEnv a1 (formHandDraw chal >> formHandDraw chal >> formHandDraw chal)
+            assertEqual "4 cards in hand" 4 (length a4.coreState.hand)
+            assertEqual "drawnCount = 4" (Just 4) (fmap (.drawnCount) a4.coreState.defending)
+            assertEqual "handFormed = True at 4" (Just True) (fmap (.handFormed) a4.coreState.defending)
+
+            let (_, a5, evs5) = runActor mkTestEnv a4 (formHandDraw chal)
+            assertEqual "Still 4 cards in hand after 5th attempt" 4 (length a5.coreState.hand)
+            assertBool "5th draw emitted IllegalAction" (any (\case IllegalAction _ -> True; _ -> False) evs5)
+        , testCase
+            "stopFormingHand locks hand at fewer than 4 cards and endDefenseWithHandExpend expends unused hand"
+            $ do
+              let cards = [mkCard i "C" (Stats 1 0 0) | i <- [1 .. 4]]
+                  actor0 = mkBaseActor cards
+                  chal =
+                    ActiveChallenge
+                      { id = ChallengeId (UUID.fromWords 0 0 5 2)
+                      , source = CSAdHoc "Search" Nothing
+                      , challengeStrength = 2
+                      , challengeColor = Red
+                      , challengeDomain = PhysicalLabor []
+                      , consequencePool = Nothing
+                      , timePerFlip = Nothing
+                      }
+              let (_, a2, _) = runActor mkTestEnv actor0 (formHandDraw chal >> formHandDraw chal >> stopFormingHand chal)
+              assertEqual "2 cards in hand" 2 (length a2.coreState.hand)
+              assertEqual "handFormed = True" (Just True) (fmap (.handFormed) a2.coreState.defending)
+
+              let (_, aDone, _) = runActor mkTestEnv a2 (endDefenseWithHandExpend True)
+              assertEqual "Hand emptied on Adventuring conclusion" 0 (length aDone.coreState.hand)
+              assertEqual "Unused hand cards expended" 2 (length aDone.coreState.expended)
+              assertEqual "defending cleared" Nothing aDone.coreState.defending
+        , testCase "bailOutChallenge before flipping takes no consequence and expends drawn hand" $ do
+            let cards = [mkCard i "C" (Stats 1 0 0) | i <- [1 .. 4]]
+                actor0 = mkBaseActor cards
+                chal =
+                  ActiveChallenge
+                    { id = ChallengeId (UUID.fromWords 0 0 5 3)
+                    , source = CSAdHoc "Tight Squeeze" Nothing
+                    , challengeStrength = 6
+                    , challengeColor = Red
+                    , challengeDomain = PhysicalLabor []
+                    , consequencePool = Nothing
+                    , timePerFlip = Nothing
+                    }
+            let (_, aDrawn, _) = runActor mkTestEnv actor0 (formHandDraw chal >> formHandDraw chal)
+            let (_, aBailed, evs) = runActor mkTestEnv aDrawn (bailOutChallenge chal)
+            assertEqual "Hand emptied on bail out" 0 (length aBailed.coreState.hand)
+            assertEqual "2 drawn cards expended" 2 (length aBailed.coreState.expended)
+            assertEqual "No consequences suffered" 0 (length aBailed.tableState.consequences)
+            assertEqual "defending cleared" Nothing aBailed.coreState.defending
+            assertBool
+              "ChallengeBailedOut 0 emitted"
+              (any (\case ChallengeBailedOut _ 0 -> True; _ -> False) evs)
+        , testCase "bailOutChallenge after flipping suffers consequence for cards flipped so far" $ do
+            let cards = [mkCard i "C" (Stats 1 0 0) | i <- [1 .. 4]]
+                actor0 = mkBaseActor cards
+                chal =
+                  ActiveChallenge
+                    { id = ChallengeId (UUID.fromWords 0 0 5 4)
+                    , source = CSAdHoc "Ice Bridge" Nothing
+                    , challengeStrength = 10
+                    , challengeColor = Red
+                    , challengeDomain = EnvironmentalHazard []
+                    , consequencePool = Nothing
+                    , timePerFlip = Nothing
+                    }
+            let (_, aFlipped, _) = runActor mkTestEnv actor0 (flipCardForChallenge chal)
+            let (_, aBailed, evs) = runActor mkTestEnv aFlipped (bailOutChallenge chal)
+            assertEqual "Flipped card expended" 1 (length aBailed.coreState.expended)
+            assertEqual "1 consequence suffered for 1 flip" 1 (length aBailed.tableState.consequences)
+            assertBool
+              "ChallengeBailedOut 1 emitted"
+              (any (\case ChallengeBailedOut _ 1 -> True; _ -> False) evs)
+        , testCase "listAvailableTasks finds Fatigue Tasks in expended pile and executeSimpleTask removes it" $ do
+            let fatId = CardInstanceId (UUID.fromWords 0 0 6 1)
+                fatInst = Identified fatId fatigueCard
+                actor0 = (mkBaseActor []){coreState = emptyCoreCardState{expended = [fatInst]}}
+                tasks = listAvailableTasks actor0
+            assertEqual "Fatigue exposes 2 tasks (Sleep & Light Rest)" 2 (length tasks)
+            let firstTask = head tasks
+            assertEqual "Source zone is TaskZoneExpended" TaskZoneExpended firstTask.sourceZone
+            let (_, actorAfter, evs) = runActor mkTestEnv actor0 (executeSimpleTask firstTask)
+            assertEqual "Fatigue card removed from expended pile" 0 (length actorAfter.coreState.expended)
+            assertBool
+              "StatusRemoved event emitted"
+              (any (\case StatusRemoved "Fatigue" "expended" -> True; _ -> False) evs)
         ]
     ]

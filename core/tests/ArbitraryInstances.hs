@@ -395,7 +395,11 @@ instance Arbitrary ChallengeId where
   arbitrary = ChallengeId <$> arbitrary
   shrink (ChallengeId u) = ChallengeId <$> shrink u
 
-instance Arbitrary ActiveDefense where
+instance Arbitrary ActiveChallengeResolution where
+  arbitrary = genericArbitrary uniform
+  shrink = genericShrink
+
+instance Arbitrary ChallengeResolutionDetails where
   arbitrary = genericArbitrary uniform
   shrink = genericShrink
 

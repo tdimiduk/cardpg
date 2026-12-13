@@ -163,7 +163,7 @@ data ExplorationAction = ExplorationAction
   , tags :: Maybe (NonEmpty Text)
   , narrative :: Maybe RichText
   , unblocks :: Maybe LocationId
-  , timePerImpact :: Maybe Duration
+  , timePerFlip :: Maybe Duration
   , interrupt :: Maybe ClockDeckId
   , scope :: ActionScope
   , enablesAction :: Maybe Text
@@ -178,7 +178,7 @@ instance ToJSON ExplorationAction where
       , "time" .= act.time
       , "scope" .= act.scope
       ]
-        <> maybe [] (\t -> ["time_per_impact" .= t]) act.timePerImpact
+        <> maybe [] (\t -> ["time_per_flip" .= t]) act.timePerFlip
         <> ( case act.challenge of
                Just (ChallengeDef c s mConseq) ->
                  [ "color" .= c
@@ -210,7 +210,7 @@ parseExplorationActionWithDefaultScope fallbackScope = withObject "ExplorationAc
   tags <- o .:? "tags"
   narrative <- o .:? "narrative"
   unblocks <- o .:? "unblocks"
-  timePerImpact <- altOpt o ["time_per_impact", "timePerImpact"]
+  timePerFlip <- altOpt o ["time_per_flip", "timePerFlip", "time_per_impact", "timePerImpact"]
   interrupt <- o .:? "interrupt"
   mScope <- o .:? "scope"
   let defaultScope = case tags of
@@ -227,7 +227,7 @@ parseExplorationActionWithDefaultScope fallbackScope = withObject "ExplorationAc
       tags
       narrative
       unblocks
-      timePerImpact
+      timePerFlip
       interrupt
       actScope
       enablesAction
@@ -651,6 +651,7 @@ data ModuleManifest = ModuleManifest
   , clockConfigs :: Map ClockDeckId ClockConfig
   , startingActors :: [ScenarioActor]
   , locationEncounters :: Map LocationId [ScenarioActor]
+  , useVigilance :: Bool
   }
   deriving stock (Eq, Show, Generic)
 
@@ -664,6 +665,7 @@ instance ToJSON ModuleManifest where
       , "clock_configs" .= m.clockConfigs
       , "starting_actors" .= m.startingActors
       , "location_encounters" .= m.locationEncounters
+      , "use_vigilance" .= m.useVigilance
       ]
 
 instance FromJSON ModuleManifest where
@@ -675,6 +677,7 @@ instance FromJSON ModuleManifest where
     clockConfigs <- altDef Map.empty o ["clock_configs", "clockConfigs"]
     startingActors <- altDef [] o ["starting_actors", "startingActors"]
     locationEncounters <- altDef Map.empty o ["location_encounters", "locationEncounters"]
+    useVigilance <- altDef False o ["use_vigilance", "useVigilance"]
     pure $
       ModuleManifest
         idVal
@@ -684,3 +687,4 @@ instance FromJSON ModuleManifest where
         clockConfigs
         startingActors
         locationEncounters
+        useVigilance

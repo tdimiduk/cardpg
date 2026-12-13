@@ -194,6 +194,7 @@ makeGameView s =
     , canUndoPhase = not (null s.checkpoints)
     , playMode = s.gameState.playMode
     , worldState = s.gameState.worldState
+    , useVigilance = s.gameState.useVigilance
     }
 
 handleJoin :: Client -> Text -> MVar ServerState -> IO (Either Text UUID)
@@ -237,6 +238,8 @@ checkPermission role cmd =
         Req.SetRole _ -> True
         Req.SendChat maybeAid _ -> maybeAid == Just actorId
         Req.DrawCards aid -> aid == actorId
+        Req.CommitHandCards aid _ _ -> aid == actorId
+        Req.PlayChallengeStack aid _ _ _ -> aid == actorId
         Req.Defend aid _ -> aid == actorId
         Req.PlanMove aid _ _ -> aid == actorId
         Req.PlanRankMove aid _ _ -> aid == actorId
@@ -256,7 +259,10 @@ checkPermission role cmd =
         Req.SetVigilanceDial aid _ -> aid == actorId
         Req.SelectReadiedCard aid _ -> aid == actorId
         Req.CommitVigilance aid -> aid == actorId
-        Req.AbortExplorationChallenge _ -> True
+        Req.FormHandDraw aid _ -> aid == actorId
+        Req.StopFormingHand aid _ -> aid == actorId
+        Req.BailOutChallenge aid _ -> aid == actorId
+        Req.InitiateTask aid _ _ -> aid == actorId
         Req.SetMapMode _ -> False
         Req.StartResolution -> False
         Req.EndRound -> False
@@ -280,6 +286,8 @@ handleGameCommand client state cmd = do
         Req.SetRole _ -> pure (Left "Permission denied")
         Req.SendChat _ _ -> pure ()
         Req.DrawCards _ -> pure (Left "Permission denied")
+        Req.CommitHandCards{} -> pure (Left "Permission denied")
+        Req.PlayChallengeStack{} -> pure (Left "Permission denied")
         Req.Defend _ _ -> pure (Left "Permission denied")
         Req.PlanMove{} -> pure (Left "Permission denied")
         Req.PlanRankMove{} -> pure (Left "Permission denied")
@@ -304,7 +312,10 @@ handleGameCommand client state cmd = do
         Req.SetVigilanceDial{} -> pure (Left "Permission denied")
         Req.SelectReadiedCard{} -> pure (Left "Permission denied")
         Req.CommitVigilance{} -> pure (Left "Permission denied")
-        Req.AbortExplorationChallenge{} -> pure (Left "Permission denied")
+        Req.FormHandDraw{} -> pure (Left "Permission denied")
+        Req.StopFormingHand{} -> pure (Left "Permission denied")
+        Req.BailOutChallenge{} -> pure (Left "Permission denied")
+        Req.InitiateTask{} -> pure (Left "Permission denied")
         Req.AdvanceTimeManual{} -> pure (Left "Permission denied")
         Req.DrawClockManual{} -> pure (Left "Permission denied")
         Req.TransitionMode{} -> pure (Left "Permission denied")

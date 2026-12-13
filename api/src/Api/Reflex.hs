@@ -27,6 +27,7 @@ data GameView = GameView
   , canUndoPhase :: Bool
   , playMode :: PlayMode
   , worldState :: Maybe WorldState
+  , useVigilance :: Bool
   }
   deriving (Show, Eq, Generic)
 

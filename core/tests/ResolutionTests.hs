@@ -80,7 +80,7 @@ test_resolutionCycle = testCase "Full Resolution Cycle" $ do
   let dummyChallenge =
         mkActiveChallenge cid (CSAdHoc "Test Challenge" Nothing) 5 Red
 
-  let _defendAction = Logic.flipCardToDefense dummyChallenge :: GameM System.Random.StdGen ()
+  let _defendAction = Logic.flipCardForChallenge dummyChallenge :: GameM System.Random.StdGen ()
   -- TODO: check something about this defend action
 
   let actorWithDeck =
@@ -96,13 +96,14 @@ test_resolutionCycle = testCase "Full Resolution Cycle" $ do
       ((_, actorAfterPlan2, _), gen2) = runState (runRWST (runGameM planAction) env actorWithDeck) gen
 
       -- Defend
-      ((_, actorAfterDefend, _), gen3) = runState (runRWST (runGameM (Logic.flipCardToDefense dummyChallenge)) env actorAfterPlan2) gen2
+      ((_, actorAfterDefend, _), gen3) =
+        runState (runRWST (runGameM (Logic.flipCardForChallenge dummyChallenge)) env actorAfterPlan2) gen2
 
   -- Verify defense
   case actorAfterDefend.coreState.defending of
-    Just (ActiveDefense c cards) -> do
+    Just (ActiveChallengeResolution c _ _ cards _ _) -> do
       assertEqual "Challenge Id matches" cid c.id
-      assertEqual "Defending stack has c3" [c3Id] (map (.id) cards)
+      assertEqual "Defending flipped cards has c3" [c3Id] (map (.id) cards)
     Nothing -> assertFailure "Expected defending state"
 
   -- 3. Resolve Round (End Defense + Expend Planned)

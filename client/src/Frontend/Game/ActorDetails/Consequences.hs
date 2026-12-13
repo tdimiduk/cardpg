@@ -10,11 +10,9 @@ import Reflex.Dom.Core hiding (button)
 
 import Api.Request qualified as Req
 import Core.Card (ConsequenceCard (..), Identified (..))
-import Core.Logic.Combat (computeNextSeverity)
 import Core.NonEmptyText (getRawText)
 import Core.Primitives (ActorId)
 import Core.State (ActorState (..), TableState (..))
-import Core.Util (tshow)
 import Frontend.Game.Class
 import Frontend.Style.Common
 import Frontend.Style.DSL qualified as S
@@ -40,10 +38,6 @@ consequencesWidget actorId actorState = do
               <> textGoldBright
           )
           $ text "Consequences"
-
-        divS (S.textXs <> S.cls "fantasy-font" <> textGoldMuted) $ do
-          text "Next Severity: "
-          dynText $ fmap (tshow . computeNextSeverity . (.tableState)) actorState
 
       -- List Consequences
       let consequencesDyn = fmap (\as -> as.tableState.consequences) actorState

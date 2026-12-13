@@ -27,13 +27,14 @@ import Core.Card
   , Identified (..)
   )
 import Core.Keyword (keywordToText)
-import Core.Logic.Combat (calculateResilience)
+import Core.Logic.Combat (computeSeverity)
 import Core.Logic.Deck (createCards)
 import Core.Logic.Monad (GameM (..))
 import Core.NonEmptyText (getRawText, unsafeNonEmptyText)
 import Core.Primitives (CardInstanceId, CardLocation (..))
 import Core.State
   ( ActiveChallenge (..)
+  , ActiveChallengeResolution (..)
   , ActorState (..)
   , CardStack (..)
   , CoreCardState (..)
@@ -105,75 +106,86 @@ addConsequenceForChallenge
   -> Maybe Int
   -> GameM g ()
 addConsequenceForChallenge mChallenge maybeSeverity = do
-  case mChallenge of
-    Just challenge
-      | Just pool <- challenge.consequencePool
-      , any (\p -> T.toLower (T.strip p) `elem` ["fatigue", "exhaustion"]) (toList pool) -> do
-          env <- ask
-          cards <- createCards (env ^. #fatigueCardTemplate) 1
-          case cards of
-            (card : _) -> do
-              modify $ #coreState . #expended %~ (card :)
-              tell [StatusAdded "Fatigue" LocationExpended]
-            [] -> pure ()
-    _ -> do
-      finalSeverity <- case maybeSeverity of
-        Just s -> return s
-        Nothing -> do
-          res <- calculateResilience
-          tblSt <- use #tableState
-          let count = length (tblSt ^. #consequences)
-          return $ (count `div` res) + 1
+  finalSeverity <- case maybeSeverity of
+    Just s -> return s
+    Nothing -> do
+      mDef <- use (#coreState . #defending)
+      tblSt <- use #tableState
+      case mDef of
+        Just res
+          | maybe True (\ch -> ch.id == res.activeChallenge.id) mChallenge ->
+              return $ computeSeverity (Just res.activeChallenge) tblSt (length res.flippedCards)
+        _ -> return 1
 
-      env <- ask
-      let allTemplates = Map.elems (env ^. #consequenceCardTemplates)
-      let mPool = mChallenge >>= (.consequencePool)
-      let matchingTemplates = case mPool of
-            Nothing -> allTemplates
-            Just pool ->
-              let poolList = toList pool
-                  normPool = map (T.toLower . T.strip) poolList
-                  matchesCard c =
-                    let cName = T.toLower (getRawText c.name)
-                        cTags = maybe [] (map (T.toLower . keywordToText) . toList) c.tags
-                     in cName `elem` normPool || any (`elem` normPool) cTags
-                  poolMatches = filter matchesCard allTemplates
-               in if null poolMatches then allTemplates else poolMatches
+  if finalSeverity <= 0
+    then return ()
+    else case mChallenge of
+      Just challenge
+        | Just pool <- challenge.consequencePool
+        , any (\p -> T.toLower (T.strip p) `elem` ["fatigue", "exhaustion"]) (toList pool) -> do
+            env <- ask
+            cards <- createCards (env ^. #fatigueCardTemplate) 1
+            case cards of
+              (card : _) -> do
+                modify $ #coreState . #expended %~ (card :)
+                tell [StatusAdded "Fatigue" LocationExpended]
+              [] -> pure ()
+      _ -> do
+        env <- ask
+        let allTemplates = Map.elems (env ^. #consequenceCardTemplates)
+        let mPool = mChallenge >>= (.consequencePool)
+        let matchingTemplates = case mPool of
+              Nothing -> allTemplates
+              Just pool ->
+                let poolList = toList pool
+                    normPool = map (T.toLower . T.strip) poolList
+                    matchesCard c =
+                      let cName = T.toLower (getRawText c.name)
+                          cTags = maybe [] (map (T.toLower . keywordToText) . toList) c.tags
+                       in cName `elem` normPool || any (`elem` normPool) cTags
+                    poolMatches = filter matchesCard allTemplates
+                 in if null poolMatches then allTemplates else poolMatches
 
-      let candidates = filter (\c -> c.severity == finalSeverity) matchingTemplates
-      let finalCandidates = if null candidates then matchingTemplates else candidates
+        let exactMatches = filter (\c -> c.severity == finalSeverity) matchingTemplates
+            lowerOrEqual = filter (\c -> c.severity <= finalSeverity) matchingTemplates
+            finalCandidates
+              | not (null exactMatches) = exactMatches
+              | not (null lowerOrEqual) =
+                  let maxSev = maximum (map (.severity) lowerOrEqual)
+                   in filter (\c -> c.severity == maxSev) lowerOrEqual
+              | otherwise = matchingTemplates
 
-      let fallbackCard =
-            ConsequenceCard
-              { name = unsafeNonEmptyText "Injury"
-              , tags = Just ("Trauma" :| [])
-              , passive = Nothing
-              , effects = Nothing
-              , severity = finalSeverity
-              , defeatsActor = False
-              , notes = Nothing
-              , rules = Nothing
-              }
-      let effectiveCandidates = if null finalCandidates then [fallbackCard] else finalCandidates
+        let fallbackCard =
+              ConsequenceCard
+                { name = unsafeNonEmptyText "Injury"
+                , tags = Just ("Trauma" :| [])
+                , passive = Nothing
+                , effects = Nothing
+                , severity = finalSeverity
+                , defeatsActor = False
+                , notes = Nothing
+                , rules = Nothing
+                }
+        let effectiveCandidates = if null finalCandidates then [fallbackCard] else finalCandidates
 
-      do
-        -- Pick random index
-        g <- GameM . lift $ get
-        let (idx, g') = uniformR (0, length effectiveCandidates - 1) g
-        GameM . lift $ put g'
-        let template = effectiveCandidates !! idx
+        do
+          -- Pick random index
+          g <- GameM . lift $ get
+          let (idx, g') = uniformR (0, length effectiveCandidates - 1) g
+          GameM . lift $ put g'
+          let template = effectiveCandidates !! idx
 
-        -- Create a new ID
-        let (cid, g'') = uniform g'
-        GameM . lift $ put g''
+          -- Create a new ID
+          let (cid, g'') = uniform g'
+          GameM . lift $ put g''
 
-        let newConsequence = Identified cid template
+          let newConsequence = Identified cid template
 
-        -- Add to TableState list (no registry)
-        modify $ #tableState . #consequences %~ (newConsequence :)
+          -- Add to TableState list (no registry)
+          modify $ #tableState . #consequences %~ (newConsequence :)
 
-        tell [ConsequenceAdded newConsequence]
-        return ()
+          tell [ConsequenceAdded newConsequence]
+          return ()
 
 destroyConsequence :: CardInstanceId -> GameM g ()
 destroyConsequence cid = do

@@ -81,6 +81,7 @@ data GameState = GameState
   , roundNumber :: Int
   , playMode :: PlayMode
   , worldState :: Maybe WorldState
+  , useVigilance :: Bool
   }
   deriving (Show, Generic)
 
@@ -96,6 +97,7 @@ instance FromJSON GameState where
     roundNumber <- o .:? "roundNumber" .!= 1
     playMode <- o .:? "playMode" .!= ModeCrisis
     worldState <- o .:? "worldState"
+    useVigilance <- o .:? "useVigilance" .!= False
     pure
       GameState
         { env = env
@@ -106,6 +108,7 @@ instance FromJSON GameState where
         , roundNumber = roundNumber
         , playMode = playMode
         , worldState = worldState
+        , useVigilance = useVigilance
         }
 
 appendHistoryEntry :: LogEntry -> GameState -> GameState

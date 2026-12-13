@@ -31,7 +31,7 @@ import Core.State
   )
 import Server.Dispatch (processCommand)
 import Server.Game (GameState (..))
-import Server.Scenario (loadScenario)
+import Server.Scenario (initExplorationActor, loadScenario)
 
 resolvePath :: FilePath -> IO FilePath
 resolvePath rel = do
@@ -41,15 +41,23 @@ resolvePath rel = do
     then pure rel
     else pure (".." </> rel)
 
+enableVigilance :: GameState -> GameState
+enableVigilance g =
+  g
+    { useVigilance = True
+    , actors = Map.map (initExplorationActor True) g.actors
+    }
+
 test_mode_transition :: TestTree
 test_mode_transition =
   testGroup
     "Mode Transitions (Exploration <-> Crisis)"
     [ testCase
-        "Transition to Crisis: moves Vigilance pool to hand, spawns encounter actors, sets MapModeRank"
+        "Transition to Crisis (useVigilance = True): moves Vigilance pool to hand, spawns encounter actors, sets MapModeRank"
         $ do
           modPath <- resolvePath "data/modules/crag_gallows"
-          (initGame, gen0) <- loadScenario modPath (Just 42)
+          (rawGame, gen0) <- loadScenario modPath (Just 42)
+          let initGame = enableVigilance rawGame
 
           initGame.playMode @?= ModeAdventuring
           Map.size initGame.actors @?= 1
@@ -119,86 +127,92 @@ test_mode_transition =
             Nothing -> assertBool "Missing worldState after transition" False
             Just wsFinal ->
               Map.member (LocationId "loc_sorting_yard") wsFinal.locationEncounters @?= False
-    , testCase "Transition to Exploration: discards PC hands, refills Vigilance, clears hostiles" $ do
-        modPath <- resolvePath "data/modules/crag_gallows"
-        (initGame, gen0) <- loadScenario modPath (Just 42)
+    , testCase
+        "Transition to Exploration (useVigilance = True): discards PC hands, refills Vigilance, clears hostiles"
+        $ do
+          modPath <- resolvePath "data/modules/crag_gallows"
+          (rawGame, gen0) <- loadScenario modPath (Just 42)
+          let initGame = enableVigilance rawGame
 
-        -- Transition to Crisis at sorting yard
-        let gameAtYard = case initGame.worldState of
-              Just ws -> initGame{worldState = Just (ws{focus = AtLocation (LocationId "loc_sorting_yard")})}
-              Nothing -> error "Missing worldState"
+          -- Transition to Crisis at sorting yard
+          let gameAtYard = case initGame.worldState of
+                Just ws -> initGame{worldState = Just (ws{focus = AtLocation (LocationId "loc_sorting_yard")})}
+                Nothing -> error "Missing worldState"
 
-        let ((crisisGame, _, _, _), gen1) =
-              runState (processCommand (TransitionMode ModeCrisis) gameAtYard) gen0
-        crisisGame.playMode @?= ModeCrisis
-        Map.size crisisGame.actors @?= 3
+          let ((crisisGame, _, _, _), gen1) =
+                runState (processCommand (TransitionMode ModeCrisis) gameAtYard) gen0
+          crisisGame.playMode @?= ModeCrisis
+          Map.size crisisGame.actors @?= 3
 
-        -- Now manually transition back to Exploration mode
-        let ((expGame, updatesRes, events, logs), gen2) =
-              runState (processCommand (TransitionMode ModeAdventuring) crisisGame) gen1
+          -- Now manually transition back to Exploration mode
+          let ((expGame, updatesRes, events, logs), gen2) =
+                runState (processCommand (TransitionMode ModeAdventuring) crisisGame) gen1
 
-        expGame.playMode @?= ModeAdventuring
-        expGame.phase @?= Planning
-        expGame.mapMode @?= Nothing
+          expGame.playMode @?= ModeAdventuring
+          expGame.phase @?= Planning
+          expGame.mapMode @?= Nothing
 
-        -- Hostiles removed, only Vallhach remains
-        Map.size expGame.actors @?= 1
-        case Map.elems expGame.actors of
-          [vallhach] -> do
-            vallhach.coreState.hand @?= []
-            vallhach.coreState.vigilanceDial @?= 2
-            length vallhach.coreState.vigilancePool @?= 2
-          _ -> assertBool "Expected exactly 1 PC remaining" False
-    , testCase "Auto-transition to Exploration when all hostile NPCs are defeated" $ do
-        modPath <- resolvePath "data/modules/crag_gallows"
-        (initGame, gen0) <- loadScenario modPath (Just 42)
+          -- Hostiles removed, only Vallhach remains
+          Map.size expGame.actors @?= 1
+          case Map.elems expGame.actors of
+            [vallhach] -> do
+              vallhach.coreState.hand @?= []
+              vallhach.coreState.vigilanceDial @?= 2
+              length vallhach.coreState.vigilancePool @?= 2
+            _ -> assertBool "Expected exactly 1 PC remaining" False
+    , testCase
+        "Auto-transition to Exploration (useVigilance = False): expends hand, keeps vigilancePool empty"
+        $ do
+          modPath <- resolvePath "data/modules/crag_gallows"
+          (initGame, gen0) <- loadScenario modPath (Just 42)
+          initGame.useVigilance @?= False
 
-        -- Transition to crisis at sorting yard
-        let gameAtYard = case initGame.worldState of
-              Just ws -> initGame{worldState = Just (ws{focus = AtLocation (LocationId "loc_sorting_yard")})}
-              Nothing -> error "Missing worldState"
+          -- Transition to crisis at sorting yard
+          let gameAtYard = case initGame.worldState of
+                Just ws -> initGame{worldState = Just (ws{focus = AtLocation (LocationId "loc_sorting_yard")})}
+                Nothing -> error "Missing worldState"
 
-        let ((crisisGame, _, _, _), gen1) =
-              runState (processCommand (TransitionMode ModeCrisis) gameAtYard) gen0
+          let ((crisisGame, _, _, _), gen1) =
+                runState (processCommand (TransitionMode ModeCrisis) gameAtYard) gen0
 
-        let hostileIds = [aid | (aid, a) <- Map.toList crisisGame.actors, a.actorType /= "PC"]
-        length hostileIds @?= 2
+          let hostileIds = [aid | (aid, a) <- Map.toList crisisGame.actors, a.actorType /= "PC"]
+          length hostileIds @?= 2
 
-        let takenOutCard =
-              ConsequenceCard
-                { name = unsafeNonEmptyText "Taken Out"
-                , tags = Nothing
-                , passive = Nothing
-                , effects = Nothing
-                , severity = 3
-                , defeatsActor = True
-                , notes = Nothing
-                , rules = Nothing
-                }
-            crisisGameWithCons =
-              crisisGame
-                { env = crisisGame.env{consequenceCardTemplates = Map.singleton "Taken Out" takenOutCard}
-                }
+          let takenOutCard =
+                ConsequenceCard
+                  { name = unsafeNonEmptyText "Taken Out"
+                  , tags = Nothing
+                  , passive = Nothing
+                  , effects = Nothing
+                  , severity = 3
+                  , defeatsActor = True
+                  , notes = Nothing
+                  , rules = Nothing
+                  }
+              crisisGameWithCons =
+                crisisGame
+                  { env = crisisGame.env{consequenceCardTemplates = Map.singleton "Taken Out" takenOutCard}
+                  }
 
-        -- Defeat the first hostile with a defeating consequence
-        let ((gameAfterDefeat1, _, _, _), gen2) =
-              runState
-                (processCommand (AddConsequence (head hostileIds) (Just 3) Nothing) crisisGameWithCons)
-                gen1
-        -- First hostile defeated, but second is still alive -> still in crisis mode
-        gameAfterDefeat1.playMode @?= ModeCrisis
+          -- Defeat the first hostile with a defeating consequence
+          let ((gameAfterDefeat1, _, _, _), gen2) =
+                runState
+                  (processCommand (AddConsequence (head hostileIds) (Just 3) Nothing) crisisGameWithCons)
+                  gen1
+          -- First hostile defeated, but second is still alive -> still in crisis mode
+          gameAfterDefeat1.playMode @?= ModeCrisis
 
-        -- Defeat the second hostile with severity 3 consequence
-        let ((gameAfterDefeat2, _, _, _), gen3) =
-              runState (processCommand (AddConsequence (last hostileIds) (Just 3) Nothing) gameAfterDefeat1) gen2
+          -- Defeat the second hostile with severity 3 consequence
+          let ((gameAfterDefeat2, _, _, _), gen3) =
+                runState (processCommand (AddConsequence (last hostileIds) (Just 3) Nothing) gameAfterDefeat1) gen2
 
-        -- All hostiles defeated -> automatically transitions to ModeAdventuring!
-        gameAfterDefeat2.playMode @?= ModeAdventuring
-        gameAfterDefeat2.mapMode @?= Nothing
-        Map.size gameAfterDefeat2.actors @?= 1
-        case Map.elems gameAfterDefeat2.actors of
-          [pc] -> do
-            pc.coreState.hand @?= []
-            length pc.coreState.vigilancePool @?= 2
-          _ -> assertBool "Expected only PC remaining" False
+          -- All hostiles defeated -> automatically transitions to ModeAdventuring!
+          gameAfterDefeat2.playMode @?= ModeAdventuring
+          gameAfterDefeat2.mapMode @?= Nothing
+          Map.size gameAfterDefeat2.actors @?= 1
+          case Map.elems gameAfterDefeat2.actors of
+            [pc] -> do
+              pc.coreState.hand @?= []
+              pc.coreState.vigilancePool @?= []
+            _ -> assertBool "Expected only PC remaining" False
     ]

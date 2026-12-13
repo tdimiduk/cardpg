@@ -99,7 +99,7 @@ sampleLocationCard =
               , tags = Just (NE.fromList ["Labor", "LOUD"])
               , narrative = Just (unsafeSimpleString "Clear the rockfall blocking the crevasse.")
               , unblocks = Just (LocationId "gallows_ledge")
-              , timePerImpact = Just (Duration 5 Minute)
+              , timePerFlip = Just (Duration 5 Minute)
               , interrupt = Just (ClockDeckId "site")
               , scope = ScopeTeamwork
               , enablesAction = Nothing
@@ -133,7 +133,7 @@ sampleTravelCard =
           , tags = Just (NE.fromList ["Travel"])
           , narrative = Just (unsafeSimpleString "Steady pace maintaining balance across ice-slick scree.")
           , unblocks = Nothing
-          , timePerImpact = Nothing
+          , timePerFlip = Nothing
           , interrupt = Nothing
           , scope = ScopeEveryone
           , enablesAction = Nothing
@@ -223,6 +223,7 @@ tests =
                 (constDyn False)
                 (constDyn ModeAdventuring)
                 (constDyn Nothing)
+                (constDyn False)
 
         (_, htmlBytes) <- renderStatic $ do
           rec (_, _) <-
@@ -253,6 +254,7 @@ tests =
                 (constDyn False)
                 (constDyn ModeAdventuring)
                 (constDyn (Just sampleWorldStateLoc))
+                (constDyn False)
 
         (_, htmlBytes) <- renderStatic $ do
           rec (_, _) <-
@@ -299,6 +301,7 @@ tests =
                 (constDyn False)
                 (constDyn ModeAdventuring)
                 (constDyn (Just sampleWorldStateTrv))
+                (constDyn False)
 
         (_, htmlBytes) <- renderStatic $ do
           rec (_, _) <-

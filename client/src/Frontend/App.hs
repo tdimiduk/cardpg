@@ -31,10 +31,10 @@ import Reflex.Dom.GadtApi.WebSocket (TaggedResponse, tagRequests)
 import Api.Reflex (ClientInfo (..), GameView (..), ServerPush (..), WsMessage (..))
 import Api.Request qualified as Req
 import Api.Types (ClientRole (..), Phase (..), PlayMode (..))
-import Core.Primitives (ActorId (..), Identified (..))
+import Core.Primitives (ActorId (..), CardInstanceId, Identified (..))
 import Core.State
   ( ActiveChallenge (..)
-  , ActiveDefense (..)
+  , ActiveChallengeResolution (..)
   , ActorState (..)
   , CoreCardState (..)
   , MapMode (..)
@@ -46,6 +46,13 @@ import Frontend.LocalStorage
 import Frontend.Game.ChronometerBar (chronometerBarWidget)
 import Frontend.Game.Class
 import Frontend.Game.Defense (DefenseAction (..), DefenseTarget (..))
+import Frontend.Game.DefenseStaging
+  ( DefenseStagingState (..)
+  , DefenseStagingUpdate (..)
+  , applyDefenseStagingUpdate
+  , emptyDefenseStaging
+  , isDefenseStagingActive
+  )
 import Frontend.Game.DefenseWidget (defenseWidget)
 import Frontend.Game.ExplorationBoard (explorationBoardWidget)
 import Frontend.Game.Hand (handWidget)
@@ -258,6 +265,7 @@ makeSessionState pushEvt identityDyn = do
   activeClientsDyn <- holdDyn Map.empty (fmap (.activeClients) gameEvt)
   playModeDyn <- holdDyn ModeCrisis (fmap (.playMode) gameEvt)
   worldStateDyn <- holdDyn Nothing (fmap (.worldState) gameEvt)
+  useVigilanceDyn <- holdDyn False (fmap (.useVigilance) gameEvt)
   pure $
     SessionState
       actorsMapDyn
@@ -269,6 +277,7 @@ makeSessionState pushEvt identityDyn = do
       canUndoPhaseDyn
       playModeDyn
       worldStateDyn
+      useVigilanceDyn
 
 data ViewModeChange
   = UserChange ViewMode
@@ -321,25 +330,38 @@ uiWidget mStaging initialActorId triggerIdentityUpdate identityDyn = componentS 
         rec selectedActorId <- holdDyn initialActorId (leftmost [sidebarActiveChange, mapActiveChange])
             (sidebarActiveChange, resumeDefenseEvt, viewModeUserEvt', openRulesTabEvt) <-
               sidebarWidget selectedActorId currentViewModeDyn triggerIdentityUpdate identityDyn
-            mapActiveChange <- mainContentWidget mStaging selectedActorId currentViewModeDyn identityDyn
-
-        -- Right Sidebar — now returns Event t DefenseTarget from challenge clicks
-        let effectiveSelectedActorIdDyn =
-              zipDynWith
-                ( \mIdent userSel ->
-                    case mIdent of
-                      Just (_, RolePlayer claimedActorId) -> Just claimedActorId
-                      _ -> userSel
-                )
-                identityDyn
+            (mapActiveChange, defenseHandClickEvt) <-
+              mainContentWidget
+                mStaging
                 selectedActorId
-        openDefenseEvt <- sidebarRightWidget effectiveSelectedActorIdDyn identityDyn
+                currentViewModeDyn
+                identityDyn
+                defenseTargetDyn
+                defenseStagingDyn
 
-        -- Render defense modal overlay and handle defense actions
-        defenseModalWidget initialActorId effectiveSelectedActorIdDyn resumeDefenseEvt openDefenseEvt
+            -- Right Sidebar — now returns Event t DefenseTarget from challenge clicks
+            let effectiveSelectedActorIdDyn =
+                  zipDynWith
+                    ( \mIdent userSel ->
+                        case mIdent of
+                          Just (_, RolePlayer claimedActorId) -> Just claimedActorId
+                          _ -> userSel
+                    )
+                    identityDyn
+                    selectedActorId
+            openDefenseEvt <- sidebarRightWidget effectiveSelectedActorIdDyn identityDyn
 
-        -- Render in-app rules viewer modal overlay
-        rulesViewerModalWithTab (Just <$> openRulesTabEvt)
+            -- Render defense modal overlay and handle defense actions (returns live defenseTargetDyn & defenseStagingDyn)
+            (defenseTargetDyn, defenseStagingDyn) <-
+              defenseModalWidget
+                initialActorId
+                effectiveSelectedActorIdDyn
+                resumeDefenseEvt
+                openDefenseEvt
+                defenseHandClickEvt
+
+            -- Render in-app rules viewer modal overlay
+            rulesViewerModalWithTab (Just <$> openRulesTabEvt)
 
         return viewModeUserEvt'
   pure ()
@@ -499,8 +521,10 @@ mapWidget
   :: (GameWidgetIO t m)
   => Maybe StagingState
   -> Dynamic t (Maybe ActorId)
-  -> m (Event t (Maybe ActorId))
-mapWidget mStaging selectedActorId = do
+  -> Dynamic t (Maybe DefenseTarget)
+  -> Dynamic t DefenseStagingState
+  -> m (Event t (Maybe ActorId), Event t CardInstanceId)
+mapWidget mStaging selectedActorId defenseTargetDyn defenseStagingDyn = do
   rec (mapChange, rankMoveClickEvt) <- mapBoardWidget selectedActorId stagingStateDyn rankMoveStagingDyn
 
       actorsMapDyn <- askActors
@@ -513,28 +537,35 @@ mapWidget mStaging selectedActorId = do
                 , current selectedActorId <@ welcomeArrivalEvt
                 , current selectedActorId <@ pb
                 ]
-      handWidgetResDyn <- widgetHold (return (constDyn Nothing, constDyn Nothing)) $ ffor triggerEvt $ \(actorsMap, mId) ->
-        case mId >>= \aid -> identifiedLookup aid actorsMap of
-          Nothing -> return (constDyn Nothing, constDyn Nothing)
-          Just (Identified i c) -> do
-            let actorDyn = ffor actorsMapDyn $ \actors ->
-                  fromMaybe (Identified i c) (identifiedLookup i actors)
-            handWidget mStaging rankMoveClickEvt actorDyn
+      handWidgetResDyn <-
+        widgetHold (return (constDyn Nothing, constDyn Nothing, never)) $
+          ffor triggerEvt $ \(actorsMap, mId) ->
+            case mId >>= \aid -> identifiedLookup aid actorsMap of
+              Nothing -> return (constDyn Nothing, constDyn Nothing, never)
+              Just (Identified i c) -> do
+                let actorDyn = ffor actorsMapDyn $ \actors ->
+                      fromMaybe (Identified i c) (identifiedLookup i actors)
+                handWidget mStaging rankMoveClickEvt defenseTargetDyn defenseStagingDyn actorDyn
 
-      stagingStateDyn <- holdUniqDyn (fst =<< handWidgetResDyn)
-      rankMoveStagingDyn <- holdUniqDyn (snd =<< handWidgetResDyn)
+      stagingStateDyn <- holdUniqDyn ((\(s, _, _) -> s) =<< handWidgetResDyn)
+      rankMoveStagingDyn <- holdUniqDyn ((\(_, r, _) -> r) =<< handWidgetResDyn)
+      let defenseHandClickEvt = switch (current ((\(_, _, e) -> e) <$> handWidgetResDyn))
 
-  return mapChange
+  return (mapChange, defenseHandClickEvt)
 
--- | Exploration content wrapper hosting the exploration board and vigilance tableau.
+-- | Exploration content wrapper hosting the exploration board, vigilance tableau,
+-- and (when facing a challenge with cards in hand) the bottom hand strip.
 explorationWidget
   :: (GameWidgetIO t m)
   => Dynamic t (Maybe ActorId)
-  -> m (Event t (Maybe ActorId))
-explorationWidget selectedActorId = do
+  -> Dynamic t (Maybe DefenseTarget)
+  -> Dynamic t DefenseStagingState
+  -> m (Event t (Maybe ActorId), Event t CardInstanceId)
+explorationWidget selectedActorId defenseTargetDyn defenseStagingDyn = do
   explorationBoardWidget selectedActorId
 
   actorsMapDyn <- askActors
+  useVigilanceDyn <- askUseVigilance
   pb <- getPostBuild
   let welcomeArrivalEvt = void (ffilter (not . Map.null) (updated actorsMapDyn))
       triggerEvt =
@@ -544,15 +575,30 @@ explorationWidget selectedActorId = do
             , current selectedActorId <@ welcomeArrivalEvt
             , current selectedActorId <@ pb
             ]
-  _ <- widgetHold (return ()) $ ffor triggerEvt $ \(actorsMap, mId) ->
+  defClickEvtsDyn <- widgetHold (return never) $ ffor triggerEvt $ \(actorsMap, mId) ->
     case mId >>= \aid -> identifiedLookup aid actorsMap of
-      Nothing -> return ()
+      Nothing -> return never
       Just (Identified i c) -> do
         let actorDyn = ffor actorsMapDyn $ \actors ->
               fromMaybe (Identified i c) (identifiedLookup i actors)
-        vigilanceTableauWidget actorDyn
+        uniqVigDyn <- holdUniqDyn useVigilanceDyn
+        initVig <- sample (current uniqVigDyn)
+        let renderVig True = vigilanceTableauWidget actorDyn
+            renderVig False = pure ()
+        _ <- widgetHold (renderVig initVig) (renderVig <$> updated uniqVigDyn)
+        let showHandDyn =
+              ffor2 defenseTargetDyn actorDyn $ \mTarget (Identified _ as) ->
+                isJust mTarget && not (null as.coreState.hand)
+        uniqShowHandDyn <- holdUniqDyn showHandDyn
+        initShow <- sample (current uniqShowHandDyn)
+        let renderHandIf True = do
+              (_, _, defClick) <- handWidget Nothing never defenseTargetDyn defenseStagingDyn actorDyn
+              pure defClick
+            renderHandIf False = pure never
+        handDefClickDyn <- widgetHold (renderHandIf initShow) (renderHandIf <$> updated uniqShowHandDyn)
+        pure (switch (current handDefClickDyn))
 
-  return never
+  return (never, switch (current defClickEvtsDyn))
 
 data ActivePlayView = ViewEditor | ViewCrisis | ViewExploration
   deriving stock (Eq, Show)
@@ -564,60 +610,73 @@ mainContentWidget
   -> Dynamic t (Maybe ActorId)
   -> Dynamic t ViewMode
   -> Dynamic t (Maybe (Text, ClientRole))
-  -> m (Event t (Maybe ActorId))
-mainContentWidget mStaging selectedActorId currentViewModeDyn identityDyn = componentS "main-content" mainContent $ do
-  chronometerBarWidget
-  let effectiveSelectedActorIdDyn =
-        zipDynWith
-          ( \mIdent userSel ->
-              case mIdent of
-                Just (_, RolePlayer claimedActorId) -> Just claimedActorId
-                _ -> userSel
-          )
-          identityDyn
-          selectedActorId
+  -> Dynamic t (Maybe DefenseTarget)
+  -> Dynamic t DefenseStagingState
+  -> m (Event t (Maybe ActorId), Event t CardInstanceId)
+mainContentWidget mStaging selectedActorId currentViewModeDyn identityDyn defenseTargetDyn defenseStagingDyn =
+  componentS "main-content" mainContent $ do
+    chronometerBarWidget
+    let effectiveSelectedActorIdDyn =
+          zipDynWith
+            ( \mIdent userSel ->
+                case mIdent of
+                  Just (_, RolePlayer claimedActorId) -> Just claimedActorId
+                  _ -> userSel
+            )
+            identityDyn
+            selectedActorId
 
-  playModeDyn <- askPlayMode
-  let activePlayViewDyn = ffor2 currentViewModeDyn playModeDyn $ \vm pm ->
-        case vm of
-          ViewCardEditor -> ViewEditor
-          _ -> case pm of
-            ModeCrisis -> ViewCrisis
-            ModeAdventuring -> ViewExploration
+    playModeDyn <- askPlayMode
+    let activePlayViewDyn = ffor2 currentViewModeDyn playModeDyn $ \vm pm ->
+          case vm of
+            ViewCardEditor -> ViewEditor
+            _ -> case pm of
+              ModeCrisis -> ViewCrisis
+              ModeAdventuring -> ViewExploration
 
-  let crisisWidgetBranch = mapWidget mStaging effectiveSelectedActorIdDyn
-      explorationWidgetBranch = explorationWidget effectiveSelectedActorIdDyn
-      editorWidgetBranch = do
-        editorWidget
-        return never
+    let crisisWidgetBranch =
+          mapWidget mStaging effectiveSelectedActorIdDyn defenseTargetDyn defenseStagingDyn
+        explorationWidgetBranch =
+          explorationWidget effectiveSelectedActorIdDyn defenseTargetDyn defenseStagingDyn
+        editorWidgetBranch = do
+          editorWidget
+          return (never, never)
 
-  let renderActiveView = \case
-        ViewEditor -> editorWidgetBranch
-        ViewCrisis -> crisisWidgetBranch
-        ViewExploration -> explorationWidgetBranch
+    let renderActiveView = \case
+          ViewEditor -> editorWidgetBranch
+          ViewCrisis -> crisisWidgetBranch
+          ViewExploration -> explorationWidgetBranch
 
-  uniqActivePlayViewDyn <- holdUniqDyn activePlayViewDyn
-  initialView <- sample (current uniqActivePlayViewDyn)
-  widgetHoldDyn <-
-    widgetHold
-      (renderActiveView initialView)
-      (fmap renderActiveView (updated uniqActivePlayViewDyn))
-  return (switch (current widgetHoldDyn))
+    uniqActivePlayViewDyn <- holdUniqDyn activePlayViewDyn
+    initialView <- sample (current uniqActivePlayViewDyn)
+    widgetHoldDyn <-
+      widgetHold
+        (renderActiveView initialView)
+        (fmap renderActiveView (updated uniqActivePlayViewDyn))
+    return
+      ( switch (current (fst <$> widgetHoldDyn))
+      , switch (current (snd <$> widgetHoldDyn))
+      )
 
--- | Handles the defense modal overlay and maps defense actions to API requests.
+-- | Handles the defense modal overlay, shared "From Hand" staging state,
+-- and maps defense actions to API requests.
 defenseModalWidget
   :: (GameWidget t m, Adjustable t m, MonadIO m)
   => Maybe ActorId
   -> Dynamic t (Maybe ActorId)
   -> Event t ActorId
   -> Event t DefenseTarget
-  -> m ()
-defenseModalWidget initialActorId selectedActorId resumeDefenseEvt openDefenseEvt = do
+  -> Event t CardInstanceId
+  -> m (Dynamic t (Maybe DefenseTarget), Dynamic t DefenseStagingState)
+defenseModalWidget initialActorId selectedActorId resumeDefenseEvt openDefenseEvt defenseHandClickEvt = do
   actorsMapDyn <- askActors
   logsDyn <- askLogs
+  let currentActorDyn = ffor2 selectedActorId actorsMapDyn $ \mAid actors ->
+        mAid >>= (`Map.lookup` actors)
+
   rec let closePanelEvt =
             ffilter
-              (\case ClosePanel -> True; EndDefense -> True; AbortChallengeAction _ -> True; _ -> False)
+              (\case ClosePanel -> True; EndDefense -> True; BailOutAction _ -> True; _ -> False)
               defenseWidgetEvt
 
       let actorSelectedEvt = updated selectedActorId
@@ -667,6 +726,92 @@ defenseModalWidget initialActorId selectedActorId resumeDefenseEvt openDefenseEv
             , Nothing <$ closePanelEvt
             ]
 
+      let defenseModeDyn = ffor2 defenseTargetDyn currentActorDyn $ \mTarget mActor ->
+            maybe False (isDefenseStagingActive mTarget) mActor
+
+      -- Shared "From Hand" defense staging state
+      let stagingUpdateEvt =
+            leftmost
+              [ attachWithMaybe
+                  ( \(mTarget, mActor) cid -> case (mTarget, mActor) of
+                      (Just tgt, Just actor)
+                        | isDefenseStagingActive (Just tgt) actor ->
+                            Just (StageDefenseCard tgt.challenge actor cid)
+                      _ -> Nothing
+                  )
+                  (current ((,) <$> defenseTargetDyn <*> currentActorDyn))
+                  defenseHandClickEvt
+              , fmapMaybe (\case UnstageCard cid -> Just (UnstageDefenseCard cid); _ -> Nothing) defenseWidgetEvt
+              , attachWithMaybe
+                  ( \(mTarget, mActor) act -> case (mTarget, mActor, act) of
+                      (Just tgt, Just actor, PromoteCardToStack cid) ->
+                        Just (PromoteDefenseStack tgt.challenge actor cid)
+                      _ -> Nothing
+                  )
+                  (current ((,) <$> defenseTargetDyn <*> currentActorDyn))
+                  defenseWidgetEvt
+              , fmapMaybe (\case DemoteStack -> Just DemoteDefenseStack; _ -> Nothing) defenseWidgetEvt
+              , ClearDefenseStaging
+                  <$ ffilter
+                    ( \case
+                        ClearStagedHand -> True
+                        CommitStagedHand -> True
+                        FlipCard -> True
+                        ClosePanel -> True
+                        EndDefense -> True
+                        BailOutAction _ -> True
+                        _ -> False
+                    )
+                    defenseWidgetEvt
+              , ClearDefenseStaging <$ updated selectedActorId
+              , ClearDefenseStaging <$ ffilter not (updated defenseModeDyn)
+              , SanitizeDefenseStaging <$> fmapMaybe id (updated currentActorDyn)
+              ]
+      defenseStagingDyn <- foldDyn applyDefenseStagingUpdate emptyDefenseStaging stagingUpdateEvt
+
+      -- Dispatch API requests in strict sequential order:
+      -- 1. CommitHandCards (if hand cards are staged when FlipCard or CommitStagedHand fires)
+      -- 2. PlayChallengeStack (if a stack is staged when FlipCard or CommitStagedHand fires)
+      -- 3. Defend / AddConsequence / EndDefense / CommitVigilance / AbortExplorationChallenge
+      let actionContextDyn = (,,) <$> selectedActorId <*> defenseTargetDyn <*> defenseStagingDyn
+          handCommitReq =
+            attachWithMaybe
+              ( \(mAid, mTarget, st) act -> case (mAid, mTarget, act) of
+                  (Just aid, Just target, FlipCard)
+                    | not (null st.stagedHandCards) ->
+                        Just (Req.CommitHandCards aid target.challenge.id st.stagedHandCards)
+                  (Just aid, Just target, CommitStagedHand)
+                    | not (null st.stagedHandCards) ->
+                        Just (Req.CommitHandCards aid target.challenge.id st.stagedHandCards)
+                  _ -> Nothing
+              )
+              (current actionContextDyn)
+              defenseWidgetEvt
+          stackCommitReq =
+            attachWithMaybe
+              ( \(mAid, mTarget, st) act -> case (mAid, mTarget, st.stagedStackAction, act) of
+                  (Just aid, Just target, Just acId, FlipCard) ->
+                    Just (Req.PlayChallengeStack aid target.challenge.id acId st.stagedStackResources)
+                  (Just aid, Just target, Just acId, CommitStagedHand) ->
+                    Just (Req.PlayChallengeStack aid target.challenge.id acId st.stagedStackResources)
+                  _ -> Nothing
+              )
+              (current actionContextDyn)
+              defenseWidgetEvt
+          otherDefenseReqs =
+            attachWithMaybe
+              ( \(mAid, mTarget, _) act -> do
+                  aid <- mAid
+                  target <- mTarget
+                  toDefenseRequest aid target act
+              )
+              (current actionContextDyn)
+              defenseWidgetEvt
+
+      _ <- requestGame handCommitReq
+      _ <- requestGame stackCommitReq
+      _ <- requestGame otherDefenseReqs
+
       let triggerDyn = zipDyn defenseTargetDyn selectedActorId
           triggerWithMapEvt = attach (current actorsMapDyn) (updated triggerDyn)
 
@@ -676,10 +821,7 @@ defenseModalWidget initialActorId selectedActorId resumeDefenseEvt openDefenseEv
       let renderDefense target actorId actorState = do
             let actorStateDyn = ffor actorsMapDyn $ \m ->
                   fromMaybe actorState (Map.lookup actorId m)
-            actionEvt <- defenseWidget (constDyn target) actorStateDyn
-            let defenseReqs = fmapMaybe (toDefenseRequest actorId target) actionEvt
-            _ <- requestGame defenseReqs
-            return actionEvt
+            defenseWidget (constDyn target) actorStateDyn defenseStagingDyn
 
       let initialWidget = case initialTrigger of
             (Just target, Just actorId)
@@ -693,9 +835,10 @@ defenseModalWidget initialActorId selectedActorId resumeDefenseEvt openDefenseEv
             | Just actorState <- Map.lookup actorId actorsMap ->
                 renderDefense target actorId actorState
           _ -> return never
-  pure ()
+  pure (defenseTargetDyn, defenseStagingDyn)
   where
-    -- \| Route a DefenseAction to the appropriate API request.
+    -- \| Route a DefenseAction to the appropriate API request (excluding staged hand commits,
+    -- which are dispatched immediately before this request).
     toDefenseRequest actorId target = \case
       FlipCard ->
         Just (Req.Defend actorId target.challenge.id)
@@ -705,10 +848,18 @@ defenseModalWidget initialActorId selectedActorId resumeDefenseEvt openDefenseEv
         Just (Req.EndDefense actorId)
       CommitVigilanceAction ->
         Just (Req.CommitVigilance actorId)
-      AbortChallengeAction cid ->
-        Just (Req.AbortExplorationChallenge cid)
-      ClosePanel ->
-        Nothing -- UI-only: no API call
+      FormHandDrawAction ->
+        Just (Req.FormHandDraw actorId target.challenge.id)
+      StopFormingHandAction ->
+        Just (Req.StopFormingHand actorId target.challenge.id)
+      BailOutAction cid ->
+        Just (Req.BailOutChallenge actorId cid)
+      CommitStagedHand -> Nothing
+      UnstageCard _ -> Nothing
+      PromoteCardToStack _ -> Nothing
+      DemoteStack -> Nothing
+      ClearStagedHand -> Nothing
+      ClosePanel -> Nothing -- UI-only: no API call
 
 headWidget :: (DomBuilder t m) => m ()
 headWidget = do

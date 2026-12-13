@@ -1,18 +1,18 @@
 module Frontend.Game.Defense
   ( DefenseTarget (..)
   , DefenseAction (..)
-  , defensePreview
+  , challengeResolutionPreview
   ) where
 
 import Data.Text (Text)
 
 import Core.Card (CardInstance, CoreCard)
-import Core.Logic.Combat (computeDefenseDetails)
-import Core.Primitives (ChallengeId)
+import Core.Logic.Combat (computeChallengeResolutionDetails)
+import Core.Primitives (CardInstanceId, ChallengeId)
 import Core.State
   ( ActiveChallenge
   , ActorState
-  , DefenseDetails
+  , ChallengeResolutionDetails
   )
 
 -- | The challenge that is being actively defended against, bundled with
@@ -28,24 +28,37 @@ data DefenseTarget = DefenseTarget
 
 -- | Events emitted by the defense widget.
 data DefenseAction
-  = -- | Flip the top card of the deck as a defense card
+  = -- | Commit any staged hand cards/stack and flip the top card of the deck
     FlipCard
+  | -- | Commit staged hand cards/stack without flipping (when hand defense already meets strength)
+    CommitStagedHand
+  | -- | Remove a card from the staged "From Hand" defense area
+    UnstageCard CardInstanceId
+  | -- | Promote a staged hand card to be a Defend/Approach stack action
+    PromoteCardToStack CardInstanceId
+  | -- | Demote the staged Defend/Approach stack back to direct Color hand cards
+    DemoteStack
+  | -- | Clear all staged cards from the "From Hand" defense area
+    ClearStagedHand
   | -- | Accept consequences; optional severity override and challenge id
     TakeConsequence (Maybe Int) (Maybe ChallengeId)
   | -- | Finalize and end the active defense
     EndDefense
   | -- | Close the panel UI without ending the defense
     ClosePanel
-  | -- | Commit vigilance pool into hand during exploration
+  | -- | Commit vigilance pool into hand during exploration (when Vigilance module is enabled)
     CommitVigilanceAction
-  | -- | Abort the active exploration challenge
-    AbortChallengeAction ChallengeId
+  | -- | Draw 1 card (up to 4) during Adventuring Time "Form Your Hand"
+    FormHandDrawAction
+  | -- | Stop drawing during Adventuring Time "Form Your Hand"
+    StopFormingHandAction
+  | -- | Bail out of the active Adventuring Time challenge
+    BailOutAction ChallengeId
   deriving stock (Show, Eq)
 
--- | Compute live defense preview from the actor's current state.
---
--- This is computed client-side using shared core logic — no server round-trip
--- needed. The React client had to wait for server-computed defenseDetails;
--- the Reflex client can derive these instantly from the live ActorState.
-defensePreview :: ActorState -> DefenseDetails
-defensePreview = computeDefenseDetails
+-- | Compute live challenge resolution preview from the actor's current state.
+challengeResolutionPreview
+  :: Maybe ActiveChallenge
+  -> ActorState
+  -> ChallengeResolutionDetails
+challengeResolutionPreview = computeChallengeResolutionDetails

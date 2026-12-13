@@ -87,10 +87,12 @@ library
     Frontend.Game.ActorDetails.Deck
     Frontend.Game.ActorDetails.DeckViewer
     Frontend.Game.ActorDetails.Stats
+    Frontend.Game.ActorDetails.Tasks
     Frontend.Game.ChronometerBar
     Frontend.Game.Class
     Frontend.Game.Common
     Frontend.Game.Defense
+    Frontend.Game.DefenseStaging
     Frontend.Game.DefenseWidget
     Frontend.Game.ExplorationBoard
     Frontend.Game.Hand

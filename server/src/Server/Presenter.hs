@@ -10,6 +10,7 @@ module Server.Presenter
 import Data.Map qualified as Map
 import Data.Text qualified as T
 
+import Core.Card (CoreCard (..), Identified (..))
 import Core.Card.Exploration
   ( ClockDeckId (..)
   , ClockEffect (..)
@@ -20,13 +21,13 @@ import Core.Card.Exploration
   , TravelId (..)
   )
 import Core.DSL (toText)
-import Core.Logic.Combat (computeDefenseDetails)
+import Core.Logic.Combat (computeChallengeResolutionDetails)
 import Core.NonEmptyText (getRawText)
 import Core.Primitives (ActorId (..))
 import Core.State
   ( ActiveChallenge (..)
+  , ActiveChallengeResolution (..)
   , ActiveClockEffect (..)
-  , ActiveDefense (..)
   , ActorState (..)
   , BattleRank (..)
   , CoreCardState (..)
@@ -35,6 +36,7 @@ import Core.State
   , GameEvent (..)
   , IllegalActionDetails (..)
   , RevealedEffect (..)
+  , resolutionAllCards
   )
 import Core.Time (formatExpeditionTime)
 import Server.Types
@@ -49,6 +51,22 @@ eventToLogs maybeActorId event game =
         Nothing -> "Unknown"
 
       mkSystemLog payload = (payload, maybeActorId)
+
+      renderLiveDefense challenge = case maybeActorId of
+        Just actorId ->
+          let maybeRes = do
+                actorState <- Map.lookup actorId game.actors
+                activeRes <- actorState.coreState.defending
+                if activeRes.activeChallenge.id == challenge.id
+                  then Just (activeRes, actorState)
+                  else Nothing
+              (details, logCards) = case maybeRes of
+                Just (res, actorState) ->
+                  let d = computeChallengeResolutionDetails (Just challenge) actorState
+                   in (Just d, Just (resolutionAllCards res))
+                Nothing -> (Nothing, Nothing)
+           in [mkSystemLog (LogDefense actorId challenge.id details logCards False)]
+        Nothing -> []
    in case event of
         ActionRevealed plan effect -> case effect of
           REChallenge challenge ->
@@ -59,27 +77,14 @@ eventToLogs maybeActorId event game =
         CardDrawn card -> case maybeActorId of
           Just actorId -> [mkSystemLog (LogCardDrawn actorId card)]
           Nothing -> [mkSystemLog (LogInfo "A card was drawn.")]
-        CardDefended challenge _ -> case maybeActorId of
+        HandCardsCommitted challenge _ -> renderLiveDefense challenge
+        ChallengeStackPlayed challenge _ -> renderLiveDefense challenge
+        CardFlippedForChallenge challenge _ -> renderLiveDefense challenge
+        ChallengeResolved res details -> case maybeActorId of
           Just actorId ->
-            -- Lookup current defense state to show live progress
-            let maybeDefense = do
-                  actorState <- Map.lookup actorId game.actors
-                  activeDefense <- actorState.coreState.defending
-                  -- Ensure we are defending against this specific challenge
-                  if activeDefense.activeChallenge.id == challenge.id
-                    then Just (activeDefense, actorState)
-                    else Nothing
-
-                (details, logCards) = case maybeDefense of
-                  Just (ActiveDefense _ cards, actorState) ->
-                    let d = computeDefenseDetails actorState
-                     in (Just d, Just cards)
-                  Nothing -> (Nothing, Nothing)
-             in [mkSystemLog (LogDefense actorId challenge.id details logCards False)]
-          Nothing -> []
-        DefenseEnded (ActiveDefense challenge cards) details -> case maybeActorId of
-          Just actorId ->
-            [mkSystemLog (LogDefense actorId challenge.id (Just details) (Just cards) True)]
+            [ mkSystemLog
+                (LogDefense actorId res.activeChallenge.id (Just details) (Just (resolutionAllCards res)) True)
+            ]
           Nothing -> []
         DeckShuffled -> [mkSystemLog (LogInfo $ actorName <> " reshuffled their deck.")]
         ConsequenceAdded consequence -> case maybeActorId of
@@ -102,6 +107,29 @@ eventToLogs maybeActorId event game =
            in [mkSystemLog (LogInfo $ actorName <> " moved to the " <> friendlyRank rank <> ".")]
         RoundStarted roundNum ->
           [mkSystemLog (LogInfo $ "Round " <> T.pack (show roundNum) <> " started.")]
+        HandFormedDraw _ card count ->
+          [ mkSystemLog
+              ( LogInfo $
+                  actorName
+                    <> " drew "
+                    <> getRawText card.content.name
+                    <> " (Form Hand "
+                    <> T.pack (show count)
+                    <> "/4)."
+              )
+          ]
+        HandFormingStopped _ count ->
+          [ mkSystemLog
+              (LogInfo $ actorName <> " stopped drawing with " <> T.pack (show count) <> " card(s) in hand.")
+          ]
+        ChallengeBailedOut _ flipped ->
+          let suffix =
+                if flipped > 0
+                  then " after " <> T.pack (show flipped) <> " deck flip(s)."
+                  else " before flipping."
+           in [mkSystemLog (LogInfo $ actorName <> " bailed out of the challenge" <> suffix)]
+        TaskInitiated label _ ->
+          [mkSystemLog (LogInfo $ actorName <> " performed Task: " <> label <> ".")]
         _ -> []
 
 explorationEventToLog :: ExplorationEvent -> LogPayload

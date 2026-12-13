@@ -47,21 +47,40 @@ import Core.Primitives
   , TargetId (..)
   )
 import Core.RichText (RichText)
+import Core.Rules.Task (TaskDef)
 import Core.Stats
   ( ResourceType
   , Stats (..)
   )
 import Core.Time (Duration, ExpeditionTime)
 
-data DefenseDetails = DefenseDetails
+data ChallengeResolutionDetails = ChallengeResolutionDetails
   { values :: Stats Int
-  , impact :: Int
-  , consequencesFromDefense :: Int
-  , nextSeverity :: Int
+  -- ^ Raw per-color sum across all committed/played/flipped cards
+  , handContribution :: Int
+  -- ^ Color total from direct hand cards
+  , stackContribution :: Int
+  -- ^ Strength contributed by played Defend/Approach stack (0 if none)
+  , flippedContribution :: Int
+  -- ^ Color total from deck-flipped cards
+  , totalStrength :: Int
+  -- ^ handContribution + stackContribution + flippedContribution
+  , shortfall :: Int
+  -- ^ max 0 (challengeStrength - totalStrength)
+  , isMet :: Bool
+  -- ^ totalStrength >= challengeStrength
+  , flippedCount :: Int
+  -- ^ Number of cards flipped from deck
+  , severity :: Int
+  -- ^ Resulting Consequence Severity after applying active SeverityTable (0 = None)
+  , activeSeverityTable :: SeverityTable
+  -- ^ The SeverityTable applied to flippedCount
+  , severityTableSource :: Maybe Text
+  -- ^ Name of the Table Card providing the SeverityTable, or Nothing for Default
   }
   deriving stock (Show, Eq, Generic)
 
-$(deriveJSON cardpgJsonDef ''DefenseDetails)
+$(deriveJSON cardpgJsonDef ''ChallengeResolutionDetails)
 
 data TableCard
   = TCItem ItemCard
@@ -140,7 +159,7 @@ data ActiveChallenge = ActiveChallenge
   , challengeColor :: ResourceType
   , challengeDomain :: ChallengeDomain
   , consequencePool :: Maybe (NonEmpty Text)
-  , timePerImpact :: Maybe Duration
+  , timePerFlip :: Maybe Duration
   }
   deriving stock (Show, Eq, Generic)
 
@@ -154,8 +173,8 @@ instance FromJSON ActiveChallenge where
     col <- o .: "challengeColor"
     dom <- o .:? "challengeDomain" .!= CombatTrauma
     pool <- o .:? "consequencePool"
-    tpi <- o .:? "timePerImpact"
-    pure $ ActiveChallenge cid src str col dom pool tpi
+    tpf <- o .:? "timePerFlip" <|> o .:? "timePerImpact"
+    pure $ ActiveChallenge cid src str col dom pool tpf
 
 mkActiveChallenge :: ChallengeId -> ChallengeSource -> Int -> ResourceType -> ActiveChallenge
 mkActiveChallenge cid src str col =
@@ -166,7 +185,7 @@ mkActiveChallenge cid src str col =
     , challengeColor = col
     , challengeDomain = CombatTrauma
     , consequencePool = Nothing
-    , timePerImpact = Nothing
+    , timePerFlip = Nothing
     }
 
 data RevealedEffect
@@ -177,20 +196,56 @@ data RevealedEffect
 
 $(deriveJSON cardpgJsonDef ''RevealedEffect)
 
-data ActiveDefense = ActiveDefense
+data ActiveChallengeResolution = ActiveChallengeResolution
   { activeChallenge :: ActiveChallenge
-  , cards :: [CardInstance CoreCard]
+  , handCards :: [CardInstance CoreCard]
+  -- ^ Hand cards committed directly for their Color value (no Cost)
+  , playedStack :: Maybe CardStack
+  -- ^ Optional single Defend or Approach stack (actionCard + Cost resources)
+  , flippedCards :: [CardInstance CoreCard]
+  -- ^ Cards flipped from the deck because hand + stack fell short
+  , drawnCount :: Int
+  -- ^ Number of cards drawn during Adventuring "Form Your Hand" (0..4)
+  , handFormed :: Bool
+  -- ^ True once "Stop Drawing" is chosen, 4 cards drawn, or cards committed/flipped
   }
   deriving stock (Show, Eq, Generic)
 
-$(deriveJSON cardpgJsonDef ''ActiveDefense)
+$(deriveToJSON cardpgJsonDef ''ActiveChallengeResolution)
+
+instance FromJSON ActiveChallengeResolution where
+  parseJSON = withObject "ActiveChallengeResolution" $ \o -> do
+    activeChallenge <- o .: "activeChallenge"
+    handCards <- o .:? "handCards" .!= []
+    playedStack <- o .:? "playedStack"
+    flippedCards <- o .:? "flippedCards" .!= []
+    drawnCount <- o .:? "drawnCount" .!= 0
+    handFormed <- o .:? "handFormed" .!= True
+    pure ActiveChallengeResolution{..}
+
+mkChallengeResolution :: ActiveChallenge -> ActiveChallengeResolution
+mkChallengeResolution ch =
+  ActiveChallengeResolution
+    { activeChallenge = ch
+    , handCards = []
+    , playedStack = Nothing
+    , flippedCards = []
+    , drawnCount = 0
+    , handFormed = True
+    }
+
+resolutionAllCards :: ActiveChallengeResolution -> [CardInstance CoreCard]
+resolutionAllCards res =
+  res.handCards
+    ++ maybe [] (\s -> s.actionCard : s.resources) res.playedStack
+    ++ res.flippedCards
 
 data CoreCardState = CoreCardState
   { deck :: [CardInstance CoreCard] -- Top is head
   , hand :: [CardInstance CoreCard] -- User-defined order
   , expended :: [CardInstance CoreCard] -- Top is head (most recently expended)
   , planned :: Maybe PlannedAction
-  , defending :: Maybe ActiveDefense -- Currently committed to a defense
+  , defending :: Maybe ActiveChallengeResolution -- Currently committed to a challenge resolution
   , inPlay :: Map CardInstanceId (CardInstance CoreCard, CorePlayState) -- Buffs, Stances, Attached effects
   , revealed :: Maybe RevealedEffect
   , vigilanceDial :: Int
@@ -298,7 +353,9 @@ data GameEvent
   = CardsCreated [CardInstance CoreCard]
   | DeckShuffled
   | CardDrawn (CardInstance CoreCard)
-  | CardDefended ActiveChallenge (CardInstance CoreCard)
+  | HandCardsCommitted ActiveChallenge [CardInstance CoreCard]
+  | ChallengeStackPlayed ActiveChallenge CardStack
+  | CardFlippedForChallenge ActiveChallenge (CardInstance CoreCard)
   | MovePlanned (Int, Int)
   | ActorMoved (Int, Int)
   | RankMovePlanned BattleRank
@@ -306,7 +363,7 @@ data GameEvent
   | ActionPlanned PlannedAction
   | PlanCanceled PlannedAction
   | ActionRevealed PlannedAction RevealedEffect
-  | DefenseEnded ActiveDefense DefenseDetails
+  | ChallengeResolved ActiveChallengeResolution ChallengeResolutionDetails
   | IllegalAction IllegalActionDetails
   | -- | Type, Destination
     StatusAdded Text CardLocation
@@ -326,6 +383,14 @@ data GameEvent
     VigilanceCommitted
   | -- | Vigilance flushed and refilled
     VigilanceFlushed
+  | -- | Adventuring Form Hand: drew 1 card (card, new drawnCount)
+    HandFormedDraw ActiveChallenge (CardInstance CoreCard) Int
+  | -- | Adventuring Form Hand: stopped drawing (final drawnCount)
+    HandFormingStopped ActiveChallenge Int
+  | -- | Adventuring Bail Out: abandoned challenge (flippedCount)
+    ChallengeBailedOut ActiveChallenge Int
+  | -- | Adventuring Task initiated (task label, optional challenge)
+    TaskInitiated Text (Maybe ActiveChallenge)
   deriving stock (Show, Eq, Generic)
 
 $(deriveJSON cardpgJsonDef ''GameEvent)
@@ -396,12 +461,41 @@ data TeamworkProgress = TeamworkProgress
   { activeChallenge :: ActiveChallenge
   , totalStrengthContributed :: Int
   , totalCardsFlipped :: Int
-  , totalImpactTimeAdded :: Duration
+  , totalFlipTimeAdded :: Duration
   , participatingActors :: [Text]
   }
   deriving stock (Show, Eq, Generic)
 
-$(deriveJSON cardpgJsonDef ''TeamworkProgress)
+$(deriveToJSON cardpgJsonDef ''TeamworkProgress)
+
+instance FromJSON TeamworkProgress where
+  parseJSON = withObject "TeamworkProgress" $ \o -> do
+    activeChallenge <- o .: "activeChallenge"
+    totalStrengthContributed <- o .: "totalStrengthContributed"
+    totalCardsFlipped <- o .: "totalCardsFlipped"
+    totalFlipTimeAdded <- o .: "totalFlipTimeAdded" <|> o .: "totalImpactTimeAdded"
+    participatingActors <- o .: "participatingActors"
+    pure TeamworkProgress{..}
+
+data TaskZone
+  = TaskZoneTableAsset
+  | TaskZoneConsequence
+  | TaskZoneDeck
+  | TaskZoneExpended
+  deriving stock (Show, Eq, Ord, Generic)
+
+$(deriveJSON cardpgJsonDef ''TaskZone)
+
+data AvailableTask = AvailableTask
+  { sourceCardId :: CardInstanceId
+  , sourceCardName :: Text
+  , sourceZone :: TaskZone
+  , taskIndex :: Int
+  , taskDef :: TaskDef
+  }
+  deriving stock (Show, Eq, Generic)
+
+$(deriveJSON cardpgJsonDef ''AvailableTask)
 
 data WorldState = WorldState
   { moduleId :: Maybe ModuleId

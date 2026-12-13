@@ -52,6 +52,7 @@ data SessionState t = SessionState
   , canUndoPhase :: Dynamic t Bool
   , playMode :: Dynamic t PlayMode
   , worldState :: Dynamic t (Maybe WorldState)
+  , useVigilance :: Dynamic t Bool
   }
 
 -- | Type-safe context class that abstracts state reads and request dispatching.
@@ -65,6 +66,7 @@ class (Monad m) => MonadGame t m | m -> t where
   askCanUndoPhase :: m (Dynamic t Bool)
   askPlayMode :: m (Dynamic t PlayMode)
   askWorldState :: m (Dynamic t (Maybe WorldState))
+  askUseVigilance :: m (Dynamic t Bool)
   requestGame :: Event t (ApiRequest a) -> m (Event t (Either Text a))
 
 type GameWidget t m = (DomBuilder t m, PostBuild t m, MonadHold t m, MonadFix m, MonadGame t m)
@@ -163,4 +165,5 @@ instance
   askCanUndoPhase = GameT $ asks (.canUndoPhase)
   askPlayMode = GameT $ asks (.playMode)
   askWorldState = GameT $ asks (.worldState)
+  askUseVigilance = GameT $ asks (.useVigilance)
   requestGame = lift . requesting

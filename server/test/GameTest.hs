@@ -25,12 +25,13 @@ import Core.Primitives
   , CardInstanceId (..)
   , ChallengeId (..)
   )
-import Core.Rules (AttackDef (..))
+import Core.Rules (AttackDef (..), DefendDef (..), Rule (..))
 import Core.State
   ( ActiveChallenge (..)
-  , ActiveDefense (..)
+  , ActiveChallengeResolution (..)
   , ActorState (..)
   , CardStack (..)
+  , ChallengeResolutionDetails (..)
   , ChallengeSource (..)
   , CoreCardState (..)
   , GameEnv (..)
@@ -42,6 +43,7 @@ import Core.State
   , mkActiveChallenge
   )
 import Core.Stats (ResourceType (..), StackPower (..))
+import Data.List.NonEmpty (NonEmpty (..))
 
 import Api.Request qualified as Req
 import Api.Types (ClientRole (..))
@@ -165,8 +167,8 @@ test_game =
           [evt2] -> do
             evt2.actorId @?= Just actorId
             case evt2.event of
-              CardDefended _ c -> c.id @?= cid2
-              _ -> assertBool "Expected CardDefended event" False
+              CardFlippedForChallenge _ c -> c.id @?= cid2
+              _ -> assertBool "Expected CardFlippedForChallenge event" False
           _ -> assertBool "Expected exactly one action" False
 
         -- Verify Actor State in Game
@@ -175,7 +177,7 @@ test_game =
           Nothing -> assertBool "Actor state lost" False
           Just st -> do
             case st ^. #coreState . #defending of
-              Just (ActiveDefense c cards) -> do
+              Just (ActiveChallengeResolution c _ _ cards _ _) -> do
                 c.id @?= cid
                 map (.id) cards @?= [cid2]
               Nothing -> assertBool "Expected defending state" False
@@ -227,7 +229,7 @@ test_game =
         let deck = [card3, card4]
         let defId = ChallengeId (read "00000000-0000-0000-0000-000000000099")
         let defChallenge = mkActiveChallenge defId (CSAdHoc "test" Nothing) 1 Red
-        let defending = Just $ ActiveDefense defChallenge [card1]
+        let defending = Just $ ActiveChallengeResolution defChallenge [] Nothing [card1] 0 True
 
         let actorState =
               emptyActorState
@@ -620,6 +622,83 @@ test_game =
         sRestoredR1.gameState.roundNumber @?= 1
         sRestoredR1.gameState.phase @?= Resolution
         length sRestoredR1.checkpoints @?= 1
+    , testCase
+        "Challenge Resolution Dispatch (CommitHandCards, PlayChallengeStack, EndDefense, Severity 0 Suppression)"
+        $ do
+          let consCard = mockConsCard "Bruise" 1
+              env =
+                GameEnv
+                  { fatigueCardTemplate = mockCard "fatigue"
+                  , statusCardTemplates = Map.empty
+                  , consequenceCardTemplates = Map.singleton "Bruise" consCard
+                  }
+              gen = mkStdGen 77
+              game0 = emptyGame env
+              actorId = ActorId (read "00000000-0000-0000-0000-000000000001")
+              cidHand = CardInstanceId (read "00000000-0000-0000-0000-000000000011")
+              cidDef = CardInstanceId (read "00000000-0000-0000-0000-000000000012")
+              cidRes = CardInstanceId (read "00000000-0000-0000-0000-000000000013")
+              handCard = Identified cidHand ((mockCard "Brace"){stats = Stats 2 0 0})
+              defCard =
+                Identified
+                  cidDef
+                  ( (mockCard "Shield Wall")
+                      { stats = Stats 1 0 0
+                      , cost = Just 1
+                      , rules = Just (RuleDefend (DefendDef [Red] (Just (StackPower Red 2 Nothing)) Nothing) :| [])
+                      }
+                  )
+              resCard = Identified cidRes ((mockCard "Stance"){stats = Stats 1 0 0})
+              actorState = emptyActorState & #coreState . #hand .~ [handCard, defCard, resCard]
+              chalId = ChallengeId (read "00000000-0000-0000-0000-000000000055")
+              challenge = mkActiveChallenge chalId (CSAdHoc "Heavy Blow" Nothing) 5 Red
+              logEntry =
+                LogEntry
+                  (LogId (read "00000000-0000-0000-0000-000000000056"))
+                  SenderGM
+                  (LogChallenge challenge PPass)
+              game1 = (addActor actorId actorState game0){history = [logEntry]}
+
+          -- 1. CommitHandCards (+2 Red)
+          let ((game2, _, evs1, _), gen2) =
+                runState (processCommand (Req.CommitHandCards actorId chalId [cidHand]) game1) gen
+          assertBool
+            "HandCardsCommitted emitted"
+            (any (\e -> case e.event of HandCardsCommitted _ _ -> True; _ -> False) evs1)
+
+          -- 2. PlayChallengeStack (+4 Red -> total 6 >= 5, 0 flips -> severity 0)
+          let ((game3, _, evs2, _), gen3) =
+                runState (processCommand (Req.PlayChallengeStack actorId chalId cidDef [cidRes]) game2) gen2
+          assertBool
+            "ChallengeStackPlayed emitted"
+            (any (\e -> case e.event of ChallengeStackPlayed _ _ -> True; _ -> False) evs2)
+
+          -- 3. AddConsequence with auto-severity suppresses consequence when severity == 0
+          let ((game4, _, evs3, _), gen4) =
+                runState (processCommand (Req.AddConsequence actorId Nothing (Just chalId)) game3) gen3
+          assertBool
+            "No ConsequenceAdded at severity 0"
+            (not (any (\e -> case e.event of ConsequenceAdded _ -> True; _ -> False) evs3))
+          case Map.lookup actorId game4.actors of
+            Just a -> length a.tableState.consequences @?= 0
+            Nothing -> assertBool "Actor missing" False
+
+          -- 4. EndDefense expends all 3 cards and emits ChallengeResolved
+          let ((game5, _, evs4, _), _) = runState (processCommand (Req.EndDefense actorId) game4) gen4
+          assertBool
+            "ChallengeResolved emitted with 0 flips and 0 severity"
+            ( any
+                ( \e -> case e.event of
+                    ChallengeResolved _ d -> d.flippedCount == 0 && d.severity == 0 && d.totalStrength == 6
+                    _ -> False
+                )
+                evs4
+            )
+          case Map.lookup actorId game5.actors of
+            Just a -> do
+              a.coreState.defending @?= Nothing
+              length a.coreState.expended @?= 3
+            Nothing -> assertBool "Actor missing" False
     ]
 
 -- Helpers
@@ -642,7 +721,7 @@ toConstr :: GameEvent -> String
 toConstr (CardsCreated{}) = "CardsCreated"
 toConstr (DeckShuffled{}) = "DeckShuffled"
 toConstr (CardDrawn{}) = "CardDrawn"
-toConstr (CardDefended{}) = "CardDefended"
+toConstr (CardFlippedForChallenge{}) = "CardFlippedForChallenge"
 toConstr _ = "Other"
 
 mockCard :: Text -> CoreCard

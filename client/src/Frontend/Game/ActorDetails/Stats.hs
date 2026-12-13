@@ -1,36 +1,38 @@
+{-# LANGUAGE OverloadedRecordDot #-}
+{-# LANGUAGE OverloadedStrings #-}
+
 module Frontend.Game.ActorDetails.Stats
   ( statsWidget
   ) where
 
-import Data.Text (Text)
+import Control.Monad (forM_)
 import Reflex.Dom.Core
 import Prelude hiding (filter, id, map)
 
-import Core.Logic.Combat (computeDefense, computeResilience)
+import Core.Card (defaultSeverityTable, formatSeverityTable)
+import Core.Logic.Combat (activeSeverityTables)
 import Core.State (ActorState (..))
-import Core.Util (tshow)
-import Frontend.Icons (iconDefense, iconResilience)
+import Frontend.Icons (iconDefense)
 import Frontend.Style.Common
 import Frontend.Style.DSL qualified as S
 import Frontend.Style.Layout
 
 statsWidget :: (DomBuilder t m, PostBuild t m) => Dynamic t ActorState -> m ()
 statsWidget actorState =
-  colWith (S.gap S.S2 <> S.p S.S2) $
-    rowWith (S.itemsCenter <> S.justifyAround <> S.gap S.S4) $ do
-      derivedStatDisplay
-        (divS (S.w S.S5 <> S.h S.S5 <> S.text S.Gray 4) iconDefense)
-        "Defense"
-        (fmap (\as -> computeDefense as.tableState) actorState)
-      derivedStatDisplay
-        (divS (S.w S.S5 <> S.h S.S5 <> textEmerald) iconResilience)
-        "Resilience"
-        (fmap (\as -> computeResilience as.tableState) actorState)
-
-derivedStatDisplay
-  :: (DomBuilder t m, PostBuild t m) => m () -> Text -> Dynamic t Int -> m ()
-derivedStatDisplay iconWidget label valDyn =
-  rowWith (S.itemsCenter <> S.gap S.S2) $ do
-    iconWidget
-    divS (S.textSm <> S.fontBold <> S.text S.Blue 4) $ text $ label <> ":"
-    divS (S.textLg <> S.fontBold <> S.textWhite) $ dynText (fmap tshow valDyn)
+  colWith (S.gap S.S1 <> S.p S.S2) $ do
+    rowWith (S.itemsCenter <> S.gap S.S1) $ do
+      divS (S.w S.S4 <> S.h S.S4 <> S.text S.Blue 4) iconDefense
+      divS (S.textXs <> S.fontBold <> S.uppercase <> S.text S.Gray 4 <> S.trackingWider) $
+        text "Severity Table"
+    dyn_ $ ffor actorState $ \as ->
+      case activeSeverityTables as.tableState of
+        [] ->
+          divS (S.textXs <> S.text S.Gray 3) $
+            text $
+              "Default: " <> formatSeverityTable defaultSeverityTable
+        tables ->
+          colWith (S.gap S.S1) $
+            forM_ tables $ \(srcName, tbl) ->
+              divS (S.textXs <> S.text S.Gray 3) $ do
+                elS "span" (S.fontBold <> textGoldBright) $ text (srcName <> ": ")
+                text (formatSeverityTable tbl)

@@ -5,34 +5,38 @@ module Server.Dispatch
   ( processCommand
   ) where
 
-import Control.Lens ((%~), (&), (.~), (?~))
+import Control.Lens (at, (%~), (&), (.~), (?~))
 import Control.Monad (void)
 import Control.Monad.State (State, state)
 import Data.Bifunctor (first)
 import Data.Generics.Labels ()
 import Data.Map.Strict qualified as Map
-import Data.Maybe (fromMaybe, isJust)
+import Data.Maybe (fromMaybe)
 import System.Random (StdGen)
 import System.Random.Stateful (uniform)
 
 import Api.Types (PlayMode (..))
+import Core.Card (CoreCard (..), Identified (..))
 import Core.Card.Exploration
   ( ClockDeckId (..)
   , ClockEventCard (..)
   , ClockNarrative (..)
   )
 import Core.DSL (toText)
+import Core.Logic.Combat (computeStackContribution)
 import Core.Logic.Deck qualified as Logic
 import Core.Logic.Exploration qualified as LogicExpl
 import Core.Logic.Monad (GameM)
 import Core.Logic.Planning qualified as Logic
 import Core.Logic.Status qualified as Logic
 import Core.NonEmptyText (getRawText)
-import Core.Primitives (ActorId)
+import Core.Primitives (ActorId, ChallengeId)
+import Core.Rules.Task (TaskDef (..))
 import Core.State
   ( ActiveChallenge (..)
-  , ActiveDefense (..)
+  , ActiveChallengeResolution (..)
   , ActorState (..)
+  , AvailableTask (..)
   , ChallengeDomain (..)
   , ChallengeSource (..)
   , CoreCardState (..)
@@ -44,6 +48,7 @@ import Core.State
   , TeamworkProgress (..)
   , WorldState (..)
   )
+import Core.Stats (getStat)
 import Core.Time (formatExpeditionTime)
 import Data.Text (Text, pack)
 import Server.ChatParser (ChallengeDetails (..), ChatCommand (..), parseChatCommand)
@@ -158,7 +163,7 @@ processCommand cmd game =
                   , challengeColor = color
                   , challengeDomain = CombatTrauma
                   , consequencePool = Nothing
-                  , timePerImpact = Nothing
+                  , timePerFlip = Nothing
                   }
           let logPayload =
                 LogChallenge
@@ -186,19 +191,75 @@ processCommand cmd game =
     UndoPhase -> error "UndoPhase is handled by the connection layer" -- Should never be called here
     SaveCustomCard _ _ -> error "SaveCustomCard is handled by the connection layer" -- Should never be called here
     DrawCards tid -> runStandard tid Logic.drawCard
-    Defend tid cid -> do
-      let findChallenge [] = Nothing
-          findChallenge (logEntry : rest) = case logEntry.payload of
-            LogChallenge activeChallenge _ ->
-              if activeChallenge.id == cid
-                then Just activeChallenge
-                else findChallenge rest
-            _ -> findChallenge rest
-
-          maybeChallenge = findChallenge game.history
-      case maybeChallenge of
+    CommitHandCards tid cid cardIds ->
+      case findChallengeById cid game.history of
         Just challenge -> do
-          (maybeEvents, newGame) <- runActorAction tid (Logic.flipCardToDefense challenge) game
+          (maybeEvents, newGame) <-
+            runActorAction tid (Logic.commitHandCardsForChallenge challenge cardIds) game
+          case maybeEvents of
+            Nothing -> return (game, Right [], [], [])
+            Just events -> do
+              let updatedActorState = case Map.lookup tid newGame.actors of
+                    Just a -> a
+                    Nothing -> error "Actor missing after update"
+                  actorEvents = map (ActorGameEvent (Just tid)) events
+                  stateUpdates = [StateUpdate tid updatedActorState]
+                  payloads = concatMap (\evt -> eventToLogs (Just tid) evt newGame) events
+              newLogs <- mapM (\(p, aid) -> mkLogEntry (resolveSender aid game) p) payloads
+              let addedStrength =
+                    sum
+                      [ getStat challenge.challengeColor c.content.stats
+                      | HandCardsCommitted _ cs <- events
+                      , c <- cs
+                      ]
+                  finalWorldState = case newGame.worldState of
+                    Just ws
+                      | addedStrength > 0
+                      , Just tp <- ws.activeTeamworkChallenge
+                      , tp.activeChallenge.id == cid ->
+                          let (ws', _isComplete) =
+                                LogicExpl.contributeHandStrengthToTeamwork updatedActorState.name addedStrength ws
+                           in Just ws'
+                    other -> other
+                  finalGame = (newGame & #worldState .~ finalWorldState) & #history %~ (++ newLogs)
+              return (finalGame, Right stateUpdates, actorEvents, newLogs)
+        Nothing -> runStandard tid (return ())
+    PlayChallengeStack tid cid acId resIds ->
+      case findChallengeById cid game.history of
+        Just challenge -> do
+          (maybeEvents, newGame) <-
+            runActorAction tid (Logic.playStackForChallenge challenge acId resIds) game
+          case maybeEvents of
+            Nothing -> return (game, Right [], [], [])
+            Just events -> do
+              let updatedActorState = case Map.lookup tid newGame.actors of
+                    Just a -> a
+                    Nothing -> error "Actor missing after update"
+                  actorEvents = map (ActorGameEvent (Just tid)) events
+                  stateUpdates = [StateUpdate tid updatedActorState]
+                  payloads = concatMap (\evt -> eventToLogs (Just tid) evt newGame) events
+              newLogs <- mapM (\(p, aid) -> mkLogEntry (resolveSender aid game) p) payloads
+              let addedStrength =
+                    sum
+                      [ computeStackContribution challenge stack
+                      | ChallengeStackPlayed _ stack <- events
+                      ]
+                  finalWorldState = case newGame.worldState of
+                    Just ws
+                      | addedStrength > 0
+                      , Just tp <- ws.activeTeamworkChallenge
+                      , tp.activeChallenge.id == cid ->
+                          let (ws', _isComplete) =
+                                LogicExpl.contributeHandStrengthToTeamwork updatedActorState.name addedStrength ws
+                           in Just ws'
+                    other -> other
+                  finalGame = (newGame & #worldState .~ finalWorldState) & #history %~ (++ newLogs)
+              return (finalGame, Right stateUpdates, actorEvents, newLogs)
+        Nothing -> runStandard tid (return ())
+    Defend tid cid ->
+      case findChallengeById cid game.history of
+        Just challenge -> do
+          (maybeEvents, newGame) <- runActorAction tid (Logic.flipCardForChallenge challenge) game
           case maybeEvents of
             Nothing -> return (game, Right [], [], [])
             Just events -> do
@@ -213,7 +274,7 @@ processCommand cmd game =
                     Just ws
                       | Just tp <- ws.activeTeamworkChallenge
                       , tp.activeChallenge.id == cid ->
-                          let flippedCards = [c | CardDefended _ c <- events]
+                          let flippedCards = [c | CardFlippedForChallenge _ c <- events]
                               (ws', _isComplete, _extraDur) =
                                 LogicExpl.contributeToTeamworkChallenge updatedActorState.name flippedCards ws
                            in Just ws'
@@ -221,7 +282,10 @@ processCommand cmd game =
                   finalGame = (newGame & #worldState .~ finalWorldState) & #history %~ (++ newLogs)
               return (finalGame, Right stateUpdates, actorEvents, newLogs)
         Nothing -> runStandard tid (return ())
-    EndDefense tid -> runStandard tid Logic.endDefense
+    EndDefense tid ->
+      runStandard
+        tid
+        (Logic.endDefenseWithHandExpend (game.playMode == ModeAdventuring && not game.useVigilance))
     PlanMove tid x y -> runStandard tid (Logic.planMove x y)
     PlanRankMove tid rank cardId -> runStandard tid (Logic.planRankMove rank cardId)
     SetMapMode mode -> do
@@ -251,14 +315,7 @@ processCommand cmd game =
     AddStatus tid st dest -> runStandard tid (Logic.addStatus st dest)
     DestroyStatus tid st cid -> runStandard tid (Logic.destroyStatus st cid)
     AddConsequence tid sev maybeCid -> do
-      let findChallenge [] = Nothing
-          findChallenge (logEntry : rest) = case logEntry.payload of
-            LogChallenge activeChallenge _ ->
-              if Just activeChallenge.id == maybeCid
-                then Just activeChallenge
-                else findChallenge rest
-            _ -> findChallenge rest
-          mChallenge = findChallenge game.history
+      let mChallenge = maybeCid >>= (`findChallengeById` game.history)
       (maybeEvents, newGame) <- runActorAction tid (Logic.addConsequenceForChallenge mChallenge sev) game
       case maybeEvents of
         Nothing -> return (game, Right [], [], []) -- Actor missing or no action
@@ -297,45 +354,108 @@ processCommand cmd game =
     Pass tid -> runStandard tid Logic.passAction
     DiscardCards tid cids -> runStandard tid (Logic.expendCards cids)
     PlanExplorationIntent tid intent -> runStandard tid (Logic.planExploration intent)
-    SetVigilanceDial tid dial -> runStandard tid (Logic.setVigilanceDial dial)
-    SelectReadiedCard tid cid -> runStandard tid (void $ Logic.searchDeckForReadiedCard cid)
-    CommitVigilance tid -> runStandard tid Logic.commitVigilancePool
-    AbortExplorationChallenge cid -> do
-      let clearActor a =
-            let cs = a.coreState
-                matchesChal = case cs.revealed of
-                  Just (REChallenge ch) -> ch.id == cid
-                  _ -> False
-                clearedDef = case cs.defending of
-                  Just (ActiveDefense ch _) | ch.id == cid -> Nothing
-                  other -> other
-             in if matchesChal
-                  then
-                    a
-                      & #coreState . #revealed .~ Nothing
-                      & #coreState . #planned .~ Nothing
-                      & #coreState . #defending .~ clearedDef
-                  else a & #coreState . #defending .~ clearedDef
-          actors' = Map.map clearActor game.actors
-          ws' = case game.worldState of
-            Just ws
-              | Just tp <- ws.activeTeamworkChallenge
-              , tp.activeChallenge.id == cid ->
-                  ws & #activeTeamworkChallenge .~ Nothing
-            other -> fromMaybe (error "no world") other
-          newGame =
-            game
-              & #actors .~ actors'
-              & (if isJust game.worldState then #worldState ?~ ws' else id)
-      logEntry <- mkLogEntry SenderSystem (LogInfo "Challenge aborted.")
-      let finalGame = newGame & #history %~ (++ [logEntry])
-          updates = [StateUpdate aid act | (aid, act) <- Map.toList actors']
-      return (finalGame, Right updates, [], [logEntry])
+    SetVigilanceDial tid dial ->
+      if not game.useVigilance
+        then return (game, Left "Vigilance module is not enabled", [], [])
+        else runStandard tid (Logic.setVigilanceDial dial)
+    SelectReadiedCard tid cid ->
+      if not game.useVigilance
+        then return (game, Left "Vigilance module is not enabled", [], [])
+        else runStandard tid (void $ Logic.searchDeckForReadiedCard cid)
+    CommitVigilance tid ->
+      if not game.useVigilance
+        then return (game, Left "Vigilance module is not enabled", [], [])
+        else runStandard tid Logic.commitVigilancePool
+    FormHandDraw tid cid ->
+      case findChallengeById cid game.history of
+        Just challenge -> runStandard tid (Logic.formHandDraw challenge)
+        Nothing -> return (game, Left "Challenge not found", [], [])
+    StopFormingHand tid cid ->
+      case findChallengeById cid game.history of
+        Just challenge -> runStandard tid (Logic.stopFormingHand challenge)
+        Nothing -> return (game, Left "Challenge not found", [], [])
+    BailOutChallenge tid cid ->
+      case findChallengeById cid game.history of
+        Just challenge -> do
+          (maybeEvents, newGame) <- runActorAction tid (Logic.bailOutChallenge challenge) game
+          case maybeEvents of
+            Nothing -> return (game, Right [], [], [])
+            Just events -> do
+              let updatedActorState = case Map.lookup tid newGame.actors of
+                    Just a -> a
+                    Nothing -> error "Actor missing after update"
+                  actorEvents = map (ActorGameEvent (Just tid)) events
+                  stateUpdates = [StateUpdate tid updatedActorState]
+                  payloads = concatMap (\evt -> eventToLogs (Just tid) evt newGame) events
+              newLogs <- mapM (\(p, aid) -> mkLogEntry (resolveSender aid game) p) payloads
+              let anyStillDefending =
+                    any
+                      ( \a -> case a.coreState.defending of
+                          Just res -> res.activeChallenge.id == cid
+                          Nothing -> False
+                      )
+                      (Map.elems newGame.actors)
+                  finalWorldState = case newGame.worldState of
+                    Just ws
+                      | not anyStillDefending
+                      , Just tp <- ws.activeTeamworkChallenge
+                      , tp.activeChallenge.id == cid ->
+                          Just (ws & #activeTeamworkChallenge .~ Nothing)
+                    other -> other
+                  finalGame = (newGame & #worldState .~ finalWorldState) & #history %~ (++ newLogs)
+              return (finalGame, Right stateUpdates, actorEvents, newLogs)
+        Nothing -> return (game, Left "Challenge not found", [], [])
+    InitiateTask tid cardId taskIdx ->
+      if game.playMode /= ModeAdventuring
+        then return (game, Left "Tasks can only be initiated in Adventuring Time", [], [])
+        else case Map.lookup tid game.actors of
+          Nothing -> return (game, Left "Actor not found", [], [])
+          Just actor -> case LogicExpl.findAvailableTask cardId taskIdx actor of
+            Nothing -> return (game, Left "Task not found on actor's cards", [], [])
+            Just avail -> do
+              -- Advance expedition time if Task specifies a Duration and WorldState is present
+              (gameAfterTime, timeLogs) <- case (avail.taskDef.time, game.worldState) of
+                (Just dur, Just ws) -> do
+                  (ws', explEvs) <- LogicExpl.advanceTimeWithOptions game.useVigilance dur [] Nothing ws
+                  let logPayloads = map explorationEventToLog explEvs
+                  tLogs <- mapM (mkLogEntry SenderSystem) logPayloads
+                  pure (game & #worldState ?~ ws', tLogs)
+                _ -> pure (game, [])
+
+              case avail.taskDef.check of
+                Just _ -> do
+                  mChal <- LogicExpl.mkChallengeFromTask avail
+                  case mChal of
+                    Nothing -> return (gameAfterTime, Left "Failed to construct Task challenge", [], timeLogs)
+                    Just chal -> do
+                      let label = getRawText avail.taskDef.name <> " (" <> avail.sourceCardName <> ")"
+                          updatedActor = actor & #coreState . #revealed ?~ REChallenge chal
+                          gWithActor =
+                            gameAfterTime
+                              & #actors . at tid ?~ updatedActor
+                              & #phase .~ Resolution
+                          sender = resolveSender (Just tid) gWithActor
+                      chalLog <- mkLogEntry sender (LogChallenge chal PPass)
+                      infoLog <- mkLogEntry sender (LogInfo $ actor.name <> " initiated Task: " <> label)
+                      let allLogs = timeLogs ++ [infoLog, chalLog]
+                          finalGame = gWithActor & #history %~ (++ allLogs)
+                          ev = ActorGameEvent (Just tid) (TaskInitiated label (Just chal))
+                      return (finalGame, Right [StateUpdate tid updatedActor], [ev], allLogs)
+                Nothing -> do
+                  (maybeEvents, gAfterTask) <- runActorAction tid (LogicExpl.executeSimpleTask avail) gameAfterTime
+                  let events = fromMaybe [] maybeEvents
+                      updatedActor = fromMaybe actor (Map.lookup tid gAfterTask.actors)
+                      actorEvents = map (ActorGameEvent (Just tid)) events
+                      payloads = concatMap (\evt -> eventToLogs (Just tid) evt gAfterTask) events
+                  taskLogs <- mapM (\(p, aid) -> mkLogEntry (resolveSender aid gAfterTask) p) payloads
+                  let allLogs = timeLogs ++ taskLogs
+                      finalGame = gAfterTask & #history %~ (++ allLogs)
+                  return (finalGame, Right [StateUpdate tid updatedActor], actorEvents, allLogs)
     AdvanceTimeManual dur -> do
       case game.worldState of
         Nothing -> return (game, Right [], [], [])
         Just ws -> do
-          (ws', explEvs) <- LogicExpl.advanceTimeAndTriggerClocks dur [] ws
+          (ws', explEvs) <- LogicExpl.advanceTimeWithOptions game.useVigilance dur [] Nothing ws
           let newGame = game & #worldState ?~ ws'
               logPayloads = map explorationEventToLog explEvs
           logMain <-
@@ -439,6 +559,13 @@ processCommand cmd game =
             else do
               let finalGame = newGame & #history %~ (++ newLogs)
               return (finalGame, Right stateUpdates, actorEvents, newLogs)
+
+findChallengeById :: ChallengeId -> [LogEntry] -> Maybe ActiveChallenge
+findChallengeById _ [] = Nothing
+findChallengeById cid (logEntry : rest) = case logEntry.payload of
+  LogChallenge activeChallenge _
+    | activeChallenge.id == cid -> Just activeChallenge
+  _ -> findChallengeById cid rest
 
 resolveSender :: Maybe ActorId -> GameState -> LogSender
 resolveSender Nothing _ = SenderGM -- Default to GM

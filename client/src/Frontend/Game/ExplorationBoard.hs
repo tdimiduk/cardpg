@@ -266,8 +266,8 @@ formatDuration (Duration v Minute) = tshow v <> "m"
 formatDuration (Duration v Hour) = tshow v <> "h"
 formatDuration (Duration v Day) = tshow v <> "d"
 
-formatTimePerImpact :: Duration -> Text
-formatTimePerImpact d = "+" <> formatDuration d <> " / flip"
+formatTimePerFlip :: Duration -> Text
+formatTimePerFlip d = "+" <> formatDuration d <> " / flip"
 
 formatDeckName :: Text -> Text
 formatDeckName t =
@@ -622,8 +622,8 @@ renderActionCard idx act _wsDyn actorsMapDyn effectiveActorIdDyn = do
             )
             $ do
               text ("⏱️ " <> formatDuration act.time)
-              case act.timePerImpact of
-                Just imp -> text (" " <> formatTimePerImpact imp)
+              case act.timePerFlip of
+                Just imp -> text (" " <> formatTimePerFlip imp)
                 Nothing -> pure ()
 
           -- Loud badge
@@ -1045,8 +1045,8 @@ renderPaceCard idx pace _wsDyn actorsMapDyn effectiveActorIdDyn = do
             )
             $ do
               text ("⏱️ " <> formatDuration pace.time)
-              case pace.timePerImpact of
-                Just imp -> text (" " <> formatTimePerImpact imp)
+              case pace.timePerFlip of
+                Just imp -> text (" " <> formatTimePerFlip imp)
                 Nothing -> pure ()
 
           -- Loud badge

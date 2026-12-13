@@ -122,6 +122,7 @@ loadModuleScenarioWithCatalog catalog path maybeSeed = do
           { playMode = ModeAdventuring
           , worldState = Just worldSt
           , mapMode = Nothing
+          , useVigilance = manifest.useVigilance
           }
 
   ((_, finalGameState), finalRng) <-
@@ -147,28 +148,31 @@ loadModuleScenarioWithCatalog catalog path maybeSeed = do
       (Map.empty, finalRng)
       encounterActorsList
 
-  -- For actors in ExplorationMode:
-  -- Initialize Vigilance pool from deck (hand remains empty, dial = 2, pool has 2 cards)
-  let explorationActors = Map.map initExplorationActor finalGameState.actors
+  -- For actors in Adventuring Time:
+  -- When Vigilance module is enabled, initialize Vigilance pool from deck (dial = 2).
+  -- Otherwise, hand is empty and all cards stay in deck.
+  let explorationActors = Map.map (initExplorationActor manifest.useVigilance) finalGameState.actors
       worldWithTemplates =
         worldSt
           & #actorTemplates .~ templateMap
           & #locationEncounters .~ manifest.locationEncounters
-      gameWithVigilance =
+      gameWithWorld =
         finalGameState
           & #actors .~ explorationActors
           & #worldState ?~ worldWithTemplates
 
-  return (gameWithVigilance, templateRng)
+  return (gameWithWorld, templateRng)
 
--- | Set up actor state for exploration mode: hand is emptied, vigilance dial defaults to 2,
--- and cards are drawn into the face-down vigilance pool.
-initExplorationActor :: ActorState -> ActorState
-initExplorationActor st =
+-- | Set up actor state for Adventuring Time: hand is emptied; when @useVigilance@ is True,
+-- cards are drawn into the face-down vigilance pool up to the vigilance dial.
+initExplorationActor :: Bool -> ActorState -> ActorState
+initExplorationActor useVig st =
   let cs = st.coreState
       fullDeck = cs.hand ++ cs.deck
-      dial = cs.vigilanceDial
-      (pool, remDeck) = splitAt dial fullDeck
+      (pool, remDeck) =
+        if useVig
+          then splitAt cs.vigilanceDial fullDeck
+          else ([], fullDeck)
    in st
         { coreState =
             cs

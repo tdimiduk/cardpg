@@ -154,6 +154,7 @@ tests =
                     (constDyn False)
                     (constDyn ModeAdventuring)
                     (constDyn (Just sampleWorldState))
+                    (constDyn False)
 
             (_, htmlBytes) <- renderStatic $ do
               rec (_, _) <-

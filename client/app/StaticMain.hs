@@ -69,7 +69,7 @@ import Core.NonEmptyText (getRawText)
 import Core.Primitives (ActorId, CardInstanceId (..), ChallengeId (..), Identified (..))
 import Core.State
   ( ActiveChallenge (..)
-  , ActiveDefense (..)
+  , ActiveChallengeResolution (..)
   , ActorState (..)
   , ChallengeSource (..)
   , CoreCardState (..)
@@ -453,6 +453,7 @@ mockGameWidget mStaging initialActorId gameState phaseSetting = do
           (constDyn False)
           (constDyn gameState.playMode)
           (constDyn gameState.worldState)
+          (constDyn gameState.useVigilance)
   rec (_, _) <-
         runRequesterT
           (runGameT sessionState (uiWidget mStaging initialActorId (const (pure ())) (constDyn Nothing)))
@@ -599,9 +600,13 @@ mockGameWidgetWithDefense gameState = do
           coreState = actorState.coreState :: CoreCardState
           defCards = take 1 coreState.deck
           activeDefense =
-            ActiveDefense
+            ActiveChallengeResolution
               { activeChallenge = challenge
-              , cards = defCards
+              , handCards = []
+              , playedStack = Nothing
+              , flippedCards = defCards
+              , drawnCount = 0
+              , handFormed = True
               }
           actorState' = actorState{coreState = coreState{defending = Just activeDefense}}
           actors' = Map.insert aid actorState' gameState.actors

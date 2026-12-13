@@ -27,7 +27,13 @@ import System.Random.Stateful (Uniform (..), uniformM)
 import Core.Card (CardInstance, ConsequenceCard, CoreCard)
 import Core.Json (cardpgJsonDef)
 import Core.Primitives (ActorId, ChallengeId)
-import Core.State (ActiveChallenge, ActorState, DefenseDetails, GameEvent, PlannedAction)
+import Core.State
+  ( ActiveChallenge
+  , ActorState
+  , ChallengeResolutionDetails
+  , GameEvent
+  , PlannedAction
+  )
 
 -- | The authoritative state for a game session
 data Phase = Planning | Resolution
@@ -64,7 +70,7 @@ data LogPayload
   | LogDefense
       { actorId :: ActorId
       , defenseChallengeId :: ChallengeId
-      , details :: Maybe DefenseDetails
+      , details :: Maybe ChallengeResolutionDetails
       , cards :: Maybe [CardInstance CoreCard] -- Summary
       , ended :: Bool
       }

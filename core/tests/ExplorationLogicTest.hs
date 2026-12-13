@@ -33,6 +33,7 @@ import Core.DSL (parseText)
 import Core.Logic.Exploration
   ( advanceTimeAndTriggerClocks
   , advanceTimeWithInterrupt
+  , advanceTimeWithOptions
   , applyClockEffect
   , completeTravel
   , drawClockCard
@@ -378,6 +379,11 @@ testClockTicksAndLoud = do
   let (_, evs65) = evalState (advanceTimeAndTriggerClocks (Duration 30 Minute) ["[Loud]"] ws35) gen
   length (filter isEffortFlush evs65) @?= 1
   length (filter isClockDrawn evs65) @?= 2
+
+  -- 5. Advance 30 minutes with emitEffortFlush = False (core Adventuring Time without Vigilance)
+  let (_, evsNoVig) = evalState (advanceTimeWithOptions False (Duration 30 Minute) [] Nothing ws15) gen
+  filter isEffortFlush evsNoVig @?= []
+  length (filter isClockDrawn evsNoVig) @?= 1
   where
     isEffortFlush EffortCycleFlushed = True
     isEffortFlush _ = False

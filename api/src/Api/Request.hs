@@ -22,6 +22,14 @@ data ApiRequest a where
   SendChat :: Maybe ActorId -> Text -> ApiRequest () -- We'll get the message we sent as a push
   -- Game Actions (Mirrors Command enum)
   DrawCards :: ActorId -> ApiRequest (Either Text [StateUpdate])
+  CommitHandCards
+    :: ActorId -> ChallengeId -> [CardInstanceId] -> ApiRequest (Either Text [StateUpdate])
+  PlayChallengeStack
+    :: ActorId
+    -> ChallengeId
+    -> CardInstanceId
+    -> [CardInstanceId]
+    -> ApiRequest (Either Text [StateUpdate])
   Defend :: ActorId -> ChallengeId -> ApiRequest (Either Text [StateUpdate])
   PlanMove :: ActorId -> Int -> Int -> ApiRequest (Either Text [StateUpdate])
   PlanRankMove :: ActorId -> BattleRank -> CardInstanceId -> ApiRequest (Either Text [StateUpdate])
@@ -51,7 +59,10 @@ data ApiRequest a where
   SetVigilanceDial :: ActorId -> Int -> ApiRequest (Either Text [StateUpdate])
   SelectReadiedCard :: ActorId -> CardInstanceId -> ApiRequest (Either Text [StateUpdate])
   CommitVigilance :: ActorId -> ApiRequest (Either Text [StateUpdate])
-  AbortExplorationChallenge :: ChallengeId -> ApiRequest (Either Text [StateUpdate])
+  FormHandDraw :: ActorId -> ChallengeId -> ApiRequest (Either Text [StateUpdate])
+  StopFormingHand :: ActorId -> ChallengeId -> ApiRequest (Either Text [StateUpdate])
+  BailOutChallenge :: ActorId -> ChallengeId -> ApiRequest (Either Text [StateUpdate])
+  InitiateTask :: ActorId -> CardInstanceId -> Int -> ApiRequest (Either Text [StateUpdate])
   AdvanceTimeManual :: Duration -> ApiRequest (Either Text [StateUpdate])
   DrawClockManual :: ClockDeckId -> ApiRequest (Either Text [StateUpdate])
   TransitionMode :: PlayMode -> ApiRequest (Either Text [StateUpdate])

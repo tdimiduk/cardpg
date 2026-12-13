@@ -15,7 +15,7 @@ import Api.Types (PlayMode (..))
 import Core.Card.Exploration (LocationId (..), ModuleId (..))
 import Core.State (ActorState (..), CoreCardState (..), ExplorationFocus (..), WorldState (..))
 import Server.Game (GameState (..))
-import Server.Scenario (loadScenario)
+import Server.Scenario (initExplorationActor, loadScenario)
 
 resolvePath :: FilePath -> IO FilePath
 resolvePath rel = do
@@ -46,10 +46,11 @@ test_scenario =
             length pc.coreState.hand @?= 4
             assertBool "NPC auto-planned in combat mode" (isJust npc.coreState.planned)
           _ -> assertBool "Expected 1 PC and 1 NPC" False
-    , testCase "Load Exploration Module (Crag-Gallows)" $ do
+    , testCase "Load Exploration Module (Crag-Gallows) defaults to useVigilance = False" $ do
         modPath <- resolvePath "data/modules/crag_gallows"
         (game, _) <- loadScenario modPath Nothing
         game.playMode @?= ModeAdventuring
+        game.useVigilance @?= False
         assertBool "WorldState should be Just in exploration module" (isJust game.worldState)
         case game.worldState of
           Nothing -> assertBool "Missing WorldState" False
@@ -64,8 +65,11 @@ test_scenario =
         case Map.elems game.actors of
           [vallhach] -> do
             vallhach.coreState.hand @?= []
-            vallhach.coreState.vigilanceDial @?= 2
-            length vallhach.coreState.vigilancePool @?= 2
+            vallhach.coreState.vigilancePool @?= []
+            -- Optional Vigilance module toggle populates vigilancePool from deck
+            let withVig = initExplorationActor True vallhach
+            withVig.coreState.hand @?= []
+            length withVig.coreState.vigilancePool @?= 2
           _ -> assertBool "Expected exactly 1 starting actor" False
     , testCase "Deterministic Load" $ do
         scenarioFileEnv <- lookupEnv "CARDPG_SCENARIO_FILE"

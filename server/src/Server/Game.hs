@@ -22,6 +22,7 @@ emptyGame env =
     , roundNumber = 1
     , playMode = ModeCrisis
     , worldState = Nothing
+    , useVigilance = False
     }
 
 addActor :: ActorId -> ActorState -> GameState -> GameState
