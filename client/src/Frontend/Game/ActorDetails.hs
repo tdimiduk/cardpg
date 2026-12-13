@@ -35,11 +35,13 @@ actorDetailsWidget actorId actorState = componentS "actor-details" (S.flexCol <>
 
   statsWidget actorState
 
-  consequencesWidget actorId actorState
+  conseqActionEvt <- consequencesWidget actorId actorState
 
-  tableActionEvt <- equippedWidget actorState
+  equippedActionEvt <- equippedWidget actorState
 
-  traitsWidget actorState
+  traitsActionEvt <- traitsWidget actorState
+
+  let tableActionEvt = leftmost [conseqActionEvt, equippedActionEvt, traitsActionEvt]
 
   tasksWidget actorId actorState
 

@@ -238,7 +238,7 @@ test_mode_transition =
 
           -- 1) Surprised (not helpless): draws 4 starting cards, skips Round 1 Plan Step (no +2 draw, PPass, surprised = True)
           let surpriseOpts = CrisisTransitionOptions{surprisedActors = [valId], helplessActors = []}
-              ((surprisedGame, _, _, _), _) =
+              ((surprisedGame, _, _, _), genSurp) =
                 runState (processCommand (TransitionMode ModeCrisis (Just surpriseOpts)) gameAtYard) gen0
           case Map.lookup valId surprisedGame.actors of
             Just pc -> do
@@ -246,6 +246,13 @@ test_mode_transition =
               pc.coreState.surprised @?= True
               pc.coreState.planned @?= Just PPass
             Nothing -> assertBool "PC missing" False
+
+          -- Exiting Crisis early clears the surprised flag
+          let ((exitedEarlyGame, _, _, _), _) =
+                runState (processCommand (TransitionMode ModeAdventuring Nothing) surprisedGame) genSurp
+          case Map.lookup valId exitedEarlyGame.actors of
+            Just pc -> pc.coreState.surprised @?= False
+            Nothing -> assertBool "PC missing after early exit" False
 
           -- 2) Helpless & Surprised: draws 0 starting cards, skips Round 1 Plan Step
           let helplessOpts = CrisisTransitionOptions{surprisedActors = [valId], helplessActors = [valId]}

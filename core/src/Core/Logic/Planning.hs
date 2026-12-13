@@ -18,6 +18,7 @@ module Core.Logic.Planning
   , planExploration
   , trimHandToLimit
   , tableCardActions
+  , consequenceActions
   , getActiveTableActions
   , PlanValidation (..)
   , validateStandardPlan
@@ -28,6 +29,7 @@ module Core.Logic.Planning
 import Control.Monad (unless, when)
 import Control.Monad.RWS (tell)
 import Control.Monad.State (get, modify)
+import Data.Foldable (toList)
 import Data.List (find, nub, partition)
 import Data.List.NonEmpty (nonEmpty)
 import Data.Map.Strict qualified as Map
@@ -39,7 +41,7 @@ import Data.Text (Text)
 import Data.Text qualified as Text
 import System.Random (RandomGen, uniform)
 
-import Core.Card (CardInstance, CoreCard (..), Identified (..))
+import Core.Card (CardInstance, ConsequenceCard (..), CoreCard (..), Identified (..))
 import Core.Logic.Combat (attackAction, computeChallengeResolutionDetails)
 import Core.Logic.Monad (GameM (..), liftRandom)
 import Core.Logic.Status (addConsequenceForChallenge)
@@ -113,7 +115,13 @@ tableCardActions :: TableCard -> [(Int, ActionDef)]
 tableCardActions tc =
   zip [0 ..] [def | RuleAction def <- tableCardRules tc]
 
--- | List all usable Table Card Actions from an actor's active (Equipped or Trait) assets.
+-- | Extract indexed Crisis Action rules from a ConsequenceCard.
+consequenceActions :: ConsequenceCard -> [(Int, ActionDef)]
+consequenceActions c =
+  zip [0 ..] [def | RuleAction def <- maybe [] toList c.rules]
+
+-- | List all usable Table Card Actions from an actor's active (Equipped or Trait) assets
+-- and active table Consequences.
 getActiveTableActions :: ActorState -> [(CardInstanceId, Text, Int, ActionDef)]
 getActiveTableActions actor =
   [ (cid, getRawText (tableCardName tc), idx, def)
@@ -121,6 +129,10 @@ getActiveTableActions actor =
   , isActiveAsset assetSt
   , (idx, def) <- tableCardActions tc
   ]
+    ++ [ (cid, getRawText c.name, idx, def)
+       | Identified cid c <- actor.tableState.consequences
+       , (idx, def) <- consequenceActions c
+       ]
   where
     isActiveAsset (Equipped _) = True
     isActiveAsset Trait = True

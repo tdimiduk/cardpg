@@ -15,10 +15,12 @@ import Test.Tasty.HUnit
 
 import Core.Card
   ( CardInstance
+  , ConsequenceCard (..)
   , CoreCard (..)
   , Identified (..)
   , ItemCard (..)
   , emptyCoreCard
+  , withCost
   )
 import Core.Hardcoded (fatigueCard)
 import Core.Logic.Monad (runGameM)
@@ -54,6 +56,7 @@ test_planningLogic =
     , testCase "Narrative Plan - Valid" test_narrativeValid
     , testCase "Narrative Plan - Invalid (Empty)" test_narrativeInvalid
     , testCase "Table Card Action - Plan, Reveal, Cancel, and Expend" test_tableCardAction
+    , testCase "Consequence Table Card Action - Plan and Reveal" test_consequenceTableAction
     , testCase "Surprised Actor - Cannot Plan Action or Cancel Surprise Pass" test_surprisedBlocked
     , testCase "Hand Limit - trimHandToLimit expends excess cards" test_trimHandToLimit
     ]
@@ -73,7 +76,7 @@ mkCard :: Int -> Int -> CardInstance CoreCard
 mkCard i costVal =
   Identified
     (dummyId i)
-    ((emptyCoreCard (unsafeNonEmptyText "Test Card") (Stats 0 0 0) :: CoreCard){cost = Just costVal})
+    (withCost costVal (emptyCoreCard (unsafeNonEmptyText "Test Card") (Stats 0 0 0)))
 
 dummyEnv :: GameEnv
 dummyEnv =
@@ -206,6 +209,55 @@ test_tableCardAction = do
         runState (runRWST (runGameM expendPlannedActions) dummyEnv afterPlan) gen2
   assertEqual "Expend moves committed resource to expended" [r1] afterExpend.coreState.expended
   assertEqual "Table card remains on table" 1 (Map.size afterExpend.tableState.assets)
+
+test_consequenceTableAction :: Assertion
+test_consequenceTableAction = do
+  let consId = dummyId 60
+      r1 = mkCard 1 0
+      actDef =
+        ActionDef
+          { name = unsafeNonEmptyText "Push Through"
+          , cost = Nothing
+          , effect = "Remove this card."
+          }
+      consCard =
+        ConsequenceCard
+          { name = unsafeNonEmptyText "Pinned"
+          , tags = Nothing
+          , passive = Nothing
+          , effects = Nothing
+          , severity = 1
+          , defeatsActor = False
+          , notes = Nothing
+          , rules = Just (RuleAction actDef :| [])
+          }
+      actor =
+        ActorState
+          { name = "Scout"
+          , actorType = "PC"
+          , coreState = emptyCoreCardState{hand = [r1]}
+          , tableState = TableState Map.empty [Identified consId consCard]
+          , spatial = SpatialState 0 0 1 Nothing Nothing
+          , plannedMove = Nothing
+          , plannedRank = Nothing
+          }
+      ((_, afterPlan, _), gen1) =
+        runState (runRWST (runGameM (planTableAction consId 0 [r1.id] Nothing)) dummyEnv actor) (mkStdGen 1)
+
+  assertEqual "Consequence action discovered" 1 (length (getActiveTableActions actor))
+  case afterPlan.coreState.planned of
+    Just (PTableAction tas Nothing) -> do
+      assertEqual "Consequence card id matches" consId tas.tableCardId
+      assertEqual "Consequence name matches" "Pinned" tas.tableCardName
+      assertEqual "Committed resource matches" [r1] tas.resources
+    other -> assertFailure $ "Expected PTableAction, got " <> show other
+
+  let ((_, afterReveal, _), _) =
+        runState (runRWST (runGameM revealPlannedActions) dummyEnv afterPlan) gen1
+  case afterReveal.coreState.revealed of
+    Just (RETableAction tas Nothing) ->
+      assertEqual "Revealed consequence action" "Pinned" tas.tableCardName
+    other -> assertFailure $ "Expected RETableAction, got " <> show other
 
 test_surprisedBlocked :: Assertion
 test_surprisedBlocked = do

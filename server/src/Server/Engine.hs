@@ -558,6 +558,7 @@ resetPCToExploration useVig = do
   modify $ #coreState . #hand .~ []
   modify $ #coreState . #planned .~ Nothing
   modify $ #coreState . #revealed .~ Nothing
+  modify $ #coreState . #surprised .~ False
   modify $ #coreState . #committedVigilance .~ False
   when useVig Logic.syncVigilanceToDial
 
