@@ -4,8 +4,7 @@
 >
 > **Related Documents:**
 >
-> - **Remaining Companion Patches:** [reading-the-cards-patch.md](reading-the-cards-patch.md)
-> - **Rollout & Deferred Work:** [deferred-work.md](deferred-work.md) — Downstream companion rules, card-schema/`Severity Table` migration, and open polish questions
+> - **Rollout & Deferred Work:** [deferred-work.md](deferred-work.md) — Downstream module audits, card-schema/`Severity Table` migration, and open polish questions
 > - [motivation-and-rationale.md](motivation-and-rationale.md) — Background on the double-hit problem and why Divert requires general Defend-from-Hand
 > - [evaluation-notes.md](evaluation-notes.md) — Historical bounded set-piece analyses
 > - [history.md](../../history.md#12-legacy-mechanic-defend-from-hand-fractional-thresholds) — Post-mortem of the early _Defend from Hand (Fractional Thresholds)_ generation
