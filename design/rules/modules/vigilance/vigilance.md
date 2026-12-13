@@ -24,7 +24,7 @@ You maintain a [[Vigilance]] level from `0` (at ease) to `4` (high alert). _(At 
 - **Peak Alertness (Vigilance `4`):** You walk on hair-trigger alert, drawing a full `4`-card opening hand when entering [[Crisis Time]] (and up to `4` cards against sudden hazards). Maintaining this tension expends `4` cards per hour, cycling a 24-card deck roughly every `6 hours` even without other exertion.
 - **Moderate Vigilance (`1`–`3`):** A balanced middle ground for extended exploration through uncertain territory, trading reaction speed against deck attrition.
 - **At Ease (Vigilance `0`):** Packs are slung comfortably and you are relaxing, chatting, or sleeping. [[Upkeep]] costs `0` cards, but if danger strikes suddenly you enter [[Crisis Time]] with an empty starting hand and draw `0` cards against sudden hazards—pushing you straight into consequence-causing deck flips.
-- **The Burden of Plate:** Because a [[Fatigue Cycle]] adds `2` + [[Burden]] [[Fatigue]] cards to your deck, heavily armored characters pay a much steeper price for high [[Vigilance]]. Knights naturally remove helms, stow shields, and lower [[Vigilance]] on safe roads while light scouts take point at higher alertness.
+- **The Burden of Plate:** Because a [[Fatigue Cycle]] adds `2` + [[Burden]] [[card:Fatigue]] cards to your deck, heavily armored characters pay a much steeper price for high [[Vigilance]]. Knights naturally remove helms, stow shields, and lower [[Vigilance]] on safe roads while light scouts take point at higher alertness.
 
 ---
 

@@ -2,9 +2,9 @@
 
 Every significant action in the game is associated with one of three [[Colors]]: [[Red]], [[Yellow]], or [[Blue]]. This [[Color]] represents the core approach of the action—forceful, finessed, or planned—and tells you which value on your cards to use.
 
-- **[[Red]]:** Force, Endurance, Presence, Passion, Dominion
-- **[[Yellow]]:** Speed, Precision, Perception, Cunning, Finesse
-- **[[Blue]]:** Intellect, Planning, Discipline, Lore, Intrigue
+- **{Red} Red:** Force, Endurance, Presence, Passion, Dominion
+- **{Yellow} Yellow:** Speed, Precision, Perception, Cunning, Finesse
+- **{Blue} Blue:** Intellect, Planning, Discipline, Lore, Intrigue
 
 ## Combat Pillar
 

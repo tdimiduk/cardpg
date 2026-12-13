@@ -17,7 +17,7 @@ When a player declares a goal or faces a hazard with meaningful stakes in [[Adve
 #### Setting [[Color]] and [[Strength]]
 
 - **[[Color]]** is determined by the nature of the character's approach—forceful ([[Red]]), fast or subtle ([[Yellow]]), or planned and disciplined ([[Blue]]). See [Colors of Action](colors-of-action.md) for detailed examples.
-- **[[Strength]]** sets the obstacle's difficulty on a single world-scale ladder spanning the full **Grounded Heroism** default (from starting characters averaging `~2.5`–`3` in a capable [[Color]] up through endgame heroes averaging `~6`–`7.5`). Use the **same scale for sudden hazards**:
+- **[[Strength]]** sets the obstacle's difficulty on a single world-scale ladder spanning the full Grounded Heroism default (from starting characters averaging `~2.5`–`3` in a capable [[Color]] up through endgame heroes averaging `~6`–`7.5`). Use the same scale for sudden hazards:
 
 | Difficulty         | [[Strength]] | What It Takes                                                            |
 | :----------------- | :----------- | :----------------------------------------------------------------------- |
@@ -31,7 +31,7 @@ When a player declares a goal or faces a hazard with meaningful stakes in [[Adve
 
   _Benchmarks & Modifiers:_ Treat each [[Strength]] value as the typical midpoint benchmark for that tier; nudge it up or down by roughly one card's worth (`±2`–`5`) for favorable tools, preparation, terrain, or worsening conditions. In **Strictly Grounded** campaigns (where masters peak around avg `~4.5`), slice off **Legendary** and **Mythic** as single-attempt targets—or use them to signal objectives that must be broken down into multiple steps, careful preparation, and situational alignment.
 
-- **Labor Tasks (No Consequences):** For grueling or routine work with no consequence risk—only deck spend and elapsed time—specify **"no [[Consequences]]"** and a time rate per card spent (e.g., _"Clear the rubble: [[Red]] `15`, no [[Consequences]], `10 minutes` per card spent"_). The character still draws up to `4` cards (and may play an [[Approach]]) and then flips additional cards consequence-free until meeting [[Strength]], converting every card spent into elapsed time and deck attrition. To calibrate [[Strength]], pick a benchmark from the ladder above or multiply `~3` by the expected cards for an ordinary worker (e.g., `~15` for an hour of steady work, `~40` for a grueling multi-hour haul); higher-tier characters simply finish the same job in fewer cards and less time.
+- **Labor Tasks (No Consequences):** For grueling or routine work with no consequence risk—only deck spend and elapsed time—specify "no [[Consequences]]" and a time rate per card spent (e.g., _"Clear the rubble: [[Red]] `15`, no [[Consequences]], `10 minutes` per card spent"_). The character still draws up to `4` cards (and may play an [[Approach]]) and then flips additional cards consequence-free until meeting [[Strength]], converting every card spent into elapsed time and deck attrition. To calibrate [[Strength]], pick a benchmark from the ladder above or multiply `~3` by the expected cards for an ordinary worker (e.g., `~15` for an hour of steady work, `~40` for a grueling multi-hour haul); higher-tier characters simply finish the same job in fewer cards and less time.
 
 **GM Note:** If a task seems too broad (e.g., _"I storm the castle"_), either work with the player to identify an immediate first step or assign a prohibitively high [[Strength]] (e.g., `200+`) to signal macro-scale difficulty.
 
@@ -236,5 +236,5 @@ _A wide, deep chasm splits the ancient hall. A single, crumbling stone bridge, s
 
 - **Secret:** Examining the bridge's architecture (Adventuring [[Challenge]], [[Blue]] `11`) reveals the keystone is an illusion; a nearby statue holds a hidden switch that activates a solid magical bridge.
 - **Adjudication:**
-  - _Rope/Grapple:_ Poor anchor points on the far side—add a _Falling Rocks_ consequence to the deck for this attempt.
+  - _Rope/Grapple:_ Poor anchor points on the far side—add a _Falling Rocks_ consequence to the consequence deck for this attempt.
   - _Climbing:_ Sheer, slick walls—Very Difficult Adventuring [[Challenge]] ([[Red]] or [[Yellow]] `18`–`20`).

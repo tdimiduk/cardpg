@@ -12,16 +12,16 @@ This optional module lets alert characters prepare a specific maneuver, spell, o
 
 While your [[Vigilance]] is at least `1`, you may keep up to `1` **[[Readied Card]]** face up on the table:
 
-1. **Prepare:** Outside of a [[Challenge]] or [[Crisis Time]], spend roughly one minute of quiet focus and expend `1` card from the top of your deck.
-2. **Search & Shuffle:** Return any previous [[Readied Card]] to your deck, search your deck for `1` card to place face up on the table as your [[Readied Card]], and shuffle your deck. _(If the card you want is in your expended pile, you may perform a voluntary [[Fatigue Cycle]]—shuffling your deck and expended pile together with [[Fatigue]]—before searching.)_
+1. **Prepare:** Outside of a [[Challenge]] or [[Crisis Time]], spend roughly one minute of quiet focus and [[expend]] `1` card from the top of your deck.
+2. **Search & Shuffle:** Return any previous [[Readied Card]] to your deck, search your deck for `1` card to place face up on the table as your [[Readied Card]], and shuffle your deck. _(If the card you want is in your [[Expended Pile]], you may perform a voluntary [[Fatigue Cycle]]—shuffling your deck and [[Expended Pile]] together with [[card:Fatigue]]—before searching.)_
 
 ### Using a Readied Card
 
-Whenever you draw one or more cards (forming a hand for an Adventuring [[Challenge]], entering [[Crisis Time]], or during a Crisis Plan Step), you may take your [[Readied Card]] into your hand in place of a card drawn from your deck.
+Whenever you draw one or more cards (forming a hand for an Adventuring [[Challenge]], entering [[Crisis Time]], or during a [[Crisis Time]] [[Plan Step]]), you may take your [[Readied Card]] into your hand in place of a card drawn from your deck.
 
 ### Upkeep
 
-During [[Upkeep]], if you still have a [[Readied Card]] on the table and set your [[Vigilance]] to `1` or higher for the upcoming stretch, you may expend `1` extra card from the top of your deck to keep it ready. Otherwise, shuffle it back into your deck.
+During [[Upkeep]], if you still have a [[Readied Card]] on the table and set your [[Vigilance]] to `1` or higher for the upcoming stretch, you may [[expend]] `1` extra card from the top of your deck to keep it ready. Otherwise, shuffle it back into your deck.
 
 ### Tactical Considerations
 

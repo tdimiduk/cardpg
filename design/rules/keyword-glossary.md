@@ -139,7 +139,7 @@ _(Optional module: [Readied Card](modules/vigilance/readied-card.md); requires [
 
 ### Action
 
-An active move declared during [[Crisis Time]] by playing an applicable card (including [[Attacks]], spells, maneuvers, or recovery actions) as a [[Stack]].
+An active move declared during [[Crisis Time]] by playing an applicable card from hand as a [[Stack]] (including [[Attacks]], spells, maneuvers, or recovery actions) or by committing cards from hand for an [[Action]] printed on a [[Table Card]].
 
 ### Stack
 
@@ -169,7 +169,7 @@ A keyworded card ability played as a [[Stack]] from your challenge hand when fac
 
 ### Task
 
-An [[Adventuring Time]] activity printed on a card (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual) or defined narratively. Performed by spending the listed time and meeting any requirements, resolving it as an Adventuring [[Challenge]] if the Task specifies a [[Color]] and [[Strength]].
+An [[Adventuring Time]] activity printed on a card (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual) or defined narratively. Initiated from any [[Table Card]] or any card in your deck or [[Expended Pile]] by spending the listed time and meeting any requirements, resolving it as an Adventuring [[Challenge]] if the Task specifies a [[Color]] and [[Strength]].
 
 ### Divert
 
@@ -179,7 +179,7 @@ An option in [[Crisis Time]] that lets a threatened actor cancel their committed
 
 ### Stance
 
-A persistent tactical posture remaining active across rounds until discarded or replaced.
+A persistent tactical posture remaining active across rounds until [[expended]] or replaced.
 
 ### Passive
 

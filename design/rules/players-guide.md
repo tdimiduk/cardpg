@@ -15,7 +15,7 @@ The cards you commit to pay an action's [[Cost]] matter just as much. Each one r
 [[Fatigue]] is the most common enemy in the game, and it attacks you in two distinct ways:
 
 - **The Cognitive Cost:** The cost is the draw itself. Where you should have drawn a new tactical option or perceived a battlefield opening, your exhausted mind came up blank.
-- **The Physical Cost:** Whether you play a [[Fatigue]] card from hand to defend, commit it to pay an action's [[Cost]], or flip it from your deck, its low value (`1`) directly degrades the result: your blow lands weaker, your parry is clumsier, and your aim wavers.
+- **The Physical Cost:** Whether you play a [[card:Fatigue]] card from hand to defend, commit it to pay an action's [[Cost]], or flip it from your deck, its low value (`1`) directly degrades the result: your blow lands weaker, your parry is clumsier, and your aim wavers.
 
 ---
 
@@ -26,7 +26,7 @@ The cards you commit to pay an action's [[Cost]] matter just as much. Each one r
 After a heavy exchange of attacks and defenses leaves you with a small hand, declaring **Pass** is a strong tactical choice rather than dead time. Passing lets you rebuild a defensive buffer, hold low-[[Cost]] openings to pounce when an ally creates an advantage, or gather cards for a decisive high-[[Cost]] [[Stack]].
 
 - **Windups Under Pressure:** Building a large hand makes you defensively formidable while you prepare, since every card in hand can soak incoming threats. However, an aggressive opponent can poke at you to force defensive plays, breaking up the [[Stack]] you were assembling, and unleashing a big [[Stack]] empties your hand on the round you swing.
-- **Low-Commitment Pressure:** Skirmishers and duelists often favor fast, low-[[Cost]] attacks (`Cost 0`–`1`), letting them keep applying pressure while holding `3`–`4` cards back as a steady defensive reserve.
+- **Low-Commitment Pressure:** Skirmishers and duelists often favor fast, low-[[Cost]] attacks ([[Cost]] `0`–`1`), letting them keep applying pressure while holding `3`–`4` cards back as a steady defensive reserve.
 
 ### 2. The "Shields Down" Dilemma & Hidden-Hand Bluffing
 
@@ -38,7 +38,7 @@ Every card in your hand is live defensive readiness: you can play any card from 
 
 ### 3. Defending Against Multiple Threats
 
-When you face multiple incoming threats in the same [[Resolve Step]], you allocate hand and diverted cards across all of them before flipping from your deck for any of them. This creates a sharp triage decision of how spend your cards across the attacks and where you may need to take something on your armor.
+When you face multiple incoming threats in the same [[Resolve Step]], you allocate hand and diverted cards across all of them before flipping from your deck for any of them. This creates a sharp triage decision of how to spend your cards across the attacks and where you may need to take something on your armor.
 
 ### 4. Dedicated [[Defend]] & Counter-Attack Cards
 
@@ -60,13 +60,13 @@ If your first `1` or `2` cards already meet the [[Strength]], stop drawing. Ever
 
 ### 2. Risky Attempts (Pushing Into Deck Flips)
 
-If you draw `4` cards and still fall short of the [[Strength]], you have exhausted what controlled effort can buy you. Choosing to flip blindly from your deck means overextending: lunging past your last solid hold, forcing stubborn pins under heavy torque, or pressing a reluctant noble past polite refusal. Blind flips escalates [[Severity]] until you break through or pull back.
+If you draw `4` cards and still fall short of the [[Strength]], you have exhausted what controlled effort can buy you. Choosing to flip blindly from your deck means overextending: lunging past your last solid hold, forcing stubborn pins under heavy torque, or pressing a reluctant noble past polite refusal. Blind flips escalate [[Severity]] until you break through or pull back.
 
 ### 3. Bailing Out & The Rhythm of Careful Work
 
 When the fiction allows a clean exit, you retain agency at every step:
 
 - **Stepping Back During Draws (`0` Consequences):** If your opening `1`–`2` draws come up weak on a tough task, you can stop before overcommitting: stepping back off a slick ledge, releasing tension on a lockpick, or gracefully ending a conversation before pushing a hard ask. You lose only the drawn cards and the time spent. _(High-commitment maneuvers such as leaping a chasm may lock you in after your first `1`–`2` cards; some blind attempts might allow no bail-out at all.)_
-- **Careful Retries vs. Rushing:** On static obstacles (unguarded locks, climbs, ciphers) where the situation stays open, backing off a weak start and trying again trades time and effort for chance at cleaner execution. This careful work is naturally bounded: you still cannot cleanly beat a [[Strength]] higher than your best `4` cards without risking flips, and every aborted start cycles cards toward a [[Fatigue Cycle]] and diluting your deck until you rest.
+- **Careful Retries vs. Rushing:** On static obstacles (unguarded locks, climbs, ciphers) where the situation stays open, backing off a weak start and trying again trades time and effort for chance at cleaner execution. This careful work is naturally bounded: you still cannot cleanly beat a [[Strength]] higher than your best `4`-card hand without risking flips, and every aborted start cycles cards toward a [[Fatigue Cycle]] and dilutes your deck until you rest.
 - **Mid-Flip Bail Out:** Once you start flipping, backing out still inflicts a [[Consequence]] for the flips taken so far, but taking a [[Severity 1]] or [[Severity 2]] scrape or setback is often far smarter than gambling on a [[Severity 4]] catastrophe.
 

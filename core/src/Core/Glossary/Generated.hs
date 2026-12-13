@@ -526,10 +526,14 @@ glossaryEntries =
           ( TextRun Nothing (unsafeNonEmptyText "An active move declared during ")
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " by playing an applicable card (including ")
-            , Wikilink (unsafeNonEmptyText "Attacks") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ", spells, maneuvers, or recovery actions) as a ")
+            , TextRun Nothing (unsafeNonEmptyText " by playing an applicable card from hand as a ")
             , Wikilink (unsafeNonEmptyText "Stack") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " (including ")
+            , Wikilink (unsafeNonEmptyText "Attacks") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ", spells, maneuvers, or recovery actions) or by committing cards from hand for an ")
+            , Wikilink (unsafeNonEmptyText "Action") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " printed on a ")
+            , Wikilink (unsafeNonEmptyText "Table Card") Nothing
             , TextRun Nothing (unsafeNonEmptyText ".")
             ]
           )
@@ -656,7 +660,11 @@ glossaryEntries =
             [ Wikilink (unsafeNonEmptyText "Adventuring Time") Nothing
             , TextRun Nothing (unsafeNonEmptyText " activity printed on a card (such as resting to clear ")
             , Wikilink (unsafeNonEmptyText "Fatigue") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ", treating an injury, or performing a ritual) or defined narratively. Performed by spending the listed time and meeting any requirements, resolving it as an Adventuring ")
+            , TextRun Nothing (unsafeNonEmptyText ", treating an injury, or performing a ritual) or defined narratively. Initiated from any ")
+            , Wikilink (unsafeNonEmptyText "Table Card") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " or any card in your deck or ")
+            , Wikilink (unsafeNonEmptyText "Expended Pile") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " by spending the listed time and meeting any requirements, resolving it as an Adventuring ")
             , Wikilink (unsafeNonEmptyText "Challenge") Nothing
             , TextRun Nothing (unsafeNonEmptyText " if the Task specifies a ")
             , Wikilink (unsafeNonEmptyText "Color") Nothing
@@ -704,7 +712,13 @@ glossaryEntries =
     , category = "Action Types & Card Keywords"
     , theme = Nothing
     , summary =
-        RichText (TextRun Nothing (unsafeNonEmptyText "A persistent tactical posture remaining active across rounds until discarded or replaced.") NE.:| [])
+        RichText
+          ( TextRun Nothing (unsafeNonEmptyText "A persistent tactical posture remaining active across rounds until ")
+          NE.:|
+            [ Wikilink (unsafeNonEmptyText "expended") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " or replaced.")
+            ]
+          )
     }
   ,   GlossaryEntry
     { canonical = "Passive"
