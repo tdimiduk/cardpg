@@ -42,20 +42,17 @@ For a rogue or skirmisher, passing does not mean standing idle—it represents s
 - **Pouncing on Ally Openings:** Saving cards ensures you hold a versatile spread of very fast, low-cost attacks (Cost 0–1) in hand. When an ally knocks a foe prone, shatters their shield, or pins their guard, you have the exact card ready to pounce on that immediate opening on the next round.
 - **Manufacturing Your Own Opening:** Big rogue attacks (Cost 5+) represent taking several rounds of intent observation and positioning to flank, wait out the enemy's rhythm, and line up a fatal assassination strike or precision backstab on your own terms.
 
-### 3. The "Shields Down" Dilemma & Defensive Buffers
+### 3. The "Shields Down" Dilemma & Hidden-Hand Bluffing
 
-A major tactical divide exists between heavily armored warriors and lightly armored specialists (rogues, mages):
+Every card in your hand is live defensive readiness: you can play any card from hand for its value in an attacker's [[Color]] with no deck flips. Because remaining hands are hidden, **your visible hand size is a constant tactical deterrent**:
 
-- **Heavy Armor Resilience:** A knight in heavy plate (whose armor provides a forgiving [[Severity Table]]) who spends their entire hand on a mighty attack can afford to take incoming blows via deck flips, turning multiple flips into at most a minor scrape.
-- **Light Armor Fragility:** An unarmored or lightly geared character (with no armor mitigation) who spends every card in hand goes completely **"shields down."** If targeted while empty-handed, every flipped card from their deck escalates [[Severity]] directly, risking catastrophic injury or incapacitation.
+- **The Empty-Hand Tell:** If you dump your entire hand into an [[Attack]] and leave `0` cards behind, opponents know you cannot soak their blow without [[Divert|diverting]] your own strike (canceling it and [[expending]] any unused diverted cards in the [[Cleanup Step]])—letting them commit with confidence.
+- **Holding a Reserve:** Keeping `1`–`2` cards back in hand forces opponents to respect the bluff when threatened actors simultaneously choose whether to [[Divert]]. They do not know whether you hold high cards in their attack's [[Color]] values or a [[Defend]] card ready to absorb their strike and trade cleanly.
+- **Armor & Refusing to Divert:** Unarmored characters face the default `1 / 2 / 3 / 4+` [[Severity]] curve where leaking even `2`–`3` flips causes serious trauma. Heavily armored characters with forgiving [[Severity Tables]] can deliberately refuse to [[Divert]], accepting that they can soak `2`–`3` flips on their harness to force ugly trades that lightly armored foes cannot afford.
 
-Because of this, smart rogues and spellcasters often save **more cards than the attack's printed Cost**. By building a larger hand, you retain a **defensive buffer**—keeping back a reaction card (like a lightning dodge, parry, or barrier ward) to protect yourself against disaster without aborting your buildup.
+### 4. Dedicated [[Defend]] & Counter-Attack Cards
 
-This creates a tense, dramatic decision each round: _Do you go "shields down" to throw your fireball or backstab right now, or pass one more round to keep a defensive buffer?_
-
-### 4. Defensive Readiness
-
-If your full hand is packed with [[Defend]] cards and other reactive abilities, you are adopting a calculated defensive posture. You are inviting your opponent's best shot, confident that you can absorb the blow from hand—leaving them overextended and vulnerable to a counter-attack on the following round when their own hand is depleted.
+Even though any card in hand can meet raw [[Strength]], dedicated [[Defend]] cards (such as parries, ripostes, evades, or shield walls) remain high-leverage tools. You can play up to one [[Defend]] [[Stack]] per incoming threat alongside raw cards from hand to add printed [[Strength]] modifiers, defend with an alternate [[Color]] (overcoming [[Color]] mismatch), or convert a clean defense into immediate counter-pressure.
 
 ## Navigating Adventuring Challenges
 

@@ -4,7 +4,7 @@
 >
 > **Related Documents:**
 >
-> - **Remaining Companion Patches:** [players-guide-patch.md](players-guide-patch.md) · [keyword-glossary-patch.md](keyword-glossary-patch.md) · [reading-the-cards-patch.md](reading-the-cards-patch.md)
+> - **Remaining Companion Patches:** [keyword-glossary-patch.md](keyword-glossary-patch.md) · [reading-the-cards-patch.md](reading-the-cards-patch.md)
 > - **Rollout & Deferred Work:** [deferred-work.md](deferred-work.md) — Downstream companion rules, card-schema/`Severity Table` migration, and open polish questions
 > - [motivation-and-rationale.md](motivation-and-rationale.md) — Background on the double-hit problem and why Divert requires general Defend-from-Hand
 > - [evaluation-notes.md](evaluation-notes.md) — Historical bounded set-piece analyses
