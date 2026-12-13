@@ -37,7 +37,7 @@ Neither grimdark misery nor consequence-free spectacle—grounded heroism spans 
 A character's fixed-size deck is their primary resource, integrating capability, immediate poise, and endurance into one physical engine:
 
 - **Training and Capabilities:** The numbers, techniques, and stances on the cards represent physical and mental conditioning. Advancement upgrades and refines cards within the deck.
-- **Active Poise and Focus:** Cards held in hand represent immediate balance, guard, attention, and fleeting tactical openings. Spending them is putting that potential to use and can model anerobic exertion, shifting you balance or focusing your attention on a narrow task.
+- **Active Poise and Focus:** Cards held in hand represent immediate balance, guard, attention, and fleeting tactical openings. Spending them puts that potential to use and can model anaerobic exertion, shifting your balance, or focusing your attention on a narrow task.
 - **Stamina, Scrambling, and Harm:** The face-down deck is the character's underlying reserve. Being pushed past active poise forces blind draws from that reserve, scrambling off-balance at escalating risk of concrete consequences, while sustained exertion gradually dilutes the deck with wear and fatigue.
 
 ### Presumption of Competence & Consequence-Driven Failure
@@ -92,7 +92,7 @@ Combat is fast, intense, and decisive. A high-stakes sprint where simultaneous c
 
 ### Exploration
 
-Exploration is driven by atmosphere, discovery, and endurance. It forces meaningful tradeoffs between maintaining sharp readiness for sudden danger and conserving stamina for the road ahead.
+Exploration is driven by atmosphere, discovery, and endurance. It forces meaningful tradeoffs over how much effort to commit to obstacles and opportunities now versus conserving stamina for the dangers ahead.
 
 ### Social
 
