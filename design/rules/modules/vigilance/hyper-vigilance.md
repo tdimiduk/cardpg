@@ -35,7 +35,7 @@ Standard [[Vigilance]] (`0` to `4`) reflects a seasoned traveler's sustainable a
 
 Hyper-Vigilance is an opt-in risk engine. It gives players a high-leverage choice when approaching known peril:
 
-- **The Reward (Tactical Dominance):** Starting Round 1 with 7 or 8 cards allows characters to immediately establish defensive stances, execute expensive Action Stacks, or unleash coordinated alpha-strikes before opponents can seize the initiative.
+- **The Reward (Tactical Dominance):** Starting Round 1 with 7 or 8 cards allows characters to immediately establish defensive stances, execute expensive [[Stacks]], or unleash coordinated alpha-strikes before opponents can seize the initiative.
 - **The Cost (Rapid Attrition):** Paying 6 cards every 30 minutes (12 cards per hour) exhausts a 24-card deck and triggers a [[Fatigue Cycle]] in **2 hours** of continuous watch, even with zero combat or obstacle checks.
 
 ### Pacing and Table Ergonomics
@@ -74,7 +74,7 @@ The party is stacked outside the iron doors of an ancient crypt. They hear chant
 1. **Setting Hyper-Vigilance:** Before opening the door, the Ranger and Warrior push their dials to **Vigilance 6** and each spend a minute and expend `1` card to place a readied weapon action face up on the table.
 2. **The Breach:** The Rogue picks the lock (resolving as an Adventuring [[Challenge]]). The doors swing open, revealing a crypt-ghoul priest and three thralls.
 3. **Round 1 Hand:** Both the Ranger and Warrior pick up their [[Readied Card]], draw 5 more cards to reach their Vigilance of 6, and draw their 2 Plan Step cards, starting Round 1 with **8 cards**.
-4. **Resolution:** The Ranger plays a Cost 2 Action Stack to loose a volley of two arrows immediately; the Warrior establishes an active Shield Stance and intercepts a charging thrall. They dominate the opening exchange.
+4. **Resolution:** The Ranger plays a [[Cost]] `2` [[Stack]] to loose a volley of two arrows immediately; the Warrior establishes an active Shield Stance and intercepts a charging thrall. They dominate the opening exchange.
 5. **The Aftermath:** The fight lasts 3 rounds. When tension breaks, both expend unused hand cards. They remain at **Vigilance 6** while searching the crypt until the 30-minute mark hits, pay their 6-card Hyper-Vigilance [[Upkeep]], and ease off to **Vigilance 2**, returning to the standard 1-hour interval.
 
 ### Example 2: The Sentry on the Parapet

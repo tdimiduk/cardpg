@@ -9,7 +9,7 @@ Tracks remaining downstream documentation, schema, card data, and mechanical pol
 - [x] [`design/rules/players-guide.md`](../../../../rules/players-guide.md) — Applied Crisis Time `Divert` & hidden-hand bluffing updates.
 - [x] [`design/rules/gamemaster-guide.md`](../../../../rules/gamemaster-guide.md) — Applied brute / `Divert` NPC tactics and simultaneous resolution updates.
 - [x] [`design/rules/reading-the-cards.md`](../../../../rules/reading-the-cards.md) — Applied example polish and aligned `Action Stack` → `Stack` wording.
-- [ ] [`design/rules/modules/`](../../../../rules/modules/) — Audit remaining modules (`narrative-actions.md`, `clocks-and-fronts.md`, `snap-check.md`, `vigilance/`) for any lingering `Action Stack`, `Impact`, `Defense`, or `General Action` references.
+- [x] [`design/rules/modules/`](../../../../rules/modules/) — Audited all modules (`narrative-actions.md`, `clocks-and-fronts.md`, `snap-check.md`, `vigilance/`) and updated lingering `Action Stack`, `Defend Action`, and `discard` references.
 - [ ] [`design/rules/keyword-glossary.md`](../../../../rules/keyword-glossary.md) — `Relentless` skipped and glossary wording cleaned up; decide whether to retire legacy aliases (`Defense`, `Active Defense`, `Reaction`, `Action Stack`) once card data is migrated.
 
 ---

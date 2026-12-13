@@ -13,16 +13,17 @@ When you want to perform an offensive maneuver or significant tactical action du
 ### How to Resolve a Narrative Action
 
 1. **Describe Your Action & Declare Color:** Describe what your character attempts and declare the [[Color]] that matches your approach:
-   - **Red:** Force, direct momentum, brute impact, or overpowering presence.
-   - **Yellow:** Speed, precision, deft maneuvering, balance, or trickery.
-   - **Blue:** Timing, tactical anticipation, discipline, or exploiting a observed pattern.
-2. **Play an Action Stack:** Choose how much effort you commit by playing a stack of **1 or more cards** from your hand face down. (The top card acts as your improvised action, and any additional cards serve as the committed effort/resource cost).
-3. **Determine Strength:** During the Resolve Step, reveal your stack:
-   - Add up the values of the declared [[Color]] across all cards in your stack.
-   - Add the **Strength modifier** assigned by the GM based on your tactical approach.
+   - **[[Red]]:** Force, direct momentum, brute impact, or overpowering presence.
+   - **[[Yellow]]:** Speed, precision, deft maneuvering, balance, or trickery.
+   - **[[Blue]]:** Timing, tactical anticipation, discipline, or exploiting an observed pattern.
+2. **Play a [[Stack]]:** Choose how much effort you commit by playing a [[Stack]] of **1 or more cards** from your hand face down during the [[Plan Step]]. (The top card acts as your improvised action, and any additional cards serve as the committed effort/resource [[Cost]].)
+3. **Determine [[Strength]]:** During the [[Resolve Step]], reveal your [[Stack]]:
+   - Add up the values of the declared [[Color]] across all cards in your [[Stack]].
+   - Add the **[[Strength]] modifier** assigned by the GM based on your tactical approach.
    - The result is your action's [[Strength]].
-4. **Resolution:** Your target defends against this Strength using standard Defend Action rules.
-5. **Expend Cards:** Once resolved, discard all cards in your stack to your expended pile.
+   - If threatened, you may [[Divert]] your committed [[Stack]] into defense as normal unless the GM rules the improvised maneuver is all-in.
+4. **Resolution:** Your target faces this as a [[Challenge]] in the declared [[Color]] and [[Strength]] using standard resolution rules.
+5. **[[Expend]] Cards:** During the [[Cleanup Step]], [[expend]] all cards in your [[Stack]] to your [[Expended Pile]].
 
 ---
 
@@ -56,4 +57,4 @@ Narrative actions should reward player ingenuity and environmental awareness wit
 > **Committed Stack:** Valen plays 2 cards from hand (both with a Red value of 3).  
 > **GM Ruling:** _"The guard is braced on cobblestones, but a heavy bench gives good leverage. Take a +1 modifier."_  
 > **Strength:** $3 + 3 + 1 = \mathbf{7}\text{ (Red)}$.  
-> **Resolution:** The guard must now defend against Strength 7 in Red using standard defense rules.
+> **Resolution:** The guard now faces a [[Red]] `7` [[Challenge]] using the standard resolution rules.

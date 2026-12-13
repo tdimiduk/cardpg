@@ -62,4 +62,4 @@ A party rides along a quiet trade road at [[Vigilance]] `1`. Forty minutes into 
 While creeping through a ruined watchtower, a rotted floorboard gives way—a sudden `Yellow 10` hazard.
 
 - The scout on point is at [[Vigilance]] `3` and draws up to `3` cards one at a time, hitting `Yellow 10` on the second card and clearing the drop cleanly with no [[Consequence]].
-- The heavy knight trailing behind at [[Vigilance]] `1` draws `1` card (`Yellow 3`), falls short, and flips `2` more cards from their deck to catch the ledge—suffering a `Severity 2` [[Consequence]] (mitigated by their armor's [[Severity Table]]).
+- The heavy knight trailing behind at [[Vigilance]] `1` draws `1` card (`Yellow 3`), falls short, and flips `2` more cards from their deck to catch the ledge—suffering a [[Severity 2]] [[Consequence]] (mitigated by their armor's [[Severity Table]]).
