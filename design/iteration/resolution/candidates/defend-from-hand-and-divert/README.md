@@ -1,10 +1,10 @@
 # Candidate Seed: Defend from Hand + Divert
 
-> **Status:** Core Rules Applied — Companion Guides & Data Rollout In Progress _(Core mechanics merged into [`design/rules/core.md`](../../../../rules/core.md) and [`design/rules/keyword-glossary.md`](../../../../rules/keyword-glossary.md); `core-rules-patch.md` retired.)_
+> **Status:** Adoption in progress. We have done iteration beyond this proposal to simplify things, so use care when applying rules updates that they are not using outdated rules._
 >
 > **Related Documents:**
 >
-> - **Remaining Companion Patches:** [gamemaster-guide-patch.md](gamemaster-guide-patch.md) · [players-guide-patch.md](players-guide-patch.md) · [keyword-glossary-patch.md](keyword-glossary-patch.md) · [reading-the-cards-patch.md](reading-the-cards-patch.md)
+> - **Remaining Companion Patches:** [players-guide-patch.md](players-guide-patch.md) · [keyword-glossary-patch.md](keyword-glossary-patch.md) · [reading-the-cards-patch.md](reading-the-cards-patch.md)
 > - **Rollout & Deferred Work:** [deferred-work.md](deferred-work.md) — Downstream companion rules, card-schema/`Severity Table` migration, and open polish questions
 > - [motivation-and-rationale.md](motivation-and-rationale.md) — Background on the double-hit problem and why Divert requires general Defend-from-Hand
 > - [evaluation-notes.md](evaluation-notes.md) — Historical bounded set-piece analyses

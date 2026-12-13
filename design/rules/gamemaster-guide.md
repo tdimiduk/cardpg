@@ -99,6 +99,9 @@ Adventuring [[Challenges]] scale beyond individual tasks. You can use a single [
 
 By framing the complex group maneuver as a single [[Challenge]], you maintain the game's narrative momentum while creating a tense, high-stakes moment that hinges on the designated leader's cool-headedness and planning. This approach applies to many group activities, such as "Sneak past the guards," "Sail through the storm," or "Coordinate a diversion."
 
+> [!NOTE]
+> **`[OPEN QUESTION]` Group Challenges & Helping Scaling:** Pending playtesting, GMs may adjudicate cooperative Adventuring [[Challenges]] according to the fiction—for example: (a) all participants draw cards and pool values against a scaled-up target [[Strength]], (b) helpers contribute `1` drawn card each to a leader's attempt while only the leader flips, (c) everyone flips on shared labor tasks, or (d) a spotter/assistant stretches the leader's [[Severity Table]] rather than adding raw [[Strength]].
+
 #### Adjudicating Narrative Actions
 
 Players can always perform a Narrative Action if they don't have a specific Action Card. While their Action Cards represent trained techniques for which they are prepared, a clever improvisation can be just as potent. Your role in setting the modifier is to reward creative play that engages with the world.
@@ -123,8 +126,10 @@ To make the world feel dynamic and alive, consider having antagonists enter a sc
 
 You can create a wide variety of opponents by adjusting their decks, armor, and [[Severity]] thresholds rather than adding new rules:
 
-- **Fragile Minions:** Treat weak mooks (such as goblins or untrained thugs) as taken out by **any [[Consequence]]** (`Severity 1+`) or by a single `Severity 2+` hit. They can still pose a real threat on offense when they commit cards to an attack, but a single solid blow removes them from the fight without requiring you to track lingering conditions.
-- **Armored or Tough Foes:** Give elite opponents armor or a forgiving [[Severity Table]] (shifting flip counts to lower [[Severity]]) so they can absorb glancing blows and stay in the fight across multiple exchanges.
+- **Fragile Minions:** Treat weak mooks (such as goblins or untrained thugs) as taken out by **any [[Consequence]]** ([[Severity 1]]+) or by a single [[Severity 2]]+ hit. They can still pose a real threat on offense when they commit cards to an [[Attack]], but a single solid blow removes them from the fight without requiring you to track lingering conditions.
+- **Brutes & Mindless Monsters (e.g., Troll, Golem, Undead):** Pair a forgiving [[Severity Table]] (e.g., `1–3` Minor · `4–6` Moderate · `7–9` Severe · `10+` Catastrophic) with a creature [[Table Card]] rule that prevents defending from hand and/or non-divertable [[Attacks]]. These foes soak flips and keep swinging, preventing monster stun-lock and forcing PCs to respect incoming heavy trades.
+- **Armored or Tough Foes:** Give stalwart opponents armor or a forgiving [[Severity Table]] (shifting flip counts to lower [[Severity]]) so they can absorb glancing blows, deliberately refuse to [[Divert]], and stay in the fight across multiple exchanges.
+- **Skilled Duelists & Elites:** Pair standard or armored [[Severity Tables]] with visible hand reserves, engaging PCs directly in the hidden-hand commit-or-[[Divert]] mind game.
 
 #### Managing NPC Decks
 
@@ -183,20 +188,23 @@ Crisis Time is for tense, high-stakes conflicts where every moment matters. It i
 
 #### Managing Simultaneous Resolution
 
-The core of Crisis Time is that all actions are declared and resolved simultaneously. This is crucial for keeping the game fast-paced and ensuring every player is engaged in the action of every round. As the GM, your procedure should be:
+The core of [[Crisis Time]] is that all actions are declared and resolved simultaneously. This keeps the game fast-paced and ensures every player is engaged every round. As the GM, your procedure should be:
 
-1. **Plan Step:** Announce the start of the round. All players (and you, for your NPCs) draw two cards and secretly decide on their action for the round.
-2. **Resolve Step:** Once everyone is ready, all actions are revealed at once. Go around the table, resolving each action's mechanics. Even though you resolve them sequentially for clarity, narrate the outcomes as if they all happened at the same time.
+1. **[[Plan Step]]:** Announce the start of the round. All players (and you, for your NPCs) draw `2` cards and secretly commit an [[Action]] [[Stack]] face down (choosing any target) or pass.
+2. **[[Resolve Step]]:** Once everyone is ready, reveal all committed [[Stacks]] and targets at once.
+   - **Simultaneous [[Divert]]:** Threatened actors—both PCs and NPCs—simultaneously decide whether to [[Divert]] their committed [[Stack]] into defense.
+   - **Resolve in Parallel:** Resolve all remaining actions and incoming [[Challenges]]. Targets allocate hand and diverted cards across incoming threats before flipping from their deck, and all suffered [[Consequences]] take effect simultaneously at the end of the step. Even when you walk through outcomes one by one for clarity, narrate them as happening together.
+3. **[[Cleanup Step]]:** Everyone [[expends]] all cards played, diverted, or flipped during the round and trims their hand to their [[Hand Limit]] (default `6`).
 
-GM Tip: Parallel Resolution
-With an experienced group, you can speed up the Resolve Step significantly. Announce all the NPC attacks and then hand the resolution of each attack to the targeted player. While they are flipping cards to defend themselves, you can resolve the outcomes of the players' attacks against your NPCs. Once all the mechanical results are in, you can pause, gather the outcomes, and narrate the entire chaotic round in one go, putting a "spotlight" on the most dramatic moments.
+> [!TIP]
+> **Parallel Resolution:** With an experienced group, you can speed up the [[Resolve Step]] significantly. Once reveals and any simultaneous [[Divert]] choices are locked in, announce the final [[Color]] and [[Strength]] of each NPC [[Attack]] and let targeted players allocate cards from hand and flip from their decks while you resolve remaining player [[Attacks]] against your NPCs. Once all mechanical results are in, gather the outcomes and narrate the chaotic round in one go, spotlighting the most dramatic moments.
 
 #### NPC Decision-Making
 
-An NPC's hand of cards represents their available tactical options and current focus. Use the way they play these cards to express their intelligence and personality.
+An NPC's hand of cards represents their available tactical options and current focus. Use how they commit cards, hold reserves, and [[Divert]] to express their intelligence and personality:
 
-- **For simple or aggressive foes (like beasts or mooks):** Play their actions as soon as they can. If a goblin draws an Attack card and has enough cards in hand to play it, it will. This makes them predictable but relentless, and it's fast for you to run. Their nature is expressed through the limited, aggressive actions in their deck.
-- **For cunning or disciplined foes (like a bandit captain or an elite guard):** Use more advanced tactics. A cunning foe might hold onto a powerful Attack card, waiting to draw the right cards to support it for a devastating blow. They might pass a turn to build up their hand, or hold back a key defensive card for a critical moment. This is where you can engage in the same hand-management puzzle as the players, making these NPCs feel like thinking, dangerous opponents.
+- **Mindless or Aggressive Foes (beasts, mooks, brutes):** Play [[Actions]] as soon as they can—if a goblin draws an [[Attack]] card and can pay its [[Cost]], it swings. Favor non-divertable [[Attacks]] (or simply refuse to [[Divert]]), relying on numbers or forgiving [[Severity Tables]] to pressure PCs into burning their hands defensively. This makes them predictable, relentless, and fast to run.
+- **Cunning or Disciplined Foes (bandit captains, elite guards, duelists):** Play the full hand-management and [[Divert]] mind game. Hold `1`–`2` cards in hand as a visible deterrent—forcing PCs to respect that the foe can absorb a blow from hand rather than diverting—pass a round to set up a decisive [[Stack]], or hold back a key [[Defend]] card for a critical reversal.
 
 ### 2.3. The Flexible Resolution Scale: Your Pacing Tool
 
