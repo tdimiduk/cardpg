@@ -96,7 +96,7 @@ glossaryEntries =
     }
   ,   GlossaryEntry
     { canonical = "Challenge"
-    , aliases = ["Challenge Action", "Facing a Challange", "Face a Challenge", "Face the Challenge"]
+    , aliases = ["Challenge Action", "Facing a Challenge", "Face a Challenge", "Face the Challenge"]
     , slug = "challenge"
     , category = "Action Resolution"
     , theme = Nothing
@@ -130,7 +130,7 @@ glossaryEntries =
           ( TextRun Nothing (unsafeNonEmptyText "How strong or powerful an action or hazard is. Set by a character's action card, a challenge card, or GM adjudication. The character facing the ")
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Challenge") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " must meet it's ")
+            , TextRun Nothing (unsafeNonEmptyText " must meet its ")
             , Wikilink (unsafeNonEmptyText "Strength") Nothing
             , TextRun Nothing (unsafeNonEmptyText ".")
             ]
@@ -144,9 +144,11 @@ glossaryEntries =
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "Cards or setbacks suffered when a resolution with flipped cards. In combat and lethal hazards, consequences represent tactical disruption or physical trauma")
+          ( TextRun Nothing (unsafeNonEmptyText "Cards or setbacks suffered when resolving a ")
           NE.:|
-            [ Break
+            [ Wikilink (unsafeNonEmptyText "Challenge") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " requires flipping cards from your deck. In combat and lethal hazards, consequences represent tactical disruption or physical trauma")
+            , Break
             , TextRun Nothing (unsafeNonEmptyText " in non-lethal ")
             , Wikilink (unsafeNonEmptyText "Challenges") Nothing
             , TextRun Nothing (unsafeNonEmptyText ", they represent collateral costs, lost time, damaged tools, or hard task failure.")
@@ -667,7 +669,9 @@ glossaryEntries =
             [ Wikilink (unsafeNonEmptyText "Crisis Time") Nothing
             , TextRun Nothing (unsafeNonEmptyText " that lets a threatened actor cancel their committed ")
             , Wikilink (unsafeNonEmptyText "Action") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " during a single simultaneous divert step (unless the card's rules text says otherwise) to focus on defense. Cards from the diverted ")
+            , TextRun Nothing (unsafeNonEmptyText " after simultaneous reveals in the ")
+            , Wikilink (unsafeNonEmptyText "Resolve Step") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " (unless the card's rules text says otherwise) to focus on defense. Cards from the diverted ")
             , Wikilink (unsafeNonEmptyText "Stack") Nothing
             , TextRun Nothing (unsafeNonEmptyText " remain available to play toward weathering incoming ")
             , Wikilink (unsafeNonEmptyText "Challenges") Nothing

@@ -24,7 +24,7 @@ One of the game's [[Colors]]. The color of Intellect, Planning, Discipline, Lore
 
 ### Challenge
 
-_Aliases: Challenge Action, Facing a Challange, Face a Challenge, Face the Challenge_
+_Aliases: Challenge Action, Facing a Challenge, Face a Challenge, Face the Challenge_
 
 Any situation an actor finds themselves in where they are at risk or attempting to accomplish a goal. The character facing a challenge will see a [[Strength]] describing how difficult or dangerous the challenge is, and a [[Color]] describing the kind or nature. Resolving an action costs stamina (cards) and, depending on how well it goes for you, may impose persistent consequences or injuries.
 
@@ -32,11 +32,11 @@ Making an [[Attack]] creates a Challenge that the target of the attacker must fa
 
 ### Strength
 
-How strong or powerful an action or hazard is. Set by a character's action card, a challenge card, or GM adjudication. The character facing the [[Challenge]] must meet it's [[Strength]].
+How strong or powerful an action or hazard is. Set by a character's action card, a challenge card, or GM adjudication. The character facing the [[Challenge]] must meet its [[Strength]].
 
 ### Consequence
 
-Cards or setbacks suffered when a resolution with flipped cards. In combat and lethal hazards, consequences represent tactical disruption or physical trauma; in non-lethal [[Challenges]], they represent collateral costs, lost time, damaged tools, or hard task failure.
+Cards or setbacks suffered when resolving a [[Challenge]] requires flipping cards from your deck. In combat and lethal hazards, consequences represent tactical disruption or physical trauma; in non-lethal [[Challenges]], they represent collateral costs, lost time, damaged tools, or hard task failure.
 
 ### Severity
 
@@ -175,7 +175,7 @@ An [[Adventuring Time]] activity printed on a card (such as resting to clear [[F
 
 _Aliases: Divert-to-Defend_
 
-An option in [[Crisis Time]] that lets a threatened actor cancel their committed [[Action]] during a single simultaneous divert step (unless the card's rules text says otherwise) to focus on defense. Cards from the diverted [[Stack]] remain available to play toward weathering incoming [[Challenges]] (such as [[Attacks]]) that round; any unused cards are [[expended]] during the [[Cleanup Step]].
+An option in [[Crisis Time]] that lets a threatened actor cancel their committed [[Action]] after simultaneous reveals in the [[Resolve Step]] (unless the card's rules text says otherwise) to focus on defense. Cards from the diverted [[Stack]] remain available to play toward weathering incoming [[Challenges]] (such as [[Attacks]]) that round; any unused cards are [[expended]] during the [[Cleanup Step]].
 
 ### Stance
 
