@@ -35,7 +35,6 @@ import Core.Primitives (ActorId (..), CardInstanceId, Identified (..))
 import Core.Rules.Action (ActionDef)
 import Core.State
   ( ActiveChallenge (..)
-  , ActiveChallengeResolution (..)
   , ActorState (..)
   , CoreCardState (..)
   , MapMode (..)
@@ -62,7 +61,11 @@ import Frontend.Game.VigilanceTableau (vigilanceTableauWidget)
 
 import Frontend.Game.Planning (StagingState)
 import Frontend.Game.Sidebar (ViewMode (..), sidebarWidget)
-import Frontend.Game.SidebarRight (getActiveDefenseTarget, sidebarRightWidget)
+import Frontend.Game.SidebarRight
+  ( getActiveDefenseTarget
+  , getIncomingDefenseTargets
+  , sidebarRightWidget
+  )
 import Frontend.Rules.Viewer (rulesViewerModalWithTab)
 
 import Frontend.Style.Common (Style, classNames, componentS, divS, elS, textGoldBright)
@@ -707,36 +710,22 @@ defenseModalWidget initialActorId selectedActorId resumeDefenseEvt openDefenseEv
               resumeDefenseEvt
 
       -- Defense modal state: Nothing = closed, Just target = open
-      --
-      -- When a challenge is clicked, we check if the selected actor already has
-      -- an active defense. If so, we redirect to that defense (conflict detection)
+      -- Multi-threat allocation: clicking any active challenge or switching threat tabs
+      -- opens that threat directly without blocking on other active defenses.
+      let selectThreatEvt =
+            fmapMaybe (\case SelectThreatTarget t -> Just (Just t); _ -> Nothing) defenseWidgetEvt
       defenseTargetDyn <-
         holdDyn Nothing $
           leftmost
-            [ Just
-                <$> attachWith
-                  ( \(mActorId, actorsMap) newTarget ->
-                      -- Conflict detection: if actor is already defending a different challenge,
-                      -- open that defense instead.
-                      let mActiveDefense = do
-                            actorId <- mActorId
-                            actorState <- Map.lookup actorId actorsMap
-                            _defending <- actorState.coreState.defending
-                            pure (actorState, _defending)
-                       in case mActiveDefense of
-                            Just (_actorState, defending) ->
-                              if defending.activeChallenge.id /= newTarget.challenge.id
-                                then -- Actor is defending a different challenge — keep active defense
-                                  newTarget{challenge = defending.activeChallenge}
-                                else newTarget
-                            Nothing -> newTarget
-                  )
-                  (current (zipDyn selectedActorId actorsMapDyn))
-                  openDefenseEvt
+            [ Just <$> openDefenseEvt
+            , selectThreatEvt
             , autoOpenEvt
             , manualResumeEvt
             , Nothing <$ closePanelEvt
             ]
+
+      let incomingThreatsDyn =
+            ffor3 selectedActorId actorsMapDyn logsDyn getIncomingDefenseTargets
 
       let defenseModeDyn = ffor2 defenseTargetDyn currentActorDyn $ \mTarget mActor ->
             maybe False (isDefenseStagingActive mTarget) mActor
@@ -776,6 +765,7 @@ defenseModalWidget initialActorId selectedActorId resumeDefenseEvt openDefenseEv
                     )
                     defenseWidgetEvt
               , ClearDefenseStaging <$ updated selectedActorId
+              , ClearDefenseStaging <$ updated (fmap (fmap (.challenge.id)) defenseTargetDyn)
               , ClearDefenseStaging <$ ffilter not (updated defenseModeDyn)
               , SanitizeDefenseStaging <$> fmapMaybe id (updated currentActorDyn)
               ]
@@ -833,7 +823,7 @@ defenseModalWidget initialActorId selectedActorId resumeDefenseEvt openDefenseEv
       let renderDefense target actorId actorState = do
             let actorStateDyn = ffor actorsMapDyn $ \m ->
                   fromMaybe actorState (Map.lookup actorId m)
-            defenseWidget (constDyn target) actorStateDyn defenseStagingDyn
+            defenseWidget (constDyn target) incomingThreatsDyn actorStateDyn defenseStagingDyn
 
       let initialWidget = case initialTrigger of
             (Just target, Just actorId)
@@ -866,6 +856,9 @@ defenseModalWidget initialActorId selectedActorId resumeDefenseEvt openDefenseEv
         Just (Req.StopFormingHand actorId target.challenge.id)
       BailOutAction cid ->
         Just (Req.BailOutChallenge actorId cid)
+      LockAllocationAction ->
+        Just (Req.LockDefenseAllocation actorId)
+      SelectThreatTarget _ -> Nothing
       CommitStagedHand -> Nothing
       UnstageCard _ -> Nothing
       PromoteCardToStack _ -> Nothing

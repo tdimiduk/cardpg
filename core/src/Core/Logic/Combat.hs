@@ -228,11 +228,11 @@ computeChallengeResolutionDetails
   -> ActorState
   -> ChallengeResolutionDetails
 computeChallengeResolutionDetails mChallenge ActorState{coreState, tableState} =
-  let mRes = case coreState.defending of
-        Just res
-          | isNothing mChallenge || Just res.activeChallenge.id == fmap (.id) mChallenge ->
-              Just res
-        _ -> Nothing
+  let mRes = case mChallenge of
+        Just ch -> Map.lookup ch.id coreState.defending
+        Nothing -> case Map.elems coreState.defending of
+          [single] -> Just single
+          _ -> Nothing
 
       effChallenge = mChallenge <|> fmap (.activeChallenge) mRes
       hCards = maybe [] (.handCards) mRes

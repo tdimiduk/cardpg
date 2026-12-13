@@ -9,6 +9,9 @@ module Server.Engine
   , beginNextCrisisRound
   , actorsExceedingHandLimit
   , revealPlannedActions
+  , eligibleDivertActors
+  , resolveDivertPhase
+  , incomingThreatsFor
   , autoPlanForNPCs
   , transitionToCrisis
   , transitionToCrisisWithOptions
@@ -126,8 +129,17 @@ cleanupCrisisRound game = foldM step (game, [], []) (Map.keys game.actors)
       (maybeMoveEvents, gAfterMove) <- runActorAction actorId Logic.applyPlannedMove gAfterDefense
       let movEvents = maybe [] (map (ActorGameEvent (Just actorId))) maybeMoveEvents
 
-      -- 3. Expend Planned Actions
-      (maybeExpendEvents, gAfterExpend) <- runActorAction actorId Logic.expendPlannedActions gAfterMove
+      -- 3. Expend Planned Actions & Unused Diverted Pool
+      (maybeExpendEvents, gAfterExpend) <-
+        runActorAction
+          actorId
+          ( do
+              Logic.expendPlannedActions
+              Logic.expendDivertedPool
+              modify $ #coreState . #divertChoice .~ Nothing
+              modify $ #coreState . #defenseAllocationLocked .~ False
+          )
+          gAfterMove
       let disEvents = maybe [] (map (ActorGameEvent (Just actorId))) maybeExpendEvents
 
       -- 4. Clear surprise flag & auto-trim non-PC hands to Hand Limit
@@ -175,6 +187,46 @@ beginNextCrisisRound game = foldM step (game, [], []) (Map.keys game.actors)
           Just actor -> return (gAfterDraw, updates ++ [StateUpdate actorId actor], events ++ drwEvents)
           Nothing -> return (gAfterDraw, updates, events ++ drwEvents)
         else return (gAfterDraw, updates, events ++ drwEvents)
+
+-- | Active revealed incoming Attack/Challenge threats targeting a specific actor.
+incomingThreatsFor :: ActorId -> GameState -> [ActiveChallenge]
+incomingThreatsFor targetId game =
+  [ chal
+  | (aid, act) <- Map.toList game.actors
+  , aid /= targetId
+  , Just (REChallenge chal) <- [act.coreState.revealed]
+  , chal.target == Just targetId
+  ]
+
+-- | Actors eligible to Divert during Crisis Resolve Step:
+-- non-defeated actors who have a divertable committed stack AND face at least one
+-- revealed threat from another actor (targeting them or untargeted).
+eligibleDivertActors :: GameState -> [ActorId]
+eligibleDivertActors game =
+  [ aid
+  | (aid, act) <- Map.toList game.actors
+  , not (Logic.isDefeated act)
+  , Just plan <- [act.coreState.planned]
+  , Logic.isDivertablePlan plan
+  , any (isThreatTo aid) (Map.toList game.actors)
+  ]
+  where
+    isThreatTo targetId (otherId, otherAct) =
+      otherId /= targetId
+        && case otherAct.coreState.revealed of
+          Just (REChallenge chal) -> chal.target == Just targetId || isNothing chal.target
+          _ -> False
+
+-- | Simultaneously apply all actors' recorded Divert decisions and clear divertChoice flags.
+resolveDivertPhase :: GameState -> State StdGen (GameState, [StateUpdate], [ActorGameEvent])
+resolveDivertPhase game = foldM step (game, [], []) (Map.keys game.actors)
+  where
+    step (g, updates, events) actorId = do
+      (maybeEvents, g') <- runActorAction actorId Logic.applyDivertDecision g
+      let actEvents = maybe [] (map (ActorGameEvent (Just actorId))) maybeEvents
+      case Map.lookup actorId g'.actors of
+        Just act -> pure (g', updates ++ [StateUpdate actorId act], events ++ actEvents)
+        Nothing -> pure (g', updates, events ++ actEvents)
 
 -- | Non-defeated PCs currently holding more cards than defaultHandLimit (6).
 actorsExceedingHandLimit :: GameState -> [(ActorId, ActorState)]
@@ -554,8 +606,13 @@ commitVigilanceToCrisis = do
 resetPCToExploration :: (RandomGen g) => Bool -> GameM g ()
 resetPCToExploration useVig = do
   handCards <- use (#coreState . #hand)
-  modify $ #coreState . #expended %~ (handCards ++)
+  divCards <- use (#coreState . #divertedPool)
+  modify $ #coreState . #expended %~ ((handCards ++ divCards) ++)
   modify $ #coreState . #hand .~ []
+  modify $ #coreState . #divertedPool .~ []
+  modify $ #coreState . #divertChoice .~ Nothing
+  modify $ #coreState . #defenseAllocationLocked .~ False
+  modify $ #coreState . #defending .~ Map.empty
   modify $ #coreState . #planned .~ Nothing
   modify $ #coreState . #revealed .~ Nothing
   modify $ #coreState . #surprised .~ False
@@ -591,7 +648,10 @@ freshActorState template actName x y mHandSize = do
             , hand = finalHand
             , expended = []
             , planned = Nothing
-            , defending = Nothing
+            , defending = Map.empty
+            , divertedPool = []
+            , divertChoice = Nothing
+            , defenseAllocationLocked = False
             , revealed = Nothing
             }
       , tableState = template.tableState{assets = freshAssets}

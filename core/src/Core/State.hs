@@ -234,10 +234,19 @@ data RevealedEffect
   = REPass
   | REChallenge ActiveChallenge
   | RETableAction TableActionStack (Maybe ActorId)
+  | REDiverted
   | REInvalid Text
   deriving stock (Show, Eq, Generic)
 
 $(deriveJSON cardpgJsonDef ''RevealedEffect)
+
+data DivertDecision
+  = DivertKeep
+  | DivertToDefense
+  | DivertRedacted
+  deriving stock (Show, Eq, Ord, Generic)
+
+$(deriveJSON cardpgJsonDef ''DivertDecision)
 
 data ActiveChallengeResolution = ActiveChallengeResolution
   { activeChallenge :: ActiveChallenge
@@ -288,7 +297,10 @@ data CoreCardState = CoreCardState
   , hand :: [CardInstance CoreCard] -- User-defined order
   , expended :: [CardInstance CoreCard] -- Top is head (most recently expended)
   , planned :: Maybe PlannedAction
-  , defending :: Maybe ActiveChallengeResolution -- Currently committed to a challenge resolution
+  , defending :: Map ChallengeId ActiveChallengeResolution -- Per-threat active challenge resolutions
+  , divertedPool :: [CardInstance CoreCard] -- Temporary cards from a diverted stack (usable alongside hand for defense; expended in Cleanup)
+  , divertChoice :: Maybe DivertDecision -- Simultaneous Divert choice during Crisis Divert phase
+  , defenseAllocationLocked :: Bool -- True once hand/diverted allocation is locked across all threats for deck flips
   , inPlay :: Map CardInstanceId (CardInstance CoreCard, CorePlayState) -- Buffs, Stances, Attached effects
   , revealed :: Maybe RevealedEffect
   , vigilanceDial :: Int
@@ -307,7 +319,18 @@ instance FromJSON CoreCardState where
     hand <- o .: "hand"
     expended <- o .: "expended" <|> o .: "discard"
     planned <- o .:? "planned"
-    defending <- o .:? "defending"
+    mDefVal <- o .:? "defending"
+    defending <- case mDefVal of
+      Nothing -> pure M.empty
+      Just Null -> pure M.empty
+      Just v@(Object obj)
+        | KM.member "activeChallenge" obj -> do
+            res <- parseJSON v
+            pure $ M.singleton res.activeChallenge.id res
+      Just v -> parseJSON v
+    divertedPool <- o .:? "divertedPool" .!= []
+    divertChoice <- o .:? "divertChoice"
+    defenseAllocationLocked <- o .:? "defenseAllocationLocked" .!= False
     inPlay <- o .:? "inPlay" .!= M.empty
     revealed <- o .:? "revealed"
     vigilanceDial <- o .:? "vigilanceDial" .!= 2
@@ -324,7 +347,10 @@ emptyCoreCardState =
     , hand = []
     , expended = []
     , planned = Nothing
-    , defending = Nothing
+    , defending = M.empty
+    , divertedPool = []
+    , divertChoice = Nothing
+    , defenseAllocationLocked = False
     , inPlay = M.empty
     , revealed = Nothing
     , vigilanceDial = 2
@@ -437,6 +463,12 @@ data GameEvent
     ChallengeBailedOut ActiveChallenge Int
   | -- | Adventuring Task initiated (task label, optional challenge)
     TaskInitiated Text (Maybe ActiveChallenge)
+  | -- | Simultaneous Crisis Divert decision recorded
+    DivertDecisionMade DivertDecision
+  | -- | Committed stack diverted into temporary defense pool
+    ActionDiverted PlannedAction [CardInstance CoreCard]
+  | -- | Multi-threat defense allocation locked before deck flips
+    DefenseAllocationLocked
   deriving stock (Show, Eq, Generic)
 
 $(deriveJSON cardpgJsonDef ''GameEvent)

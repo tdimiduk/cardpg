@@ -59,6 +59,9 @@ import Server.Engine
   , beginNextCrisisRound
   , cleanupCrisisRound
   , concludeRound
+  , eligibleDivertActors
+  , incomingThreatsFor
+  , resolveDivertPhase
   , revealPlannedActions
   , runActorAction
   , transitionToCrisis
@@ -96,14 +99,52 @@ processCommand cmd game =
   case cmd of
     StartResolution -> do
       (newGame, events) <- revealPlannedActions game
-      let resolvedGame = newGame & #phase .~ Resolution
+      let nextPhase =
+            if newGame.playMode == ModeCrisis && not (null (eligibleDivertActors newGame))
+              then Divert
+              else Resolution
+          resolvedGame = newGame & #phase .~ nextPhase
       let payloads =
             concatMap
               (\(ActorGameEvent aid evt) -> eventToLogs aid evt resolvedGame)
               events
       newLogs <- mapM (\(p, aid) -> mkLogEntry (resolveSender aid game) p) payloads
-      let finalGame = resolvedGame & #history %~ (++ newLogs)
-      return (finalGame, Right [], events, newLogs)
+      divertLogs <-
+        if nextPhase == Divert
+          then do
+            l <-
+              mkLogEntry
+                SenderSystem
+                ( LogInfo
+                    "Divert Step: Threatened actors may simultaneously choose to Keep or Divert their revealed stack."
+                )
+            pure [l]
+          else pure []
+      let allLogs = newLogs ++ divertLogs
+          finalGame = resolvedGame & #history %~ (++ allLogs)
+      return (finalGame, Right [], events, allLogs)
+    SetDivertDecision tid decision ->
+      if game.phase /= Divert
+        then return (game, Left "Divert decisions can only be made during the Divert phase.", [], [])
+        else runStandard tid (Logic.setDivertDecision decision)
+    FinishDivert ->
+      if game.phase /= Divert
+        then return (game, Left "Not currently in the Divert phase.", [], [])
+        else do
+          (divertedGame, updates, events) <- resolveDivertPhase game
+          let resolvedGame = divertedGame & #phase .~ Resolution
+              payloads =
+                concatMap
+                  (\(ActorGameEvent aid evt) -> eventToLogs aid evt resolvedGame)
+                  events
+          newLogs <- mapM (\(p, aid) -> mkLogEntry (resolveSender aid game) p) payloads
+          resLog <-
+            mkLogEntry SenderSystem (LogInfo "Divert Step complete. Allocate defense across incoming threats.")
+          let allLogs = newLogs ++ [resLog]
+              finalGame = resolvedGame & #history %~ (++ allLogs)
+          return (finalGame, Right updates, events, allLogs)
+    LockDefenseAllocation tid ->
+      runStandard tid Logic.lockDefenseAllocation
     EndRound -> do
       case game.playMode of
         ModeAdventuring -> do
@@ -315,29 +356,44 @@ processCommand cmd game =
         Nothing -> runStandard tid (return ())
     Defend tid cid ->
       case findChallengeById cid game.history of
-        Just challenge -> do
-          (maybeEvents, newGame) <- runActorAction tid (Logic.flipCardForChallenge challenge) game
-          case maybeEvents of
+        Just challenge ->
+          case Map.lookup tid game.actors of
             Nothing -> return (game, Right [], [], [])
-            Just events -> do
-              let updatedActorState = case Map.lookup tid newGame.actors of
-                    Just a -> a
-                    Nothing -> error "Actor missing after update"
-                  actorEvents = map (ActorGameEvent (Just tid)) events
-                  stateUpdates = [StateUpdate tid updatedActorState]
-                  payloads = concatMap (\evt -> eventToLogs (Just tid) evt newGame) events
-              newLogs <- mapM (\(p, aid) -> mkLogEntry (resolveSender aid game) p) payloads
-              let finalWorldState = case newGame.worldState of
-                    Just ws
-                      | Just tp <- ws.activeTeamworkChallenge
-                      , tp.activeChallenge.id == cid ->
-                          let flippedCards = [c | CardFlippedForChallenge _ c <- events]
-                              (ws', _isComplete, _extraDur) =
-                                LogicExpl.contributeToTeamworkChallenge updatedActorState.name flippedCards ws
-                           in Just ws'
-                    other -> other
-                  finalGame = (newGame & #worldState .~ finalWorldState) & #history %~ (++ newLogs)
-              return (finalGame, Right stateUpdates, actorEvents, newLogs)
+            Just actor ->
+              let isMultiThreatCrisis =
+                    game.playMode == ModeCrisis
+                      && (length (incomingThreatsFor tid game) > 1 || Map.size actor.coreState.defending > 1)
+               in if isMultiThreatCrisis && not actor.coreState.defenseAllocationLocked
+                    then
+                      return
+                        ( game
+                        , Left "Lock defense allocation across all incoming threats before flipping from deck."
+                        , []
+                        , []
+                        )
+                    else do
+                      (maybeEvents, newGame) <- runActorAction tid (Logic.flipCardForChallenge challenge) game
+                      case maybeEvents of
+                        Nothing -> return (game, Right [], [], [])
+                        Just events -> do
+                          let updatedActorState = case Map.lookup tid newGame.actors of
+                                Just a -> a
+                                Nothing -> error "Actor missing after update"
+                              actorEvents = map (ActorGameEvent (Just tid)) events
+                              stateUpdates = [StateUpdate tid updatedActorState]
+                              payloads = concatMap (\evt -> eventToLogs (Just tid) evt newGame) events
+                          newLogs <- mapM (\(p, aid) -> mkLogEntry (resolveSender aid game) p) payloads
+                          let finalWorldState = case newGame.worldState of
+                                Just ws
+                                  | Just tp <- ws.activeTeamworkChallenge
+                                  , tp.activeChallenge.id == cid ->
+                                      let flippedCards = [c | CardFlippedForChallenge _ c <- events]
+                                          (ws', _isComplete, _extraDur) =
+                                            LogicExpl.contributeToTeamworkChallenge updatedActorState.name flippedCards ws
+                                       in Just ws'
+                                other -> other
+                              finalGame = (newGame & #worldState .~ finalWorldState) & #history %~ (++ newLogs)
+                          return (finalGame, Right stateUpdates, actorEvents, newLogs)
         Nothing -> runStandard tid (return ())
     EndDefense tid ->
       runStandard
@@ -470,10 +526,7 @@ processCommand cmd game =
                 newLogs <- mapM (\(p, aid) -> mkLogEntry (resolveSender aid game) p) payloads
                 let anyStillDefending =
                       any
-                        ( \a -> case a.coreState.defending of
-                            Just res -> res.activeChallenge.id == cid
-                            Nothing -> False
-                        )
+                        (\a -> Map.member cid a.coreState.defending)
                         (Map.elems newGame.actors)
                     finalWorldState = case newGame.worldState of
                       Just ws

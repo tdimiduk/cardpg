@@ -12,6 +12,7 @@ module Frontend.Game.DefenseWidget
 
 import Control.Monad (forM_)
 import Data.List (find)
+import Data.Map.Strict qualified as Map
 import Data.Maybe (fromMaybe, isJust, isNothing, mapMaybe)
 import Data.Text (Text)
 import Reflex.Dom.Core hiding (button, mapMaybe)
@@ -46,6 +47,7 @@ import Frontend.Game.Defense (DefenseAction (..), DefenseTarget (..), challengeR
 import Frontend.Game.DefenseStaging
   ( DefenseStagingPreview (..)
   , DefenseStagingState (..)
+  , availableDefenseCards
   , defenseStagingPreview
   , isDefenseStagingActive
   )
@@ -239,12 +241,14 @@ defenseWidget
   :: (GameWidget t m)
   => Dynamic t DefenseTarget
   -- ^ The challenge being defended against
+  -> Dynamic t [DefenseTarget]
+  -- ^ All active incoming/defending threats for this actor (for multi-threat allocation)
   -> Dynamic t ActorState
   -- ^ The defending actor's live state
   -> Dynamic t DefenseStagingState
-  -- ^ Cards currently staged from hand for this defense
+  -- ^ Cards currently staged from hand/divertedPool for this defense
   -> m (Event t DefenseAction)
-defenseWidget targetDyn actorDyn stagingDyn = do
+defenseWidget targetDyn threatsDyn actorDyn stagingDyn = do
   playModeDyn <- askPlayMode
   useVigilanceDyn <- askUseVigilance
   let detailsDyn =
@@ -253,11 +257,23 @@ defenseWidget targetDyn actorDyn stagingDyn = do
       stagingPreviewDyn =
         ffor3 targetDyn actorDyn stagingDyn $ \target actor st ->
           defenseStagingPreview target.challenge actor st
+      isMultiThreatCrisisDyn =
+        ffor3 playModeDyn threatsDyn actorDyn $ \pm threats actor ->
+          pm == ModeCrisis && (length threats > 1 || Map.size actor.coreState.defending > 1)
+      needsAllocationLockDyn =
+        ffor2 isMultiThreatCrisisDyn actorDyn $ \isMulti actor ->
+          isMulti && not actor.coreState.defenseAllocationLocked
 
   divS floatingContainer $ do
     divS widgetPanel $ do
       -- 1. Header
       closeEvt <- widgetHeader
+
+      -- 1b. Multi-Threat Switcher Tabs (shown when facing 2+ threats)
+      switchThreatEvt <- multiThreatTabsSection targetDyn threatsDyn actorDyn
+
+      -- 1c. Multi-Threat Allocation Lock Banner
+      lockAllocEvt <- allocationLockBanner needsAllocationLockDyn
 
       -- 2. Challenge Banner
       divS challengeBanner $ do
@@ -270,7 +286,7 @@ defenseWidget targetDyn actorDyn stagingDyn = do
       divS statsPanel $
         defenseStatsContent targetDyn detailsDyn stagingPreviewDyn
 
-      -- 4. "From Hand" Staging Area (active while 0 deck cards have been flipped)
+      -- 4. "From Hand" Staging Area (active while allocation unlocked and 0 deck cards flipped)
       fromHandEvts <- fromHandSection targetDyn actorDyn stagingDyn stagingPreviewDyn
 
       -- 5. Committed & Flipped Cards Strip
@@ -279,12 +295,107 @@ defenseWidget targetDyn actorDyn stagingDyn = do
       -- 6. Action Bar
       actionEvts <-
         divS actionBar $
-          defenseActionBar targetDyn actorDyn detailsDyn stagingPreviewDyn playModeDyn useVigilanceDyn
+          defenseActionBar
+            targetDyn
+            actorDyn
+            detailsDyn
+            stagingPreviewDyn
+            playModeDyn
+            useVigilanceDyn
+            needsAllocationLockDyn
 
       -- 7. Footer
       endEvt <- defenseFooter targetDyn playModeDyn
 
-      return $ leftmost [ClosePanel <$ closeEvt, fromHandEvts, actionEvts, endEvt]
+      return $
+        leftmost [ClosePanel <$ closeEvt, switchThreatEvt, lockAllocEvt, fromHandEvts, actionEvts, endEvt]
+
+-- | Multi-threat switcher tabs shown when an actor faces 2+ simultaneous incoming threats.
+multiThreatTabsSection
+  :: (GameWidget t m)
+  => Dynamic t DefenseTarget
+  -> Dynamic t [DefenseTarget]
+  -> Dynamic t ActorState
+  -> m (Event t DefenseAction)
+multiThreatTabsSection currentTargetDyn threatsDyn actorDyn = do
+  evtsDyn <- dyn $ ffor3 currentTargetDyn threatsDyn actorDyn $ \cur threats actor ->
+    if length threats <= 1
+      then pure never
+      else elAttr
+        "div"
+        ( "class"
+            =: classNames
+              ( S.flex
+                  <> S.flexWrap
+                  <> S.gap S.S1
+                  <> S.p S.S2
+                  <> S.borderB
+                  <> S.border S.Gray 10
+                  <> S.css "bg-stone-dark" "background-color" "var(--color-stone-dark)"
+              )
+            <> testId "defense-threat-tabs"
+        )
+        $ do
+          evts <- mapM (renderTab cur actor) threats
+          pure (leftmost evts)
+  switchHold never evtsDyn
+  where
+    renderTab cur actor t = do
+      let isActive = t.challenge.id == cur.challenge.id
+          d = challengeResolutionPreview (Just t.challenge) actor
+          statusIcon :: Text
+          statusIcon = if d.isMet then " ✓" else ""
+          tabStyle =
+            S.textXs
+              <> S.px S.S2
+              <> S.py S.S1
+              <> S.rounded
+              <> S.border1
+              <> S.cursorPointer
+              <> if isActive
+                then S.bg S.Yellow 10 <> S.border S.Yellow 5 <> textGoldBright <> S.fontBold
+                else S.bg S.Gray 10 <> S.border S.Gray 8 <> S.text S.Gray 3 <> S.hover (S.bg S.Gray 9)
+      (e, _) <-
+        elAttr' "button" ("class" =: classNames tabStyle <> testId "defense-threat-tab") $
+          text (t.attackerName <> " (" <> tshow t.challenge.challengeStrength <> ")" <> statusIcon)
+      pure (SelectThreatTarget t <$ domEvent Click e)
+
+-- | Banner requiring the defender to lock hand/diverted allocations across all threats before deck flips.
+allocationLockBanner
+  :: (GameWidget t m)
+  => Dynamic t Bool
+  -> m (Event t DefenseAction)
+allocationLockBanner needsLockDyn = do
+  evtsDyn <- dyn $ ffor needsLockDyn $ \needsLock ->
+    if not needsLock
+      then pure never
+      else elAttr
+        "div"
+        ( "class"
+            =: classNames
+              ( S.flexCol
+                  <> S.gap S.S1
+                  <> S.p S.S2
+                  <> S.borderB
+                  <> S.border S.Amber 8
+                  <> S.bgAlpha S.Amber 12 30
+              )
+            <> testId "defense-allocation-gate"
+        )
+        $ do
+          divS (S.textXs <> S.text S.Amber 3) $
+            text "Multi-threat: Allocate hand & diverted cards across all threats before flipping from deck."
+          lockClick <-
+            button
+              def
+                { variant = VariantPrimary
+                , size = SizeSmall
+                , fullWidth = True
+                , testId = Just "defense-lock-allocation-btn"
+                }
+              $ text "Lock Allocation & Begin Flips"
+          pure (LockAllocationAction <$ lockClick)
+  switchHold never evtsDyn
 
 -- | Header with title and close button.
 widgetHeader
@@ -535,20 +646,26 @@ fromHandSection targetDyn actorDyn stagingDyn previewDyn = do
       then pure never
       else elAttr "div" ("class" =: classNames fromHandPanel <> testId "defense-from-hand") $ do
         let ch = target.challenge
-            lookupHand cid = find (\c -> c.id == cid) actor.coreState.hand
-            stagedHandCards' = mapMaybe lookupHand st.stagedHandCards
-            mStagedAction = st.stagedStackAction >>= lookupHand
-            stagedResCards = mapMaybe lookupHand st.stagedStackResources
-            alreadyPlayedStack = case actor.coreState.defending of
-              Just res | res.activeChallenge.id == ch.id -> isJust res.playedStack
-              _ -> False
+            availCards = availableDefenseCards actor
+            lookupAvail cid = find (\c -> c.id == cid) availCards
+            stagedHandCards' = mapMaybe lookupAvail st.stagedHandCards
+            mStagedAction = st.stagedStackAction >>= lookupAvail
+            stagedResCards = mapMaybe lookupAvail st.stagedStackResources
+            alreadyPlayedStack = case Map.lookup ch.id actor.coreState.defending of
+              Just res -> isJust res.playedStack
+              Nothing -> False
             canPromoteAny = not alreadyPlayedStack && isNothing st.stagedStackAction
+            sectionTitle :: Text
+            sectionTitle =
+              if null actor.coreState.divertedPool
+                then "From Hand"
+                else "From Hand & Diverted"
 
         -- Header row: "From Hand" + staged bonus badge + Clear button
         clearEvt <- divS (S.flex <> S.itemsCenter <> S.justifyBetween) $ do
           divS (S.flex <> S.itemsCenter <> S.gap S.S2) $ do
             elS "span" (S.textXs <> S.uppercase <> S.fontBold <> textGoldBright) $
-              text "From Hand"
+              text sectionTitle
             if preview.stagedStrength > 0
               then
                 elS
@@ -591,9 +708,9 @@ fromHandSection targetDyn actorDyn stagingDyn previewDyn = do
                   <> S.italic
               )
               $ text
-              $ if null actor.coreState.hand
-                then "No cards in hand to stage"
-                else "Click cards in hand to build defense before flipping"
+              $ if null availCards
+                then "No cards in hand or diverted pool to stage"
+                else "Click cards in hand or diverted pool to allocate defense"
             pure clearEvt
           else do
             -- Staged Defend / Approach stack (if any)
@@ -746,9 +863,7 @@ resolutionCardsStrip
   -> m ()
 resolutionCardsStrip targetDyn actorDyn = do
   dyn_ $ ffor2 targetDyn actorDyn $ \target as -> do
-    let mRes = case as.coreState.defending of
-          Just res | res.activeChallenge.id == target.challenge.id -> Just res
-          _ -> Nothing
+    let mRes = Map.lookup target.challenge.id as.coreState.defending
         hCards = maybe [] (.handCards) mRes
         mStack = mRes >>= (.playedStack)
         fCards = maybe [] (.flippedCards) mRes
@@ -824,8 +939,9 @@ defenseActionBar
   -> Dynamic t DefenseStagingPreview
   -> Dynamic t PlayMode
   -> Dynamic t Bool
+  -> Dynamic t Bool
   -> m (Event t DefenseAction)
-defenseActionBar targetDyn actorDyn detailsDyn previewDyn playModeDyn useVigilanceDyn = do
+defenseActionBar targetDyn actorDyn detailsDyn previewDyn playModeDyn useVigilanceDyn needsAllocationLockDyn = do
   let cidDyn = fmap (\t -> t.challenge.id) targetDyn
       canCommitVigilanceDyn = ffor3 playModeDyn useVigilanceDyn actorDyn $ \pm useVig as ->
         pm == ModeAdventuring
@@ -835,15 +951,13 @@ defenseActionBar targetDyn actorDyn detailsDyn previewDyn playModeDyn useVigilan
         length as.coreState.vigilancePool + maybe 0 (const 1) as.coreState.readiedCard
 
       formHandStateDyn = ffor3 playModeDyn useVigilanceDyn (zipDyn targetDyn actorDyn) $ \pm useVig (target, as) ->
-        let mRes = case as.coreState.defending of
-              Just r | r.activeChallenge.id == target.challenge.id -> Just r
-              _ -> Nothing
+        let mRes = Map.lookup target.challenge.id as.coreState.defending
             drawn = maybe 0 (.drawnCount) mRes
             formed = maybe False (.handFormed) mRes
             canForm = pm == ModeAdventuring && not useVig && not formed && drawn < 4
          in (canForm, drawn)
 
-      primaryActionStateDyn = ffor3 targetDyn detailsDyn previewDyn $ \target details preview ->
+      primaryActionStateDyn = ffor2 needsAllocationLockDyn ((,,) <$> targetDyn <*> detailsDyn <*> previewDyn) $ \needsLock (target, details, preview) ->
         let combinedMet =
               details.totalStrength + preview.stagedStrength >= target.challenge.challengeStrength
          in if preview.hasStaged
@@ -851,10 +965,13 @@ defenseActionBar targetDyn actorDyn detailsDyn previewDyn playModeDyn useVigilan
                 if not preview.isStackValid
                   then ("Complete Stack" :: Text, True, CommitStagedHand)
                   else
-                    if combinedMet
+                    if needsLock || combinedMet
                       then ("Commit Hand Defense", False, CommitStagedHand)
                       else ("Commit & Flip", False, FlipCard)
-              else ("Flip from Deck", details.isMet, FlipCard)
+              else
+                if needsLock
+                  then ("Lock Allocation to Flip", True, FlipCard)
+                  else ("Flip from Deck", details.isMet, FlipCard)
 
       primaryLabelDyn = fmap (\(lbl, _, _) -> lbl) primaryActionStateDyn
       primaryDisabledDyn = fmap (\(_, dis, _) -> dis) primaryActionStateDyn

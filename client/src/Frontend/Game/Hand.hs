@@ -19,7 +19,7 @@ import Data.Text qualified as T
 import Reflex.Dom.Core hiding (button)
 
 import Core.Card (CardInstance, CoreCard (..), Identified (..))
-
+import Core.Logic.Planning (isDivertablePlan)
 import Core.Primitives (ActorId, CardInstanceId)
 import Core.Rules.Action (ActionDef)
 import Core.State
@@ -27,6 +27,7 @@ import Core.State
   , BattleRank
   , CardStack (..)
   , CoreCardState (..)
+  , DivertDecision (..)
   , PlannedAction (..)
   , TableActionStack (..)
   , defaultHandLimit
@@ -51,7 +52,7 @@ import Api.Request qualified as Req
 import Api.Types (Phase (..))
 
 import Frontend.Style qualified as FS
-import Frontend.Style.Common (Style, classNames, componentS, divS, textGoldBright)
+import Frontend.Style.Common (Style, classNames, componentS, divS, testId, textGoldBright)
 import Frontend.Style.DSL qualified as S
 import Frontend.Util (buildStableKeyMap, dynE)
 
@@ -101,6 +102,8 @@ handWidget mInitialStaging rankMoveClickEvt tableActionClickEvt mapTargetClickEv
 
   let cleanupModeDyn = ffor2 phaseDyn safeActor $ \ph act ->
         ph == Cleanup && length act.coreState.hand > defaultHandLimit
+      divertModeDyn = ffor2 phaseDyn safeActor $ \ph act ->
+        ph == Divert && maybe False isDivertablePlan act.coreState.planned
 
   rec (stagingState, validation) <-
         mkPlanBuilderLogic
@@ -217,6 +220,14 @@ handWidget mInitialStaging rankMoveClickEvt tableActionClickEvt mapTargetClickEv
                     (True, aid) -> cleanupHandLimitWidget aid safeActor cleanupSelectedDyn
                     _ -> pure never
 
+                  -- Layer 2d: Divert Decision Overlay (Crisis Resolve Step)
+                  dyn_ $ ffor (zipDyn divertModeDyn actorId) $ \case
+                    (True, aid) -> divertDecisionWidget aid safeActor
+                    _ -> blank
+
+                  -- Layer 2e: Diverted Pool Strip (cards from diverted stack usable alongside hand for defense)
+                  divPoolClickEvt <- divertedPoolWidget safeActor defenseModeDyn defenseStagingDyn
+
                   -- Center: Hand Cards
                   (handS, handT, handD, handDef, handCln) <-
                     handCardsWidget
@@ -230,7 +241,7 @@ handWidget mInitialStaging rankMoveClickEvt tableActionClickEvt mapTargetClickEv
                       plannedActionDyn
                       keyMapDyn
 
-                  return (handS, handT, handD, handDef, handCln, clnExpEv, o, rmsOv)
+                  return (handS, handT, handD, leftmost [handDef, divPoolClickEvt], handCln, clnExpEv, o, rmsOv)
 
               -- Right: Spacer
               divS S.flex1 blank
@@ -304,6 +315,111 @@ cleanupHandLimitWidget actorId actorDyn selectedDyn =
             expendClick
     _ <- requestGame expendReq
     pure expendClick
+
+-- | Overlay shown during the Crisis Divert phase for actors with a divertable revealed stack.
+divertDecisionWidget
+  :: forall t m
+   . (GameWidget t m)
+  => ActorId
+  -> Dynamic t ActorState
+  -> m ()
+divertDecisionWidget actorId actorDyn =
+  componentS "divert-decision-panel" FS.altarStagingPanel $ do
+    divS (S.flexCol <> S.itemsCenter <> S.gap S.S1) $ do
+      divS
+        ( S.cls "fantasy-font"
+            <> S.textSm
+            <> S.fontBold
+            <> textGoldBright
+            <> S.uppercase
+            <> S.trackingWider
+        )
+        $ text "Divert Decision"
+      divS (S.text S.Gray 3 <> S.textXs <> S.textCenter) $
+        dynText $
+          ffor actorDyn $ \act ->
+            let cardCount = maybe 0 (length . plannedActionCards) act.coreState.planned
+             in "Cancel your revealed stack to add "
+                  <> tshow cardCount
+                  <> " card(s) to your Diverted Pool for defense?"
+      divS (S.text S.Purple 3 <> S.textXs <> S.fontBold) $
+        dynText $
+          ffor actorDyn $ \act -> case act.coreState.divertChoice of
+            Nothing -> "Decision: Pending (defaults to Keep)"
+            Just DivertKeep -> "Decision: Keep Action"
+            Just DivertToDefense -> "Decision: Divert to Defense"
+            Just DivertRedacted -> "Decision: Recorded"
+
+    divS (S.flex <> S.gap S.S2 <> S.wFull <> S.mt S.S2) $ do
+      keepClick <-
+        button
+          (def :: ButtonConfig t)
+            { variant = VariantSecondary
+            , size = SizeSmall
+            , extraStyle = S.flex1
+            , testId = Just "divert-keep-btn"
+            }
+          $ text "Keep Action"
+      divertClick <-
+        button
+          (def :: ButtonConfig t)
+            { variant = VariantPrimary
+            , size = SizeSmall
+            , extraStyle = S.flex1
+            , testId = Just "divert-action-btn"
+            }
+          $ text "Divert to Defense"
+      let reqEvt =
+            leftmost
+              [ Req.SetDivertDecision actorId DivertKeep <$ keepClick
+              , Req.SetDivertDecision actorId DivertToDefense <$ divertClick
+              ]
+      _ <- requestGame reqEvt
+      pure ()
+
+-- | Strip displaying temporary diverted cards usable alongside hand for defense.
+divertedPoolWidget
+  :: forall t m
+   . (DomBuilder t m, PostBuild t m, MonadFix m, MonadHold t m)
+  => Dynamic t ActorState
+  -> Dynamic t Bool
+  -> Dynamic t DefenseStagingState
+  -> m (Event t CardInstanceId)
+divertedPoolWidget actorDyn defenseModeDyn defenseStagingDyn = do
+  let poolDyn = (.coreState.divertedPool) <$> actorDyn
+  dynE $ ffor poolDyn $ \pool ->
+    if null pool
+      then pure never
+      else componentS
+        "diverted-pool-strip"
+        ( S.pointerEventsAuto
+            <> S.flexCol
+            <> S.itemsCenter
+            <> S.gap S.S1
+            <> S.p S.S2
+            <> S.rounded
+            <> S.border1
+            <> S.borderAlpha S.Purple 6 60
+            <> S.bgAlpha S.Purple 12 40
+        )
+        $ do
+          divS (S.textXs <> S.fontBold <> S.text S.Purple 3 <> S.uppercase <> S.trackingWider) $
+            text ("Diverted Pool (" <> tshow (length pool) <> " — Defense Only, Expended in Cleanup)")
+          evts <-
+            divS (S.flex <> S.gap S.S2 <> S.itemsCenter <> S.justifyCenter) $
+              mapM (renderDivertedCard defenseModeDyn defenseStagingDyn) pool
+          pure (leftmost evts)
+  where
+    renderDivertedCard defModeDyn defStgDyn card = do
+      let styleDyn = ffor2 defModeDyn defStgDyn $ \inDef defStg ->
+            let isStaged = card.id `elem` allStagedDefenseIds defStg
+                ringSt = if inDef && isStaged then S.cls "staged-gold-ring" else mempty
+                hoverSt = if inDef then resourceCandidateStyle else S.opacity75
+             in classNames (S.relative <> cardHandWidth <> ringSt <> hoverSt <> S.pointerEventsAuto)
+      (cardEl, _) <-
+        elDynAttr' "div" (ffor styleDyn $ \cls -> "class" =: cls <> testId "diverted-pool-card") $
+          renderCoreCardWith (CardSettings CardFull) card.content
+      pure $ gate (current defModeDyn) (card.id <$ domEvent Click cardEl)
 
 rankMoveStagingWidget
   :: (GameWidget t m)

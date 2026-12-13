@@ -360,13 +360,25 @@ test_vigilanceAndDefenseLogic =
                     }
             let (_, a1, _) = runActor mkTestEnv actor0 (formHandDraw chal)
             assertEqual "1 card in hand" 1 (length a1.coreState.hand)
-            assertEqual "drawnCount = 1" (Just 1) (fmap (.drawnCount) a1.coreState.defending)
-            assertEqual "handFormed = False" (Just False) (fmap (.handFormed) a1.coreState.defending)
+            assertEqual
+              "drawnCount = 1"
+              (Just 1)
+              (fmap (.drawnCount) (Map.lookup chal.id a1.coreState.defending))
+            assertEqual
+              "handFormed = False"
+              (Just False)
+              (fmap (.handFormed) (Map.lookup chal.id a1.coreState.defending))
 
             let (_, a4, _) = runActor mkTestEnv a1 (formHandDraw chal >> formHandDraw chal >> formHandDraw chal)
             assertEqual "4 cards in hand" 4 (length a4.coreState.hand)
-            assertEqual "drawnCount = 4" (Just 4) (fmap (.drawnCount) a4.coreState.defending)
-            assertEqual "handFormed = True at 4" (Just True) (fmap (.handFormed) a4.coreState.defending)
+            assertEqual
+              "drawnCount = 4"
+              (Just 4)
+              (fmap (.drawnCount) (Map.lookup chal.id a4.coreState.defending))
+            assertEqual
+              "handFormed = True at 4"
+              (Just True)
+              (fmap (.handFormed) (Map.lookup chal.id a4.coreState.defending))
 
             let (_, a5, evs5) = runActor mkTestEnv a4 (formHandDraw chal)
             assertEqual "Still 4 cards in hand after 5th attempt" 4 (length a5.coreState.hand)
@@ -389,12 +401,15 @@ test_vigilanceAndDefenseLogic =
                       }
               let (_, a2, _) = runActor mkTestEnv actor0 (formHandDraw chal >> formHandDraw chal >> stopFormingHand chal)
               assertEqual "2 cards in hand" 2 (length a2.coreState.hand)
-              assertEqual "handFormed = True" (Just True) (fmap (.handFormed) a2.coreState.defending)
+              assertEqual
+                "handFormed = True"
+                (Just True)
+                (fmap (.handFormed) (Map.lookup chal.id a2.coreState.defending))
 
               let (_, aDone, _) = runActor mkTestEnv a2 (endDefenseWithHandExpend True)
               assertEqual "Hand emptied on Adventuring conclusion" 0 (length aDone.coreState.hand)
               assertEqual "Unused hand cards expended" 2 (length aDone.coreState.expended)
-              assertEqual "defending cleared" Nothing aDone.coreState.defending
+              assertEqual "defending cleared" Map.empty aDone.coreState.defending
         , testCase "bailOutChallenge before flipping takes no consequence and expends drawn hand" $ do
             let cards = [mkCard i "C" (Stats 1 0 0) | i <- [1 .. 4]]
                 actor0 = mkBaseActor cards
@@ -414,7 +429,7 @@ test_vigilanceAndDefenseLogic =
             assertEqual "Hand emptied on bail out" 0 (length aBailed.coreState.hand)
             assertEqual "2 drawn cards expended" 2 (length aBailed.coreState.expended)
             assertEqual "No consequences suffered" 0 (length aBailed.tableState.consequences)
-            assertEqual "defending cleared" Nothing aBailed.coreState.defending
+            assertEqual "defending cleared" Map.empty aBailed.coreState.defending
             assertBool
               "ChallengeBailedOut 0 emitted"
               (any (\case ChallengeBailedOut _ 0 -> True; _ -> False) evs)

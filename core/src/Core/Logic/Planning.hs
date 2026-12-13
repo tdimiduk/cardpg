@@ -11,6 +11,9 @@ module Core.Logic.Planning
   , cancelPlan
   , expendPlannedActions
   , revealPlannedActions
+  , isDivertablePlan
+  , setDivertDecision
+  , applyDivertDecision
   , endDefense
   , endDefenseWithHandExpend
   , bailOutChallenge
@@ -26,7 +29,7 @@ module Core.Logic.Planning
   , validateNarrativePlan
   ) where
 
-import Control.Monad (unless, when)
+import Control.Monad (forM_, unless, when)
 import Control.Monad.RWS (tell)
 import Control.Monad.State (get, modify)
 import Data.Foldable (toList)
@@ -56,6 +59,7 @@ import Core.State
   , BattleRank (..)
   , CardStack (..)
   , CoreCardState (..)
+  , DivertDecision (..)
   , ExplorationIntent (..)
   , GameEvent (..)
   , IllegalActionDetails (..)
@@ -355,6 +359,46 @@ revealPlannedActions = do
       tell [ActionRevealed plan revealedEffect]
       modify $ #coreState . #revealed ?~ revealedEffect
 
+-- | Whether a revealed PlannedAction can be diverted into defense.
+isDivertablePlan :: PlannedAction -> Bool
+isDivertablePlan plan = not (null (plannedActionCards plan))
+
+-- | Record an actor's simultaneous Divert decision (Keep or Divert to Defense).
+setDivertDecision :: DivertDecision -> GameM g ()
+setDivertDecision decision = do
+  mPlan <- use (#coreState . #planned)
+  case mPlan of
+    Just plan | isDivertablePlan plan -> do
+      let normalized = case decision of
+            DivertRedacted -> DivertKeep
+            other -> other
+      modify $ #coreState . #divertChoice ?~ normalized
+      tell [DivertDecisionMade normalized]
+    _ ->
+      tell
+        [ IllegalAction
+            (IllegalActionDetails Nothing (Just "No divertable committed stack to divert"))
+        ]
+
+-- | Apply the actor's recorded Divert decision when resolving the Divert sub-phase.
+-- If DivertToDefense, cancels the committed stack and moves its cards into divertedPool.
+applyDivertDecision :: GameM g ()
+applyDivertDecision = do
+  mChoice <- use (#coreState . #divertChoice)
+  modify $ #coreState . #divertChoice .~ Nothing
+  case mChoice of
+    Just DivertToDefense -> do
+      mPlan <- use (#coreState . #planned)
+      case mPlan of
+        Just plan | isDivertablePlan plan -> do
+          let cards = plannedActionCards plan
+          modify $ #coreState . #planned .~ Nothing
+          modify $ #coreState . #revealed ?~ REDiverted
+          modify $ #coreState . #divertedPool %~ (cards ++)
+          tell [ActionDiverted plan cards]
+        _ -> pure ()
+    _ -> pure ()
+
 -- | Trim hand down to the given Hand Limit by expending excess cards from the end of hand.
 trimHandToLimit :: Int -> GameM g ()
 trimHandToLimit limit = do
@@ -370,25 +414,32 @@ expendPlannedActions = plannedActionTo #expended PlanCanceled
 endDefense :: GameM g ()
 endDefense = endDefenseWithHandExpend False
 
--- | Conclude the active challenge resolution, expending all resolution cards.
+-- | Conclude all active challenge resolutions, expending all resolution cards
+-- and resetting defenseAllocationLocked.
 -- When @expendRemainingHand@ is True (Adventuring Time without Vigilance),
 -- also expends all unused cards remaining in hand.
 endDefenseWithHandExpend :: Bool -> GameM g ()
 endDefenseWithHandExpend expendRemainingHand = do
-  maybeDefense <- use (#coreState . #defending)
-  case maybeDefense of
-    Nothing ->
+  defMap <- use (#coreState . #defending)
+  if Map.null defMap
+    then do
+      modify $ #coreState . #defenseAllocationLocked .~ False
       when expendRemainingHand $ do
         remHand <- use (#coreState . #hand)
         unlessNull remHand $ do
           modify $ #coreState . #hand .~ []
           modify $ #coreState . #expended %~ (remHand ++)
-    Just res -> do
+    else do
       state <- get
-      let details = computeChallengeResolutionDetails (Just res.activeChallenge) state
-          allCards = resolutionAllCards res
+      let resolutions = Map.elems defMap
+          detailsPairs =
+            [ (res, computeChallengeResolutionDetails (Just res.activeChallenge) state)
+            | res <- resolutions
+            ]
+          allCards = concatMap resolutionAllCards resolutions
 
-      modify $ #coreState . #defending .~ Nothing
+      modify $ #coreState . #defending .~ Map.empty
+      modify $ #coreState . #defenseAllocationLocked .~ False
       modify $ #coreState . #expended %~ (allCards ++)
 
       when expendRemainingHand $ do
@@ -397,7 +448,8 @@ endDefenseWithHandExpend expendRemainingHand = do
           modify $ #coreState . #hand .~ []
           modify $ #coreState . #expended %~ (remHand ++)
 
-      tell [ChallengeResolved res details]
+      forM_ detailsPairs $ \(res, details) ->
+        tell [ChallengeResolved res details]
   where
     unlessNull xs = unless (null xs)
 
@@ -406,22 +458,24 @@ endDefenseWithHandExpend expendRemainingHand = do
 -- expend all resolution & hand cards).
 bailOutChallenge :: (RandomGen g) => ActiveChallenge -> GameM g ()
 bailOutChallenge challenge = do
-  maybeDefense <- use (#coreState . #defending)
-  case maybeDefense of
-    Just res
-      | res.activeChallenge.id /= challenge.id ->
-          tell
-            [ IllegalAction
-                (IllegalActionDetails Nothing (Just "Another challenge resolution is already in progress"))
-            ]
-    _ -> do
+  defMap <- use (#coreState . #defending)
+  let otherActive = any (\r -> r.activeChallenge.id /= challenge.id) (Map.elems defMap)
+      maybeDefense = Map.lookup challenge.id defMap
+  if otherActive
+    then
+      tell
+        [ IllegalAction
+            (IllegalActionDetails Nothing (Just "Another challenge resolution is already in progress"))
+        ]
+    else do
       let flippedCount = maybe 0 (length . (.flippedCards)) maybeDefense
       when (flippedCount > 0) $
         addConsequenceForChallenge (Just challenge) Nothing
 
       let resCards = maybe [] resolutionAllCards maybeDefense
       remHand <- use (#coreState . #hand)
-      modify $ #coreState . #defending .~ Nothing
+      modify $ #coreState . #defending .~ Map.empty
+      modify $ #coreState . #defenseAllocationLocked .~ False
       modify $ #coreState . #hand .~ []
       modify $ #coreState . #expended %~ ((resCards ++ remHand) ++)
       modify $ #coreState . #planned .~ Nothing

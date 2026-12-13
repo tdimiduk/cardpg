@@ -58,10 +58,8 @@ eventToLogs maybeActorId event game =
         Just actorId ->
           let maybeRes = do
                 actorState <- Map.lookup actorId game.actors
-                activeRes <- actorState.coreState.defending
-                if activeRes.activeChallenge.id == challenge.id
-                  then Just (activeRes, actorState)
-                  else Nothing
+                activeRes <- Map.lookup challenge.id actorState.coreState.defending
+                Just (activeRes, actorState)
               (details, logCards) = case maybeRes of
                 Just (res, actorState) ->
                   let d = computeChallengeResolutionDetails (Just challenge) actorState
@@ -94,6 +92,7 @@ eventToLogs maybeActorId event game =
                     )
                 ]
           REPass -> [mkSystemLog (LogInfo $ actorName <> " passed.")]
+          REDiverted -> [mkSystemLog (LogInfo $ actorName <> " diverted their action into defense.")]
           REInvalid msg -> [mkSystemLog (LogInfo $ "Invalid Action for " <> actorName <> ": " <> msg)]
         IllegalAction (IllegalActionDetails _ (Just reason)) -> [mkSystemLog (LogError $ "Illegal Action for " <> actorName <> ": " <> reason)]
         CardDrawn card -> case maybeActorId of
@@ -113,8 +112,9 @@ eventToLogs maybeActorId event game =
           Just actorId ->
             let maybeChallengeId = do
                   actorState <- Map.lookup actorId game.actors
-                  activeDefense <- actorState.coreState.defending
-                  Just activeDefense.activeChallenge.id
+                  case Map.elems actorState.coreState.defending of
+                    [single] -> Just single.activeChallenge.id
+                    _ -> Nothing
              in [mkSystemLog (LogConsequence actorId maybeChallengeId consequence)]
           Nothing -> [mkSystemLog (LogInfo "A consequence was gained.")]
         ConsequenceRemoved _ -> [mkSystemLog (LogInfo $ actorName <> " removed consequence.")]
@@ -152,6 +152,17 @@ eventToLogs maybeActorId event game =
            in [mkSystemLog (LogInfo $ actorName <> " bailed out of the challenge" <> suffix)]
         TaskInitiated label _ ->
           [mkSystemLog (LogInfo $ actorName <> " performed Task: " <> label <> ".")]
+        ActionDiverted _ cards ->
+          [ mkSystemLog
+              ( LogInfo $
+                  actorName
+                    <> " diverted their committed stack ("
+                    <> T.pack (show (length cards))
+                    <> " card(s)) into defense."
+              )
+          ]
+        DefenseAllocationLocked ->
+          [mkSystemLog (LogInfo $ actorName <> " locked defense allocation across incoming threats.")]
         _ -> []
 
 explorationEventToLog :: ExplorationEvent -> LogPayload

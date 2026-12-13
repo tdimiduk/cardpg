@@ -283,6 +283,7 @@ data ParsedEvent = ParsedEvent
 
 data InternalEvent
   = EvActionRevealed PlannedAction RevealedEffect
+  | EvActionDiverted PlannedAction [CardInstance CoreCard]
   | EvActionPlanned PlannedAction
   | EvPlanCanceled PlannedAction
   | EvHandCardsCommitted ActiveChallenge [CardInstance CoreCard]
@@ -306,6 +307,9 @@ parseRecord r =
       evt = case r.eventType of
         "ActionRevealed" -> case fromJSON val of
           Success (ActionRevealed plan effect) -> EvActionRevealed plan effect
+          _ -> EvOther r.eventType val
+        "ActionDiverted" -> case fromJSON val of
+          Success (ActionDiverted plan cards) -> EvActionDiverted plan cards
           _ -> EvOther r.eventType val
         "ActionPlanned" -> case fromJSON val of
           Success (ActionPlanned plan) -> EvActionPlanned plan
@@ -516,10 +520,21 @@ renderRound allEvents combatants lookupName handByChal stacksByChal flipsByChal 
         | (name, aid) <- combatants
         ]
 
-      -- Collect challenges revealed in this round
+      -- Actors who diverted their revealed stack into defense this round
+      divertedActorIds =
+        [ aid
+        | p <- roundEvents
+        , case p.event of
+            EvActionDiverted{} -> True
+            _ -> False
+        , Just aid <- [p.actorId]
+        ]
+
+      -- Collect challenges revealed in this round (excluding diverted attackers)
       roundChallenges =
         [ (p.actorId, chal)
         | p <- roundEvents
+        , maybe True (`notElem` divertedActorIds) p.actorId
         , case p.event of
             EvActionRevealed _ (REChallenge _) -> True
             EvLogChallenge _ _ -> True

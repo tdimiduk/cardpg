@@ -333,4 +333,55 @@ test_export_trace =
         saveGameEvents backend "game-mem" 1 [dummyEvt, dummyEvt] []
         counts <- getEventCounts backend
         Map.lookup "game-mem" counts @?= Just 2
+    , testCase "Diverted Action: excludes diverted actor's canceled challenge from trace resolutions" $ do
+        let wolfId = UUID.toText (mkId 1)
+            valId = UUID.toText (mkId 2)
+            wolfCard = Identified (CardInstanceId (mkId 10)) (mkCoreCard "Bite" (Stats 4 2 2))
+            valCard = Identified (CardInstanceId (mkId 11)) (mkCoreCard "Slash" (Stats 3 2 1))
+            wolfPlan = PStandard (CardStack wolfCard []) Nothing
+            valPlan = PStandard (CardStack valCard []) Nothing
+            wolfChal = mkActiveChallenge (ChallengeId (mkId 100)) (CSCard (CardInstanceId (mkId 10))) 10 Red
+            valChal = mkActiveChallenge (ChallengeId (mkId 101)) (CSCard (CardInstanceId (mkId 11))) 7 Red
+            events =
+              [ GameEventRecord
+                  (SqlSerial 1)
+                  "game-div"
+                  1
+                  testTime
+                  (Just wolfId)
+                  "ActionRevealed"
+                  (PgJSONB (toJSON (ActionRevealed wolfPlan (REChallenge wolfChal))))
+              , GameEventRecord
+                  (SqlSerial 2)
+                  "game-div"
+                  1
+                  testTime
+                  (Just valId)
+                  "ActionRevealed"
+                  (PgJSONB (toJSON (ActionRevealed valPlan (REChallenge valChal))))
+              , GameEventRecord
+                  (SqlSerial 3)
+                  "game-div"
+                  1
+                  testTime
+                  (Just valId)
+                  "ActionDiverted"
+                  (PgJSONB (toJSON (ActionDiverted valPlan [valCard])))
+              ]
+            gameRec =
+              Game
+                { gameId = "game-div"
+                , scenarioName = "starter"
+                , gameStatus = "Active"
+                , actorNames = PgJSONB ["Wolf", "Vallhach"]
+                , currentRound = 1
+                , gameState = PgJSONB (toJSON ())
+                , gameStartedAt = testTime
+                , gameUpdatedAt = testTime
+                }
+            trace = generateTrace gameRec Nothing events
+        assertBool "Wolf's non-diverted attack remains in trace" (T.isInfixOf "Wolf" trace)
+        assertBool
+          "Vallhach's diverted attack (Strength 7) is excluded from resolution challenges"
+          (not (T.isInfixOf "Challenge: Red 7" trace))
     ]

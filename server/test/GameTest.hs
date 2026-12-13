@@ -36,6 +36,7 @@ import Core.State
   , ChallengeResolutionDetails (..)
   , ChallengeSource (..)
   , CoreCardState (..)
+  , DivertDecision (..)
   , GameEnv (..)
   , GameEvent (..)
   , PlannedAction (..)
@@ -181,7 +182,7 @@ test_game =
         case actorSt3 of
           Nothing -> assertBool "Actor state lost" False
           Just st -> do
-            case st ^. #coreState . #defending of
+            case Map.lookup cid (st ^. #coreState . #defending) of
               Just (ActiveChallengeResolution c _ _ cards _ _) -> do
                 c.id @?= cid
                 map (.id) cards @?= [cid2]
@@ -234,7 +235,7 @@ test_game =
         let deck = [card3, card4]
         let defId = ChallengeId (read "00000000-0000-0000-0000-000000000099")
         let defChallenge = mkActiveChallenge defId (CSAdHoc "test" Nothing) 1 Red
-        let defending = Just $ ActiveChallengeResolution defChallenge [] Nothing [card1] 0 True
+        let defending = Map.singleton defId $ ActiveChallengeResolution defChallenge [] Nothing [card1] 0 True
 
         let actorState =
               emptyActorState
@@ -282,7 +283,7 @@ test_game =
           Nothing -> assertBool "Actor state lost" False
           Just st -> do
             -- Defense should be cleared
-            (st ^. #coreState . #defending) @?= Nothing
+            (st ^. #coreState . #defending) @?= Map.empty
             -- Card should be in discard
             (st ^. #coreState . #expended) @?= [card1]
     , testCase "NPC Auto-Planning" $ do
@@ -704,7 +705,7 @@ test_game =
             )
           case Map.lookup actorId game5.actors of
             Just a -> do
-              a.coreState.defending @?= Nothing
+              a.coreState.defending @?= Map.empty
               length a.coreState.expended @?= 3
             Nothing -> assertBool "Actor missing" False
     , testCase
@@ -831,6 +832,156 @@ test_game =
         gNext.phase @?= Planning
         gNext.roundNumber @?= 2
         fmap (length . (.coreState.hand)) (Map.lookup p1Id gNext.actors) @?= Just 8
+    , testCase "Crisis Resolve: Divert sub-phase, redaction, divertedPool defense, and cleanup" $ do
+        let env = GameEnv (mockCard "Fatigue") Map.empty Map.empty
+            p1Id = ActorId (read "00000000-0000-0000-0000-000000000001")
+            p2Id = ActorId (read "00000000-0000-0000-0000-000000000002")
+            c1Id = CardInstanceId (read "00000000-0000-0000-0000-000000000011")
+            c2Id = CardInstanceId (read "00000000-0000-0000-0000-000000000012")
+            c3Id = CardInstanceId (read "00000000-0000-0000-0000-000000000013")
+            c1 = Identified c1Id ((mockAttackCard "Strike" Red 0){stats = Stats 3 0 0})
+            c2 = Identified c2Id ((mockCard "Guard"){stats = Stats 2 0 0})
+            c3 = Identified c3Id ((mockAttackCard "Bite" Red 0){stats = Stats 4 0 0})
+            p1 =
+              emptyActorState
+                { name = "Hero"
+                , actorType = "PC"
+                , coreState =
+                    emptyCoreCardState
+                      { hand = [c1, c2]
+                      , deck =
+                          [ Identified (CardInstanceId (read "00000000-0000-0000-0000-000000000014")) (mockCard "D1")
+                          , Identified (CardInstanceId (read "00000000-0000-0000-0000-000000000015")) (mockCard "D2")
+                          ]
+                      }
+                }
+            p2 =
+              emptyActorState
+                { name = "Wolf"
+                , actorType = "Monster"
+                , coreState = emptyCoreCardState{hand = [c3]}
+                }
+            g0 = addActor p2Id p2 (addActor p1Id p1 (emptyGame env))
+            ((g1, _, _, _), gen1) = runState (processCommand (Req.PlanAction p1Id c1Id [] (Just p2Id)) g0) (mkStdGen 10)
+            ((g2, _, _, _), gen2) = runState (processCommand (Req.PlanAction p2Id c3Id [] (Just p1Id)) g1) gen1
+            -- StartResolution reveals both attacks and enters Divert phase
+            ((gDivert, _, _, _), gen3) = runState (processCommand Req.StartResolution g2) gen2
+        gDivert.phase @?= Divert
+
+        -- Hero chooses DivertToDefense; verify redaction hides Hero's choice from other players during Divert
+        let ((gDecided, _, _, _), gen4) = runState (processCommand (Req.SetDivertDecision p1Id DivertToDefense) gDivert) gen3
+        backend <- initInMemoryDB
+        let cfg =
+              Config
+                (DBConfig "" "" "" "")
+                3005
+                "data/cards"
+                "data/scenarios/starter.yaml"
+                Nothing
+                True
+                False
+                (Just 1)
+                "test-divert"
+            srvDiv = newServerState backend gDecided (mkStdGen 1) cfg []
+            viewOther = makeGameViewFor (RolePlayer p2Id) srvDiv
+            viewOwner = makeGameViewFor (RolePlayer p1Id) srvDiv
+        fmap (.coreState.divertChoice) (Map.lookup p1Id viewOther.actors) @?= Just (Just DivertRedacted)
+        fmap (.coreState.divertChoice) (Map.lookup p1Id viewOwner.actors) @?= Just (Just DivertToDefense)
+
+        -- FinishDivert transitions to Resolution: Hero's stack moves to divertedPool and Hero's attack is REDiverted
+        let ((gRes, _, _, _), gen5) = runState (processCommand Req.FinishDivert gDecided) gen4
+        gRes.phase @?= Resolution
+        case Map.lookup p1Id gRes.actors of
+          Just hero -> do
+            hero.coreState.revealed @?= Just REDiverted
+            map (.id) hero.coreState.divertedPool @?= [c1Id]
+            map (.id) hero.coreState.hand @?= [c2Id]
+          Nothing -> assertBool "Hero missing" False
+
+        -- EndRound expends unused divertedPool
+        let ((gNext, _, _, _), _) = runState (processCommand Req.EndRound gRes) gen5
+        case Map.lookup p1Id gNext.actors of
+          Just hero -> do
+            hero.coreState.divertedPool @?= []
+            assertBool
+              "Diverted card c1 was expended in Cleanup"
+              (c1Id `elem` map (.id) hero.coreState.expended)
+          Nothing -> assertBool "Hero missing" False
+    , testCase
+        "Crisis Resolve: Multi-threat allocation gate blocks deck flips until LockDefenseAllocation"
+        $ do
+          let env = GameEnv (mockCard "Fatigue") Map.empty Map.empty
+              p1Id = ActorId (read "00000000-0000-0000-0000-000000000001")
+              w1Id = ActorId (read "00000000-0000-0000-0000-000000000002")
+              w2Id = ActorId (read "00000000-0000-0000-0000-000000000003")
+              cH1 = CardInstanceId (read "00000000-0000-0000-0000-000000000031")
+              cH2 = CardInstanceId (read "00000000-0000-0000-0000-000000000032")
+              cD1 = CardInstanceId (read "00000000-0000-0000-0000-000000000033")
+              cW1 = CardInstanceId (read "00000000-0000-0000-0000-000000000034")
+              cW2 = CardInstanceId (read "00000000-0000-0000-0000-000000000035")
+              p1 =
+                emptyActorState
+                  { name = "Hero"
+                  , actorType = "PC"
+                  , coreState =
+                      emptyCoreCardState
+                        { hand =
+                            [ Identified cH1 ((mockCard "Block 1"){stats = Stats 2 0 0})
+                            , Identified cH2 ((mockCard "Block 2"){stats = Stats 2 0 0})
+                            ]
+                        , deck = [Identified cD1 ((mockCard "TopDeck"){stats = Stats 3 0 0})]
+                        , planned = Just PPass
+                        }
+                  }
+              w1 =
+                emptyActorState
+                  { name = "Wolf 1"
+                  , actorType = "Monster"
+                  , coreState =
+                      emptyCoreCardState{hand = [Identified cW1 ((mockAttackCard "Bite 1" Red 0){stats = Stats 4 0 0})]}
+                  }
+              w2 =
+                emptyActorState
+                  { name = "Wolf 2"
+                  , actorType = "Monster"
+                  , coreState =
+                      emptyCoreCardState{hand = [Identified cW2 ((mockAttackCard "Bite 2" Red 0){stats = Stats 4 0 0})]}
+                  }
+              g0 = addActor w2Id w2 (addActor w1Id w1 (addActor p1Id p1 (emptyGame env)))
+              ((g1, _, _, _), gen1) = runState (processCommand (Req.PlanAction w1Id cW1 [] (Just p1Id)) g0) (mkStdGen 20)
+              ((g2, _, _, _), gen2) = runState (processCommand (Req.PlanAction w2Id cW2 [] (Just p1Id)) g1) gen1
+              -- Hero passed, so no divertable actor -> goes straight to Resolution
+              ((gRes, _, _, _), gen3) = runState (processCommand Req.StartResolution g2) gen2
+          gRes.phase @?= Resolution
+          let chalIds =
+                [ ch.id
+                | le <- gRes.history
+                , LogChallenge ch _ <- [le.payload]
+                ]
+          (cid1, cid2) <- case chalIds of
+            [a, b] -> pure (a, b)
+            other -> fail ("Expected 2 challenges, got " <> show (length other))
+
+          -- Flipping before LockDefenseAllocation is rejected because Hero faces 2 incoming threats
+          let ((_, flipBlockedRes, _, _), gen4) = runState (processCommand (Req.Defend p1Id cid1) gRes) gen3
+          case flipBlockedRes of
+            Left _ -> pure ()
+            Right _ -> assertBool "Expected flip to be blocked until LockDefenseAllocation" False
+
+          -- Allocate 1 hand card to Threat 1 and 1 hand card to Threat 2
+          let ((gAlloc1, _, _, _), gen5) = runState (processCommand (Req.CommitHandCards p1Id cid1 [cH1]) gRes) gen4
+              ((gAlloc2, _, _, _), gen6) = runState (processCommand (Req.CommitHandCards p1Id cid2 [cH2]) gAlloc1) gen5
+          fmap (Map.size . (.coreState.defending)) (Map.lookup p1Id gAlloc2.actors) @?= Just 2
+
+          -- Lock allocation, then flip on Threat 1 succeeds
+          let ((gLocked, _, _, _), gen7) = runState (processCommand (Req.LockDefenseAllocation p1Id) gAlloc2) gen6
+              ((gFlipped, flipRes, _, _), _) = runState (processCommand (Req.Defend p1Id cid1) gLocked) gen7
+          case flipRes of
+            Right _ -> pure ()
+            Left err -> assertBool ("Expected flip to succeed after lock, got " <> show err) False
+          case Map.lookup p1Id gFlipped.actors >>= Map.lookup cid1 . (.coreState.defending) of
+            Just res -> length res.flippedCards @?= 1
+            Nothing -> assertBool "Expected flipped card recorded on Threat 1" False
     ]
 
 -- Helpers

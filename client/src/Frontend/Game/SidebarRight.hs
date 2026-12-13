@@ -2,8 +2,9 @@
 
 module Frontend.Game.SidebarRight where
 
-import Data.List (find)
+import Data.List (find, nubBy)
 import Data.Map qualified as Map
+import Data.Maybe (listToMaybe)
 import Data.Text qualified as T
 import Reflex.Dom.Core
 
@@ -148,6 +149,7 @@ renderLogEntry defenseLogsMapDyn logDyn = do
   dynE $ ffor logDyn $ \logEntry -> case logEntry.payload of
     LogChallenge challenge plannedAction -> do
       let attackerName = senderName logEntry.sender
+          attackerId = senderActorId logEntry.sender
           attackStack = plannedActionCards plannedAction
           defenseTarget =
             DefenseTarget
@@ -158,7 +160,7 @@ renderLogEntry defenseLogsMapDyn logDyn = do
           challengeIdText = tshow challenge.id
           defenseLogDyn = fmap (Map.lookup challengeIdText) defenseLogsMapDyn
 
-      challengeLogItem actorsDyn defenseTarget defenseLogDyn
+      challengeLogItem actorsDyn attackerId defenseTarget defenseLogDyn
     LogDefense{} ->
       return never
     LogInfo c -> do
@@ -254,13 +256,18 @@ renderLogEntry defenseLogsMapDyn logDyn = do
 challengeLogItem
   :: (DomBuilder t m, PostBuild t m)
   => Dynamic t (Map.Map ActorId ActorState)
+  -> Maybe ActorId
   -> DefenseTarget
   -> Dynamic t (Maybe LogEntry)
   -> m (Event t DefenseTarget)
-challengeLogItem actorsDyn defenseTarget mDefenseLogDyn = do
+challengeLogItem actorsDyn mAttackerId defenseTarget mDefenseLogDyn = do
   let challenge = defenseTarget.challenge
+      isDivertedDyn = ffor actorsDyn $ \actors ->
+        case mAttackerId >>= (`Map.lookup` actors) of
+          Just a -> a.coreState.revealed == Just REDiverted
+          Nothing -> False
 
-  -- Challenge container — clickable, styled as a red-accented dark stone slab
+  -- Challenge container — clickable (unless diverted), styled as a red-accented dark stone slab
   let challengeStyle =
         S.bgAlpha S.Red 12 30
           <> S.border1
@@ -286,6 +293,21 @@ challengeLogItem actorsDyn defenseTarget mDefenseLogDyn = do
           )
           blank
         text "Challenge Action"
+      dyn_ $ ffor isDivertedDyn $ \isDiv ->
+        if isDiv
+          then
+            elS
+              "span"
+              ( S.textXs
+                  <> S.px S.S1
+                  <> S.py S.S0_5
+                  <> S.rounded
+                  <> S.bg S.Purple 10
+                  <> S.text S.Purple 3
+                  <> S.fontBold
+              )
+              $ text "Diverted (Canceled)"
+          else blank
 
     -- Power + color
     divS
@@ -330,7 +352,7 @@ challengeLogItem actorsDyn defenseTarget mDefenseLogDyn = do
       )
       $ text "Click to Defend"
 
-  return (defenseTarget <$ domEvent Click container)
+  return $ gate (not <$> current isDivertedDyn) (defenseTarget <$ domEvent Click container)
 
 -- | Inline defense summary shown inside a challenge log entry.
 renderInlineDefenseSummary
@@ -491,41 +513,42 @@ renderSender SenderGM = "GM"
 renderSender SenderEnvironment = "Environment"
 renderSender (SenderActor _ name) = name
 
--- | Reconstruct the active defense target from the actor state and logs history.
-reconstructDefenseTarget
-  :: [LogEntry] -> Map.Map ActorId ActorState -> ActorState -> Maybe DefenseTarget
-reconstructDefenseTarget history actorsMap actorState = do
-  activeDef <- actorState.coreState.defending
-  let challengeId = activeDef.activeChallenge.id
-      -- Find the challenge log entry in history
-      mLogEntry =
+-- | Reconstruct a DefenseTarget for a specific ActiveChallenge from logs history.
+reconstructTargetForChallenge
+  :: [LogEntry] -> Map.Map ActorId ActorState -> ActiveChallenge -> DefenseTarget
+reconstructTargetForChallenge history actorsMap chal =
+  let mLogEntry =
         find
           ( \le -> case le.payload of
-              LogChallenge chal _ -> chal.id == challengeId
+              LogChallenge c _ -> c.id == chal.id
               _ -> False
           )
           history
-  case mLogEntry of
-    Just (LogEntry{sender = sender, payload = LogChallenge challenge plannedAction}) ->
-      let actorId = senderActorId sender
-          attackerName = senderName sender
-          attackStack = case actorId >>= \aid -> Map.lookup aid actorsMap of
-            Just _ -> plannedActionCards plannedAction
-            Nothing -> []
-       in Just
-            DefenseTarget
-              { challenge = challenge
-              , attackStack = attackStack
-              , attackerName = attackerName
-              }
-    _ ->
-      -- Fallback if log not found in history yet (e.g., edge case or state sync)
-      Just
-        DefenseTarget
-          { challenge = activeDef.activeChallenge
-          , attackStack = []
-          , attackerName = "Unknown Attacker"
-          }
+   in case mLogEntry of
+        Just (LogEntry{sender = sender, payload = LogChallenge challenge plannedAction}) ->
+          let actorId = senderActorId sender
+              attackerName = senderName sender
+              attackStack = case actorId >>= \aid -> Map.lookup aid actorsMap of
+                Just _ -> plannedActionCards plannedAction
+                Nothing -> []
+           in DefenseTarget
+                { challenge = challenge
+                , attackStack = attackStack
+                , attackerName = attackerName
+                }
+        _ ->
+          DefenseTarget
+            { challenge = chal
+            , attackStack = []
+            , attackerName = "Unknown Attacker"
+            }
+
+-- | Reconstruct the first active defense target from the actor state and logs history.
+reconstructDefenseTarget
+  :: [LogEntry] -> Map.Map ActorId ActorState -> ActorState -> Maybe DefenseTarget
+reconstructDefenseTarget history actorsMap actorState = do
+  activeDef <- listToMaybe (Map.elems actorState.coreState.defending)
+  pure (reconstructTargetForChallenge history actorsMap activeDef.activeChallenge)
 
 -- | Helper to get the active defense target for a given actor ID, actors map, and logs history.
 getActiveDefenseTarget
@@ -534,3 +557,24 @@ getActiveDefenseTarget mActorId actorsMap history = do
   actorId <- mActorId
   actorState <- Map.lookup actorId actorsMap
   reconstructDefenseTarget history actorsMap actorState
+
+-- | Collect all active (non-diverted) incoming threats targeting an actor plus any
+-- challenges already in the actor's defending map (deduplicated by ChallengeId).
+getIncomingDefenseTargets
+  :: Maybe ActorId -> Map.Map ActorId ActorState -> [LogEntry] -> [DefenseTarget]
+getIncomingDefenseTargets Nothing _ _ = []
+getIncomingDefenseTargets (Just actorId) actorsMap history =
+  let fromRevealed =
+        [ reconstructTargetForChallenge history actorsMap chal
+        | (otherId, otherAct) <- Map.toList actorsMap
+        , otherId /= actorId
+        , Just (REChallenge chal) <- [otherAct.coreState.revealed]
+        , chal.target == Just actorId
+        ]
+      fromDefending = case Map.lookup actorId actorsMap of
+        Just actorState ->
+          [ reconstructTargetForChallenge history actorsMap res.activeChallenge
+          | res <- Map.elems actorState.coreState.defending
+          ]
+        Nothing -> []
+   in nubBy (\a b -> a.challenge.id == b.challenge.id) (fromRevealed ++ fromDefending)

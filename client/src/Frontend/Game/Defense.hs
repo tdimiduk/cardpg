@@ -25,6 +25,7 @@ data DefenseTarget = DefenseTarget
   , attackerName :: Text
   -- ^ Display name of the attacking actor
   }
+  deriving stock (Show, Eq)
 
 -- | Events emitted by the defense widget.
 data DefenseAction
@@ -54,6 +55,10 @@ data DefenseAction
     StopFormingHandAction
   | -- | Bail out of the active Adventuring Time challenge
     BailOutAction ChallengeId
+  | -- | Lock hand/diverted defense allocation across all incoming threats to begin deck flips
+    LockAllocationAction
+  | -- | Switch active threat tab in multi-threat defense resolution
+    SelectThreatTarget DefenseTarget
   deriving stock (Show, Eq)
 
 -- | Compute live challenge resolution preview from the actor's current state.

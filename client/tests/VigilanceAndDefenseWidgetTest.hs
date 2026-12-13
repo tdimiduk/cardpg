@@ -198,7 +198,7 @@ tests =
                 rec (_, _) <-
                       runRequesterT
                         ( runGameT session $
-                            defenseWidget (constDyn target) (constDyn actor) (constDyn emptyDefenseStaging)
+                            defenseWidget (constDyn target) (constDyn [target]) (constDyn actor) (constDyn emptyDefenseStaging)
                         )
                         never
                 pure ()
@@ -259,7 +259,7 @@ tests =
                   baseActor = mkSampleActor 0 [] Nothing
                   actor =
                     baseActor
-                      { coreState = baseActor.coreState{defending = Just res}
+                      { coreState = baseActor.coreState{defending = Map.singleton chal.id res}
                       , tableState =
                           TableState
                             { assets =
@@ -276,7 +276,7 @@ tests =
                 rec (_, _) <-
                       runRequesterT
                         ( runGameT session $
-                            defenseWidget (constDyn target) (constDyn actor) (constDyn emptyDefenseStaging)
+                            defenseWidget (constDyn target) (constDyn [target]) (constDyn actor) (constDyn emptyDefenseStaging)
                         )
                         never
                 pure ()
@@ -326,7 +326,7 @@ tests =
                 rec (_, _) <-
                       runRequesterT
                         ( runGameT session $
-                            defenseWidget (constDyn target) (constDyn actor) (constDyn stagingSt)
+                            defenseWidget (constDyn target) (constDyn [target]) (constDyn actor) (constDyn stagingSt)
                         )
                         never
                 pure ()
@@ -369,7 +369,7 @@ tests =
               rec (_, _) <-
                     runRequesterT
                       ( runGameT session $
-                          defenseWidget (constDyn target) (constDyn actor) (constDyn stagingSt)
+                          defenseWidget (constDyn target) (constDyn [target]) (constDyn actor) (constDyn stagingSt)
                       )
                       never
               pure ()
@@ -405,7 +405,7 @@ tests =
                 rec (_, _) <-
                       runRequesterT
                         ( runGameT session $
-                            defenseWidget (constDyn target) (constDyn actor) (constDyn emptyDefenseStaging)
+                            defenseWidget (constDyn target) (constDyn [target]) (constDyn actor) (constDyn emptyDefenseStaging)
                         )
                         never
                 pure ()
@@ -440,5 +440,66 @@ tests =
             assertBool "Renders Light Rest task" ("Light Rest" `T.isInfixOf` html)
             assertBool "Renders Expended zone badge" ("Expended" `T.isInfixOf` html)
             assertBool "Renders Initiate button" ("data-testid=\"task-initiate-btn\"" `T.isInfixOf` html)
+        , testCase "renders multi-threat tabs, allocation lock gate, and From Hand & Diverted header" $ do
+            let chal1 =
+                  ActiveChallenge
+                    { id = ChallengeId (UUID.fromWords 7 7 7 10)
+                    , source = CSAdHoc "Wolf 1 Bite" Nothing
+                    , challengeStrength = 4
+                    , challengeColor = Red
+                    , challengeDomain = CombatTrauma
+                    , consequencePool = Nothing
+                    , timePerFlip = Nothing
+                    , target = Nothing
+                    }
+                chal2 =
+                  ActiveChallenge
+                    { id = ChallengeId (UUID.fromWords 7 7 7 11)
+                    , source = CSAdHoc "Wolf 2 Bite" Nothing
+                    , challengeStrength = 5
+                    , challengeColor = Red
+                    , challengeDomain = CombatTrauma
+                    , consequencePool = Nothing
+                    , timePerFlip = Nothing
+                    , target = Nothing
+                    }
+                t1 = DefenseTarget chal1 [] "Wolf 1"
+                t2 = DefenseTarget chal2 [] "Wolf 2"
+                baseActor = mkSampleActor 0 [] Nothing
+                actor =
+                  baseActor
+                    { coreState =
+                        baseActor.coreState
+                          { hand = [sampleCard1]
+                          , divertedPool = [sampleCard2]
+                          }
+                    }
+                session = mkMockSession ModeCrisis False
+
+            (_, htmlBytes) <- renderStatic $ do
+              rec (_, _) <-
+                    runRequesterT
+                      ( runGameT session $
+                          defenseWidget (constDyn t1) (constDyn [t1, t2]) (constDyn actor) (constDyn emptyDefenseStaging)
+                      )
+                      never
+              pure ()
+
+            let html = decodeUtf8 htmlBytes
+            assertBool
+              "Has multi-threat tabs container"
+              ("data-testid=\"defense-threat-tabs\"" `T.isInfixOf` html)
+            assertBool "Displays Wolf 1 tab" ("Wolf 1 (4)" `T.isInfixOf` html)
+            assertBool "Displays Wolf 2 tab" ("Wolf 2 (5)" `T.isInfixOf` html)
+            assertBool
+              "Has allocation lock gate banner"
+              ("data-testid=\"defense-allocation-gate\"" `T.isInfixOf` html)
+            assertBool
+              "Has Lock Allocation button"
+              ("data-testid=\"defense-lock-allocation-btn\"" `T.isInfixOf` html)
+            assertBool "Shows From Hand & Diverted header" ("From Hand &amp; Diverted" `T.isInfixOf` html)
+            assertBool
+              "Primary button prompts to Lock Allocation to Flip"
+              ("Lock Allocation to Flip" `T.isInfixOf` html)
         ]
     ]

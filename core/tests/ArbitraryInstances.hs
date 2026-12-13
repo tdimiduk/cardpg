@@ -415,6 +415,10 @@ instance Arbitrary RevealedEffect where
   arbitrary = genericArbitrary uniform
   shrink = genericShrink
 
+instance Arbitrary DivertDecision where
+  arbitrary = genericArbitrary uniform
+  shrink = genericShrink
+
 instance (Arbitrary id, Arbitrary a) => Arbitrary (Identified id a) where
   arbitrary = genericArbitrary uniform
   shrink = genericShrink

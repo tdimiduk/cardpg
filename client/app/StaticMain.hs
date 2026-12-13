@@ -609,7 +609,10 @@ mockGameWidgetWithDefense gameState = do
               , drawnCount = 0
               , handFormed = True
               }
-          actorState' = actorState{coreState = coreState{defending = Just activeDefense}}
+          actorState' =
+            actorState
+              { coreState = coreState{defending = Map.singleton activeDefense.activeChallenge.id activeDefense}
+              }
           actors' = Map.insert aid actorState' gameState.actors
 
           -- Insert challenge log entry

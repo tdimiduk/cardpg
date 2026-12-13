@@ -12,10 +12,12 @@ import Reflex.Dom.Core hiding (button)
 
 import Api.Request qualified as Req
 import Api.Types (ClientRole (..), Phase (..))
+import Core.Logic.Planning (isDivertablePlan)
 import Core.Logic.Status (isDefeated)
 import Core.State (ActorState (..), CoreCardState (..), defaultHandLimit)
 import Core.Util (tshow)
 import Data.Map.Strict qualified as Map
+import Data.Maybe (isJust)
 import Data.Text (Text)
 import Data.Text qualified as T
 
@@ -47,6 +49,7 @@ phaseDisplayWidget identityDyn = do
             dyn_ $ ffor phaseDyn $ \p -> do
               let colorStyle = case p of
                     Planning -> S.text S.Blue 5
+                    Divert -> S.text S.Purple 4
                     Resolution -> S.text S.Red 5
                     Cleanup -> S.text S.Amber 5
               elS "span" (S.fontBold <> colorStyle) $ text (tshow p)
@@ -54,6 +57,7 @@ phaseDisplayWidget identityDyn = do
         -- Phase Controls / Status
         dyn_ $ ffor phaseDyn $ \case
           Planning -> planningControls identityDyn
+          Divert -> divertControls identityDyn
           Resolution -> resolutionControls identityDyn
           Cleanup -> cleanupControls identityDyn
 
@@ -93,6 +97,64 @@ planningControls identityDyn = do
     divS (S.text S.Gray 4) $ do
       text "Ready: "
       dynText $ (\r t -> tshow r <> "/" <> tshow t) <$> readyCountDyn <*> totalCountDyn
+
+divertControls
+  :: forall t m
+   . (GameWidget t m)
+  => Dynamic t (Maybe (Text, ClientRole))
+  -> m ()
+divertControls identityDyn = do
+  actorsDyn <- askActors
+  canUndoDyn <- askCanUndoPhase
+  let divertCountsDyn = ffor actorsDyn $ \actors ->
+        let eligible =
+              [ a
+              | a <- Map.elems actors
+              , not (isDefeated a)
+              , Just plan <- [a.coreState.planned]
+              , isDivertablePlan plan
+              ]
+            decided = length (filter (isJust . (.coreState.divertChoice)) eligible)
+         in (decided, length eligible)
+
+  divS (S.flexCol <> S.gap S.S1) $ do
+    divS (S.flex <> S.itemsCenter <> S.gap S.S2) $ do
+      dyn_ $ ffor (zipDyn identityDyn canUndoDyn) $ \case
+        (Just (_, RoleGM), canUndo) -> do
+          btnClick <-
+            button
+              ( (def :: ButtonConfig t)
+                  & #size
+                  .~ SizeSmall
+                  & #variant
+                  .~ VariantPrimary
+                  & #testId
+                  ?~ "finish-divert-btn"
+              )
+              $ text "Resolve Diverts"
+          let req = Req.FinishDivert <$ btnClick
+          _ <- requestGame req
+          when canUndo $ do
+            undoClick <-
+              button
+                ( (def :: ButtonConfig t)
+                    & #size
+                    .~ SizeSmall
+                    & #variant
+                    .~ VariantGhost
+                    & #testId
+                    ?~ "undo-phase-btn"
+                )
+                $ text "Undo Phase"
+            let undoReq = Req.UndoPhase <$ undoClick
+            _ <- requestGame undoReq
+            pure ()
+        _ -> do
+          elS "span" (S.textXs <> S.text S.Purple 3 <> S.italic) $
+            text "Choose Keep or Divert for your revealed action..."
+    divS (S.textXs <> S.text S.Gray 4) $ do
+      text "Divert decisions: "
+      dynText $ (\(d, t) -> tshow d <> "/" <> tshow t) <$> divertCountsDyn
 
 resolutionControls
   :: forall t m

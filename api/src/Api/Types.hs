@@ -38,7 +38,7 @@ import Core.State
   )
 
 -- | The authoritative state for a game session
-data Phase = Planning | Resolution | Cleanup
+data Phase = Planning | Divert | Resolution | Cleanup
   deriving (Show, Eq, Generic)
 
 $(deriveJSON cardpgJsonDef ''Phase)

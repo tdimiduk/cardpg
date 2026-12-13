@@ -71,6 +71,7 @@ import Core.Primitives (ActorId)
 import Core.State
   ( ActorState (..)
   , CoreCardState (..)
+  , DivertDecision (..)
   , PlannedAction (..)
   , plannedActionCards
   )
@@ -201,17 +202,23 @@ talk client socket state = forever $ do
 getClientInfoMap :: Map.Map UUID Client -> Map.Map UUID ClientInfo
 getClientInfoMap = Map.map (\c -> ClientInfo{name = c.name, role = c.role})
 
--- | Redact secret planned actions and targets for actors the viewer does not own during Planning.
+-- | Redact secret planned actions and targets for actors the viewer does not own during Planning,
+-- and redact simultaneous Divert choices for non-owners during Divert.
 redactActorFor :: Phase -> ClientRole -> ActorId -> ActorState -> ActorState
 redactActorFor phase role aid actor
-  | phase /= Planning = actor
   | role == RoleGM = actor
   | role == RolePlayer aid = actor
-  | otherwise = case actor.coreState.planned of
+  | phase == Planning = case actor.coreState.planned of
       Nothing -> actor
       Just plan ->
         actor
           & #coreState . #planned ?~ PRedacted (length (plannedActionCards plan))
+  | phase == Divert = case actor.coreState.divertChoice of
+      Nothing -> actor
+      Just _ ->
+        actor
+          & #coreState . #divertChoice ?~ DivertRedacted
+  | otherwise = actor
 
 makeGameViewFor :: ClientRole -> ServerState -> GameView
 makeGameViewFor role s =
@@ -275,6 +282,8 @@ checkPermission role cmd =
         Req.PlanTableAction aid _ _ _ _ -> aid == actorId
         Req.PlanNarrative aid _ _ _ -> aid == actorId
         Req.CancelPlan aid -> aid == actorId
+        Req.SetDivertDecision aid _ -> aid == actorId
+        Req.LockDefenseAllocation aid -> aid == actorId
         Req.EndDefense aid -> aid == actorId
         Req.Reshuffle aid -> aid == actorId
         Req.AddStatus aid _ _ -> aid == actorId
@@ -294,6 +303,7 @@ checkPermission role cmd =
         Req.InitiateTask aid _ _ -> aid == actorId
         Req.SetMapMode _ -> False
         Req.StartResolution -> False
+        Req.FinishDivert -> False
         Req.EndRound -> False
         Req.UndoPhase -> False
         Req.SaveCustomCard _ _ -> False
@@ -326,6 +336,9 @@ handleGameCommand client state cmd = do
         Req.PlanNarrative{} -> pure (Left "Permission denied")
         Req.CancelPlan _ -> pure (Left "Permission denied")
         Req.StartResolution -> pure (Left "Permission denied")
+        Req.SetDivertDecision{} -> pure (Left "Permission denied")
+        Req.FinishDivert -> pure (Left "Permission denied")
+        Req.LockDefenseAllocation _ -> pure (Left "Permission denied")
         Req.EndDefense _ -> pure (Left "Permission denied")
         Req.Reshuffle _ -> pure (Left "Permission denied")
         Req.AddStatus{} -> pure (Left "Permission denied")

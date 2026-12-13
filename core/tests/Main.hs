@@ -20,7 +20,7 @@ import ExplorationParsingTest (test_explorationParsing)
 import GlossaryTest (test_glossary)
 import PlanningTests (test_planningLogic)
 import ReadmeExamplesTest (test_readmeExamples)
-import ResolutionTests (test_resolutionCycle)
+import ResolutionTests (test_divertAndMultiThreat, test_resolutionCycle)
 import StateTests (test_stateTests)
 import StatusParsingTest (test_statusParsing)
 import VigilanceAndDefenseLogicTest (test_vigilanceAndDefenseLogic)
@@ -49,6 +49,7 @@ tests cardTests explorationTests explorationLogicTests =
     , test_readmeExamples
     , test_stateTests
     , test_resolutionCycle
+    , test_divertAndMultiThreat
     , test_vigilanceAndDefenseLogic
     , test_logic
     , test_planningLogic

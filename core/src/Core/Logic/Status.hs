@@ -109,13 +109,17 @@ addConsequenceForChallenge mChallenge maybeSeverity = do
   finalSeverity <- case maybeSeverity of
     Just s -> return s
     Nothing -> do
-      mDef <- use (#coreState . #defending)
+      defMap <- use (#coreState . #defending)
       tblSt <- use #tableState
-      case mDef of
-        Just res
-          | maybe True (\ch -> ch.id == res.activeChallenge.id) mChallenge ->
-              return $ computeSeverity (Just res.activeChallenge) tblSt (length res.flippedCards)
-        _ -> return 1
+      let mRes = case mChallenge of
+            Just ch -> Map.lookup ch.id defMap
+            Nothing -> case Map.elems defMap of
+              [single] -> Just single
+              _ -> Nothing
+      case mRes of
+        Just res ->
+          return $ computeSeverity (Just res.activeChallenge) tblSt (length res.flippedCards)
+        Nothing -> return 1
 
   if finalSeverity <= 0
     then return ()

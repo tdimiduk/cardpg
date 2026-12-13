@@ -194,6 +194,8 @@
               cp client/static/atomic.css $out/atomic.css
 
               # Export glossary JSON and build AST JSON
+              export LANG=C.UTF-8
+              export LC_ALL=C.UTF-8
               ${project.tools-hs.components.exes.keyword-mod}/bin/keyword-mod export-glossary --input ${./design/rules/keyword-glossary.md} --output $out/glossary.json
               pandoc -f markdown+wikilinks_title_after_pipe ${./design/rules/core.md} -t json -o $out/rules.json
               pandoc -f markdown+wikilinks_title_after_pipe ${./design/rules/keyword-glossary.md} -t json -o $out/glossary-ast.json

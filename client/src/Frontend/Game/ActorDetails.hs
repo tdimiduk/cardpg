@@ -5,6 +5,7 @@ module Frontend.Game.ActorDetails
   ( actorDetailsWidget
   ) where
 
+import Data.Map.Strict qualified as Map
 import Data.Text (Text)
 import Reflex.Dom.Core hiding (button)
 import Prelude hiding (filter, id, map)
@@ -45,9 +46,8 @@ actorDetailsWidget actorId actorState = componentS "actor-details" (S.flexCol <>
 
   tasksWidget actorId actorState
 
-  isDefendingDyn <- holdUniqDyn $ ffor actorState $ \as -> case as.coreState.defending of
-    Just _ -> True
-    Nothing -> False
+  isDefendingDyn <- holdUniqDyn $ ffor actorState $ \as ->
+    not (Map.null as.coreState.defending)
   resumeEvt <- dynE $ ffor isDefendingDyn $ \case
     False -> return never
     True ->

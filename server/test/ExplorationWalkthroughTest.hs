@@ -136,7 +136,7 @@ test_exploration_walkthrough =
           let ((gDefended, _, _, _), gen6) =
                 runState (processCommand (Defend valId chalId) gFormed2) gen5b
           let Just valDefending = Map.lookup valId gDefended.actors
-          assertBool "Vallhach has active defense" (isJust valDefending.coreState.defending)
+          assertBool "Vallhach has active defense" (not (Map.null valDefending.coreState.defending))
 
           -- Vallhach receives fatigue consequence from travel pace
           let ((gWithFatigue, _, _, _), gen7) =

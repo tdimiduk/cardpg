@@ -8,6 +8,7 @@ module Frontend.Game.DefenseStaging
   , DefenseStagingUpdate (..)
   , DefenseStagingPreview (..)
   , emptyDefenseStaging
+  , availableDefenseCards
   , allStagedDefenseIds
   , isDefenseStagingActive
   , applyDefenseStagingUpdate
@@ -16,9 +17,10 @@ module Frontend.Game.DefenseStaging
   ) where
 
 import Data.List (find)
+import Data.Map.Strict qualified as Map
 import Data.Maybe (isJust, mapMaybe, maybeToList)
 
-import Core.Card (CoreCard (..), Identified (..))
+import Core.Card (CardInstance, CoreCard (..), Identified (..))
 import Core.Logic.Combat
   ( applicableChallengeRule
   , computeStackContribution
@@ -66,20 +68,23 @@ emptyDefenseStaging =
     , stagedStackResources = []
     }
 
+-- | All cards currently available to allocate to defense: Hand + Diverted Pool.
+availableDefenseCards :: ActorState -> [CardInstance CoreCard]
+availableDefenseCards actor = actor.coreState.hand ++ actor.coreState.divertedPool
+
 allStagedDefenseIds :: DefenseStagingState -> [CardInstanceId]
 allStagedDefenseIds st =
   st.stagedHandCards
     ++ maybeToList st.stagedStackAction
     ++ st.stagedStackResources
 
--- | Defense staging from hand is active whenever a DefenseTarget is open and
--- no deck cards have been flipped yet for that challenge.
+-- | Defense staging from hand/divertedPool is active whenever a DefenseTarget is open,
+-- allocation is not yet locked, and no deck cards have been flipped yet for any threat.
 isDefenseStagingActive :: Maybe DefenseTarget -> ActorState -> Bool
 isDefenseStagingActive Nothing _ = False
-isDefenseStagingActive (Just target) actor =
-  case actor.coreState.defending of
-    Just res | res.activeChallenge.id == target.challenge.id -> null res.flippedCards
-    _ -> True
+isDefenseStagingActive (Just _target) actor =
+  not actor.coreState.defenseAllocationLocked
+    && all (null . (.flippedCards)) (Map.elems actor.coreState.defending)
 
 data DefenseStagingUpdate
   = StageDefenseCard ActiveChallenge ActorState CardInstanceId
@@ -114,7 +119,7 @@ stageDefenseCard _challenge actor cid st
   | otherwise =
       case st.stagedStackAction of
         Just acId ->
-          let mActionCard = find (\c -> c.id == acId) actor.coreState.hand
+          let mActionCard = find (\c -> c.id == acId) (availableDefenseCards actor)
               needsMoreResources = case mActionCard >>= (.content.cost) of
                 Just c -> length st.stagedStackResources < c
                 Nothing -> False
@@ -141,10 +146,10 @@ promoteToStackAction
   -> DefenseStagingState
   -> DefenseStagingState
 promoteToStackAction challenge actor cid st =
-  let alreadyPlayedStack = case actor.coreState.defending of
-        Just res | res.activeChallenge.id == challenge.id -> isJust res.playedStack
-        _ -> False
-      mCard = find (\c -> c.id == cid) actor.coreState.hand
+  let alreadyPlayedStack = case Map.lookup challenge.id actor.coreState.defending of
+        Just res -> isJust res.playedStack
+        Nothing -> False
+      mCard = find (\c -> c.id == cid) (availableDefenseCards actor)
       canPromote = case mCard of
         Just card ->
           not alreadyPlayedStack
@@ -176,11 +181,11 @@ demoteDefenseStack st =
 
 sanitizeDefenseStaging :: ActorState -> DefenseStagingState -> DefenseStagingState
 sanitizeDefenseStaging actor st =
-  let handIds = map (.id) actor.coreState.hand
-      inHand cid = cid `elem` handIds
-      handCards' = filter inHand st.stagedHandCards
+  let availIds = map (.id) (availableDefenseCards actor)
+      inAvail cid = cid `elem` availIds
+      handCards' = filter inAvail st.stagedHandCards
       (action', res') = case st.stagedStackAction of
-        Just acId | inHand acId -> (Just acId, filter inHand st.stagedStackResources)
+        Just acId | inAvail acId -> (Just acId, filter inAvail st.stagedStackResources)
         _ -> (Nothing, [])
    in DefenseStagingState
         { stagedHandCards = handCards'
@@ -195,16 +200,16 @@ defenseStagingPreview
   -> DefenseStagingState
   -> DefenseStagingPreview
 defenseStagingPreview challenge actor st =
-  let lookupHand cid = find (\c -> c.id == cid) actor.coreState.hand
-      handCards = mapMaybe lookupHand st.stagedHandCards
+  let lookupAvail cid = find (\c -> c.id == cid) (availableDefenseCards actor)
+      handCards = mapMaybe lookupAvail st.stagedHandCards
       handContrib = sum [getStat challenge.challengeColor c.content.stats | c <- handCards]
 
       (stackContrib, stackValid) = case st.stagedStackAction of
         Nothing -> (0, True)
-        Just acId -> case lookupHand acId of
+        Just acId -> case lookupAvail acId of
           Nothing -> (0, False)
           Just ac ->
-            let resCards = mapMaybe lookupHand st.stagedStackResources
+            let resCards = mapMaybe lookupAvail st.stagedStackResources
              in case validateChallengeStack challenge ac resCards of
                   Right (stk, _) -> (computeStackContribution challenge stk, True)
                   Left _ -> (0, False)

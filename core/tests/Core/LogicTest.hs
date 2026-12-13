@@ -314,7 +314,7 @@ test_defenseLogic =
       [ testCase "recursively flips card after fatigue" $ do
           let state = mkActorState []
           let ((), finalState, events) = runLogicWithEnv baseEnv state (flipCardForChallenge challenge)
-          case finalState.coreState.defending of
+          case Map.lookup cid finalState.coreState.defending of
             Just res -> do
               res.activeChallenge.id @?= cid
               length res.flippedCards @?= 1
@@ -356,7 +356,7 @@ test_defenseLogic =
               -- Wrong cost (0 resources instead of 1) rejected
               ((), stateBad, evsBad) = runLogicWithEnv baseEnv state0 (playStackForChallenge challenge cId3 [])
           assertBool "Wrong cost rejected" (any (\case IllegalAction _ -> True; _ -> False) evsBad)
-          stateBad.coreState.defending @?= Nothing
+          stateBad.coreState.defending @?= Map.empty
           -- Valid Defend stack: Red(1) + Red(1) + 2 = 4 >= 3
           let ((), state1, evs1) = runLogicWithEnv baseEnv state0 (playStackForChallenge challenge cId3 [cId4])
           assertBool
@@ -410,7 +410,7 @@ test_defenseLogic =
                 playStackForChallenge bigChal cId3 [cId4]
                 flipCardForChallenge bigChal
               ((), stateFinal, evsEnd) = runLogicWithEnv baseEnv state1 endDefense
-          stateFinal.coreState.defending @?= Nothing
+          stateFinal.coreState.defending @?= Map.empty
           length stateFinal.coreState.expended @?= 4
           assertBool
             "ChallengeResolved emitted"
