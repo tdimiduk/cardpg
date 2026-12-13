@@ -32,15 +32,10 @@ You maintain a [[Vigilance]] level from `0` (at ease) to `4` (high alert). _(At 
 
 ### Pacing & Time Accounting
 
-This module hooks directly into the passage of in-game time, converting elapsed hours of active exploration and alertness into deck stamina attrition without requiring separate triggers on travel or adventure cards.
+This module hooks directly into elapsed in-game time (see [Running Adventuring Time](../../gamemaster-guide.md#21-running-adventuring-time)), converting hours of active exploration and alertness into deck attrition without requiring separate triggers on travel or adventure cards:
 
-- **The Exploration Clock:** Assign realistic time durations to exploratory tasks (or read printed durations on travel and clock cards):
-  - _Quick scan or standard corridor traversal:_ `5`–`10 minutes`.
-  - _Thorough room search or delicate lockpicking:_ `10`–`15 minutes`.
-  - _Extensive investigation or ritual preparation:_ `30`–`60 minutes`.
-- **Hourly Upkeep:** When cumulative active time reaches roughly `1 hour`, call for [[Upkeep]]. In civilized downtime or secure camp where all characters are at ease ([[Vigilance]] `0`), hours advance with zero card cost.
-- **Camp & Sleep:** When the party settles into camp to sleep (which requires [[Vigilance]] `0`) or transitions into extended downtime, call for a final [[Upkeep]] to pay off their active stretch and set [[Vigilance]] to `0` (or set a watch level). If [[Upkeep]] was called recently, you may instead allow players to drop [[Vigilance]] and sleep for free.
-- **Arduous Terrain:** Obstacles, difficult terrain, or weather that slow the party down simply consume more in-game time (e.g., slogging through a flooded fen takes `2 hours` instead of `1`), advancing torches, daylight, and [[Upkeep]] naturally.
+- **Hourly Upkeep:** When cumulative active time reaches roughly `1 hour` (including longer stretches from arduous terrain or harsh weather), call for [[Upkeep]]. In civilized downtime or secure camp where all characters are at ease ([[Vigilance]] `0`), hours advance with zero card cost.
+- **Camp & Sleep:** When the party settles into camp to sleep (which requires [[Vigilance]] `0`) or transitions into extended [[Downtime]], call for a final [[Upkeep]] to pay off their active stretch and set [[Vigilance]] to `0` (or set a watch level). If [[Upkeep]] was called recently, you may instead allow players to drop [[Vigilance]] and sleep for free.
 
 ### Module Bundle Extensions
 
@@ -59,7 +54,7 @@ A party rides along a quiet trade road at [[Vigilance]] `1`. Forty minutes into 
 
 ### Example 2: Sudden Hazard at Different Vigilance Levels
 
-While creeping through a ruined watchtower, a rotted floorboard gives way—a sudden `Yellow 10` hazard.
+While creeping through a ruined watchtower, a rotted floorboard gives way—a sudden [[Yellow]] `10` hazard.
 
-- The scout on point is at [[Vigilance]] `3` and draws up to `3` cards one at a time, hitting `Yellow 10` on the second card and clearing the drop cleanly with no [[Consequence]].
-- The heavy knight trailing behind at [[Vigilance]] `1` draws `1` card (`Yellow 3`), falls short, and flips `2` more cards from their deck to catch the ledge—suffering a [[Severity 2]] [[Consequence]] (mitigated by their armor's [[Severity Table]]).
+- The scout on point is at [[Vigilance]] `3` and draws up to `3` cards one at a time, hitting [[Yellow]] `10` on the second card and clearing the drop cleanly with no [[Consequence]].
+- The heavy knight trailing behind at [[Vigilance]] `1` draws `1` card ([[Yellow]] `3`), falls short, and flips `2` more cards from their deck to catch the ledge—suffering a [[Severity 2]] [[Consequence]] (mitigated by their armor's [[Severity Table]]).

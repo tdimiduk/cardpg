@@ -38,11 +38,11 @@ glossaryEntries =
         RichText
           ( TextRun Nothing (unsafeNonEmptyText "How approaches and abilities are classified and actions are adjudicated. Values are ")
           NE.:|
-            [ TextRun (Just GameKeyword) (unsafeNonEmptyText "Red")
+            [ Wikilink (unsafeNonEmptyText "Red") Nothing
             , TextRun Nothing (unsafeNonEmptyText ", ")
-            , TextRun (Just GameKeyword) (unsafeNonEmptyText "Yellow")
+            , Wikilink (unsafeNonEmptyText "Yellow") Nothing
             , TextRun Nothing (unsafeNonEmptyText ", and ")
-            , TextRun (Just GameKeyword) (unsafeNonEmptyText "Blue")
+            , Wikilink (unsafeNonEmptyText "Blue") Nothing
             , TextRun Nothing (unsafeNonEmptyText ". See ")
             , MarkdownLink (unsafeNonEmptyText "colors-of-action.md") (unsafeNonEmptyText "Colors of Action")
             , TextRun Nothing (unsafeNonEmptyText " for detailed classifications.")
@@ -107,7 +107,7 @@ glossaryEntries =
             [ Wikilink (unsafeNonEmptyText "Strength") Nothing
             , TextRun Nothing (unsafeNonEmptyText " describing how difficult or dangerous the challenge is, and a ")
             , Wikilink (unsafeNonEmptyText "Color") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " describing the kind or nature. Resolving an action costs stamina (cards) and, depending on how well it goes for you, may impose persistent consequences or injuries. Making an ")
+            , TextRun Nothing (unsafeNonEmptyText " describing the kind or nature. Resolving a challenge costs stamina (cards) and, depending on how well it goes for you, may impose persistent consequences or injuries. Making an ")
             , Wikilink (unsafeNonEmptyText "Attack") Nothing
             , TextRun Nothing (unsafeNonEmptyText " creates a Challenge that the target of the attacker must face. The more ")
             , Wikilink (unsafeNonEmptyText "Strength") Nothing
@@ -187,7 +187,7 @@ glossaryEntries =
     , theme = Nothing
     , summary =
         RichText
-          ( TextRun Nothing (unsafeNonEmptyText "An optional ladder supplied by worn armor, domain defenses, creatures, or situations. Provides an alternate, more forgiving, way to determine consequence severity for the number of cards you flipped to finish resolving a ")
+          ( TextRun Nothing (unsafeNonEmptyText "An optional ladder supplied by worn armor, domain defenses, creatures, or situations. Provides an alternate way to determine consequence severity for the number of cards you flipped to finish resolving a ")
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Challenge") Nothing
             , TextRun Nothing (unsafeNonEmptyText ".")
@@ -227,10 +227,12 @@ glossaryEntries =
             , TextRun Nothing (unsafeNonEmptyText " move here until your deck runs empty, at which point a ")
             , Wikilink (unsafeNonEmptyText "Fatigue Cycle") Nothing
             , TextRun Nothing (unsafeNonEmptyText " adds ")
-            , Wikilink (unsafeNonEmptyText "Fatigue") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " (plus ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "2")
+            , TextRun Nothing (unsafeNonEmptyText " ")
+            , Wikilink (unsafeNonEmptyText "card:Fatigue") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " cards (plus any ")
             , Wikilink (unsafeNonEmptyText "Burden") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ") and reshuffles your Expended Pile into a new deck.")
+            , TextRun Nothing (unsafeNonEmptyText " from worn armor or equipment) and reshuffles your Expended Pile into a new deck.")
             ]
           )
     }
@@ -246,7 +248,7 @@ glossaryEntries =
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Fatigue Cycle") Nothing
             , TextRun Nothing (unsafeNonEmptyText ", you must add extra ")
-            , Wikilink (unsafeNonEmptyText "Fatigue") Nothing
+            , Wikilink (unsafeNonEmptyText "card:Fatigue") Nothing
             , TextRun Nothing (unsafeNonEmptyText " cards to your deck equal to your total ")
             , Wikilink (unsafeNonEmptyText "Burden") Nothing
             , TextRun Nothing (unsafeNonEmptyText ".")
@@ -264,9 +266,15 @@ glossaryEntries =
           ( TextRun Nothing (unsafeNonEmptyText "Systemic physical exhaustion. When your deck is exhausted, a ")
           NE.:|
             [ Wikilink (unsafeNonEmptyText "Fatigue Cycle") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " adds Fatigue cards (plus active ")
+            , TextRun Nothing (unsafeNonEmptyText " adds ")
+            , TextRun (Just GameKeyword) (unsafeNonEmptyText "2")
+            , TextRun Nothing (unsafeNonEmptyText " ")
+            , Wikilink (unsafeNonEmptyText "card:Fatigue") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " cards (plus any active ")
             , Wikilink (unsafeNonEmptyText "Burden") Nothing
-            , TextRun Nothing (unsafeNonEmptyText ") to your expended pile before reshuffling.")
+            , TextRun Nothing (unsafeNonEmptyText " from armor or equipment) to your ")
+            , Wikilink (unsafeNonEmptyText "Expended Pile") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " before reshuffling.")
             ]
           )
     }
@@ -280,8 +288,10 @@ glossaryEntries =
         RichText
           ( TextRun Nothing (unsafeNonEmptyText "A negative attrition card (such as ")
           NE.:|
-            [ Wikilink (unsafeNonEmptyText "Fatigue") Nothing
-            , TextRun Nothing (unsafeNonEmptyText " or a Wound) added to a character's deck, diluting their draws and degrading performance over time until cleared via a ")
+            [ Wikilink (unsafeNonEmptyText "card:Fatigue") Nothing
+            , TextRun Nothing (unsafeNonEmptyText " or ")
+            , Wikilink (unsafeNonEmptyText "card:Injury") Nothing
+            , TextRun Nothing (unsafeNonEmptyText ") added to a character's deck, diluting their draws and degrading performance over time until cleared via a ")
             , Wikilink (unsafeNonEmptyText "Task") Nothing
             , TextRun Nothing (unsafeNonEmptyText " or recovery effect.")
             ]

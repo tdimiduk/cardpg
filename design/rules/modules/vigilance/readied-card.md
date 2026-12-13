@@ -54,4 +54,4 @@ Half an hour later, a hidden crossbowman fires as she crosses the threshold, tri
 
 ### Example 2: Letting Preparation Go
 
-After the parley ends peacefully, the party rides out of town for an hour. At [[Upkeep]], Sera pays `2` cards for her [[Vigilance]] and lowers her [[Vigilance]] to `1` for the road. Deciding she does not want to spend an extra card to keep a second [[Readied Card]] active, she shuffles it back into her deck.
+After the parley ends peacefully, the party rides out of town for an hour. At [[Upkeep]], Sera pays `2` cards for her [[Vigilance]] and lowers her [[Vigilance]] to `1` for the road. Deciding she does not want to spend an extra card to keep her [[Readied Card]] active for another hour, she shuffles it back into her deck.

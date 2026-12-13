@@ -18,7 +18,6 @@ These are used during [[Crisis Time]] (combat or tense situations). When played 
   - _Example:_ `Attack {Red}: Strength = {Red} + 2`
   - **Usage:** Play this card during the [[Plan Step]] to declare an [[Attack]].
   - **Effect:** Generates [[Strength]] equal to the sum of that [[Color]] across all cards in the [[Stack]] plus the printed modifier.
-  - **Diverting:** Unless the card's rules text states it cannot be [[Divert|diverted]] (such as reckless or all-in attacks), you may [[Divert]] its committed [[Stack]] into defense during the [[Resolve Step]] if threatened.
 
 - **`Defend: ...`**
   - _Examples:_
@@ -28,8 +27,8 @@ These are used during [[Crisis Time]] (combat or tense situations). When played 
   - **Effect:** Modifies your resolution as described by its rules text—for example, adding a [[Strength]] modifier (`Strength = {Color} + Mod`), defending with an alternate [[Color]], or triggering a counter-effect.
 
 - **`Action: [Name] ... -> [Effect]`**
-  - **Usage:** Declare this action during the [[Plan Step]] to perform a special maneuver or address a condition.
-  - **Resolution:** If the action specifies a colored requirement (e.g. `Spend {Red} 10`), meet that [[Strength]] through your declared [[Stack]].
+  - **Usage:** Declare this action during the [[Plan Step]] to perform a special maneuver or address a condition. Play an [[Action]] card from hand as a [[Stack]] using its printed [[Cost]], or—if the [[Action]] is printed on a [[Table Card]]—commit cards from hand face down directly to meet its requirement.
+  - **Resolution:** If the action specifies a colored requirement (e.g. `Spend {Red} 10`), meet that [[Strength]] through your committed cards.
   - _Example:_ `Action: Push Through (Spend {Red} 10) -> Remove this card.`
 
 ### 2. Adventuring Abilities (`Approach`, `Task`)
@@ -60,7 +59,7 @@ These rules are always active as long as the card is in play (on the table or in
 - **`When [Trigger] -> [Effect]`**
   - **Usage:** Happens automatically immediately after the `[Trigger]` condition is met.
   - **Mandatory:** You cannot choose to ignore this effect unless another rule explicitly allows you to "Cancel" it.
-  - _Example:_ `When removed -> Add 1 Wound to your expended pile.` (This happens no matter _how_ you removed the card).
+  - _Example:_ `When removed -> Add 1 Injury to your expended pile.` (This happens no matter _how_ you removed the card).
 
 ## Reading Symbols
 

@@ -6,7 +6,7 @@ This document is a quick reference for core mechanical terms used in the game. T
 
 ### Color
 
-How approaches and abilities are classified and actions are adjudicated. Values are `Red`, `Yellow`, and `Blue`. See [Colors of Action](colors-of-action.md) for detailed classifications.
+How approaches and abilities are classified and actions are adjudicated. Values are [[Red]], [[Yellow]], and [[Blue]]. See [Colors of Action](colors-of-action.md) for detailed classifications.
 
 #### Red
 
@@ -26,7 +26,7 @@ One of the game's [[Colors]]. The color of Intellect, Planning, Discipline, Lore
 
 _Aliases: Challenge Action, Facing a Challenge, Face a Challenge, Face the Challenge_
 
-Any situation an actor finds themselves in where they are at risk or attempting to accomplish a goal. The character facing a challenge will see a [[Strength]] describing how difficult or dangerous the challenge is, and a [[Color]] describing the kind or nature. Resolving an action costs stamina (cards) and, depending on how well it goes for you, may impose persistent consequences or injuries.
+Any situation an actor finds themselves in where they are at risk or attempting to accomplish a goal. The character facing a challenge will see a [[Strength]] describing how difficult or dangerous the challenge is, and a [[Color]] describing the kind or nature. Resolving a challenge costs stamina (cards) and, depending on how well it goes for you, may impose persistent consequences or injuries.
 
 Making an [[Attack]] creates a Challenge that the target of the attacker must face. The more [[Strength]] you put behind the [[Attack]] [[Action]], the more likely you are to be able to impose serious consequences on your target.
 
@@ -53,7 +53,7 @@ The escalation scale for [[Consequences]]:
 
 An optional ladder supplied by worn armor, domain defenses, creatures, or situations.
 
-Provides an alternate, more forgiving, way to determine consequence severity for the number of cards you flipped to finish resolving a [[Challenge]].
+Provides an alternate way to determine consequence severity for the number of cards you flipped to finish resolving a [[Challenge]].
 
 ## Equipment & Fatigue
 
@@ -65,23 +65,23 @@ To move a card to your [[Expended Pile]] (from your hand, the table, or the top 
 
 ### Expended Pile
 
-Your face-up discard pile of spent cards. Cards played, diverted, flipped, or otherwise [[Expended]] move here until your deck runs empty, at which point a [[Fatigue Cycle]] adds [[Fatigue]] (plus [[Burden]]) and reshuffles your Expended Pile into a new deck.
+Your face-up discard pile of spent cards. Cards played, diverted, flipped, or otherwise [[Expended]] move here until your deck runs empty, at which point a [[Fatigue Cycle]] adds `2` [[card:Fatigue]] cards (plus any [[Burden]] from worn armor or equipment) and reshuffles your Expended Pile into a new deck.
 
 ### Burden
 
-The metabolic cost of armor and heavy equipment. When you perform a [[Fatigue Cycle]], you must add extra [[Fatigue]] cards to your deck equal to your total [[Burden]].
+The metabolic cost of armor and heavy equipment. When you perform a [[Fatigue Cycle]], you must add extra [[card:Fatigue]] cards to your deck equal to your total [[Burden]].
 
 ### Fatigue
 
 _Aliases: Fatigue Cycle, Fatigue Card_
 
-Systemic physical exhaustion. When your deck is exhausted, a [[Fatigue Cycle]] adds Fatigue cards (plus active [[Burden]]) to your expended pile before reshuffling.
+Systemic physical exhaustion. When your deck is exhausted, a [[Fatigue Cycle]] adds `2` [[card:Fatigue]] cards (plus any active [[Burden]] from armor or equipment) to your [[Expended Pile]] before reshuffling.
 
 ### Status Card
 
 _Aliases: Status, Status Cards_
 
-A negative attrition card (such as [[Fatigue]] or a Wound) added to a character's deck, diluting their draws and degrading performance over time until cleared via a [[Task]] or recovery effect.
+A negative attrition card (such as [[card:Fatigue]] or [[card:Injury]]) added to a character's deck, diluting their draws and degrading performance over time until cleared via a [[Task]] or recovery effect.
 
 ### Table Card
 
