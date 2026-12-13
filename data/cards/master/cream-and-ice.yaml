@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 4'
+cost: 4
+id: cream-and-ice
+name: Cream and Ice
+rules_status: current
+stats:
+  blue: 1
+  red: 4
+  yellow: 1
+tags:
+- Monster

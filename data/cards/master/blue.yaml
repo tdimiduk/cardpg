@@ -1,0 +1,13 @@
+attack: '{Blue}: Str = {Blue} → slow 2, 10, 24'
+id: blue
+legacy_notes: Uses legacy armor syntax
+name: Blue
+rules:
+- Ignore armor
+rules_status: outdated
+stats:
+  blue: 8
+  red: 2
+  yellow: 2
+tags:
+- Monster

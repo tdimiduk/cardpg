@@ -1,0 +1,9 @@
+id: flit
+name: Flit
+rules_status: current
+stats:
+  blue: 4
+  red: 2
+  yellow: 5
+tags:
+- Beast

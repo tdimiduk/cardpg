@@ -1,0 +1,9 @@
+id: book-learning
+name: Book Learning
+rules_status: current
+stats:
+  blue: 6
+  red: 1
+  yellow: 1
+tags:
+- Arcane

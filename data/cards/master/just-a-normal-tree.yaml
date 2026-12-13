@@ -1,0 +1,11 @@
+id: just-a-normal-tree
+name: Just a normal tree
+rules:
+- Appear as just a normal tree for a time
+rules_status: current
+stats:
+  blue: 5
+  red: 4
+  yellow: 0
+tags:
+- Martial

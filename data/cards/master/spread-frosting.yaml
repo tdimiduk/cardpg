@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} → Attacks all characters'
+cost: 4
+id: spread-frosting
+name: Spread frosting
+rules_status: current
+stats:
+  blue: 3
+  red: 3
+  yellow: 3
+tags:
+- Monster

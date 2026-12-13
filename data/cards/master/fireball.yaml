@@ -1,0 +1,13 @@
+attack: '{Red}: Str = {Blue} + 2'
+cost: 5
+id: fireball
+name: Fireball
+rules:
+- Affects all monsters
+rules_status: current
+stats:
+  blue: 4
+  red: 3
+  yellow: 1
+tags:
+- Arcane

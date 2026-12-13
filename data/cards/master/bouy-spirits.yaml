@@ -1,0 +1,12 @@
+cost: 1
+id: bouy-spirits
+name: Bouy Spirits
+rules:
+- 'Action: An ally recovers 2 cards from expended pile to hand'
+rules_status: current
+stats:
+  blue: 3
+  red: 4
+  yellow: 2
+tags:
+- Martial

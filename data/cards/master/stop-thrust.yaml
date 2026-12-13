@@ -1,0 +1,13 @@
+attack: '{Yellow}: Str = {Yellow}  (+ 3 if target is attacking you this turn) → basic
+  wound'
+cost: 1
+id: stop-thrust
+legacy_notes: Uses legacy wound phrasing (basic wound)
+name: Stop Thrust
+rules_status: outdated
+stats:
+  blue: 2
+  red: 2
+  yellow: 3
+tags:
+- Martial

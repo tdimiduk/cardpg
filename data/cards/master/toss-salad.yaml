@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 3'
+cost: 3
+id: toss-salad
+name: Toss salad
+rules_status: current
+stats:
+  blue: 3
+  red: 1
+  yellow: 4
+tags:
+- Monster

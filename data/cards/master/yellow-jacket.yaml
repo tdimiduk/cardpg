@@ -1,0 +1,9 @@
+id: yellow-jacket
+name: Yellow jacket
+rules_status: current
+stats:
+  blue: 5
+  red: 5
+  yellow: 5
+tags:
+- Beast

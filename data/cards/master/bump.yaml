@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} → Stun 2/4/6'
+cost: 1
+id: bump
+name: Bump
+rules_status: current
+stats:
+  blue: 3
+  red: 4
+  yellow: 3
+tags:
+- Monster

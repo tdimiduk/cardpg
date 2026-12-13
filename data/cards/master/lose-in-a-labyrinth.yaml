@@ -1,0 +1,11 @@
+attack: '{Blue}: Str = {Blue} + 8 → Stun 1,4,10'
+cost: 0
+id: lose-in-a-labyrinth
+name: Lose in a labyrinth
+rules_status: current
+stats:
+  blue: 8
+  red: 4
+  yellow: 4
+tags:
+- Monster

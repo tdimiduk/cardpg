@@ -1,0 +1,13 @@
+attack: '{Red}: Str = {Red} + 4'
+cost: 1
+id: bite-9
+name: Bite
+rules:
+- affects all enemies
+rules_status: current
+stats:
+  blue: 4
+  red: 7
+  yellow: 4
+tags:
+- Beast

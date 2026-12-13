@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Yellow} + 3'
+cost: 4
+id: flyby
+name: Flyby
+rules_status: current
+stats:
+  blue: 2
+  red: 3
+  yellow: 4
+tags:
+- Beast

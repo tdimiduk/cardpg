@@ -1,0 +1,14 @@
+attack: '{Red}: Str = {Blue} + 15 → basic wound x2'
+cost: 10
+id: supernova
+legacy_notes: Uses legacy wound phrasing (basic wound)
+name: Supernova
+rules:
+- Affects all enemies in the area
+rules_status: outdated
+stats:
+  blue: 8
+  red: 5
+  yellow: 3
+tags:
+- Martial

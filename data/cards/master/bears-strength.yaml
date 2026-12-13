@@ -1,0 +1,9 @@
+id: bears-strength
+name: Bears Strength
+rules_status: current
+stats:
+  blue: 3
+  red: 10
+  yellow: 4
+tags:
+- Beast

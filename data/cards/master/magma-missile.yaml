@@ -1,0 +1,12 @@
+attack: '{Red}: Str = {Blue} → Attacks each round removing one card from stack each
+  turn until empty'
+cost: 3
+id: magma-missile
+name: Magma Missile
+rules_status: current
+stats:
+  blue: 4
+  red: 2
+  yellow: 1
+tags:
+- Martial

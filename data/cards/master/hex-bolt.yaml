@@ -1,0 +1,13 @@
+attack: |-
+  {Blue}: Str = {Blue} + 2 → range 20m
+  Curse 1/3/5
+cost: 1
+id: hex-bolt
+name: Hex bolt
+rules_status: current
+stats:
+  blue: 4
+  red: 2
+  yellow: 3
+tags:
+- Arcane

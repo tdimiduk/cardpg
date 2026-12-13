@@ -1,0 +1,14 @@
+attack: '{Red}: Str = {Red} + 6 → basic wound'
+cost: 4
+id: boulder-roll
+legacy_notes: Uses legacy wound phrasing (basic wound)
+name: Boulder roll
+rules:
+- Knocks target off boulder, they must spend 2 turns actions getting back up
+rules_status: outdated
+stats:
+  blue: 2
+  red: 3
+  yellow: 4
+tags:
+- Monster

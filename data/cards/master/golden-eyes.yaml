@@ -1,0 +1,11 @@
+id: golden-eyes
+name: Golden eyes
+rules:
+- Show this card, you can see invisible this turn
+rules_status: current
+stats:
+  blue: 5
+  red: 4
+  yellow: 4
+tags:
+- Martial

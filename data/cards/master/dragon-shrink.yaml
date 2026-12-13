@@ -1,0 +1,11 @@
+attack: '{Blue}: Str = {Red} → All cards red values get -1, -2, -4'
+cost: 2
+id: dragon-shrink
+name: Dragon shrink
+rules_status: current
+stats:
+  blue: 4
+  red: 4
+  yellow: 3
+tags:
+- Martial

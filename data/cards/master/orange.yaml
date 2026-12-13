@@ -1,0 +1,15 @@
+attack: |-
+  {Red}: Str = {Red} → or |y|
+  basic wound
+cost: 1
+id: orange
+legacy_notes: Uses shorthand color syntax (|[xyzb]|); Uses legacy wound phrasing (basic
+  wound)
+name: Orange
+rules_status: outdated
+stats:
+  blue: 4
+  red: 6
+  yellow: 5
+tags:
+- Monster

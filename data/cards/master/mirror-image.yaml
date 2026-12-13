@@ -1,0 +1,15 @@
+cost: 2
+id: mirror-image
+name: Mirror Image
+rules:
+- 'Action: place this as state with it''s resources under it'
+- 'When you are attacked: expend a card from this to ignore the attack. Expend this
+  when it has no resources under it'
+- Expend this when it has no resources under it
+rules_status: current
+stats:
+  blue: 3
+  red: 2
+  yellow: 3
+tags:
+- Arcane

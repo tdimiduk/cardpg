@@ -1,0 +1,12 @@
+cost: 2
+id: moon-darkness
+name: Moon Darkness
+rules:
+- 'Action: all attacks miss this round, recover if no attacks'
+rules_status: current
+stats:
+  blue: 6
+  red: 4
+  yellow: 2
+tags:
+- Martial

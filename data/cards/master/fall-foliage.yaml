@@ -1,0 +1,12 @@
+id: fall-foliage
+name: Fall foliage
+rules:
+- The next 2 attacks against you, ignore the resource number on the top card
+- Send a blast of leaves out to make it hard to attack
+rules_status: current
+stats:
+  blue: 4
+  red: 2
+  yellow: 4
+tags:
+- Martial

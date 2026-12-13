@@ -1,0 +1,9 @@
+id: elven-lore
+name: Elven Lore
+rules_status: current
+stats:
+  blue: 5
+  red: 2
+  yellow: 3
+tags:
+- Arcane

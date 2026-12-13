@@ -1,0 +1,9 @@
+id: conditioning
+name: Conditioning
+rules_status: current
+stats:
+  blue: 3
+  red: 4
+  yellow: 3
+tags:
+- Core

@@ -1,0 +1,12 @@
+attack: '{Red}: Str = {Blue} → basic wound'
+cost: 0
+id: sharp-star
+legacy_notes: Uses legacy wound phrasing (basic wound)
+name: Sharp star
+rules_status: outdated
+stats:
+  blue: 3
+  red: 1
+  yellow: 3
+tags:
+- Martial

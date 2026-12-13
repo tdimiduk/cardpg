@@ -1,0 +1,12 @@
+cost: 0
+id: bravery
+name: Bravery
+rules:
+- 'Defend {Blue}: Strength = {Blue} + 3'
+rules_status: current
+stats:
+  blue: 4
+  red: 4
+  yellow: 2
+tags:
+- Martial

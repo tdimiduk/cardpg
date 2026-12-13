@@ -10,16 +10,15 @@ import Control.Monad (forM, unless)
 import Data.ByteString qualified as BS
 import Data.List (sortOn)
 import Data.List.NonEmpty qualified as NE
-import Data.Map.Strict qualified as Map
+import Data.Text qualified as T
 import Data.Yaml (encode)
 import System.Directory (createDirectoryIfMissing)
-import System.FilePath (takeDirectory, (</>))
+import System.FilePath ((<.>), (</>))
 
 import Core.Card (CoreCard (..), MasterCard (..))
 import ManageCards.Types
   ( CardCategory (..)
   , CardGroup (..)
-  , categoryFilePath
   )
 
 -- | Convert a CardGroup into a canonical MasterCard ready for database export.
@@ -43,31 +42,16 @@ cardGroupToMasterCard grp =
     categoryTag CategoryBeasts = "Beast"
     categoryTag CategoryHumanoids = "Monster"
 
--- | Export categorized master cards to YAML files under the given target directory.
+-- | Export master cards as one YAML file per card (<id>.yaml) under the target directory.
 exportMasterCatalog :: FilePath -> [CardGroup] -> Bool -> IO [(FilePath, Int)]
 exportMasterCatalog outDir groups dryRun = do
-  let byCategory =
-        Map.fromListWith
-          (++)
-          [(grp.category, [grp]) | grp <- groups]
-      categories =
-        [ CategoryCore
-        , CategoryMartial
-        , CategoryArcane
-        , CategoryBeasts
-        , CategoryHumanoids
-        ]
-  results <- forM categories $ \cat -> do
-    let catGroups = sortOn (\g -> g.canonicalSlug) (Map.findWithDefault [] cat byCategory)
-        masterCards = map cardGroupToMasterCard catGroups
-        relPath = categoryFilePath cat
+  let sortedGroups = sortOn (\g -> g.canonicalSlug) groups
+  unless (dryRun || null sortedGroups) $
+    createDirectoryIfMissing True outDir
+  forM sortedGroups $ \grp -> do
+    let mc = cardGroupToMasterCard grp
+        relPath = T.unpack mc.id <.> "yaml"
         fullPath = outDir </> relPath
-    if null masterCards
-      then pure (relPath, 0)
-      else do
-        let encoded = encode masterCards
-        unless dryRun $ do
-          createDirectoryIfMissing True (takeDirectory fullPath)
-          BS.writeFile fullPath encoded
-        pure (relPath, length masterCards)
-  pure (filter (\(_, n) -> n > 0) results)
+    unless dryRun $
+      BS.writeFile fullPath (encode mc)
+    pure (relPath, 1)

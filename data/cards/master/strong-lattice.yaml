@@ -1,0 +1,12 @@
+cost: 0
+id: strong-lattice
+name: Strong lattice
+rules:
+- 'Defend: +3 Strength to this defense'
+rules_status: current
+stats:
+  blue: 4
+  red: 4
+  yellow: 4
+tags:
+- Beast

@@ -1,0 +1,14 @@
+cost: 0
+id: take-it
+name: Take it
+rules:
+- |-
+  Defend: +4 Strength to this defense
+   suffer at least a Minor (Severity 1) Consequence
+rules_status: current
+stats:
+  blue: 2
+  red: 3
+  yellow: 3
+tags:
+- Martial

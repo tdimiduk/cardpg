@@ -1,0 +1,14 @@
+attack: '{Red}: Str = {Red} → basic wound'
+cost: 1
+id: spray
+legacy_notes: Uses legacy wound phrasing (basic wound)
+name: Spray
+rules:
+- Hits up to 255 enemies
+rules_status: outdated
+stats:
+  blue: 3
+  red: 3
+  yellow: 4
+tags:
+- Monster

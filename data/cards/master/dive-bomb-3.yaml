@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Yellow} + 4'
+cost: 5
+id: dive-bomb-3
+name: Dive bomb
+rules_status: current
+stats:
+  blue: 1
+  red: 4
+  yellow: 5
+tags:
+- Beast

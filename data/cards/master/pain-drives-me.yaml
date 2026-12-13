@@ -1,0 +1,11 @@
+id: pain-drives-me
+name: Pain drives me
+rules:
+- When you suffer a Consequence while defending with this → Draw 2 cards
+rules_status: current
+stats:
+  blue: 1
+  red: 3
+  yellow: 1
+tags:
+- Martial

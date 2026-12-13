@@ -1,0 +1,11 @@
+id: footwork
+name: Footwork
+rules:
+- When spent on attack can also spend to defend one attack
+rules_status: current
+stats:
+  blue: 1
+  red: 3
+  yellow: 3
+tags:
+- Martial

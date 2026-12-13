@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 1 → Cant act or draw cards for 1,2,5'
+cost: 1
+id: tail-grab
+name: Tail Grab
+rules_status: current
+stats:
+  blue: 2
+  red: 3
+  yellow: 3
+tags:
+- Martial

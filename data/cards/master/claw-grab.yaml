@@ -1,0 +1,12 @@
+attack: '{Red}: Str = {Red} + 2 → basic wound, skip next turn'
+cost: 2
+id: claw-grab
+legacy_notes: Uses legacy wound phrasing (basic wound)
+name: Claw grab
+rules_status: outdated
+stats:
+  blue: 3
+  red: 6
+  yellow: 4
+tags:
+- Monster

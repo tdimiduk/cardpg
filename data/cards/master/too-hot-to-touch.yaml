@@ -1,0 +1,14 @@
+attack: '{Red}: Str = {Red} → basic wound'
+cost: 1
+id: too-hot-to-touch
+legacy_notes: Uses legacy wound phrasing (basic wound)
+name: Too hot to touch
+rules:
+- when used in defense can be played as an attack next round
+rules_status: outdated
+stats:
+  blue: 3
+  red: 6
+  yellow: 4
+tags:
+- Monster

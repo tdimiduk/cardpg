@@ -1,0 +1,13 @@
+attack: '{Red}: Str = {Red} + 7'
+cost: 2
+id: pounce-3
+name: Pounce
+rules:
+- affects all enemies
+rules_status: current
+stats:
+  blue: 3
+  red: 5
+  yellow: 7
+tags:
+- Beast

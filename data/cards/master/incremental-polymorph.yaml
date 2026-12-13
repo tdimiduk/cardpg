@@ -1,0 +1,19 @@
+attack: |-
+  {Red}: Str = {Blue} → range 5m, leave this as state (without it's resources)
+  Minor: Jinx 1 or Hex 1 (caster picks)
+   Major: Curse 1
+  Grave: You're a newt
+cost: 2
+id: incremental-polymorph
+legacy_notes: Uses obsolete consequence tiers (Minor/Major/Critical)
+name: Incremental Polymorph
+rules:
+- 'Planning: Expend this or spend your action to add a +1 on top and repeat the attack
+  using your draw for this turn as resources'
+rules_status: outdated
+stats:
+  blue: 3
+  red: 3
+  yellow: 3
+tags:
+- Arcane

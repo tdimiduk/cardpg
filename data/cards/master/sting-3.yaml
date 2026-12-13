@@ -1,0 +1,11 @@
+attack: '{Yellow}: Str = {Yellow} + 1'
+cost: 3
+id: sting-3
+name: Sting
+rules_status: current
+stats:
+  blue: 1
+  red: 2
+  yellow: 3
+tags:
+- Beast

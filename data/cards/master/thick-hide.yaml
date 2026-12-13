@@ -1,0 +1,13 @@
+cost: 1
+id: thick-hide
+name: Thick hide
+rules:
+- 'Defend: This Stack remains in play to defend against the next incoming attack as
+  well'
+rules_status: current
+stats:
+  blue: 4
+  red: 6
+  yellow: 2
+tags:
+- Monster

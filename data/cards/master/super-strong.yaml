@@ -1,0 +1,9 @@
+id: super-strong
+name: Super strong
+rules_status: current
+stats:
+  blue: 2
+  red: 8
+  yellow: 3
+tags:
+- Monster

@@ -41,7 +41,7 @@ All card data files authored under [`data/cards/`](file:///home/tdimiduk/cardpg/
 
 ### A. Master Deck Cards (`MasterCard` & `CoreCard`)
 
-Master cards are defined in [`data/cards/master/`](file:///home/tdimiduk/cardpg/cardpg/data/cards/master/) (e.g. `martial.yaml`, `arcane.yaml`, `core.yaml`). They represent the catalog of techniques, maneuvers, reactions, and spells available to build player and NPC decks.
+Master cards are defined one card per file in [`data/cards/master/`](file:///home/tdimiduk/cardpg/cardpg/data/cards/master/) as `<id>.yaml` (e.g. `athletics.yaml`, `dodge.yaml`, `shield-bash.yaml`), with filenames matching each card's `id`. They represent the catalog of techniques, maneuvers, reactions, and spells available to build player and NPC decks.
 
 ```yaml
 # Schema: Master Deck Card (data/cards/master/*.yaml)

@@ -1,0 +1,13 @@
+attack: '{Red}: Str = {Red}'
+cost: 1
+id: frenzy
+name: Frenzy
+rules:
+- Draw 1 card
+rules_status: current
+stats:
+  blue: 1
+  red: 2
+  yellow: 1
+tags:
+- Martial

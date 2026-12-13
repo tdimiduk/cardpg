@@ -1,0 +1,10 @@
+cost: 4
+id: root-tangle
+name: Root tangle
+rules_status: current
+stats:
+  blue: 1
+  red: 4
+  yellow: 4
+tags:
+- Martial

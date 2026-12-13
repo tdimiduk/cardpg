@@ -1,0 +1,9 @@
+id: basilisk-strength
+name: Basilisk strength
+rules_status: current
+stats:
+  blue: 3
+  red: 9
+  yellow: 5
+tags:
+- Beast

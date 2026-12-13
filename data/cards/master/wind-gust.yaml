@@ -1,0 +1,12 @@
+attack: '{Yellow}: Str = {Yellow} + 1 → basic wound'
+cost: 0
+id: wind-gust
+legacy_notes: Uses legacy wound phrasing (basic wound)
+name: Wind Gust
+rules_status: outdated
+stats:
+  blue: 1
+  red: 3
+  yellow: 5
+tags:
+- Monster

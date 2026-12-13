@@ -1,0 +1,10 @@
+attack: '{Blue}: Str = {Blue} + 2 → separately for each card in this attack'
+id: constelation-sneeze
+name: Constelation sneeze
+rules_status: current
+stats:
+  blue: 4
+  red: 3
+  yellow: 3
+tags:
+- Martial

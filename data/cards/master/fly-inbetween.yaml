@@ -1,0 +1,13 @@
+cost: 1
+id: fly-inbetween
+name: Fly inbetween
+rules:
+- 'Action : enemy attack this turn also affects enemies ally'
+- Recover this and resource if no attacks this round
+rules_status: current
+stats:
+  blue: 5
+  red: 2
+  yellow: 5
+tags:
+- Monster

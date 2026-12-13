@@ -1,0 +1,9 @@
+id: zoom
+name: Zoom
+rules_status: current
+stats:
+  blue: 5
+  red: 7
+  yellow: 9
+tags:
+- Monster

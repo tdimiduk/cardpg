@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 3'
+cost: 2
+id: slash-2
+name: Slash
+rules_status: current
+stats:
+  blue: 2
+  red: 4
+  yellow: 3
+tags:
+- Monster

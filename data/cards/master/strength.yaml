@@ -1,0 +1,9 @@
+id: strength
+name: Strength
+rules_status: current
+stats:
+  blue: 3
+  red: 6
+  yellow: 2
+tags:
+- Monster

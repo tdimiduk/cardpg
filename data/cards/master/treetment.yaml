@@ -1,0 +1,12 @@
+cost: 4
+id: treetment
+name: Treetment
+rules:
+- remove 4 bad cards and one condition
+rules_status: current
+stats:
+  blue: 4
+  red: 3
+  yellow: 2
+tags:
+- Martial

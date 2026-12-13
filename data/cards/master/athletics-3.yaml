@@ -1,0 +1,11 @@
+id: athletics-3
+name: Athletics
+rules:
+- 'Action: Move 8, recover this to your hand'
+rules_status: current
+stats:
+  blue: 2
+  red: 4
+  yellow: 4
+tags:
+- Core

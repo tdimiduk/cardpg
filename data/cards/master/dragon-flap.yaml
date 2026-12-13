@@ -1,0 +1,12 @@
+attack: '{Red}: Str = {Red} → basic wound'
+cost: 0
+id: dragon-flap
+legacy_notes: Uses legacy wound phrasing (basic wound)
+name: Dragon flap
+rules_status: outdated
+stats:
+  blue: 1
+  red: 3
+  yellow: 3
+tags:
+- Martial

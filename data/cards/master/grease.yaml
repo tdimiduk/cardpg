@@ -1,0 +1,16 @@
+attack: |-
+  {Yellow}: Str = {Blue} → ignore armor, range 10m, 2 meter radius
+  Minor: knockdown
+   Major: knockdown + stun 2
+  Critical: knockdown + stun 6
+cost: 3
+id: grease
+legacy_notes: Uses legacy armor syntax; Uses obsolete consequence tiers (Minor/Major/Critical)
+name: Grease
+rules_status: outdated
+stats:
+  blue: 3
+  red: 3
+  yellow: 3
+tags:
+- Arcane

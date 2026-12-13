@@ -1,0 +1,12 @@
+cost: 23
+id: healing-mango
+name: Healing mango
+rules:
+- Eating the mango heals someone removing all bad cards and conditions
+rules_status: current
+stats:
+  blue: 4
+  red: 2
+  yellow: 1
+tags:
+- Martial

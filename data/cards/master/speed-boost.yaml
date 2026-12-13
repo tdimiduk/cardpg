@@ -1,0 +1,12 @@
+cost: 2
+id: speed-boost
+name: Speed boost
+rules:
+- Draw an extra card each turn
+rules_status: current
+stats:
+  blue: 3
+  red: 1
+  yellow: 4
+tags:
+- Martial

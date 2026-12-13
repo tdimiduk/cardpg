@@ -447,6 +447,13 @@ test_exportAndSerialization =
             mc = cardGroupToMasterCard grp
         mc.card.tags @?= Just (NE.singleton "Martial")
         mc.rulesStatus @?= Just RulesCurrent
+    , testCase "exportMasterCatalog emits one <id>.yaml file per card" $ do
+        let c1 = withCost 1 (emptyCoreCard (unsafeNonEmptyText "Slash") (Stats 4 2 2))
+            c2 = emptyCoreCard (unsafeNonEmptyText "Athletics") (Stats 4 4 2)
+            g1 = CardGroup "slash" c1 [CardOccurrence "f" c1] CategoryMartial RulesCurrent Nothing
+            g2 = CardGroup "athletics" c2 [CardOccurrence "f" c2] CategoryCore RulesCurrent Nothing
+        exported <- exportMasterCatalog "/tmp/unused-dry-run" [g1, g2] True
+        exported @?= [("athletics.yaml", 1), ("slash.yaml", 1)]
     ]
 
 test_deckRewriter :: TestTree

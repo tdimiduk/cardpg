@@ -1,0 +1,12 @@
+attack: '{Yellow}: Str = {Yellow} + 4 → Target must expend 1/2/4 cards to defend against
+  you next turn'
+cost: 1
+id: feint
+name: Feint
+rules_status: current
+stats:
+  blue: 3
+  red: 1
+  yellow: 3
+tags:
+- Martial

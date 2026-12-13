@@ -1,0 +1,12 @@
+cost: 0
+id: wind-up
+name: Wind up
+rules:
+- 'action: you may use this as a resource to attack next turn at +3'
+rules_status: current
+stats:
+  blue: 3
+  red: 3
+  yellow: 2
+tags:
+- Martial

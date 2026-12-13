@@ -1,0 +1,12 @@
+cost: 1
+id: shield-weakness
+name: Shield Weakness
+rules:
+- 'Defend {Red} | {Blue}: Strength = {Red} → Attacker''s next Attack has -4 Strength'
+rules_status: current
+stats:
+  blue: 3
+  red: 4
+  yellow: 2
+tags:
+- Monster

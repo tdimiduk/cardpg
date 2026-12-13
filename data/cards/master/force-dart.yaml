@@ -1,0 +1,14 @@
+attack: |-
+  {Red}: Str = {Blue} + 2 → range 20m
+  basic wound
+cost: 2
+id: force-dart
+legacy_notes: Uses legacy wound phrasing (basic wound)
+name: Force Dart
+rules_status: outdated
+stats:
+  blue: 3
+  red: 2
+  yellow: 3
+tags:
+- Arcane

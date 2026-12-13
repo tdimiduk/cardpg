@@ -1,0 +1,12 @@
+cost: 0
+id: shield-wings
+name: Shield Wings
+rules:
+- 'Defend: +3 Strength to this defense'
+rules_status: current
+stats:
+  blue: 2
+  red: 2
+  yellow: 3
+tags:
+- Martial

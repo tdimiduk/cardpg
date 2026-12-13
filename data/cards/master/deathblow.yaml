@@ -1,0 +1,12 @@
+attack: '{Red}: Str = {Red} + 2 → Minor: No Effect, Major or Critical: Kill target'
+cost: 2
+id: deathblow
+legacy_notes: Uses obsolete consequence tiers (Minor/Major/Critical)
+name: Deathblow
+rules_status: outdated
+stats:
+  blue: 1
+  red: 3
+  yellow: 2
+tags:
+- Martial

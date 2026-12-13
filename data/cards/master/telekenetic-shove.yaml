@@ -1,0 +1,16 @@
+attack: |-
+  {Red}: Str = {Blue} + 2 → range 2m
+  Minor: knockdown
+   Major: knockdown + stun 2
+  Critical: knockdown + stun 6
+cost: 1
+id: telekenetic-shove
+legacy_notes: Uses obsolete consequence tiers (Minor/Major/Critical)
+name: Telekenetic Shove
+rules_status: outdated
+stats:
+  blue: 3
+  red: 5
+  yellow: 2
+tags:
+- Arcane

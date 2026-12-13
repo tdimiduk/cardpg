@@ -1,0 +1,13 @@
+attack: '{Red}: Str = {Blue} + 3'
+cost: 4
+id: chain-lightning
+name: Chain Lightning
+rules:
+- Attacks 1 monster for full strength next for 1/2 and next for 1/4 strength
+rules_status: current
+stats:
+  blue: 3
+  red: 2
+  yellow: 4
+tags:
+- Martial

@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Blue} + 3'
+cost: 3
+id: sky-star
+name: Sky star
+rules_status: current
+stats:
+  blue: 5
+  red: 2
+  yellow: 2
+tags:
+- Martial

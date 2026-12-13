@@ -1,0 +1,11 @@
+id: invisibility
+name: Invisibility
+rules:
+- Turn invisible for a few minutes out of combat to sneak around
+rules_status: current
+stats:
+  blue: 4
+  red: 3
+  yellow: 4
+tags:
+- Martial

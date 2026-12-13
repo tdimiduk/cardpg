@@ -1,0 +1,9 @@
+id: skitter-2
+name: skitter
+rules_status: current
+stats:
+  blue: 3
+  red: 2
+  yellow: 4
+tags:
+- Monster

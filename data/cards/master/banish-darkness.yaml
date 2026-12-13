@@ -1,0 +1,13 @@
+attack: '{Red}: Str = {Blue} + 6'
+cost: 2
+id: banish-darkness
+name: Banish Darkness
+rules:
+- Only affects dark-related monsters
+rules_status: current
+stats:
+  blue: 3
+  red: 4
+  yellow: 3
+tags:
+- Martial

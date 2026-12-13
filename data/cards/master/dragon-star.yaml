@@ -1,0 +1,11 @@
+attack: '{Blue}: Str = {Blue} → Next 1,2,4 attacks also attack a random monster'
+cost: 3
+id: dragon-star
+name: Dragon Star
+rules_status: current
+stats:
+  blue: 4
+  red: 4
+  yellow: 3
+tags:
+- Martial

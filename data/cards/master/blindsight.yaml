@@ -1,0 +1,12 @@
+cost: 0
+id: blindsight
+name: blindsight
+rules:
+- 'Defend: +2 Strength against light-based attacks'
+rules_status: current
+stats:
+  blue: 5
+  red: 1
+  yellow: 1
+tags:
+- Monster

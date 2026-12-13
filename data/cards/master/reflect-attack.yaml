@@ -1,0 +1,11 @@
+id: reflect-attack
+name: Reflect attack
+rules:
+- When flipped as armor ignore attack and put it back on random enemy
+rules_status: current
+stats:
+  blue: 5
+  red: 2
+  yellow: 3
+tags:
+- Beast

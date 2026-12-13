@@ -1,0 +1,11 @@
+id: sunlight
+name: Sunlight
+rules:
+- Causes the character to glow
+rules_status: current
+stats:
+  blue: 4
+  red: 2
+  yellow: 4
+tags:
+- Martial

@@ -13,7 +13,7 @@ import Data.Text qualified as T
 import Data.Text.Encoding (encodeUtf8)
 import Data.Yaml (ParseException, decodeEither', decodeFileEither, encode)
 import System.Directory (doesDirectoryExist, doesFileExist, listDirectory)
-import System.FilePath ((</>))
+import System.FilePath (takeBaseName, (</>))
 import Test.Tasty
 import Test.Tasty.HUnit
 
@@ -41,13 +41,17 @@ test_cardParsing :: IO TestTree
 test_cardParsing = do
   pcFiles <- getYamlFiles "data/cards/pc"
   monsterFiles <- getYamlFiles "data/cards/monsters"
+  masterFiles <- getYamlFiles "data/cards/master"
   let allFiles = pcFiles ++ monsterFiles
   fileTests <- forM allFiles $ \path -> do
     return $ testCase path $ testActorDefinitionFile path
+  masterFileTests <- forM masterFiles $ \path -> do
+    return $ testCase path $ testMasterCardFile path
   return $
     testGroup
       "Card Database & Parsing"
       [ testGroup "Master Card Schema & Parsing" masterCardTests
+      , testGroup "Master Card File Parsing, Filename=ID & Roundtrip" masterFileTests
       , testGroup "Item Card Schema & Parsing" itemCardTests
       , testGroup "Deck Entry Parsing" deckEntryParsingTests
       , testGroup "Deck Entry Resolution" deckResolutionTests
@@ -308,6 +312,29 @@ testActorDefinitionFile path = do
     Right actor -> do
       -- Roundtrip check
       let encoded = encode actor
+      original <- BS.readFile path
+      when (encoded /= original) $ do
+        let reformattedPath = path ++ ".reformatted"
+        BS.writeFile reformattedPath encoded
+        assertFailure $ "YAML output mismatch. Reformatted content written to " ++ reformattedPath
+
+testMasterCardFile :: FilePath -> Assertion
+testMasterCardFile path = do
+  result <- decodeFileEither path :: IO (Either ParseException MasterCard)
+  case result of
+    Left err -> assertFailure $ "Failed to parse MasterCard: " ++ show err
+    Right mc -> do
+      let expectedId = takeBaseName path
+      when (T.unpack mc.id /= expectedId) $
+        assertFailure $
+          "MasterCard filename/ID mismatch: file is '"
+            ++ path
+            ++ "' (expected id '"
+            ++ expectedId
+            ++ "'), but card id is '"
+            ++ T.unpack mc.id
+            ++ "'"
+      let encoded = encode mc
       original <- BS.readFile path
       when (encoded /= original) $ do
         let reformattedPath = path ++ ".reformatted"

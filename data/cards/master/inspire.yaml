@@ -1,0 +1,12 @@
+cost: 0
+id: inspire
+name: Inspire
+rules:
+- 'Action: Your allies attacks get +4 strength this turn'
+rules_status: current
+stats:
+  blue: 1
+  red: 4
+  yellow: 3
+tags:
+- Martial

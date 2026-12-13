@@ -1,0 +1,12 @@
+cost: 1
+id: push-yourself
+name: Push yourself
+rules:
+- 'Action: Draw 3 extra cards at upkeep this turn'
+rules_status: current
+stats:
+  blue: 2
+  red: 3
+  yellow: 2
+tags:
+- Martial

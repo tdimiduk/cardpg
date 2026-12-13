@@ -1,0 +1,13 @@
+cost: 1
+id: shield-sacrifice
+name: Shield Sacrifice
+rules:
+- 'Defend {Red} | {Yellow}: Strength = {Red} → If your shield is undamaged, damage
+  it to reduce the Consequence Severity by 1'
+rules_status: current
+stats:
+  blue: 4
+  red: 3
+  yellow: 3
+tags:
+- Martial

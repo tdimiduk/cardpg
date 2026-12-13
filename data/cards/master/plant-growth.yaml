@@ -1,0 +1,11 @@
+id: plant-growth
+name: Plant growth
+rules:
+- Makes plants around you grow
+rules_status: current
+stats:
+  blue: 2
+  red: 5
+  yellow: 2
+tags:
+- Martial

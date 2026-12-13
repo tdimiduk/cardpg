@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 8'
+cost: 3
+id: rend-2
+name: Rend
+rules_status: current
+stats:
+  blue: 3
+  red: 8
+  yellow: 8
+tags:
+- Monster

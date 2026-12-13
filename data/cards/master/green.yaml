@@ -1,0 +1,9 @@
+id: green
+name: Green
+rules_status: current
+stats:
+  blue: 7
+  red: 7
+  yellow: 7
+tags:
+- Monster

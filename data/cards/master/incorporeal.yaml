@@ -1,0 +1,12 @@
+cost: 1
+id: incorporeal
+name: Incorporeal
+rules:
+- 'Defend: Ignore an incoming attack'
+rules_status: current
+stats:
+  blue: 7
+  red: 1
+  yellow: 3
+tags:
+- Monster

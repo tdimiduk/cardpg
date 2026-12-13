@@ -1,0 +1,14 @@
+attack: |-
+  {Red}: Str = {Red} → ignore armor
+  stun 2/5/10
+cost: 1
+id: ring-the-bell
+legacy_notes: Uses legacy armor syntax
+name: Ring the Bell
+rules_status: outdated
+stats:
+  blue: 2
+  red: 3
+  yellow: 2
+tags:
+- Martial

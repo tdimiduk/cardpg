@@ -1,0 +1,12 @@
+cost: 2
+id: shrinking-sky
+name: Shrinking sky
+rules:
+- Monsters can't fly for 5 turns
+rules_status: current
+stats:
+  blue: 3
+  red: 4
+  yellow: 4
+tags:
+- Martial

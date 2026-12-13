@@ -1,0 +1,14 @@
+attack: '{Red}: Str = {Blue} → basic wound'
+cost: 3
+id: triple-lightning
+legacy_notes: Uses legacy wound phrasing (basic wound)
+name: Triple lightning
+rules:
+- Used at range, hits up to 3 monsters
+rules_status: outdated
+stats:
+  blue: 3
+  red: 1
+  yellow: 3
+tags:
+- Martial

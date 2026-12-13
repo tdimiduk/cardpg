@@ -1,0 +1,12 @@
+attack: '{Red}: Str = {Red} + 3 → Basic wound + -1,-2,-4 to red on all cards'
+cost: 2
+id: weakness-slash
+legacy_notes: Uses legacy wound phrasing (basic wound)
+name: Weakness Slash
+rules_status: outdated
+stats:
+  blue: 4
+  red: 4
+  yellow: 2
+tags:
+- Monster

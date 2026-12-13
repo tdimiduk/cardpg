@@ -1,0 +1,13 @@
+cost: 3
+id: haste
+name: Haste
+rules:
+- 'Action: put into play'
+- Up to 4 target creatures draw an extra card per turn for 4 turns
+rules_status: current
+stats:
+  blue: 2
+  red: 1
+  yellow: 5
+tags:
+- Martial

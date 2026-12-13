@@ -1,0 +1,9 @@
+id: birthday-cake
+name: Birthday cake
+rules_status: current
+stats:
+  blue: 2
+  red: 8
+  yellow: 2
+tags:
+- Monster

@@ -1,0 +1,13 @@
+id: scaly-skin
+legacy_notes: Uses legacy wound phrasing (basic wound)
+name: Scaly skin
+rules:
+- defense +2 when spent on defense
+- basic wound
+rules_status: outdated
+stats:
+  blue: 1
+  red: 4
+  yellow: 3
+tags:
+- Monster

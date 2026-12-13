@@ -71,7 +71,7 @@ This section defines the **strict syntax** required by the parser.
 
 - `consequences/`: Table-facing condition and consequence cards (`ConsequenceCard`).
 - `items/`: Equipment, armor, weapons, and consumable supplies (`ItemCard`).
-- `master/`: Master deck card catalog techniques and spells (`MasterCard`).
+- `master/`: Master deck card catalog (`MasterCard`), stored one card per file as `<id>.yaml` (filename matches `id`).
 - `monsters/`: Monster definitions and adversary decks (`ActorDefinition`).
 - `pc/`: Player Character definitions and starting decks (`ActorDefinition`).
 - `status/`: Core deck-polluting status cards like `Fatigue` and `Injury` (`CoreCard`).

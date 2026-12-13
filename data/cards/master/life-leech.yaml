@@ -1,0 +1,14 @@
+attack: |-
+  {Red}: Str = {Red} + 3 → ignore armor
+  basic wound
+cost: 4
+id: life-leech
+legacy_notes: Uses legacy armor syntax; Uses legacy wound phrasing (basic wound)
+name: Life Leech
+rules_status: outdated
+stats:
+  blue: 0
+  red: 5
+  yellow: 0
+tags:
+- Monster

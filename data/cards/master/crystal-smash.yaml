@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 3 → basic wound'
+id: crystal-smash
+legacy_notes: Uses legacy wound phrasing (basic wound)
+name: Crystal smash
+rules_status: outdated
+stats:
+  blue: 3
+  red: 4
+  yellow: 3
+tags:
+- Beast

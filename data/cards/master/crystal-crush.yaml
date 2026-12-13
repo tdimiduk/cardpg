@@ -1,0 +1,13 @@
+attack: |-
+  {Blue}: Str = {Blue} + 4 → Minor magic attacks at half strength
+  major magic attacks at 0 strength
+cost: 4
+id: crystal-crush
+name: Crystal crush
+rules_status: current
+stats:
+  blue: 5
+  red: 3
+  yellow: 2
+tags:
+- Martial

@@ -1,0 +1,13 @@
+attack: '{Red}: Str = {Blue} → Slow 2, stun 2 slow 5, stun 5 slow 10'
+cost: 4
+id: snow-storm
+name: Snow storm
+rules:
+- Affects all enemies
+rules_status: current
+stats:
+  blue: 4
+  red: 4
+  yellow: 2
+tags:
+- Martial

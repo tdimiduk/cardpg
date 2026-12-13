@@ -1,0 +1,13 @@
+attack: |-
+  {Red}: Str = {Red} + 4 → range 25m, 5m radius
+  basic fire wound
+cost: 5
+id: fireball-3
+name: Fireball
+rules_status: current
+stats:
+  blue: 3
+  red: 4
+  yellow: 2
+tags:
+- Arcane

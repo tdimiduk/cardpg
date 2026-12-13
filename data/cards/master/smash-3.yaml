@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 6'
+cost: 3
+id: smash-3
+name: Smash
+rules_status: current
+stats:
+  blue: 2
+  red: 6
+  yellow: 4
+tags:
+- Monster

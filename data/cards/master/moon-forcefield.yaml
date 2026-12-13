@@ -1,0 +1,12 @@
+cost: 0
+id: moon-forcefield
+name: Moon Forcefield
+rules:
+- 'Defend: +4 Strength to this defense'
+rules_status: current
+stats:
+  blue: 5
+  red: 2
+  yellow: 3
+tags:
+- Martial

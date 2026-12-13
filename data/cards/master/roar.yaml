@@ -1,0 +1,16 @@
+attack: |-
+  {Blue}: Str = {Red} → ignore armor
+  Discard 1/2/4 cards
+cost: 0
+id: roar
+legacy_notes: Uses legacy armor syntax
+name: Roar
+rules:
+- Affects all enemies
+rules_status: outdated
+stats:
+  blue: 3
+  red: 4
+  yellow: 2
+tags:
+- Beast

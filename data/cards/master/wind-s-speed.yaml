@@ -1,0 +1,9 @@
+id: wind-s-speed
+name: Wind's speed
+rules_status: current
+stats:
+  blue: 3
+  red: 3
+  yellow: 8
+tags:
+- Monster

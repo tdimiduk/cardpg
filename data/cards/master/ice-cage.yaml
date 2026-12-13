@@ -1,0 +1,13 @@
+attack: '{Yellow}: Str = {Blue} + 4'
+cost: 3
+id: ice-cage
+name: Ice cage
+rules:
+- Cant act or draw cards for 1,2,5
+rules_status: current
+stats:
+  blue: 3
+  red: 2
+  yellow: 3
+tags:
+- Martial

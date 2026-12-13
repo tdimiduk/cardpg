@@ -1,0 +1,16 @@
+attack: |-
+  {Blue}: Str = {Blue} → ignore armor, range 10m
+  Minor: Target's next attack is expended without effect
+   Major: caster picks next attack's target (no self, but can target "nothing")
+  Grave: Caster picks who target attacks until removed
+cost: 5
+id: dominate
+legacy_notes: Uses legacy armor syntax; Uses obsolete consequence tiers (Minor/Major/Critical)
+name: Dominate
+rules_status: outdated
+stats:
+  blue: 5
+  red: 1
+  yellow: 1
+tags:
+- Arcane

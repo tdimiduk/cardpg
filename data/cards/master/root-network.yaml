@@ -1,0 +1,11 @@
+id: root-network
+name: Root network
+rules:
+- Ask nearby trees what they have heard
+rules_status: current
+stats:
+  blue: 5
+  red: 4
+  yellow: 1
+tags:
+- Martial

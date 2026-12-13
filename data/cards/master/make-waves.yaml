@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 5 → Knockdown'
+cost: 1
+id: make-waves
+name: Make waves
+rules_status: current
+stats:
+  blue: 1
+  red: 4
+  yellow: 2
+tags:
+- Monster

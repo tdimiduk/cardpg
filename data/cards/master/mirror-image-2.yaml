@@ -1,0 +1,12 @@
+id: mirror-image-2
+name: Mirror image
+rules:
+- 'action: place this as state with it''s resources under it'
+- Expend this or a card under it to negate an attack
+rules_status: current
+stats:
+  blue: 3
+  red: 2
+  yellow: 3
+tags:
+- Martial

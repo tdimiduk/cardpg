@@ -1,0 +1,9 @@
+id: maze-runner
+name: Maze Runner
+rules_status: current
+stats:
+  blue: 4
+  red: 5
+  yellow: 6
+tags:
+- Monster

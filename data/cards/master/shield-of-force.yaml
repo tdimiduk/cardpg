@@ -1,0 +1,12 @@
+cost: 1
+id: shield-of-force
+name: Shield of Force
+rules:
+- 'Defend: Recover all other cards in this Stack to hand'
+rules_status: current
+stats:
+  blue: 2
+  red: 4
+  yellow: 3
+tags:
+- Arcane

@@ -1,0 +1,16 @@
+attack: |-
+  {Blue}: Str = {Blue} + 1 → range 3m
+  Minor: Stun 2
+   Major: Impose the Sleep Trance condition
+  Critical: Impose the Sleeping condition
+cost: 3
+id: sleep-powder-spray
+legacy_notes: Uses obsolete consequence tiers (Minor/Major/Critical)
+name: Sleep Powder Spray
+rules_status: outdated
+stats:
+  blue: 4
+  red: 2
+  yellow: 2
+tags:
+- Arcane

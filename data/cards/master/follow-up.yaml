@@ -1,0 +1,11 @@
+id: follow-up
+name: Follow up
+rules:
+- strength +4 as a resource for an action (not defense) if you acted last turn
+rules_status: current
+stats:
+  blue: 3
+  red: 2
+  yellow: 1
+tags:
+- Martial

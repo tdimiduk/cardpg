@@ -1,0 +1,14 @@
+cost: 2
+id: ogre-strength
+legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+name: Ogre Strength
+rules:
+- Play this as state on a character with it's resources under it
+- When making an |x|, add +2 on each card spent, expend this or a card under it
+rules_status: outdated
+stats:
+  blue: 3
+  red: 5
+  yellow: 1
+tags:
+- Arcane

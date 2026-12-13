@@ -1,0 +1,13 @@
+cost: 1
+id: not-there-anymore
+name: Not there anymore
+rules:
+- 'Defend {Red}: Strength = {Yellow} → Applies this entire defense against all incoming
+  attacks this round'
+rules_status: current
+stats:
+  blue: 3
+  red: 2
+  yellow: 4
+tags:
+- Martial

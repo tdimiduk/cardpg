@@ -1,0 +1,12 @@
+cost: 1
+id: parry
+name: Parry
+rules:
+- 'Defend {Red} | {Yellow}: Strength = {Yellow} + 1'
+rules_status: current
+stats:
+  blue: 3
+  red: 3
+  yellow: 4
+tags:
+- Martial

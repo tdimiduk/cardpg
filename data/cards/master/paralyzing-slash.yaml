@@ -1,0 +1,12 @@
+attack: '{Red}: Str = {Red} + 5 → Basic wound + -2,-4, paralyzed to red on all cards'
+cost: 3
+id: paralyzing-slash
+legacy_notes: Uses legacy wound phrasing (basic wound)
+name: Paralyzing Slash
+rules_status: outdated
+stats:
+  blue: 5
+  red: 5
+  yellow: 1
+tags:
+- Monster

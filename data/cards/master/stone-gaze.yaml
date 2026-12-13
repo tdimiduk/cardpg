@@ -1,0 +1,11 @@
+attack: '{Blue}: Str = {Blue} → slow 3/skip 3 turns/stone statue'
+cost: 1
+id: stone-gaze
+name: Stone Gaze
+rules_status: current
+stats:
+  blue: 6
+  red: 4
+  yellow: 6
+tags:
+- Beast

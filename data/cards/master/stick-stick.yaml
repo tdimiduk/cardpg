@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 2'
+cost: 1
+id: stick-stick
+name: Stick stick
+rules_status: current
+stats:
+  blue: 3
+  red: 3
+  yellow: 3
+tags:
+- Martial

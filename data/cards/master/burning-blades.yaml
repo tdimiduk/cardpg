@@ -1,0 +1,12 @@
+id: burning-blades
+name: Burning blades
+rules:
+- Place this and it's resources on a weapon. Include this as a bonus on attacks with
+  this weapon. Each time it is used expend it or one resource from under it.
+rules_status: current
+stats:
+  blue: 3
+  red: 4
+  yellow: 3
+tags:
+- Martial

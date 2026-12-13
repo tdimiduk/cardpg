@@ -1,0 +1,12 @@
+cost: 1
+id: shield-block
+name: Shield Block
+rules:
+- 'Defend {Red} | {Yellow}: Strength = {Red} → Recover 1 card from this Stack to hand'
+rules_status: current
+stats:
+  blue: 3
+  red: 3
+  yellow: 2
+tags:
+- Martial

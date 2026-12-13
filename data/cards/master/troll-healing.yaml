@@ -1,0 +1,12 @@
+cost: 1
+id: troll-healing
+name: Troll healing
+rules:
+- recover 4 cards from exhausted to deck
+rules_status: current
+stats:
+  blue: 4
+  red: 6
+  yellow: 6
+tags:
+- Monster

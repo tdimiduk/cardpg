@@ -1,0 +1,13 @@
+attack: '{Red}: Str = {Blue} + 2'
+cost: 2
+id: melt-weapon
+name: Melt Weapon
+rules:
+- Heat up a weapon so much it melts, hurts the one holding it
+rules_status: current
+stats:
+  blue: 3
+  red: 3
+  yellow: 2
+tags:
+- Martial

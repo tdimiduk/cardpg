@@ -1,0 +1,13 @@
+attack: '{Blue}: Str = {Blue} + 1 → stun 1 per hit'
+cost: 4
+id: rot-breath
+name: Rot breath
+rules:
+- Affects all enemies
+rules_status: current
+stats:
+  blue: 6
+  red: 2
+  yellow: 4
+tags:
+- Beast

@@ -1,0 +1,12 @@
+cost: 0
+id: chivalry
+name: Chivalry
+rules:
+- 'Defend {Blue}: Strength = {Blue} + 3'
+rules_status: current
+stats:
+  blue: 3
+  red: 4
+  yellow: 3
+tags:
+- Martial

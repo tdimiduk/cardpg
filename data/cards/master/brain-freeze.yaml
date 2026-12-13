@@ -1,0 +1,11 @@
+attack: '{Blue}: Str = {Blue} + 3 → Stun 2/4/6'
+cost: 3
+id: brain-freeze
+name: Brain Freeze
+rules_status: current
+stats:
+  blue: 4
+  red: 1
+  yellow: 1
+tags:
+- Monster

@@ -1,0 +1,9 @@
+id: really-strong
+name: Really Strong
+rules_status: current
+stats:
+  blue: 1
+  red: 8
+  yellow: 1
+tags:
+- Monster

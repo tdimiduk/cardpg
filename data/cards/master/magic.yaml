@@ -1,0 +1,9 @@
+id: magic
+name: Magic
+rules_status: current
+stats:
+  blue: 6
+  red: 2
+  yellow: 3
+tags:
+- Arcane

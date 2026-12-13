@@ -1,0 +1,14 @@
+attack: |-
+  {Blue}: Str = {Blue} + 3 → ignore armor, range 5m
+  Any Success: Target discards their hand
+cost: 1
+id: make-sneeze-2
+legacy_notes: Uses legacy armor syntax
+name: Make sneeze
+rules_status: outdated
+stats:
+  blue: 3
+  red: 2
+  yellow: 4
+tags:
+- Arcane

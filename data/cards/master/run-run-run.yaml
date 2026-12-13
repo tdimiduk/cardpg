@@ -1,0 +1,9 @@
+id: run-run-run
+name: Run run run
+rules_status: current
+stats:
+  blue: 1
+  red: 3
+  yellow: 6
+tags:
+- Monster

@@ -1,0 +1,14 @@
+attack: |-
+  {Red}: Str = {Red} + 2 → ignore 1 armor
+  Armor damage (on any success)
+cost: 2
+id: sunder-armor
+legacy_notes: Uses legacy armor syntax
+name: Sunder Armor
+rules_status: outdated
+stats:
+  blue: 2
+  red: 4
+  yellow: 2
+tags:
+- Martial

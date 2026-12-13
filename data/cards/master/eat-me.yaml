@@ -1,0 +1,9 @@
+id: eat-me
+name: Eat me
+rules_status: current
+stats:
+  blue: 1
+  red: 0
+  yellow: 0
+tags:
+- Monster

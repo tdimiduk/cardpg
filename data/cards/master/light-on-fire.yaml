@@ -1,0 +1,11 @@
+id: light-on-fire
+name: Light On Fire
+rules:
+- Ignites nonliving burnable things on fire
+rules_status: current
+stats:
+  blue: 4
+  red: 4
+  yellow: 2
+tags:
+- Martial

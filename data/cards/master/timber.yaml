@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 10 → Stun 2 self'
+cost: 6
+id: timber
+name: Timber
+rules_status: current
+stats:
+  blue: 1
+  red: 6
+  yellow: 0
+tags:
+- Martial

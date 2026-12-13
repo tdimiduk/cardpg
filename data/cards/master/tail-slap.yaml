@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 5'
+cost: 2
+id: tail-slap
+name: Tail slap
+rules_status: current
+stats:
+  blue: 5
+  red: 8
+  yellow: 2
+tags:
+- Beast

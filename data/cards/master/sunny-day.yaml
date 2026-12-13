@@ -1,0 +1,11 @@
+id: sunny-day
+name: Sunny Day
+rules:
+- All sleeping (unconscious/stunned) characters are woken up
+rules_status: current
+stats:
+  blue: 3
+  red: 3
+  yellow: 4
+tags:
+- Martial

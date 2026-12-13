@@ -1,0 +1,11 @@
+id: blinding-sun
+name: Blinding Sun
+rules:
+- The next 2 attacks against you, ignore the resource number on the top card
+rules_status: current
+stats:
+  blue: 4
+  red: 3
+  yellow: 3
+tags:
+- Martial

@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 2'
+cost: 2
+id: chop-vegetables
+name: Chop vegetables
+rules_status: current
+stats:
+  blue: 2
+  red: 3
+  yellow: 3
+tags:
+- Monster

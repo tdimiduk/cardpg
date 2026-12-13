@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Blue} + 3 → Poison wound'
+cost: 3
+id: poison-bolt
+name: Poison bolt
+rules_status: current
+stats:
+  blue: 4
+  red: 3
+  yellow: 2
+tags:
+- Martial

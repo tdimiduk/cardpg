@@ -1,0 +1,9 @@
+id: magical-strength
+name: magical strength
+rules_status: current
+stats:
+  blue: 7
+  red: 7
+  yellow: 0
+tags:
+- Arcane

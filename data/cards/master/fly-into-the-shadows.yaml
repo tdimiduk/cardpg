@@ -1,0 +1,12 @@
+cost: 0
+id: fly-into-the-shadows
+name: Fly into the shadows
+rules:
+- 'Defend {Red} | {Yellow}: Strength = {Yellow} + 3'
+rules_status: current
+stats:
+  blue: 5
+  red: 2
+  yellow: 3
+tags:
+- Beast

@@ -1,0 +1,13 @@
+attack: '{Red}: Str = {Red} + 1 → Knock down'
+cost: 1
+id: earthquake
+name: earthquake
+rules:
+- Affects multiple enemies
+rules_status: current
+stats:
+  blue: 3
+  red: 4
+  yellow: 4
+tags:
+- Monster

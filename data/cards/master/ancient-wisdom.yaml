@@ -1,0 +1,9 @@
+id: ancient-wisdom
+name: Ancient wisdom
+rules_status: current
+stats:
+  blue: 5
+  red: 2
+  yellow: 2
+tags:
+- Martial

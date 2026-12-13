@@ -1,0 +1,12 @@
+cost: 0
+id: nobility
+name: Nobility
+rules:
+- 'Approach {Red} | {Blue}: Invoke your noble privileges'
+rules_status: current
+stats:
+  blue: 3
+  red: 4
+  yellow: 2
+tags:
+- Martial

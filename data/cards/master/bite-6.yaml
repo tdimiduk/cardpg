@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 3'
+cost: 3
+id: bite-6
+name: Bite
+rules_status: current
+stats:
+  blue: 2
+  red: 4
+  yellow: 2
+tags:
+- Beast

@@ -1,0 +1,11 @@
+id: pan-shield
+name: Pan shield
+rules:
+- When flipped + defence
+rules_status: current
+stats:
+  blue: 3
+  red: 4
+  yellow: 1
+tags:
+- Monster

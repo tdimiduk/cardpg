@@ -2,7 +2,6 @@
 
 module ManageCards.Types
   ( CardCategory (..)
-  , categoryFilePath
   , CardOccurrence (..)
   , CardGroup (..)
   , RewriteResult (..)
@@ -18,13 +17,6 @@ data CardCategory
   | CategoryBeasts
   | CategoryHumanoids
   deriving stock (Eq, Show, Ord, Enum, Bounded)
-
-categoryFilePath :: CardCategory -> FilePath
-categoryFilePath CategoryCore = "core.yaml"
-categoryFilePath CategoryMartial = "martial.yaml"
-categoryFilePath CategoryArcane = "arcane.yaml"
-categoryFilePath CategoryBeasts = "monsters/beasts.yaml"
-categoryFilePath CategoryHumanoids = "monsters/humanoids.yaml"
 
 data CardOccurrence = CardOccurrence
   { sourceFile :: FilePath

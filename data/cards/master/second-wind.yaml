@@ -1,0 +1,14 @@
+id: second-wind
+name: Second wind
+rules:
+- Fatigue this face up
+- recover 4 face down fatigue to spent
+- When you recover this from face up fatigue, fatigue 4 cards face down (if you have
+  recovery points remaining from your rest you can recover them as normal)
+rules_status: current
+stats:
+  blue: 2
+  red: 3
+  yellow: 2
+tags:
+- Martial

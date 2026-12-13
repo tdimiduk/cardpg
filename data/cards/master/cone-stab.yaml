@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Yellow} + 3'
+cost: 2
+id: cone-stab
+name: Cone stab
+rules_status: current
+stats:
+  blue: 2
+  red: 2
+  yellow: 3
+tags:
+- Monster

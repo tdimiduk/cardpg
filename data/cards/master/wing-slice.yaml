@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Yellow} + 3'
+cost: 3
+id: wing-slice
+name: Wing slice
+rules_status: current
+stats:
+  blue: 2
+  red: 4
+  yellow: 4
+tags:
+- Beast

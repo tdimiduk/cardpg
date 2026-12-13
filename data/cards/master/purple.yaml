@@ -1,0 +1,12 @@
+cost: 1
+id: purple
+name: Purple
+rules:
+- 'Defend {Red} | {Yellow} | {Blue}: Defend any Color with any Color'
+rules_status: current
+stats:
+  blue: 6
+  red: 4
+  yellow: 5
+tags:
+- Monster

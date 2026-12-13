@@ -1,0 +1,11 @@
+id: elvish-footsteps
+name: Elvish Footsteps
+rules:
+- Super good at sneaking in a forest
+rules_status: current
+stats:
+  blue: 5
+  red: 1
+  yellow: 2
+tags:
+- Martial

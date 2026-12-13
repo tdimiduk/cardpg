@@ -1,0 +1,16 @@
+attack: |-
+  {Blue}: Str = {Blue} + 3 → ignore armor, ranged
+  Minor: Stun 2
+   Major: cannot attack or draw until attacked or someone uses an action discard
+  Critical: unconsious
+cost: 2
+id: starry-night
+legacy_notes: Uses legacy armor syntax; Uses obsolete consequence tiers (Minor/Major/Critical)
+name: Starry night
+rules_status: outdated
+stats:
+  blue: 4
+  red: 2
+  yellow: 2
+tags:
+- Martial

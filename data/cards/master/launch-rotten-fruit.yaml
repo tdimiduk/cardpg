@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 2 → ranged'
+cost: 3
+id: launch-rotten-fruit
+name: Launch rotten fruit
+rules_status: current
+stats:
+  blue: 2
+  red: 3
+  yellow: 3
+tags:
+- Martial

@@ -1,0 +1,14 @@
+attack: '{Red}: Str = {Blue} - 1 → Atacks everyone in area first round, then for 5
+  rounds anyone in area takes same attack'
+cost: 5
+id: the-floor-is-lava
+name: The Floor is Lava
+rules:
+- Makes an area of ground that is lava
+rules_status: current
+stats:
+  blue: 3
+  red: 3
+  yellow: 1
+tags:
+- Martial

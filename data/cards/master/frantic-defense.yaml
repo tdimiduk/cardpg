@@ -1,0 +1,12 @@
+cost: 0
+id: frantic-defense
+name: Frantic Defense
+rules:
+- 'Defend: Flip 2 cards from your deck and add their values to this defense'
+rules_status: current
+stats:
+  blue: 1
+  red: 1
+  yellow: 2
+tags:
+- Martial

@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} → Attacks all opponents, Attacks again next round'
+cost: 5
+id: acid-spray
+name: Acid Spray
+rules_status: current
+stats:
+  blue: 3
+  red: 3
+  yellow: 4
+tags:
+- Beast

@@ -1,0 +1,14 @@
+attack: '{Yellow}: Str = {Yellow} + 1 → Stun 2, 4, 10'
+cost: 2
+id: blow-through
+legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+name: Blow through
+rules:
+- Ignore physical |x| and |y| attacks this turn
+rules_status: outdated
+stats:
+  blue: 4
+  red: 4
+  yellow: 4
+tags:
+- Monster

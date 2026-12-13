@@ -1,0 +1,13 @@
+id: close-wounds
+name: Close wounds
+rules:
+- |-
+  Spend to recover 1 minor wound or
+  spend 3 to recover 1 major wound
+rules_status: current
+stats:
+  blue: 6
+  red: 6
+  yellow: 6
+tags:
+- Monster

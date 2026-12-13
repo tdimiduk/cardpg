@@ -1,0 +1,14 @@
+attack: |-
+  {Red}: Str = {Red} → ignore armor
+  -1,-2,-4 to red on all cards
+cost: 2
+id: weakening-whack
+legacy_notes: Uses legacy armor syntax
+name: Weakening whack
+rules_status: outdated
+stats:
+  blue: 4
+  red: 4
+  yellow: 3
+tags:
+- Monster

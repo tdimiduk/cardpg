@@ -1,0 +1,13 @@
+attack: '{Red}: Str = {Blue} + 2'
+cost: 5
+id: durian-stink-bomb
+name: Durian Stink bomb
+rules:
+- Discard 3/7/11/15, slow remainder
+rules_status: current
+stats:
+  blue: 3
+  red: 3
+  yellow: 2
+tags:
+- Martial

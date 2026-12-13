@@ -1,0 +1,12 @@
+cost: 1
+id: heat-up
+name: Heat Up
+rules:
+- Add +1 to all attacks for the rest of this battle
+rules_status: current
+stats:
+  blue: 2
+  red: 3
+  yellow: 2
+tags:
+- Martial

@@ -1,0 +1,12 @@
+cost: 1
+id: itchy
+name: Itchy
+rules:
+- Each opponent discards one card
+rules_status: current
+stats:
+  blue: 4
+  red: 2
+  yellow: 3
+tags:
+- Beast

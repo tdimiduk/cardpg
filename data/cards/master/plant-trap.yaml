@@ -1,0 +1,14 @@
+attack: |-
+  {Red}: Str = {Blue} + 2 → ignore armor
+  minor: slow 2, major: slow 5, slow 24
+cost: 2
+id: plant-trap
+legacy_notes: Uses legacy armor syntax; Uses obsolete consequence tiers (Minor/Major/Critical)
+name: Plant trap
+rules_status: outdated
+stats:
+  blue: 3
+  red: 3
+  yellow: 2
+tags:
+- Martial

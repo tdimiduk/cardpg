@@ -1,0 +1,9 @@
+id: lizard-strength
+name: Lizard strength
+rules_status: current
+stats:
+  blue: 1
+  red: 5
+  yellow: 2
+tags:
+- Monster

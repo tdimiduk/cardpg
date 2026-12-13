@@ -1,0 +1,12 @@
+cost: 1
+id: fend-off
+name: Fend Off
+rules:
+- 'Defend {Red} | {Yellow} | {Blue}: Strength = {Red} + 1'
+rules_status: current
+stats:
+  blue: 2
+  red: 3
+  yellow: 2
+tags:
+- Martial

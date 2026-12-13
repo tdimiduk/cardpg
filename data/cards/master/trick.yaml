@@ -1,0 +1,14 @@
+attack: |-
+  {Blue}: Str = {Yellow} + 1 → ignore armor
+  Target must expend 1/2/4 cards to attack next turn, you draw a card if they do not
+cost: 0
+id: trick
+legacy_notes: Uses legacy armor syntax
+name: Trick
+rules_status: outdated
+stats:
+  blue: 4
+  red: 2
+  yellow: 3
+tags:
+- Martial

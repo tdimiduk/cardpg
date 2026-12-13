@@ -1,0 +1,13 @@
+attack: '{Red}: Str = {Blue} - 3'
+cost: 6
+id: thunderstorm
+name: Thunderstorm
+rules:
+- Summons a cloud that zaps monsters randomly for 3 rounds
+rules_status: current
+stats:
+  blue: 4
+  red: 2
+  yellow: 3
+tags:
+- Martial

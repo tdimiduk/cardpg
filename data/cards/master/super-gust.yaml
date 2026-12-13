@@ -1,0 +1,11 @@
+attack: '{Yellow}: Str = {Yellow} + 5'
+cost: 2
+id: super-gust
+name: Super Gust
+rules_status: current
+stats:
+  blue: 4
+  red: 4
+  yellow: 5
+tags:
+- Monster

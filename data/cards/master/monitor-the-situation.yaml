@@ -1,0 +1,12 @@
+cost: 1
+id: monitor-the-situation
+name: Monitor the situation
+rules:
+- Draw 2 cards, recover 2 from spent
+rules_status: current
+stats:
+  blue: 4
+  red: 3
+  yellow: 3
+tags:
+- Monster

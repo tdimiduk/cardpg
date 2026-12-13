@@ -1,0 +1,9 @@
+id: animate-food
+name: Animate food
+rules_status: current
+stats:
+  blue: 5
+  red: 3
+  yellow: 3
+tags:
+- Monster

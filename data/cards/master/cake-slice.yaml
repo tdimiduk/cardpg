@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 3'
+cost: 3
+id: cake-slice
+name: Cake slice
+rules_status: current
+stats:
+  blue: 2
+  red: 3
+  yellow: 3
+tags:
+- Monster

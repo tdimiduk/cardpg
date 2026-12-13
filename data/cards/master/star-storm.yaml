@@ -1,0 +1,13 @@
+attack: '{Red}: Str = {Blue} + 4 → attack all within medium area'
+cost: 5
+id: star-storm
+name: Star storm
+rules:
+- Hits area
+rules_status: current
+stats:
+  blue: 4
+  red: 3
+  yellow: 2
+tags:
+- Martial

@@ -1,0 +1,11 @@
+attack: '{Yellow}: Str = {Yellow} + 2 → stun 2, 6, paralyze'
+cost: 2
+id: yellow
+name: Yellow
+rules_status: current
+stats:
+  blue: 2
+  red: 2
+  yellow: 8
+tags:
+- Monster

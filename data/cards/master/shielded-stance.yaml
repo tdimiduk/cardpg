@@ -1,0 +1,14 @@
+cost: 1
+id: shielded-stance
+name: Shielded Stance
+rules:
+- |-
+  Ongoing (Until you declare an Attack)→ You may play Defend {Red} | {Yellow}: Strength = {Red} + 1
+   expend this card to include it in a defense.
+rules_status: current
+stats:
+  blue: 2
+  red: 2
+  yellow: 2
+tags:
+- Martial

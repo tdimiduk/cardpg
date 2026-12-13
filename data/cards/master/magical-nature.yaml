@@ -1,0 +1,9 @@
+id: magical-nature
+name: Magical nature
+rules_status: current
+stats:
+  blue: 8
+  red: 2
+  yellow: 4
+tags:
+- Arcane

@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 2 → cannot inflict more than a minor wound'
+cost: 0
+id: shield-bash
+name: Shield Bash
+rules_status: current
+stats:
+  blue: 2
+  red: 3
+  yellow: 2
+tags:
+- Martial

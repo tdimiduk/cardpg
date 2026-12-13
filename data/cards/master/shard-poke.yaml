@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 1 → basic wound'
+id: shard-poke
+legacy_notes: Uses legacy wound phrasing (basic wound)
+name: Shard poke
+rules_status: outdated
+stats:
+  blue: 3
+  red: 3
+  yellow: 5
+tags:
+- Beast

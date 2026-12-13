@@ -1,0 +1,13 @@
+attack: '{Red}: Str = {Red} + 2 → Minor: daze 1, Major: Minor wound, Critical: major
+  wound'
+cost: 0
+id: opportunistic-kick
+legacy_notes: Uses obsolete consequence tiers (Minor/Major/Critical)
+name: Opportunistic Kick
+rules_status: outdated
+stats:
+  blue: 2
+  red: 3
+  yellow: 3
+tags:
+- Martial

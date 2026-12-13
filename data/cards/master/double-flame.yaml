@@ -1,0 +1,13 @@
+attack: '{Red}: Str = {Blue} + 3 → Fire wound'
+cost: 3
+id: double-flame
+name: Double flame
+rules:
+- Attacks 2 monsters
+rules_status: current
+stats:
+  blue: 8
+  red: 4
+  yellow: 4
+tags:
+- Martial

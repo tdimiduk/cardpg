@@ -1,0 +1,13 @@
+attack: |-
+  {Yellow}: Str = {Blue} + 2 → range 10m
+  Slow 2/5/10
+cost: 2
+id: slow-ray
+name: Slow ray
+rules_status: current
+stats:
+  blue: 3
+  red: 2
+  yellow: 3
+tags:
+- Arcane

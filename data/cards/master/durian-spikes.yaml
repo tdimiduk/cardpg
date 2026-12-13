@@ -1,0 +1,14 @@
+id: durian-spikes
+legacy_notes: Uses shorthand color syntax (|[xyzb]|)
+name: Durian spikes
+rules:
+- 'Action: play. Attack 5 |x| attackers. expend if triggered, ottherwise recover'
+- Attacker discards a card or stuns 1
+- Attackers get attacked and discard a card
+rules_status: outdated
+stats:
+  blue: 3
+  red: 4
+  yellow: 2
+tags:
+- Martial

@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Yellow}'
+cost: 2
+id: jab
+name: Jab
+rules_status: current
+stats:
+  blue: 1
+  red: 2
+  yellow: 4
+tags:
+- Beast

@@ -1,0 +1,14 @@
+attack: '{Red}: Str = {Red} → basic wound'
+cost: 1
+id: pressing-attack-2
+legacy_notes: Uses legacy wound phrasing (basic wound)
+name: Pressing Attack
+rules:
+- can spend this on an attack next turn
+rules_status: outdated
+stats:
+  blue: 1
+  red: 4
+  yellow: 2
+tags:
+- Martial

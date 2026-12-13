@@ -1,0 +1,12 @@
+cost: 0
+id: dragon-scale
+name: Dragon scale
+rules:
+- 'Defend: +2 Strength to this defense'
+rules_status: current
+stats:
+  blue: 3
+  red: 3
+  yellow: 3
+tags:
+- Martial

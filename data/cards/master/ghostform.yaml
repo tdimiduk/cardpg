@@ -1,0 +1,13 @@
+id: ghostform
+name: Ghostform
+rules:
+- Action play as state
+- 'If you are attacked: degrade any wounds you take by two steps and expend this'
+- 'Planning: recover to hand if in play as state'
+rules_status: current
+stats:
+  blue: 2
+  red: 1
+  yellow: 3
+tags:
+- Arcane

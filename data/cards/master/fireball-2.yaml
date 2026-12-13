@@ -1,0 +1,15 @@
+attack: |-
+  {Red}: Str = {Red} + 4 → attack all within medium area
+  basic fire wound
+cost: 5
+id: fireball-2
+name: Fireball
+rules:
+- Attacks multiple enemies
+rules_status: current
+stats:
+  blue: 3
+  red: 4
+  yellow: 2
+tags:
+- Arcane

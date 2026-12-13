@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} → Attacks again next round'
+cost: 4
+id: acid-spit
+name: Acid Spit
+rules_status: current
+stats:
+  blue: 3
+  red: 2
+  yellow: 2
+tags:
+- Beast

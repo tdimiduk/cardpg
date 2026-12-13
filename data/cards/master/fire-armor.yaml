@@ -1,0 +1,14 @@
+cost: 2
+id: fire-armor
+name: Fire armor
+rules:
+- |-
+  Ongoing (While in play)→ May contribute to defense without expending
+   if you suffer a {Red} Consequence, expend this instead.
+rules_status: current
+stats:
+  blue: 1
+  red: 2
+  yellow: 2
+tags:
+- Martial

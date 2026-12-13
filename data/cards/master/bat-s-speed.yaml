@@ -1,0 +1,9 @@
+id: bat-s-speed
+name: bat's speed
+rules_status: current
+stats:
+  blue: 3
+  red: 3
+  yellow: 6
+tags:
+- Beast

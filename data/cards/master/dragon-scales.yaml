@@ -1,0 +1,9 @@
+id: dragon-scales
+name: Dragon scales
+rules_status: current
+stats:
+  blue: 5
+  red: 9
+  yellow: 7
+tags:
+- Monster

@@ -1,0 +1,12 @@
+cost: 0
+id: endure-2
+name: Endure
+rules:
+- 'Defend: +4 Strength to this defense'
+rules_status: current
+stats:
+  blue: 0
+  red: 1
+  yellow: 0
+tags:
+- Martial

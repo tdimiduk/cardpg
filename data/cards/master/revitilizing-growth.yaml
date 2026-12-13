@@ -1,0 +1,11 @@
+id: revitilizing-growth
+name: Revitilizing growth
+rules:
+- heals plants
+rules_status: current
+stats:
+  blue: 4
+  red: 2
+  yellow: 1
+tags:
+- Martial

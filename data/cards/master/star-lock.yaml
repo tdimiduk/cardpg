@@ -1,0 +1,12 @@
+attack: '{Red}: Str = {Blue} + 2 → minor: stun 2, major: stun 4, stun 10'
+cost: 2
+id: star-lock
+legacy_notes: Uses obsolete consequence tiers (Minor/Major/Critical)
+name: Star lock
+rules_status: outdated
+stats:
+  blue: 4
+  red: 3
+  yellow: 1
+tags:
+- Martial

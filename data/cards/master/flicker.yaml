@@ -1,0 +1,13 @@
+cost: 1
+id: flicker
+name: Flicker
+rules:
+- 'Defend {Red} | {Yellow} | {Blue}: Strength = {Blue} → Applies to all incoming attacks
+  this round'
+rules_status: current
+stats:
+  blue: 5
+  red: 1
+  yellow: 3
+tags:
+- Arcane

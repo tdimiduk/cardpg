@@ -1,0 +1,12 @@
+cost: 1
+id: tales-of-heroics
+name: Tales of Heroics
+rules:
+- 'Action: you or an ally draws 2 extra cards this turn'
+rules_status: current
+stats:
+  blue: 3
+  red: 4
+  yellow: 3
+tags:
+- Martial

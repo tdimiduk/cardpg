@@ -1,0 +1,13 @@
+cost: 1
+id: sweeping-defense
+name: Sweeping defense
+rules:
+- 'Defend {Red} | {Yellow}: Strength = {Red} + 1 → Applies against up to 2 incoming
+  attacks this round (using separate cards for each)'
+rules_status: current
+stats:
+  blue: 2
+  red: 3
+  yellow: 2
+tags:
+- Martial

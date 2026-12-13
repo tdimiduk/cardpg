@@ -1,0 +1,12 @@
+cost: 0
+id: opportune-shield-placement
+name: Opportune Shield Placement
+rules:
+- 'Defend {Red} | {Yellow}: +3 Strength to this defense if you have a shield'
+rules_status: current
+stats:
+  blue: 2
+  red: 2
+  yellow: 2
+tags:
+- Martial

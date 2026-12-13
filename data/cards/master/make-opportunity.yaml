@@ -1,0 +1,13 @@
+cost: 0
+id: make-opportunity
+name: Make Opportunity
+rules:
+- 'Defend {Red}: Strength = {Red} → May keep this card to use as a resource on an
+  Attack next round'
+rules_status: current
+stats:
+  blue: 3
+  red: 3
+  yellow: 3
+tags:
+- Martial

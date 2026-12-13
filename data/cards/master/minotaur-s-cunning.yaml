@@ -1,0 +1,9 @@
+id: minotaur-s-cunning
+name: Minotaur's cunning
+rules_status: current
+stats:
+  blue: 8
+  red: 4
+  yellow: 5
+tags:
+- Monster

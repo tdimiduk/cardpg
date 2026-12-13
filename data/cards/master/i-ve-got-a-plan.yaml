@@ -1,0 +1,12 @@
+cost: 1
+id: i-ve-got-a-plan
+name: I've got a plan
+rules:
+- Next turn you and your allies get +4 on actions (including defense and attack)
+rules_status: current
+stats:
+  blue: 5
+  red: 3
+  yellow: 1
+tags:
+- Martial

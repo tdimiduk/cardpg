@@ -1,0 +1,11 @@
+id: duck-behind-counter
+name: Duck behind counter
+rules:
+- When flipped defend completely
+rules_status: current
+stats:
+  blue: 0
+  red: 4
+  yellow: 4
+tags:
+- Monster

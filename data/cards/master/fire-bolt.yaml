@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Blue} + 4'
+cost: 2
+id: fire-bolt
+name: Fire Bolt
+rules_status: current
+stats:
+  blue: 4
+  red: 4
+  yellow: 2
+tags:
+- Martial

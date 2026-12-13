@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 4'
+cost: 2
+id: punch-2
+name: Punch
+rules_status: current
+stats:
+  blue: 2
+  red: 8
+  yellow: 4
+tags:
+- Monster

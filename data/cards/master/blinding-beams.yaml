@@ -1,0 +1,15 @@
+attack: |-
+  {Yellow}: Str = {Blue} + 2 → attack up to 3 targets within 10m
+  Minor: Dazzle
+  Major: Blind
+cost: 4
+id: blinding-beams
+legacy_notes: Uses obsolete consequence tiers (Minor/Major/Critical)
+name: Blinding Beams
+rules_status: outdated
+stats:
+  blue: 3
+  red: 2
+  yellow: 4
+tags:
+- Arcane

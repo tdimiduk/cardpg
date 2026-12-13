@@ -1,0 +1,9 @@
+id: magical-abilities
+name: Magical Abilities
+rules_status: current
+stats:
+  blue: 6
+  red: 1
+  yellow: 1
+tags:
+- Arcane

@@ -1,0 +1,12 @@
+id: gymnastics
+name: Gymnastics
+rules:
+- If you spend this as a resource you can move 1 extra meter in your "free" move for
+  the action
+rules_status: current
+stats:
+  blue: 1
+  red: 3
+  yellow: 5
+tags:
+- Martial

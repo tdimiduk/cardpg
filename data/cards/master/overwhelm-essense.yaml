@@ -1,0 +1,10 @@
+attack: '{Red}: Str = {Blue} + 2 → range 8m'
+id: overwhelm-essense
+name: Overwhelm Essense
+rules_status: current
+stats:
+  blue: 3
+  red: 4
+  yellow: 2
+tags:
+- Arcane

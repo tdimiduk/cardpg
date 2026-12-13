@@ -1,0 +1,12 @@
+cost: 0
+id: become-invisible
+name: Become invisible
+rules:
+- 'action : Ignore all attacks this turn'
+rules_status: current
+stats:
+  blue: 6
+  red: 2
+  yellow: 2
+tags:
+- Monster

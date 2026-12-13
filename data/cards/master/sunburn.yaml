@@ -1,0 +1,13 @@
+attack: '{Red}: Str = {Blue}'
+cost: 2
+id: sunburn
+name: Sunburn
+rules:
+- Debuffs monster
+rules_status: current
+stats:
+  blue: 4
+  red: 4
+  yellow: 1
+tags:
+- Martial

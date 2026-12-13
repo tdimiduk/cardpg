@@ -1,0 +1,12 @@
+cost: 0
+id: hard-rock
+name: Hard Rock
+rules:
+- 'Defend: +4 Strength to this defense'
+rules_status: current
+stats:
+  blue: 4
+  red: 7
+  yellow: 4
+tags:
+- Monster

@@ -1,0 +1,12 @@
+attack: '{Red}: Str = {Yellow} + 5 → Minor: Stun 2 recover resources spent'
+cost: 2
+id: false-charge
+legacy_notes: Uses obsolete consequence tiers (Minor/Major/Critical)
+name: False Charge
+rules_status: outdated
+stats:
+  blue: 2
+  red: 4
+  yellow: 2
+tags:
+- Martial

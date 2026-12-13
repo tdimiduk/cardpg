@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Red} + 3'
+cost: 4
+id: ram
+name: Ram
+rules_status: current
+stats:
+  blue: 1
+  red: 4
+  yellow: 1
+tags:
+- Beast

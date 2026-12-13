@@ -1,0 +1,13 @@
+id: healing-hands
+name: Healing Hands
+rules:
+- 'Action: remove a 1 consequence from creature touched'
+- 'Action: Replace a Consequence:2 with an Injury or a Consequence:3 with 5 Injury(s)'
+- 'Action (1 minute): Replace an Injury with a Fatigue'
+rules_status: current
+stats:
+  blue: 3
+  red: 3
+  yellow: 4
+tags:
+- Martial

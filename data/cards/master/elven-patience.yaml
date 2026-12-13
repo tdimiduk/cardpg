@@ -1,0 +1,9 @@
+id: elven-patience
+name: Elven Patience
+rules_status: current
+stats:
+  blue: 4
+  red: 3
+  yellow: 4
+tags:
+- Arcane

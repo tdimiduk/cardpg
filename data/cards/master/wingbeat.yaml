@@ -1,0 +1,11 @@
+attack: '{Red}: Str = {Yellow} + 2'
+cost: 3
+id: wingbeat
+name: Wingbeat
+rules_status: current
+stats:
+  blue: 2
+  red: 3
+  yellow: 3
+tags:
+- Beast
