@@ -17,13 +17,27 @@ if [ "$SCRIPT_NAME" = "agent_dev" ] || [ ! -t 0 ] || [ ! -t 1 ]; then
 fi
 
 ARGS=()
-for arg in "$@"; do
-  case "$arg" in
+while [[ $# -gt 0 ]]; do
+  case "$1" in
     -c|--compiled-server)
       USE_COMPILED=1
+      shift
+      ;;
+    -s|--scenario)
+      if [[ $# -lt 2 ]]; then
+        echo "Error: $1 requires a scenario file or module directory path." >&2
+        exit 1
+      fi
+      export CARDPG_SCENARIO_FILE="$2"
+      shift 2
+      ;;
+    --scenario=*)
+      export CARDPG_SCENARIO_FILE="${1#*=}"
+      shift
       ;;
     *)
-      ARGS+=("$arg")
+      ARGS+=("$1")
+      shift
       ;;
   esac
 done
