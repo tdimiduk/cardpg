@@ -13,7 +13,7 @@ import Data.UUID qualified as UUID
 import System.Directory (doesDirectoryExist, doesFileExist)
 import System.FilePath ((</>))
 import Test.Tasty (TestTree, testGroup)
-import Test.Tasty.HUnit (assertBool, testCase, (@?=))
+import Test.Tasty.HUnit (assertBool, assertFailure, testCase, (@?=))
 
 import Api.Request (ApiRequest (..))
 import Api.Types (Phase (..), PlayMode (..))
@@ -57,6 +57,9 @@ resolvePath rel = do
   if dExists || fExists
     then pure rel
     else pure (".." </> rel)
+
+requireJust :: String -> Maybe a -> IO a
+requireJust msg = maybe (assertFailure msg) pure
 
 test_exploration_walkthrough :: TestTree
 test_exploration_walkthrough =
@@ -120,8 +123,7 @@ test_exploration_walkthrough =
           let mChal = case Map.lookup valId gResPace.actors >>= (.coreState.revealed) of
                 Just (REChallenge ch) -> Just ch
                 _ -> Nothing
-          assertBool "Active challenge generated for travel pace" (isJust mChal)
-          let Just ch = mChal
+          ch <- requireJust "Active challenge generated for travel pace" mChal
           ch.challengeStrength @?= 10
           let chalId = ch.id
 
@@ -130,18 +132,19 @@ test_exploration_walkthrough =
                 runState (processCommand (FormHandDraw valId chalId) gResPace) gen5
           let ((gFormed2, _, _, _), gen5b) =
                 runState (processCommand (FormHandDraw valId chalId) gFormed1) gen5a
-          let Just valFormed = Map.lookup valId gFormed2.actors
+          valFormed <- requireJust "Vallhach present after FormHandDraw" (Map.lookup valId gFormed2.actors)
           length valFormed.coreState.hand @?= 2
 
           let ((gDefended, _, _, _), gen6) =
                 runState (processCommand (Defend valId chalId) gFormed2) gen5b
-          let Just valDefending = Map.lookup valId gDefended.actors
+          valDefending <- requireJust "Vallhach present after Defend" (Map.lookup valId gDefended.actors)
           assertBool "Vallhach has active defense" (not (Map.null valDefending.coreState.defending))
 
           -- Vallhach receives fatigue consequence from travel pace
           let ((gWithFatigue, _, _, _), gen7) =
                 runState (processCommand (AddConsequence valId Nothing (Just chalId)) gDefended) gen6
-          let Just valFatigued = Map.lookup valId gWithFatigue.actors
+          valFatigued <-
+            requireJust "Vallhach present after AddConsequence" (Map.lookup valId gWithFatigue.actors)
           assertBool
             "Fatigue status card added to discard"
             ( any
@@ -162,7 +165,7 @@ test_exploration_walkthrough =
               ws.time @?= ExpeditionTime (480 + 45) -- 08:45 AM
 
           -- PC hand is expended and vigilancePool stays empty (useVigilance = False)
-          let Just valAfterPace = Map.lookup valId gAfterPace.actors
+          valAfterPace <- requireJust "Vallhach present after pace" (Map.lookup valId gAfterPace.actors)
           valAfterPace.coreState.vigilancePool @?= []
           valAfterPace.coreState.hand @?= []
 
@@ -227,7 +230,7 @@ test_exploration_walkthrough =
           gCrisis.mapMode @?= Just MapModeRank
 
           -- Verify Vallhach vigilancePool remains empty (useVigilance = False)
-          let Just valCrisis = Map.lookup valId gCrisis.actors
+          valCrisis <- requireJust "Vallhach present in crisis" (Map.lookup valId gCrisis.actors)
           valCrisis.coreState.vigilancePool @?= []
 
           -- Verify goblins spawned and auto-planned (includes dynamic clock spawns)
@@ -302,7 +305,7 @@ test_exploration_walkthrough =
           case gAfterSleep.worldState of
             Nothing -> assertBool "Missing worldState" False
             Just ws -> ws.time @?= ExpeditionTime (480 + 120)
-          let Just valAfterSleep = Map.lookup valId gAfterSleep.actors
+          valAfterSleep <- requireJust "Vallhach present after sleep" (Map.lookup valId gAfterSleep.actors)
           valAfterSleep.coreState.expended @?= []
 
           -- 2. Challenge Task: First Aid (Check Blue 3, Time 10 min) -> advances time by 10 min & starts Challenge

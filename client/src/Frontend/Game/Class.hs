@@ -149,6 +149,9 @@ instance (Adjustable t m, MonadFix m, MonadHold t m) => Adjustable t (GameT t m)
   traverseDMapWithKeyWithAdjust f dm ev =
     GameT $
       traverseDMapWithKeyWithAdjust (\k v -> unGameT (f k v)) dm ev
+  traverseDMapWithKeyWithAdjustWithMove f dm ev =
+    GameT $
+      traverseDMapWithKeyWithAdjustWithMove (\k v -> unGameT (f k v)) dm ev
 
 -- | MonadGame instance for the production implementation GameT t m.
 -- It delegates requesting to the underlying Requester context.

@@ -67,7 +67,12 @@ prop_fatigueCycleCounts coreSt itemId =
     expectedDeckSize = initialExpendedSize + 2
 
     gen = mkStdGen 42
-    env = GameEnv{fatigueCardTemplate = fatigueCard}
+    env =
+      GameEnv
+        { fatigueCardTemplate = fatigueCard
+        , statusCardTemplates = Map.empty
+        , consequenceCardTemplates = Map.empty
+        }
 
     -- Run GameM
     action = performFatigueCycle

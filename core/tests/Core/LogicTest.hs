@@ -52,7 +52,12 @@ import Data.Text qualified as T
 -- Helper to create a dummy game logic execution
 runLogic :: ActorState -> GameM StdGen a -> (a, ActorState, [GameEvent])
 runLogic initialState action =
-  let env = GameEnv{fatigueCardTemplate = undefined} -- Mock env if needed
+  let env =
+        GameEnv
+          { fatigueCardTemplate = undefined
+          , statusCardTemplates = Map.empty
+          , consequenceCardTemplates = Map.empty
+          } -- Mock env if needed
       rng = mkStdGen 0
       ((res, finalState, events), _) = runState (runRWST (runGameM action) env initialState) rng
    in (res, finalState, events)

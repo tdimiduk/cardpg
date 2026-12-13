@@ -200,6 +200,13 @@ gameEventTypeName = \case
   CardReadied{} -> "CardReadied"
   VigilanceCommitted{} -> "VigilanceCommitted"
   VigilanceFlushed{} -> "VigilanceFlushed"
+  HandFormedDraw{} -> "HandFormedDraw"
+  HandFormingStopped{} -> "HandFormingStopped"
+  ChallengeBailedOut{} -> "ChallengeBailedOut"
+  TaskInitiated{} -> "TaskInitiated"
+  DivertDecisionMade{} -> "DivertDecisionMade"
+  ActionDiverted{} -> "ActionDiverted"
+  DefenseAllocationLocked{} -> "DefenseAllocationLocked"
 
 logPayloadToEvent :: LogEntry -> Maybe (Maybe Text, Text, Value)
 logPayloadToEvent logEntry =
