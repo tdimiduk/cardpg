@@ -907,6 +907,34 @@ test_game =
               "Diverted card c1 was expended in Cleanup"
               (c1Id `elem` map (.id) hero.coreState.expended)
           Nothing -> assertBool "Hero missing" False
+    , testCase "Crisis Resolve: SetDivertDecision rejects unthreatened actor even during Divert phase" $ do
+        let env = GameEnv (mockCard "Fatigue") Map.empty Map.empty
+            p1Id = ActorId (read "00000000-0000-0000-0000-000000000001")
+            p2Id = ActorId (read "00000000-0000-0000-0000-000000000002")
+            p3Id = ActorId (read "00000000-0000-0000-0000-000000000003")
+            c1Id = CardInstanceId (read "00000000-0000-0000-0000-000000000011")
+            c2Id = CardInstanceId (read "00000000-0000-0000-0000-000000000012")
+            c3Id = CardInstanceId (read "00000000-0000-0000-0000-000000000013")
+            c1 = Identified c1Id ((mockAttackCard "Strike" Red 0){stats = Stats 3 0 0})
+            c2 = Identified c2Id ((mockAttackCard "Bite" Red 0){stats = Stats 4 0 0})
+            c3 = Identified c3Id ((mockAttackCard "Snipe" Yellow 0){stats = Stats 3 0 0})
+            mkActor nm typ cs = emptyActorState{name = nm, actorType = typ, coreState = emptyCoreCardState{hand = cs}}
+            g0 =
+              addActor p3Id (mkActor "Archer" "PC" [c3]) $
+                addActor p2Id (mkActor "Wolf" "Monster" [c2]) $
+                  addActor p1Id (mkActor "Hero" "PC" [c1]) (emptyGame env)
+            -- Hero & Wolf target each other; Archer targets Wolf (nobody targets Archer)
+            ((g1, _, _, _), gen1) = runState (processCommand (Req.PlanAction p1Id c1Id [] (Just p2Id)) g0) (mkStdGen 10)
+            ((g2, _, _, _), gen2) = runState (processCommand (Req.PlanAction p2Id c2Id [] (Just p1Id)) g1) gen1
+            ((g3, _, _, _), gen3) = runState (processCommand (Req.PlanAction p3Id c3Id [] (Just p2Id)) g2) gen2
+            ((gDivert, _, _, _), gen4) = runState (processCommand Req.StartResolution g3) gen3
+        gDivert.phase @?= Divert
+        -- Unthreatened Archer must be rejected
+        let ((_, archerRes, _, _), _) =
+              runState (processCommand (Req.SetDivertDecision p3Id DivertToDefense) gDivert) gen4
+        case archerRes of
+          Left _ -> pure ()
+          Right _ -> assertBool "Expected SetDivertDecision to fail for unthreatened actor" False
     , testCase
         "Crisis Resolve: Multi-threat allocation gate blocks deck flips until LockDefenseAllocation"
         $ do

@@ -1,5 +1,8 @@
 # Core Resolution Mechanics Workshop
 
+> [!NOTE]
+> **Status: Scheduled for Archival.** This workshop served as the design research space for core resolution mechanics. **[Defend from Hand + Divert](candidates/defend-from-hand-and-divert/README.md)** is the adopted winner and has been applied across `design/rules/`, `design/authoring/`, `core/`, `server/`, `client/`, and `data/cards/`. This directory is preserved temporarily so reusable concepts from [`candidates/`](candidates/) can be generalized and promoted before archiving the workshop as a whole.
+
 This directory is the dedicated workshop for designing, evaluating, and stress-testing candidate **Core Resolution Mechanics** in _caRdPG_.
 
 > [!IMPORTANT]

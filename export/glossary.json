@@ -104,11 +104,7 @@
   },
   "defend": {
     "canonical": "Defend",
-    "aliases": [
-      "Defense",
-      "Active Defense",
-      "Reaction"
-    ],
+    "aliases": [],
     "slug": "defend",
     "category": "Action Types & Card Keywords",
     "summary": "A keyworded card ability played as a [[Stack]] from hand (or a challenge hand / diverted cards) when facing an incoming threat—such as an [[Attack]] in [[Crisis Time]] or a sudden hazard in [[Adventuring Time]]—to modify resolution to your benefit (for example, adding a [[Strength]] bonus, providing cross-[[Color]] defense, or triggering a counter-effect).",
@@ -235,9 +231,7 @@
   },
   "stack": {
     "canonical": "Stack",
-    "aliases": [
-      "Action Stack"
-    ],
+    "aliases": [],
     "slug": "stack",
     "category": "Pacing & Play Modes",
     "summary": "A card played from hand along with additional cards from hand equal to its printed [[Cost]] (total stack size of [[Cost]] + 1). Many actions sum the values of one [[Color]] from cards in the stack (usually to set a [[Strength]]).",

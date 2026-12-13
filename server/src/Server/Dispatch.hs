@@ -126,7 +126,16 @@ processCommand cmd game =
     SetDivertDecision tid decision ->
       if game.phase /= Divert
         then return (game, Left "Divert decisions can only be made during the Divert phase.", [], [])
-        else runStandard tid (Logic.setDivertDecision decision)
+        else
+          if tid `notElem` eligibleDivertActors game
+            then
+              return
+                ( game
+                , Left "Actor is not eligible to Divert (must have a divertable stack and face an incoming threat)."
+                , []
+                , []
+                )
+            else runStandard tid (Logic.setDivertDecision decision)
     FinishDivert ->
       if game.phase /= Divert
         then return (game, Left "Not currently in the Divert phase.", [], [])

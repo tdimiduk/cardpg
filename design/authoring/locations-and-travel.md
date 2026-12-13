@@ -14,8 +14,8 @@ Following our core design precepts, these schemas treat **in-game time as a conc
    - **Action Interrupts:** Actions bearing risk tags (`[Loud]`, `[Exposed]`) automatically trigger an immediate interrupt draw from the card's `governing_clock`, bypassing the chronometer. Actions only specify an explicit `interrupt: <clock_id>` if overriding the default clock.
 3. **Ergonomic Action Menus:** Location and Travel cards serve as tactile, interactive choice boards where options present distinct trade-offs across [[Colors]] ([[Red]], [[Yellow]], [[Blue]]) alongside safe, time-intensive bypasses.
 4. **No Flat Card Taxes—Caloric Work Always Tests `Strength`:** Cards should never demand arbitrary flat card discards (e.g. _"Discard 3 cards to pass"_), nor should physical travel or labor ever be free of card expenditure. Any activity that expends physical stamina—including **standard overland marching (`Measured March`)**, forced marches, heavy labor, and athletic maneuvers—is adjudicated as a colored challenge testing [[Strength]]: primarily [[Red]] (endurance, hiking, heavy lifting, deconstruction) and [[Yellow]] (agility, balance, scrambling, precision footing), with [[Blue]] for engineering and route-finding. Success is default, and flipping cards represents caloric work and deck stamina. Passive time passage (resting in camp, waiting, riding in a wagon) advances **in-game time** without a `Strength` check, while [[Vigilance]] flushes track the orthogonal mental/nervous cost of staying combat-ready. Sudden, acute perils (springing traps, collapsing masonry, flash floods) are adjudicated as **Sudden Hazards** (single-beat threats testing active [[Vigilance]] and [[Defend]] stacks) or, for cascading perils and trap-into-ambush sequences, as **Surprised [[Crisis Time]]** encounters per [Core Rules](../rules/core.md).
-5. **Lean Schema (Computable vs. Descriptive):** Schemas formalize fields that the game engine or VTT rules strictly compute (`base_time`, `time`, `time_per_impact`, `color`, `strength`, `unblocks`, `interrupt`, `exits`). Atmospheric details, lighting, and narrative outcomes remain concise text and freeform tags to minimize LLM hallucination and human audit overhead.
-6. **Decoupled Tool Affinities (Tag-Driven Interaction):** Location cards should never hardcode specific item bypasses (e.g. _"If you have a crowbar: bypass"_). Instead, obstacles declare physical tags (`[Barricade]`, `[Timber]`, `[Leverage]`, `[Teamwork]`), and tools modify levers (Strength bonus, dynamic time reduction, impact absorption, or unlocking colors) through matching keywords. This keeps location schemas lean and decouples environment design from party inventory.
+5. **Lean Schema (Computable vs. Descriptive):** Schemas formalize fields that the game engine or VTT rules strictly compute (`base_time`, `time`, `time_per_flip`, `color`, `strength`, `unblocks`, `interrupt`, `exits`). Atmospheric details, lighting, and narrative outcomes remain concise text and freeform tags to minimize LLM hallucination and human audit overhead.
+6. **Decoupled Tool Affinities (Tag-Driven Interaction):** Location cards should never hardcode specific item bypasses (e.g. _"If you have a crowbar: bypass"_). Instead, obstacles declare physical tags (`[Barricade]`, `[Timber]`, `[Leverage]`, `[Teamwork]`), and tools modify levers (Strength bonus, dynamic time reduction, severity mitigation, or unlocking colors) through matching keywords. This keeps location schemas lean and decouples environment design from party inventory.
 
 ---
 
@@ -60,7 +60,7 @@ actions:
   # Methodical Labor Option (Safe from acute trauma/alarms, but costs deck stamina & dynamic time)
   - name: "Methodical Labor Title"
     time: "30 min" # Base duration
-    time_per_impact: "10 min" # Optional: additional time per card in the flipped stack (default: 0)
+    time_per_flip: "10 min" # Optional: additional time per card flipped from the deck (default: 0)
     color: "Red" # Usually Red for physical deconstruction or hauling
     strength: 16 # Required Strength to meet; success is default, cards flipped = caloric stamina
     consequences: ["Fatigue"] # Strictly benign physical wear/fatigue; no traumatic injury
@@ -72,15 +72,15 @@ actions:
 > [!TIP]
 > **Reference Implementation:** See [`data/modules/crag_gallows/locations.yaml`](../../data/modules/crag_gallows/locations.yaml) for working Location card examples (such as _The Barricaded Portal_).
 
-### 2.2 Tag-Driven Tool, `Defense` Domain & Teamwork Interactions
+### 2.2 Tag-Driven Tool, `Severity Table` Domain & Teamwork Interactions
 
 To maintain a lean schema, Location cards never hardcode inventory-specific rules. Instead, obstacles declare physical tags, and character inventory/gear interacts with those tags through defined keywords:
 
-- **Strength Modifiers (Mechanical Advantage):** Tools with matching tags grant bonus Strength (e.g., _Prying Crowbar: +4 Red vs `[Leverage]`_). This directly reduces the number of cards flipped, lowering both [[Impact]] and dynamic time.
-- **Dynamic Time Scaling:** Specialized tools can cut base labor time or per-impact scaling (e.g., _Two-Man Crosscut Saw: Halves base time on `[Timber, Teamwork]`_).
-- **`Defense` Domains & Consequence Filtering:** Every character has an innate baseline of `Defense 1, Resilience 1` across all domains, while equipment and trait `Defense` ratings apply **only to their specified domain tags**. Combat armor grants `Defense` against external physical trauma (`[BluntForce]`, `[Slash]`, `[Puncture]`, `[Crush]`), never internal exertion (`[Fatigue]`, `[Exhaustion]`, `[MuscleStrain]`). Conversely, survival gear and conditioning traits grant `Defense` against matching labor or travel domains (e.g., _Heavy Work Gloves: `Defense 2` vs `[Splinter, PinchWound, Blister]`_; _Seasoned Traveler: `Defense 3` vs `[Travel, Exertion]`_).
+- **Strength Modifiers (Mechanical Advantage):** Tools with matching tags grant bonus Strength (e.g., _Prying Crowbar: +4 Red vs `[Leverage]`_). This directly reduces the number of cards flipped, lowering both [[Severity]] and dynamic time.
+- **Dynamic Time Scaling:** Specialized tools can cut base labor time or per-flip scaling (e.g., _Two-Man Crosscut Saw: Halves base time on `[Timber, Teamwork]`_).
+- **`Severity Table` Domains & Consequence Filtering:** Every character defaults to the `1/2/3/4+` flip-to-[[Severity]] baseline across all domains, while equipment and trait [[Severity Tables]] apply **only to their specified `applies_to` domain tags**. Combat armor softens external physical trauma (`[Combat]`, `[BluntForce]`, `[Slash]`, `[Puncture]`), never internal exertion (`[Fatigue]`, `[Exhaustion]`, `[MuscleStrain]`). Conversely, survival gear and conditioning traits can carry dedicated `Severity Tables` for matching labor or travel domains (e.g., _Heavy Work Gloves_ against `[Splinter, PinchWound, Blister]`; _Seasoned Traveler_ against `[Travel, Exertion]`).
 - **Approach Enablers:** Specialized kits unlock alternative Color approaches that would otherwise be impossible (e.g., _Lockpicks: Unlocks Yellow finesse actions on `[MechanicalLock]`_).
-- **Collective Party Labor (`[Teamwork]`):** When a labor action has the `[Teamwork]` tag, multiple characters may contribute cards to meet the [[Strength]]. Each helper flips cards toward the total, and each worker only resolves [[Impact]] against their own domain-applicable [[Defense]] for the cards they personally flipped. Dynamic time is calculated using the highest individual Impact (or total flips divided by number of workers), representing shared labor efficiency.
+- **Collective Party Labor (`[Teamwork]`):** When a labor action has the `[Teamwork]` tag, multiple characters may contribute cards to meet the [[Strength]]. Each helper contributes cards toward the total, and each worker only resolves [[Severity]] against their own domain-applicable [[Severity Table]] for the cards they personally flipped. Dynamic time is calculated using the highest individual flip count (or total flips divided by number of workers), representing shared labor efficiency.
 
 ---
 

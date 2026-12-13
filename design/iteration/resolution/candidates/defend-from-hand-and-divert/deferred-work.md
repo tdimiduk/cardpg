@@ -6,10 +6,10 @@ Remaining schema, engine, card-data, and playtesting items for **Defend from Han
 
 ## 1. Card Schemas, Engine DSL & Card Data Migration
 
-- [ ] **Armor & Equipment `defense:` → `Severity Table`:**
-  - Update [`design/authoring/card-schemas-and-syntax.md`](../../../../authoring/card-schemas-and-syntax.md) to replace `defense` / `resilience` (`DefenseProfile`) with `severity_table` on `ItemCard` and `NatureCard` (already migrated in [`core/src/Core/Card.hs`](../../../../../core/src/Core/Card.hs)).
-  - Assign `severity_table` entries across [`data/cards/items/`](../../../../../data/cards/items/), [`data/cards/pc/`](../../../../../data/cards/pc/), and [`data/cards/monsters/`](../../../../../data/cards/monsters/) using a small set of calibrated archetype curves (e.g., Minion/Fragile, Standard/default, Tough/Armored, Heavy/Massive) rather than a 1:1 translation of legacy `defense` values.
-  - Decide whether armor `burden` (also stripped with `DefenseProfile`) returns as a field, tag, or `Passive:` rule.
+- [x] **Armor & Equipment `defense:` → `Severity Table`:**
+  - [x] Update [`design/authoring/card-schemas-and-syntax.md`](../../../../authoring/card-schemas-and-syntax.md) to replace `defense` / `resilience` (`DefenseProfile`) with `severity_table` on `ItemCard` and `NatureCard` (migrated in [`core/src/Core/Card.hs`](../../../../../core/src/Core/Card.hs)).
+  - [x] Assign `severity_table` entries across [`data/cards/pc/`](../../../../../data/cards/pc/) and [`data/cards/monsters/`](../../../../../data/cards/monsters/) for all armored PCs and tough/armored/massive monsters below. _(Optional follow-up: decide whether fragile/minion monsters should get a dedicated compressed curve or keep default `1/2/3/4+`.)_
+  - [ ] Decide whether armor `burden` (stripped with `DefenseProfile`) returns as a field, tag, or `Passive:` rule.
   - **Legacy Baseline Reference (prior to `DefenseProfile` removal):**
     - All 30 monsters uniformly had `resilience: 2` (and all 7 PCs had `Hero` `defense: 2`, `resilience: 3`). The 19 monsters not listed below were all baseline `defense: 2`. 
 
@@ -31,10 +31,10 @@ Remaining schema, engine, card-data, and playtesting items for **Defend from Han
     | **Monster** | `data/cards/monsters/troll.yaml` | Troll | `3` | — | Deck also has `thick-hide`, `troll-healing`, passive recovery |
     | **Monster** | `data/cards/monsters/water_spirit.yaml` | Water spirit | `3` | — | |
 - [ ] **Card Keyword & `Approach:` Authoring:**
-  - Decide whether `Approach:` should be a first-class parsed rule variant in [`core/src/Core/Rules.hs`](../../../../../core/src/Core/Rules.hs) and [`core/src/Core/Language.hs`](../../../../../core/src/Core/Language.hs).
-  - Author initial `Approach:` cards for Adventuring Time Challenges and audit existing `Defend:` cards for `0`-flip / cross-Color wording.
-- [ ] **Retire Legacy Glossary Aliases & Run Card Tests:**
-  - Once card data is migrated, decide whether to retire legacy aliases (`Defense`, `Active Defense`, `Reaction`, `Action Stack`) in [`design/rules/keyword-glossary.md`](../../../../rules/keyword-glossary.md), sync `core/src/Core/Glossary/Generated.hs` via `audit-index --fix`, and run `cabal test core` (including `GlossaryTest` and `ReadmeExamplesTest`).
+  - [x] `Approach:` implemented as a first-class parsed rule variant in [`core/src/Core/Rules.hs`](../../../../../core/src/Core/Rules.hs) and [`core/src/Core/Language.hs`](../../../../../core/src/Core/Language.hs).
+  - [ ] Author initial `Approach:` cards for Adventuring Time Challenges and audit the remaining colorless/modifier-only `Defend:` cards for `0`-flip / cross-Color wording.
+- [x] **Retire Legacy Glossary Aliases & Run Card Tests:**
+  - [x] Retired legacy aliases (`Defense`, `Active Defense`, `Reaction`, `Action Stack`) in [`design/rules/keyword-glossary.md`](../../../../rules/keyword-glossary.md), synced `core/src/Core/Glossary/Generated.hs` via `audit-index --fix`, and verified `cabal test all`.
 
 ---
 

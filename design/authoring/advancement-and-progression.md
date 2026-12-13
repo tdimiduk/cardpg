@@ -90,7 +90,7 @@ Because the baseline resource economy is grounded and real, even modest items ca
 
 It is crucial to emphasize that **numerical advancement is a foundational, intended progression mechanic in _caRdPG_**. We do not rule out or discourage upgrading numbers—our numbers are meant to go up! Rather, our scale-invariant resolution engine was specifically engineered so that as numbers grow, the system does not scale out of proportion or end up distorted.
 
-In many traditional RPGs, separate subsystems scale at wildly disparate rates (for instance, hit points multiplying twentyfold while weapon base damage barely doubles), which distorts high-tier play into protracted damage-sponge grinds. In _caRdPG_, because [[Impact]] is measured by the _count_ of cards flipped to meet incoming [[Strength]], scaling card numbers and threat magnitudes preserves the exact same physical pacing, round speed, and tactile stakes across all tiers of play. A high-tier duel feels just as tense, crisp, and mortal as a first-session skirmish.
+In many traditional RPGs, separate subsystems scale at wildly disparate rates (for instance, hit points multiplying twentyfold while weapon base damage barely doubles), which distorts high-tier play into protracted damage-sponge grinds. In _caRdPG_, because [[Severity]] is driven by the _count_ of cards flipped to meet incoming [[Strength]], scaling card numbers and threat magnitudes preserves the exact same physical pacing, round speed, and tactile stakes across all tiers of play. A high-tier duel feels just as tense, crisp, and mortal as a first-session skirmish.
 
 When designing numerical advancement, several encouraging patterns emerge:
 
@@ -113,7 +113,7 @@ When exploring how to deliver these qualitative shifts, two complementary avenue
 Starting characters deliberately have a very short list of cards permanently in play to keep table presence clean, physical clutter manageable, and cognitive overhead low. However, granting a new persistent **Table Card** as a progression milestone can serve as a profound, tangible shift in capability:
 
 - **Always-Available Actions/Tasks:** A permanent skill card in play that grants an active technique or task the character can always initiate without needing to draw it from their deck.
-- **Persistent Defense & Posture:** A static conditional defense bonus or rule modification (e.g., higher defense when guarding a companion, bracing behind cover, or resisting harsh environmental exposure).
+- **Persistent Protection & Posture:** A static conditional [[Severity Table]] or rule modification (e.g., softening trauma when guarding a companion, bracing behind cover, or resisting harsh environmental exposure).
 
 Because persistent table cards consume continuous physical real estate and table attention, they work best as **"strong spice"**—rare, highly distinctive milestones rather than routine character sheet bloat.
 
@@ -122,7 +122,7 @@ Because persistent table cards consume continuous physical real estate and table
 Other transformative milestones live directly inside the 24-card deck, delivering qualitative leaps without requiring any additional permanent table presence:
 
 - **New Named Stances & Spells:** High-impact tactical stances or powerful spells that open up entirely new hand combinations or tactical modes when drawn and played.
-- **Reactive Triggers (`Reaction:`):** Action cards with reaction triggers that allow a character to respond dynamically to incoming hazard attacks, parry sudden enemy strikes, or assist an ally during resolution.
+- **Defensive Techniques (`Defend:`):** Action cards with `Defend:` rules that allow a character to respond dynamically to incoming hazard attacks, parry sudden enemy strikes, or assist an ally during resolution.
 - **Deck-Building Opportunity Costs:** Because every character's deck remains fixed at 24 cards, high-potency upgrades demand intentional deck composition. Just as electric furnaces demand more from a power grid, high-impact actions may demand higher [[Vigilance]] commitments or specific color synergies to deploy effectively.
 
 ---

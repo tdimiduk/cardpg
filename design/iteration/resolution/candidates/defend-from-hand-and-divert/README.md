@@ -1,6 +1,6 @@
 # Candidate Seed: Defend from Hand + Divert
 
-> **Status:** Adopted across `design/rules/`. Remaining work is card-schema, engine DSL, and card-data migration ([deferred-work.md](deferred-work.md)).
+> **Status: Applied (Closed — Scheduled for Archival).** Applied across `design/rules/`, `design/authoring/`, `core/`, `server/`, `client/`, and `data/cards/`. Optional authoring and playtest follow-ups are tracked in [deferred-work.md](deferred-work.md).
 >
 > **Related Documents:**
 >

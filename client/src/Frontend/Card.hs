@@ -21,6 +21,8 @@ module Frontend.Card
   ) where
 
 import Data.Default (Default (..))
+import Data.List.NonEmpty (toList)
+import Data.Text qualified as T
 import Reflex.Dom.Core
 
 import Core.Card
@@ -30,9 +32,12 @@ import Core.Card
   , EncounterCard (..)
   , ItemCard (..)
   , NatureCard (..)
+  , SeverityTable (..)
   , Stats (..)
   , TalentCard (..)
+  , formatSeverityTable
   )
+import Core.Keyword (keywordToText)
 import Core.Stats (ResourceType (..), getStatValue)
 import Core.Util (tshow)
 
@@ -171,12 +176,21 @@ renderCoreCardWith settings c = divS (cardClasses settings) $ do
 -- ItemCard Rendering
 --------------------------------------------------------------------------------
 
+-- | Render a SeverityTable summary line on table card faces.
+renderSeverityTable :: (DomBuilder t m) => SeverityTable -> m ()
+renderSeverityTable tbl =
+  let scopeTxt = case tbl.appliesTo of
+        Nothing -> ""
+        Just kws -> " (" <> T.intercalate ", " (map keywordToText (toList kws)) <> ")"
+   in el "p" $ text $ "Severity Table" <> scopeTxt <> ": " <> formatSeverityTable tbl
+
 -- | Render an ItemCard with custom settings
 renderItemCardWith :: (DomBuilder t m) => CardSettings -> ItemCard -> m ()
 renderItemCardWith settings c = divS (cardClasses settings) $ do
   componentS "name" (nameClasses settings) $ renderNonEmptyText c.name
   divS (artClasses settings) blank
   componentS "rules" (textboxClasses settings) $ do
+    mapM_ renderSeverityTable c.severityTable
     mapM_ (\p -> el "p" $ text $ "Portions: " <> tshow p) c.portions
     mapM_ (el "p" . text) c.passive
     mapM_ (mapM_ (el "p" . renderRule)) c.rules
@@ -192,6 +206,7 @@ renderNatureCardWith settings c = divS (cardClasses settings) $ do
   componentS "name" (nameClasses settings) $ renderNonEmptyText c.name
   divS (artClasses settings) blank
   componentS "rules" (textboxClasses settings) $ do
+    mapM_ renderSeverityTable c.severityTable
     mapM_ (el "p" . text) c.passive
     mapM_ renderRichText c.flavor
 
@@ -205,6 +220,7 @@ renderTalentCardWith settings c = divS (cardClasses settings) $ do
   componentS "name" (nameClasses settings) $ renderNonEmptyText c.name
   divS (artClasses settings) blank
   componentS "rules" (textboxClasses settings) $ do
+    mapM_ renderSeverityTable c.severityTable
     mapM_ (el "p" . text) c.passive
     mapM_ renderRichText c.flavor
 

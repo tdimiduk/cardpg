@@ -36,21 +36,21 @@ While our research synthesis uses clinical terminology to anchor real-world phys
 
 Characters in _caRdPG_ do not have static RPG ability scores—do **not** write generic stat penalties like `"-2 Strength"` or `"-1 Agility"`. Instead, condition passives must interact with the actual physical components of the card engine:
 
-### A. Strength Accumulation vs. Direct Impact (Do Not Conflate)
+### A. Strength Accumulation vs. Direct Severity Modifiers (Do Not Conflate)
 
 When a consequence makes actions harder or riskier, distinguish clearly between two distinct mechanisms:
 
 1. **Impairing Strength Accumulation (Indirectly Increases Flips):**
-   A condition can reduce how much [[Strength]] specific cards contribute during resolution (e.g., _"Flipped cards contribute at most 1 {Red} during marching or climbing checks"_). Because each card contributes less toward the challenge's target Strength, the player is naturally forced to flip more cards from their deck—which in turn increases [[Impact]] through those extra flips.
-2. **Adding Direct Impact (Does Not Change Card Flips):**
-   A condition can add flat [[Impact]] to an action resolution (e.g., _"When you flip one or more cards during a physical check, add +1 Impact to the resolution"_). This increases the consequence toll of exerting an injured body without changing how many cards are flipped to meet Strength.
+   A condition can reduce how much [[Strength]] specific cards contribute during resolution (e.g., _"Flipped cards contribute at most 1 {Red} during marching or climbing checks"_). Because each card contributes less toward the challenge's target Strength, the player is naturally forced to flip more cards from their deck—which in turn climbs the [[Severity Table]] through those extra flips.
+2. **Modifying Severity Directly (Does Not Change Card Flips):**
+   A condition can add flat [[Severity]] to an action resolution (e.g., _"When you flip one or more cards during a physical check, increase the resulting Severity by 1"_). This increases the consequence toll of exerting an injured body without changing how many cards are flipped to meet Strength.
 
 > [!IMPORTANT]
-> Never conflate these two mechanisms in a single phrase (such as _"requires more flips (+1 Impact)"_). State either how the condition alters Strength accumulation **or** how much direct Impact it adds.
+> Never conflate these two mechanisms in a single phrase (such as _"requires more flips (+1 Severity)"_). State either how the condition alters Strength accumulation **or** how it modifies the resulting Severity.
 
 ### B. Other Valid Condition Friction
 
-- **Table Capacities & Thresholds:** Reducing effective [[Defense]] against specific tags, increasing [[Burden]] during Fatigue Cycles, or lowering maximum [[Vigilance]] (or prohibiting [[Readied Cards]]).
+- **Table Capacities & Thresholds:** Shifting or bypassing a [[Severity Table]] against specific tags, increasing [[Burden]] during Fatigue Cycles, or lowering maximum [[Vigilance]] (or prohibiting [[Readied Cards]]).
 - **Action & Pace Restrictions:** Prohibiting specific action tags (e.g., cannot Sprint or make `Cost 2+` melee attacks) or increasing the time cost of overland travel segments.
 
 ---
@@ -71,7 +71,7 @@ The `rules:` block on a consequence card defines how characters treat or clear t
 
 ## 5. Tags & Resolution Portability
 
-The action-resolution and consequence mechanics in _caRdPG_ are actively evolving. Do not couple consequence card designs too tightly to the specifics of the current 3-level Defense/Resilience row structure.
+The action-resolution and consequence mechanics in _caRdPG_ are designed to stay modular. Do not couple consequence card designs too tightly to any single armor curve or [[Severity Table]] formula.
 
 Instead, focus on expressive **tags** (`Physical`, `Exertion`, `Cold`, `Cut`, `Bludgeon`, `Legs`, `Hands`, `Sensory`, `Social`, `Equipment`, `Supply`, etc.) that serve two enduring purposes:
 
@@ -89,7 +89,7 @@ Instead, focus on expressive **tags** (`Physical`, `Exertion`, `Cold`, `Cut`, `B
 - name: "Lead-Heavy Legs"
   severity: 1
   notes: "Delayed onset muscle soreness (DOMS) from steep descents or forced marches."
-  passive: "When you flip one or more cards during a physical travel or climbing check, add +1 Impact to the resolution."
+  passive: "When you flip one or more cards during a physical travel or climbing check, increase the resulting Severity by 1."
   rules:
     - "Task: Rest Day (Time 24 hours; Requires Haven) → Remove this"
   tags:

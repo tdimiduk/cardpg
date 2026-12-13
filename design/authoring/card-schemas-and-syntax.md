@@ -12,7 +12,7 @@ While [`locations-and-travel.md`](file:///home/tdimiduk/cardpg/cardpg/design/aut
 
 The game engine, card compiler, virtual tabletop (VTT), and unit test suites are driven directly by the Haskell data models defined in:
 
-- [`Core.Card`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Card.hs): Type definitions for [`CoreCard`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Card.hs#L69-L84), [`MasterCard`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Card.hs#L204-L218), [`ItemCard`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Card.hs#L89-L101), [`NatureCard`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Card.hs#L106-L116), [`TalentCard`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Card.hs#L121-L132), and [`ConsequenceCard`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Card.hs#L173-L184).
+- [`Core.Card`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Card.hs): Type definitions for `CoreCard`, `MasterCard`, `ItemCard`, `NatureCard`, `TalentCard`, `SeverityTable`, and `ConsequenceCard`.
 - [`Core.Rules`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Rules.hs): Parser and layout grammar for card rules text and the Mini-DSL.
 
 All card data files authored under [`data/cards/`](file:///home/tdimiduk/cardpg/cardpg/data/cards/) must strictly deserialize into these Haskell records and validate against their parsers.
@@ -53,7 +53,7 @@ stats:
   red: 3 # Force / Endurance value
   yellow: 1 # Speed / Agility value
   blue: 1 # Focus / Intellect value
-attack: "{Red}: Str = {Red} + 2 [Bludgeon, Sunder] -> Target armor loses 1 Defense this round."
+attack: "{Red}: Str = {Red} + 2 [Bludgeon, Sunder] -> Target's armor Severity Table is ignored this round."
 rules:
   - "Passive: +1 {Red} when attacking heavy armor"
 tags:
@@ -82,15 +82,27 @@ flavor: "Find the structural seam and drive through with concussive weight."
 
 ### B. Table Cards: Items & Equipment (`ItemCard`)
 
-Items stay on the table in front of the player (or in pack containers). They provide defense, resilience, burden, and persistent passive traits. Defined in [`data/cards/items/`](file:///home/tdimiduk/cardpg/cardpg/data/cards/items/) or inline under an actor's `items:` block. Defensive fields (`defense`, `resilience`, `burden`) are structured internally in a `DefenseProfile` but serialize as flat top-level YAML keys for authoring ergonomics.
+Items stay on the table in front of the player (or in pack containers). They provide `Severity Table` protection, consumable portions, and persistent passive traits. Defined in [`data/cards/items/`](file:///home/tdimiduk/cardpg/cardpg/data/cards/items/) or inline under an actor's `items:` block.
 
 ```yaml
 # Schema: Item Card (data/cards/items/*.yaml)
 name: "Mail Hauberk"
-defense: 3 # Defense provided against physical trauma
-resilience: 2 # Width of resilience row before condition escalation
-burden: 1 # Additional Fatigue cards added per Fatigue Cycle
-passive: "Grants Defense 3 against Slash and Puncture. Does not apply against Fatigue or Exertion."
+severity_table:
+  applies_to:
+    - "Combat"
+  bands:
+    - min_flips: 1
+      max_flips: 2
+      severity: 1
+    - min_flips: 3
+      max_flips: 4
+      severity: 2
+    - min_flips: 5
+      max_flips: 7
+      severity: 3
+    - min_flips: 8
+      severity: 4
+passive: "Applies against Combat trauma. Does not apply against Fatigue or Exertion."
 tags:
   - "Equipped"
   - "Armor"
@@ -112,30 +124,41 @@ tags:
 
 #### Field Specifications:
 
-| Field        | Haskell Type      | Required | Description                                                                                         |
-| :----------- | :---------------- | :------: | :-------------------------------------------------------------------------------------------------- |
-| `name`       | `NonEmptyText`    |   Yes    | Item title.                                                                                         |
-| `defense`    | `Maybe Int`       |    No    | Damage absorption threshold (cards grouped per completed Consequence; part of `DefenseProfile`).    |
-| `resilience` | `Maybe Int`       |    No    | Row capacity for condition severity escalation (part of `DefenseProfile`).                          |
-| `burden`     | `Maybe Int`       |    No    | Metabolic load ($2 + \text{Burden}$ Fatigue cards added per cycle; part of `DefenseProfile`).       |
-| `portions`   | `Maybe Int`       |    No    | Consumable portions/charges (e.g. food rations, water, fuel).                                       |
-| `tags`       | `Maybe [Keyword]` |    No    | Categorical tags and functional keywords (`Equipped`, `Gear`, `Supply`, `weapon`, `cutting`, etc.). |
-| `passive`    | `Maybe Text`      |    No    | Static card text detailing domain-specific protections or limitations.                              |
-| `rules`      | `Maybe [Rule]`    |    No    | List of Mini-DSL rules or narrative guidelines associated with item usage.                          |
-| `flavor`     | `Maybe RichText`  |    No    | Item backstory or sensory description.                                                              |
+| Field            | Haskell Type          | Required | Description                                                                                                              |
+| :--------------- | :-------------------- | :------: | :----------------------------------------------------------------------------------------------------------------------- |
+| `name`           | `NonEmptyText`        |   Yes    | Item title.                                                                                                              |
+| `severity_table` | `Maybe SeverityTable` |    No    | Maps deck-flip count ranges (`bands`: `min_flips`, optional `max_flips`, `severity`) to [[Severity]], optionally scoped by `applies_to` keywords. |
+| `portions`       | `Maybe Int`           |    No    | Consumable portions/charges (e.g. food rations, water, fuel).                                                            |
+| `tags`           | `Maybe [Keyword]`     |    No    | Categorical tags and functional keywords (`Equipped`, `Gear`, `Supply`, `weapon`, `cutting`, etc.).                      |
+| `passive`        | `Maybe Text`          |    No    | Static card text detailing domain-specific protections or limitations.                                                   |
+| `rules`          | `Maybe [Rule]`        |    No    | List of Mini-DSL rules or narrative guidelines associated with item usage.                                               |
+| `flavor`         | `Maybe RichText`      |    No    | Item backstory or sensory description.                                                                                   |
 
 ---
 
 ### C. Table Cards: Nature & Talents (`NatureCard` & `TalentCard`)
 
-Innate species attributes, backgrounds, and learned proficiencies:
+Innate species attributes, backgrounds, and learned proficiencies. Both `NatureCard` and `TalentCard` support an optional `severity_table` alongside `passive`, `tags`, and `flavor`:
 
 ```yaml
 # Schema: Nature Card (data/cards/pc/*.yaml under nature:)
 name: "Hardy Mountain Folk"
-defense: 1 # Innate baseline defense
-resilience: 3 # Innate physiological resilience
-passive: "You gain +1 Defense against environmental Cold consequences."
+severity_table:
+  applies_to:
+    - "Cold"
+  bands:
+    - min_flips: 1
+      max_flips: 2
+      severity: 1
+    - min_flips: 3
+      max_flips: 4
+      severity: 2
+    - min_flips: 5
+      max_flips: 6
+      severity: 3
+    - min_flips: 7
+      severity: 4
+passive: "Cushions environmental Cold consequences."
 tags:
   - "Nature"
   - "Background"
@@ -153,7 +176,7 @@ tags:
 Harm in _caRdPG_ operates on two distinct card layers:
 
 1. **Status Cards (In Your Deck):** Universal systemic fatigue and trauma that dilute deck density. Defined in [`data/cards/status/core.yaml`](file:///home/tdimiduk/cardpg/cardpg/data/cards/status/core.yaml).
-2. **Condition Cards (On the Table):** Tactical penalties and clinical injuries arranged in rows governed by [[Resilience]]. Defined in [`data/cards/consequences/`](file:///home/tdimiduk/cardpg/cardpg/data/cards/consequences/).
+2. **Condition Cards (On the Table):** Tactical penalties and clinical injuries that sit face up on the table until cleared by recovery tasks. Defined in [`data/cards/consequences/`](file:///home/tdimiduk/cardpg/cardpg/data/cards/consequences/).
 
 #### 1. Status Card (`CoreCard` with zero/low stats):
 
@@ -195,7 +218,7 @@ Harm in _caRdPG_ operates on two distinct card layers:
 - name: "Lead-Heavy Legs"
   severity: 1 # 1 = minor friction, 2 = serious impediment, 3 = critical
   notes: "Delayed onset muscle soreness (DOMS) from eccentric strain during steep descents."
-  passive: "When you flip one or more cards during a physical check, add +1 Impact to the resolution."
+  passive: "When you flip one or more cards during a physical check, increase the resulting Severity by 1."
   rules:
     - "Task: Rest Day (Time 24 hours; Requires Haven) → Remove this"
   tags:
@@ -225,7 +248,7 @@ attack: "{Red}: Str = {Red} + 2"
 attack: "{Red}: Str = {Red} + 3 [Bludgeon, Stun]"
 
 # Finesse attack targeting Red defense using Yellow speed
-attack: "{Red}: Str = {Yellow} + 1 [Piercing] → Inflict 1 Bleed on 2+ Impact"
+attack: "{Red}: Str = {Yellow} + 1 [Piercing] → Inflict 1 Bleed on Moderate+ Severity"
 
 # Explicit Attack keyword syntax (also valid)
 attack: "Attack {Yellow}: Str = {Yellow} + 4 [Slash]"
@@ -233,9 +256,29 @@ attack: "Attack {Yellow}: Str = {Yellow} + 4 [Slash]"
 
 ---
 
-### B. Tactical Maneuvers (`Action:` / `General:`)
+### B. Defensive & Approach Stacks (`Defend:` & `Approach:`)
 
-Defined in [`Core.Rules.General`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Rules/General.hs). Crisis maneuvers played during combat or active play.
+Defined in [`Core.Rules.Defend`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Rules/Defend.hs) and [`Core.Rules.Approach`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Rules/Approach.hs). Played as a [[Stack]] (at most one per challenge) to boost [[Strength]], shift the applicable [[Color]], or trigger a counter-effect during [[Crisis Time]] defenses / sudden hazards (`Defend`) or [[Adventuring Time]] [[Challenges]] (`Approach`).
+
+$$\text{Format: } (\text{Defend} \mid \text{Approach})\ [\{\text{Color}\}...]\text{: } [\text{Strength = }\{\text{PowerColor}\}\ [\pm\ \text{Mod}]]\ [\text{; Effect}]$$
+
+```yaml
+rules:
+  # Boosted physical defense stack
+  - "Defend {Red}: Strength = {Red} + 2"
+
+  # Cross-color defense with counter-effect
+  - "Defend {Yellow}: Strength = {Yellow}; Riposte {Yellow} 6 if 0 flips"
+
+  # Adventuring Challenge approach stack
+  - "Approach {Blue}: Strength = {Blue} + 2"
+```
+
+---
+
+### C. Tactical Maneuvers (`Action:`)
+
+Defined in [`Core.Rules.Action`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Rules/Action.hs). Crisis maneuvers played during combat or active play.
 
 $$\text{Format: } \text{Action: [Name] }[(\text{Spend }\{\text{Color}\}\ X)]\ [\to\ \text{Effect}]$$
 
@@ -248,12 +291,12 @@ rules:
   - "Action: Feint (Spend {Yellow} 4) → Target's next defense is at -2 Strength."
 
   # Free maneuver without resource cost
-  - "Action: Drop Pack → Jettison backpack; reduce Burden to 0 immediately."
+  - "Action: Drop Pack → Jettison backpack immediately."
 ```
 
 ---
 
-### C. Narrative & Recovery Tasks (`Task:`)
+### D. Narrative & Recovery Tasks (`Task:`)
 
 Defined in [`Core.Rules.Task`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Rules/Task.hs). Non-crisis tasks performed during [[Adventuring Time]] or downtime.
 
@@ -300,7 +343,7 @@ The `Requires` clause accepts a comma-separated list of preconditions ([`Core.Ru
 
 ---
 
-### D. Triggered Rules (`When`)
+### E. Triggered Rules (`When`)
 
 Defined in [`Core.Rules.Trigger`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Rules/Trigger.hs). Mandatory reactive events that execute when their condition occurs.
 
@@ -320,7 +363,7 @@ rules:
 
 ---
 
-### E. Static Passives (`Passive:`)
+### F. Static Passives (`Passive:`)
 
 Defined in [`Core.Rules.Passive`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Rules/Passive.hs). Continuous bonuses or penalties active while the card is in play.
 
@@ -340,7 +383,7 @@ rules:
 
 ---
 
-### F. Ongoing Stances & Channels (`Ongoing`)
+### G. Ongoing Stances & Channels (`Ongoing`)
 
 Defined in [`Core.Rules.Ongoing`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Rules/Ongoing.hs). Sustained stances or timed buffs.
 
@@ -357,9 +400,9 @@ rules:
 
 ---
 
-### G. Freeform Narrative Text (Fallback)
+### H. Freeform Narrative Text (Fallback)
 
-If a rule string does not begin with a recognized keyword (`Attack`, `Action`, `Task`, `When`, `Passive:`, `Ongoing`), the parser treats it as a [`RuleNarrative`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Rules.hs#L86-L88).
+If a rule string does not begin with a recognized keyword (`Attack`, `Defend`, `Approach`, `Action`, `Task`, `When`, `Passive:`, `Ongoing`), the parser treats it as a [`RuleNarrative`](file:///home/tdimiduk/cardpg/cardpg/core/src/Core/Rules.hs).
 
 ```yaml
 rules:
@@ -395,15 +438,25 @@ items:
   - name: "Battleaxe"
     tags: ["Equipped", "weapon", "cutting", "axe", "heavy weapon"]
   - name: "Light Mail"
-    defense: 3
-    burden: 1
+    severity_table:
+      applies_to: ["Combat"]
+      bands:
+        - min_flips: 1
+          max_flips: 2
+          severity: 1
+        - min_flips: 3
+          max_flips: 4
+          severity: 2
+        - min_flips: 5
+          max_flips: 7
+          severity: 3
+        - min_flips: 8
+          severity: 4
     tags: ["Equipped", "armored"]
 
 # Innate Characteristics
 nature:
   - name: "Hero"
-    defense: 2
-    resilience: 3
 ```
 
 ---

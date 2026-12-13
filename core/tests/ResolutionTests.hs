@@ -8,7 +8,7 @@ module ResolutionTests where
 import Control.Monad.RWS (runRWST)
 import Control.Monad.State (runState)
 import Data.Map.Strict qualified as Map
-import System.Random (StdGen, mkStdGen)
+import System.Random (mkStdGen)
 import Test.Tasty
 import Test.Tasty.HUnit
 
@@ -17,7 +17,7 @@ import Core.Card (CoreCard (..), Identified (..))
 import Core.Hardcoded (fatigueCard)
 import Core.Logic.Combat (computeChallengeResolutionDetails)
 import Core.Logic.Deck qualified as Logic
-import Core.Logic.Monad (GameM, runGameM)
+import Core.Logic.Monad (runGameM)
 import Core.Logic.Planning qualified as Logic
 import Core.Primitives (CardInstanceId (..), ChallengeId (..))
 import Core.Rules (DefendDef (..), Rule (..))
@@ -83,9 +83,6 @@ test_resolutionCycle = testCase "Full Resolution Cycle" $ do
   let cid = ChallengeId (read "00000000-0000-0000-0000-000000000099")
   let dummyChallenge =
         mkActiveChallenge cid (CSAdHoc "Test Challenge" Nothing) 5 Red
-
-  let _defendAction = Logic.flipCardForChallenge dummyChallenge :: GameM System.Random.StdGen ()
-  -- TODO: check something about this defend action
 
   let actorWithDeck =
         initialActor

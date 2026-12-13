@@ -160,9 +160,9 @@ test_glossary =
                   (Just "crisis-time")
                   ((\e -> e.slug) <$> lookupGlossary "Crisis Time" g)
                 assertEqual
-                  "Finds plural alias 'Action Stacks'"
+                  "Finds plural 'Stacks'"
                   (Just "stack")
-                  ((\e -> e.slug) <$> lookupGlossary "Action Stacks" g)
+                  ((\e -> e.slug) <$> lookupGlossary "Stacks" g)
     , testCase "Canonical compiled glossary is populated and resolves plurals automatically" $ do
         assertBool "Has at least 20 entries" (length (allEntries glossary) >= 20)
         assertEqual
@@ -170,9 +170,9 @@ test_glossary =
           (Just "crisis-time")
           ((\e -> e.slug) <$> lookupGlossary "Crisis Time" glossary)
         assertEqual
-          "Finds plural alias 'Action Stacks'"
+          "Finds plural 'Stacks'"
           (Just "stack")
-          ((\e -> e.slug) <$> lookupGlossary "Action Stacks" glossary)
+          ((\e -> e.slug) <$> lookupGlossary "Stacks" glossary)
         assertEqual
           "Finds plural 'Colors'"
           (Just "color")

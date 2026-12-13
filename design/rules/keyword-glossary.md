@@ -143,8 +143,6 @@ An active move declared during [[Crisis Time]] by playing an applicable card fro
 
 ### Stack
 
-_Aliases: Action Stack_
-
 A card played from hand along with additional cards from hand equal to its printed [[Cost]] (total stack size of [[Cost]] + 1). Many actions sum the values of one [[Color]] from cards in the stack (usually to set a [[Strength]]).
 
 ### Cost
@@ -158,8 +156,6 @@ The printed number of additional cards from hand required to play a card as a [[
 An offensive [[Action]] declared in [[Crisis Time]] targeting another character, setting a [[Strength]] in a chosen [[Color]]. An Attack becomes a [[Challenge]] the defender must face.
 
 ### Defend
-
-_Aliases: Defense, Active Defense, Reaction_
 
 A keyworded card ability played as a [[Stack]] from hand (or a challenge hand / diverted cards) when facing an incoming threat—such as an [[Attack]] in [[Crisis Time]] or a sudden hazard in [[Adventuring Time]]—to modify resolution to your benefit (for example, adding a [[Strength]] bonus, providing cross-[[Color]] defense, or triggering a counter-effect).
 

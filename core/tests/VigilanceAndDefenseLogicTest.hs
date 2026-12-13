@@ -279,7 +279,7 @@ test_vigilanceAndDefenseLogic =
         ]
     , testGroup
         "Shared Teamwork Challenge Progress"
-        [ testCase "Teamwork challenge accumulates strength and impact time across actors" $ do
+        [ testCase "Teamwork challenge accumulates strength and flip time across actors" $ do
             let teamworkChallenge =
                   ActiveChallenge
                     { id = ChallengeId (UUID.fromWords 0 0 4 1)
@@ -316,7 +316,7 @@ test_vigilanceAndDefenseLogic =
             let cardA = mkCard 1 "Heavy Swing" (Stats 2 0 0)
             let (ws2, complete1, dur1) = contributeToTeamworkChallenge "Galand" [cardA] ws1
             assertEqual "First contribution does not complete challenge" False complete1
-            assertEqual "Impact time added is 5 min" (Duration 5 Minute) dur1
+            assertEqual "Flip time added is 5 min" (Duration 5 Minute) dur1
             case ws2.activeTeamworkChallenge of
               Nothing -> assertFailure "Expected active teamwork challenge after contribution"
               Just tp1 -> do
@@ -329,7 +329,7 @@ test_vigilanceAndDefenseLogic =
                 cardB2 = mkCard 3 "Brute Force" (Stats 2 0 0)
             let (ws3, complete2, dur2) = contributeToTeamworkChallenge "Vesper" [cardB1, cardB2] ws2
             assertEqual "Second contribution completes challenge" True complete2
-            assertEqual "Impact time added is 10 min (2 cards * 5 min)" (Duration 10 Minute) dur2
+            assertEqual "Flip time added is 10 min (2 cards * 5 min)" (Duration 10 Minute) dur2
             case ws3.activeTeamworkChallenge of
               Nothing -> assertFailure "Expected active teamwork challenge after second contribution"
               Just tp2 -> do

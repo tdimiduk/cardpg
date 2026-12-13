@@ -774,7 +774,7 @@ defenseModalWidget initialActorId selectedActorId resumeDefenseEvt openDefenseEv
       -- Dispatch API requests in strict sequential order:
       -- 1. CommitHandCards (if hand cards are staged when FlipCard or CommitStagedHand fires)
       -- 2. PlayChallengeStack (if a stack is staged when FlipCard or CommitStagedHand fires)
-      -- 3. Defend / AddConsequence / EndDefense / CommitVigilance / AbortExplorationChallenge
+      -- 3. Defend / AddConsequence / EndDefense / CommitVigilance / BailOutChallenge
       let actionContextDyn = (,,) <$> selectedActorId <*> defenseTargetDyn <*> defenseStagingDyn
           handCommitReq =
             attachWithMaybe

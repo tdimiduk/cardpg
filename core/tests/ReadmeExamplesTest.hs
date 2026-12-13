@@ -128,9 +128,9 @@ validateYamlValue val@(Object km) = do
             assertDecodesAs @CoreCard "CoreCard" val
         | KM.member "severity" km ->
             assertDecodesAs @ConsequenceCard "ConsequenceCard" val
-        | KM.member "burden" km || KM.member "weight" km || KM.member "value" km || KM.member "portions" km ->
+        | KM.member "weight" km || KM.member "value" km || KM.member "portions" km ->
             assertDecodesAs @ItemCard "ItemCard" val
-        | KM.member "defense" km || KM.member "resilience" km || KM.member "traits" km ->
+        | KM.member "severity_table" km || KM.member "severityTable" km || KM.member "traits" km ->
             -- NatureCard and ItemCard share overlapping table-card fields; accept either
             case (fromJSON @NatureCard val, fromJSON @ItemCard val) of
               (Success _, _) -> pure ()

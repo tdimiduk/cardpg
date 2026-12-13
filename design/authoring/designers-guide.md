@@ -25,8 +25,8 @@ When authoring Location, Travel, and Hazard cards, distinguish between passive t
 | Category                             | Design Meaning                                                            | Card Implementation                                                                                                      | Why It Matters                                                                                                                                                                                                                                                                                                                                                                       |
 | :----------------------------------- | :------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Passive Time & Waiting**           | Resting in camp, waiting out a storm, or riding in a wagon.               | **Consumes In-Game Time Only** (`time: "1 hour"`, no `Strength` check).                                                  | Advances the narrative clock. Torches burn, daylight wanes, and characters pay only for their chosen [[Vigilance]]. Characters at ease (`Vigilance 0`) expend 0 cards while stationary.                                                                                                                                                                                              |
-| **Overland Travel & Physical Labor** | Standard trail marching, forcing jammed portcullises, clearing deadfalls. | **General Action / Travel Check** (`Red 10–16` or `Yellow 14` with `time: "30–60 min"` and `consequences: ["Fatigue"]`). | Success is default, but physical work always expends deck stamina. High-`Red` conditioning reduces cards flipped per mile; low-`Red` characters flip more cards (cycling faster, which incentivizes them to stay at `Burden 0`). Internal `[Fatigue]` / `[Exertion]` consequences bypass combat armor `Defense`, testing innate `Defense 1` or dedicated travel/conditioning traits. |
-| **Hazard Attacks (Acute Perils)**    | Traps, cave-ins, ambushes, toxic gas, or sudden flash floods.             | **Hazard Attack** (`Yellow 12 [Reflex, Puncture]` or `Red 16 [BluntForce, Crush]`).                                      | An environmental attack against the character resolved using standard defense rules. The player meets incoming [[Strength]] using [[Vigilance]]/hand cards (0 Impact) and/or deck flips (1 Impact each). Flipped cards convert into [[Consequences]] via domain-applicable [[Defense]] (where armor protects against external physical force).                                       |
+| **Overland Travel & Physical Labor** | Standard trail marching, forcing jammed portcullises, clearing deadfalls. | **Adventuring Challenge / Travel Check** (`Red 10–16` or `Yellow 14` with `time: "30–60 min"` and `consequences: ["Fatigue"]`). | Success is default, but physical work always expends deck stamina. High-`Red` conditioning reduces cards flipped per mile; low-`Red` characters flip more cards (cycling faster). Internal `[Fatigue]` / `[Exertion]` consequences bypass combat armor [[Severity Tables]], resolving against the default `1/2/3/4+` curve or dedicated travel/conditioning traits. |
+| **Hazard Attacks (Acute Perils)**    | Traps, cave-ins, ambushes, toxic gas, or sudden flash floods.             | **Hazard Attack** (`Yellow 12 [Reflex, Puncture]` or `Red 16 [BluntForce, Crush]`).                                      | An environmental attack against the character resolved using standard defense rules. The player meets incoming [[Strength]] using hand cards (`0` flips) and/or deck flips. Each flipped card escalates [[Severity]] (`1` Minor / `2` Moderate / `3` Severe / `4+` Catastrophic by default), modified by any domain-applicable [[Severity Table]] (such as armor protecting against external physical force). |
 
 > [!IMPORTANT]
 > **Avoid arbitrary flat card taxes, and never make physical travel card-free.** Do not write _"Swamp: Each player discards 2 cards from deck,"_ and do not write active foot-travel paces without a `Strength` check. Passive waiting is adjudicated through in-game time; active physical movement and labor are always adjudicated through colored `Strength` challenges.
@@ -48,10 +48,10 @@ All cards in _caRdPG_ are designed to be printed on standard playing-card sized 
 
 ### A. Action & Deck Cards (Player & NPC Decks)
 
-Action cards represent active maneuvers, attacks, and tactical techniques played during [[Crisis Time]] or committed during [[General Actions]]. They deserialize into [`CoreCard`](../../core/src/Core/Card.hs#L69-L84) and [`MasterCard`](../../core/src/Core/Card.hs#L204-L218) in the Haskell core engine.
+Action cards represent active maneuvers, attacks, and tactical techniques played during [[Crisis Time]] or committed during Adventuring [[Challenges]]. They deserialize into [`CoreCard`](../../core/src/Core/Card.hs) and [`MasterCard`](../../core/src/Core/Card.hs) in the Haskell core engine.
 
 > [!TIP]
-> **Canonical Schema & Mini-DSL Guide:** See [Authoring Guide: Card Schemas and Mini-DSL Syntax](card-schemas-and-syntax.md) for full field definitions, milestone structures, and Mini-DSL parser grammar (`Attack`, `Action`, `Task`, `When`, `Passive:`). Reference card definitions live in [`data/cards/master/`](../../data/cards/master/).
+> **Canonical Schema & Mini-DSL Guide:** See [Authoring Guide: Card Schemas and Mini-DSL Syntax](card-schemas-and-syntax.md) for full field definitions, milestone structures, and Mini-DSL parser grammar (`Attack`, `Defend`, `Approach`, `Action`, `Task`, `When`, `Passive:`). Reference card definitions live in [`data/cards/master/`](../../data/cards/master/).
 
 ```yaml
 # Schema excerpt: Master Deck Card (see card-schemas-and-syntax.md for full specification)
@@ -62,7 +62,7 @@ stats:
   red: 3 # Force/Vigor value
   yellow: 1 # Speed/Agility value
   blue: 1 # Focus/Will value
-attack: "{Red}: Str = {Red} + 2 [Bludgeon, Shield] -> Target suffers Staggered on 3+ Impact."
+attack: "{Red}: Str = {Red} + 2 [Bludgeon, Shield] -> Target suffers Staggered on Severe+ Severity."
 tags:
   - "Martial"
   - "Shield"
@@ -73,7 +73,7 @@ flavor: "Drive the boss of the shield directly into their guard."
 #### Authoring Rules for Action Cards:
 
 1. **Keep it readable** Action text must fit within 2–3 lines of physical card text. Complexity belongs in tactical hand combinations, not wall-of-text card rules.
-2. **Strict Keyword & Parser Conformance:** Use recognized Mini-DSL rules keywords (`Action:`, `Task:`, `When`, `Passive:`, `Ongoing`) parsed by [`Core.Rules`](../../core/src/Core/Rules.hs).
+2. **Strict Keyword & Parser Conformance:** Use recognized Mini-DSL rules keywords (`Defend:`, `Approach:`, `Action:`, `Task:`, `When`, `Passive:`, `Ongoing`) parsed by [`Core.Rules`](../../core/src/Core/Rules.hs).
 3. **Color Integrity:** Ensure the card's theme strictly adheres to [Colors of Action](../rules/colors-of-action.md) (Red = force/direct exertion, Yellow = agility/timing/precision, Blue = discipline/wit/perception).
 
 #### Action Costs, Multi-Round Pacing, and Ludonarrative Archetypes
@@ -183,7 +183,7 @@ effects:
 > [!TIP]
 > **Canonical Authoring & Empirical Grounding:** See [Authoring Guide: Consequences and Status Conditions](consequences.md) for detailed clinical calibration, empirical recovery task benchmarks, and portability guidelines across resolution iterations.
 
-Consequence cards represent the physical, mental, and logistical fallout of exceeding [[Defense]] and [[Resilience]]. The game divides harm into two distinct mechanical forms:
+Consequence cards represent the physical, mental, and logistical fallout of flipping cards from the deck to meet a [[Challenge]]. The game divides harm into two distinct mechanical forms:
 
 1. **Status Cards (In Your Deck):** Represent systemic attrition (`Fatigue`, `Injury`). They enter the expended pile, cycle into your active deck during [[Fatigue Cycles]], and dilute draw density with poor stats and unplayable hands.
 2. **Condition Cards (On the Table):** Represent acute tactical penalties or persistent ailments (`Wrenched Ankle`, `Lead-Heavy Legs`, `Ringing Skull`). They sit face up on the table, imposing persistent passive friction until cleared by recovery tasks.
@@ -222,7 +222,7 @@ Condition cards are defined in [`data/cards/consequences/`](file:///home/tdimidu
 name: "Lead-Heavy Legs"
 severity: 1
 notes: "Delayed onset muscle soreness (DOMS) from eccentric strain during steep descents."
-passive: "When you flip one or more cards during a physical check, add +1 Impact to the resolution."
+passive: "When you flip one or more cards during a physical check, increase the resulting Severity by 1."
 rules:
   - "Task: Rest Day (Time 24 hours; Requires Haven) → Remove this"
 tags:
@@ -256,16 +256,16 @@ $$\text{Deck Attrition Rate} = \frac{24}{\text{Vigilance Cards/Hr} + \text{March
 
 #### Readied Card Math:
 
-Retaining a [[Readied Card]] costs **2 cards off the top of the deck** each time vigilance is paid.
+Retaining a [[Readied Card]] costs **1 extra card off the top of the deck** on top of your [[Vigilance]] upkeep (see [Readied Card](../rules/modules/vigilance/readied-card.md)).
 
-- At Adventuring Focus (1 Readied + 3 Face-Down, hourly): Burns $2 + 3 = 5\text{ vigilance cards/hour}$ (4.8 hours stationary; **~2.2–2.7 hours** on an active march).
-- At Hyper-Vigilance (1 Readied + 5 Face-Down, 30-min): Burns $2 + 5 = 7\text{ cards / 30m}$ ($14\text{ vigilance cards/hour}$, cycling in **~1.7 hours** stationary).
+- At Adventuring Focus (`Vigilance 4` + 1 Readied Card, hourly): Burns $4 + 1 = 5\text{ vigilance cards/hour}$ (4.8 hours stationary; **~2.2–2.7 hours** on an active march).
+- At Hyper-Vigilance (`Vigilance 6` + 1 Readied Card, 30-min): Burns $6 + 1 = 7\text{ cards / 30m}$ ($14\text{ vigilance cards/hour}$, cycling in **~1.7 hours** stationary).
 
 ---
 
 ### B. Fatigue Dilution Mathematics & The Friction Cascade
 
-In _caRdPG_, fatigue does not subtract hit points; it **dilutes card density and escalates impact**. Each [[Fatigue Cycle]] adds $2 + \text{Burden}$ [[Fatigue]] cards (printed values `1/1/1`, no action abilities) into the player's deck.
+In _caRdPG_, fatigue does not subtract hit points; it **dilutes card density and escalates consequence [[Severity]]**. Each [[Fatigue Cycle]] adds $2 + \text{Burden}$ [[Fatigue]] cards (printed values `1/1/1`, no action abilities) into the player's deck.
 
 The table below models progressive deck degradation for an unarmored character (Burden 0, starting deck 24 cards, average stat 3.0):
 
@@ -282,7 +282,7 @@ $$\text{Compromised Hand Probability} = 1 - \left( \frac{N_{\text{actions}}}{N_{
 #### The Mechanical Ripple Effects of Dilution:
 
 1. **The Hand Compromise:** At 2 cycles, more than 1 in every 4 Crisis hands contains a dead card, choking out tactical Action Stacks.
-2. **Impact Escalation (The Consequence Trap):** When flipping to meet challenge Strength or absorb incoming strikes, flipping a `1/1/1` Fatigue card provides only 1 point of Strength, forcing extra flips. Because every additional flipped card adds to **Impact**, fatigue directly converts into completed Defense stacks and **physical wounds/trauma**.
+2. **Severity Escalation (The Consequence Trap):** When flipping to meet challenge Strength or absorb incoming strikes, flipping a `1/1/1` Fatigue card provides only 1 point of Strength, forcing extra flips. Because each additional flipped card climbs the [[Severity Table]], fatigue directly converts into harsher **physical wounds and trauma**.
 
 ---
 
@@ -305,15 +305,15 @@ A knight in full plate (Burden 2) who endures 2 Fatigue Cycles suffers a deck th
 
 When assigning [[Strength]] values to obstacles, labor tasks, and environmental hazard attacks:
 
-| Tier            | Typical Strength | Narrative Scale                                                                                 | Typical Impact | Expected Consequences (at Def 2) |
-| :-------------- | :--------------: | :---------------------------------------------------------------------------------------------- | :------------: | :------------------------------: |
-| **Routine**     |    **6 – 8**     | Picking a simple lock, scaling a dry wall, intimidating a nervous guard.                        |     2 – 3      |          1 Consequence           |
-| **Challenging** |   **12 – 16**    | Forcing a jammed portcullis, leaping a chasm, holding ground against a torrent.                 |     4 – 6      |        2 – 3 Consequences        |
-| **Formidable**  |   **20 – 26**    | Swimming through a freezing current, disarming an ancient runic engine, resisting venom.        |     7 – 9      |        3 – 4 Consequences        |
-| **Extreme**     |     **30+**      | Surviving a collapsing cavern roof, withstanding dragon fear, lifting an iron portcullis alone. |      10+       |         5+ Consequences          |
+| Tier            | Typical Strength | Narrative Scale                                                                                 | Typical Flips (Unassisted) | Unarmored Severity (Default `1/2/3/4+`) |
+| :-------------- | :--------------: | :---------------------------------------------------------------------------------------------- | :------------------------: | :-------------------------------------: |
+| **Routine**     |    **6 – 8**     | Picking a simple lock, scaling a dry wall, intimidating a nervous guard.                        |           2 – 3            |         Moderate – Severe (`0` from hand) |
+| **Challenging** |   **12 – 16**    | Forcing a jammed portcullis, leaping a chasm, holding ground against a torrent.                 |           4 – 6            |       Catastrophic (1–2 flips after hand) |
+| **Formidable**  |   **20 – 26**    | Swimming through a freezing current, disarming an ancient runic engine, resisting venom.        |           7 – 9            |         Catastrophic (requires preparation) |
+| **Extreme**     |     **30+**      | Surviving a collapsing cavern roof, withstanding dragon fear, lifting an iron portcullis alone. |            10+             |      Catastrophic (requires team/equipment) |
 
 > [!NOTE]
-> Every card flipped into the flipped stack is exactly **1 [[Impact]]**. Impact is divided by active [[Defense]] to determine completed [[Consequences]]. Characters resolving challenges from hand (via [[Vigilance]] or prepared Defend actions) generate **0 Impact** for those hand cards.
+> Cards played from hand meet [[Strength]] with **0 flips**. Any remaining [[Strength]] is met by flipping cards from the deck; by default, [[Severity]] equals the number of cards flipped (`1` Minor · `2` Moderate · `3` Severe · `4+` Catastrophic), unless modified by a domain-applicable [[Severity Table]] (such as armor or a conditioning trait) or GM adjudication.
 
 ---
 
@@ -322,9 +322,9 @@ When assigning [[Strength]] values to obstacles, labor tasks, and environmental 
 1. **Defender-Centric Action Drafting:**
    - Never write cards that say _"The GM flips cards to attack you."_ The challenge sets the static [[Strength]] and [[Color]]; the targeted player flips, spends, and decides how to mitigate consequences.
 2. **Success at a Cost (for Obstacles):**
-   - When authoring [[General Actions]] and labor obstacles, success is default; meeting the challenge [[Strength]] extracts the realistic physical and stamina price ([[Impact]] and elapsed time). Avoid binary pass/fail gates. For sudden, reactive perils (springing a trap, falling masonry, toxic bursts), author them as **Hazard Attacks** that test player defenses directly rather than using binary saving throws.
+   - When authoring Adventuring [[Challenges]] and labor obstacles, success is default; meeting the challenge [[Strength]] extracts the realistic physical and stamina price (deck flips, [[Severity]], and elapsed time). Avoid binary pass/fail gates. For sudden, reactive perils (springing a trap, falling masonry, toxic bursts), author them as **Hazard Attacks** that test player defenses directly rather than using binary saving throws.
 3. **Casual Realism:**
    - Ground all card text in cause-and-effect plausibility. Cross-reference injury timelines, armor weights, and physical exertion rates against the synthesis papers in `design/research/synthesis/`.
 4. **Terminology & Prose Economy:**
    - **Avoid Redundant Parallel Synonyms:** When a game component or mechanic already has a canonical named identity (e.g., `Severity 1`), don't introduce a second parallel term (e.g., `"Tier 1"`) that means the exact same thing.
-   - **Favor Natural Table Verbs Over Invented Container Nouns:** Describe physical card handling, presentation, and selection using everyday table verbs (e.g., _"draw cards"_, _"choose cards equal to Resilience to present"_) rather than inventing capitalized container nouns (_"Consequence Pool"_, _"Spread"_, _"Slate"_) that require their own glossary entries.
+   - **Favor Natural Table Verbs Over Invented Container Nouns:** Describe physical card handling, presentation, and selection using everyday table verbs (e.g., _"draw cards"_, _"choose a Consequence matching the Severity"_) rather than inventing capitalized container nouns (_"Consequence Pool"_, _"Spread"_, _"Slate"_) that require their own glossary entries.

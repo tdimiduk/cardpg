@@ -540,7 +540,7 @@ glossaryEntries =
     }
   ,   GlossaryEntry
     { canonical = "Stack"
-    , aliases = ["Action Stack"]
+    , aliases = []
     , slug = "stack"
     , category = "Pacing & Play Modes"
     , theme = Nothing
@@ -601,7 +601,7 @@ glossaryEntries =
     }
   ,   GlossaryEntry
     { canonical = "Defend"
-    , aliases = ["Defense", "Active Defense", "Reaction"]
+    , aliases = []
     , slug = "defend"
     , category = "Action Types & Card Keywords"
     , theme = Nothing

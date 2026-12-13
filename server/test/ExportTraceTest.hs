@@ -160,7 +160,7 @@ test_export_trace =
             consCard =
               Identified
                 (CardInstanceId (mkId 30))
-                (mkConsequence "Rattled Guard" 1 (Just "Impact of Defense +1"))
+                (mkConsequence "Rattled Guard" 1 (Just "Increase Severity by 1"))
 
             events =
               [ GameEventRecord
@@ -230,7 +230,7 @@ test_export_trace =
           "Contains Resulting Severity"
           (T.isInfixOf "Resulting Severity**: **Severity 2 (Moderate)**." trace)
         assertBool "Contains Consequence name and tier" (T.isInfixOf "**`Rattled Guard`** (Tier 1" trace)
-        assertBool "Contains Consequence passive" (T.isInfixOf "_Passive_: Impact of Defense +1" trace)
+        assertBool "Contains Consequence passive" (T.isInfixOf "_Passive_: Increase Severity by 1" trace)
     , testCase "1v1 Target Inference: Infers other combatant when no defense flips yet" $ do
         let wolfId = UUID.toText (mkId 1)
             wolfCard = Identified (CardInstanceId (mkId 10)) (mkCoreCard "Bite" (Stats 4 2 2))
