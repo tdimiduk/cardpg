@@ -1,34 +1,24 @@
-# Deferred Work & Rollout Checklist: Defend-from-Hand + Divert
+# Deferred Work: Defend-from-Hand + Divert
 
-Tracks remaining downstream documentation, schema, card data, and mechanical polish items after applying **Defend from Hand + Divert** to [`design/rules/core.md`](../../../../rules/core.md) and [`design/rules/keyword-glossary.md`](../../../../rules/keyword-glossary.md).
-
----
-
-## 1. Companion Rules & Guides Sync
-
-- [x] [`design/rules/players-guide.md`](../../../../rules/players-guide.md) — Applied Crisis Time `Divert` & hidden-hand bluffing updates.
-- [x] [`design/rules/gamemaster-guide.md`](../../../../rules/gamemaster-guide.md) — Applied brute / `Divert` NPC tactics and simultaneous resolution updates.
-- [x] [`design/rules/reading-the-cards.md`](../../../../rules/reading-the-cards.md) — Applied example polish and aligned `Action Stack` → `Stack` wording.
-- [x] [`design/rules/modules/`](../../../../rules/modules/) — Audited all modules (`narrative-actions.md`, `clocks-and-fronts.md`, `snap-check.md`, `vigilance/`) and updated lingering `Action Stack`, `Defend Action`, and `discard` references.
-- [ ] [`design/rules/keyword-glossary.md`](../../../../rules/keyword-glossary.md) — `Relentless` skipped and glossary wording cleaned up; decide whether to retire legacy aliases (`Defense`, `Active Defense`, `Reaction`, `Action Stack`) once card data is migrated.
+Remaining schema, engine, card-data, and playtesting items for **Defend from Hand + Divert**.
 
 ---
 
-## 2. Card Schemas, Engine DSL & Card Data Migration
+## 1. Card Schemas, Engine DSL & Card Data Migration
 
 - [ ] **Armor & Equipment `defense:` → `Severity Table`:**
-  - Replace the outdated `defense` / `resilience` `DefenseProfile` schema on `ItemCard` and `NatureCard` with Severity Tables in [`design/authoring/card-schemas-and-syntax.md`](../../../../authoring/card-schemas-and-syntax.md), [`core/src/Core/Card.hs`](../../../../../core/src/Core/Card.hs), and [`data/cards/items/`](../../../../../data/cards/items/) / [`data/cards/pc/`](../../../../../data/cards/pc/) / [`data/cards/monsters/`](../../../../../data/cards/monsters/).
+  - Replace the `defense` / `resilience` `DefenseProfile` schema on `ItemCard` and `NatureCard` with Severity Tables in [`design/authoring/card-schemas-and-syntax.md`](../../../../authoring/card-schemas-and-syntax.md), [`core/src/Core/Card.hs`](../../../../../core/src/Core/Card.hs), and [`data/cards/items/`](../../../../../data/cards/items/) / [`data/cards/pc/`](../../../../../data/cards/pc/) / [`data/cards/monsters/`](../../../../../data/cards/monsters/).
 - [ ] **Card Keyword & `Approach:` Authoring:**
   - Decide whether `Approach:` should be a first-class parsed rule variant in [`core/src/Core/Rules.hs`](../../../../../core/src/Core/Rules.hs) and [`core/src/Core/Language.hs`](../../../../../core/src/Core/Language.hs).
   - Author initial `Approach:` cards for Adventuring Time Challenges and audit existing `Defend:` cards for `0`-flip / cross-Color wording.
-- [ ] **Regenerate Glossary & Run Card Tests:**
-  - Regenerate `core/src/Core/Glossary/Generated.hs` from `design/rules/keyword-glossary.md` and run `cabal test core` (including `GlossaryTest` and `ReadmeExamplesTest`).
+- [ ] **Retire Legacy Glossary Aliases & Run Card Tests:**
+  - Once card data is migrated, decide whether to retire legacy aliases (`Defense`, `Active Defense`, `Reaction`, `Action Stack`) in [`design/rules/keyword-glossary.md`](../../../../rules/keyword-glossary.md), sync `core/src/Core/Glossary/Generated.hs` via `audit-index --fix`, and run `cabal test core` (including `GlossaryTest` and `ReadmeExamplesTest`).
 
 ---
 
-## 3. Open Mechanical Polish Questions
+## 2. Open Mechanical Polish Questions
 
 - [ ] **`Divert` Incoming-Threat Precondition:**
-  - Currently `core.md` requires facing an incoming threat to `[[Divert]]`. Diverting without an incoming challenge normally just wastes cards (since diverted cards can only be used to face challenges this round), but the precondition also blocks aborting an attack solely to avoid a defender's counter-`Defend` (such as `Riposte`) after simultaneous reveal. Revisit in playtesting whether the precondition pulls its weight or can be dropped.
+  - `core.md` requires facing an incoming threat to `[[Divert]]`. Diverting without an incoming challenge normally just wastes cards (since diverted cards can only be used to face challenges this round), but the precondition also blocks aborting an attack solely to avoid a defender's counter-`Defend` (such as a riposte) after simultaneous reveal. Revisit in playtesting whether the precondition pulls its weight or can be dropped.
 - [ ] **Group Challenges & Helping Scaling:**
   - Settle how allies contribute to Adventuring [[Challenges]] across different fictional setups (pooled draws, single-card assist, shared flips on labor, or spotter stretching the [[Severity Table]]).

@@ -1,10 +1,10 @@
 # Candidate Seed: Defend from Hand + Divert
 
-> **Status:** Adoption in progress. We have done iteration beyond this proposal to simplify things, so use care when applying rules updates that they are not using outdated rules._
+> **Status:** Adopted across `design/rules/`. Remaining work is card-schema, engine DSL, and card-data migration ([deferred-work.md](deferred-work.md)).
 >
 > **Related Documents:**
 >
-> - **Rollout & Deferred Work:** [deferred-work.md](deferred-work.md) — Downstream module audits, card-schema/`Severity Table` migration, and open polish questions
+> - **Deferred Work:** [deferred-work.md](deferred-work.md) — Card-schema/`Severity Table` migration, engine DSL updates, and open polish questions
 > - [motivation-and-rationale.md](motivation-and-rationale.md) — Background on the double-hit problem and why Divert requires general Defend-from-Hand
 > - [evaluation-notes.md](evaluation-notes.md) — Historical bounded set-piece analyses
 > - [history.md](../../history.md#12-legacy-mechanic-defend-from-hand-fractional-thresholds) — Post-mortem of the early _Defend from Hand (Fractional Thresholds)_ generation
@@ -16,7 +16,7 @@
 
 ---
 
-## 1. Core Model (Applied in `rules/core.md`)
+## 1. Core Model
 
 This proposal unifies resolution around **general Defend-from-Hand**, **simultaneous Divert-to-Defend**, and direct **deck-flip-to-`Severity` counting**:
 
