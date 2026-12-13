@@ -29,12 +29,12 @@ test_statusParsing = testCase "Status Card Parsing & Roundtrip" $ do
       case cards of
         [] -> assertFailure "Should have at least one card"
         fatigue : _ -> do
-          -- Verify that rules are parsed as General, not Narrative (fallback)
+          -- Verify that rules are parsed as Action or Task, not Narrative (fallback)
           let rules = fromMaybe (error "No rules") (fatigue ^. #rules)
           case NE.head rules of
-            RuleGeneral _ -> return ()
+            RuleAction _ -> return ()
             RuleTask _ -> return ()
-            r -> assertFailure $ "Expected RuleGeneral or RuleTask, got: " ++ show r
+            r -> assertFailure $ "Expected RuleAction or RuleTask, got: " ++ show r
 
           -- Roundtrip check
           let encoded = encode cards

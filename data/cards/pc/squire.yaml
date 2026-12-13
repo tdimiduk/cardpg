@@ -36,9 +36,7 @@ items:
   - impact
   - pierce
   - large weapon
-- burden: 2
-  defense: 5
-  name: Breastplate and Mail
+- name: Breastplate and Mail
   tags:
   - Equipped
   - armored
@@ -46,8 +44,6 @@ items:
   - deflecting
 name: squire
 nature:
-- defense: 2
-  name: Hero
-  resilience: 3
+- name: Hero
 tags:
 - pc

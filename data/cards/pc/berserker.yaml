@@ -31,15 +31,11 @@ items:
   - blade
   - axe
   - large weapon
-- burden: 1
-  defense: 3
-  name: Hide Armor
+- name: Hide Armor
   tags:
   - Equipped
 name: berserker
 nature:
-- defense: 2
-  name: Hero
-  resilience: 3
+- name: Hero
 tags:
 - pc

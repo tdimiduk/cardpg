@@ -27,10 +27,10 @@ import Core.Primitives
   )
 import Core.Rules (AttackDef (..))
 import Core.State
-  ( ActionStack (..)
-  , ActiveChallenge (..)
+  ( ActiveChallenge (..)
   , ActiveDefense (..)
   , ActorState (..)
+  , CardStack (..)
   , ChallengeSource (..)
   , CoreCardState (..)
   , GameEnv (..)
@@ -235,7 +235,7 @@ test_game =
                   . #defending
                   .~ defending
                 & #coreState
-                  . #discard
+                  . #expended
                   .~ []
                 & #coreState
                   . #deck
@@ -277,7 +277,7 @@ test_game =
             -- Defense should be cleared
             (st ^. #coreState . #defending) @?= Nothing
             -- Card should be in discard
-            (st ^. #coreState . #discard) @?= [card1]
+            (st ^. #coreState . #expended) @?= [card1]
     , testCase "NPC Auto-Planning" $ do
         let env =
               GameEnv
@@ -632,6 +632,7 @@ mockConsCard name' sev =
     , passive = Nothing
     , effects = Nothing
     , severity = sev
+    , defeatsActor = False
     , notes = Nothing
     , rules = Nothing
     }

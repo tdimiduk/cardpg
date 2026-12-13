@@ -20,8 +20,9 @@ import Core.DSL (TextRep (toText))
 import Core.Language
   ( TextStyle (..)
   , cmdAction
+  , cmdApproach
   , cmdAttack
-  , cmdGeneral
+  , cmdDefend
   , cmdOngoing
   , cmdPassive
   , cmdTask
@@ -64,7 +65,15 @@ instance Arbitrary Keyword where
   arbitrary = unsafeKeyword <$> arbitrary
   shrink k = [unsafeKeyword (T.pack s) | s <- shrink (T.unpack (keywordToText k)), not (null s)]
 
-instance Arbitrary DefenseProfile where
+instance Arbitrary SeverityBand where
+  arbitrary = do
+    lo <- getPositive <$> arbitrary
+    mHi <- oneof [pure Nothing, Just . (+ lo) . getNonNegative <$> arbitrary]
+    sev <- getNonNegative <$> arbitrary
+    pure $ SeverityBand lo mHi sev
+  shrink = genericShrink
+
+instance Arbitrary SeverityTable where
   arbitrary = genericArbitrary uniform
   shrink = genericShrink
 
@@ -131,7 +140,8 @@ instance Arbitrary RichText where
       keywords =
         [ cmdAttack
         , cmdAction
-        , cmdGeneral
+        , cmdDefend
+        , cmdApproach
         , cmdTask
         , cmdWhen
         , cmdOngoing
@@ -167,8 +177,36 @@ instance Arbitrary AttackDef where
     AttackDef power resistedBy conseqs <$> arbitrary
   shrink = genericShrink
 
-instance Arbitrary GeneralDef where
+instance Arbitrary ActionDef where
   arbitrary = genericArbitrary uniform
+  shrink = genericShrink
+
+instance Arbitrary DefendDef where
+  arbitrary = do
+    col <- arbitrary
+    pwr <- arbitrary
+    eff <-
+      oneof
+        [ pure Nothing
+        , do
+            t <- T.pack <$> listOf1 (elements ['a' .. 'z'])
+            pure $ Just (unsafeSimpleString t)
+        ]
+    pure $ DefendDef col pwr eff
+  shrink = genericShrink
+
+instance Arbitrary ApproachDef where
+  arbitrary = do
+    col <- arbitrary
+    pwr <- arbitrary
+    eff <-
+      oneof
+        [ pure Nothing
+        , do
+            t <- T.pack <$> listOf1 (elements ['a' .. 'z'])
+            pure $ Just (unsafeSimpleString t)
+        ]
+    pure $ ApproachDef col pwr eff
   shrink = genericShrink
 
 instance Arbitrary OngoingDef where
@@ -219,7 +257,9 @@ instance Arbitrary TaskDef where
 instance Arbitrary Rule where
   arbitrary =
     oneof
-      [ RuleGeneral <$> arbitrary
+      [ RuleAction <$> arbitrary
+      , RuleDefend <$> arbitrary
+      , RuleApproach <$> arbitrary
       , RuleTask <$> arbitrary
       , RuleTrigger <$> arbitrary
       , RuleOngoing <$> arbitrary
@@ -252,10 +292,6 @@ instance Arbitrary EncounterCard where
   shrink = genericShrink
 
 instance Arbitrary ConsequenceCard where
-  arbitrary = genericArbitrary uniform
-  shrink = genericShrink
-
-instance Arbitrary GeneralActionDef where
   arbitrary = genericArbitrary uniform
   shrink = genericShrink
 
@@ -307,7 +343,7 @@ instance Arbitrary CorePlayState where
   arbitrary = genericArbitrary uniform
   shrink = genericShrink
 
-instance Arbitrary ActionStack where
+instance Arbitrary CardStack where
   arbitrary = genericArbitrary uniform
   shrink = genericShrink
 

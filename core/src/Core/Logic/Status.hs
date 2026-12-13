@@ -33,9 +33,9 @@ import Core.Logic.Monad (GameM (..))
 import Core.NonEmptyText (getRawText, unsafeNonEmptyText)
 import Core.Primitives (CardInstanceId, CardLocation (..))
 import Core.State
-  ( ActionStack (..)
-  , ActiveChallenge (..)
+  ( ActiveChallenge (..)
   , ActorState (..)
+  , CardStack (..)
   , CoreCardState (..)
   , GameEvent (..)
   , PlannedAction (..)
@@ -54,9 +54,9 @@ addStatus statusType destination = do
         [card] -> do
           case destination of
             LocationHand -> modify $ #coreState . #hand %~ (card :)
-            LocationDiscard -> modify $ #coreState . #discard %~ (card :)
+            LocationExpended -> modify $ #coreState . #expended %~ (card :)
             LocationDeck -> modify $ #coreState . #deck %~ (card :)
-          tell [ActionPlanned (PStandard (ActionStack card []))]
+          tell [ActionPlanned (PStandard (CardStack card []))]
           tell [StatusAdded statusType destination]
         _ -> return ()
 
@@ -79,16 +79,16 @@ destroyStatus statusType maybeCardId = do
             return (Just foundCard)
           [] -> return Nothing
 
-  -- Search order: Hand, Discard, Deck
+  -- Search order: Hand, Expended, Deck
   removedHand <- findAndRemove #hand
   case removedHand of
     Just _ -> do
       tell [StatusRemoved statusType "hand"]
     Nothing -> do
-      removedDiscard <- findAndRemove #discard
-      case removedDiscard of
+      removedExpended <- findAndRemove #expended
+      case removedExpended of
         Just _ -> do
-          tell [StatusRemoved statusType "discard"]
+          tell [StatusRemoved statusType "expended"]
         Nothing -> do
           removedDeck <- findAndRemove #deck
           case removedDeck of
@@ -113,8 +113,8 @@ addConsequenceForChallenge mChallenge maybeSeverity = do
           cards <- createCards (env ^. #fatigueCardTemplate) 1
           case cards of
             (card : _) -> do
-              modify $ #coreState . #discard %~ (card :)
-              tell [StatusAdded "Fatigue" LocationDiscard]
+              modify $ #coreState . #expended %~ (card :)
+              tell [StatusAdded "Fatigue" LocationExpended]
             [] -> pure ()
     _ -> do
       finalSeverity <- case maybeSeverity of
@@ -150,6 +150,7 @@ addConsequenceForChallenge mChallenge maybeSeverity = do
               , passive = Nothing
               , effects = Nothing
               , severity = finalSeverity
+              , defeatsActor = False
               , notes = Nothing
               , rules = Nothing
               }
@@ -182,5 +183,4 @@ destroyConsequence cid = do
 
 isDefeated :: ActorState -> Bool
 isDefeated actor =
-  let isSev3 c = c.content.severity >= 3
-   in any isSev3 actor.tableState.consequences
+  any (\c -> c.content.defeatsActor) actor.tableState.consequences

@@ -2,6 +2,7 @@
 
 module Core.State where
 
+import Control.Applicative ((<|>))
 import Data.Aeson (FromJSON (..), withObject, (.!=), (.:), (.:?))
 import Data.Aeson.TH (deriveJSON, deriveToJSON)
 import Data.List.NonEmpty (NonEmpty, toList)
@@ -15,10 +16,10 @@ import Core.Card
   ( CardInstance
   , ConsequenceCard
   , CoreCard
-  , DefenseProfile (..)
   , ItemCard (..)
   , Keyword
   , NatureCard (..)
+  , SeverityTable
   , TalentCard (..)
   )
 import Core.Card.Exploration
@@ -77,13 +78,13 @@ data CorePlayState
 
 $(deriveJSON cardpgJsonDef ''CorePlayState)
 
-data ActionStack = ActionStack
+data CardStack = CardStack
   { actionCard :: CardInstance CoreCard
   , resources :: [CardInstance CoreCard]
   }
   deriving stock (Show, Eq, Generic)
 
-$(deriveJSON cardpgJsonDef ''ActionStack)
+$(deriveJSON cardpgJsonDef ''CardStack)
 
 data NarrativeStack = NarrativeStack
   { cards :: NonEmpty (CardInstance CoreCard)
@@ -103,7 +104,7 @@ data ExplorationIntent
 $(deriveJSON cardpgJsonDef ''ExplorationIntent)
 
 data PlannedAction
-  = PStandard ActionStack
+  = PStandard CardStack
   | PNarrative NarrativeStack
   | PPass
   | PExploration ExplorationIntent
@@ -112,7 +113,7 @@ data PlannedAction
 $(deriveJSON cardpgJsonDef ''PlannedAction)
 
 plannedActionCards :: PlannedAction -> [CardInstance CoreCard]
-plannedActionCards (PStandard (ActionStack ac res)) = ac : res
+plannedActionCards (PStandard (CardStack ac res)) = ac : res
 plannedActionCards (PNarrative (NarrativeStack cs _)) = toList cs
 plannedActionCards PPass = []
 plannedActionCards (PExploration _) = []
@@ -187,7 +188,7 @@ $(deriveJSON cardpgJsonDef ''ActiveDefense)
 data CoreCardState = CoreCardState
   { deck :: [CardInstance CoreCard] -- Top is head
   , hand :: [CardInstance CoreCard] -- User-defined order
-  , discard :: [CardInstance CoreCard] -- Top is head (most recently played)
+  , expended :: [CardInstance CoreCard] -- Top is head (most recently expended)
   , planned :: Maybe PlannedAction
   , defending :: Maybe ActiveDefense -- Currently committed to a defense
   , inPlay :: Map CardInstanceId (CardInstance CoreCard, CorePlayState) -- Buffs, Stances, Attached effects
@@ -205,7 +206,7 @@ instance FromJSON CoreCardState where
   parseJSON = withObject "CoreCardState" $ \o -> do
     deck <- o .: "deck"
     hand <- o .: "hand"
-    discard <- o .: "discard"
+    expended <- o .: "expended" <|> o .: "discard"
     planned <- o .:? "planned"
     defending <- o .:? "defending"
     inPlay <- o .:? "inPlay" .!= M.empty
@@ -221,7 +222,7 @@ emptyCoreCardState =
   CoreCardState
     { deck = []
     , hand = []
-    , discard = []
+    , expended = []
     , planned = Nothing
     , defending = Nothing
     , inPlay = M.empty
@@ -467,20 +468,11 @@ tableCardName = \case
   TCNature NatureCard{name} -> name
   TCTalent TalentCard{name} -> name
 
-tableCardDefenses :: TableCard -> DefenseProfile
-tableCardDefenses = \case
-  TCItem ItemCard{defenses} -> defenses
-  TCNature NatureCard{defenses} -> defenses
-  TCTalent TalentCard{defenses} -> defenses
-
-tableCardDefense :: TableCard -> Maybe Int
-tableCardDefense = (.defense) . tableCardDefenses
-
-tableCardResilience :: TableCard -> Maybe Int
-tableCardResilience = (.resilience) . tableCardDefenses
-
-tableCardBurden :: TableCard -> Maybe Int
-tableCardBurden = (.burden) . tableCardDefenses
+tableCardSeverityTable :: TableCard -> Maybe SeverityTable
+tableCardSeverityTable = \case
+  TCItem ItemCard{severityTable} -> severityTable
+  TCNature NatureCard{severityTable} -> severityTable
+  TCTalent TalentCard{severityTable} -> severityTable
 
 tableCardTags :: TableCard -> Maybe (NonEmpty Keyword)
 tableCardTags = \case

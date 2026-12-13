@@ -24,8 +24,11 @@ cmdAttack = "Attack"
 cmdAction :: Text
 cmdAction = "Action:"
 
-cmdGeneral :: Text
-cmdGeneral = "General:"
+cmdDefend :: Text
+cmdDefend = "Defend"
+
+cmdApproach :: Text
+cmdApproach = "Approach"
 
 cmdOngoing :: Text
 cmdOngoing = "Ongoing"

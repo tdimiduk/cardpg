@@ -26,9 +26,7 @@ deck:
 items: []
 name: Troll
 nature:
-- defense: 3
-  name: Troll
+- name: Troll
   passive: recover 1 cards to bottom of deck per ukpeep
-  resilience: 2
 tags:
 - monster

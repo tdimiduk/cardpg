@@ -60,9 +60,7 @@ deck:
 items: []
 name: Wolf
 nature:
-- defense: 2
-  name: Wolf
-  resilience: 2
+- name: Wolf
   tags:
   - Teeth Claws
 tags:

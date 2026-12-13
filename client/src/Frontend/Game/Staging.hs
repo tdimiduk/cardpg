@@ -10,7 +10,7 @@ import Api.Request qualified as Req
 import Core.Card (CoreCard (..), Identified (..))
 import Core.Logic.Planning (PlanValidation (..))
 import Core.Primitives (ActorId, CardInstanceId)
-import Core.State (ActionStack (..))
+import Core.State (CardStack (..))
 import Core.Util (tshow)
 
 import Data.Map qualified as Map
@@ -51,7 +51,7 @@ data StagingEvents t = StagingEvents
 stagingWidget
   :: (GameWidget t m)
   => ActorId
-  -> Dynamic t ActionStack
+  -> Dynamic t CardStack
   -> Dynamic t PlanValidation
   -> m (StagingEvents t)
 stagingWidget actorId actionStackDyn validation = do
@@ -119,7 +119,7 @@ stagingStatusHeader validation = do
 
 stagedCardsRow
   :: (DomBuilder t m, PostBuild t m, MonadHold t m, MonadFix m)
-  => Dynamic t ActionStack
+  => Dynamic t CardStack
   -> m (Event t (), Event t CardInstanceId)
 stagedCardsRow actionStackDyn = do
   divS (S.flex <> S.justifyCenter) $ do
@@ -186,7 +186,7 @@ stagingControls validation = do
 
 stagingStats
   :: (DomBuilder t m, PostBuild t m)
-  => Dynamic t ActionStack
+  => Dynamic t CardStack
   -> m ()
 stagingStats stackDyn = do
   let totalStats = ffor stackDyn $ \planStack ->

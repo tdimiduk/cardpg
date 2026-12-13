@@ -37,9 +37,7 @@ items:
   - Lightning
 name: Vallhach
 nature:
-- defense: 2
-  name: Hero
-  resilience: 3
+- name: Hero
 - name: Vallhach
   passive: An elf mage
   tags:

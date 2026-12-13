@@ -34,8 +34,6 @@ deck:
 items: []
 name: Crystal Shard
 nature:
-- defense: 4
-  name: Crystal Shard
-  resilience: 2
+- name: Crystal Shard
 tags:
 - monster

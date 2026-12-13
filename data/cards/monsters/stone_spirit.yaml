@@ -26,8 +26,6 @@ deck:
 items: []
 name: Stone spirit
 nature:
-- defense: 2
-  name: Stone spirit
-  resilience: 2
+- name: Stone spirit
 tags:
 - monster

@@ -9,7 +9,7 @@ import Core.Card (CardInstance, CoreCard (..), Identified (..), emptyCoreCard)
 import Core.Logic.Planning
 import Core.NonEmptyText (unsafeNonEmptyText)
 import Core.Primitives (CardInstanceId (..))
-import Core.State (ActionStack (..), NarrativeStack (..), PlannedAction (..))
+import Core.State (CardStack (..), NarrativeStack (..), PlannedAction (..))
 import Core.Stats (ResourceType (..), Stats (..))
 
 test_planningLogic :: TestTree
@@ -45,7 +45,7 @@ test_standardValid = do
       result = validateStandardPlan actionCard [r1, r2]
 
   case result of
-    PlanValid (PStandard (ActionStack ac res)) -> do
+    PlanValid (PStandard (CardStack ac res)) -> do
       assertEqual "Action card matches" (dummyId 1) ac.id
       assertEqual "Resources count matches" 2 (length res)
     _ -> assertFailure $ "Expected PlanValid, got " <> show result

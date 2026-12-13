@@ -42,9 +42,7 @@ deck:
 items: []
 name: Infernal Troglodyte
 nature:
-- defense: 3
-  name: Infernal Troglodyte
-  resilience: 2
+- name: Infernal Troglodyte
   tags:
   - claws
   - teeth

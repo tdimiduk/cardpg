@@ -28,8 +28,10 @@ import Core.RichText (Inline (..), RichText (..), getInlines, richTextParser)
 import Core.Rules
   ( AttackDef (..)
   , Rule (..)
+  , actionParser
+  , approachParser
   , attackParser
-  , generalParser
+  , defendParser
   , layoutAttackDef
   , layoutRule
   , ongoingParser
@@ -135,7 +137,9 @@ tryRenderInlineDsl input =
         , RulePassive <$> passiveParser
         , RuleTask <$> taskParser
         , RuleTrigger <$> triggerParser
-        , RuleGeneral <$> generalParser
+        , RuleDefend <$> defendParser
+        , RuleApproach <$> approachParser
+        , RuleAction <$> actionParser
         ]
     hasDslInline rt = any isDslInline (NE.toList (getInlines rt))
     isDslInline = \case

@@ -589,7 +589,7 @@ test_bundler =
     [ testGroup
         "Display Path Normalization"
         [ testCase "Strips leading design/ prefix" $ do
-            displayPath "design/rules/core-rules.md" @?= "rules/core-rules.md"
+            displayPath "design/rules/core.md" @?= "rules/core.md"
             displayPath "./design/philosophy/guiding-principles.md" @?= "philosophy/guiding-principles.md"
         , testCase "Preserves non-design prefixes" $ do
             displayPath "data/cards/core-combat.yaml" @?= "data/cards/core-combat.yaml"
@@ -600,7 +600,7 @@ test_bundler =
     , testGroup
         "Authority Tier Classification"
         [ testCase "Canonical rules" $
-            classifyAuthority "design/rules/core-rules.md" @?= CanonicalRule
+            classifyAuthority "design/rules/core.md" @?= CanonicalRule
         , testCase "Design philosophy" $
             classifyAuthority "design/philosophy/design-precepts.md" @?= DesignPhilosophy
         , testCase "System design standards" $ do
@@ -621,7 +621,7 @@ test_bundler =
             classifyAuthority "core/src/Core/Types.hs" @?= EngineHaskellAst
         , testCase "Archived and outdated" $ do
             classifyAuthority "design/archive/old-rules.md" @?= ArchivedDeprecated
-            classifyAuthority "design/rules/core-rules.md.outdated" @?= ArchivedDeprecated
+            classifyAuthority "design/rules/core.md.outdated" @?= ArchivedDeprecated
         , testCase "Fallback project document" $
             classifyAuthority "README.md" @?= ProjectDocument
         ]
@@ -644,11 +644,11 @@ test_bundler =
                     { topic = Nothing
                     , framing = Nothing
                     , output = "export/test-bundle.md"
-                    , inputFiles = ["design/rules/core-rules.md", "data/math-baseline.md"]
+                    , inputFiles = ["design/rules/core.md", "data/math-baseline.md"]
                     }
                 entries =
                   [ buildFileBundleEntry
-                      "design/rules/core-rules.md"
+                      "design/rules/core.md"
                       "# Core Rules\n\n```yaml\nsample: true\n```\n"
                   , buildFileBundleEntry
                       "data/math-baseline.md"
@@ -672,7 +672,7 @@ test_bundler =
               ("## Verbatim Source Documents" `T.isInfixOf` rendered)
             assertBool
               "Strips design/ from design file header"
-              ("### `rules/core-rules.md` — Canonical Rule" `T.isInfixOf` rendered)
+              ("### `rules/core.md` — Canonical Rule" `T.isInfixOf` rendered)
             assertBool
               "Keeps data/ prefix on non-design file header"
               ("### `data/math-baseline.md` — Math Baseline" `T.isInfixOf` rendered)
@@ -683,9 +683,9 @@ test_bundler =
                     { topic = Just "Fatigue & Armor Balance"
                     , framing = Just "How does fatigue interact with heavy armor?"
                     , output = "export/test-bundle.md"
-                    , inputFiles = ["design/rules/core-rules.md"]
+                    , inputFiles = ["design/rules/core.md"]
                     }
-                entry = buildFileBundleEntry "design/rules/core-rules.md" "# Core Rules\n"
+                entry = buildFileBundleEntry "design/rules/core.md" "# Core Rules\n"
                 rendered = renderBundle cfg [entry]
             assertBool "Contains topic header" ("# Fatigue & Armor Balance" `T.isInfixOf` rendered)
             assertBool "Contains framing header" ("## Framing" `T.isInfixOf` rendered)
@@ -1538,7 +1538,7 @@ test_designViewer =
               T.unlines
                 [ "# Title"
                 , ""
-                , "Burst $\\le 15\\text{ s}$ with [[Vigilance]] and [Rules](core-rules.md).[^c1][^c2][^missing]"
+                , "Burst $\\le 15\\text{ s}$ with [[Vigilance]] and [Rules](core.md).[^c1][^c2][^missing]"
                 , ""
                 , "| Metric | Value |"
                 , "| :--- | ---: |"
@@ -1553,7 +1553,7 @@ test_designViewer =
         assertBool "Renders wikilink" ("class=\"wikilink\"" `T.isInfixOf` rendered.renderedHtml)
         assertBool
           "Rewrites relative link"
-          ("href=\"/doc/core-rules.md\"" `T.isInfixOf` rendered.renderedHtml)
+          ("href=\"/doc/core.md\"" `T.isInfixOf` rendered.renderedHtml)
         assertBool
           "Renders vetted badge"
           ("class=\"cite-badge cite-vetted\" data-cite-id=\"c1\"" `T.isInfixOf` rendered.renderedHtml)

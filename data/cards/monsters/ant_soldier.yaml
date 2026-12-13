@@ -26,8 +26,6 @@ deck:
 items: []
 name: Ant Soldier
 nature:
-- defense: 2
-  name: Ant Soldier
-  resilience: 2
+- name: Ant Soldier
 tags:
 - monster

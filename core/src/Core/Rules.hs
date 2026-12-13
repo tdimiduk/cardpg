@@ -5,7 +5,9 @@ module Core.Rules
   ( Rule (..)
   , PassiveDef (..)
   , AttackDef (..)
-  , GeneralDef (..)
+  , ActionDef (..)
+  , DefendDef (..)
+  , ApproachDef (..)
   , TaskDef (..)
   , Requirement (..)
   , emptyTaskDef
@@ -17,7 +19,9 @@ module Core.Rules
   , ongoingParser
   , taskParser
   , triggerParser
-  , generalParser
+  , actionParser
+  , defendParser
+  , approachParser
   , narrativeParser
   , layoutRule
   , layoutAttackDef
@@ -33,8 +37,10 @@ import Core.Json (cardpgJsonOptions)
 import Core.Language (cmdTask)
 import Core.Layout (LayoutItem (..), renderLayoutText)
 import Core.RichText (RichText, richTextParser)
+import Core.Rules.Action (ActionDef (..), actionParser, layoutActionDef)
+import Core.Rules.Approach (ApproachDef (..), approachParser, layoutApproachDef)
 import Core.Rules.Attack (AttackDef (..), attackParser, layoutAttackDef)
-import Core.Rules.General (GeneralDef (..), generalParser, layoutGeneralDef)
+import Core.Rules.Defend (DefendDef (..), defendParser, layoutDefendDef)
 import Core.Rules.Ongoing (OngoingDef (..), layoutOngoingDef, ongoingParser)
 import Core.Rules.Passive (PassiveDef (..), layoutPassiveDef, passiveParser)
 import Core.Rules.Task (Requirement (..), TaskDef (..), emptyTaskDef, layoutTaskDef, taskParser)
@@ -42,7 +48,9 @@ import Core.Rules.Trigger (TriggerDef (..), layoutTriggerDef, triggerParser)
 
 -- | The Top-Level Rule Sum Type
 data Rule
-  = RuleGeneral GeneralDef
+  = RuleAction ActionDef
+  | RuleDefend DefendDef
+  | RuleApproach ApproachDef
   | RuleTask TaskDef
   | RuleTrigger TriggerDef
   | RuleOngoing OngoingDef
@@ -65,7 +73,9 @@ instance FromJSON Rule where
   parseJSON v = genericParseJSON (cardpgJsonOptions "Rule") v
 
 layoutRule :: Rule -> [LayoutItem]
-layoutRule (RuleGeneral def) = layoutGeneralDef def
+layoutRule (RuleAction def) = layoutActionDef def
+layoutRule (RuleDefend def) = layoutDefendDef def
+layoutRule (RuleApproach def) = layoutApproachDef def
 layoutRule (RuleOngoing def) = layoutOngoingDef def
 layoutRule (RulePassive def) = layoutPassiveDef def
 layoutRule (RuleTask def) = layoutTaskDef def
@@ -82,7 +92,9 @@ ruleParser =
           , RulePassive <$> passiveParser
           , RuleTask <$> taskParser
           , RuleTrigger <$> triggerParser
-          , RuleGeneral <$> generalParser
+          , RuleDefend <$> defendParser
+          , RuleApproach <$> approachParser
+          , RuleAction <$> actionParser
           , narrativeParser
           ]
 

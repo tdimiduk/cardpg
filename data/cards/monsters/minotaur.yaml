@@ -26,9 +26,7 @@ deck:
 items: []
 name: Minotaur
 nature:
-- defense: 3
-  name: Minotaur
-  resilience: 2
+- name: Minotaur
   tags:
   - Axe
 tags:

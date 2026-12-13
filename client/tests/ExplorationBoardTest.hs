@@ -221,7 +221,7 @@ tests =
                 (constDyn Map.empty)
                 (constDyn Nothing)
                 (constDyn False)
-                (constDyn ModeExploration)
+                (constDyn ModeAdventuring)
                 (constDyn Nothing)
 
         (_, htmlBytes) <- renderStatic $ do
@@ -251,7 +251,7 @@ tests =
                 (constDyn Map.empty)
                 (constDyn (Just ("Valerius", RolePlayer sampleActorId)))
                 (constDyn False)
-                (constDyn ModeExploration)
+                (constDyn ModeAdventuring)
                 (constDyn (Just sampleWorldStateLoc))
 
         (_, htmlBytes) <- renderStatic $ do
@@ -297,7 +297,7 @@ tests =
                 (constDyn Map.empty)
                 (constDyn Nothing)
                 (constDyn False)
-                (constDyn ModeExploration)
+                (constDyn ModeAdventuring)
                 (constDyn (Just sampleWorldStateTrv))
 
         (_, htmlBytes) <- renderStatic $ do

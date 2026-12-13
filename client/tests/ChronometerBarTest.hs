@@ -152,7 +152,7 @@ tests =
                     (constDyn Map.empty)
                     (constDyn (Just ("GameMaster", RoleGM)))
                     (constDyn False)
-                    (constDyn ModeExploration)
+                    (constDyn ModeAdventuring)
                     (constDyn (Just sampleWorldState))
 
             (_, htmlBytes) <- renderStatic $ do
@@ -162,7 +162,7 @@ tests =
                           renderBar
                             (constDyn sampleWorldState)
                             (constDyn (Just ("GameMaster", RoleGM)))
-                            (constDyn ModeExploration)
+                            (constDyn ModeAdventuring)
                             (constDyn True) -- GM controls drawer open
                       )
                       never
@@ -178,7 +178,7 @@ tests =
               "Displays Wilderness clock pill"
               ("data-testid=\"clock-pill-wilderness\"" `T.isInfixOf` html)
             assertBool "Displays Wilderness clock progress fraction" ("45/60m" `T.isInfixOf` html)
-            assertBool "Displays PlayMode badge" ("ModeExploration" `T.isInfixOf` html)
+            assertBool "Displays PlayMode badge" ("Adventuring Time" `T.isInfixOf` html)
             assertBool "Displays GM Time button" ("data-testid=\"gm-time-controls-btn\"" `T.isInfixOf` html)
             assertBool "Displays GM Advance +1m button" ("data-testid=\"btn-advance-+1m\"" `T.isInfixOf` html)
             assertBool "Displays GM Advance +30m button" ("data-testid=\"btn-advance-+30m\"" `T.isInfixOf` html)

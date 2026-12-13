@@ -18,9 +18,9 @@ import Core.Card (CardInstance, CoreCard (..), Identified (..))
 
 import Core.Primitives (ActorId, CardInstanceId)
 import Core.State
-  ( ActionStack (..)
-  , ActorState (..)
+  ( ActorState (..)
   , BattleRank
+  , CardStack (..)
   , CoreCardState (..)
   , PlannedAction (..)
   , plannedActionCards
@@ -232,7 +232,7 @@ rankMoveStagingWidget actorId rmsDyn actorDyn = do
                   <> S.textCenter
                   <> S.textXs
               )
-              $ text "Select a card from hand to discard"
+              $ text "Select a card from hand to expend"
           Just card -> do
             divS
               ( S.relative
@@ -277,7 +277,7 @@ rankMoveStagingWidget actorId rmsDyn actorDyn = do
 handCardsWidget
   :: (DomBuilder t m, PostBuild t m, MonadFix m, MonadHold t m)
   => Dynamic t ActorState
-  -> Dynamic t (Maybe ActionStack)
+  -> Dynamic t (Maybe CardStack)
   -- ^ Staging Stack (defines staging mode)
   -> Dynamic t (Maybe RankMoveStaging)
   -- ^ Rank Move Staging
@@ -377,7 +377,7 @@ handCardsWidget actor stagingStack rankMoveStaging plannedAction keyMapDyn = do
 cardHandWidth :: Style
 cardHandWidth = FS.cardHandWidth
 
-isCardVisible :: Maybe ActionStack -> Maybe PlannedAction -> CardInstance CoreCard -> Bool
+isCardVisible :: Maybe CardStack -> Maybe PlannedAction -> CardInstance CoreCard -> Bool
 isCardVisible stagingStack plannedAction c =
   let hiddenInPlan = case plannedAction of
         Just plan -> c.id `elem` map (.id) (plannedActionCards plan)
@@ -388,13 +388,13 @@ isCardVisible stagingStack plannedAction c =
    in not hiddenInPlan && not hiddenInStaging
 
 -- | Check if a card is a valid resource candidate (not the action itself)
-checkResourceCandidate :: Maybe ActionStack -> CardInstance CoreCard -> Bool
+checkResourceCandidate :: Maybe CardStack -> CardInstance CoreCard -> Bool
 checkResourceCandidate stk c = case stk of
   Just s -> c.id /= s.actionCard.id
   Nothing -> False
 
 -- | Check if a card is currently selected as a resource in staging
-checkIsSelected :: Maybe ActionStack -> CardInstance CoreCard -> Bool
+checkIsSelected :: Maybe CardStack -> CardInstance CoreCard -> Bool
 checkIsSelected stk c = case stk of
   Just s -> any (\r -> r.id == c.id) s.resources
   Nothing -> False

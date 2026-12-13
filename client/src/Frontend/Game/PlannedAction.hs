@@ -13,7 +13,7 @@ import Data.Map qualified as Map
 
 import Core.Card (Identified (..))
 import Core.Primitives (ActorId)
-import Core.State (ActionStack (..), NarrativeStack (..), PlannedAction (..))
+import Core.State (CardStack (..), NarrativeStack (..), PlannedAction (..))
 
 import Frontend.Card (CardDisplayMode (..), CardSettings (..), renderCoreCard, renderCoreCardWith)
 import Frontend.Game.Class
@@ -67,7 +67,7 @@ plannedActionWidget (Identified actorId planned) = colWith colStyle $ do
       $ text "↺ Revise"
   _ <- requestGame $ Req.CancelPlan actorId <$ e
   case planned of
-    PStandard (ActionStack action resources) -> do
+    PStandard (CardStack action resources) -> do
       void $
         staticActionStackWidget
           ( \r -> do

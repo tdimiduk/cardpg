@@ -69,9 +69,11 @@ library
     Core.Primitives
     Core.RichText
     Core.Rules
+    Core.Rules.Action
+    Core.Rules.Approach
     Core.Rules.Attack
     Core.Rules.Common
-    Core.Rules.General
+    Core.Rules.Defend
     Core.Rules.Ongoing
     Core.Rules.Passive
     Core.Rules.Task

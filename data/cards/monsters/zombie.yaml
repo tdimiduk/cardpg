@@ -56,9 +56,7 @@ deck:
 items: []
 name: Zombie
 nature:
-- defense: 2
-  name: Zombie
+- name: Zombie
   passive: Always attacks or blocks if possible
-  resilience: 2
 tags:
 - monster

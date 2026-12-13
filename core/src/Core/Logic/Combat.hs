@@ -19,24 +19,21 @@ import Control.Lens
 import Data.Generics.Labels ()
 import Data.List.NonEmpty (NonEmpty (..), toList)
 import Data.Map.Strict qualified as Map
-import Data.Maybe (fromMaybe)
 import Data.Text (Text)
-import Data.Text qualified as T
 
 import Core.Card
   ( CoreCard (..)
   , Identified (..)
   )
-import Core.Keyword (keywordToText)
 import Core.Logic.Monad (GameM (..))
 import Core.Primitives (ChallengeId)
 import Core.Rules (AttackDef (..))
 import Core.State
-  ( ActionStack (..)
-  , ActiveChallenge (..)
+  ( ActiveChallenge (..)
   , ActiveDefense (..)
   , ActorState (..)
   , AssetState (..)
+  , CardStack (..)
   , ChallengeDomain (..)
   , ChallengeSource (..)
   , CoreCardState (..)
@@ -45,9 +42,6 @@ import Core.State
   , PlannedAction (..)
   , TableCard (..)
   , TableState (..)
-  , tableCardDefense
-  , tableCardResilience
-  , tableCardTags
   )
 import Core.Stats (ResourceType (..), StackPower (..), Stats (..), getStat)
 
@@ -56,7 +50,7 @@ getAttackRule card = case card.attack of
   Nothing -> Left "no attack rule"
   Just attack -> Right attack
 
-stackPower :: ActionStack -> StackPower -> Int
+stackPower :: CardStack -> StackPower -> Int
 stackPower stack power =
   let
     allCards = stack.actionCard : stack.resources
@@ -111,50 +105,21 @@ getActiveTableCards tblSt =
     isActive Trait = True
     isActive _ = False
 
--- | Pure function to compute defense from table state
+-- | Temporary bridge until Thread 2 replaces Combat.hs with SeverityTable-based resolution.
 computeDefense :: TableState -> Int
-computeDefense tblSt =
-  let activeCards = getActiveTableCards tblSt
-      maxDef = maximum (0 : map (fromMaybe 0 . tableCardDefense) activeCards)
-   in max 1 maxDef
+computeDefense _ = 1
 
--- | Pure function to compute defense from table state for an active challenge
+-- | Temporary bridge until Thread 2 replaces Combat.hs with SeverityTable-based resolution.
 computeDefenseForChallenge :: Maybe ActiveChallenge -> TableState -> Int
-computeDefenseForChallenge Nothing tblSt = computeDefense tblSt
-computeDefenseForChallenge (Just challenge) tblSt = case challenge.challengeDomain of
-  CombatTrauma -> computeDefense tblSt
-  PhysicalLabor tags -> computeTagDefense tags tblSt
-  EnvironmentalHazard tags -> computeTagDefense tags tblSt
+computeDefenseForChallenge _ _ = 1
 
--- | Tag-aware defense computation: innate baseline 1 or max defense of active cards
--- sharing at least one tag with the challenge tags (case-insensitive, bracket-insensitive).
+-- | Temporary bridge until Thread 2 replaces Combat.hs with SeverityTable-based resolution.
 computeTagDefense :: [Text] -> TableState -> Int
-computeTagDefense reqTags tblSt
-  | null reqTags = 1
-  | otherwise =
-      let normReq = map normalizeTag reqTags
-          activeCards = getActiveTableCards tblSt
-          cardMatches tc =
-            let cTags = cardTagTexts tc
-             in any (\ct -> normalizeTag ct `elem` normReq) cTags
-          matchingCards = filter cardMatches activeCards
-          maxMatching = maximum (0 : map (fromMaybe 0 . tableCardDefense) matchingCards)
-       in max 1 maxMatching
+computeTagDefense _ _ = 1
 
-normalizeTag :: Text -> Text
-normalizeTag = T.toLower . T.filter (\c -> c /= '[' && c /= ']' && c /= ' ')
-
-cardTagTexts :: TableCard -> [Text]
-cardTagTexts tc = case tableCardTags tc of
-  Nothing -> []
-  Just kws -> map keywordToText (toList kws)
-
--- | Pure function to compute resilience from table state
+-- | Temporary bridge until Thread 2 replaces Combat.hs with SeverityTable-based resolution.
 computeResilience :: TableState -> Int
-computeResilience tblSt =
-  let activeCards = getActiveTableCards tblSt
-      maxRes = maximum (0 : map (fromMaybe 0 . tableCardResilience) activeCards)
-   in max 1 maxRes
+computeResilience _ = 1
 
 -- | Pure function to compute next consequence severity from table state
 computeNextSeverity :: TableState -> Int

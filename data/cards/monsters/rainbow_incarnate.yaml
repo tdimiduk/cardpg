@@ -26,9 +26,7 @@ deck:
 items: []
 name: Rainbow Incarnate
 nature:
-- defense: 2
-  name: Rainbow Incarnate
-  resilience: 2
+- name: Rainbow Incarnate
   tags:
   - Red
   - Orange

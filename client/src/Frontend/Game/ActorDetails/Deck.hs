@@ -71,30 +71,34 @@ deckWidget actorId actorState = do
         void $ requestGame $ Req.DrawCards actorId <$ drawClick
         pure viewDeckClick'
 
-      -- Discard Box
-      viewDiscardClick <- divS deckBox $ do
-        viewDiscardClick' <- viewButton
-        divS (S.flex <> S.itemsCenter <> S.gap S.S2 <> labelStyle) $ text "Discard"
+      -- Expended Pile Box
+      viewExpendedClick <- divS deckBox $ do
+        viewExpendedClick' <- viewButton
+        divS (S.flex <> S.itemsCenter <> S.gap S.S2 <> labelStyle) $ text "Expended Pile"
 
-        elS "div" countStyle $ dynText $ fmap (tshow . length . (.discard)) cs
+        elS "div" countStyle $ dynText $ fmap (tshow . length . (.expended)) cs
 
-        hasDiscardsDyn <- holdUniqDyn $ fmap (not . null . (.discard)) cs
-        dyn_ $ ffor hasDiscardsDyn $ \case
+        hasExpendedDyn <- holdUniqDyn $ fmap (not . null . (.expended)) cs
+        dyn_ $ ffor hasExpendedDyn $ \case
           False -> buttonSpacer
           True -> reshuffleButtonRequesting actorId
 
-        pure viewDiscardClick'
+        pure viewExpendedClick'
 
-      return (viewDeckClick, viewDiscardClick)
+      return (viewDeckClick, viewExpendedClick)
 
     -- Handle Viewer Events
     let deckCards = fmap (map (\(Identified _ c) -> c) . (.deck)) cs
-    let discardCards = fmap (map (\(Identified _ c) -> c) . (.discard)) cs
+    let expendedCards = fmap (map (\(Identified _ c) -> c) . (.expended)) cs
 
     let viewDeckReq = attachWith (\cards _ -> Just (DeckViewData "Draw Pile" cards)) (current deckCards) viewDeck
-    let viewDiscardReq = attachWith (\cards _ -> Just (DeckViewData "Discard" cards)) (current discardCards) viewDiscard
+    let viewExpendedReq =
+          attachWith
+            (\cards _ -> Just (DeckViewData "Expended Pile" cards))
+            (current expendedCards)
+            viewDiscard
 
-    deckViewerModal (leftmost [viewDeckReq, viewDiscardReq])
+    deckViewerModal (leftmost [viewDeckReq, viewExpendedReq])
 
 buttonSpacer :: (DomBuilder t m) => m ()
 buttonSpacer = elS "div" (S.css "h-[26px]" "height" "26px") blank

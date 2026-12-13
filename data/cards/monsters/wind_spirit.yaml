@@ -26,8 +26,6 @@ deck:
 items: []
 name: Wind spirit
 nature:
-- defense: 2
-  name: Wind spirit
-  resilience: 2
+- name: Wind spirit
 tags:
 - monster

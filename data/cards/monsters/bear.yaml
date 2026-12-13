@@ -26,8 +26,6 @@ deck:
 items: []
 name: Bear
 nature:
-- defense: 3
-  name: Bear
-  resilience: 2
+- name: Bear
 tags:
 - monster

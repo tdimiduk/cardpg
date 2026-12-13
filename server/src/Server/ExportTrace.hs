@@ -45,10 +45,10 @@ import Core.NonEmptyText (getRawText)
 import Core.Primitives (ActorId (..), ChallengeId (..))
 import Core.Rules ()
 import Core.State
-  ( ActionStack (..)
-  , ActiveChallenge (..)
+  ( ActiveChallenge (..)
   , ActiveDefense (..)
   , ActorState (..)
+  , CardStack (..)
   , DefenseDetails (..)
   , GameEvent (..)
   , NarrativeStack (..)
@@ -609,7 +609,7 @@ getActorDeclaration aid events =
 
 extractPlanCards :: PlannedAction -> (Text, [Text])
 extractPlanCards = \case
-  PStandard (ActionStack ac res) ->
+  PStandard (CardStack ac res) ->
     (getRawText ac.content.name, [getRawText r.content.name | r <- res])
   PNarrative (NarrativeStack cs _) ->
     let cList = NE.toList cs

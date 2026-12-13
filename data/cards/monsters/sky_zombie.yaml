@@ -28,9 +28,7 @@ deck:
 items: []
 name: Sky Zombie
 nature:
-- defense: 2
-  name: Sky Zombie
+- name: Sky Zombie
   passive: Always attacks or blocks if possible, defends every attack with red
-  resilience: 2
 tags:
 - monster

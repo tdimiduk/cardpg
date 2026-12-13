@@ -6,7 +6,7 @@ module Core.Logic.Deck
   , reshuffleDeck
   , performFatigueCycle
   , createCards
-  , discardCards
+  , expendCards
   , returnCardsToDeck
   , setVigilanceDial
   , syncVigilanceToDial
@@ -22,27 +22,22 @@ import Control.Monad.State (modify)
 import Control.Monad.Trans.Class (lift)
 import Data.Generics.Labels ()
 import Data.List (partition)
-import Data.Map.Strict qualified as Map
-import Data.Maybe (fromMaybe, maybeToList)
+import Data.Maybe (maybeToList)
 import Data.Text (Text)
 import System.Random (RandomGen, uniform)
 
 import Core.Card
   ( CardInstance
   , CoreCard
-  , DefenseProfile (..)
   , Identified (..)
-  , ItemCard (..)
   )
 import Core.Logic.Monad (GameM (..), liftRandom)
 import Core.Primitives (CardInstanceId)
 import Core.State
   ( ActiveChallenge (..)
   , ActiveDefense (..)
-  , AssetState (..)
   , CoreCardState (..)
   , GameEvent (..)
-  , TableCard (..)
   )
 import Core.Util (shuffleListM)
 
@@ -53,27 +48,16 @@ createCards template n = do
   tell [CardsCreated newCards]
   return newCards
 
-calculateTotalBurden :: GameM g Int
-calculateTotalBurden = do
-  tblSt <- use #tableState
-  let equippedItems =
-        [ item
-        | (_, (Identified _ (TCItem item), Equipped _)) <- Map.toList (tblSt ^. #assets)
-        ]
-  let burden = sum [b | item <- equippedItems, let b = fromMaybe 0 item.defenses.burden]
-  return burden
-
 performFatigueCycle :: (RandomGen g) => GameM g ()
 performFatigueCycle = do
   env <- ask
-  burden <- calculateTotalBurden
 
-  newFatigueCards <- createCards (env ^. #fatigueCardTemplate) (2 + burden)
+  newFatigueCards <- createCards (env ^. #fatigueCardTemplate) 2
 
-  currentDiscard <- use (#coreState . #discard)
-  modify $ #coreState . #discard .~ []
+  currentExpended <- use (#coreState . #expended)
+  modify $ #coreState . #expended .~ []
 
-  newDeck <- GameM . lift $ shuffleListM (newFatigueCards ++ currentDiscard)
+  newDeck <- GameM . lift $ shuffleListM (newFatigueCards ++ currentExpended)
 
   modify $ #coreState . #deck .~ newDeck
   tell [DeckShuffled]
@@ -117,19 +101,19 @@ flipCardToDefense challenge = do
 
 reshuffleDeck :: (RandomGen g) => GameM g ()
 reshuffleDeck = do
-  discarded <- use (#coreState . #discard)
+  expendedCards <- use (#coreState . #expended)
   currentDeck <- use (#coreState . #deck)
-  newDeck <- GameM . lift $ shuffleListM (discarded ++ currentDeck)
-  modify $ #coreState . #discard .~ []
+  newDeck <- GameM . lift $ shuffleListM (expendedCards ++ currentDeck)
+  modify $ #coreState . #expended .~ []
   modify $ #coreState . #deck .~ newDeck
   tell [DeckShuffled]
 
-discardCards :: [CardInstanceId] -> GameM g ()
-discardCards cids = do
+expendCards :: [CardInstanceId] -> GameM g ()
+expendCards cids = do
   currentHand <- use (#coreState . #hand)
-  let (toDiscard, keep) = partition (\c -> c.id `elem` cids) currentHand
+  let (toExpend, keep) = partition (\c -> c.id `elem` cids) currentHand
   modify $ #coreState . #hand .~ keep
-  modify $ #coreState . #discard %~ (toDiscard ++)
+  modify $ #coreState . #expended %~ (toExpend ++)
 
 returnCardsToDeck :: (RandomGen g) => [CardInstanceId] -> GameM g ()
 returnCardsToDeck cids = do
@@ -160,7 +144,7 @@ syncVigilanceToDial = do
     | curLen > dial -> do
         let (excess, keep) = splitAt (curLen - dial) pool
         modify $ #coreState . #vigilancePool .~ keep
-        modify $ #coreState . #discard %~ (excess ++)
+        modify $ #coreState . #expended %~ (excess ++)
     | otherwise -> pure ()
   where
     drawCardToVigilancePool = do
@@ -183,14 +167,14 @@ searchDeckForReadiedCard targetId = do
     (found : _) -> do
       mExisting <- use (#coreState . #readiedCard)
       case mExisting of
-        Just old -> modify $ #coreState . #discard %~ (old :)
+        Just old -> modify $ #coreState . #expended %~ (old :)
         Nothing -> pure ()
       modify $ #coreState . #deck .~ remaining
       modify $ #coreState . #readiedCard ?~ found
       tell [CardReadied (Just found)]
       pure $ Right found
 
--- | Commit vigilance: moves face-down vigilance pool and readied card into hand during General Actions.
+-- | Commit vigilance: moves face-down vigilance pool and readied card into hand during Adventuring Challenges.
 commitVigilancePool :: GameM g ()
 commitVigilancePool = do
   pool <- use (#coreState . #vigilancePool)
@@ -202,7 +186,7 @@ commitVigilancePool = do
   modify $ #coreState . #committedVigilance .~ True
   tell [VigilanceCommitted]
 
--- | Flush vigilance cycle: discards committed hand (or vigilance pool if uncommitted),
+-- | Flush vigilance cycle: expends committed hand (or vigilance pool if uncommitted),
 -- optionally pays 2 deck cards to retain readied card, and redraws pool up to vigilance dial.
 flushVigilanceCycle :: (RandomGen g) => Bool -> GameM g ()
 flushVigilanceCycle retainReadied = do
@@ -210,21 +194,21 @@ flushVigilanceCycle retainReadied = do
   if isCommitted
     then do
       curHand <- use (#coreState . #hand)
-      modify $ #coreState . #discard %~ (curHand ++)
+      modify $ #coreState . #expended %~ (curHand ++)
       modify $ #coreState . #hand .~ []
       modify $ #coreState . #committedVigilance .~ False
     else do
       pool <- use (#coreState . #vigilancePool)
-      modify $ #coreState . #discard %~ (pool ++)
+      modify $ #coreState . #expended %~ (pool ++)
       modify $ #coreState . #vigilancePool .~ []
 
   mReadied <- use (#coreState . #readiedCard)
   case mReadied of
     Just rc ->
       if retainReadied
-        then discardFromDeck (2 :: Int)
+        then expendFromDeck (2 :: Int)
         else do
-          modify $ #coreState . #discard %~ (rc :)
+          modify $ #coreState . #expended %~ (rc :)
           modify $ #coreState . #readiedCard .~ Nothing
           tell [CardReadied Nothing]
     Nothing -> pure ()
@@ -232,15 +216,15 @@ flushVigilanceCycle retainReadied = do
   syncVigilanceToDial
   tell [VigilanceFlushed]
   where
-    discardFromDeck :: (RandomGen g') => Int -> GameM g' ()
-    discardFromDeck 0 = pure ()
-    discardFromDeck n = do
+    expendFromDeck :: (RandomGen g') => Int -> GameM g' ()
+    expendFromDeck 0 = pure ()
+    expendFromDeck n = do
       curDeck <- use (#coreState . #deck)
       case curDeck of
         [] -> do
           performFatigueCycle
-          discardFromDeck n
+          expendFromDeck n
         (top : rest) -> do
           modify $ #coreState . #deck .~ rest
-          modify $ #coreState . #discard %~ (top :)
-          discardFromDeck (n - 1)
+          modify $ #coreState . #expended %~ (top :)
+          expendFromDeck (n - 1)

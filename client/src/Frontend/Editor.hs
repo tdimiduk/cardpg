@@ -93,6 +93,31 @@ textareaField labelText placeholderVal = col $ do
 parseNum :: Text -> Int
 parseNum t = fromMaybe 0 (readMaybe (T.unpack t))
 
+parseSeverityTableInput :: Text -> Maybe SeverityTable
+parseSeverityTableInput raw =
+  let entries = filter (not . T.null) (map T.strip (T.splitOn "," raw))
+      parsedBands = mapMaybe parseBand entries
+   in if null parsedBands then Nothing else Just (SeverityTable parsedBands Nothing)
+  where
+    parseBand entry = case T.splitOn ":" entry of
+      [rangePart, sevPart] -> do
+        sev <- readMaybe (T.unpack (T.strip sevPart))
+        let r = T.strip rangePart
+        if "+" `T.isSuffixOf` r
+          then do
+            lo <- readMaybe (T.unpack (T.dropEnd 1 r))
+            Just (SeverityBand lo Nothing sev)
+          else case T.splitOn "-" r of
+            [loTxt, hiTxt] -> do
+              lo <- readMaybe (T.unpack (T.strip loTxt))
+              hi <- readMaybe (T.unpack (T.strip hiTxt))
+              Just (SeverityBand lo (Just hi) sev)
+            [singleTxt] -> do
+              lo <- readMaybe (T.unpack (T.strip singleTxt))
+              Just (SeverityBand lo (Just lo) sev)
+            _ -> Nothing
+      _ -> Nothing
+
 parseSingleRule :: Text -> Either String Rule
 parseSingleRule = parseText
 
@@ -312,26 +337,22 @@ itemFieldsWidget
   => Dynamic t Text
   -> m (Dynamic t CustomCard, Dynamic t Bool)
 itemFieldsWidget nameDyn = do
-  passiveDyn <- textField "Passive Text" "+1 Defense"
+  passiveDyn <- textField "Passive Text" "Reduce Severity by 1 against Physical attacks."
   tagsDyn <- textField "Tags (Comma-separated)" "Shield, Metal"
-  defenseDyn <- textField "Defense" "2"
-  resilienceDyn <- textField "Resilience" "3"
+  sevTableDyn <- textField "Severity Table (optional)" "e.g., 1-2:1, 3-4:2, 5-7:3, 8+:4"
   flavorDyn <- textareaField "Flavor Text" "A heavy iron shield."
 
   let customCardDyn = do
         nameVal <- nameDyn
         passiveVal <- passiveDyn
         tagsVal <- tagsDyn
-        defVal <- defenseDyn
-        resVal <- resilienceDyn
+        sevTableVal <- sevTableDyn
         flavorVal <- flavorDyn
 
         let neName = fromMaybe (unsafeNonEmptyText "Draft Item") (mkNonEmptyText nameVal)
             passive = if T.null passiveVal then Nothing else Just passiveVal
             tags = nonEmpty (mapMaybe (mkKeyword . T.strip) (T.splitOn "," tagsVal))
-            defense = readMaybe (T.unpack defVal)
-            resilience = readMaybe (T.unpack resVal)
-            defenses = DefenseProfile defense resilience Nothing
+            severityTable = parseSeverityTableInput sevTableVal
             flavor = unsafeSimpleString . getRawText <$> mkNonEmptyText flavorVal
 
         return $
@@ -339,7 +360,7 @@ itemFieldsWidget nameDyn = do
             ItemCard
               { name = neName
               , tags = tags
-              , defenses = defenses
+              , severityTable = severityTable
               , portions = Nothing
               , passive = passive
               , rules = Nothing
@@ -356,24 +377,20 @@ natureFieldsWidget
 natureFieldsWidget nameDyn = do
   passiveDyn <- textField "Passive Text" "An elf mage"
   tagsDyn <- textField "Tags (Comma-separated)" "Elf, Spellcaster"
-  defenseDyn <- textField "Defense" "1"
-  resilienceDyn <- textField "Resilience" "2"
+  sevTableDyn <- textField "Severity Table (optional)" "e.g., 1-2:1, 3-4:2, 5+:3"
   flavorDyn <- textareaField "Flavor Text" ""
 
   let customCardDyn = do
         nameVal <- nameDyn
         passiveVal <- passiveDyn
         tagsVal <- tagsDyn
-        defVal <- defenseDyn
-        resVal <- resilienceDyn
+        sevTableVal <- sevTableDyn
         flavorVal <- flavorDyn
 
         let neName = fromMaybe (unsafeNonEmptyText "Draft Nature") (mkNonEmptyText nameVal)
             passive = if T.null passiveVal then Nothing else Just passiveVal
             tags = nonEmpty (mapMaybe (mkKeyword . T.strip) (T.splitOn "," tagsVal))
-            defense = readMaybe (T.unpack defVal)
-            resilience = readMaybe (T.unpack resVal)
-            defenses = DefenseProfile defense resilience Nothing
+            severityTable = parseSeverityTableInput sevTableVal
             flavor = unsafeSimpleString . getRawText <$> mkNonEmptyText flavorVal
 
         return $
@@ -381,7 +398,7 @@ natureFieldsWidget nameDyn = do
             NatureCard
               { name = neName
               , tags = tags
-              , defenses = defenses
+              , severityTable = severityTable
               , passive = passive
               , flavor = flavor
               }
@@ -396,24 +413,20 @@ talentFieldsWidget
 talentFieldsWidget nameDyn = do
   passiveDyn <- textField "Passive Text" "Sword training"
   tagsDyn <- textField "Tags (Comma-separated)" "Sword"
-  defenseDyn <- textField "Defense" "1"
-  resilienceDyn <- textField "Resilience" "1"
+  sevTableDyn <- textField "Severity Table (optional)" "e.g., 1-2:1, 3-4:2, 5+:3"
   flavorDyn <- textareaField "Flavor Text" ""
 
   let customCardDyn = do
         nameVal <- nameDyn
         passiveVal <- passiveDyn
         tagsVal <- tagsDyn
-        defVal <- defenseDyn
-        resVal <- resilienceDyn
+        sevTableVal <- sevTableDyn
         flavorVal <- flavorDyn
 
         let neName = fromMaybe (unsafeNonEmptyText "Draft Talent") (mkNonEmptyText nameVal)
             passive = if T.null passiveVal then Nothing else Just passiveVal
             tags = nonEmpty (mapMaybe (mkKeyword . T.strip) (T.splitOn "," tagsVal))
-            defense = readMaybe (T.unpack defVal)
-            resilience = readMaybe (T.unpack resVal)
-            defenses = DefenseProfile defense resilience Nothing
+            severityTable = parseSeverityTableInput sevTableVal
             flavor = unsafeSimpleString . getRawText <$> mkNonEmptyText flavorVal
 
         return $
@@ -421,7 +434,7 @@ talentFieldsWidget nameDyn = do
             TalentCard
               { name = neName
               , tags = tags
-              , defenses = defenses
+              , severityTable = severityTable
               , passive = passive
               , flavor = flavor
               }
@@ -464,7 +477,16 @@ consequenceFieldsWidget
   => Dynamic t Text
   -> m (Dynamic t CustomCard, Dynamic t Bool)
 consequenceFieldsWidget nameDyn = do
-  severityDyn <- textField "Severity (1-3)" "1"
+  severityDyn <- textField "Severity (1-4+)" "1"
+  defeatsActorDyn <- divS (S.flex <> S.itemsCenter <> S.gap S.S2) $ do
+    cb <-
+      inputElement $
+        def
+          & inputElementConfig_elementConfig
+          . elementConfig_initialAttributes
+          .~ ("type" =: "checkbox")
+    elS "label" (S.textSm <> S.fontBold <> S.text S.Gray 5) $ text "Defeats Actor (Incapacitating)"
+    pure (_inputElement_checked cb)
   passiveDyn <- textField "Passive effect" "Attack cost increases by 1"
   rulesDyn <- textareaField "Rules" "e.g., Task: First Aid (Check {Blue} 3; Time 1 min) → Remove this"
   effectsDyn <- textField "Instant effects (Comma-separated)" "Put 2 Injury cards on top of deck"
@@ -490,6 +512,7 @@ consequenceFieldsWidget nameDyn = do
   let customCardDyn = do
         nameVal <- nameDyn
         sevVal <- severityDyn
+        defeatsVal <- defeatsActorDyn
         passiveVal <- passiveDyn
         rulesVal <- rulesDyn
         effVal <- effectsDyn
@@ -513,6 +536,7 @@ consequenceFieldsWidget nameDyn = do
               , passive = passive
               , effects = effects
               , severity = severity
+              , defeatsActor = defeatsVal
               , notes = Nothing
               , rules = rules
               }

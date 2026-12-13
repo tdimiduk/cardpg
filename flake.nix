@@ -198,6 +198,11 @@
               pandoc -f markdown+wikilinks_title_after_pipe ${./design/rules/core.md} -t json -o $out/rules.json
               pandoc -f markdown+wikilinks_title_after_pipe ${./design/rules/keyword-glossary.md} -t json -o $out/glossary-ast.json
               pandoc -f markdown+wikilinks_title_after_pipe ${./design/rules/colors-of-action.md} -t json -o $out/colors.json
+              pandoc -f markdown+wikilinks_title_after_pipe ${./design/rules/reading-the-cards.md} -t json -o $out/reading-the-cards.json
+
+              # Export card catalog JSON for rules embeds and hover popups
+              ln -s ${self'.packages.game-data}/data ./data
+              ${project.client.components.exes.cardpg-static}/bin/cardpg-static export-cards --output $out/cards.json
 
               # Run cardpg-static rules to generate static documentation HTML
               ${project.client.components.exes.cardpg-static}/bin/cardpg-static rules --output-dir $out --no-snapshot

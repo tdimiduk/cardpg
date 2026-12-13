@@ -41,8 +41,8 @@ testConsequenceFile basePath = testCase basePath $ do
       case NE.head rules of
         RuleTask _ -> return ()
         RuleTrigger _ -> return ()
-        RuleGeneral _ -> return () -- Some might be general actions
-        r -> assertFailure $ "Expected RuleTask, RuleTrigger, or RuleGeneral, got: " ++ show r
+        RuleAction _ -> return () -- Some might be explicit actions
+        r -> assertFailure $ "Expected RuleTask, RuleTrigger, or RuleAction, got: " ++ show r
 
       -- Roundtrip check
       let encoded = encode cards

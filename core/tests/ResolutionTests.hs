@@ -69,7 +69,7 @@ test_resolutionCycle = testCase "Full Resolution Cycle" $ do
 
   -- Verify plan
   case actorAfterPlan.coreState.planned of
-    Just (PStandard (ActionStack ac res)) -> do
+    Just (PStandard (CardStack ac res)) -> do
       assertEqual "Action card correct" c1Id ac.id
       assertEqual "Resource card correct" [c2Id] (map (.id) res)
     Just _ -> assertFailure "unexpected action planned"
@@ -105,10 +105,10 @@ test_resolutionCycle = testCase "Full Resolution Cycle" $ do
       assertEqual "Defending stack has c3" [c3Id] (map (.id) cards)
     Nothing -> assertFailure "Expected defending state"
 
-  -- 3. Resolve Round (End Defense + Discard Planned)
+  -- 3. Resolve Round (End Defense + Expend Planned)
   let resolveAction = do
         Logic.endDefense
-        Logic.discardPlannedActions
+        Logic.expendPlannedActions
 
       ((_, actorFinal, _), _) = runState (runRWST (runGameM resolveAction) env actorAfterDefend) gen3
 
@@ -116,7 +116,7 @@ test_resolutionCycle = testCase "Full Resolution Cycle" $ do
   assertEqual "Defending stack empty" Nothing actorFinal.coreState.defending
   assertEqual "Planned action empty" Nothing actorFinal.coreState.planned
 
-  let discard = map (.id) actorFinal.coreState.discard
-  assertBool "c1 (action) in discard" (c1Id `elem` discard)
-  assertBool "c2 (resource) in discard" (c2Id `elem` discard)
-  assertBool "c3 (defense) in discard" (c3Id `elem` discard)
+  let expendedPile = map (.id) actorFinal.coreState.expended
+  assertBool "c1 (action) in expended" (c1Id `elem` expendedPile)
+  assertBool "c2 (resource) in expended" (c2Id `elem` expendedPile)
+  assertBool "c3 (defense) in expended" (c3Id `elem` expendedPile)

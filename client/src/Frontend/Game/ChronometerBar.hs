@@ -165,7 +165,7 @@ progressBarFillStyle pct =
     <> S.css ("w-pct-" <> tshow pct) "width" (tshow pct <> "%")
 
 modeBadgeStyle :: PlayMode -> Style
-modeBadgeStyle ModeExploration =
+modeBadgeStyle ModeAdventuring =
   S.px S.S2
     <> S.py S.S1
     <> S.rounded
@@ -187,6 +187,10 @@ modeBadgeStyle ModeCrisis =
     <> S.textXs
     <> S.fontBold
     <> S.trackingWider
+
+playModeLabel :: PlayMode -> Text
+playModeLabel ModeAdventuring = "Adventuring Time"
+playModeLabel ModeCrisis = "Crisis Time"
 
 gmDrawerStyle :: Style
 gmDrawerStyle =
@@ -382,7 +386,7 @@ renderBar wsDyn identityDyn playModeDyn gmControlsOpenDyn = do
         gmToggleEvt' <- divS sectionGroupStyle $ do
           divS mempty $ do
             dyn_ $ ffor playModeDyn $ \pm ->
-              divS (modeBadgeStyle pm) $ text (tshow pm)
+              divS (modeBadgeStyle pm) $ text (playModeLabel pm)
 
           -- GM Controls Button (visible only to RoleGM)
           let isGMDyn = ffor identityDyn $ \case

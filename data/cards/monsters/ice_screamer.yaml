@@ -26,8 +26,6 @@ deck:
 items: []
 name: Ice Screamer
 nature:
-- defense: 2
-  name: Ice Screamer
-  resilience: 2
+- name: Ice Screamer
 tags:
 - monster

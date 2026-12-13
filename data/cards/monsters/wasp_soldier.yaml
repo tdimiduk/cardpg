@@ -26,8 +26,6 @@ deck:
 items: []
 name: Wasp Soldier
 nature:
-- defense: 2
-  name: Wasp Soldier
-  resilience: 2
+- name: Wasp Soldier
 tags:
 - monster

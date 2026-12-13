@@ -26,8 +26,6 @@ deck:
 items: []
 name: Ant Queen
 nature:
-- defense: 2
-  name: Ant Queen
-  resilience: 2
+- name: Ant Queen
 tags:
 - monster

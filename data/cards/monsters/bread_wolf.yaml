@@ -60,9 +60,7 @@ deck:
 items: []
 name: Bread Wolf
 nature:
-- defense: 2
-  name: Bread Wolf
-  resilience: 2
+- name: Bread Wolf
   tags:
   - Teeth Claws
 tags:

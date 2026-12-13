@@ -63,15 +63,14 @@ exampleSkill =
     , stats = Stats{red = 0, yellow = 0, blue = 2}
     , cost = Nothing
     , attack = Nothing
-    , rules = Just $ RuleGeneral generalDef :| []
+    , rules = Just $ RuleAction actionDef :| []
     , flavor = Just $ unsafeSimpleString "Calm your mind."
     }
   where
-    generalDef =
-      GeneralDef
+    actionDef =
+      ActionDef
         { name = mkText "Meditate"
         , cost = Nothing
-        , difficulty = Nothing
         , effect = unsafeSimpleString "Restore 1 Focus."
         }
 

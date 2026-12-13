@@ -583,7 +583,7 @@ mainContentWidget mStaging selectedActorId currentViewModeDyn identityDyn = comp
           ViewCardEditor -> ViewEditor
           _ -> case pm of
             ModeCrisis -> ViewCrisis
-            ModeExploration -> ViewExploration
+            ModeAdventuring -> ViewExploration
 
   let crisisWidgetBranch = mapWidget mStaging effectiveSelectedActorIdDyn
       explorationWidgetBranch = explorationWidget effectiveSelectedActorIdDyn

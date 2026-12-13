@@ -49,7 +49,7 @@ test_scenario =
     , testCase "Load Exploration Module (Crag-Gallows)" $ do
         modPath <- resolvePath "data/modules/crag_gallows"
         (game, _) <- loadScenario modPath Nothing
-        game.playMode @?= ModeExploration
+        game.playMode @?= ModeAdventuring
         assertBool "WorldState should be Just in exploration module" (isJust game.worldState)
         case game.worldState of
           Nothing -> assertBool "Missing WorldState" False

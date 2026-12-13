@@ -13,10 +13,8 @@ import Test.Tasty.QuickCheck hiding (discard)
 
 import ArbitraryInstances ()
 import Core.Card
-  ( DefenseProfile (..)
-  , Identified (..)
+  ( Identified (..)
   , ItemCard (..)
-  , emptyDefenseProfile
   , emptyItemCard
   )
 import Core.Hardcoded (fatigueCard)
@@ -41,19 +39,12 @@ test_stateTests =
     ]
 
 -- | Property: performFatigueCycle should result in a new deck size equal to
--- the old discard size + 2 (base fatigue) + burden.
--- We verify this for any initial state and any burden (>= 0).
-prop_fatigueCycleCounts :: Small Int -> CoreCardState -> CardInstanceId -> Property
-prop_fatigueCycleCounts (Small burdenRaw) coreSt itemId =
+-- the old expended pile size + 2 (always 2 Fatigue cards per core.md).
+prop_fatigueCycleCounts :: CoreCardState -> CardInstanceId -> Property
+prop_fatigueCycleCounts coreSt itemId =
   let
-    burden = abs burdenRaw -- Ensure non-negative burden for logic
-
-    -- Construct ActorState with specific burden
     dummyItem :: ItemCard
-    dummyItem =
-      (emptyItemCard (unsafeNonEmptyText "Heavy Armor"))
-        { defenses = emptyDefenseProfile{burden = Just burden}
-        }
+    dummyItem = emptyItemCard (unsafeNonEmptyText "Heavy Armor")
 
     tableSt =
       TableState
@@ -72,8 +63,8 @@ prop_fatigueCycleCounts (Small burdenRaw) coreSt itemId =
         , plannedRank = Nothing
         }
 
-    initialDiscardSize = length (coreSt ^. #discard)
-    expectedDeckSize = initialDiscardSize + 2 + burden
+    initialExpendedSize = length (coreSt ^. #expended)
+    expectedDeckSize = initialExpendedSize + 2
 
     gen = mkStdGen 42
     env = GameEnv{fatigueCardTemplate = fatigueCard}
@@ -84,7 +75,7 @@ prop_fatigueCycleCounts (Small burdenRaw) coreSt itemId =
     ((_, newState, _events), _) = runState stateAction gen
    in
     length (newState ^. #coreState . #deck) === expectedDeckSize
-      .&&. length (newState ^. #coreState . #discard) === 0
+      .&&. length (newState ^. #coreState . #expended) === 0
 
 -- | Property: ActorState should roundtrip through JSON encoding/decoding.
 -- We resize the generator because the full unchecked recursion with default

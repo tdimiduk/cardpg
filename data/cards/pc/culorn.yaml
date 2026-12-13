@@ -28,9 +28,7 @@ deck:
 items: []
 name: Culorn
 nature:
-- defense: 2
-  name: Hero
-  resilience: 3
+- name: Hero
 - name: Culorn
   tags:
   - Tree

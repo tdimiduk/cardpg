@@ -26,8 +26,6 @@ deck:
 items: []
 name: Cake Slicer
 nature:
-- defense: 2
-  name: Cake Slicer
-  resilience: 2
+- name: Cake Slicer
 tags:
 - monster

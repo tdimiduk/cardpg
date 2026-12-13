@@ -34,7 +34,10 @@ import Core.Rules (AttackDef, Rule (..))
 structuredPrefixes :: [Text]
 structuredPrefixes =
   [ "Action:"
-  , "General:"
+  , "Defend:"
+  , "Defend {"
+  , "Approach:"
+  , "Approach {"
   , "Task:"
   , "When "
   , "Passive:"

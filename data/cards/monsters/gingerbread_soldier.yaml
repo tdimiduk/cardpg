@@ -26,8 +26,6 @@ deck:
 items: []
 name: Gingerbread Soldier
 nature:
-- defense: 3
-  name: Gingerbread Soldier
-  resilience: 2
+- name: Gingerbread Soldier
 tags:
 - monster

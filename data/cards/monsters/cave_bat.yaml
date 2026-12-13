@@ -26,8 +26,6 @@ deck:
 items: []
 name: Cave Bat
 nature:
-- defense: 2
-  name: Cave Bat
-  resilience: 2
+- name: Cave Bat
 tags:
 - monster

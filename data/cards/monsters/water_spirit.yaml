@@ -26,8 +26,6 @@ deck:
 items: []
 name: Water spirit
 nature:
-- defense: 3
-  name: Water spirit
-  resilience: 2
+- name: Water spirit
 tags:
 - monster

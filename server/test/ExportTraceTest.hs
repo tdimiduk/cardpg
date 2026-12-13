@@ -22,8 +22,8 @@ import Core.NonEmptyText (unsafeNonEmptyText)
 import Core.Primitives (CardInstanceId (..), ChallengeId (..))
 import Core.Rules (Rule)
 import Core.State
-  ( ActionStack (..)
-  , ActiveChallenge (..)
+  ( ActiveChallenge (..)
+  , CardStack (..)
   , ChallengeSource (..)
   , GameEnv (..)
   , GameEvent (..)
@@ -81,6 +81,7 @@ mkConsequence consName sev pass =
         , passive = pass
         , effects = Nothing
         , severity = sev
+        , defeatsActor = False
         , notes = Nothing
         , rules = parsedRule
         }
@@ -93,7 +94,7 @@ test_export_trace =
         let wolfId = UUID.toText (mkId 1)
             vallhachId = UUID.toText (mkId 2)
             wolfCard = Identified (CardInstanceId (mkId 10)) (mkCoreCard "Bite" (Stats 4 2 2))
-            wolfPlan = PStandard (ActionStack wolfCard [])
+            wolfPlan = PStandard (CardStack wolfCard [])
             wolfChal = mkActiveChallenge (ChallengeId (mkId 100)) (CSCard (CardInstanceId (mkId 10))) 18 Red
 
             events =
@@ -152,7 +153,7 @@ test_export_trace =
         let wolfId = UUID.toText (mkId 1)
             vallhachId = UUID.toText (mkId 2)
             wolfCard = Identified (CardInstanceId (mkId 10)) (mkCoreCard "Bite" (Stats 4 2 2))
-            wolfPlan = PStandard (ActionStack wolfCard [])
+            wolfPlan = PStandard (CardStack wolfCard [])
             wolfChal = mkActiveChallenge (ChallengeId (mkId 100)) (CSCard (CardInstanceId (mkId 10))) 18 Red
             defCard1 = Identified (CardInstanceId (mkId 20)) (mkCoreCard "Overheated" (Stats 5 2 2))
             defCard2 = Identified (CardInstanceId (mkId 21)) (mkCoreCard "Fireball" (Stats 3 1 4))
@@ -231,7 +232,7 @@ test_export_trace =
     , testCase "1v1 Target Inference: Infers other combatant when no defense flips yet" $ do
         let wolfId = UUID.toText (mkId 1)
             wolfCard = Identified (CardInstanceId (mkId 10)) (mkCoreCard "Bite" (Stats 4 2 2))
-            wolfPlan = PStandard (ActionStack wolfCard [])
+            wolfPlan = PStandard (CardStack wolfCard [])
             wolfChal = mkActiveChallenge (ChallengeId (mkId 100)) (CSCard (CardInstanceId (mkId 10))) 10 Red
 
             events =

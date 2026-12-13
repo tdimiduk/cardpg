@@ -717,7 +717,7 @@ renderInteractiveRankBoard selectedActorId stagingStateDyn rankMoveStagingDyn ac
                       plannedCount = case planned of
                         Nothing -> 0
                         Just p -> case p of
-                          PStandard (ActionStack _ res) -> 1 + length (res :: [CardInstance CoreCard])
+                          PStandard (CardStack _ res) -> 1 + length (res :: [CardInstance CoreCard])
                           PNarrative (NarrativeStack cs _) -> length (cs :: NonEmpty (CardInstance CoreCard))
                           PPass -> 0
                           PExploration _ -> 0
@@ -839,7 +839,7 @@ renderInteractiveGridBoard selectedActorId actorsMapDyn phaseDyn = do
                 plannedCount = case planned of
                   Nothing -> 0
                   Just p -> case p of
-                    PStandard (ActionStack _ res) -> 1 + length (res :: [CardInstance CoreCard])
+                    PStandard (CardStack _ res) -> 1 + length (res :: [CardInstance CoreCard])
                     PNarrative (NarrativeStack cs _) -> length (cs :: NonEmpty (CardInstance CoreCard))
                     PPass -> 0
                     PExploration _ -> 0

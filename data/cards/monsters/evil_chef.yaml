@@ -26,8 +26,6 @@ deck:
 items: []
 name: Evil Chef
 nature:
-- defense: 2
-  name: Evil Chef
-  resilience: 2
+- name: Evil Chef
 tags:
 - monster

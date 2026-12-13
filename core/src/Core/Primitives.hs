@@ -14,11 +14,14 @@ import Data.Aeson
   , FromJSONKey
   , ToJSON (..)
   , ToJSONKey
+  , Value (..)
+  , genericParseJSON
   , genericToJSON
   , withObject
   , (.:)
   )
-import Data.Aeson.TH (deriveJSON)
+import Data.Aeson.TH (deriveJSON, deriveToJSON)
+import Data.Text qualified as T
 import Data.UUID.Types (UUID)
 import GHC.Generics (Generic)
 import System.Random.Stateful (Uniform (..), uniformM)
@@ -65,10 +68,19 @@ data EquipSlot = SlotMainHand | SlotOffHand | SlotBody | SlotAccessory | SlotUns
 
 $(deriveJSON cardpgJsonDef ''EquipSlot)
 
-data CardLocation = LocationHand | LocationDiscard | LocationDeck
+data CardLocation = LocationHand | LocationExpended | LocationDeck
   deriving stock (Show, Eq, Ord, Generic)
 
-$(deriveJSON (cardpgJsonOptions "Location") ''CardLocation)
+$(deriveToJSON (cardpgJsonOptions "Location") ''CardLocation)
+
+instance FromJSON CardLocation where
+  parseJSON (String s) = case T.toLower s of
+    "hand" -> pure LocationHand
+    "expended" -> pure LocationExpended
+    "discard" -> pure LocationExpended
+    "deck" -> pure LocationDeck
+    _ -> fail $ "Unknown CardLocation: " ++ T.unpack s
+  parseJSON v = genericParseJSON (cardpgJsonOptions "Location") v
 
 newtype ChallengeId = ChallengeId UUID
   deriving stock (Show, Eq, Ord)

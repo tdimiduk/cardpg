@@ -90,7 +90,7 @@ concludeRound
   :: GameState
   -> State StdGen (GameState, [StateUpdate], [ActorGameEvent], [LogPayload])
 concludeRound game = case game.playMode of
-  ModeExploration -> concludeExplorationRound game
+  ModeAdventuring -> concludeExplorationRound game
   ModeCrisis -> do
     (g, us, evs) <- concludeCrisisRound game
     pure (g, us, evs, [])
@@ -107,23 +107,23 @@ concludeCrisisRound game = foldM step (game, [], []) (Map.keys game.actors)
       (maybeMoveEvents, gAfterMove) <- runActorAction actorId Logic.applyPlannedMove gAfterDefense
       let movEvents = maybe [] (map (ActorGameEvent (Just actorId))) maybeMoveEvents
 
-      -- 3. Discard Planned Actions
-      (maybeDiscardEvents, gAfterDiscard) <- runActorAction actorId Logic.discardPlannedActions gAfterMove
-      let disEvents = maybe [] (map (ActorGameEvent (Just actorId))) maybeDiscardEvents
+      -- 3. Expend Planned Actions
+      (maybeExpendEvents, gAfterExpend) <- runActorAction actorId Logic.expendPlannedActions gAfterMove
+      let disEvents = maybe [] (map (ActorGameEvent (Just actorId))) maybeExpendEvents
 
       -- 4. Draw Cards
       (maybeDrawEvents, gAfterDraw) <-
-        case Map.lookup actorId gAfterDiscard.actors of
+        case Map.lookup actorId gAfterExpend.actors of
           Just actor
             | not (Logic.isDefeated actor) ->
-                runActorAction actorId (Logic.drawCard >> Logic.drawCard) gAfterDiscard
-          _ -> return (Nothing, gAfterDiscard)
+                runActorAction actorId (Logic.drawCard >> Logic.drawCard) gAfterExpend
+          _ -> return (Nothing, gAfterExpend)
       let drwEvents = maybe [] (map (ActorGameEvent (Just actorId))) maybeDrawEvents
 
       let hasUpdates =
             isJust maybeDefenseEvents
               || isJust maybeMoveEvents
-              || isJust maybeDiscardEvents
+              || isJust maybeExpendEvents
               || isJust maybeDrawEvents
 
       let allEvents = events ++ defEvents ++ movEvents ++ disEvents ++ drwEvents
@@ -273,7 +273,7 @@ concludeExplorationRound game = do
     flushPC (curG, curUs, curEvs) aid =
       case Map.lookup aid curG.actors of
         Just act | act.actorType == "PC" -> do
-          (mEvs1, g1') <- runActorAction aid Logic.discardPlannedActions curG
+          (mEvs1, g1') <- runActorAction aid Logic.expendPlannedActions curG
           (mEvs2, g2') <- runActorAction aid (Logic.flushVigilanceCycle False) g1'
           let evs =
                 maybe [] (map (ActorGameEvent (Just aid))) mEvs1
@@ -354,7 +354,7 @@ mkChallengeFromExplorationAction ws act = case act.challenge of
 -- | Mode-aware reveal of planned actions.
 revealPlannedActions :: GameState -> State StdGen (GameState, [ActorGameEvent])
 revealPlannedActions game = case game.playMode of
-  ModeExploration -> revealExplorationPlans game
+  ModeAdventuring -> revealExplorationPlans game
   ModeCrisis -> revealCrisisPlannedActions game
 
 revealCrisisPlannedActions :: GameState -> State StdGen (GameState, [ActorGameEvent])
@@ -485,11 +485,11 @@ commitVigilanceToCrisis = do
   modify $ #coreState . #committedVigilance .~ False
   tell [VigilanceCommitted]
 
--- | Reset PC state when leaving crisis mode: discard hand and sync vigilance pool to dial.
+-- | Reset PC state when leaving crisis mode: expend hand and sync vigilance pool to dial.
 resetPCToExploration :: (RandomGen g) => GameM g ()
 resetPCToExploration = do
   handCards <- use (#coreState . #hand)
-  modify $ #coreState . #discard %~ (handCards ++)
+  modify $ #coreState . #expended %~ (handCards ++)
   modify $ #coreState . #hand .~ []
   modify $ #coreState . #planned .~ Nothing
   modify $ #coreState . #revealed .~ Nothing
@@ -523,7 +523,7 @@ freshActorState template actName x y mHandSize = do
           template.coreState
             { deck = finalDeck
             , hand = finalHand
-            , discard = []
+            , expended = []
             , planned = Nothing
             , defending = Nothing
             , revealed = Nothing
@@ -664,7 +664,7 @@ transitionToExploration game = do
       g2 =
         g1
           & #actors .~ remainingActors
-          & #playMode .~ ModeExploration
+          & #playMode .~ ModeAdventuring
           & #phase .~ Planning
           & #mapMode .~ Nothing
 

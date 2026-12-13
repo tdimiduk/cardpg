@@ -14,13 +14,16 @@ import Test.Tasty.HUnit (assertBool, testCase, (@?=))
 
 import Api.Request (ApiRequest (..))
 import Api.Types (Phase (..), PlayMode (..))
+import Core.Card (ConsequenceCard (..))
 import Core.Card.Exploration (LocationId (..))
+import Core.NonEmptyText (unsafeNonEmptyText)
 import Core.State
-  ( ActionStack (..)
-  , ActorState (..)
+  ( ActorState (..)
   , BattleRank (..)
+  , CardStack (..)
   , CoreCardState (..)
   , ExplorationFocus (..)
+  , GameEnv (..)
   , MapMode (..)
   , PlannedAction (..)
   , SpatialState (..)
@@ -48,7 +51,7 @@ test_mode_transition =
           modPath <- resolvePath "data/modules/crag_gallows"
           (initGame, gen0) <- loadScenario modPath (Just 42)
 
-          initGame.playMode @?= ModeExploration
+          initGame.playMode @?= ModeAdventuring
           Map.size initGame.actors @?= 1
           let (valId, vallhach) = head (Map.toList initGame.actors)
           vallhach.coreState.hand @?= []
@@ -97,7 +100,7 @@ test_mode_transition =
             [l] -> do
               assertBool "Lookout auto-planned" (isJust l.coreState.planned)
               case l.coreState.planned of
-                Just (PStandard (ActionStack _ res)) -> (1 + length res) @?= 3
+                Just (PStandard (CardStack _ res)) -> (1 + length res) @?= 3
                 _ -> assertBool "Expected PStandard action" False
               l.spatial.rank @?= Just FrontRank
             _ -> assertBool "Lookout missing" False
@@ -106,7 +109,7 @@ test_mode_transition =
             [s] -> do
               assertBool "Sentry auto-planned" (isJust s.coreState.planned)
               case s.coreState.planned of
-                Just (PStandard (ActionStack _ res)) -> (1 + length res) @?= 3
+                Just (PStandard (CardStack _ res)) -> (1 + length res) @?= 3
                 _ -> assertBool "Expected PStandard action" False
               s.spatial.rank @?= Just FrontRank
             _ -> assertBool "Sentry missing" False
@@ -132,9 +135,9 @@ test_mode_transition =
 
         -- Now manually transition back to Exploration mode
         let ((expGame, updatesRes, events, logs), gen2) =
-              runState (processCommand (TransitionMode ModeExploration) crisisGame) gen1
+              runState (processCommand (TransitionMode ModeAdventuring) crisisGame) gen1
 
-        expGame.playMode @?= ModeExploration
+        expGame.playMode @?= ModeAdventuring
         expGame.phase @?= Planning
         expGame.mapMode @?= Nothing
 
@@ -161,9 +164,27 @@ test_mode_transition =
         let hostileIds = [aid | (aid, a) <- Map.toList crisisGame.actors, a.actorType /= "PC"]
         length hostileIds @?= 2
 
-        -- Defeat the first hostile with severity 3 consequence
+        let takenOutCard =
+              ConsequenceCard
+                { name = unsafeNonEmptyText "Taken Out"
+                , tags = Nothing
+                , passive = Nothing
+                , effects = Nothing
+                , severity = 3
+                , defeatsActor = True
+                , notes = Nothing
+                , rules = Nothing
+                }
+            crisisGameWithCons =
+              crisisGame
+                { env = crisisGame.env{consequenceCardTemplates = Map.singleton "Taken Out" takenOutCard}
+                }
+
+        -- Defeat the first hostile with a defeating consequence
         let ((gameAfterDefeat1, _, _, _), gen2) =
-              runState (processCommand (AddConsequence (head hostileIds) (Just 3) Nothing) crisisGame) gen1
+              runState
+                (processCommand (AddConsequence (head hostileIds) (Just 3) Nothing) crisisGameWithCons)
+                gen1
         -- First hostile defeated, but second is still alive -> still in crisis mode
         gameAfterDefeat1.playMode @?= ModeCrisis
 
@@ -171,8 +192,8 @@ test_mode_transition =
         let ((gameAfterDefeat2, _, _, _), gen3) =
               runState (processCommand (AddConsequence (last hostileIds) (Just 3) Nothing) gameAfterDefeat1) gen2
 
-        -- All hostiles defeated -> automatically transitions to ModeExploration!
-        gameAfterDefeat2.playMode @?= ModeExploration
+        -- All hostiles defeated -> automatically transitions to ModeAdventuring!
+        gameAfterDefeat2.playMode @?= ModeAdventuring
         gameAfterDefeat2.mapMode @?= Nothing
         Map.size gameAfterDefeat2.actors @?= 1
         case Map.elems gameAfterDefeat2.actors of

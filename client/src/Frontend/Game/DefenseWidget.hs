@@ -13,17 +13,14 @@ module Frontend.Game.DefenseWidget
 import Control.Monad (forM_)
 import Data.Maybe (isJust)
 import Data.Text (Text)
-import Data.Text qualified as T
 import Reflex.Dom.Core hiding (button)
 
 import Api.Types (PlayMode (..))
 import Core.Card (CardInstance, CoreCard (..), Identified (..))
-import Core.Keyword (keywordToText)
 import Core.Logic.Combat
   ( computeDefenseForChallenge
   , computeNextSeverity
   , computeResilience
-  , getActiveTableCards
   )
 import Core.NonEmptyText (getRawText)
 import Core.State
@@ -35,9 +32,6 @@ import Core.State
   , CoreCardState (..)
   , DefenseDetails (..)
   , TableState (..)
-  , tableCardDefense
-  , tableCardName
-  , tableCardTags
   )
 import Core.Stats (Stats (..))
 import Core.Time (canonicalDurationText, fromMinutes, toMinutes)
@@ -393,39 +387,16 @@ challengeBannerContent targetDyn = do
               text "By: "
               text t.attackerName
 
--- | Pure helper to compute defense breakdown description based on active challenge tags and gear.
+-- | Pure helper to compute defense breakdown description (temporary bridge until Thread 2).
 describeDefenseSource :: Maybe ActiveChallenge -> TableState -> (Int, Text)
 describeDefenseSource mChallenge tblSt =
   let finalDef = computeDefenseForChallenge mChallenge tblSt
-      activeCards = getActiveTableCards tblSt
    in case mChallenge of
         Just ch -> case ch.challengeDomain of
-          CombatTrauma ->
-            let armorCards = filter (\c -> tableCardDefense c > Just 0) activeCards
-             in case armorCards of
-                  (c : _) -> (finalDef, "Armor: " <> getRawText (tableCardName c))
-                  [] -> (finalDef, "Innate Defense Baseline")
-          PhysicalLabor tags ->
-            describeTagDefense tags activeCards finalDef
-          EnvironmentalHazard tags ->
-            describeTagDefense tags activeCards finalDef
-        Nothing -> (finalDef, "Base Defense")
-  where
-    describeTagDefense reqTags activeCards finalDef
-      | null reqTags = (finalDef, "Innate Baseline (1)")
-      | otherwise =
-          let normReq = map normalizeTag reqTags
-              cardMatches tc =
-                case tableCardTags tc of
-                  Nothing -> False
-                  Just kws -> any (\ct -> normalizeTag (keywordToText ct) `elem` normReq) kws
-              matchingCards = filter cardMatches activeCards
-              matchingWithDef = filter (\c -> tableCardDefense c > Just 1) matchingCards
-           in case matchingWithDef of
-                (c : _) -> (finalDef, "Tool/Gear: " <> getRawText (tableCardName c))
-                [] -> (finalDef, "Innate Baseline: 1 (No matching tool tags)")
-
-    normalizeTag = T.toLower . T.filter (\c -> c /= '[' && c /= ']' && c /= ' ')
+          CombatTrauma -> (finalDef, "Default Severity Table")
+          PhysicalLabor _ -> (finalDef, "Default Severity Table")
+          EnvironmentalHazard _ -> (finalDef, "Default Severity Table")
+        Nothing -> (finalDef, "Default Severity Table")
 
 -- | Defense stats breakdown panel, computed client-side from core logic.
 defenseStatsContent
@@ -595,7 +566,7 @@ defenseActionBar targetDyn actorDyn playModeDyn = do
   let nextSevDyn = ffor actorDyn (computeNextSeverity . (.tableState))
       cidDyn = fmap (\t -> t.challenge.id) targetDyn
       canCommitVigilanceDyn = ffor2 playModeDyn actorDyn $ \pm as ->
-        pm == ModeExploration
+        pm == ModeAdventuring
           && (not (null as.coreState.vigilancePool) || isJust as.coreState.readiedCard)
       vigilanceCountDyn = ffor actorDyn $ \as ->
         length as.coreState.vigilancePool + maybe 0 (const 1) as.coreState.readiedCard
@@ -697,7 +668,7 @@ defenseFooter targetDyn playModeDyn = do
     $ do
       abortEvts <-
         dyn $ ffor2 playModeDyn targetDyn $ \pm target ->
-          if pm == ModeExploration
+          if pm == ModeAdventuring
             then do
               abClick <-
                 button

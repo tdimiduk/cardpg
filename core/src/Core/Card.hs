@@ -5,8 +5,12 @@ module Core.Card
   ( module Core.Rules
   , module Core.Keyword
   , Stats (..)
-  , DefenseProfile (..)
-  , emptyDefenseProfile
+  , SeverityBand (..)
+  , SeverityTable (..)
+  , defaultSeverityTable
+  , lookupSeverityTable
+  , severityLabel
+  , formatSeverityTable
   , CoreCard (..)
   , ItemCard (..)
   , NatureCard (..)
@@ -31,7 +35,6 @@ module Core.Card
   , customCardCategoryText
   , customCardIdText
   , customCardFingerprint
-  , GeneralActionDef (..)
   , EncounterMechanics (..)
   , Identified (..)
   , CardInstance
@@ -41,12 +44,13 @@ module Core.Card
   ) where
 
 import Control.Applicative ((<|>))
-import Control.Lens ((&), (.~), (?~))
+import Control.Lens ((&), (?~))
 import Data.Aeson
   ( FromJSON (..)
   , ToJSON (..)
   , Value (..)
   , withObject
+  , (.!=)
   , (.:)
   , (.:?)
   )
@@ -54,7 +58,7 @@ import Data.Aeson.KeyMap qualified as KM
 import Data.Aeson.TH (deriveJSON)
 import Data.Char (isAlphaNum, ord, toLower)
 import Data.Generics.Labels ()
-import Data.List (nub)
+import Data.List (find, nub)
 import Data.List.NonEmpty (NonEmpty)
 import Data.List.NonEmpty qualified as NE
 import Data.Map.Strict (Map)
@@ -71,21 +75,108 @@ import Core.Primitives (CardInstanceId, Identified (..))
 import Core.RichText (RichText)
 import Core.Rules
 
-import Core.Stats (ResourceType (..), Stats (..))
+import Core.Stats (Stats (..))
 
 type CardInstance a = Identified CardInstanceId a
 
-data DefenseProfile = DefenseProfile
-  { defense :: Maybe Int
-  , resilience :: Maybe Int
-  , burden :: Maybe Int
+-- | A single band in a Severity Table: flipped card counts from `minFlips`
+-- up to `maxFlips` (Nothing = open-ended "+") map to `severity`
+-- (0 = None, 1 = Minor, 2 = Moderate, 3 = Severe, 4+ = Catastrophic).
+data SeverityBand = SeverityBand
+  { minFlips :: Int
+  , maxFlips :: Maybe Int
+  , severity :: Int
   }
   deriving stock (Eq, Show, Generic)
 
-$(deriveJSON cardpgJsonDef ''DefenseProfile)
+instance ToJSON SeverityBand where
+  toJSON b =
+    Object $
+      KM.fromList $
+        catMaybes
+          [ Just ("min_flips", toJSON b.minFlips)
+          , ("max_flips",) . toJSON <$> b.maxFlips
+          , Just ("severity", toJSON b.severity)
+          ]
 
-emptyDefenseProfile :: DefenseProfile
-emptyDefenseProfile = DefenseProfile Nothing Nothing Nothing
+instance FromJSON SeverityBand where
+  parseJSON = withObject "SeverityBand" $ \o -> do
+    minFlips <- o .: "min_flips" <|> o .: "minFlips"
+    maxFlips <- o .:? "max_flips" <|> o .:? "maxFlips"
+    severity <- o .: "severity"
+    pure SeverityBand{..}
+
+-- | Structured Severity Table carried by armor, nature, or talent table cards
+-- to remap flipped-card counts to modified Consequence Severities.
+data SeverityTable = SeverityTable
+  { bands :: [SeverityBand]
+  , appliesTo :: Maybe (NonEmpty Keyword)
+  -- ^ Optional domain/tag filter (e.g., Physical, Slash). Nothing = applies to all challenges.
+  }
+  deriving stock (Eq, Show, Generic)
+
+instance ToJSON SeverityTable where
+  toJSON t =
+    Object $
+      KM.fromList $
+        catMaybes
+          [ Just ("bands", toJSON t.bands)
+          , ("applies_to",) . toJSON <$> t.appliesTo
+          ]
+
+instance FromJSON SeverityTable where
+  parseJSON = withObject "SeverityTable" $ \o -> do
+    bands <- o .: "bands"
+    appliesTo <- o .:? "applies_to" <|> o .:? "appliesTo"
+    pure SeverityTable{..}
+
+-- | Default 1:1 Severity Table (1 Minor, 2 Moderate, 3 Severe, 4+ Catastrophic).
+defaultSeverityTable :: SeverityTable
+defaultSeverityTable =
+  SeverityTable
+    { bands =
+        [ SeverityBand 1 (Just 1) 1
+        , SeverityBand 2 (Just 2) 2
+        , SeverityBand 3 (Just 3) 3
+        , SeverityBand 4 Nothing 4
+        ]
+    , appliesTo = Nothing
+    }
+
+-- | Look up the resulting Severity for a given number of flipped cards.
+-- Returns 0 if flips <= 0; falls back to `flips` if no band matches.
+lookupSeverityTable :: SeverityTable -> Int -> Int
+lookupSeverityTable tbl flips
+  | flips <= 0 = 0
+  | otherwise =
+      case find matchesBand tbl.bands of
+        Just b -> max 0 b.severity
+        Nothing -> flips
+  where
+    matchesBand b =
+      flips >= b.minFlips && maybe True (flips <=) b.maxFlips
+
+-- | Human-readable label for a numeric Severity.
+severityLabel :: Int -> Text
+severityLabel n
+  | n <= 0 = "None"
+  | n == 1 = "Minor"
+  | n == 2 = "Moderate"
+  | n == 3 = "Severe"
+  | otherwise = "Catastrophic"
+
+-- | Render a SeverityTable as compact text (e.g., "1–2 Minor · 3–4 Moderate · 5+ Severe").
+formatSeverityTable :: SeverityTable -> Text
+formatSeverityTable tbl =
+  T.intercalate " · " (map formatBand tbl.bands)
+  where
+    formatBand b =
+      let rangeTxt = case b.maxFlips of
+            Nothing -> T.pack (show b.minFlips) <> "+"
+            Just hi
+              | hi == b.minFlips -> T.pack (show b.minFlips)
+              | otherwise -> T.pack (show b.minFlips) <> "–" <> T.pack (show hi)
+       in rangeTxt <> " " <> severityLabel b.severity
 
 mergeTags :: Maybe (NonEmpty Keyword) -> Maybe (NonEmpty Keyword) -> Maybe (NonEmpty Keyword)
 mergeTags Nothing Nothing = Nothing
@@ -119,7 +210,7 @@ $(deriveJSON cardpgJsonDef ''CoreCard)
 data ItemCard = ItemCard
   { name :: NonEmptyText
   , tags :: Maybe (NonEmpty Keyword)
-  , defenses :: DefenseProfile
+  , severityTable :: Maybe SeverityTable
   , portions :: Maybe Int
   , passive :: Maybe Text
   , rules :: Maybe (NonEmpty Rule)
@@ -129,20 +220,17 @@ data ItemCard = ItemCard
 
 instance ToJSON ItemCard where
   toJSON item =
-    let defObj = case toJSON item.defenses of
-          Object o -> o
-          _ -> KM.empty
-        base =
-          KM.fromList $
-            catMaybes
-              [ Just ("name", toJSON item.name)
-              , ("tags",) . toJSON <$> item.tags
-              , ("portions",) . toJSON <$> item.portions
-              , ("passive",) . toJSON <$> item.passive
-              , ("rules",) . toJSON <$> item.rules
-              , ("flavor",) . toJSON <$> item.flavor
-              ]
-     in Object (KM.union base defObj)
+    Object $
+      KM.fromList $
+        catMaybes
+          [ Just ("name", toJSON item.name)
+          , ("tags",) . toJSON <$> item.tags
+          , ("severity_table",) . toJSON <$> item.severityTable
+          , ("portions",) . toJSON <$> item.portions
+          , ("passive",) . toJSON <$> item.passive
+          , ("rules",) . toJSON <$> item.rules
+          , ("flavor",) . toJSON <$> item.flavor
+          ]
 
 instance FromJSON ItemCard where
   parseJSON = withObject "ItemCard" $ \o -> do
@@ -150,19 +238,19 @@ instance FromJSON ItemCard where
     mTags <- o .:? "tags"
     mTraits <- o .:? "traits"
     let tags = mergeTags mTags mTraits
-    defenses <- parseJSON (Object o)
+    severityTable <- o .:? "severity_table" <|> o .:? "severityTable"
     portions <- o .:? "portions"
     passive <- o .:? "passive"
     rules <- o .:? "rules"
     flavor <- o .:? "flavor"
-    pure $ ItemCard name tags defenses portions passive rules flavor
+    pure $ ItemCard name tags severityTable portions passive rules flavor
 
 emptyItemCard :: NonEmptyText -> ItemCard
 emptyItemCard n =
   ItemCard
     { name = n
     , tags = Nothing
-    , defenses = emptyDefenseProfile
+    , severityTable = Nothing
     , portions = Nothing
     , passive = Nothing
     , rules = Nothing
@@ -184,11 +272,11 @@ emptyCoreCard n s =
 withCost :: Int -> CoreCard -> CoreCard
 withCost c card = card & (#cost ?~ c)
 
--- | Represents Innate Characteristics (Species, Natural Resilience).
+-- | Represents Innate Characteristics (Species, Natural Traits).
 data NatureCard = NatureCard
   { name :: NonEmptyText
   , tags :: Maybe (NonEmpty Keyword)
-  , defenses :: DefenseProfile
+  , severityTable :: Maybe SeverityTable
   , passive :: Maybe Text
   , flavor :: Maybe RichText
   }
@@ -196,18 +284,15 @@ data NatureCard = NatureCard
 
 instance ToJSON NatureCard where
   toJSON nature =
-    let defObj = case toJSON nature.defenses of
-          Object o -> o
-          _ -> KM.empty
-        base =
-          KM.fromList $
-            catMaybes
-              [ Just ("name", toJSON nature.name)
-              , ("tags",) . toJSON <$> nature.tags
-              , ("passive",) . toJSON <$> nature.passive
-              , ("flavor",) . toJSON <$> nature.flavor
-              ]
-     in Object (KM.union base defObj)
+    Object $
+      KM.fromList $
+        catMaybes
+          [ Just ("name", toJSON nature.name)
+          , ("tags",) . toJSON <$> nature.tags
+          , ("severity_table",) . toJSON <$> nature.severityTable
+          , ("passive",) . toJSON <$> nature.passive
+          , ("flavor",) . toJSON <$> nature.flavor
+          ]
 
 instance FromJSON NatureCard where
   parseJSON = withObject "NatureCard" $ \o -> do
@@ -215,16 +300,16 @@ instance FromJSON NatureCard where
     mTags <- o .:? "tags"
     mTraits <- o .:? "traits"
     let tags = mergeTags mTags mTraits
-    defenses <- parseJSON (Object o)
+    severityTable <- o .:? "severity_table" <|> o .:? "severityTable"
     passive <- o .:? "passive"
     flavor <- o .:? "flavor"
-    pure $ NatureCard name tags defenses passive flavor
+    pure $ NatureCard name tags severityTable passive flavor
 
 -- | Represents Learned Skills/Training (Proficiencies, Feats).
 data TalentCard = TalentCard
   { name :: NonEmptyText
   , tags :: Maybe (NonEmpty Keyword)
-  , defenses :: DefenseProfile
+  , severityTable :: Maybe SeverityTable
   , passive :: Maybe Text
   , flavor :: Maybe RichText
   }
@@ -232,18 +317,15 @@ data TalentCard = TalentCard
 
 instance ToJSON TalentCard where
   toJSON talent =
-    let defObj = case toJSON talent.defenses of
-          Object o -> o
-          _ -> KM.empty
-        base =
-          KM.fromList $
-            catMaybes
-              [ Just ("name", toJSON talent.name)
-              , ("tags",) . toJSON <$> talent.tags
-              , ("passive",) . toJSON <$> talent.passive
-              , ("flavor",) . toJSON <$> talent.flavor
-              ]
-     in Object (KM.union base defObj)
+    Object $
+      KM.fromList $
+        catMaybes
+          [ Just ("name", toJSON talent.name)
+          , ("tags",) . toJSON <$> talent.tags
+          , ("severity_table",) . toJSON <$> talent.severityTable
+          , ("passive",) . toJSON <$> talent.passive
+          , ("flavor",) . toJSON <$> talent.flavor
+          ]
 
 instance FromJSON TalentCard where
   parseJSON = withObject "TalentCard" $ \o -> do
@@ -251,30 +333,15 @@ instance FromJSON TalentCard where
     mTags <- o .:? "tags"
     mTraits <- o .:? "traits"
     let tags = mergeTags mTags mTraits
-    defenses <- parseJSON (Object o)
+    severityTable <- o .:? "severity_table" <|> o .:? "severityTable"
     passive <- o .:? "passive"
     flavor <- o .:? "flavor"
-    pure $ TalentCard name tags defenses passive flavor
-
--- | Represents a General Action / Skill Check.
-data GeneralActionDef = GeneralActionDef
-  { name :: Text
-  , description :: Text
-  , attribute :: ResourceType
-  -- ^ The Color (Red/Yellow/Blue)
-  , difficulty :: Int
-  -- ^ The Strength required
-  }
-  deriving stock (Eq, Show, Generic)
-
-$(deriveJSON cardpgJsonDef ''GeneralActionDef)
+    pure $ TalentCard name tags severityTable passive flavor
 
 -- | Structured Mechanics for Encounters.
 data EncounterMechanics = EncounterMechanics
   { combat :: Maybe (NonEmpty Text)
   -- ^ List of Enemy IDs
-  , challenges :: Maybe (NonEmpty GeneralActionDef)
-  -- ^ List of General Actions/Checks
   , effects :: Maybe (NonEmpty Text)
   -- ^ Narrative effects
   }
@@ -301,12 +368,38 @@ data ConsequenceCard = ConsequenceCard
   , passive :: Maybe Text
   , effects :: Maybe (NonEmpty Text)
   , severity :: Int
+  , defeatsActor :: Bool
   , notes :: Maybe Text
   , rules :: Maybe (NonEmpty Rule)
   }
   deriving stock (Eq, Show, Generic)
 
-$(deriveJSON cardpgJsonDef ''ConsequenceCard)
+instance ToJSON ConsequenceCard where
+  toJSON c =
+    Object $
+      KM.fromList $
+        catMaybes
+          [ Just ("name", toJSON c.name)
+          , ("tags",) . toJSON <$> c.tags
+          , ("passive",) . toJSON <$> c.passive
+          , ("effects",) . toJSON <$> c.effects
+          , Just ("severity", toJSON c.severity)
+          , if c.defeatsActor then Just ("defeats_actor", toJSON True) else Nothing
+          , ("notes",) . toJSON <$> c.notes
+          , ("rules",) . toJSON <$> c.rules
+          ]
+
+instance FromJSON ConsequenceCard where
+  parseJSON = withObject "ConsequenceCard" $ \o -> do
+    name <- o .: "name"
+    tags <- o .:? "tags"
+    passive <- o .:? "passive"
+    effects <- o .:? "effects"
+    severity <- o .: "severity"
+    defeatsActor <- (o .:? "defeats_actor" <|> o .:? "defeatsActor") .!= False
+    notes <- o .:? "notes"
+    rules <- o .:? "rules"
+    pure ConsequenceCard{..}
 
 -- | Rules status indicating currency of the card's rules text.
 data RulesStatus = RulesCurrent | RulesOutdated | RulesExperimental

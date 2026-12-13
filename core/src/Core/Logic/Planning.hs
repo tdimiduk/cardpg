@@ -8,7 +8,7 @@ module Core.Logic.Planning
   , planAction
   , planNarrative
   , cancelPlan
-  , discardPlannedActions
+  , expendPlannedActions
   , revealPlannedActions
   , endDefense
   , passAction
@@ -35,9 +35,9 @@ import Core.Logic.Combat (attackAction, computeDefenseDetails)
 import Core.Logic.Monad (GameM (..), liftRandom)
 import Core.Primitives (CardInstanceId (..))
 import Core.State
-  ( ActionStack (..)
-  , ActiveDefense (..)
+  ( ActiveDefense (..)
   , BattleRank (..)
+  , CardStack (..)
   , CoreCardState (..)
   , ExplorationIntent (..)
   , GameEvent (..)
@@ -84,7 +84,7 @@ applyPlannedMove = do
     Just (newRank, card) -> do
       modify $ #spatial . lens (.rank) (\s v -> s{rank = v}) ?~ newRank
       modify $ #plannedRank .~ Nothing
-      modify $ #coreState . #discard %~ (card :)
+      modify $ #coreState . #expended %~ (card :)
       tell [ActorRankMoved newRank]
 
 data PlanValidation
@@ -95,7 +95,7 @@ data PlanValidation
 
 validateStandardPlan :: CardInstance CoreCard -> [CardInstance CoreCard] -> PlanValidation
 validateStandardPlan actionCard resourceCards =
-  let plan = PStandard (ActionStack actionCard resourceCards)
+  let plan = PStandard (CardStack actionCard resourceCards)
       cost = maybe 0 (\c -> fromMaybe 0 c.cost) (Just actionCard.content)
       provided = length resourceCards
    in if provided == cost
@@ -213,8 +213,8 @@ revealPlannedActions = do
       tell [ActionRevealed plan revealedEffect]
       modify $ #coreState . #revealed ?~ revealedEffect
 
-discardPlannedActions :: GameM g ()
-discardPlannedActions = plannedActionTo #discard PlanCanceled
+expendPlannedActions :: GameM g ()
+expendPlannedActions = plannedActionTo #expended PlanCanceled
 
 endDefense :: GameM g ()
 endDefense = do
@@ -226,7 +226,7 @@ endDefense = do
       let defenseDetails = computeDefenseDetails state
 
       modify $ #coreState . #defending .~ Nothing
-      modify $ #coreState . #discard %~ (stack ++)
+      modify $ #coreState . #expended %~ (stack ++)
 
       -- We need to reconstruct ActiveDefense from state or use what we matched
       -- 'stack' is just cards. 'defending' in state is 'Maybe ActiveDefense'

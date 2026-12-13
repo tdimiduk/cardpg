@@ -26,10 +26,8 @@ deck:
 items: []
 name: Goblin
 nature:
-- defense: 2
-  name: Goblin
+- name: Goblin
   passive: All attacks copy per goblin
-  resilience: 2
   tags:
   - Sword
 tags:

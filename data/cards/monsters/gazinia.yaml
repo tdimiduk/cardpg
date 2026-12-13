@@ -26,10 +26,8 @@ deck:
 items: []
 name: Gazinia
 nature:
-- defense: 2
-  name: Gazinia
+- name: Gazinia
   passive: Can turn invisible
-  resilience: 2
   tags:
   - water
   - claws

@@ -119,7 +119,7 @@ loadModuleScenarioWithCatalog catalog path maybeSeed = do
 
   let initialGame =
         (emptyGame env)
-          { playMode = ModeExploration
+          { playMode = ModeAdventuring
           , worldState = Just worldSt
           , mapMode = Nothing
           }

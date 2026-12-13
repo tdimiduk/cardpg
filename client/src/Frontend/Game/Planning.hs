@@ -21,7 +21,7 @@ import Reflex
 import Core.Card (Identified (..))
 import Core.Logic.Planning (PlanValidation (..), validateStandardPlan)
 import Core.Primitives (CardInstanceId)
-import Core.State (ActionStack (..), ActorState (..), BattleRank, CoreCardState (..))
+import Core.State (ActorState (..), BattleRank, CardStack (..), CoreCardState (..))
 
 -- Structural safety: An active staging state MUST have a strict action card
 data StagingState = StagingState
@@ -84,16 +84,16 @@ mkPlanBuilderLogic mInitialStaging actorState actionClick resourceClick clearCli
 
   return (currentStaging, validation)
 
--- | Safely build the ActionStack for staging mode
+-- | Safely build the CardStack for staging mode
 -- Returns Nothing if the staged action card is not in hand
-buildStagingStack :: ActorState -> Maybe StagingState -> Maybe ActionStack
+buildStagingStack :: ActorState -> Maybe StagingState -> Maybe CardStack
 buildStagingStack actor = \case
   Nothing -> Nothing
   Just staging -> do
     let actId = staging.stagedActionId
     actCard <- find (\(Identified i _) -> i == actId) actor.coreState.hand
     let resources = filter (\(Identified i _) -> i `Set.member` staging.stagedResourceIds) actor.coreState.hand
-    return $ ActionStack actCard resources
+    return $ CardStack actCard resources
 
 validateStaging :: ActorState -> Maybe StagingState -> PlanValidation
 validateStaging actor st =

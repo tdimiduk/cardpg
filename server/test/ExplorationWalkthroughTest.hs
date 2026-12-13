@@ -59,7 +59,7 @@ test_exploration_walkthrough =
           (initGame, gen0) <- loadScenario modPath (Just 42)
 
           -- 1. Initial State: haven_crow_roost
-          initGame.playMode @?= ModeExploration
+          initGame.playMode @?= ModeAdventuring
           initGame.phase @?= Planning
           initGame.roundNumber @?= 1
 
@@ -88,7 +88,7 @@ test_exploration_walkthrough =
 
           let ((gAfterTravelStart, _, _, _), gen3) =
                 runState (processCommand EndRound gRes1) gen2
-          gAfterTravelStart.playMode @?= ModeExploration
+          gAfterTravelStart.playMode @?= ModeAdventuring
           gAfterTravelStart.phase @?= Planning
 
           case gAfterTravelStart.worldState of
@@ -125,13 +125,13 @@ test_exploration_walkthrough =
             "Fatigue status card added to discard"
             ( any
                 (\(Identified _ (c :: CoreCard)) -> c.name == unsafeNonEmptyText "Fatigue")
-                valFatigued.coreState.discard
+                valFatigued.coreState.expended
             )
 
           -- Conclude pace: travel completes, party arrives at site_timber_cut, time advances by 45 min
           let ((gAfterPace, _, _, _), gen8) =
                 runState (processCommand EndRound gWithFatigue) gen7
-          gAfterPace.playMode @?= ModeExploration
+          gAfterPace.playMode @?= ModeAdventuring
           gAfterPace.phase @?= Planning
 
           case gAfterPace.worldState of
@@ -177,7 +177,7 @@ test_exploration_walkthrough =
           -- End breach resolution: unblocks exit, advances 1 min, Loud triggers clock draw
           let ((gAfterBreach, _, _, _), gen14) =
                 runState (processCommand EndRound gResBreach) gen13
-          gAfterBreach.playMode @?= ModeExploration
+          gAfterBreach.playMode @?= ModeAdventuring
 
           case gAfterBreach.worldState of
             Nothing -> assertBool "Missing worldState after breach" False

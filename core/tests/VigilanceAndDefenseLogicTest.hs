@@ -17,19 +17,10 @@ import Core.Card
   ( CardInstance
   , ConsequenceCard (..)
   , CoreCard (..)
-  , DefenseProfile (..)
   , Identified (..)
-  , ItemCard (..)
   , emptyCoreCard
-  , emptyDefenseProfile
-  , emptyItemCard
   )
 import Core.Keyword (Keyword, unsafeKeyword)
-import Core.Logic.Combat
-  ( computeDefense
-  , computeDefenseDetails
-  , computeDefenseForChallenge
-  )
 import Core.Logic.Deck
   ( commitVigilancePool
   , flushVigilanceCycle
@@ -48,23 +39,18 @@ import Core.NonEmptyText (getRawText, unsafeNonEmptyText)
 import Core.Primitives
   ( CardInstanceId (..)
   , ChallengeId (..)
-  , EquipSlot (..)
   )
 import Core.State
   ( ActiveChallenge (..)
-  , ActiveDefense (..)
   , ActorState (..)
-  , AssetState (..)
   , ChallengeDomain (..)
   , ChallengeSource (..)
   , CoreCardState (..)
-  , DefenseDetails (..)
   , ExplorationFocus (..)
   , GameEnv (..)
   , GameEvent (..)
   , LightSourceState (..)
   , SpatialState (..)
-  , TableCard (..)
   , TableState (..)
   , TeamworkProgress (..)
   , WorldState (..)
@@ -81,12 +67,6 @@ mkCard n name stats =
       card = emptyCoreCard (unsafeNonEmptyText name) stats
    in Identified cid card
 
-mkItemCard :: Text -> Int -> [Keyword] -> ItemCard
-mkItemCard name def kws =
-  let base = emptyItemCard (unsafeNonEmptyText name)
-      prof = emptyDefenseProfile{defense = Just def}
-   in base{defenses = prof, tags = Just (unsafeKeyword "Equipment" :| kws)}
-
 mkConsCard :: Text -> Int -> [Keyword] -> ConsequenceCard
 mkConsCard name sev kws =
   ConsequenceCard
@@ -97,6 +77,7 @@ mkConsCard name sev kws =
     , passive = Nothing
     , effects = Nothing
     , severity = sev
+    , defeatsActor = False
     , notes = Nothing
     , rules = Nothing
     }
@@ -161,11 +142,11 @@ test_vigilanceAndDefenseLogic =
             assertEqual "Pool filled to dial" 2 (length actorSynced.coreState.vigilancePool)
             assertEqual "Remaining deck size is 1" 1 (length actorSynced.coreState.deck)
 
-            -- Lower dial to 1 and sync: trims excess card to discard
+            -- Lower dial to 1 and sync: trims excess card to expended pile
             let actorDial1 = actorSynced{coreState = actorSynced.coreState{vigilanceDial = 1}}
             let (_, actorTrimmed, _) = runActor mkTestEnv actorDial1 syncVigilanceToDial
             assertEqual "Pool trimmed to 1" 1 (length actorTrimmed.coreState.vigilancePool)
-            assertEqual "Discard has trimmed card" 1 (length actorTrimmed.coreState.discard)
+            assertEqual "Expended pile has trimmed card" 1 (length actorTrimmed.coreState.expended)
         , testCase "searchDeckForReadiedCard moves card to readiedCard slot and replaces prior" $ do
             let c1 = mkCard 1 "Careful Step" (Stats 1 1 0)
                 c2 = mkCard 2 "Quick Reflexes" (Stats 0 2 0)
@@ -177,11 +158,14 @@ test_vigilanceAndDefenseLogic =
             assertEqual "Readied card set to c1" (Just c1.id) (fmap (.id) actor1.coreState.readiedCard)
             assertEqual "Deck reduced to 1" 1 (length actor1.coreState.deck)
 
-            -- Search for c2: prior readied card c1 moves to discard
+            -- Search for c2: prior readied card c1 moves to expended pile
             let (res2, actor2, _) = runActor mkTestEnv actor1 (searchDeckForReadiedCard c2.id)
             assertEqual "Search for second card successful" (Right c2) res2
             assertEqual "Readied card replaced by c2" (Just c2.id) (fmap (.id) actor2.coreState.readiedCard)
-            assertEqual "Prior readied card moved to discard" [c1.id] (map (.id) actor2.coreState.discard)
+            assertEqual
+              "Prior readied card moved to expended pile"
+              [c1.id]
+              (map (.id) actor2.coreState.expended)
         , testCase "commitVigilancePool moves pool and readied card into hand" $ do
             let c1 = mkCard 1 "A" (Stats 1 0 0)
                 c2 = mkCard 2 "B" (Stats 0 1 0)
@@ -201,7 +185,7 @@ test_vigilanceAndDefenseLogic =
             assertEqual "Vigilance pool is cleared" 0 (length actorCommitted.coreState.vigilancePool)
             assertEqual "Readied card is cleared" Nothing actorCommitted.coreState.readiedCard
             assertEqual "committedVigilance flag set" True actorCommitted.coreState.committedVigilance
-        , testCase "flushVigilanceCycle discards hand and pays 2 deck cards to retain readied card" $ do
+        , testCase "flushVigilanceCycle expends hand and pays 2 deck cards to retain readied card" $ do
             let c1 = mkCard 1 "A" (Stats 1 0 0)
                 c2 = mkCard 2 "B" (Stats 0 1 0)
                 cPay1 = mkCard 3 "Deck1" (Stats 1 0 0)
@@ -224,111 +208,19 @@ test_vigilanceAndDefenseLogic =
 
             -- Flush retaining readied card (pays 2 deck cards)
             let (_, actorFlushed, _) = runActor mkTestEnv actor0 (flushVigilanceCycle True)
-            assertEqual "Hand discarded" 0 (length actorFlushed.coreState.hand)
+            assertEqual "Hand expended" 0 (length actorFlushed.coreState.hand)
             assertEqual "committedVigilance reset" False actorFlushed.coreState.committedVigilance
             assertEqual "Readied card retained" (Just cReady.id) (fmap (.id) actorFlushed.coreState.readiedCard)
             assertEqual "Pool refilled up to dial 2" 2 (length actorFlushed.coreState.vigilancePool)
-            -- Discard contains: hand (2 cards) + payment to retain readied (2 cards) = 4 cards
+            -- Expended pile contains: hand (2 cards) + payment to retain readied (2 cards) = 4 cards
             assertEqual
-              "Discard contains flushed hand and 2-card payment"
+              "Expended pile contains flushed hand and 2-card payment"
               4
-              (length actorFlushed.coreState.discard)
-        ]
-    , testGroup
-        "Tag-Aware Defense Computation"
-        [ testCase "Combat trauma uses armor defense, physical labor uses matching tag defense" $ do
-            let crowbarItem = mkItemCard "Heavy Crowbar" 3 [unsafeKeyword "Leverage", unsafeKeyword "Tool"]
-                shieldItem = mkItemCard "Tower Shield" 4 [unsafeKeyword "Armor", unsafeKeyword "Shield"]
-                itemId1 = CardInstanceId (UUID.fromWords 0 0 1 1)
-                itemId2 = CardInstanceId (UUID.fromWords 0 0 1 2)
-                tblState =
-                  TableState
-                    { assets =
-                        Map.fromList
-                          [ (itemId1, (Identified itemId1 (TCItem crowbarItem), Equipped SlotMainHand))
-                          , (itemId2, (Identified itemId2 (TCItem shieldItem), Equipped SlotOffHand))
-                          ]
-                    , consequences = []
-                    }
-
-            -- Baseline combat defense: maximum of all equipped defenses (Tower Shield = 4)
-            assertEqual "Combat defense uses maximum armor/shield defense" 4 (computeDefense tblState)
-
-            -- Physical Labor check requiring [Leverage]: matches Crowbar (3)
-            let laborChallenge =
-                  ActiveChallenge
-                    { id = ChallengeId (UUID.fromWords 0 0 2 1)
-                    , source = CSAdHoc "Obstacle" Nothing
-                    , challengeStrength = 4
-                    , challengeColor = Red
-                    , challengeDomain = PhysicalLabor ["Leverage"]
-                    , consequencePool = Nothing
-                    , timePerImpact = Nothing
-                    }
-            assertEqual
-              "Physical Labor with [Leverage] uses Crowbar defense 3"
-              3
-              (computeDefenseForChallenge (Just laborChallenge) tblState)
-
-            -- Physical Labor check requiring [Timber]: no matching items, falls back to innate 1
-            let timberChallenge =
-                  laborChallenge{challengeDomain = PhysicalLabor ["Timber"]}
-            assertEqual
-              "Physical Labor with no matching tools falls back to baseline 1"
-              1
-              (computeDefenseForChallenge (Just timberChallenge) tblState)
-
-            -- Environmental Hazard check with bracket-wrapped tag "[Tool]": matches Crowbar defense 3
-            let envChallenge =
-                  laborChallenge{challengeDomain = EnvironmentalHazard ["[Tool]"]}
-            assertEqual
-              "Environmental Hazard with '[Tool]' matches Crowbar defense 3"
-              3
-              (computeDefenseForChallenge (Just envChallenge) tblState)
-        , testCase "computeDefenseDetails reflects tag-aware defense for active defense" $ do
-            let crowbarItem = mkItemCard "Leverage Bar" 2 [unsafeKeyword "Leverage"]
-                itemId = CardInstanceId (UUID.fromWords 0 0 1 1)
-                tblState =
-                  TableState
-                    { assets = Map.singleton itemId (Identified itemId (TCItem crowbarItem), Equipped SlotMainHand)
-                    , consequences = []
-                    }
-                laborChallenge =
-                  ActiveChallenge
-                    { id = ChallengeId (UUID.fromWords 0 0 2 1)
-                    , source = CSAdHoc "Portcullis" Nothing
-                    , challengeStrength = 3
-                    , challengeColor = Red
-                    , challengeDomain = PhysicalLabor ["Leverage"]
-                    , consequencePool = Nothing
-                    , timePerImpact = Nothing
-                    }
-                cFlip = mkCard 1 "Straining Lift" (Stats 2 0 0)
-                actor =
-                  ActorState
-                    { name = "Worker"
-                    , actorType = "PC"
-                    , coreState =
-                        emptyCoreCardState
-                          { defending = Just (ActiveDefense laborChallenge [cFlip, cFlip])
-                          }
-                    , tableState = tblState
-                    , spatial = SpatialState 0 0 1 Nothing Nothing
-                    , plannedMove = Nothing
-                    , plannedRank = Nothing
-                    }
-
-            let details = computeDefenseDetails actor
-            -- Defense = 2 (Crowbar). 2 cards flipped -> impact = 2 -> consequencesFromDefense = 2 `div` 2 = 1
-            assertEqual
-              "Tag-aware defense correctly calculates consequences from defense"
-              1
-              details.consequencesFromDefense
-            assertEqual "Impact is equal to flipped card count" 2 details.impact
+              (length actorFlushed.coreState.expended)
         ]
     , testGroup
         "Consequence Pool Routing"
-        [ testCase "Fatigue consequence pool routes Fatigue card to actor discard" $ do
+        [ testCase "Fatigue consequence pool routes Fatigue card to actor expended pile" $ do
             let actor0 = mkBaseActor []
             let fatigueChallenge =
                   ActiveChallenge
@@ -342,7 +234,7 @@ test_vigilanceAndDefenseLogic =
                     }
 
             let (_, actorAfter, events) = runActor mkTestEnv actor0 (addConsequenceForChallenge (Just fatigueChallenge) Nothing)
-            assertEqual "Discard pile receives Fatigue card" 1 (length actorAfter.coreState.discard)
+            assertEqual "Expended pile receives Fatigue card" 1 (length actorAfter.coreState.expended)
             assertEqual "Table consequences remains empty" 0 (length actorAfter.tableState.consequences)
             assertBool
               "StatusAdded Fatigue event emitted"

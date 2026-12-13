@@ -17,8 +17,8 @@ module Api.Types
     -- * Misc
   ) where
 
-import Data.Aeson (FromJSONKey, ToJSONKey)
-import Data.Aeson.TH (deriveJSON)
+import Data.Aeson (FromJSON (..), FromJSONKey, ToJSONKey, Value (..), genericParseJSON)
+import Data.Aeson.TH (deriveJSON, deriveToJSON)
 import Data.Text (Text)
 import Data.UUID.Types (UUID)
 import GHC.Generics (Generic)
@@ -35,11 +35,15 @@ data Phase = Planning | Resolution
 
 $(deriveJSON cardpgJsonDef ''Phase)
 
--- | The overarching mode of play: exploratory graph traversal or tactical crisis rounds
-data PlayMode = ModeExploration | ModeCrisis
+-- | The overarching mode of play: adventuring time or tactical crisis rounds
+data PlayMode = ModeAdventuring | ModeCrisis
   deriving stock (Show, Eq, Ord, Generic, Enum, Bounded)
 
-$(deriveJSON cardpgJsonDef ''PlayMode)
+$(deriveToJSON cardpgJsonDef ''PlayMode)
+
+instance FromJSON PlayMode where
+  parseJSON (String "ModeExploration") = pure ModeAdventuring
+  parseJSON v = genericParseJSON cardpgJsonDef v
 
 newtype LogId = LogId UUID
   deriving (Show, Eq, Ord, Generic)

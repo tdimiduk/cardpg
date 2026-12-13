@@ -96,7 +96,7 @@ processCommand cmd game =
       return (finalGame, Right [], events, newLogs)
     EndRound -> do
       case game.playMode of
-        ModeExploration -> do
+        ModeAdventuring -> do
           (newGame, updates, roundEvents, explPayloads) <- concludeRound game
           if newGame.playMode == ModeCrisis
             then do
@@ -295,7 +295,7 @@ processCommand cmd game =
     DestroyConsequence tid cid -> runStandard tid (Logic.destroyConsequence cid)
     ReturnToDeck tid cids -> runStandard tid (Logic.returnCardsToDeck cids)
     Pass tid -> runStandard tid Logic.passAction
-    DiscardCards tid cids -> runStandard tid (Logic.discardCards cids)
+    DiscardCards tid cids -> runStandard tid (Logic.expendCards cids)
     PlanExplorationIntent tid intent -> runStandard tid (Logic.planExploration intent)
     SetVigilanceDial tid dial -> runStandard tid (Logic.setVigilanceDial dial)
     SelectReadiedCard tid cid -> runStandard tid (void $ Logic.searchDeckForReadiedCard cid)
@@ -350,7 +350,7 @@ processCommand cmd game =
               let scenarioEncounters = fromMaybe [] (Map.lookup locId ws'.locationEncounters)
                   spawnedAtLoc = maybe [] (.spawnedActors) (Map.lookup locId ws'.locationStates)
               if (not (null scenarioEncounters) || not (null spawnedAtLoc))
-                && gameWithLogs.playMode == ModeExploration
+                && gameWithLogs.playMode == ModeAdventuring
                 then do
                   (crisisGame, cUpdates, cEvents) <- transitionToCrisis gameWithLogs
                   logCrisis <- mkLogEntry SenderSystem (LogInfo "Encounter triggered! Transitioning to Crisis mode.")
@@ -385,7 +385,7 @@ processCommand cmd game =
                   let scenarioEncounters = fromMaybe [] (Map.lookup locId ws2.locationEncounters)
                       spawnedAtLoc = maybe [] (.spawnedActors) (Map.lookup locId ws2.locationStates)
                   if (not (null scenarioEncounters) || not (null spawnedAtLoc))
-                    && gameWithLogs.playMode == ModeExploration
+                    && gameWithLogs.playMode == ModeAdventuring
                     then do
                       (crisisGame, cUpdates, cEvents) <- transitionToCrisis gameWithLogs
                       logCrisis <- mkLogEntry SenderSystem (LogInfo "Encounter triggered! Transitioning to Crisis mode.")
@@ -397,12 +397,12 @@ processCommand cmd game =
       case mode of
         ModeCrisis -> do
           (newGame, updates, events) <- transitionToCrisis game
-          logEntry <- mkLogEntry SenderSystem (LogInfo "Play mode switched to ModeCrisis")
+          logEntry <- mkLogEntry SenderSystem (LogInfo "Play mode switched to Crisis Time")
           let finalGame = newGame & #history %~ (++ [logEntry])
           return (finalGame, Right updates, events, [logEntry])
-        ModeExploration -> do
+        ModeAdventuring -> do
           (newGame, updates, events) <- transitionToExploration game
-          logEntry <- mkLogEntry SenderSystem (LogInfo "Play mode switched to ModeExploration")
+          logEntry <- mkLogEntry SenderSystem (LogInfo "Play mode switched to Adventuring Time")
           let finalGame = newGame & #history %~ (++ [logEntry])
           return (finalGame, Right updates, events, [logEntry])
   where

@@ -14,14 +14,16 @@ import Core.Card
   ( CardInstance
   , ConsequenceCard (..)
   , CoreCard (..)
-  , DefenseProfile (..)
   , Identified (..)
-  , ItemCard (..)
+  , SeverityBand (..)
+  , SeverityTable (..)
   , Stats (..)
+  , defaultSeverityTable
   , emptyCoreCard
-  , emptyDefenseProfile
-  , emptyItemCard
+  , formatSeverityTable
+  , lookupSeverityTable
   )
+import Core.DSL (parseText)
 import Core.Logic.Deck (flipCardToDefense)
 import Core.Logic.Monad (GameM (..), runGameM)
 import Core.Logic.Planning
@@ -31,10 +33,10 @@ import Core.Primitives
   ( CardInstanceId (..)
   , CardLocation (..)
   , ChallengeId (..)
-  , EquipSlot (..)
   )
+import Core.Rules (ApproachDef (..), DefendDef (..), Rule (..))
 import Core.State
-import Core.Stats (ResourceType (..))
+import Core.Stats (ResourceType (..), StackPower (..))
 import Data.Text qualified as T
 
 -- Helper to create a dummy game logic execution
@@ -69,13 +71,10 @@ mkConsTemplate sev =
     , passive = Nothing
     , effects = Nothing
     , severity = sev
+    , defeatsActor = False
     , notes = Nothing
     , rules = Nothing
     }
-
-mkItemRes :: Int -> ItemCard
-mkItemRes res =
-  (emptyItemCard (unsafeNonEmptyText "Armor")){defenses = emptyDefenseProfile{resilience = Just res}}
 
 mkEnv :: [ConsequenceCard] -> GameEnv
 mkEnv consList =
@@ -114,7 +113,7 @@ test_plannedActions =
       card2 = Identified c2 dummyCard
       card3 = Identified c3 dummyCard
 
-      planActionC1C2 = PStandard (ActionStack card1 [card2])
+      planActionC1C2 = PStandard (CardStack card1 [card2])
    in testGroup
         "Planned Actions Logic"
         [ testCase "plans an action successfully" $ do
@@ -146,11 +145,11 @@ test_plannedActions =
             length finalState.coreState.hand @?= 3
             finalState.coreState.planned @?= Nothing
 
-            -- We know the plan that was canceled is PStandard (ActionStack c1 [c2])
+            -- We know the plan that was canceled is PStandard (CardStack c1 [c2])
             -- because that's what we put in plannedState
-            let expectedCanceledPlan = PStandard (ActionStack card1 [card2])
+            let expectedCanceledPlan = PStandard (CardStack card1 [card2])
             assertBool "PlanCanceled missing" (PlanCanceled expectedCanceledPlan `elem` events)
-        , testCase "discards planned actions" $ do
+        , testCase "expends planned actions" $ do
             let initialState = mkActorState [card3]
             let plannedState =
                   initialState
@@ -160,23 +159,17 @@ test_plannedActions =
                           }
                     }
 
-            let ((), finalState, _) = runLogic plannedState discardPlannedActions
+            let ((), finalState, _) = runLogic plannedState expendPlannedActions
 
-            let d = finalState.coreState.discard
-            assertBool "Expect c1 in discard" (card1 `elem` d)
-            assertBool "Expect c2 in discard" (card2 `elem` d)
+            let e = finalState.coreState.expended
+            assertBool "Expect c1 in expended" (card1 `elem` e)
+            assertBool "Expect c2 in expended" (card2 `elem` e)
         ]
 
 test_consequenceLogic :: TestTree
 test_consequenceLogic =
   let cid1 = CardInstanceId (read "00000000-0000-0000-0000-000000000001")
       cid2 = CardInstanceId (read "00000000-0000-0000-0000-000000000002")
-      cid3 = CardInstanceId (read "00000000-0000-0000-0000-000000000003")
-      cidRes = CardInstanceId (read "00000000-0000-0000-0000-000000000009")
-
-      cons1 = Identified cid1 (mkConsTemplate 0)
-      cons2 = Identified cid2 (mkConsTemplate 0)
-      cons3 = Identified cid3 (mkConsTemplate 0)
    in testGroup
         "Consequence Logic"
         [ testCase "adds specific severity consequence" $ do
@@ -188,53 +181,48 @@ test_consequenceLogic =
             assertBool
               "ConsequenceAdded 5 missing"
               (any (\case ConsequenceAdded c -> c.content.severity == 5; _ -> False) events)
-        , testCase "calculates default resilience of 1 and proper severity" $ do
-            -- No items, Res=1. existing=0. Sev = 0/1 + 1 = 1.
-            let env = mkEnv [mkConsTemplate 1]
-            let state = mkActorState []
-            let ((), finalState, events) = runLogicWithEnv env state (addConsequence Nothing)
-
-            assertBool
-              "ConsequenceAdded 1 missing"
-              (any (\case ConsequenceAdded c -> c.content.severity == 1; _ -> False) events)
-        , testCase "uses equipped resilience" $ do
-            -- Item with Res=3. Existing=0. Sev = 0/3 + 1 = 1.
-            let item = mkItemRes 3
-            let tc = TCItem item
-            let state0 = mkActorState []
-            let state =
-                  state0
-                    { tableState =
-                        state0.tableState
-                          { assets = Map.singleton cidRes (Identified cidRes tc, Equipped SlotBody)
-                          }
+        , testCase "isDefeated is driven by defeatsActor flag, not severity threshold" $ do
+            let sev3NonDefeating = Identified cid1 (mkConsTemplate 3)
+                sev1Defeating = Identified cid2 ((mkConsTemplate 1){defeatsActor = True})
+                stateNonDef = (mkActorState []){tableState = TableState Map.empty [sev3NonDefeating]}
+                stateDef = (mkActorState []){tableState = TableState Map.empty [sev1Defeating]}
+            isDefeated stateNonDef @?= False
+            isDefeated stateDef @?= True
+        , testCase "SeverityTable maps flipped counts and formats cleanly" $ do
+            lookupSeverityTable defaultSeverityTable 0 @?= 0
+            lookupSeverityTable defaultSeverityTable 1 @?= 1
+            lookupSeverityTable defaultSeverityTable 2 @?= 2
+            lookupSeverityTable defaultSeverityTable 3 @?= 3
+            lookupSeverityTable defaultSeverityTable 4 @?= 4
+            lookupSeverityTable defaultSeverityTable 6 @?= 4
+            let armorTable =
+                  SeverityTable
+                    { bands =
+                        [ SeverityBand 1 (Just 2) 1
+                        , SeverityBand 3 (Just 4) 2
+                        , SeverityBand 5 (Just 7) 3
+                        , SeverityBand 8 Nothing 4
+                        ]
+                    , appliesTo = Nothing
                     }
-            let env = mkEnv [mkConsTemplate 1]
-            let ((), finalState, events) = runLogicWithEnv env state (addConsequence Nothing)
-
-            assertBool
-              "ConsequenceAdded 1 missing"
-              (any (\case ConsequenceAdded c -> c.content.severity == 1; _ -> False) events)
-        , testCase "calculates severity based on existing count and resilience" $ do
-            -- Res=2. Existing=3 consequences. Sev = 3/2 + 1 = 1 + 1 = 2.
-            let item = mkItemRes 2
-            let tc = TCItem item
-
-            let state0 = mkActorState []
-            let state =
-                  state0
-                    { tableState =
-                        state0.tableState
-                          { assets = Map.singleton cidRes (Identified cidRes tc, Equipped SlotBody)
-                          , consequences = [cons1, cons2, cons3] -- 3 dummy existing
-                          }
-                    }
-            let env = mkEnv [mkConsTemplate 2]
-            let ((), finalState, events) = runLogicWithEnv env state (addConsequence Nothing)
-
-            assertBool
-              "ConsequenceAdded 2 missing"
-              (any (\case ConsequenceAdded c -> c.content.severity == 2; _ -> False) events)
+            lookupSeverityTable armorTable 2 @?= 1
+            lookupSeverityTable armorTable 4 @?= 2
+            lookupSeverityTable armorTable 6 @?= 3
+            lookupSeverityTable armorTable 9 @?= 4
+            formatSeverityTable armorTable @?= "1–2 Minor · 3–4 Moderate · 5–7 Severe · 8+ Catastrophic"
+        , testCase "Defend and Approach DSL rules parse cleanly" $ do
+            case parseText @Rule "Defend {Red}: Strength = {Red} + 1" of
+              Right (RuleDefend (DefendDef [Red] (Just (StackPower Red 1 Nothing)) Nothing)) -> pure ()
+              other -> assertBool ("Unexpected Defend parse: " ++ show other) False
+            case parseText @Rule "Defend {Red} | {Yellow}: Strength = {Yellow} + 1" of
+              Right (RuleDefend (DefendDef [Red, Yellow] (Just (StackPower Yellow 1 Nothing)) Nothing)) -> pure ()
+              other -> assertBool ("Unexpected multi-color Defend parse: " ++ show other) False
+            case parseText @Rule "Defend {Yellow}: Defend any Color; Riposte {Yellow} 6 if 0 flips" of
+              Right (RuleDefend (DefendDef [Yellow] Nothing (Just _))) -> pure ()
+              other -> assertBool ("Unexpected Defend narrative parse: " ++ show other) False
+            case parseText @Rule "Approach {Yellow}: Strength = {Yellow} + 2" of
+              Right (RuleApproach (ApproachDef [Yellow] (Just (StackPower Yellow 2 Nothing)) Nothing)) -> pure ()
+              other -> assertBool ("Unexpected Approach parse: " ++ show other) False
         ]
 
 test_statusLogic :: TestTree

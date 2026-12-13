@@ -13,7 +13,7 @@ import Test.Tasty
 import Test.Tasty.HUnit
 
 import Api.Types (ClientRole (..), PlayMode (..))
-import Core.Card (CoreCard (..), DefenseProfile (..), Identified (..), ItemCard (..), emptyCoreCard)
+import Core.Card (CoreCard (..), Identified (..), ItemCard (..), emptyCoreCard)
 import Core.Keyword (Keyword)
 import Core.NonEmptyText (unsafeNonEmptyText)
 import Core.Primitives (ActorId (..), CardInstanceId (..), ChallengeId (..), EquipSlot (..))
@@ -58,7 +58,7 @@ sampleCrowbar =
     ItemCard
       { name = unsafeNonEmptyText "Iron Crowbar"
       , tags = Just (NE.fromList ["Leverage" :: Keyword, "Tool"])
-      , defenses = DefenseProfile (Just 2) (Just 1) Nothing
+      , severityTable = Nothing
       , portions = Nothing
       , passive = Nothing
       , rules = Nothing
@@ -115,7 +115,7 @@ tests =
         "Frontend.Game.VigilanceTableau"
         [ testCase "renders vigilance dial (0-4), face-down pool card backs, and empty readied slot" $ do
             let actor = mkSampleActor 3 [sampleCard1, sampleCard2] Nothing
-                session = mkMockSession ModeExploration
+                session = mkMockSession ModeAdventuring
 
             (_, htmlBytes) <- renderStatic $ do
               rec (_, _) <-
@@ -135,7 +135,7 @@ tests =
             assertBool "Has empty readied slot" ("data-testid=\"ready-card-slot-empty\"" `T.isInfixOf` html)
         , testCase "renders face-up readied card and swap button when a card is readied" $ do
             let actor = mkSampleActor 2 [] (Just sampleCard1)
-                session = mkMockSession ModeExploration
+                session = mkMockSession ModeAdventuring
 
             (_, htmlBytes) <- renderStatic $ do
               rec (_, _) <-
@@ -159,7 +159,7 @@ tests =
             "renders obstacle challenge with tag breakdown, time cost, and commit vigilance in exploration"
             $ do
               let actor = mkSampleActor 2 [sampleCard1] Nothing
-                  session = mkMockSession ModeExploration
+                  session = mkMockSession ModeAdventuring
                   chal =
                     ActiveChallenge
                       { id = ChallengeId (UUID.fromWords 7 7 7 1)
@@ -189,7 +189,7 @@ tests =
               let html = decodeUtf8 htmlBytes
               assertBool "Displays Obstacle Challenge header" ("Obstacle Challenge" `T.isInfixOf` html)
               assertBool "Displays required tag [Leverage]" ("[Leverage]" `T.isInfixOf` html)
-              assertBool "Displays Tool/Gear defense breakdown" ("Tool/Gear: Iron Crowbar" `T.isInfixOf` html)
+              assertBool "Displays Default Severity Table breakdown" ("Default Severity Table" `T.isInfixOf` html)
               assertBool "Displays Accumulated Time header" ("Accumulated Time" `T.isInfixOf` html)
               assertBool "Displays rate per flip" ("(10 min / flip)" `T.isInfixOf` html)
               assertBool "Has Commit Vigilance button" ("Commit Vigilance" `T.isInfixOf` html)
@@ -197,7 +197,7 @@ tests =
               assertBool "Has Clear / End Defense button" ("Clear / End Defense" `T.isInfixOf` html)
         , testCase "renders travel pace challenge with Travel Pace label and abort button" $ do
             let actor = mkSampleActor 0 [] Nothing
-                session = mkMockSession ModeExploration
+                session = mkMockSession ModeAdventuring
                 chal =
                   ActiveChallenge
                     { id = ChallengeId (UUID.fromWords 7 7 7 2)

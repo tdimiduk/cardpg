@@ -4,7 +4,7 @@
     "aliases": [],
     "slug": "action",
     "category": "Pacing & Play Modes",
-    "summary": "An active move declared during [[Crisis Time]] by playing an applicable card (including [[Attacks]], spells, maneuvers, or recovery actions) as a [[Stack]].",
+    "summary": "An active move declared during [[Crisis Time]] by playing an applicable card from hand as a [[Stack]] (including [[Attacks]], spells, maneuvers, or recovery actions) or by committing cards from hand for an [[Action]] printed on a [[Table Card]].",
     "theme": null
   },
   "adventuring-time": {
@@ -44,20 +44,20 @@
     "aliases": [],
     "slug": "burden",
     "category": "Equipment & Fatigue",
-    "summary": "The metabolic cost of armor and heavy equipment. When you perform a [[Fatigue Cycle]], you must add extra [[Fatigue]] cards to your deck equal to your total [[Burden]].",
+    "summary": "The metabolic cost of armor and heavy equipment. When you perform a [[Fatigue Cycle]], you must add extra [[card:Fatigue]] cards to your deck equal to your total [[Burden]].",
     "theme": null
   },
   "challenge": {
     "canonical": "Challenge",
     "aliases": [
       "Challenge Action",
-      "Facing a Challange",
+      "Facing a Challenge",
       "Face a Challenge",
       "Face the Challenge"
     ],
     "slug": "challenge",
     "category": "Action Resolution",
-    "summary": "Any situation an actor finds themselves in where they are at risk or attempting to accomplish a goal. The character facing a challenge will see a [[Strength]] describing how difficult or dangerous the challenge is, and a [[Color]] describing the kind or nature. Resolving an action costs stamina (cards) and, depending on how well it goes for you, may impose persistent consequences or injuries. Making an [[Attack]] creates a Challenge that the target of the attacker must face. The more [[Strength]] you put behind the [[Attack]] [[Action]], the more likely you are to be able to impose serious consequences on your target.",
+    "summary": "Any situation an actor finds themselves in where they are at risk or attempting to accomplish a goal. The character facing a challenge will see a [[Strength]] describing how difficult or dangerous the challenge is, and a [[Color]] describing the kind or nature. Resolving a challenge costs stamina (cards) and, depending on how well it goes for you, may impose persistent consequences or injuries. Making an [[Attack]] creates a Challenge that the target of the attacker must face. The more [[Strength]] you put behind the [[Attack]] [[Action]], the more likely you are to be able to impose serious consequences on your target.",
     "theme": null
   },
   "cleanup-step": {
@@ -75,7 +75,7 @@
     "aliases": [],
     "slug": "color",
     "category": "The Three Colors",
-    "summary": "How approaches and abilities are classified and actions are adjudicated. Values are `Red`, `Yellow`, and `Blue`. See [Colors of Action](colors-of-action.md) for detailed classifications.",
+    "summary": "How approaches and abilities are classified and actions are adjudicated. Values are [[Red]], [[Yellow]], and [[Blue]]. See [Colors of Action](colors-of-action.md) for detailed classifications.",
     "theme": null
   },
   "consequence": {
@@ -83,7 +83,7 @@
     "aliases": [],
     "slug": "consequence",
     "category": "Action Resolution",
-    "summary": "Cards or setbacks suffered when a resolution with flipped cards. In combat and lethal hazards, consequences represent tactical disruption or physical trauma\n in non-lethal [[Challenges]], they represent collateral costs, lost time, damaged tools, or hard task failure.",
+    "summary": "Cards or setbacks suffered when resolving a [[Challenge]] requires flipping cards from your deck. In combat and lethal hazards, consequences represent tactical disruption or physical trauma\n in non-lethal [[Challenges]], they represent collateral costs, lost time, damaged tools, or hard task failure.",
     "theme": null
   },
   "cost": {
@@ -121,7 +121,7 @@
     ],
     "slug": "divert",
     "category": "Action Types & Card Keywords",
-    "summary": "An option in [[Crisis Time]] that lets a threatened actor cancel their committed [[Action]] during a single simultaneous divert step (unless the card's rules text says otherwise) to focus on defense. Cards from the diverted [[Stack]] remain available to play toward weathering incoming [[Challenges]] (such as [[Attacks]]) that round\n any unused cards are [[expended]] during the [[Cleanup Step]].",
+    "summary": "An option in [[Crisis Time]] that lets a threatened actor cancel their committed [[Action]] after simultaneous reveals in the [[Resolve Step]] (unless the card's rules text says otherwise) to focus on defense. Cards from the diverted [[Stack]] remain available to play toward weathering incoming [[Challenges]] (such as [[Attacks]]) that round\n any unused cards are [[expended]] during the [[Cleanup Step]].",
     "theme": null
   },
   "downtime": {
@@ -148,7 +148,7 @@
     "aliases": [],
     "slug": "expended-pile",
     "category": "Equipment & Fatigue",
-    "summary": "Your face-up discard pile of spent cards. Cards played, diverted, flipped, or otherwise [[Expended]] move here until your deck runs empty, at which point a [[Fatigue Cycle]] adds [[Fatigue]] (plus [[Burden]]) and reshuffles your Expended Pile into a new deck.",
+    "summary": "Your face-up discard pile of spent cards. Cards played, diverted, flipped, or otherwise [[Expended]] move here until your deck runs empty, at which point a [[Fatigue Cycle]] adds `2` [[card:Fatigue]] cards (plus any [[Burden]] from worn armor or equipment) and reshuffles your Expended Pile into a new deck.",
     "theme": null
   },
   "fatigue": {
@@ -159,7 +159,7 @@
     ],
     "slug": "fatigue",
     "category": "Equipment & Fatigue",
-    "summary": "Systemic physical exhaustion. When your deck is exhausted, a [[Fatigue Cycle]] adds Fatigue cards (plus active [[Burden]]) to your expended pile before reshuffling.",
+    "summary": "Systemic physical exhaustion. When your deck is exhausted, a [[Fatigue Cycle]] adds `2` [[card:Fatigue]] cards (plus any active [[Burden]] from armor or equipment) to your [[Expended Pile]] before reshuffling.",
     "theme": null
   },
   "hand-limit": {
@@ -230,7 +230,7 @@
     "aliases": [],
     "slug": "severity-table",
     "category": "Action Resolution",
-    "summary": "An optional ladder supplied by worn armor, domain defenses, creatures, or situations. Provides an alternate, more forgiving, way to determine consequence severity for the number of cards you flipped to finish resolving a [[Challenge]].",
+    "summary": "An optional ladder supplied by worn armor, domain defenses, creatures, or situations. Provides an alternate way to determine consequence severity for the number of cards you flipped to finish resolving a [[Challenge]].",
     "theme": null
   },
   "stack": {
@@ -248,7 +248,7 @@
     "aliases": [],
     "slug": "stance",
     "category": "Action Types & Card Keywords",
-    "summary": "A persistent tactical posture remaining active across rounds until discarded or replaced.",
+    "summary": "A persistent tactical posture remaining active across rounds until [[expended]] or replaced.",
     "theme": null
   },
   "status-card": {
@@ -259,7 +259,7 @@
     ],
     "slug": "status-card",
     "category": "Equipment & Fatigue",
-    "summary": "A negative attrition card (such as [[Fatigue]] or a Wound) added to a character's deck, diluting their draws and degrading performance over time until cleared via a [[Task]] or recovery effect.",
+    "summary": "A negative attrition card (such as [[card:Fatigue]] or [[card:Injury]]) added to a character's deck, diluting their draws and degrading performance over time until cleared via a [[Task]] or recovery effect.",
     "theme": null
   },
   "strength": {
@@ -267,7 +267,7 @@
     "aliases": [],
     "slug": "strength",
     "category": "Action Resolution",
-    "summary": "How strong or powerful an action or hazard is. Set by a character's action card, a challenge card, or GM adjudication. The character facing the [[Challenge]] must meet it's [[Strength]].",
+    "summary": "How strong or powerful an action or hazard is. Set by a character's action card, a challenge card, or GM adjudication. The character facing the [[Challenge]] must meet its [[Strength]].",
     "theme": null
   },
   "table-card": {
@@ -285,7 +285,7 @@
     "aliases": [],
     "slug": "task",
     "category": "Action Types & Card Keywords",
-    "summary": "An [[Adventuring Time]] activity printed on a card (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual) or defined narratively. Performed by spending the listed time and meeting any requirements, resolving it as an Adventuring [[Challenge]] if the Task specifies a [[Color]] and [[Strength]].",
+    "summary": "An [[Adventuring Time]] activity printed on a card (such as resting to clear [[Fatigue]], treating an injury, or performing a ritual) or defined narratively. Initiated from any [[Table Card]] or any card in your deck or [[Expended Pile]] by spending the listed time and meeting any requirements, resolving it as an Adventuring [[Challenge]] if the Task specifies a [[Color]] and [[Strength]].",
     "theme": null
   },
   "upkeep": {

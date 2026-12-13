@@ -10,7 +10,8 @@
   - Condition
 - name: Rattled Guard
   notes: Increases the risk from future attacks
-  passive: When defending against an attack, the first card you play from hand or flip from your deck contributes 0 Strength.
+  passive: When defending against an attack, the first card you play from hand or
+    flip from your deck contributes 0 Strength.
   rules:
   - 'Task: Stretch Out (Check {Yellow} 3; Time 1 min) → Remove this'
   - When removed → Add 2 Fatigue to your expended pile
@@ -66,7 +67,8 @@
   tags:
   - General
   - Status_Effect
-- effects:
+- defeats_actor: true
+  effects:
   - You are unconsious or dying and on longer a meaningful participant in this fight
   name: Taken Out
   severity: 3

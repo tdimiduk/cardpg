@@ -565,7 +565,7 @@ mockGameWidgetWithDiscardView gameState = do
         realDeckCards = map (\x -> (x :: CardInstance CoreCard).content) coreState.deck
         realHandCards = map (\x -> (x :: CardInstance CoreCard).content) coreState.hand
         viewCards = realDeckCards ++ realHandCards
-        viewData = DeckViewData "Discard" viewCards
+        viewData = DeckViewData "Expended Pile" viewCards
     deckViewerModal (Just viewData <$ pb)
     return ()
 

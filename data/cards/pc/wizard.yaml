@@ -42,8 +42,6 @@ items:
   - arcane
 name: wizard
 nature:
-- defense: 2
-  name: Hero
-  resilience: 3
+- name: Hero
 tags:
 - pc

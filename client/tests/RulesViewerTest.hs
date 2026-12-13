@@ -27,8 +27,8 @@ tests =
         [ testCase "glossary has canonical entries" $ do
             let mAttack = lookupGlossary "Attack" glossary
             assertBool "Attack entry exists" (isJust mAttack)
-            let mActionStack = lookupGlossary "Action Stack" glossary
-            assertBool "Action Stack entry exists" (isJust mActionStack)
+            let mStack = lookupGlossary "Stack" glossary
+            assertBool "Stack entry exists" (isJust mStack)
             let mCrisis = lookupGlossary "Crisis Time" glossary
             assertBool "Crisis Time entry exists" (isJust mCrisis)
             let mRed = lookupGlossary "Red" glossary
