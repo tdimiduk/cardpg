@@ -110,6 +110,7 @@ library
     Frontend.Render.Pandoc
     Frontend.Render.Rules
     Frontend.Render.Wikilink
+    Frontend.Role
     Frontend.Rules.Data
     Frontend.Rules.Viewer
     Frontend.Style
