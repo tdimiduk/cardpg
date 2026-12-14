@@ -47,9 +47,9 @@ appWidget wsBaseUrl = do
       sessionState <- makeSessionState pushEvt roleDyn
       (roleUpdateEvt, requests) <-
         runRequesterT
-          ( runGameT
-              sessionState
-              (appMainWidget wsOpenEvt initSess.pendingAsName roleDyn)
+          ( runGameT sessionState $ do
+              syncRoleToServer wsOpenEvt roleDyn
+              appMainWidget initSess.pendingAsName roleDyn
           )
           responses
       (taggedReqs, responses) <- tagRequests requests taggedResps
@@ -58,16 +58,14 @@ appWidget wsBaseUrl = do
 
 appMainWidget
   :: (GameWidgetIO t m)
-  => Event t ()
-  -> Maybe Text
+  => Maybe Text
   -> Dynamic t ClientRole
   -> m (Event t ClientRole)
-appMainWidget openEvt mPendingAsName roleDyn = do
+appMainWidget mPendingAsName roleDyn = do
   actorsMapDyn <- askActors
   activeClientsDyn <- askActiveClients
 
   autoClaimByNameEvt <- autoClaimByName mPendingAsName actorsMapDyn
-  syncRoleToServer openEvt roleDyn
 
   let widgetSelector = ffor roleDyn $ \case
         RoleUnassigned -> setupOverlayWidget actorsMapDyn activeClientsDyn

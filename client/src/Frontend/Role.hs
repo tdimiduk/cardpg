@@ -29,7 +29,7 @@ import Api.Request qualified as Req
 import Api.Types (ClientRole (..))
 import Core.Primitives (ActorId (..))
 import Core.State (ActorState (..))
-import Frontend.Game.Class (GameWidget, GameWidgetIO, requestGame)
+import Frontend.Game.Class (GameWidget, MonadGame, requestGame)
 import Frontend.LocalStorage
   ( getUrlQueryParam
   , sessionStorageGet
@@ -103,7 +103,7 @@ autoClaimByName mPendingAsName actorsMapDyn = do
 
 -- | Sync role to server on WebSocket connect (if already assigned) and on every role change
 -- (including 'RoleUnassigned' when switching roles so the server releases the previous claim).
-syncRoleToServer :: (GameWidgetIO t m) => Event t () -> Dynamic t ClientRole -> m ()
+syncRoleToServer :: (Reflex t, MonadGame t m) => Event t () -> Dynamic t ClientRole -> m ()
 syncRoleToServer openEvt roleDyn = do
   let openSyncEvt = ffilter (/= RoleUnassigned) (current roleDyn <@ openEvt)
       syncRoleEvt = leftmost [openSyncEvt, updated roleDyn]
