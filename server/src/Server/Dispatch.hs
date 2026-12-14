@@ -34,7 +34,6 @@ import Core.Primitives (ActorId, ChallengeId)
 import Core.Rules.Task (TaskDef (..))
 import Core.State
   ( ActiveChallenge (..)
-  , ActiveChallengeResolution (..)
   , ActorState (..)
   , AvailableTask (..)
   , ChallengeDomain (..)

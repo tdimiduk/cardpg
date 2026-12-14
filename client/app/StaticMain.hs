@@ -9,8 +9,7 @@ module Main where
 import Control.Exception (SomeException, catch)
 import Control.Monad (forM, forM_, unless, void, when)
 import Control.Monad.Fix (MonadFix)
-import Control.Monad.IO.Class (MonadIO)
-import Data.Aeson (Result (..), Value (..), eitherDecodeFileStrict, encode, fromJSON, toJSON)
+import Data.Aeson (Result (..), eitherDecodeFileStrict, encode, fromJSON, toJSON)
 import Data.ByteString qualified as BS
 import Data.ByteString.Lazy qualified as BL
 import Data.Char (isAlphaNum)
@@ -52,11 +51,9 @@ import Core.Card
   , CoreCard (..)
   , CustomCard (..)
   , DeckEntry (..)
-  , EncounterCard (..)
   , ItemCard (..)
   , MasterCard (..)
   , NatureCard (..)
-  , TalentCard (..)
   , actorDeckCards
   , customCardCategoryText
   , customCardFingerprint
@@ -66,7 +63,7 @@ import Core.Card
   , resolveActorDeck
   )
 import Core.NonEmptyText (getRawText)
-import Core.Primitives (ActorId, CardInstanceId (..), ChallengeId (..), Identified (..))
+import Core.Primitives (ActorId, ChallengeId (..), Identified (..))
 import Core.State
   ( ActiveChallenge (..)
   , ActiveChallengeResolution (..)
@@ -898,40 +895,40 @@ classifyAndExport path records
       fileContent <- BS.readFile path
       case Yaml.decodeEither' fileContent of
         Right (actorDef :: ActorDefinition) -> do
-          let updated = updateActorDef actorDef records
-          Yaml.encodeFile path updated
+          let updatedDef = updateActorDef actorDef records
+          Yaml.encodeFile path updatedDef
           putStrLn $ "Successfully exported to ActorDefinition: " ++ path
         Left err -> putStrLn $ "Error parsing ActorDefinition " ++ path ++ ": " ++ show err
   | "/consequences/" `List.isInfixOf` path = do
       fileContent <- BS.readFile path
       case Yaml.decodeEither' fileContent of
         Right (cards :: [ConsequenceCard]) -> do
-          let updated = updateConsequenceList cards records
-          Yaml.encodeFile path updated
+          let updatedCards = updateConsequenceList cards records
+          Yaml.encodeFile path updatedCards
           putStrLn $ "Successfully exported to [ConsequenceCard]: " ++ path
         Left err -> putStrLn $ "Error parsing ConsequenceCards " ++ path ++ ": " ++ show err
   | "/items/" `List.isInfixOf` path = do
       fileContent <- BS.readFile path
       case Yaml.decodeEither' fileContent of
         Right (cards :: [ItemCard]) -> do
-          let updated = updateItemList cards records
-          Yaml.encodeFile path updated
+          let updatedCards = updateItemList cards records
+          Yaml.encodeFile path updatedCards
           putStrLn $ "Successfully exported to [ItemCard]: " ++ path
         Left err -> putStrLn $ "Error parsing ItemCards " ++ path ++ ": " ++ show err
   | "/nature/" `List.isInfixOf` path = do
       fileContent <- BS.readFile path
       case Yaml.decodeEither' fileContent of
         Right (cards :: [NatureCard]) -> do
-          let updated = updateNatureList cards records
-          Yaml.encodeFile path updated
+          let updatedCards = updateNatureList cards records
+          Yaml.encodeFile path updatedCards
           putStrLn $ "Successfully exported to [NatureCard]: " ++ path
         Left err -> putStrLn $ "Error parsing NatureCards " ++ path ++ ": " ++ show err
   | "/core/" `List.isInfixOf` path || "/status/" `List.isInfixOf` path = do
       fileContent <- BS.readFile path
       case Yaml.decodeEither' fileContent of
         Right (cards :: [CoreCard]) -> do
-          let updated = updateCoreList cards records
-          Yaml.encodeFile path updated
+          let updatedCards = updateCoreList cards records
+          Yaml.encodeFile path updatedCards
           putStrLn $ "Successfully exported to [CoreCard]: " ++ path
         Left err -> putStrLn $ "Error parsing CoreCards " ++ path ++ ": " ++ show err
   | otherwise = putStrLn $ "Unknown path category for export: " ++ path
@@ -1025,12 +1022,12 @@ runSyncImport _ = do
           unless (null cards) $ do
             putStrLn $ "Importing " ++ show (length cards) ++ " cards from " ++ path
             forM_ cards $ \card -> do
-              now <- getCurrentTime
+              currentTime <- getCurrentTime
               let cId = customCardIdText card
                   category = customCardCategoryText card
                   name = customCardNameText card
                   relPath = makeRelative' "data/cards" path
-                  dbRecord = CustomCard cId category name (PgJSONB (toJSON card)) (T.pack relPath) "SyncImport" now
+                  dbRecord = CustomCard cId category name (PgJSONB (toJSON card)) (T.pack relPath) "SyncImport" currentTime
               upsertCustomCardRecord conn dbRecord
         putStrLn "Import complete."
 

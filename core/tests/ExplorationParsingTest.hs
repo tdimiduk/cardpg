@@ -4,10 +4,9 @@
 module ExplorationParsingTest (test_explorationParsing) where
 
 import Control.Monad (forM_)
-import Data.ByteString qualified as BS
 import Data.List.NonEmpty qualified as NE
 import Data.Map.Strict qualified as Map
-import Data.Maybe (fromMaybe, isJust)
+import Data.Maybe (isJust)
 import Data.Yaml (ParseException, decodeEither', decodeFileEither, encode)
 import System.Directory (doesFileExist)
 import System.FilePath ((</>))
@@ -33,7 +32,6 @@ import Core.Card.Exploration
   , ModuleId (..)
   , ModuleManifest (..)
   , ScenarioActor (..)
-  , SetExitStatus (..)
   , TravelCard (..)
   , TravelExpedients (..)
   , TravelId (..)
@@ -41,7 +39,6 @@ import Core.Card.Exploration
   )
 import Core.DSL (parseText, toText)
 import Core.NonEmptyText (getRawText)
-import Core.RichText (RichText)
 import Core.Stats (ResourceType (..))
 import Core.Time
   ( Duration (..)
@@ -231,8 +228,9 @@ testModuleParsing path = do
           cfg.tickInterval @?= Duration 60 Minute
 
       -- Starting actors
-      length m.startingActors @?= 1
-      let pc = head m.startingActors
+      pc <- case m.startingActors of
+        [a] -> pure a
+        other -> assertFailure $ "Expected 1 starting actor, got " ++ show (length other)
       pc.name @?= "vallhach"
       pc.initialHandSize @?= Just 4
 
@@ -262,10 +260,11 @@ testLocationParsing path = do
   case result of
     Left err -> assertFailure $ "Failed to decode Location cards: " ++ show err
     Right cards -> do
-      length cards @?= 4
+      (haven, timber, portal, yard) <- case cards of
+        [c1, c2, c3, c4] -> pure (c1, c2, c3, c4)
+        other -> assertFailure $ "Expected 4 location cards, got " ++ show (length other)
 
       -- Loc 1: haven_crow_roost
-      let haven = head cards
       haven.id @?= LocationId "haven_crow_roost"
       getRawText haven.name @?= "Crow's Roost Haven"
       haven.baseTime @?= Duration 10 Minute
@@ -288,21 +287,17 @@ testLocationParsing path = do
         Just other -> assertFailure $ "Unexpected actions on haven: " ++ show (length other)
 
       -- Loc 2: site_timber_cut
-      let timber = cards !! 1
       timber.id @?= LocationId "site_timber_cut"
       case timber.exits of
         Nothing -> assertFailure "Expected exits on site_timber_cut"
-        Just exitsList -> do
-          length exitsList @?= 2
-          let e1 = head exitsList
+        Just [e1, e2] -> do
           e1.to @?= LocationId "haven_crow_roost"
           e1.viaTravel @?= Just (TravelId "trv_low_scree_path")
-          let e2 = exitsList !! 1
           e2.to @?= LocationId "loc_barricaded_portal"
           e2.viaTravel @?= Nothing
+        Just other -> assertFailure $ "Expected 2 exits on site_timber_cut, got " ++ show (length other)
 
       -- Loc 3: loc_barricaded_portal
-      let portal = cards !! 2
       portal.id @?= LocationId "loc_barricaded_portal"
       getRawText portal.name @?= "The Barricaded Portal"
       portal.cardType @?= "Location"
@@ -313,22 +308,18 @@ testLocationParsing path = do
       -- Portal Exits
       case portal.exits of
         Nothing -> assertFailure "Expected exits to be present"
-        Just exitsList -> do
-          length exitsList @?= 2
-          let exit1 = head exitsList
+        Just [exit1, exit2] -> do
           exit1.to @?= LocationId "loc_sorting_yard"
           exit1.status @?= ExitBlocked
-          let exit2 = exitsList !! 1
           exit2.to @?= LocationId "site_timber_cut"
           exit2.status @?= ExitOpen
+        Just other -> assertFailure $ "Expected 2 exits on portal, got " ++ show (length other)
 
       -- Portal Actions
       case portal.actions of
         Nothing -> assertFailure "Expected actions to be present"
-        Just acts -> do
-          length acts @?= 4
+        Just [a1, _a2, a3, a4] -> do
           -- Action 1: Sledgehammer Breach (ScopeSolo default)
-          let a1 = head acts
           getRawText a1.name @?= "Sledgehammer Breach"
           a1.time @?= Duration 1 Minute
           a1.scope @?= ScopeSolo
@@ -342,12 +333,10 @@ testLocationParsing path = do
           a1.unblocks @?= Just (LocationId "loc_sorting_yard")
 
           -- Action 3: Structural Keystoning (has enablesAction)
-          let a3 = acts !! 2
           a3.enablesAction @?= Just "Squeeze Through Keyed Timbers"
           a3.modifiesStrength @?= Just (-4)
 
           -- Action 4: Methodical Deconstruction (Teamwork tag -> ScopeTeamwork)
-          let a4 = acts !! 3
           getRawText a4.name @?= "Methodical Deconstruction"
           a4.time @?= Duration 30 Minute
           a4.timePerFlip @?= Just (Duration 10 Minute)
@@ -358,9 +347,9 @@ testLocationParsing path = do
               ch.color @?= Red
               ch.strength @?= 16
               ch.consequences @?= Just ("Fatigue" NE.:| [])
+        Just other -> assertFailure $ "Expected 4 actions on portal, got " ++ show (length other)
 
       -- Loc 4: loc_sorting_yard
-      let yard = cards !! 3
       yard.id @?= LocationId "loc_sorting_yard"
       getRawText yard.name @?= "The Sorting Yard"
       case yard.exits of
@@ -391,8 +380,9 @@ testTravelParsing path = do
   case result of
     Left err -> assertFailure $ "Failed to decode Travel cards: " ++ show err
     Right cards -> do
-      length cards @?= 1
-      let trv = head cards
+      trv <- case cards of
+        [c] -> pure c
+        other -> assertFailure $ "Expected 1 travel card, got " ++ show (length other)
       trv.id @?= TravelId "trv_low_scree_path"
       getRawText trv.name @?= "The Low Scree Path"
       trv.cardType @?= "Travel"
@@ -438,8 +428,9 @@ testTravelParsing path = do
           case expeds.actions of
             Nothing -> assertFailure "Expected actions in expedients"
             Just (acts :: [ExplorationAction]) -> do
-              length acts @?= 1
-              let act = head acts
+              act <- case acts of
+                [a] -> pure a
+                other -> assertFailure $ "Expected 1 expedient action, got " ++ show (length other)
               getRawText act.name @?= "Forage Trail Cut"
               act.time @?= Duration 30 Minute
               act.scope @?= ScopeSolo
@@ -470,10 +461,11 @@ testClockParsing path = do
   case result of
     Left err -> assertFailure $ "Failed to decode Clock cards: " ++ show err
     Right cards -> do
-      length cards @?= 2
+      (c1, c2) <- case cards of
+        [a, b] -> pure (a, b)
+        other -> assertFailure $ "Expected 2 clock cards, got " ++ show (length other)
 
       -- Card 1: Sentry Shift Rotation
-      let c1 = head cards
       c1.id @?= ClockEventId "clk_site_sentry_rotation"
       getRawText c1.name @?= "Sentry Shift Rotation"
       c1.cardType @?= "ClockEvent"
@@ -482,26 +474,26 @@ testClockParsing path = do
       c1.tags @?= Just ("InhabitantAction" NE.:| [])
       case c1.narrative of
         ClockNarrative _ mCue -> assertBool "Sensory cue present on c1" (isJust mCue)
-      length c1.effects @?= 2
+      (eff1, eff2) <- case c1.effects of
+        [e1, e2] -> pure (e1, e2)
+        other -> assertFailure $ "Expected 2 effects on c1, got " ++ show (length other)
 
       -- Effect 1 on c1: unguarded
-      let eff1 = head c1.effects
       eff1.target @?= "loc_barricaded_portal"
       eff1.duration @?= Just (Duration 20 Minute)
       eff1.unguarded @?= Just True
       eff1.hazard @?= (Nothing :: Maybe ChallengeDef)
 
       -- Effect 2 on c1: spawnActors
-      let eff2 = c1.effects !! 1
       eff2.target @?= "loc_sorting_yard"
       eff2.spawnActors @?= Just ["goblin_lookout", "goblin_lookout"]
 
       -- Card 2: Sudden Scree Squall
-      let c2 = cards !! 1
       c2.id @?= ClockEventId "clk_wild_sudden_scree_squall"
       c2.urgency @?= OngoingModifier
-      length c2.effects @?= 1
-      let squallEff = head c2.effects
+      squallEff <- case c2.effects of
+        [e] -> pure e
+        other -> assertFailure $ "Expected 1 effect on c2, got " ++ show (length other)
       squallEff.target @?= "current_zone"
       squallEff.duration @?= Just (Duration 1 Hour)
       squallEff.extinguishesLight @?= True

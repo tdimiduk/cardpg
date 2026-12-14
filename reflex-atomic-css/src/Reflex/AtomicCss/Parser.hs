@@ -28,7 +28,7 @@ module Reflex.AtomicCss.Parser
   ) where
 
 import Control.Monad (void)
-import Data.Char (isAlphaNum, toUpper)
+import Data.Char (toUpper)
 import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Void (Void)

@@ -1,14 +1,15 @@
-{-# HLINT ignore "Redundant id" #-}
 {-# LANGUAGE LambdaCase #-}
 
 module Core.LogicTest where
 
+import Control.Lens ((&), (?~))
 import Control.Monad.RWS (runRWST)
 import Control.Monad.State (runState)
+import Data.Generics.Labels ()
 import Data.Map.Strict qualified as Map
 import System.Random (StdGen, mkStdGen)
 import Test.Tasty (TestTree, testGroup)
-import Test.Tasty.HUnit (assertBool, testCase, (@?=))
+import Test.Tasty.HUnit (assertBool, assertFailure, testCase, (@?=))
 
 import Core.Card
   ( CardInstance
@@ -122,7 +123,7 @@ test_plannedActions =
       c3 = CardInstanceId (read "00000000-0000-0000-0000-000000000003")
 
       dummyCard = emptyCoreCard (unsafeNonEmptyText "Dummy") (Stats 0 0 0)
-      dummyActionCard = (emptyCoreCard (unsafeNonEmptyText "Dummy") (Stats 0 0 0) :: CoreCard){cost = Just 1}
+      dummyActionCard = emptyCoreCard (unsafeNonEmptyText "Dummy") (Stats 0 0 0) & #cost ?~ 1
 
       card1 = Identified c1 dummyActionCard
       card2 = Identified c2 dummyCard
@@ -148,11 +149,7 @@ test_plannedActions =
             let initialState = mkActorState [card3]
             let plannedState =
                   initialState
-                    { coreState =
-                        initialState.coreState
-                          { planned = Just planActionC1C2
-                          }
-                    }
+                    & (#coreState . #planned) ?~ planActionC1C2
 
             let ((), finalState, events) = runLogic plannedState cancelPlan
 
@@ -168,11 +165,7 @@ test_plannedActions =
             let initialState = mkActorState [card3]
             let plannedState =
                   initialState
-                    { coreState =
-                        initialState.coreState
-                          { planned = Just planActionC1C2
-                          }
-                    }
+                    & (#coreState . #planned) ?~ planActionC1C2
 
             let ((), finalState, _) = runLogic plannedState expendPlannedActions
 
@@ -275,7 +268,9 @@ test_statusLogic =
 
         -- 1. Add Status
         let ((), state1, _) = runLogicWithEnv env state0 (addStatus statusName LocationHand)
-        let handCardId = head state1.coreState.hand
+        handCardId <- case state1.coreState.hand of
+          (c : _) -> pure c
+          [] -> assertFailure "Expected status card in hand"
 
         -- 2. Remove Status
         let ((), state2, _) = runLogicWithEnv env state1 (destroyStatus statusName (Just handCardId.id))

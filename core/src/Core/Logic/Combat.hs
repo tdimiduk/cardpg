@@ -23,7 +23,7 @@ import Data.Generics.Labels ()
 import Data.List (minimumBy)
 import Data.List.NonEmpty (NonEmpty (..), toList)
 import Data.Map.Strict qualified as Map
-import Data.Maybe (isJust, isNothing, mapMaybe)
+import Data.Maybe (isJust, mapMaybe)
 import Data.Ord (comparing)
 import Data.Text (Text)
 import Data.Text qualified as T
@@ -152,13 +152,13 @@ challengeMatchesSeverityTable mChallenge tbl = case tbl.appliesTo of
 -- falling back to (Nothing, defaultSeverityTable).
 selectSeverityTable :: Maybe ActiveChallenge -> TableState -> Int -> (Maybe Text, SeverityTable)
 selectSeverityTable mChallenge tblSt flippedCount =
-  let matching =
+  let matchedTables =
         [ (Just nm, tbl)
         | (nm, tbl) <- activeSeverityTables tblSt
         , challengeMatchesSeverityTable mChallenge tbl
         ]
       probe = max 1 flippedCount
-      candidates = matching ++ [(Nothing, defaultSeverityTable)]
+      candidates = matchedTables ++ [(Nothing, defaultSeverityTable)]
    in minimumBy (comparing (\(_, tbl) -> lookupSeverityTable tbl probe)) candidates
 
 -- | Compute the resulting Consequence Severity for a given number of deck flips.

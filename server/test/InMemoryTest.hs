@@ -3,10 +3,12 @@
 
 module InMemoryTest where
 
+import Control.Lens ((&), (.~))
+import Data.Generics.Labels ()
 import Data.Map qualified as Map
 import Data.Text (Text)
 import Test.Tasty (TestTree, testGroup)
-import Test.Tasty.HUnit (assertBool, testCase, (@?=))
+import Test.Tasty.HUnit (assertBool, assertFailure, testCase, (@?=))
 
 import Api.Types (ActorGameEvent (..))
 import Core.Card (CoreCard (..), Stats (..))
@@ -40,7 +42,7 @@ mockGameState =
    in emptyGame env
 
 setRound :: Int -> GameState -> GameState
-setRound r gs = gs{roundNumber = r}
+setRound r gs = gs & #roundNumber .~ r
 
 mockCard :: Text -> CoreCard
 mockCard _name' =
@@ -132,13 +134,17 @@ test_in_memory =
         snaps <- loadSnapshots backend gId
         length snaps @?= 3
         -- Most recent first:
-        (head snaps).roundNumber @?= 3
+        case snaps of
+          (s : _) -> s.roundNumber @?= 3
+          [] -> assertFailure "Expected non-empty snapshots"
 
         -- Delete latest snapshot
         deleteLatestSnapshot backend gId
         snapsAfterDelete <- loadSnapshots backend gId
         length snapsAfterDelete @?= 2
-        (head snapsAfterDelete).roundNumber @?= 2
+        case snapsAfterDelete of
+          (s : _) -> s.roundNumber @?= 2
+          [] -> assertFailure "Expected non-empty snapshots after delete"
     , testCase "Snapshot Retention Cap (20 checkpoints)" $ do
         backend <- initInMemoryDB
         let gId = "test-retention"
@@ -148,6 +154,10 @@ test_in_memory =
         snaps <- loadSnapshots backend gId
         length snaps @?= 20
         -- Most recent should be round 25, oldest retained should be round 6
-        (head snaps).roundNumber @?= 25
-        (last snaps).roundNumber @?= 6
+        case snaps of
+          (sFirst : _) -> sFirst.roundNumber @?= 25
+          [] -> assertFailure "Expected non-empty snapshots"
+        case reverse snaps of
+          (sLast : _) -> sLast.roundNumber @?= 6
+          [] -> assertFailure "Expected non-empty snapshots"
     ]

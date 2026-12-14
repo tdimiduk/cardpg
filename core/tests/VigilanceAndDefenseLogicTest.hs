@@ -460,7 +460,9 @@ test_vigilanceAndDefenseLogic =
                 actor0 = (mkBaseActor []){coreState = emptyCoreCardState{expended = [fatInst]}}
                 tasks = listAvailableTasks actor0
             assertEqual "Fatigue exposes 2 tasks (Sleep & Light Rest)" 2 (length tasks)
-            let firstTask = head tasks
+            firstTask <- case tasks of
+              (t : _) -> pure t
+              [] -> assertFailure "Expected at least one task"
             assertEqual "Source zone is TaskZoneExpended" TaskZoneExpended firstTask.sourceZone
             let (_, actorAfter, evs) = runActor mkTestEnv actor0 (executeSimpleTask firstTask)
             assertEqual "Fatigue card removed from expended pile" 0 (length actorAfter.coreState.expended)

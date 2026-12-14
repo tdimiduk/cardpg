@@ -105,10 +105,10 @@ tasksWidget actorId actorState = do
                 -- Metadata: Check + Time + Effect
                 dyn_ $ ffor taskDyn $ \t -> do
                   divS (S.flex <> S.flexWrap <> S.itemsCenter <> S.gap S.S2 <> S.fontSize 10 <> S.text S.Gray 4) $ do
-                    forM_ t.taskDef.check $ \(Difficulty col str) ->
+                    forM_ t.taskDef.check $ \(Difficulty diffCol str) ->
                       divS (S.flex <> S.itemsCenter <> S.gap S.S0_5 <> S.textWhite <> S.fontBold) $ do
                         text ("Check " <> tshow str)
-                        renderResourceType IconInline col Nothing
+                        renderResourceType IconInline diffCol Nothing
                     forM_ t.taskDef.time $ \dur ->
                       elS "span" textGoldMuted $ text ("⏱ " <> canonicalDurationText dur)
                   elS "div" (S.fontSize 10 <> S.text S.Gray 3 <> S.italic) $

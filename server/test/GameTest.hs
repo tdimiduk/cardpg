@@ -572,8 +572,9 @@ test_game =
 
         sAfterRes <- readMVar stateMVar
         sAfterRes.gameState.phase @?= Resolution
-        length sAfterRes.checkpoints @?= 1
-        (head sAfterRes.checkpoints).phase @?= Planning
+        case sAfterRes.checkpoints of
+          [cp] -> cp.phase @?= Planning
+          other -> assertBool ("Expected 1 checkpoint, got " ++ show (length other)) False
 
         -- 5. Mutate state during Resolution (e.g. GM adds consequence)
         addConsRes <- handleGameCommand gmClient stateMVar (Req.AddConsequence actorId (Just 1) Nothing)

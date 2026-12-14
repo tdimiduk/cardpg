@@ -5,7 +5,6 @@ module Frontend.Game.PlannedAction
   ) where
 
 import Control.Monad (void)
-import Control.Monad.Fix (MonadFix)
 import Reflex.Dom.Core hiding (button)
 
 import Api.Request qualified as Req
@@ -156,7 +155,7 @@ plannedActionWidget (Identified actorId planned) = colWith colStyle $ do
           else divS (S.text S.Gray 4 <> S.italic <> S.textSm) $ text "No action planned"
     PExploration _ -> do
       divS (S.text S.Gray 4 <> S.italic <> S.textSm) $ text "Exploration intent planned"
-    PRedacted count -> do
+    PRedacted redactedCount -> do
       divS
         ( S.px S.S3
             <> S.py S.S2
@@ -168,6 +167,6 @@ plannedActionWidget (Identified actorId planned) = colWith colStyle $ do
             <> S.text S.Indigo 3
             <> S.fontBold
         )
-        $ text ("Secret Plan (" <> tshow count <> " card(s))")
+        $ text ("Secret Plan (" <> tshow redactedCount <> " card(s))")
   where
     colStyle = S.gap S.S4 <> S.itemsCenter <> S.pointerEventsAuto

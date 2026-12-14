@@ -25,14 +25,13 @@ module Server.Types
 import Data.Aeson
   ( FromJSON (..)
   , ToJSON (..)
-  , genericParseJSON
   , genericToJSON
   , withObject
   , (.!=)
   , (.:)
   , (.:?)
   )
-import Data.Aeson.TH (deriveJSON, deriveToJSON)
+import Data.Aeson.TH (deriveToJSON)
 
 import Data.IORef (IORef)
 import Data.Map (Map)

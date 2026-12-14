@@ -287,17 +287,6 @@ deckResolutionTests =
 getYamlFiles :: FilePath -> IO [FilePath]
 getYamlFiles dir = do
   -- Try to find the directory, handling both "cabal run" from root and "ghci" or other contexts
-  -- We'll try the direct path first (relative to CWD), and if it fails, maybe try with "../" prefix if we were in core/
-  -- actually, the previous error was "../data/cards/pc: does not exist" when running from root.
-  -- "data/cards/pc" exists from root.
-  let candidates = [dir, "core" </> dir, "../" ++ dir]
-
-  -- This is a bit hacky but simpler than robust discovery.
-  -- We just want it to work for "cabal run test:core-test" from root.
-  -- The original code used "../data/cards/pc" which implies running from "core/".
-  -- When running from root, it should be "data/cards/pc".
-
-  -- Let's try to list specifically the likely correct path based on cwd
   dirExists <- doesDirectoryExist dir
   let actualDir = if dirExists then dir else "../" ++ dir
 

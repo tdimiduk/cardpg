@@ -77,7 +77,9 @@ test_exploration_walkthrough =
           initGame.phase @?= Planning
           initGame.roundNumber @?= 1
 
-          let (valId, valInit) = head (Map.toList initGame.actors)
+          (valId, valInit) <- case Map.toList initGame.actors of
+            (x : _) -> pure x
+            [] -> assertFailure "Expected at least one actor in initGame"
           valInit.coreState.hand @?= []
           valInit.coreState.vigilancePool @?= []
 
@@ -264,8 +266,10 @@ test_exploration_walkthrough =
         $ do
           modPath <- resolvePath "data/modules/crag_gallows"
           (initGame, gen0) <- loadScenario modPath (Just 101)
-          let (valId, val0) = head (Map.toList initGame.actors)
-              fatId = CardInstanceId (UUID.fromWords 8 8 8 1)
+          (valId, val0) <- case Map.toList initGame.actors of
+            (x : _) -> pure x
+            [] -> assertFailure "Expected at least one actor in initGame"
+          let fatId = CardInstanceId (UUID.fromWords 8 8 8 1)
               injId = CardInstanceId (UUID.fromWords 8 8 8 2)
               fatInst = Identified fatId fatigueCard
               injCard =

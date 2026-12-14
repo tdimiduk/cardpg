@@ -76,7 +76,6 @@ import Frontend.Render.Wikilink
   , strongStyle
   , tooltipCardStyle
   )
-import Frontend.Render.Wikilink qualified as Wikilink
 import Frontend.Rules.Data (lookupCard)
 import Frontend.Style qualified as Style (standardCardSize)
 import Frontend.Style.Common (classNames, divS, elS)

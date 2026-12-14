@@ -23,7 +23,7 @@ module Core.Time
   ) where
 
 import Control.Applicative ((<|>))
-import Data.Aeson (FromJSON (..), ToJSON (..), Value (..), withObject, (.:), (.:?))
+import Data.Aeson (FromJSON (..), ToJSON (..), Value (..), (.:))
 import Data.Text (Text)
 import Data.Text qualified as T
 import GHC.Generics (Generic)

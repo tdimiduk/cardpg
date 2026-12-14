@@ -611,7 +611,7 @@ renderInteractiveRankBoard
   -> Dynamic t (Map.Map ActorId ActorState)
   -> Dynamic t Phase
   -> m (Event t (Maybe ActorId), Event t BattleRank)
-renderInteractiveRankBoard selectedActorId stagingStateDyn rankMoveStagingDyn actorsMapDyn phaseDyn = do
+renderInteractiveRankBoard selectedActorId _stagingStateDyn rankMoveStagingDyn actorsMapDyn phaseDyn = do
   (eArena, selectionEvts) <- elAttr' "div" ("class" =: classNames rankArenaContainer <> "data-testid" =: "rank-arena") $ do
     let isPC actor = actor.actorType == "PC"
         getRank actor = fromMaybe FrontRank actor.spatial.rank
@@ -728,7 +728,6 @@ renderInteractiveRankBoard selectedActorId stagingStateDyn rankMoveStagingDyn ac
         divS tokensContainerStyle $ do
           activeSelEvts <- listWithKey activeActorsDyn $ \actorId actorDyn -> do
             let isSelectedDyn = (== Just actorId) <$> selectedActorId
-                isDefeatedDyn = isActorDefeated <$> actorDyn
                 handSizeDyn = ffor2 phaseDyn actorDyn $ \phase actor ->
                   let handSize = length (actor.coreState.hand :: [CardInstance CoreCard])
                       planned = actor.coreState.planned
@@ -766,7 +765,7 @@ renderInteractiveRankBoard selectedActorId stagingStateDyn rankMoveStagingDyn ac
             let selectEv = Just actorId <$ domEvent Click eToken
             return selectEv
 
-          ghostSelEvts <- listWithKey ghostActorsDyn $ \actorId actorDyn -> do
+          _ghostSelEvts <- listWithKey ghostActorsDyn $ \actorId actorDyn -> do
             let tokenWrapperStyle =
                   S.relative
                     <> S.w (S.Px 48)

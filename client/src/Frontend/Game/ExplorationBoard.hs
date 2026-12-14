@@ -58,8 +58,6 @@ import Core.Time
   ( Duration (..)
   , ExpeditionTime (..)
   , TimeUnit (..)
-  , formatExpeditionTime
-  , toMinutes
   )
 import Core.Util (tshow)
 import Frontend.Game.Class

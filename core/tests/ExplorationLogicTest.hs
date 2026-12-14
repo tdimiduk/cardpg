@@ -3,8 +3,7 @@
 
 module ExplorationLogicTest (test_explorationLogic) where
 
-import Control.Monad.State (evalState, runState)
-import Data.ByteString qualified as BS
+import Control.Monad.State (evalState)
 import Data.Map.Strict qualified as Map
 import Data.Maybe (fromMaybe, isJust)
 import Data.Yaml (decodeFileEither)
@@ -25,22 +24,17 @@ import Core.Card.Exploration
   , LocationCard (..)
   , LocationExit (..)
   , LocationId (..)
-  , ModuleManifest (..)
-  , TravelCard (..)
   , TravelId (..)
   )
 import Core.DSL (parseText)
 import Core.Logic.Exploration
   ( advanceTimeAndTriggerClocks
-  , advanceTimeWithInterrupt
   , advanceTimeWithOptions
   , applyClockEffect
   , completeTravel
   , drawClockCard
-  , getActiveGoverningClock
   , initWorldState
   , isLocationUnguarded
-  , setExitStatus
   , setLightSource
   , transitionViaExit
   , unblockExit
@@ -147,7 +141,9 @@ testExitTransitions paths = do
   -- 1. Haven exit to Timber Cut via travel edge
   let havenLoc = ws.locations Map.! LocationId "haven_crow_roost"
   let havenExits = fromMaybe [] havenLoc.exits
-  let havenExitToTimber = head [e | e <- havenExits, e.to == LocationId "site_timber_cut"]
+  havenExitToTimber <- case [e | e <- havenExits, e.to == LocationId "site_timber_cut"] of
+    (e : _) -> pure e
+    [] -> assertFailure "Expected exit from haven_crow_roost to site_timber_cut"
 
   case transitionViaExit havenExitToTimber ws of
     Left err -> assertFailure $ "Failed haven travel exit: " ++ show err
@@ -174,7 +170,9 @@ testExitTransitions paths = do
           -- 3. Timber cut to Barricaded Portal is a direct room-to-room exit (viaTravel = Nothing)
           let timberLoc = wsAtTimber.locations Map.! LocationId "site_timber_cut"
           let timberExits = fromMaybe [] timberLoc.exits
-          let timberExitToPortal = head [e | e <- timberExits, e.to == LocationId "loc_barricaded_portal"]
+          timberExitToPortal <- case [e | e <- timberExits, e.to == LocationId "loc_barricaded_portal"] of
+            (e : _) -> pure e
+            [] -> assertFailure "Expected exit from site_timber_cut to loc_barricaded_portal"
           timberExitToPortal.viaTravel @?= Nothing
 
           case transitionViaExit timberExitToPortal wsAtTimber of
@@ -191,7 +189,9 @@ testExitTransitions paths = do
               -- 4. Barricaded portal exit to sorting yard is blocked
               let portalLoc = wsAtPortal.locations Map.! LocationId "loc_barricaded_portal"
               let portalExits = fromMaybe [] portalLoc.exits
-              let portalExitToYard = head [e | e <- portalExits, e.to == LocationId "loc_sorting_yard"]
+              portalExitToYard <- case [e | e <- portalExits, e.to == LocationId "loc_sorting_yard"] of
+                (e : _) -> pure e
+                [] -> assertFailure "Expected exit from loc_barricaded_portal to loc_sorting_yard"
 
               case transitionViaExit portalExitToYard wsAtPortal of
                 Left err -> err @?= "Exit is blocked"
@@ -442,6 +442,6 @@ testClockReshuffle = do
   evs1 @?= [ClockCardDrawn clockId c1]
 
   -- Second draw reshuffles discard pile ([c2, c3, c1]) and draws one
-  let (ws2, mCard2, evs2) = evalState (drawClockCard clockId ws1) gen
+  let (_ws2, mCard2, evs2) = evalState (drawClockCard clockId ws1) gen
   assertBool "Drew a card after reshuffle" (isJust mCard2)
   assertBool "Emitted ClockDeckShuffled" (ClockDeckShuffled clockId `elem` evs2)

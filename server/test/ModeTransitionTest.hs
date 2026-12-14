@@ -10,7 +10,7 @@ import Data.Maybe (isJust)
 import System.Directory (doesDirectoryExist, doesFileExist)
 import System.FilePath ((</>))
 import Test.Tasty (TestTree, testGroup)
-import Test.Tasty.HUnit (assertBool, testCase, (@?=))
+import Test.Tasty.HUnit (assertBool, assertFailure, testCase, (@?=))
 
 import Api.Request (ApiRequest (..))
 import Api.Types (CrisisTransitionOptions (..), Phase (..), PlayMode (..))
@@ -60,8 +60,9 @@ test_mode_transition =
           let initGame = enableVigilance rawGame
 
           initGame.playMode @?= ModeAdventuring
-          Map.size initGame.actors @?= 1
-          let (valId, vallhach) = head (Map.toList initGame.actors)
+          (valId, vallhach) <- case Map.toList initGame.actors of
+            [x] -> pure x
+            other -> assertFailure $ "Expected 1 actor, got " ++ show (length other)
           vallhach.coreState.hand @?= []
           vallhach.coreState.vigilanceDial @?= 2
           length vallhach.coreState.vigilancePool @?= 2
@@ -78,7 +79,7 @@ test_mode_transition =
                 Nothing -> error "Missing worldState"
 
           -- Transition to Crisis mode
-          let ((crisisGame, updatesRes, events, logs), gen1) =
+          let ((crisisGame, _, _, _), _) =
                 runState (processCommand (TransitionMode ModeCrisis Nothing) gameAtYard) gen0
 
           crisisGame.playMode @?= ModeCrisis
@@ -149,7 +150,7 @@ test_mode_transition =
           Map.size crisisGame.actors @?= 3
 
           -- Now manually transition back to Exploration mode
-          let ((expGame, updatesRes, events, logs), gen2) =
+          let ((expGame, _, _, _), _) =
                 runState (processCommand (TransitionMode ModeAdventuring Nothing) crisisGame) gen1
 
           expGame.playMode @?= ModeAdventuring
@@ -180,13 +181,16 @@ test_mode_transition =
                 runState (processCommand (TransitionMode ModeCrisis Nothing) gameAtYard) gen0
 
           -- With useVigilance = False, PC draws 4 entry cards + 2 Round 1 Plan Step cards = 6
-          let (valId, _) = head (Map.toList initGame.actors)
+          (valId, _) <- case Map.toList initGame.actors of
+            (x : _) -> pure x
+            [] -> assertFailure "Expected PC in initGame.actors"
           case Map.lookup valId crisisGame.actors of
             Just pc -> length pc.coreState.hand @?= 6
             Nothing -> assertBool "PC missing in crisisGame" False
 
-          let hostileIds = [aid | (aid, a) <- Map.toList crisisGame.actors, a.actorType /= "PC"]
-          length hostileIds @?= 2
+          (hostileId1, hostileId2) <- case [aid | (aid, a) <- Map.toList crisisGame.actors, a.actorType /= "PC"] of
+            [h1, h2] -> pure (h1, h2)
+            other -> assertFailure $ "Expected 2 hostiles, got " ++ show (length other)
 
           let takenOutCard =
                 ConsequenceCard
@@ -207,14 +211,14 @@ test_mode_transition =
           -- Defeat the first hostile with a defeating consequence
           let ((gameAfterDefeat1, _, _, _), gen2) =
                 runState
-                  (processCommand (AddConsequence (head hostileIds) (Just 3) Nothing) crisisGameWithCons)
+                  (processCommand (AddConsequence hostileId1 (Just 3) Nothing) crisisGameWithCons)
                   gen1
           -- First hostile defeated, but second is still alive -> still in crisis mode
           gameAfterDefeat1.playMode @?= ModeCrisis
 
           -- Defeat the second hostile with severity 3 consequence
-          let ((gameAfterDefeat2, _, _, _), gen3) =
-                runState (processCommand (AddConsequence (last hostileIds) (Just 3) Nothing) gameAfterDefeat1) gen2
+          let ((gameAfterDefeat2, _, _, _), _) =
+                runState (processCommand (AddConsequence hostileId2 (Just 3) Nothing) gameAfterDefeat1) gen2
 
           -- All hostiles defeated -> automatically transitions to ModeAdventuring!
           gameAfterDefeat2.playMode @?= ModeAdventuring
@@ -231,8 +235,10 @@ test_mode_transition =
           modPath <- resolvePath "data/modules/crag_gallows"
           (initGame, gen0) <- loadScenario modPath (Just 42)
           initGame.useVigilance @?= False
-          let (valId, _) = head (Map.toList initGame.actors)
-              gameAtYard = case initGame.worldState of
+          (valId, _) <- case Map.toList initGame.actors of
+            (x : _) -> pure x
+            [] -> assertFailure "Expected PC in initGame.actors"
+          let gameAtYard = case initGame.worldState of
                 Just ws -> initGame{worldState = Just (ws{focus = AtLocation (LocationId "loc_sorting_yard")})}
                 Nothing -> error "Missing worldState"
 

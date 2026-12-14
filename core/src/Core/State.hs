@@ -18,7 +18,6 @@ import Core.Card
   , ConsequenceCard
   , CoreCard
   , ItemCard (..)
-  , Keyword
   , NatureCard (..)
   , SeverityTable
   , TalentCard (..)
@@ -48,7 +47,6 @@ import Core.Primitives
   , Identified (..)
   , TargetId (..)
   )
-import Core.RichText (RichText)
 import Core.Rules (Rule)
 import Core.Rules.Action (ActionDef)
 import Core.Rules.Task (TaskDef)

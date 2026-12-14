@@ -21,10 +21,7 @@ common project-config
     TemplateHaskell
     TypeFamilies
 
-  ghc-options:
-    -Wall -Werror=incomplete-patterns -Werror=incomplete-uni-patterns
-    -Werror=incomplete-record-updates -Werror=missing-fields
-    -Werror=missing-methods
+  ghc-options:        -Wall -Widentities -Werror -Wwarn=deprecations
 
 library
   import:          project-config

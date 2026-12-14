@@ -1,0 +1,355 @@
+#!/usr/bin/env python3
+"""Audit Haskell source files for common "lazy AI" anti-patterns.
+
+Designed for periodic human review or post-session diff checks rather than
+blocking every edit. Checks for:
+  1. supp     - GHC warning suppressions (-Wno-*, -fno-warn-*, -w) & HLint ignores
+  2. catchall - `_ ->` catch-alls in `case`/`\\case` blocks matching domain ADTs
+  3. partial  - `undefined`, `error`, `fromJust`, `unsafeCoerce`, `unsafePerformIO`
+  4. swallow  - Silent error swallowing (`Left _ ->`, discarding `SomeException`)
+  5. debug    - `Debug.Trace` imports/calls and `TODO`/`FIXME`/`HACK` placeholders
+
+Escape hatch: add `-- audit-ai:ignore` on a line to mark a reviewed exception.
+
+Usage:
+  scripts/audit-ai-patterns                    # Full audit of src/ and app/
+  scripts/audit-ai-patterns --include-tests    # Include test suites
+  scripts/audit-ai-patterns --diff main        # Only files changed vs git ref
+  scripts/audit-ai-patterns --category catchall supp
+  scripts/audit-ai-patterns --strict           # Also flag 1-arm `_ -> False` predicates
+  scripts/audit-ai-patterns --fail             # Exit 1 if any findings
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import signal
+import subprocess
+import sys
+from collections import defaultdict
+from dataclasses import dataclass
+from pathlib import Path
+
+PACKAGES = ("api", "client", "core", "reflex-atomic-css", "server", "tools-hs")
+SRC_DIRS = ("src", "app")
+TEST_DIRS = ("test", "tests")
+STD_CTORS = frozenset({"True", "False", "Just", "Nothing", "Left", "Right", "LT", "EQ", "GT"})
+
+
+@dataclass
+class Finding:
+    category: str
+    path: Path
+    line: int
+    code: str
+    detail: str
+
+
+RE_GHC_SUPPRESS = re.compile(
+    r"\{-#\s*OPTIONS_GHC\b[^#]*(?:-Wno-\S+|-fno-warn-\S+|\s-w\b)[^#]*#-\}"
+)
+RE_HLINT_SUPPRESS = re.compile(
+    r"\{-?\s*#?\s*(?:HLINT\s+ignore|ANN\b[^#]*HLint:\s*ignore)", re.IGNORECASE
+)
+RE_PARTIAL = re.compile(
+    r"\b(undefined|errorWithoutStackTrace|fromJust|unsafeCoerce|unsafePerformIO)\b"
+    r"|\berror\s*(?:\"\"|\$|\()"
+)
+RE_SWALLOW = re.compile(
+    r"\bLeft\s+_\s*->"
+    r"|_\s*::\s*SomeException\b"
+)
+RE_DEBUG = re.compile(
+    r"\bimport\s+(?:qualified\s+)?Debug\.Trace\b"
+    r"|\b(traceShowId|traceShow|traceM|traceIO)\b"
+)
+RE_TODO = re.compile(r"--.*\b(TODO|FIXME|XXX|HACK)\b")
+
+# Matches a constructor pattern arm like `  SomeCtor ... ->` or `  Mod.SomeCtor ->`
+RE_CTOR_ARM = re.compile(
+    r"^(\s*)((?:[A-Z][A-Za-z0-9_']*\.)*[A-Z][A-Za-z0-9_']*)\b.*->"
+)
+# Matches a wildcard catch-all arm `  _ ->`
+RE_WILDCARD_ARM = re.compile(r"^(\s*)_\s*->(.*)$")
+
+
+def strip_comments_and_strings(line: str, in_multiline_str: bool) -> tuple[str, bool]:
+    """Replace string literal contents with `\"\"` and strip `--` comments.
+
+    Tracks Haskell multiline string gaps (`\\` at EOL and `\\` at start of next line).
+    """
+    out: list[str] = []
+    i = 0
+    n = len(line)
+    in_str = in_multiline_str
+
+    if in_str:
+        # Skip leading whitespace + opening `\` of a Haskell string gap
+        stripped = line.lstrip(" \t")
+        if stripped.startswith("\\"):
+            i = line.index("\\") + 1
+        else:
+            in_str = False
+
+    escaped = False
+    while i < n:
+        ch = line[i]
+        if in_str:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                # Check for Haskell string gap `\` at end of line
+                if line[i + 1 :].strip() == "":
+                    return "".join(out), True
+                escaped = True
+            elif ch == '"':
+                in_str = False
+                out.append('""')
+        else:
+            if ch == '"':
+                in_str = True
+            elif ch == "-" and i + 1 < n and line[i + 1] == "-":
+                break
+            else:
+                out.append(ch)
+        i += 1
+
+    return "".join(out), in_str
+
+
+def is_ignored_line(line: str) -> bool:
+    return "audit-ai:ignore" in line or "audit-ai-ok" in line
+
+
+def collect_files(
+    repo_root: Path, include_tests: bool, diff_ref: str | None
+) -> list[Path]:
+    allowed_dirs = set(SRC_DIRS) | (set(TEST_DIRS) if include_tests else set())
+
+    if diff_ref is not None:
+        proc = subprocess.run(
+            ["git", "diff", "--name-only", "--diff-filter=ACMR", diff_ref],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        files: list[Path] = []
+        for rel in proc.stdout.splitlines():
+            p = Path(rel)
+            if p.suffix != ".hs":
+                continue
+            parts = p.parts
+            if len(parts) >= 2 and parts[0] in PACKAGES and parts[1] in allowed_dirs:
+                full = repo_root / p
+                if full.is_file():
+                    files.append(full)
+        return sorted(files)
+
+    files = []
+    for pkg in PACKAGES:
+        for d in sorted(allowed_dirs):
+            base = repo_root / pkg / d
+            if base.is_dir():
+                files.extend(sorted(base.rglob("*.hs")))
+    return files
+
+
+def audit_file(path: Path, repo_root: Path, strict: bool) -> list[Finding]:
+    rel = path.relative_to(repo_root)
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    findings: list[Finding] = []
+
+    # Maps indentation -> (list of (line_num, ctor_name))
+    ctor_indents: dict[int, list[tuple[int, str]]] = {}
+    in_multiline_str = False
+
+    for idx, raw in enumerate(lines, start=1):
+        code, in_multiline_str = strip_comments_and_strings(raw, in_multiline_str)
+        if is_ignored_line(raw):
+            continue
+
+        # 1. Warning / HLint suppressions (check raw line since pragmas are comments)
+        if RE_GHC_SUPPRESS.search(raw):
+            findings.append(
+                Finding("supp", rel, idx, raw.strip(), "GHC warning suppression pragma")
+            )
+        if RE_HLINT_SUPPRESS.search(raw):
+            findings.append(
+                Finding("supp", rel, idx, raw.strip(), "HLint ignore pragma")
+            )
+
+        # 5b. TODO/FIXME/HACK comments
+        m_todo = RE_TODO.search(raw)
+        if m_todo:
+            findings.append(
+                Finding("debug", rel, idx, raw.strip(), f"{m_todo.group(1)} marker")
+            )
+
+        stripped = code.strip()
+        if not stripped:
+            continue
+
+        indent = len(code) - len(code.lstrip(" "))
+
+        # Reset tracked constructor indents when dedenting past them
+        ctor_indents = {k: v for k, v in ctor_indents.items() if k <= indent}
+
+        # 2. ADT catch-all `_ ->` detection
+        m_ctor = RE_CTOR_ARM.match(code)
+        if m_ctor:
+            ctor_name = m_ctor.group(2).rsplit(".", 1)[-1]
+            if ctor_name not in STD_CTORS:
+                ctor_indents.setdefault(len(m_ctor.group(1)), []).append((idx, ctor_name))
+
+        m_wild = RE_WILDCARD_ARM.match(code)
+        if m_wild:
+            w_indent = len(m_wild.group(1))
+            rhs = m_wild.group(2).strip()
+            arms = ctor_indents.get(w_indent)
+            if arms:
+                # In default mode, skip single-arm boolean predicates (`Foo -> True; _ -> False`)
+                is_simple_pred = len(arms) == 1 and rhs in ("False", "True", "Nothing")
+                if strict or not is_simple_pred:
+                    last_line, last_ctor = arms[-1]
+                    findings.append(
+                        Finding(
+                            "catchall",
+                            rel,
+                            idx,
+                            raw.strip(),
+                            f"wildcard `_ ->` after `{last_ctor}` (line {last_line}, {len(arms)} ADT arm(s))"
+                            + (f" returning `{rhs[:40]}`" if rhs else ""),
+                        )
+                    )
+
+        # Skip import lines for partial/swallow checks
+        if stripped.startswith("import "):
+            if RE_DEBUG.search(code):
+                findings.append(
+                    Finding("debug", rel, idx, raw.strip(), "Debug.Trace import")
+                )
+            continue
+
+        # 3. Partial functions & escape hatches
+        m_part = RE_PARTIAL.search(code)
+        if m_part:
+            tok = m_part.group(1) or "error"
+            findings.append(
+                Finding("partial", rel, idx, raw.strip(), f"partial/escape hatch `{tok}`")
+            )
+
+        # 4. Silent error swallowing
+        m_swal = RE_SWALLOW.search(code)
+        if m_swal:
+            findings.append(
+                Finding(
+                    "swallow",
+                    rel,
+                    idx,
+                    raw.strip(),
+                    f"potential silent error swallowing (`{m_swal.group(0).strip()}`)",
+                )
+            )
+
+        # 5a. Debug.Trace leftovers
+        m_dbg = RE_DEBUG.search(code)
+        if m_dbg:
+            findings.append(
+                Finding("debug", rel, idx, raw.strip(), "Debug.Trace leftover")
+            )
+
+    return findings
+
+
+def main() -> int:
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+
+    parser = argparse.ArgumentParser(
+        description="Audit Haskell code for common lazy AI anti-patterns."
+    )
+    parser.add_argument(
+        "--include-tests",
+        action="store_true",
+        help="Also scan test/ and tests/ directories.",
+    )
+    parser.add_argument(
+        "--diff",
+        metavar="REF",
+        default=None,
+        help="Only scan Haskell files changed relative to git REF (e.g. main, HEAD~5).",
+    )
+    parser.add_argument(
+        "--category",
+        nargs="+",
+        choices=("supp", "catchall", "partial", "swallow", "debug"),
+        default=None,
+        help="Limit output to specific finding categories.",
+    )
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="Also flag 1-arm predicate wildcards (e.g. `Foo -> True; _ -> False`).",
+    )
+    parser.add_argument(
+        "--summary",
+        action="store_true",
+        help="Print only per-category counts.",
+    )
+    parser.add_argument(
+        "--fail",
+        action="store_true",
+        help="Exit with code 1 if any findings are reported.",
+    )
+    args = parser.parse_args()
+
+    repo_root = Path(__file__).resolve().parent.parent
+    files = collect_files(repo_root, args.include_tests, args.diff)
+
+    all_findings: list[Finding] = []
+    for f in files:
+        all_findings.extend(audit_file(f, repo_root, args.strict))
+
+    if args.category:
+        allowed = set(args.category)
+        all_findings = [x for x in all_findings if x.category in allowed]
+
+    by_cat: dict[str, list[Finding]] = defaultdict(list)
+    for item in all_findings:
+        by_cat[item.category].append(item)
+
+    labels = {
+        "supp": "Warning / HLint Suppressions",
+        "catchall": "ADT Wildcard Catch-Alls (`_ ->`)",
+        "partial": "Partial Functions & Escape Hatches",
+        "swallow": "Silent Error Swallowing",
+        "debug": "Debug / Placeholder Leftovers",
+    }
+
+    print(
+        f"Scanned {len(files)} Haskell files"
+        + (f" (diff vs {args.diff})" if args.diff else "")
+        + f" — {len(all_findings)} finding(s)\n"
+    )
+
+    for cat in ("supp", "catchall", "partial", "swallow", "debug"):
+        items = by_cat.get(cat, [])
+        if not items:
+            continue
+        print(f"== {labels[cat]} ({len(items)}) ==")
+        if not args.summary:
+            for it in items:
+                print(f"  {it.path}:{it.line}  [{it.detail}]")
+                print(f"    {it.code}")
+        print()
+
+    if not all_findings:
+        print("Clean! No lazy AI patterns detected.")
+        return 0
+
+    return 1 if args.fail else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

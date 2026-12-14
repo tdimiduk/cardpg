@@ -28,7 +28,6 @@ import Data.Aeson
   , genericParseJSON
   , genericToJSON
   )
-import Data.Aeson.TH (deriveJSON)
 import Data.Text (Text)
 import Data.Text qualified as T
 import GHC.Generics (Generic)
