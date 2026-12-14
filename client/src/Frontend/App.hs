@@ -7,7 +7,9 @@
 
 module Frontend.App (appWidget, headWidget, uiWidget) where
 
+import Data.Map qualified as Map
 import Data.Text (Text)
+import Data.UUID.Types (UUID)
 import Reflex.Dom.Core hiding (button)
 import Reflex.Dom.GadtApi.WebSocket (tagRequests)
 
@@ -44,12 +46,12 @@ appWidget wsBaseUrl = do
   initSess <- initialSessionData
   rec roleDyn <- holdDyn initSess.initialRole roleUpdateEvt
       (wsOpenEvt, pushEvt, taggedResps) <- connectWebSocket wsBaseUrl taggedReqs
-      sessionState <- makeSessionState pushEvt roleDyn
+      (sessionState, activeClientsDyn) <- makeSessionState pushEvt roleDyn
       (roleUpdateEvt, requests) <-
         runRequesterT
           ( runGameT sessionState $ do
               syncRoleToServer wsOpenEvt roleDyn
-              appMainWidget initSess.pendingAsName roleDyn
+              appMainWidget initSess.pendingAsName roleDyn activeClientsDyn
           )
           responses
       (taggedReqs, responses) <- tagRequests requests taggedResps
@@ -60,10 +62,10 @@ appMainWidget
   :: (GameWidgetIO t m)
   => Maybe Text
   -> Dynamic t ClientRole
+  -> Dynamic t (Map.Map UUID ClientRole)
   -> m (Event t ClientRole)
-appMainWidget mPendingAsName roleDyn = do
+appMainWidget mPendingAsName roleDyn activeClientsDyn = do
   actorsMapDyn <- askActors
-  activeClientsDyn <- askActiveClients
 
   autoClaimByNameEvt <- autoClaimByName mPendingAsName actorsMapDyn
 

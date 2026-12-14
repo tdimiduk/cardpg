@@ -15,6 +15,7 @@ import Data.Map qualified as Map
 import Data.Maybe (fromMaybe)
 import Data.Text (Text)
 import Data.Text.Encoding (decodeUtf8)
+import Data.UUID.Types (UUID)
 import Reflex.Dom.Core hiding (button)
 import Reflex.Dom.GadtApi.WebSocket (TaggedResponse)
 
@@ -56,12 +57,12 @@ extractResponse = \case
   WsMsgPush _ -> Nothing
   WsMsgResponse r -> Just r
 
--- | Constructs the session state by folding incoming server push events.
+-- | Constructs the session state and active-clients presence map by folding incoming server push events.
 makeSessionState
   :: (Reflex t, MonadHold t m, MonadFix m)
   => Event t ServerPush
   -> Dynamic t ClientRole
-  -> m (SessionState t)
+  -> m (SessionState t, Dynamic t (Map.Map UUID ClientRole))
 makeSessionState pushEvt identityDyn = do
   let gameEvt = fmapMaybe extractGameView pushEvt
   actorsMapDyn <- holdDyn Map.empty (fmap (.actors) gameEvt)
@@ -73,18 +74,18 @@ makeSessionState pushEvt identityDyn = do
   playModeDyn <- holdDyn ModeCrisis (fmap (.playMode) gameEvt)
   worldStateDyn <- holdDyn Nothing (fmap (.worldState) gameEvt)
   useVigilanceDyn <- holdDyn False (fmap (.useVigilance) gameEvt)
-  pure $
-    SessionState
-      actorsMapDyn
-      logsDyn
-      phaseDyn
-      mapModeDyn
-      activeClientsDyn
-      identityDyn
-      canUndoPhaseDyn
-      playModeDyn
-      worldStateDyn
-      useVigilanceDyn
+  let sessionState =
+        SessionState
+          actorsMapDyn
+          logsDyn
+          phaseDyn
+          mapModeDyn
+          identityDyn
+          canUndoPhaseDyn
+          playModeDyn
+          worldStateDyn
+          useVigilanceDyn
+  pure (sessionState, activeClientsDyn)
 
 extractGameView :: ServerPush -> Maybe GameView
 extractGameView = \case

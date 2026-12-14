@@ -149,7 +149,6 @@ tests =
                     (constDyn [])
                     (constDyn undefined)
                     (constDyn undefined)
-                    (constDyn Map.empty)
                     (constDyn RoleGM)
                     (constDyn False)
                     (constDyn ModeAdventuring)

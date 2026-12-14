@@ -452,7 +452,6 @@ mockGameWidget mStaging initialActorId gameState phaseSetting = do
           logsDyn
           (constDyn phaseSetting)
           (constDyn MapModeGrid)
-          (constDyn Map.empty)
           (constDyn RoleGM)
           (constDyn False)
           (constDyn gameState.playMode)

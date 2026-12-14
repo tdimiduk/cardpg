@@ -38,7 +38,6 @@ import Api.Request (ApiRequest)
 import Api.Types (ClientRole, LogEntry, Phase, PlayMode)
 import Core.Primitives (ActorId)
 import Core.State (ActorState, MapMode, WorldState, isActorPC, isActorReady)
-import Data.UUID.Types (UUID)
 
 -- | SessionState packages all fine-grained Dynamics folded from WS events.
 data SessionState t = SessionState
@@ -46,7 +45,6 @@ data SessionState t = SessionState
   , logs :: Dynamic t [LogEntry]
   , phase :: Dynamic t Phase
   , mapMode :: Dynamic t MapMode
-  , activeClients :: Dynamic t (Map.Map UUID ClientRole)
   , identity :: Dynamic t ClientRole
   , canUndoPhase :: Dynamic t Bool
   , playMode :: Dynamic t PlayMode
@@ -60,7 +58,6 @@ class (Monad m) => MonadGame t m | m -> t where
   askLogs :: m (Dynamic t [LogEntry])
   askPhase :: m (Dynamic t Phase)
   askMapMode :: m (Dynamic t MapMode)
-  askActiveClients :: m (Dynamic t (Map.Map UUID ClientRole))
   askIdentity :: m (Dynamic t ClientRole)
   askCanUndoPhase :: m (Dynamic t Bool)
   askPlayMode :: m (Dynamic t PlayMode)
@@ -162,7 +159,6 @@ instance
   askLogs = GameT $ asks (.logs)
   askPhase = GameT $ asks (.phase)
   askMapMode = GameT $ asks (.mapMode)
-  askActiveClients = GameT $ asks (.activeClients)
   askIdentity = GameT $ asks (.identity)
   askCanUndoPhase = GameT $ asks (.canUndoPhase)
   askPlayMode = GameT $ asks (.playMode)

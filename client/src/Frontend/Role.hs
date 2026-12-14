@@ -15,6 +15,7 @@ module Frontend.Role
   , setupOverlayWidget
   ) where
 
+import Control.Monad.Fix (MonadFix)
 import Data.Foldable (find)
 import Data.Functor (void)
 import Data.Map qualified as Map
@@ -29,7 +30,7 @@ import Api.Request qualified as Req
 import Api.Types (ClientRole (..))
 import Core.Primitives (ActorId (..))
 import Core.State (ActorState (..))
-import Frontend.Game.Class (GameWidget, MonadGame, requestGame)
+import Frontend.Game.Class (MonadGame, requestGame)
 import Frontend.LocalStorage
   ( getUrlQueryParam
   , sessionStorageGet
@@ -111,7 +112,7 @@ syncRoleToServer openEvt roleDyn = do
 
 setupOverlayWidget
   :: forall t m
-   . (GameWidget t m)
+   . (DomBuilder t m, PostBuild t m, MonadHold t m, MonadFix m)
   => Dynamic t (Map.Map ActorId ActorState)
   -> Dynamic t (Map.Map UUID ClientRole)
   -> m (Event t ClientRole)
