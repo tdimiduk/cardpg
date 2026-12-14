@@ -453,7 +453,7 @@ mockGameWidget mStaging initialActorId gameState phaseSetting = do
           (constDyn gameState.useVigilance)
   rec (_, _) <-
         runRequesterT
-          (runGameT sessionState (uiWidget mStaging initialActorId (const (pure ())) (constDyn Nothing)))
+          (runGameT sessionState (uiWidget mStaging initialActorId (constDyn Nothing)))
           never
   return ()
 

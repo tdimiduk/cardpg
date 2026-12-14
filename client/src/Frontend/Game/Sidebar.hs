@@ -4,7 +4,6 @@
 module Frontend.Game.Sidebar where
 
 import Api.Types (ClientRole (..))
-import Control.Monad.IO.Class (MonadIO, liftIO)
 import Core.Primitives (ActorId (..), CardInstanceId)
 import Core.Rules.Action (ActionDef)
 import Core.State (ActorState (..), MapMode (..))
@@ -94,10 +93,9 @@ mapModeToViewMode MapModeGrid = ViewGridMap
 mapModeToViewMode MapModeRank = ViewRanksMode
 
 sidebarWidget
-  :: (GameWidget t m, Adjustable t m, Prerender t m, MonadIO m)
+  :: (GameWidget t m, Adjustable t m, Prerender t m)
   => Dynamic t (Maybe ActorId)
   -> Dynamic t ViewMode
-  -> (Maybe (Text, ClientRole) -> IO ())
   -> Dynamic t (Maybe (Text, ClientRole))
   -> m
        ( Event t (Maybe ActorId)
@@ -105,8 +103,9 @@ sidebarWidget
        , Event t ViewMode
        , Event t RulesTab
        , Event t (CardInstanceId, Text, Int, ActionDef)
+       , Event t ()
        )
-sidebarWidget selectedActorId currentViewMode triggerIdentityUpdate identityDyn = do
+sidebarWidget selectedActorId currentViewMode identityDyn = do
   let effectiveSelectedActorIdDyn =
         zipDynWith
           ( \mIdent userSel ->
@@ -316,10 +315,6 @@ sidebarWidget selectedActorId currentViewMode triggerIdentityUpdate identityDyn 
 
         pure (refClick, profClick)
 
-    prerender_ (pure ()) $ do
-      performEvent_ $ ffor switchProfileClick $ \_ -> do
-        liftIO $ triggerIdentityUpdate Nothing
-
     -- Extract events
     contentEvents <- holdDyn (never, never, never) dyContent
     let selectionChange = switchDyn (fmap (\(a, _, _) -> a) contentEvents)
@@ -327,4 +322,5 @@ sidebarWidget selectedActorId currentViewMode triggerIdentityUpdate identityDyn 
         tableActionEvt = switchDyn (fmap (\(_, _, c) -> c) contentEvents)
         openRulesTabEvt = leftmost [rulesRowClick, TabCoreRules <$ rulesRefClick]
 
-    return (selectionChange, resumeDefense, ddChange, openRulesTabEvt, tableActionEvt)
+    return
+      (selectionChange, resumeDefense, ddChange, openRulesTabEvt, tableActionEvt, switchProfileClick)

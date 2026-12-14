@@ -137,10 +137,22 @@ appWidget wsBaseUrl = do
 
   let clientReadyEvt = fmapMaybe id $ leftmost [current profileDyn <@ pb, updated profileDyn]
   _ <- widgetHold (divS (S.p S.S4 <> S.textCenter <> S.text S.Gray 5) (text "Loading Profile...")) $ ffor clientReadyEvt $ \clientData -> do
-    (identityUpdateEvt, triggerIdentityUpdate) <- newTriggerEvent
-    identityDyn <- holdDyn (fmap (,clientData.role) clientData.name) identityUpdateEvt
+    rec identityDyn <- holdDyn (fmap (,clientData.role) clientData.name) identityUpdateEvt
 
-    (openEvt, triggerOpen) <- newTriggerEvent
+        let wsUrl = wsBaseUrl <> "?clientId=" <> T.pack (show clientData.id)
+            reqsEncoded = fmap (map (decodeUtf8 . BL.toStrict . encode)) taggedReqs
+        (wsOpenEvt, pushEvt, taggedResps) <- connectWebSocket wsUrl reqsEncoded
+
+        sessionState <- makeSessionState pushEvt identityDyn
+
+        (identityUpdateEvt, requests) <-
+          runRequesterT
+            ( runGameT
+                sessionState
+                (appMainWidget wsOpenEvt identityDyn)
+            )
+            responses
+        (taggedReqs, responses) <- tagRequests requests taggedResps
 
     performEvent_ $ ffor (updated identityDyn) $ \case
       Nothing -> liftJSM $ do
@@ -153,35 +165,14 @@ appWidget wsBaseUrl = do
               RoleUnassigned -> "unassigned"
               RolePlayer (ActorId uuid) -> "player:" <> UUID.toText uuid
         localStorageSet "cardpg_client_role" roleStr
-
-    rec let wsUrl = wsBaseUrl <> "?clientId=" <> T.pack (show clientData.id)
-            reqsEncoded = fmap (map (decodeUtf8 . BL.toStrict . encode)) taggedReqs
-        (wsOpenEvt, pushEvt, taggedResps) <- connectWebSocket wsUrl reqsEncoded
-
-        sessionState <- makeSessionState pushEvt identityDyn
-
-        (_, requests) <-
-          runRequesterT
-            ( runGameT
-                sessionState
-                (appMainWidget triggerIdentityUpdate openEvt identityDyn)
-            )
-            responses
-        (taggedReqs, responses) <- tagRequests requests taggedResps
-
-    prerender_ (pure ()) $ do
-      performEvent_ $ ffor wsOpenEvt $ \_ -> do
-        liftIO $ triggerOpen ()
-    pure ()
   pure ()
 
 appMainWidget
   :: (GameWidgetIO t m)
-  => (Maybe (Text, ClientRole) -> IO ())
-  -> Event t ()
+  => Event t ()
   -> Dynamic t (Maybe (Text, ClientRole))
-  -> m ()
-appMainWidget triggerIdentityUpdate openEvt identityDyn = do
+  -> m (Event t (Maybe (Text, ClientRole)))
+appMainWidget openEvt identityDyn = do
   actorsMapDyn <- askActors
   activeClientsDyn <- askActiveClients
 
@@ -199,19 +190,16 @@ appMainWidget triggerIdentityUpdate openEvt identityDyn = do
   _ <- requestGame roleReq
 
   let widgetSelector = ffor identityDyn $ \case
-        Nothing -> do
-          submitEvt <- setupOverlayWidget actorsMapDyn activeClientsDyn
-          prerender_ (pure ()) $ do
-            performEvent_ $ ffor submitEvt $ \mIdent -> do
-              liftIO $ triggerIdentityUpdate mIdent
+        Nothing ->
+          setupOverlayWidget actorsMapDyn activeClientsDyn
         Just (_, role) -> do
           let initialActor = case role of
                 RolePlayer actorId -> Just actorId
                 _ -> Nothing
-          uiWidget Nothing initialActor triggerIdentityUpdate identityDyn
+          uiWidget Nothing initialActor identityDyn
 
-  _ <- dyn widgetSelector
-  pure ()
+  identityEvtEvt <- dyn widgetSelector
+  switchHold never identityEvtEvt
 
 -- | Establishes the WebSocket connection and decodes messages into Push/Response events.
 connectWebSocket
@@ -304,12 +292,10 @@ uiWidget
   -- ^ Optional initial staging state
   -> Maybe ActorId
   -- ^ Initial active actor
-  -> (Maybe (Text, ClientRole) -> IO ())
-  -- ^ Trigger callback
   -> Dynamic t (Maybe (Text, ClientRole))
   -- ^ Identity dynamic
-  -> m ()
-uiWidget mStaging initialActorId triggerIdentityUpdate identityDyn = componentS "app-container" (S.flexCol <> S.hScreen <> S.overflowHidden) $ do
+  -> m (Event t (Maybe (Text, ClientRole)))
+uiWidget mStaging initialActorId identityDyn = componentS "app-container" (S.flexCol <> S.hScreen <> S.overflowHidden) $ do
   mapModeDyn <- askMapMode
   rec -- View mode state handling
       let changeEvt =
@@ -330,10 +316,16 @@ uiWidget mStaging initialActorId triggerIdentityUpdate identityDyn = componentS 
               )
               changeEvt
       _ <- requestGame mapModeRequestEvt
-      viewModeUserEvt <- divS appRoot $ do
+      (viewModeUserEvt, switchProfileEvt) <- divS appRoot $ do
         rec selectedActorId <- holdDyn initialActorId (leftmost [sidebarActiveChange, mapActiveChange])
-            (sidebarActiveChange, resumeDefenseEvt, viewModeUserEvt', openRulesTabEvt, tableActionEvt) <-
-              sidebarWidget selectedActorId currentViewModeDyn triggerIdentityUpdate identityDyn
+            ( sidebarActiveChange
+              , resumeDefenseEvt
+              , viewModeUserEvt'
+              , openRulesTabEvt
+              , tableActionEvt
+              , switchProfileEvt'
+              ) <-
+              sidebarWidget selectedActorId currentViewModeDyn identityDyn
             (mapActiveChange, defenseHandClickEvt) <-
               mainContentWidget
                 mStaging
@@ -368,8 +360,8 @@ uiWidget mStaging initialActorId triggerIdentityUpdate identityDyn = componentS 
             -- Render in-app rules viewer modal overlay
             rulesViewerModalWithTab (Just <$> openRulesTabEvt)
 
-        return viewModeUserEvt'
-  pure ()
+        return (viewModeUserEvt', switchProfileEvt')
+  pure (Nothing <$ switchProfileEvt)
 
 setupOverlayWidget
   :: forall t m
