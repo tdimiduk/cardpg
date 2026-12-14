@@ -28,9 +28,9 @@ import Frontend.UI.Button
 phaseDisplayWidget
   :: forall t m
    . (GameWidget t m)
-  => Dynamic t ClientRole
+  => ClientRole
   -> m ()
-phaseDisplayWidget identityDyn = do
+phaseDisplayWidget role = do
   phaseDyn <- askPhase
   divS
     ( S.wFull
@@ -55,23 +55,23 @@ phaseDisplayWidget identityDyn = do
 
         -- Phase Controls / Status
         dyn_ $ ffor phaseDyn $ \case
-          Planning -> planningControls identityDyn
-          Divert -> divertControls identityDyn
-          Resolution -> resolutionControls identityDyn
-          Cleanup -> cleanupControls identityDyn
+          Planning -> planningControls role
+          Divert -> divertControls role
+          Resolution -> resolutionControls role
+          Cleanup -> cleanupControls role
 
 planningControls
   :: forall t m
    . (GameWidget t m)
-  => Dynamic t ClientRole
+  => ClientRole
   -> m ()
-planningControls identityDyn = do
+planningControls role = do
   readyCountDyn <- askReadyCount
   totalCountDyn <- askTotalCount
   canUndoDyn <- askCanUndoPhase
   divS (S.flex <> S.itemsCenter <> S.gap S.S2) $ do
-    dyn_ $ ffor (zipDyn identityDyn canUndoDyn) $ \case
-      (RoleGM, canUndo) -> do
+    case role of
+      RoleGM -> dyn_ $ ffor canUndoDyn $ \canUndo -> do
         btnClick <- button ((def :: ButtonConfig t) & #size .~ SizeSmall) $ text "Start Resolution"
         let req = Req.StartResolution <$ btnClick
         _ <- requestGame req
@@ -90,7 +90,7 @@ planningControls identityDyn = do
           let undoReq = Req.UndoPhase <$ undoClick
           _ <- requestGame undoReq
           pure ()
-      _ -> do
+      RolePlayer _ -> do
         elS "span" (S.textXs <> S.text S.Gray 4 <> S.italic) $ text "Waiting for GM to start resolution..."
     -- Ready Count
     divS (S.text S.Gray 4) $ do
@@ -100,9 +100,9 @@ planningControls identityDyn = do
 divertControls
   :: forall t m
    . (GameWidget t m)
-  => Dynamic t ClientRole
+  => ClientRole
   -> m ()
-divertControls identityDyn = do
+divertControls role = do
   actorsDyn <- askActors
   canUndoDyn <- askCanUndoPhase
   let divertCountsDyn = ffor actorsDyn $ \actors ->
@@ -118,8 +118,8 @@ divertControls identityDyn = do
 
   divS (S.flexCol <> S.gap S.S1) $ do
     divS (S.flex <> S.itemsCenter <> S.gap S.S2) $ do
-      dyn_ $ ffor (zipDyn identityDyn canUndoDyn) $ \case
-        (RoleGM, canUndo) -> do
+      case role of
+        RoleGM -> dyn_ $ ffor canUndoDyn $ \canUndo -> do
           btnClick <-
             button
               ( (def :: ButtonConfig t)
@@ -148,7 +148,7 @@ divertControls identityDyn = do
             let undoReq = Req.UndoPhase <$ undoClick
             _ <- requestGame undoReq
             pure ()
-        _ -> do
+        RolePlayer _ -> do
           elS "span" (S.textXs <> S.text S.Purple 3 <> S.italic) $
             text "Choose Keep or Divert for your revealed action..."
     divS (S.textXs <> S.text S.Gray 4) $ do
@@ -158,13 +158,13 @@ divertControls identityDyn = do
 resolutionControls
   :: forall t m
    . (GameWidget t m)
-  => Dynamic t ClientRole
+  => ClientRole
   -> m ()
-resolutionControls identityDyn = do
+resolutionControls role = do
   canUndoDyn <- askCanUndoPhase
   divS (S.flex <> S.itemsCenter <> S.gap S.S2) $ do
-    dyn_ $ ffor (zipDyn identityDyn canUndoDyn) $ \case
-      (RoleGM, canUndo) -> do
+    case role of
+      RoleGM -> dyn_ $ ffor canUndoDyn $ \canUndo -> do
         btnClick <-
           button
             ( (def :: ButtonConfig t)
@@ -191,15 +191,15 @@ resolutionControls identityDyn = do
           let undoReq = Req.UndoPhase <$ undoClick
           _ <- requestGame undoReq
           pure ()
-      _ -> do
+      RolePlayer _ -> do
         elS "span" (S.textXs <> S.text S.Gray 4 <> S.italic) $ text "Waiting for GM to end round..."
 
 cleanupControls
   :: forall t m
    . (GameWidget t m)
-  => Dynamic t ClientRole
+  => ClientRole
   -> m ()
-cleanupControls identityDyn = do
+cleanupControls role = do
   actorsDyn <- askActors
   canUndoDyn <- askCanUndoPhase
   let overLimitNamesDyn = ffor actorsDyn $ \actors ->
@@ -213,8 +213,8 @@ cleanupControls identityDyn = do
 
   divS (S.flexCol <> S.gap S.S1) $ do
     divS (S.flex <> S.itemsCenter <> S.gap S.S2) $ do
-      dyn_ $ ffor (zipDyn identityDyn canUndoDyn) $ \case
-        (RoleGM, canUndo) -> do
+      case role of
+        RoleGM -> dyn_ $ ffor canUndoDyn $ \canUndo -> do
           btnClick <-
             button
               ( (def :: ButtonConfig t)
@@ -245,7 +245,7 @@ cleanupControls identityDyn = do
             let undoReq = Req.UndoPhase <$ undoClick
             _ <- requestGame undoReq
             pure ()
-        _ -> do
+        RolePlayer _ -> do
           elS "span" (S.textXs <> S.text S.Amber 4 <> S.italic) $
             text ("Cleanup: Expend hand down to " <> tshow defaultHandLimit <> " cards...")
     dyn_ $ ffor overLimitNamesDyn $ \names ->

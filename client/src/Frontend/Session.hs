@@ -3,8 +3,9 @@
 {-# LANGUAGE OverloadedRecordDot #-}
 
 module Frontend.Session
-  ( connectWebSocket
-  , makeSessionState
+  ( SessionState (..)
+  , connectWebSocket
+  , makeGameState
   ) where
 
 import Control.Monad.Fix (MonadFix)
@@ -22,7 +23,13 @@ import Reflex.Dom.GadtApi.WebSocket (TaggedResponse)
 import Api.Reflex (GameView (..), ServerPush (..), WsMessage (..))
 import Api.Types (ClientRole, LogEntry, Phase (..), PlayMode (..))
 import Core.State (MapMode (..))
-import Frontend.Game.Class (SessionState (..))
+import Frontend.Game.Class (GameState (..))
+
+-- | Client-tab session and presence state, separate from server-authoritative 'GameState'.
+data SessionState t = SessionState
+  { role :: Dynamic t (Maybe ClientRole)
+  , activeClients :: Dynamic t (Map.Map UUID ClientRole)
+  }
 
 -- | Establishes the WebSocket connection, encodes outgoing requests, and decodes
 -- incoming messages into Push/Response events.
@@ -57,13 +64,12 @@ extractResponse = \case
   WsMsgPush _ -> Nothing
   WsMsgResponse r -> Just r
 
--- | Constructs the session state and active-clients presence map by folding incoming server push events.
-makeSessionState
+-- | Constructs the authoritative 'GameState' and active-clients presence map by folding incoming server push events.
+makeGameState
   :: (Reflex t, MonadHold t m, MonadFix m)
   => Event t ServerPush
-  -> Dynamic t ClientRole
-  -> m (SessionState t, Dynamic t (Map.Map UUID ClientRole))
-makeSessionState pushEvt identityDyn = do
+  -> m (GameState t, Dynamic t (Map.Map UUID ClientRole))
+makeGameState pushEvt = do
   let gameEvt = fmapMaybe extractGameView pushEvt
   actorsMapDyn <- holdDyn Map.empty (fmap (.actors) gameEvt)
   canUndoPhaseDyn <- holdDyn False (fmap (.canUndoPhase) gameEvt)
@@ -74,18 +80,17 @@ makeSessionState pushEvt identityDyn = do
   playModeDyn <- holdDyn ModeCrisis (fmap (.playMode) gameEvt)
   worldStateDyn <- holdDyn Nothing (fmap (.worldState) gameEvt)
   useVigilanceDyn <- holdDyn False (fmap (.useVigilance) gameEvt)
-  let sessionState =
-        SessionState
+  let gameState =
+        GameState
           actorsMapDyn
           logsDyn
           phaseDyn
           mapModeDyn
-          identityDyn
           canUndoPhaseDyn
           playModeDyn
           worldStateDyn
           useVigilanceDyn
-  pure (sessionState, activeClientsDyn)
+  pure (gameState, activeClientsDyn)
 
 extractGameView :: ServerPush -> Maybe GameView
 extractGameView = \case

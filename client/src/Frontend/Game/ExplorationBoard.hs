@@ -63,7 +63,6 @@ import Core.Util (tshow)
 import Frontend.Game.Class
   ( GameWidget
   , askActors
-  , askIdentity
   , askWorldState
   , requestGame
   )
@@ -316,16 +315,16 @@ renderPlannersList plannersDyn = do
 -- Main Exploration Board Widget
 --------------------------------------------------------------------------------
 
--- | High-level container querying SessionState from MonadGame.
+-- | High-level container querying GameState from MonadGame.
 explorationBoardWidget
   :: (GameWidget t m)
   => Dynamic t (Maybe ActorId)
+  -> ClientRole
   -> m ()
-explorationBoardWidget selectedActorIdDyn = do
+explorationBoardWidget selectedActorIdDyn role = do
   worldStateDyn <- askWorldState
   actorsMapDyn <- askActors
-  identityDyn <- askIdentity
-  renderExplorationBoard worldStateDyn actorsMapDyn identityDyn selectedActorIdDyn
+  renderExplorationBoard worldStateDyn actorsMapDyn role selectedActorIdDyn
 
 -- | Top-level render switching on Maybe WorldState.
 renderExplorationBoard
@@ -333,10 +332,10 @@ renderExplorationBoard
    . (GameWidget t m)
   => Dynamic t (Maybe WorldState)
   -> Dynamic t (Map.Map ActorId ActorState)
-  -> Dynamic t ClientRole
+  -> ClientRole
   -> Dynamic t (Maybe ActorId)
   -> m ()
-renderExplorationBoard worldStateDyn actorsMapDyn identityDyn selectedActorIdDyn =
+renderExplorationBoard worldStateDyn actorsMapDyn role selectedActorIdDyn =
   componentS "exploration-board" boardOuterStyle $ do
     initialWs <- sample (current worldStateDyn)
     _ <-
@@ -353,7 +352,7 @@ renderExplorationBoard worldStateDyn actorsMapDyn identityDyn selectedActorIdDyn
           $ text "No active exploration module loaded. Select or enter a scenario."
     renderBranch (Just ws) = do
       let wsDyn = fmap (fromMaybe ws) worldStateDyn
-      renderExplorationBoardWithWorld wsDyn actorsMapDyn identityDyn selectedActorIdDyn
+      renderExplorationBoardWithWorld wsDyn actorsMapDyn role selectedActorIdDyn
 
 -- | Render when WorldState is present, switching on ExplorationFocus.
 renderExplorationBoardWithWorld
@@ -361,20 +360,14 @@ renderExplorationBoardWithWorld
    . (GameWidget t m)
   => Dynamic t WorldState
   -> Dynamic t (Map.Map ActorId ActorState)
-  -> Dynamic t ClientRole
+  -> ClientRole
   -> Dynamic t (Maybe ActorId)
   -> m ()
-renderExplorationBoardWithWorld wsDyn actorsMapDyn identityDyn selectedActorIdDyn = do
+renderExplorationBoardWithWorld wsDyn actorsMapDyn role selectedActorIdDyn = do
   -- Resolve effective acting PC
-  let effectiveActorIdDyn =
-        zipDynWith
-          ( \role userSel ->
-              case role of
-                RolePlayer claimedId -> Just claimedId
-                _ -> userSel
-          )
-          identityDyn
-          selectedActorIdDyn
+  let effectiveActorIdDyn = case role of
+        RolePlayer claimedId -> constDyn (Just claimedId)
+        RoleGM -> selectedActorIdDyn
 
   let focusDyn = (.focus) <$> wsDyn
   initialFocus <- sample (current focusDyn)

@@ -12,7 +12,7 @@ import Reflex.Dom.Core hiding (button)
 import Test.Tasty
 import Test.Tasty.HUnit
 
-import Api.Types (ClientRole (..), PlayMode (..))
+import Api.Types (PlayMode (..))
 import Core.Card
   ( CoreCard (..)
   , Identified (..)
@@ -43,7 +43,7 @@ import Core.Stats (ResourceType (..), StackPower (..), Stats (..))
 import Core.Time (Duration (..), TimeUnit (..))
 
 import Frontend.Game.ActorDetails.Tasks (tasksWidget)
-import Frontend.Game.Class (SessionState (..), runGameT)
+import Frontend.Game.Class (GameState (..), runGameT)
 import Frontend.Game.Defense (DefenseTarget (..))
 import Frontend.Game.DefenseStaging
   ( DefenseStagingState (..)
@@ -109,14 +109,13 @@ mkSampleActor dial pool readied =
     , plannedRank = Nothing
     }
 
-mkMockSession :: (Reflex t) => PlayMode -> Bool -> SessionState t
+mkMockSession :: (Reflex t) => PlayMode -> Bool -> GameState t
 mkMockSession pm useVig =
-  SessionState
+  GameState
     (constDyn Map.empty)
     (constDyn [])
     (constDyn undefined)
     (constDyn undefined)
-    (constDyn (RolePlayer sampleActorId))
     (constDyn False)
     (constDyn pm)
     (constDyn Nothing)

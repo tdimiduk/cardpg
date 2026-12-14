@@ -529,8 +529,8 @@ test_game =
 
         let gmCid = read "00000000-0000-0000-0000-000000000010"
         let playerCid = read "00000000-0000-0000-0000-000000000020"
-        let gmClient = Client gmCid RoleGM Nothing
-        let playerClient = Client playerCid (RolePlayer actorId) Nothing
+        let gmClient = Client gmCid (Just RoleGM) Nothing
+        let playerClient = Client playerCid (Just (RolePlayer actorId)) Nothing
 
         let cfg =
               Config
@@ -552,9 +552,9 @@ test_game =
         stateMVar <- newMVar initState
 
         -- 1. Test checkPermission
-        checkPermission RoleGM Req.UndoPhase @?= True
-        checkPermission (RolePlayer actorId) Req.UndoPhase @?= False
-        checkPermission RoleUnassigned Req.UndoPhase @?= False
+        checkPermission (Just RoleGM) Req.UndoPhase @?= True
+        checkPermission (Just (RolePlayer actorId)) Req.UndoPhase @?= False
+        checkPermission Nothing Req.UndoPhase @?= False
 
         -- 2. Non-GM calling UndoPhase receives Permission Denied
         nonGmRes <- handleGameCommand playerClient stateMVar Req.UndoPhase
@@ -740,18 +740,18 @@ test_game =
               srvPlan = newServerState backend gamePlan (mkStdGen 1) cfg []
 
           -- RolePlayer p2Id sees p1Id's plan redacted as PRedacted 1, but sees own PPass
-          let viewP2 = makeGameViewFor (RolePlayer p2Id) srvPlan
+          let viewP2 = makeGameViewFor (Just (RolePlayer p2Id)) srvPlan
           fmap (.coreState.planned) (Map.lookup p1Id viewP2.actors) @?= Just (Just (PRedacted 1))
           fmap (.coreState.planned) (Map.lookup p2Id viewP2.actors) @?= Just (Just PPass)
 
           -- RoleGM sees full unredacted plan and secret target
-          let viewGM = makeGameViewFor RoleGM srvPlan
+          let viewGM = makeGameViewFor (Just RoleGM) srvPlan
           fmap (.coreState.planned) (Map.lookup p1Id viewGM.actors)
             @?= Just (Just (PStandard (CardStack c1 []) (Just p2Id)))
 
           -- In Resolution phase, RolePlayer p2Id sees full revealed plan
           let srvRes = srvPlan & #gameState .~ (gamePlan & #phase .~ Resolution)
-              viewP2Res = makeGameViewFor (RolePlayer p2Id) srvRes
+              viewP2Res = makeGameViewFor (Just (RolePlayer p2Id)) srvRes
           fmap (.coreState.planned) (Map.lookup p1Id viewP2Res.actors)
             @?= Just (Just (PStandard (CardStack c1 []) (Just p2Id)))
     , testCase "Table Card Action Dispatch: PlanTableAction + StartResolution reveals RETableAction" $ do
@@ -884,8 +884,8 @@ test_game =
                 (Just 1)
                 "test-divert"
             srvDiv = newServerState backend gDecided (mkStdGen 1) cfg []
-            viewOther = makeGameViewFor (RolePlayer p2Id) srvDiv
-            viewOwner = makeGameViewFor (RolePlayer p1Id) srvDiv
+            viewOther = makeGameViewFor (Just (RolePlayer p2Id)) srvDiv
+            viewOwner = makeGameViewFor (Just (RolePlayer p1Id)) srvDiv
         fmap (.coreState.divertChoice) (Map.lookup p1Id viewOther.actors) @?= Just (Just DivertRedacted)
         fmap (.coreState.divertChoice) (Map.lookup p1Id viewOwner.actors) @?= Just (Just DivertToDefense)
 

@@ -96,7 +96,7 @@ sidebarWidget
   :: (GameWidget t m, Adjustable t m, Prerender t m)
   => Dynamic t (Maybe ActorId)
   -> Dynamic t ViewMode
-  -> Dynamic t ClientRole
+  -> ClientRole
   -> m
        ( Event t (Maybe ActorId)
        , Event t ActorId
@@ -105,16 +105,10 @@ sidebarWidget
        , Event t (CardInstanceId, Text, Int, ActionDef)
        , Event t ()
        )
-sidebarWidget selectedActorId currentViewMode identityDyn = do
-  let effectiveSelectedActorIdDyn =
-        zipDynWith
-          ( \role userSel ->
-              case role of
-                RolePlayer claimedActorId -> Just claimedActorId
-                _ -> userSel
-          )
-          identityDyn
-          selectedActorId
+sidebarWidget selectedActorId currentViewMode role = do
+  let effectiveSelectedActorIdDyn = case role of
+        RolePlayer claimedActorId -> constDyn (Just claimedActorId)
+        RoleGM -> selectedActorId
   actorsMapDyn <- askActors
   mapModeDyn <- askMapMode
   initialViewMode <- sample (current currentViewMode)
@@ -130,10 +124,8 @@ sidebarWidget selectedActorId currentViewMode identityDyn = do
         )
         $ text "CardPG"
 
-      let isGMDyn = (== RoleGM) <$> identityDyn
-
-      changeEvt <- dyn $ ffor isGMDyn $ \case
-        True -> do
+      case role of
+        RoleGM -> do
           let viewModeOptions =
                 Map.fromList
                   [ (ViewGridMap, "Grid Map")
@@ -151,21 +143,16 @@ sidebarWidget selectedActorId currentViewMode identityDyn = do
                       <> "data-testid" =: "view-mode-select"
                   )
           return (_dropdown_change dd)
-        False -> return never
-
-      switchHold never changeEvt
+        RolePlayer _ -> return never
 
     -- Role Info Subheader
     divS (S.px S.S6 <> S.py S.S3 <> S.bg S.Gray 11 <> S.borderB <> S.border S.Gray 10 <> S.flexCol) $ do
-      dyn_ $ ffor2 identityDyn actorsMapDyn $ \role actors ->
-        case role of
-          RoleGM ->
-            elS "span" (S.fontSize 10 <> S.text S.Yellow 5 <> S.uppercase <> S.trackingWider <> S.fontBold) $
-              text "Game Master"
-          RoleUnassigned ->
-            elS "span" (S.fontSize 10 <> S.text S.Gray 5 <> S.uppercase <> S.trackingWider <> S.fontBold) $
-              text "Unassigned"
-          RolePlayer actorId ->
+      case role of
+        RoleGM ->
+          elS "span" (S.fontSize 10 <> S.text S.Yellow 5 <> S.uppercase <> S.trackingWider <> S.fontBold) $
+            text "Game Master"
+        RolePlayer actorId ->
+          dyn_ $ ffor actorsMapDyn $ \actors ->
             let actorName = case Map.lookup actorId actors of
                   Just act -> act.name
                   Nothing -> "Character"

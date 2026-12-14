@@ -112,7 +112,7 @@ appendHistoryEntry entry gs = gs{history = gs.history ++ [entry]}
 -- | A connected client session (one WebSocket connection = one session).
 data Client = Client
   { id :: UUID
-  , role :: ClientRole
+  , role :: Maybe ClientRole
   , conn :: Maybe WS.Connection
   }
   deriving (Generic)

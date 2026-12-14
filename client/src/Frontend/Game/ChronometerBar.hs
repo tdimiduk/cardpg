@@ -50,7 +50,6 @@ import Core.Time
 import Core.Util (tshow)
 import Frontend.Game.Class
   ( GameWidget
-  , askIdentity
   , askPlayMode
   , askWorldState
   , requestGame
@@ -275,10 +274,10 @@ urgencyBadgeStyle TelegraphedPortent =
 chronometerBarWidget
   :: forall t m
    . (GameWidget t m)
-  => m ()
-chronometerBarWidget = do
+  => ClientRole
+  -> m ()
+chronometerBarWidget role = do
   mWorldStateDyn <- askWorldState
-  identityDyn <- askIdentity
   playModeDyn <- askPlayMode
 
   rec -- GM drawer open toggle state
@@ -327,7 +326,7 @@ chronometerBarWidget = do
                 then pure (never, never)
                 else do
                   let wsDyn = fmap (fromMaybe dummyWorldState) mWorldStateDyn
-                  renderBar wsDyn identityDyn playModeDyn gmControlsOpenDyn
+                  renderBar wsDyn role playModeDyn gmControlsOpenDyn
         initialHasWorld <- sample (current hasWorldDyn)
         dynRes <- widgetHold (renderBarBranch initialHasWorld) (renderBarBranch <$> updated hasWorldDyn)
 
@@ -363,11 +362,11 @@ renderBar
   :: forall t m
    . (GameWidget t m)
   => Dynamic t WorldState
-  -> Dynamic t ClientRole
+  -> ClientRole
   -> Dynamic t PlayMode
   -> Dynamic t Bool
   -> m (Event t (), Event t ClockEventCard)
-renderBar wsDyn identityDyn playModeDyn gmControlsOpenDyn = do
+renderBar wsDyn role playModeDyn gmControlsOpenDyn = do
   rec (gmToggleEvt, inspectEvt) <- divS barRowStyle $ do
         -- Left: Expedition Time & Light Source
         divS sectionGroupStyle $ do
@@ -389,35 +388,30 @@ renderBar wsDyn identityDyn playModeDyn gmControlsOpenDyn = do
               divS (modeBadgeStyle pm) $ text (playModeLabel pm)
 
           -- GM Controls Button (visible only to RoleGM)
-          let isGMDyn = (== RoleGM) <$> identityDyn
-              renderGMBtn isGM =
-                if not isGM
-                  then pure never
-                  else do
-                    (btnEl, _) <-
-                      elAttr'
-                        "button"
-                        ( "class"
-                            =: classNames
-                              ( S.px S.S3
-                                  <> S.py S.S1
-                                  <> S.rounded
-                                  <> S.border1
-                                  <> S.border S.Yellow 9
-                                  <> S.bg S.Gray 12
-                                  <> S.hover (S.bg S.Gray 10)
-                                  <> textGoldBright
-                                  <> S.textXs
-                                  <> S.fontBold
-                                  <> S.cls "fantasy-font"
-                              )
-                            <> "data-testid" =: "gm-time-controls-btn"
+          case role of
+            RoleGM -> do
+              (btnEl, _) <-
+                elAttr'
+                  "button"
+                  ( "class"
+                      =: classNames
+                        ( S.px S.S3
+                            <> S.py S.S1
+                            <> S.rounded
+                            <> S.border1
+                            <> S.border S.Yellow 9
+                            <> S.bg S.Gray 12
+                            <> S.hover (S.bg S.Gray 10)
+                            <> textGoldBright
+                            <> S.textXs
+                            <> S.fontBold
+                            <> S.cls "fantasy-font"
                         )
-                        $ text "GM Time"
-                    pure (domEvent Click btnEl)
-          initialIsGM <- sample (current isGMDyn)
-          dynGmEvt <- widgetHold (renderGMBtn initialIsGM) (renderGMBtn <$> updated isGMDyn)
-          pure (switchDyn dynGmEvt)
+                      <> "data-testid" =: "gm-time-controls-btn"
+                  )
+                  $ text "GM Time"
+              pure (domEvent Click btnEl)
+            RolePlayer _ -> pure never
 
         pure (gmToggleEvt', inspectEvt')
 

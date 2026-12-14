@@ -16,7 +16,7 @@ import Data.Aeson (Value)
 import Api.Types (ClientRole, CrisisTransitionOptions, PlayMode, StateUpdate)
 
 data ApiRequest a where
-  SetRole :: ClientRole -> ApiRequest (Either Text ())
+  SetRole :: Maybe ClientRole -> ApiRequest (Either Text ())
   SendChat :: Maybe ActorId -> Text -> ApiRequest () -- We'll get the message we sent as a push
   -- Game Actions (Mirrors Command enum)
   DrawCards :: ActorId -> ApiRequest (Either Text [StateUpdate])

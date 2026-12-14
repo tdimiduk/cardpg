@@ -11,7 +11,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 
 module Frontend.Game.Class
-  ( SessionState (SessionState)
+  ( GameState (GameState)
   , MonadGame (..)
   , GameWidget
   , GameWidgetIO
@@ -35,17 +35,16 @@ import Reflex.Host.Class (MonadReflexCreateTrigger)
 import Unsafe.Coerce (unsafeCoerce)
 
 import Api.Request (ApiRequest)
-import Api.Types (ClientRole, LogEntry, Phase, PlayMode)
+import Api.Types (LogEntry, Phase, PlayMode)
 import Core.Primitives (ActorId)
 import Core.State (ActorState, MapMode, WorldState, isActorPC, isActorReady)
 
--- | SessionState packages all fine-grained Dynamics folded from WS events.
-data SessionState t = SessionState
+-- | GameState packages all fine-grained authoritative game Dynamics folded from WS events.
+data GameState t = GameState
   { actors :: Dynamic t (Map.Map ActorId ActorState)
   , logs :: Dynamic t [LogEntry]
   , phase :: Dynamic t Phase
   , mapMode :: Dynamic t MapMode
-  , identity :: Dynamic t ClientRole
   , canUndoPhase :: Dynamic t Bool
   , playMode :: Dynamic t PlayMode
   , worldState :: Dynamic t (Maybe WorldState)
@@ -58,7 +57,6 @@ class (Monad m) => MonadGame t m | m -> t where
   askLogs :: m (Dynamic t [LogEntry])
   askPhase :: m (Dynamic t Phase)
   askMapMode :: m (Dynamic t MapMode)
-  askIdentity :: m (Dynamic t ClientRole)
   askCanUndoPhase :: m (Dynamic t Bool)
   askPlayMode :: m (Dynamic t PlayMode)
   askWorldState :: m (Dynamic t (Maybe WorldState))
@@ -77,7 +75,7 @@ askTotalCount :: (MonadGame t m, Reflex t) => m (Dynamic t Int)
 askTotalCount = fmap (Map.size . Map.filter isActorPC) <$> askActors
 
 -- | GameT is the concrete production monad transformer implementing MonadGame.
-newtype GameT t m a = GameT (ReaderT (SessionState t) m a)
+newtype GameT t m a = GameT (ReaderT (GameState t) m a)
   deriving newtype
     ( Functor
     , Applicative
@@ -86,13 +84,13 @@ newtype GameT t m a = GameT (ReaderT (SessionState t) m a)
     , MonadIO
     )
 
-unGameT :: GameT t m a -> ReaderT (SessionState t) m a
+unGameT :: GameT t m a -> ReaderT (GameState t) m a
 unGameT (GameT x) = x
 
 instance MonadTrans (GameT t) where
   lift = GameT . lift
 
-runGameT :: SessionState t -> GameT t m a -> m a
+runGameT :: GameState t -> GameT t m a -> m a
 runGameT state (GameT action) = runReaderT action state
 
 -- Standalone deriving instances to resolve type-kind ambiguities
@@ -159,7 +157,6 @@ instance
   askLogs = GameT $ asks (.logs)
   askPhase = GameT $ asks (.phase)
   askMapMode = GameT $ asks (.mapMode)
-  askIdentity = GameT $ asks (.identity)
   askCanUndoPhase = GameT $ asks (.canUndoPhase)
   askPlayMode = GameT $ asks (.playMode)
   askWorldState = GameT $ asks (.worldState)

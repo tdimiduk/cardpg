@@ -34,7 +34,7 @@ import Core.State
   )
 import Core.Time (Duration (..), ExpeditionTime (..), TimeUnit (..))
 import Frontend.Game.ChronometerBar (clockEventRevealModal, renderBar)
-import Frontend.Game.Class (SessionState (..), runGameT)
+import Frontend.Game.Class (GameState (..), runGameT)
 
 sampleClockCard :: ClockEventCard
 sampleClockCard =
@@ -143,13 +143,12 @@ tests =
     , testGroup
         "Chronometer Bar Header & Pills"
         [ testCase "renders expedition time, light fuel, clock progress pills, and GM controls" $ do
-            let sessionState =
-                  SessionState
+            let gameState =
+                  GameState
                     (constDyn Map.empty)
                     (constDyn [])
                     (constDyn undefined)
                     (constDyn undefined)
-                    (constDyn RoleGM)
                     (constDyn False)
                     (constDyn ModeAdventuring)
                     (constDyn (Just sampleWorldState))
@@ -158,10 +157,10 @@ tests =
             (_, htmlBytes) <- renderStatic $ do
               rec (_, _) <-
                     runRequesterT
-                      ( runGameT sessionState $
+                      ( runGameT gameState $
                           renderBar
                             (constDyn sampleWorldState)
-                            (constDyn RoleGM)
+                            RoleGM
                             (constDyn ModeAdventuring)
                             (constDyn True) -- GM controls drawer open
                       )

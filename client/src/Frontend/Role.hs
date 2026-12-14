@@ -41,26 +41,25 @@ import Frontend.Style.Common (classNames, componentS, divS, elS, textGoldBright)
 import Frontend.Style.DSL qualified as S
 
 -- | Parses a serialized 'ClientRole' stored in @sessionStorage@.
-parseRole :: Text -> ClientRole
+parseRole :: Text -> Maybe ClientRole
 parseRole roleStr
-  | T.toLower roleStr == "gm" = RoleGM
+  | T.toLower roleStr == "gm" = Just RoleGM
   | Just uuidText <- T.stripPrefix "player:" roleStr
   , Just rId <- UUID.fromText uuidText =
-      RolePlayer (ActorId rId)
+      Just (RolePlayer (ActorId rId))
   | Just rId <- UUID.fromText roleStr =
-      RolePlayer (ActorId rId)
-  | otherwise = RoleUnassigned
+      Just (RolePlayer (ActorId rId))
+  | otherwise = Nothing
 
 -- | Serializes a 'ClientRole' for @sessionStorage@ persistence.
-serializeRole :: ClientRole -> Maybe Text
+serializeRole :: ClientRole -> Text
 serializeRole = \case
-  RoleUnassigned -> Nothing
-  RoleGM -> Just "GM"
-  RolePlayer (ActorId uuid) -> Just ("player:" <> UUID.toText uuid)
+  RoleGM -> "GM"
+  RolePlayer (ActorId uuid) -> "player:" <> UUID.toText uuid
 
 -- | Initial tab session resolved on startup from @?as=@ URL param or @sessionStorage@.
 data InitialSession = InitialSession
-  { initialRole :: ClientRole
+  { initialRole :: Maybe ClientRole
   , pendingAsName :: Maybe Text
   }
 
@@ -70,19 +69,20 @@ initialSessionData = liftJSM $ do
   mStored <- sessionStorageGet "cardpg_role"
   pure $ case mAs of
     Just asVal
-      | T.toLower (T.strip asVal) == "gm" -> InitialSession RoleGM Nothing
-      | Just uuid <- UUID.fromText (T.strip asVal) -> InitialSession (RolePlayer (ActorId uuid)) Nothing
-      | otherwise -> InitialSession RoleUnassigned (Just (T.strip asVal))
+      | T.toLower (T.strip asVal) == "gm" -> InitialSession (Just RoleGM) Nothing
+      | Just uuid <- UUID.fromText (T.strip asVal) ->
+          InitialSession (Just (RolePlayer (ActorId uuid))) Nothing
+      | otherwise -> InitialSession Nothing (Just (T.strip asVal))
     Nothing ->
-      InitialSession (maybe RoleUnassigned parseRole mStored) Nothing
+      InitialSession (mStored >>= parseRole) Nothing
 
 -- | Persists role changes to @sessionStorage@ (or clears the key when unassigned).
-persistRole :: (MonadWidget t m) => Dynamic t ClientRole -> m ()
+persistRole :: (MonadWidget t m) => Dynamic t (Maybe ClientRole) -> m ()
 persistRole roleDyn =
-  performEvent_ $ ffor (updated roleDyn) $ \role -> liftJSM $
-    case serializeRole role of
+  performEvent_ $ ffor (updated roleDyn) $ \mRole -> liftJSM $
+    case mRole of
       Nothing -> sessionStorageRemove "cardpg_role"
-      Just roleStr -> sessionStorageSet "cardpg_role" roleStr
+      Just role -> sessionStorageSet "cardpg_role" (serializeRole role)
 
 -- | If @?as=<actorName>@ was provided in the URL, auto-claim the matching actor once actors load.
 autoClaimByName
@@ -103,10 +103,10 @@ autoClaimByName mPendingAsName actorsMapDyn = do
             firstActorsEvt
 
 -- | Sync role to server on WebSocket connect (if already assigned) and on every role change
--- (including 'RoleUnassigned' when switching roles so the server releases the previous claim).
-syncRoleToServer :: (Reflex t, MonadGame t m) => Event t () -> Dynamic t ClientRole -> m ()
+-- (including 'Nothing' when switching roles so the server releases the previous claim).
+syncRoleToServer :: (Reflex t, MonadGame t m) => Event t () -> Dynamic t (Maybe ClientRole) -> m ()
 syncRoleToServer openEvt roleDyn = do
-  let openSyncEvt = ffilter (/= RoleUnassigned) (current roleDyn <@ openEvt)
+  let openSyncEvt = Just <$> fmapMaybe id (current roleDyn <@ openEvt)
       syncRoleEvt = leftmost [openSyncEvt, updated roleDyn]
   void $ requestGame (Req.SetRole <$> syncRoleEvt)
 

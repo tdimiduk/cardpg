@@ -76,13 +76,13 @@ chatArea =
 sidebarRightWidget
   :: (GameWidget t m)
   => Dynamic t (Maybe ActorId)
-  -> Dynamic t ClientRole
+  -> ClientRole
   -> m (Event t DefenseTarget)
-sidebarRightWidget selectedActorId identityDyn = do
+sidebarRightWidget selectedActorId role = do
   logsDyn <- askLogs
   divS sidebarRightContainer $ do
     -- Phase Display
-    phaseDisplayWidget identityDyn
+    phaseDisplayWidget role
 
     -- Header
     divS sidebarHeader $ do

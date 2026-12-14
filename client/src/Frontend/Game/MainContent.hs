@@ -14,7 +14,7 @@ import Data.Maybe (fromMaybe, isJust)
 import Data.Text (Text)
 import Reflex.Dom.Core hiding (button)
 
-import Api.Types (PlayMode (..))
+import Api.Types (ClientRole, PlayMode (..))
 import Core.Primitives (ActorId, CardInstanceId, Identified (..))
 import Core.Rules.Action (ActionDef)
 import Core.State (ActorState (..), CoreCardState (..), identifiedLookup)
@@ -49,10 +49,11 @@ mainContentWidget
   -> Dynamic t (Maybe DefenseTarget)
   -> Dynamic t DefenseStagingState
   -> Event t (CardInstanceId, Text, Int, ActionDef)
+  -> ClientRole
   -> m (Event t (Maybe ActorId), Event t CardInstanceId)
-mainContentWidget mStaging effectiveSelectedActorIdDyn currentViewModeDyn defenseTargetDyn defenseStagingDyn tableActionEvt =
+mainContentWidget mStaging effectiveSelectedActorIdDyn currentViewModeDyn defenseTargetDyn defenseStagingDyn tableActionEvt role =
   componentS "main-content" mainContent $ do
-    chronometerBarWidget
+    chronometerBarWidget role
 
     playModeDyn <- askPlayMode
     let activePlayViewDyn = ffor2 currentViewModeDyn playModeDyn $ \vm pm ->
@@ -68,7 +69,7 @@ mainContentWidget mStaging effectiveSelectedActorIdDyn currentViewModeDyn defens
           ViewCrisis ->
             mapWidget mStaging effectiveSelectedActorIdDyn defenseTargetDyn defenseStagingDyn tableActionEvt
           ViewExploration ->
-            explorationWidget effectiveSelectedActorIdDyn defenseTargetDyn defenseStagingDyn
+            explorationWidget effectiveSelectedActorIdDyn defenseTargetDyn defenseStagingDyn role
 
     uniqActivePlayViewDyn <- holdUniqDyn activePlayViewDyn
     initialView <- sample (current uniqActivePlayViewDyn)
@@ -151,9 +152,10 @@ explorationWidget
   => Dynamic t (Maybe ActorId)
   -> Dynamic t (Maybe DefenseTarget)
   -> Dynamic t DefenseStagingState
+  -> ClientRole
   -> m (Event t (Maybe ActorId), Event t CardInstanceId)
-explorationWidget selectedActorId defenseTargetDyn defenseStagingDyn = do
-  explorationBoardWidget selectedActorId
+explorationWidget selectedActorId defenseTargetDyn defenseStagingDyn role = do
+  explorationBoardWidget selectedActorId role
   useVigilanceDyn <- askUseVigilance
 
   defClickEvtsDyn <- withSelectedActor selectedActorId (return never) $ \actorDyn -> do

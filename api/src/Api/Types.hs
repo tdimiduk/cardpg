@@ -139,8 +139,7 @@ data StateUpdate = StateUpdate
 $(deriveJSON cardpgJsonDef ''StateUpdate)
 
 data ClientRole
-  = RoleUnassigned
-  | RoleGM
+  = RoleGM
   | RolePlayer ActorId
   deriving (Show, Eq, Ord, Generic)
 

@@ -71,7 +71,7 @@ application :: MVar ServerState -> ServerApp
 application state pending = do
   conn <- acceptRequest pending
   clientId <- UUID.nextRandom
-  let client = Client clientId RoleUnassigned (Just conn)
+  let client = Client clientId Nothing (Just conn)
 
   modifyMVar_ state $ \s ->
     pure s{clients = Map.insert clientId client s.clients}
@@ -149,14 +149,14 @@ talk client conn state = forever $ do
         (encode $ WsMsgPush $ PushError (ErrorMessage "Invalid message" ErrorValidation))
 
 getClientRoleMap :: Map.Map UUID Client -> Map.Map UUID ClientRole
-getClientRoleMap = Map.map (.role)
+getClientRoleMap = Map.mapMaybe (.role)
 
 -- | Redact secret planned actions and targets for actors the viewer does not own during Planning,
 -- and redact simultaneous Divert choices for non-owners during Divert.
-redactActorFor :: Phase -> ClientRole -> ActorId -> ActorState -> ActorState
+redactActorFor :: Phase -> Maybe ClientRole -> ActorId -> ActorState -> ActorState
 redactActorFor phase role aid actor
-  | role == RoleGM = actor
-  | role == RolePlayer aid = actor
+  | role == Just RoleGM = actor
+  | role == Just (RolePlayer aid) = actor
   | phase == Planning = case actor.coreState.planned of
       Nothing -> actor
       Just plan ->
@@ -169,7 +169,7 @@ redactActorFor phase role aid actor
           & #coreState . #divertChoice ?~ DivertRedacted
   | otherwise = actor
 
-makeGameViewFor :: ClientRole -> ServerState -> GameView
+makeGameViewFor :: Maybe ClientRole -> ServerState -> GameView
 makeGameViewFor role s =
   let redactedActors =
         Map.mapWithKey (redactActorFor s.gameState.phase role) s.gameState.actors
@@ -183,7 +183,7 @@ makeGameViewFor role s =
         , useVigilance = s.gameState.useVigilance
         }
 
-handleSetRole :: Client -> ClientRole -> MVar ServerState -> IO (Either Text ())
+handleSetRole :: Client -> Maybe ClientRole -> MVar ServerState -> IO (Either Text ())
 handleSetRole client role state = do
   modifyMVar_ state $ \s -> do
     pure (s & #clients . at client.id . _Just . #role .~ role)
@@ -195,15 +195,15 @@ handleSetRole client role state = do
 
   pure (Right ())
 
-checkPermission :: ClientRole -> Req.ApiRequest a -> Bool
+checkPermission :: Maybe ClientRole -> Req.ApiRequest a -> Bool
 checkPermission role cmd =
   case role of
-    RoleGM -> True
-    RoleUnassigned ->
+    Just RoleGM -> True
+    Nothing ->
       case cmd of
         Req.SetRole _ -> True
         _ -> False
-    RolePlayer actorId ->
+    Just (RolePlayer actorId) ->
       case cmd of
         Req.SetRole _ -> True
         Req.SendChat maybeAid _ -> maybeAid == Just actorId
@@ -250,7 +250,7 @@ handleGameCommand :: Client -> MVar ServerState -> Req.ApiRequest a -> IO a
 handleGameCommand client state cmd = do
   sCurrent <- readMVar state
   let mClient = Map.lookup client.id sCurrent.clients
-      clientRole = maybe RoleUnassigned (.role) mClient
+      clientRole = mClient >>= (.role)
 
   if not (checkPermission clientRole cmd)
     then do
@@ -303,9 +303,9 @@ handleGameCommand client state cmd = do
         s <- readMVar state
         let backend = s.dbPool
             author = case clientRole of
-              RoleGM -> "GM"
-              RolePlayer aid -> maybe "Player" (.name) (Map.lookup aid s.gameState.actors)
-              RoleUnassigned -> "Anonymous"
+              Just RoleGM -> "GM"
+              Just (RolePlayer aid) -> maybe "Player" (.name) (Map.lookup aid s.gameState.actors)
+              Nothing -> "Anonymous"
         case fromJSON cardVal of
           Success card -> saveCustomCard backend card file author
           Error err -> return $ Left $ T.pack err

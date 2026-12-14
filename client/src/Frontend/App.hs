@@ -7,9 +7,7 @@
 
 module Frontend.App (appWidget, headWidget, uiWidget) where
 
-import Data.Map qualified as Map
 import Data.Text (Text)
-import Data.UUID.Types (UUID)
 import Reflex.Dom.Core hiding (button)
 import Reflex.Dom.GadtApi.WebSocket (tagRequests)
 
@@ -33,7 +31,7 @@ import Frontend.Role
   , syncRoleToServer
   )
 import Frontend.Rules.Viewer (rulesViewerModalWithTab)
-import Frontend.Session (connectWebSocket, makeSessionState)
+import Frontend.Session (SessionState (..), connectWebSocket, makeGameState)
 import Frontend.Style.Common (Style, componentS, divS)
 import Frontend.Style.DSL qualified as S
 
@@ -46,12 +44,13 @@ appWidget wsBaseUrl = do
   initSess <- initialSessionData
   rec roleDyn <- holdDyn initSess.initialRole roleUpdateEvt
       (wsOpenEvt, pushEvt, taggedResps) <- connectWebSocket wsBaseUrl taggedReqs
-      (sessionState, activeClientsDyn) <- makeSessionState pushEvt roleDyn
+      (gameState, activeClientsDyn) <- makeGameState pushEvt
+      let sessionState = SessionState{role = roleDyn, activeClients = activeClientsDyn}
       (roleUpdateEvt, requests) <-
         runRequesterT
-          ( runGameT sessionState $ do
-              syncRoleToServer wsOpenEvt roleDyn
-              appMainWidget initSess.pendingAsName roleDyn activeClientsDyn
+          ( runGameT gameState $ do
+              syncRoleToServer wsOpenEvt sessionState.role
+              appMainWidget initSess.pendingAsName sessionState
           )
           responses
       (taggedReqs, responses) <- tagRequests requests taggedResps
@@ -61,22 +60,24 @@ appWidget wsBaseUrl = do
 appMainWidget
   :: (GameWidgetIO t m)
   => Maybe Text
-  -> Dynamic t ClientRole
-  -> Dynamic t (Map.Map UUID ClientRole)
-  -> m (Event t ClientRole)
-appMainWidget mPendingAsName roleDyn activeClientsDyn = do
+  -> SessionState t
+  -> m (Event t (Maybe ClientRole))
+appMainWidget mPendingAsName session = do
   actorsMapDyn <- askActors
 
   autoClaimByNameEvt <- autoClaimByName mPendingAsName actorsMapDyn
 
-  let widgetSelector = ffor roleDyn $ \case
-        RoleUnassigned -> setupOverlayWidget actorsMapDyn activeClientsDyn
-        RoleGM -> uiWidget Nothing Nothing roleDyn
-        RolePlayer actorId -> uiWidget Nothing (Just actorId) roleDyn
+  let widgetSelector = ffor session.role $ \case
+        Nothing -> fmap Just <$> setupOverlayWidget actorsMapDyn session.activeClients
+        Just role ->
+          let initialActor = case role of
+                RoleGM -> Nothing
+                RolePlayer actorId -> Just actorId
+           in fmap (const Nothing) <$> uiWidget Nothing initialActor role
 
   roleEvtEvt <- dyn widgetSelector
   uiRoleEvt <- switchHold never roleEvtEvt
-  pure $ leftmost [autoClaimByNameEvt, uiRoleEvt]
+  pure $ leftmost [Just <$> autoClaimByNameEvt, uiRoleEvt]
 
 data ViewModeChange
   = UserChange ViewMode
@@ -100,10 +101,11 @@ uiWidget
   -- ^ Optional initial staging state
   -> Maybe ActorId
   -- ^ Initial active actor
-  -> Dynamic t ClientRole
-  -- ^ Role dynamic
-  -> m (Event t ClientRole)
-uiWidget mStaging initialActorId identityDyn = componentS "app-container" (S.flexCol <> S.hScreen <> S.overflowHidden) $ do
+  -> ClientRole
+  -- ^ Claimed client role
+  -> m (Event t ())
+  -- ^ Fires when the user requests to switch roles (release current role)
+uiWidget mStaging initialActorId role = componentS "app-container" (S.flexCol <> S.hScreen <> S.overflowHidden) $ do
   mapModeDyn <- askMapMode
   rec -- View mode state handling
       let changeEvt =
@@ -127,16 +129,9 @@ uiWidget mStaging initialActorId identityDyn = componentS "app-container" (S.fle
       _ <- requestGame mapModeRequestEvt
       (viewModeUserEvt, switchProfileEvt) <- divS appRoot $ do
         rec selectedActorId <- holdDyn initialActorId (leftmost [sidebarActiveChange, mapActiveChange])
-            let effectiveSelectedActorIdDyn =
-                  zipDynWith
-                    ( \role userSel ->
-                        case role of
-                          RolePlayer claimedActorId -> Just claimedActorId
-                          RoleGM -> userSel
-                          RoleUnassigned -> userSel
-                    )
-                    identityDyn
-                    selectedActorId
+            let effectiveSelectedActorIdDyn = case role of
+                  RolePlayer claimedActorId -> constDyn (Just claimedActorId)
+                  RoleGM -> selectedActorId
             ( sidebarActiveChange
               , resumeDefenseEvt
               , viewModeUserEvt'
@@ -144,7 +139,7 @@ uiWidget mStaging initialActorId identityDyn = componentS "app-container" (S.fle
               , tableActionEvt
               , switchProfileEvt'
               ) <-
-              sidebarWidget selectedActorId currentViewModeDyn identityDyn
+              sidebarWidget selectedActorId currentViewModeDyn role
             (mapActiveChange, defenseHandClickEvt) <-
               mainContentWidget
                 mStaging
@@ -153,9 +148,10 @@ uiWidget mStaging initialActorId identityDyn = componentS "app-container" (S.fle
                 defenseTargetDyn
                 defenseStagingDyn
                 tableActionEvt
+                role
 
             -- Right Sidebar — returns Event t DefenseTarget from challenge clicks
-            openDefenseEvt <- sidebarRightWidget effectiveSelectedActorIdDyn identityDyn
+            openDefenseEvt <- sidebarRightWidget effectiveSelectedActorIdDyn role
 
             -- Render defense modal overlay and handle defense actions (returns live defenseTargetDyn & defenseStagingDyn)
             (defenseTargetDyn, defenseStagingDyn) <-
@@ -170,7 +166,7 @@ uiWidget mStaging initialActorId identityDyn = componentS "app-container" (S.fle
             rulesViewerModalWithTab (Just <$> openRulesTabEvt)
 
         return (viewModeUserEvt', switchProfileEvt')
-  pure (RoleUnassigned <$ switchProfileEvt)
+  pure switchProfileEvt
 
 headWidget :: (DomBuilder t m) => m ()
 headWidget = do

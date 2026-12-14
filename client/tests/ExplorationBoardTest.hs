@@ -52,7 +52,7 @@ import Core.State
 import Core.Stats (ResourceType (..))
 import Core.Time (Duration (..), ExpeditionTime (..), TimeUnit (..))
 import Data.UUID.Types qualified as UUID
-import Frontend.Game.Class (SessionState (..), runGameT)
+import Frontend.Game.Class (GameState (..), runGameT)
 import Frontend.Game.ExplorationBoard (renderExplorationBoard)
 
 sampleActorId :: ActorId
@@ -212,13 +212,12 @@ tests =
   testGroup
     "Frontend.Game.ExplorationBoard"
     [ testCase "renders empty state when worldState is Nothing" $ do
-        let sessionState =
-              SessionState
+        let gameState =
+              GameState
                 (constDyn Map.empty)
                 (constDyn [])
                 (constDyn undefined)
                 (constDyn undefined)
-                (constDyn RoleUnassigned)
                 (constDyn False)
                 (constDyn ModeAdventuring)
                 (constDyn Nothing)
@@ -227,11 +226,11 @@ tests =
         (_, htmlBytes) <- renderStatic $ do
           rec (_, _) <-
                 runRequesterT
-                  ( runGameT sessionState $
+                  ( runGameT gameState $
                       renderExplorationBoard
                         (constDyn Nothing)
                         (constDyn Map.empty)
-                        (constDyn RoleUnassigned)
+                        RoleGM
                         (constDyn Nothing)
                   )
                   never
@@ -242,13 +241,12 @@ tests =
         assertBool "Shows no active module" ("No active exploration module loaded" `T.isInfixOf` html)
     , testCase "renders Location board with header, tags, clock effect, actions, and exits" $ do
         let actorsMap = Map.singleton sampleActorId sampleActor
-            sessionState =
-              SessionState
+            gameState =
+              GameState
                 (constDyn actorsMap)
                 (constDyn [])
                 (constDyn undefined)
                 (constDyn undefined)
-                (constDyn (RolePlayer sampleActorId))
                 (constDyn False)
                 (constDyn ModeAdventuring)
                 (constDyn (Just sampleWorldStateLoc))
@@ -257,11 +255,11 @@ tests =
         (_, htmlBytes) <- renderStatic $ do
           rec (_, _) <-
                 runRequesterT
-                  ( runGameT sessionState $
+                  ( runGameT gameState $
                       renderExplorationBoard
                         (constDyn (Just sampleWorldStateLoc))
                         (constDyn actorsMap)
-                        (constDyn (RolePlayer sampleActorId))
+                        (RolePlayer sampleActorId)
                         (constDyn (Just sampleActorId))
                   )
                   never
@@ -288,13 +286,12 @@ tests =
         assertBool "Displays Exit Status Open" ("🟢 Open" `T.isInfixOf` html)
         assertBool "Displays Pass Button" ("data-testid=\"exploration-pass-btn\"" `T.isInfixOf` html)
     , testCase "renders Travel board with route, heading, pace, and camp restriction" $ do
-        let sessionState =
-              SessionState
+        let gameState =
+              GameState
                 (constDyn Map.empty)
                 (constDyn [])
                 (constDyn undefined)
                 (constDyn undefined)
-                (constDyn RoleUnassigned)
                 (constDyn False)
                 (constDyn ModeAdventuring)
                 (constDyn (Just sampleWorldStateTrv))
@@ -303,11 +300,11 @@ tests =
         (_, htmlBytes) <- renderStatic $ do
           rec (_, _) <-
                 runRequesterT
-                  ( runGameT sessionState $
+                  ( runGameT gameState $
                       renderExplorationBoard
                         (constDyn (Just sampleWorldStateTrv))
                         (constDyn Map.empty)
-                        (constDyn RoleUnassigned)
+                        RoleGM
                         (constDyn Nothing)
                   )
                   never

@@ -94,7 +94,7 @@ import Frontend.Card
   )
 import Frontend.Catalog (catalogWidget)
 import Frontend.Game.ActorDetails.DeckViewer (DeckViewData (..), deckViewerModal)
-import Frontend.Game.Class (SessionState (..), runGameT)
+import Frontend.Game.Class qualified as ClientGame
 import Frontend.Game.Planning (StagingSource (..), StagingState (..))
 import Server.Config (loadDbConfig)
 import Server.DB (CustomCardRecord, CustomCardT (..), cardpgDb, customCards, initDB)
@@ -446,20 +446,19 @@ mockGameWidget mStaging initialActorId gameState phaseSetting = do
   let baseActors = gameState.actors
   actorsDyn <- holdDyn baseActors never
   let logsDyn = constDyn gameState.history
-      sessionState =
-        SessionState
+      clientGameState =
+        ClientGame.GameState
           actorsDyn
           logsDyn
           (constDyn phaseSetting)
           (constDyn MapModeGrid)
-          (constDyn RoleGM)
           (constDyn False)
           (constDyn gameState.playMode)
           (constDyn gameState.worldState)
           (constDyn gameState.useVigilance)
   rec (_, _) <-
         runRequesterT
-          (runGameT sessionState (uiWidget mStaging initialActorId (constDyn RoleGM)))
+          (ClientGame.runGameT clientGameState (uiWidget mStaging initialActorId RoleGM))
           never
   return ()
 
