@@ -529,8 +529,8 @@ test_game =
 
         let gmCid = read "00000000-0000-0000-0000-000000000010"
         let playerCid = read "00000000-0000-0000-0000-000000000020"
-        let gmClient = Client gmCid "GM" RoleGM []
-        let playerClient = Client playerCid "Player" (RolePlayer actorId) []
+        let gmClient = Client gmCid RoleGM Nothing
+        let playerClient = Client playerCid (RolePlayer actorId) Nothing
 
         let cfg =
               Config

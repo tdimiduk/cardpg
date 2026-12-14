@@ -12,11 +12,7 @@ module Server.Types
   , LogPayload (..)
   , LogSender (..)
   , Phase (..)
-  , ConnectedSocket (..)
   , newServerState
-  , clientExists
-  , addClient
-  , removeClient
   , StorageBackend (..)
   , InMemoryStorage (..)
   , appendHistoryEntry
@@ -113,24 +109,16 @@ instance FromJSON GameState where
 appendHistoryEntry :: LogEntry -> GameState -> GameState
 appendHistoryEntry entry gs = gs{history = gs.history ++ [entry]}
 
--- | A wrapper for a WebSocket connection with a unique ID for management
-data ConnectedSocket = ConnectedSocket
+-- | A connected client session (one WebSocket connection = one session).
+data Client = Client
   { id :: UUID
-  , conn :: WS.Connection
+  , role :: ClientRole
+  , conn :: Maybe WS.Connection
   }
   deriving (Generic)
 
-instance Show ConnectedSocket where
-  show (ConnectedSocket sid _) = "ConnectedSocket(" <> show sid <> ")"
-
--- | A client connection with a unique ID and a name.
-data Client = Client
-  { id :: UUID
-  , name :: Text
-  , role :: ClientRole
-  , conns :: [ConnectedSocket]
-  }
-  deriving (Show, Generic)
+instance Show Client where
+  show c = "Client(" <> show c.id <> ", " <> show c.role <> ")"
 
 -- | The library of all known cards/actors loaded from disk.
 data CardLibrary = CardLibrary
@@ -192,36 +180,3 @@ newServerState backend gs rng cfg cps =
     , gameId = cfg.gameId
     , checkpoints = cps
     }
-
--- | Helpers for managing server state
-clientExists :: UUID -> ServerState -> Bool
-clientExists cid state = Map.member cid state.clients
-
--- | Adds a client or merges a new connection into an existing client
-addClient :: Client -> ServerState -> ServerState
-addClient client state =
-  let clientMap = state.clients
-   in case Map.lookup client.id clientMap of
-        Nothing -> state{clients = Map.insert client.id client clientMap}
-        Just existing ->
-          let merged =
-                existing
-                  { name = client.name
-                  , role = client.role
-                  , conns = existing.conns ++ client.conns
-                  }
-           in state{clients = Map.insert client.id merged clientMap}
-
--- | Removes a specific connection. If client has no more connections, removes the client.
-removeClient :: UUID -> UUID -> ServerState -> ServerState
-removeClient clientId socketId state =
-  let clientMap = state.clients
-   in case Map.lookup clientId clientMap of
-        Nothing -> state
-        Just existing ->
-          let keptConns = filter (\s -> s.id /= socketId) existing.conns
-           in if null keptConns
-                then state{clients = Map.delete clientId clientMap}
-                else
-                  let updated = existing{conns = keptConns}
-                   in state{clients = Map.insert clientId updated clientMap}

@@ -117,7 +117,7 @@ mkMockSession pm useVig =
     (constDyn undefined)
     (constDyn undefined)
     (constDyn Map.empty)
-    (constDyn (Just ("Garrick", RolePlayer sampleActorId)))
+    (constDyn (RolePlayer sampleActorId))
     (constDyn False)
     (constDyn pm)
     (constDyn Nothing)

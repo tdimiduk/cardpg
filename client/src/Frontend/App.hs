@@ -4,7 +4,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecursiveDo #-}
 {-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE TupleSections #-}
 
 module Frontend.App (appWidget, headWidget, uiWidget) where
 
@@ -24,11 +23,11 @@ import Data.UUID.Types qualified as UUID
 import Frontend.Editor (editorWidget)
 import Frontend.Style.DSL qualified as S
 import Frontend.Util (widgetHoldE)
-import Language.Javascript.JSaddle (JSM, eval, liftJSM, valToText)
+import Language.Javascript.JSaddle (liftJSM)
 import Reflex.Dom.Core hiding (button)
 import Reflex.Dom.GadtApi.WebSocket (TaggedResponse, tagRequests)
 
-import Api.Reflex (ClientInfo (..), GameView (..), ServerPush (..), WsMessage (..))
+import Api.Reflex (GameView (..), ServerPush (..), WsMessage (..))
 import Api.Request qualified as Req
 import Api.Types (ClientRole (..), Phase (..), PlayMode (..))
 import Core.Primitives (ActorId (..), CardInstanceId, Identified (..))
@@ -69,7 +68,6 @@ import Frontend.Game.SidebarRight
 import Frontend.Rules.Viewer (rulesViewerModalWithTab)
 
 import Frontend.Style.Common (Style, classNames, componentS, divS, elS, textGoldBright)
-import Frontend.UI.Button
 
 -- | Root layout for the app (full-screen row)
 appRoot :: Style
@@ -79,127 +77,112 @@ appRoot = S.flexRow <> S.hScreen <> S.bgTransparent <> S.text1 <> S.overflowHidd
 mainContent :: Style
 mainContent = S.flexCol <> S.flex1 <> S.relative <> S.bgTransparent <> S.css "min-w-0" "min-width" "0"
 
--- | JavaScript snippet that retrieves the persistent browser client UUID from
--- @localStorage@ (@cardpg_client_id@), generating and storing a new UUID v4
--- (using @crypto.randomUUID()@ with a @Math.random()@ fallback for non-secure
--- contexts) if one does not already exist.
-getOrCreateClientIdJs :: String
-getOrCreateClientIdJs =
-  "(function() { \
-  \ var id = localStorage.getItem('cardpg_client_id'); \
-  \ if (!id) { \
-  \   id = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : \
-  \     'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) { \
-  \       var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8); \
-  \       return v.toString(16); \
-  \     }); \
-  \   localStorage.setItem('cardpg_client_id', id); \
-  \ } \
-  \ return id; \
-  \})()"
-
--- | Loads the persistent client UUID from browser @localStorage@, generating
--- and storing a new one if absent.
-loadOrCreateClientId :: JSM (Maybe UUID)
-loadOrCreateClientId = do
-  cidVal <- eval getOrCreateClientIdJs
-  UUID.fromText <$> valToText cidVal
-
--- | Parses a serialized 'ClientRole' stored in @localStorage@.
+-- | Parses a serialized 'ClientRole' stored in @sessionStorage@.
 parseRole :: Text -> ClientRole
 parseRole roleStr
-  | roleStr == "GM" = RoleGM
+  | T.toLower roleStr == "gm" = RoleGM
   | Just uuidText <- T.stripPrefix "player:" roleStr
   , Just rId <- UUID.fromText uuidText =
       RolePlayer (ActorId rId)
+  | Just rId <- UUID.fromText roleStr =
+      RolePlayer (ActorId rId)
   | otherwise = RoleUnassigned
 
-data ClientData = ClientData
-  { id :: UUID
-  , name :: Maybe Text
-  , role :: ClientRole
+-- | Serializes a 'ClientRole' for @sessionStorage@ persistence.
+serializeRole :: ClientRole -> Maybe Text
+serializeRole = \case
+  RoleUnassigned -> Nothing
+  RoleGM -> Just "GM"
+  RolePlayer (ActorId uuid) -> Just ("player:" <> UUID.toText uuid)
+
+-- | Initial tab session resolved on startup from @?as=@ URL param or @sessionStorage@.
+data InitialSession = InitialSession
+  { initialRole :: ClientRole
+  , pendingAsName :: Maybe Text
   }
 
-clientProfileData :: (Applicative m, Prerender t m) => m (Dynamic t (Maybe ClientData))
-clientProfileData = prerender (pure Nothing) $ liftJSM $ do
-  mCid <- loadOrCreateClientId
-  mName <- localStorageGet "cardpg_client_name"
-  role <- maybe RoleUnassigned parseRole <$> localStorageGet "cardpg_client_role"
-
-  case mCid of
-    Nothing -> return Nothing
-    Just clientId -> return $ Just $ ClientData clientId mName role
+initialSessionData :: (Applicative m, Prerender t m) => m (Dynamic t (Maybe InitialSession))
+initialSessionData = prerender (pure Nothing) $ liftJSM $ do
+  mAs <- getUrlQueryParam "as"
+  mStored <- sessionStorageGet "cardpg_role"
+  let sess = case mAs of
+        Just asVal
+          | T.toLower (T.strip asVal) == "gm" -> InitialSession RoleGM Nothing
+          | Just uuid <- UUID.fromText (T.strip asVal) -> InitialSession (RolePlayer (ActorId uuid)) Nothing
+          | otherwise -> InitialSession RoleUnassigned (Just (T.strip asVal))
+        Nothing ->
+          InitialSession (maybe RoleUnassigned parseRole mStored) Nothing
+  pure (Just sess)
 
 appWidget :: (MonadWidget t m, Prerender t m) => T.Text -> m ()
 appWidget wsBaseUrl = do
-  profileDyn <- clientProfileData
+  initSessDyn <- initialSessionData
   pb <- getPostBuild
 
-  let clientReadyEvt = fmapMaybe id $ leftmost [current profileDyn <@ pb, updated profileDyn]
-  _ <- widgetHold (divS (S.p S.S4 <> S.textCenter <> S.text S.Gray 5) (text "Loading Profile...")) $ ffor clientReadyEvt $ \clientData -> do
-    rec identityDyn <- holdDyn (fmap (,clientData.role) clientData.name) identityUpdateEvt
+  let readyEvt = fmapMaybe id $ leftmost [current initSessDyn <@ pb, updated initSessDyn]
+  _ <- widgetHold (divS (S.p S.S4 <> S.textCenter <> S.text S.Gray 5) (text "Loading...")) $ ffor readyEvt $ \initSess -> do
+    rec roleDyn <- holdDyn initSess.initialRole roleUpdateEvt
 
-        let wsUrl = wsBaseUrl <> "?clientId=" <> T.pack (show clientData.id)
-            reqsEncoded = fmap (map (decodeUtf8 . BL.toStrict . encode)) taggedReqs
-        (wsOpenEvt, pushEvt, taggedResps) <- connectWebSocket wsUrl reqsEncoded
+        let reqsEncoded = fmap (map (decodeUtf8 . BL.toStrict . encode)) taggedReqs
+        (wsOpenEvt, pushEvt, taggedResps) <- connectWebSocket wsBaseUrl reqsEncoded
 
-        sessionState <- makeSessionState pushEvt identityDyn
+        sessionState <- makeSessionState pushEvt roleDyn
 
-        (identityUpdateEvt, requests) <-
+        (roleUpdateEvt, requests) <-
           runRequesterT
             ( runGameT
                 sessionState
-                (appMainWidget wsOpenEvt identityDyn)
+                (appMainWidget wsOpenEvt initSess.pendingAsName roleDyn)
             )
             responses
         (taggedReqs, responses) <- tagRequests requests taggedResps
 
-    performEvent_ $ ffor (updated identityDyn) $ \case
-      Nothing -> liftJSM $ do
-        localStorageRemove "cardpg_client_name"
-        localStorageRemove "cardpg_client_role"
-      Just (name, role) -> liftJSM $ do
-        localStorageSet "cardpg_client_name" name
-        let roleStr = case role of
-              RoleGM -> "GM"
-              RoleUnassigned -> "unassigned"
-              RolePlayer (ActorId uuid) -> "player:" <> UUID.toText uuid
-        localStorageSet "cardpg_client_role" roleStr
+    performEvent_ $ ffor (updated roleDyn) $ \role -> liftJSM $
+      case serializeRole role of
+        Nothing -> sessionStorageRemove "cardpg_role"
+        Just roleStr -> sessionStorageSet "cardpg_role" roleStr
   pure ()
 
 appMainWidget
   :: (GameWidgetIO t m)
   => Event t ()
-  -> Dynamic t (Maybe (Text, ClientRole))
-  -> m (Event t (Maybe (Text, ClientRole)))
-appMainWidget openEvt identityDyn = do
+  -> Maybe Text
+  -> Dynamic t ClientRole
+  -> m (Event t ClientRole)
+appMainWidget openEvt mPendingAsName roleDyn = do
   actorsMapDyn <- askActors
   activeClientsDyn <- askActiveClients
 
-  -- Auto-sync profile when identity changes or connection is established
-  let welcomeSyncEvt = attach (current identityDyn) openEvt
-      syncDataEvt =
-        leftmost
-          [ fmapMaybe fst welcomeSyncEvt
-          , fmapMaybe id (updated identityDyn)
-          ]
-      joinReq = fmap (\(name, _) -> Req.Join name) syncDataEvt
-      roleReq = fmap (\(_, role) -> Req.SetRole role) syncDataEvt
+  -- If ?as=<actorName> was provided in the URL, auto-claim the matching actor once actors load.
+  firstActorsEvt <- headE (ffilter (not . Map.null) (updated actorsMapDyn))
+  let autoClaimByNameEvt = case mPendingAsName of
+        Nothing -> never
+        Just targetName ->
+          let needle = T.toLower targetName
+           in fmapMaybe
+                ( \actors ->
+                    RolePlayer . fst <$> find (\(_, a) -> T.toLower a.name == needle) (Map.toList actors)
+                )
+                firstActorsEvt
 
-  _ <- requestGame joinReq
-  _ <- requestGame roleReq
+  -- Sync role to server on WebSocket connect (if already assigned) and on every role change
+  -- (including RoleUnassigned when switching roles so the server releases the previous claim).
+  let openSyncEvt = ffilter (/= RoleUnassigned) (current roleDyn <@ openEvt)
+      syncRoleEvt = leftmost [openSyncEvt, updated roleDyn]
+  _ <- requestGame (Req.SetRole <$> syncRoleEvt)
 
-  let widgetSelector = ffor identityDyn $ \case
-        Nothing ->
+  let widgetSelector = ffor roleDyn $ \case
+        RoleUnassigned ->
           setupOverlayWidget actorsMapDyn activeClientsDyn
-        Just (_, role) -> do
+        role -> do
           let initialActor = case role of
                 RolePlayer actorId -> Just actorId
                 _ -> Nothing
-          uiWidget Nothing initialActor identityDyn
+          uiWidget Nothing initialActor roleDyn
 
-  identityEvtEvt <- dyn widgetSelector
-  switchHold never identityEvtEvt
+  roleEvtEvt <- dyn widgetSelector
+  uiRoleEvt <- switchHold never roleEvtEvt
+  pure $ leftmost [autoClaimByNameEvt, uiRoleEvt]
 
 -- | Establishes the WebSocket connection and decodes messages into Push/Response events.
 connectWebSocket
@@ -226,7 +209,7 @@ connectWebSocket wsUrl sendEvt = do
 makeSessionState
   :: (Reflex t, MonadHold t m, MonadFix m)
   => Event t ServerPush
-  -> Dynamic t (Maybe (Text, ClientRole))
+  -> Dynamic t ClientRole
   -> m (SessionState t)
 makeSessionState pushEvt identityDyn = do
   let gameEvt =
@@ -292,9 +275,9 @@ uiWidget
   -- ^ Optional initial staging state
   -> Maybe ActorId
   -- ^ Initial active actor
-  -> Dynamic t (Maybe (Text, ClientRole))
-  -- ^ Identity dynamic
-  -> m (Event t (Maybe (Text, ClientRole)))
+  -> Dynamic t ClientRole
+  -- ^ Role dynamic
+  -> m (Event t ClientRole)
 uiWidget mStaging initialActorId identityDyn = componentS "app-container" (S.flexCol <> S.hScreen <> S.overflowHidden) $ do
   mapModeDyn <- askMapMode
   rec -- View mode state handling
@@ -339,9 +322,9 @@ uiWidget mStaging initialActorId identityDyn = componentS "app-container" (S.fle
             -- Right Sidebar — now returns Event t DefenseTarget from challenge clicks
             let effectiveSelectedActorIdDyn =
                   zipDynWith
-                    ( \mIdent userSel ->
-                        case mIdent of
-                          Just (_, RolePlayer claimedActorId) -> Just claimedActorId
+                    ( \role userSel ->
+                        case role of
+                          RolePlayer claimedActorId -> Just claimedActorId
                           _ -> userSel
                     )
                     identityDyn
@@ -361,14 +344,14 @@ uiWidget mStaging initialActorId identityDyn = componentS "app-container" (S.fle
             rulesViewerModalWithTab (Just <$> openRulesTabEvt)
 
         return (viewModeUserEvt', switchProfileEvt')
-  pure (Nothing <$ switchProfileEvt)
+  pure (RoleUnassigned <$ switchProfileEvt)
 
 setupOverlayWidget
   :: forall t m
    . (GameWidget t m, Prerender t m)
   => Dynamic t (Map.Map ActorId ActorState)
-  -> Dynamic t (Map.Map UUID ClientInfo)
-  -> m (Event t (Maybe (Text, ClientRole)))
+  -> Dynamic t (Map.Map UUID ClientRole)
+  -> m (Event t ClientRole)
 setupOverlayWidget actorsMapDyn activeClientsDyn = componentS
   "setup-overlay"
   ( S.flexCol
@@ -396,122 +379,84 @@ setupOverlayWidget actorsMapDyn activeClientsDyn = componentS
           text "CardPG - Enter Scenario"
 
         divS (S.flexCol <> S.gap S.S2) $ do
-          elS "label" (S.textXs <> S.fontBold <> S.text S.Gray 4 <> S.uppercase <> S.trackingWider) $
-            text "Display Name"
-          nameInput <-
-            inputElement $
-              def & initialAttributes .~ ("placeholder" =: "Your name..." <> "class" =: classNames inputStyle)
-          let nameValDyn = _inputElement_value nameInput
-
           elS
             "label"
-            (S.textXs <> S.fontBold <> S.text S.Gray 4 <> S.uppercase <> S.trackingWider <> S.mt S.S2)
-            $ text "Choose Your Identity"
+            (S.textXs <> S.fontBold <> S.text S.Gray 4 <> S.uppercase <> S.trackingWider)
+            $ text "Choose Your Role"
 
-          rec selectedRoleDyn <- holdDyn RoleUnassigned roleSelectEvt
-              gmClick <-
-                roleCard
-                  "Game Master"
-                  "Control monsters, advance rounds, and edit scenario."
-                  (constDyn RoleGM)
-                  selectedRoleDyn
-                  (constDyn False)
+          gmClick <-
+            roleCard
+              (constDyn "Game Master")
+              (constDyn "Control monsters, advance rounds, and edit scenario.")
+              (constDyn "?as=gm")
 
-              elS "div" (S.textXs <> S.text S.Gray 5 <> S.mt S.S2 <> S.cls "fantasy-font") $
-                text "Available Characters"
+          elS "div" (S.textXs <> S.text S.Gray 5 <> S.mt S.S2 <> S.cls "fantasy-font") $
+            text "Characters"
 
-              let pcsDyn = fmap (Map.filter (\as -> as.actorType == "PC")) actorsMapDyn
-              pcClicks <- listWithKey pcsDyn $ \aid actorDyn -> do
-                let isClaimedDyn = fmap (.name) . find (\c -> c.role == RolePlayer aid) <$> activeClientsDyn
-                    isDisabledDyn = fmap isJust isClaimedDyn
-                    claimTextDyn = ffor isClaimedDyn $ \case
-                      Nothing -> "Click to claim character"
-                      Just cName -> "Claimed by " <> cName
-                nameDyn <- holdUniqDyn $ fmap (.name) actorDyn
-                click <- roleCard nameDyn claimTextDyn (constDyn (RolePlayer aid)) selectedRoleDyn isDisabledDyn
-                return (RolePlayer aid <$ click)
+          let pcsDyn = fmap (Map.filter (\as -> as.actorType == "PC")) actorsMapDyn
+          pcClicks <- listWithKey pcsDyn $ \aid actorDyn -> do
+            let isActiveDyn = elem (RolePlayer aid) . Map.elems <$> activeClientsDyn
+                subtitleDyn = ffor isActiveDyn $ \case
+                  True -> "Active in another tab · Click to play"
+                  False -> "Click to play"
+            nameDyn <- holdUniqDyn $ fmap (.name) actorDyn
+            let tabHrefDyn = ("?as=" <>) <$> nameDyn
+            click <- roleCard nameDyn subtitleDyn tabHrefDyn
+            return (RolePlayer aid <$ click)
 
-              let pcClickEvt = switchDyn (leftmost . Map.elems <$> pcClicks)
-                  roleSelectEvt = leftmost [RoleGM <$ gmClick, pcClickEvt]
-
-          let isSubmitDisabledDyn = ffor2 nameValDyn selectedRoleDyn $ \name role ->
-                T.null (T.strip name) || role == RoleUnassigned
-
-          btnClick <-
-            button
-              ( (def :: ButtonConfig t)
-                  & #variant
-                  .~ VariantPrimary
-                  & #fullWidth
-                  .~ True
-                  & #disabled
-                  .~ isSubmitDisabledDyn
-                  & #extraStyle
-                  .~ S.mt S.S4
-              )
-              $ text "Begin Adventure"
-
-          let submitEvt = current ((,) <$> nameValDyn <*> selectedRoleDyn) <@ btnClick
-          return $ Just <$> submitEvt
-  where
-    inputStyle =
-      S.wFull
-        <> S.css "bg-slate-900" "background-color" "#0f172a"
-        <> S.border1
-        <> S.border S.Gray 10
-        <> S.rounded
-        <> S.px S.S3
-        <> S.py S.S2
-        <> S.textSm
-        <> S.textWhite
-        <> S.css "focus:outline-none" "outline" "none"
-        <> S.pseudo "focus" (S.border S.Yellow 5)
+          let pcClickEvt = switchDyn (leftmost . Map.elems <$> pcClicks)
+          return $ leftmost [RoleGM <$ gmClick, pcClickEvt]
 
 roleCard
-  :: (DomBuilder t m, PostBuild t m, MonadHold t m, MonadFix m)
+  :: (DomBuilder t m, PostBuild t m)
   => Dynamic t Text
   -> Dynamic t Text
-  -> Dynamic t ClientRole
-  -> Dynamic t ClientRole
-  -> Dynamic t Bool
+  -> Dynamic t Text
   -> m (Event t ())
-roleCard titleDyn descDyn cardRoleDyn selectedRoleDyn isDisabledDyn = do
-  let isSelectedDyn = (==) <$> cardRoleDyn <*> selectedRoleDyn
-      cardStyleDyn = ffor2 isSelectedDyn isDisabledDyn $ \isSelected isDisabled ->
-        let base =
-              S.wFull
-                <> S.p S.S3
-                <> S.rounded
-                <> S.border1
-                <> S.flexCol
-                <> S.gap S.S1
-                <> S.relative
+roleCard titleDyn descDyn tabHrefDyn = do
+  let rowStyle = S.flexRow <> S.itemsStretch <> S.gap S.S2 <> S.wFull
+      cardStyle =
+        S.flex1
+          <> S.p S.S3
+          <> S.rounded
+          <> S.border1
+          <> S.flexCol
+          <> S.gap S.S1
+          <> S.css "bg-slate-900" "background-color" "#0f172a"
+          <> S.border S.Gray 10
+          <> S.hover (S.css "bg-slate-800" "background-color" "#1e293b" <> S.border S.Yellow 5)
+          <> S.cursorPointer
+      newTabStyle =
+        S.px S.S3
+          <> S.rounded
+          <> S.border1
+          <> S.border S.Gray 10
+          <> S.css "bg-slate-900" "background-color" "#0f172a"
+          <> S.hover (S.css "bg-slate-800" "background-color" "#1e293b" <> S.border S.Yellow 5 <> textGoldBright)
+          <> S.text S.Gray 4
+          <> S.textXs
+          <> S.flex
+          <> S.itemsCenter
+          <> S.justifyCenter
+          <> S.css "no-underline" "text-decoration" "none"
 
-            stateStyle =
-              if
-                | isDisabled ->
-                    S.css "bg-slate-900" "background-color" "#0f172a"
-                      <> S.css "border-slate-800" "border-color" "#1e293b"
-                      <> S.opacity50
-                      <> S.css "cursor-not-allowed" "cursor" "not-allowed"
-                | isSelected ->
-                    S.css "bg-slate-800" "background-color" "#1e293b"
-                      <> S.border S.Yellow 5
-                      <> S.css "shadow-yellow" "box-shadow" "0 0 10px rgba(250,204,21,0.2)"
-                      <> S.cursorPointer
-                | otherwise ->
-                    S.css "bg-slate-900" "background-color" "#0f172a"
-                      <> S.border S.Gray 10
-                      <> S.hover (S.css "bg-slate-800" "background-color" "#1e293b")
-                      <> S.cursorPointer
-         in base <> stateStyle
+  divS rowStyle $ do
+    (cardEl, _) <- elAttr' "div" ("class" =: classNames cardStyle) $ do
+      elS "div" (S.fontBold <> S.textSm <> S.textWhite) $ dynText titleDyn
+      elS "div" (S.fontSize 10 <> S.text S.Gray 5) $ dynText descDyn
 
-  (cardEl, _) <- elDynAttr' "div" (ffor cardStyleDyn $ \s -> "class" =: classNames s) $ do
-    elS "div" (S.fontBold <> S.textSm <> S.textWhite) $ dynText titleDyn
-    elS "div" (S.fontSize 10 <> S.text S.Gray 5) $ dynText descDyn
+    elDynAttr
+      "a"
+      ( ffor tabHrefDyn $ \href ->
+          "href" =: href
+            <> "target" =: "_blank"
+            <> "rel" =: "noopener"
+            <> "title" =: "Open in new tab"
+            <> "class" =: classNames newTabStyle
+      )
+      $ text "↗"
 
-  let clickEvt = domEvent Click cardEl
-  return $ gate (not <$> current isDisabledDyn) clickEvt
+    pure (domEvent Click cardEl)
 
 -- | Interactive map board and hand widget feedback loop.
 mapWidget
@@ -615,7 +560,7 @@ mainContentWidget
   => Maybe StagingState
   -> Dynamic t (Maybe ActorId)
   -> Dynamic t ViewMode
-  -> Dynamic t (Maybe (Text, ClientRole))
+  -> Dynamic t ClientRole
   -> Dynamic t (Maybe DefenseTarget)
   -> Dynamic t DefenseStagingState
   -> Event t (CardInstanceId, Text, Int, ActionDef)
@@ -625,9 +570,9 @@ mainContentWidget mStaging selectedActorId currentViewModeDyn identityDyn defens
     chronometerBarWidget
     let effectiveSelectedActorIdDyn =
           zipDynWith
-            ( \mIdent userSel ->
-                case mIdent of
-                  Just (_, RolePlayer claimedActorId) -> Just claimedActorId
+            ( \role userSel ->
+                case role of
+                  RolePlayer claimedActorId -> Just claimedActorId
                   _ -> userSel
             )
             identityDyn

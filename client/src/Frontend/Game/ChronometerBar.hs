@@ -363,7 +363,7 @@ renderBar
   :: forall t m
    . (GameWidget t m)
   => Dynamic t WorldState
-  -> Dynamic t (Maybe (Text, ClientRole))
+  -> Dynamic t ClientRole
   -> Dynamic t PlayMode
   -> Dynamic t Bool
   -> m (Event t (), Event t ClockEventCard)
@@ -389,9 +389,7 @@ renderBar wsDyn identityDyn playModeDyn gmControlsOpenDyn = do
               divS (modeBadgeStyle pm) $ text (playModeLabel pm)
 
           -- GM Controls Button (visible only to RoleGM)
-          let isGMDyn = ffor identityDyn $ \case
-                Just (_, RoleGM) -> True
-                _ -> False
+          let isGMDyn = (== RoleGM) <$> identityDyn
               renderGMBtn isGM =
                 if not isGM
                   then pure never

@@ -18,7 +18,6 @@ import Core.State (ActorState (..), CoreCardState (..), defaultHandLimit)
 import Core.Util (tshow)
 import Data.Map.Strict qualified as Map
 import Data.Maybe (isJust)
-import Data.Text (Text)
 import Data.Text qualified as T
 
 import Frontend.Game.Class
@@ -29,7 +28,7 @@ import Frontend.UI.Button
 phaseDisplayWidget
   :: forall t m
    . (GameWidget t m)
-  => Dynamic t (Maybe (Text, ClientRole))
+  => Dynamic t ClientRole
   -> m ()
 phaseDisplayWidget identityDyn = do
   phaseDyn <- askPhase
@@ -64,7 +63,7 @@ phaseDisplayWidget identityDyn = do
 planningControls
   :: forall t m
    . (GameWidget t m)
-  => Dynamic t (Maybe (Text, ClientRole))
+  => Dynamic t ClientRole
   -> m ()
 planningControls identityDyn = do
   readyCountDyn <- askReadyCount
@@ -72,7 +71,7 @@ planningControls identityDyn = do
   canUndoDyn <- askCanUndoPhase
   divS (S.flex <> S.itemsCenter <> S.gap S.S2) $ do
     dyn_ $ ffor (zipDyn identityDyn canUndoDyn) $ \case
-      (Just (_, RoleGM), canUndo) -> do
+      (RoleGM, canUndo) -> do
         btnClick <- button ((def :: ButtonConfig t) & #size .~ SizeSmall) $ text "Start Resolution"
         let req = Req.StartResolution <$ btnClick
         _ <- requestGame req
@@ -101,7 +100,7 @@ planningControls identityDyn = do
 divertControls
   :: forall t m
    . (GameWidget t m)
-  => Dynamic t (Maybe (Text, ClientRole))
+  => Dynamic t ClientRole
   -> m ()
 divertControls identityDyn = do
   actorsDyn <- askActors
@@ -120,7 +119,7 @@ divertControls identityDyn = do
   divS (S.flexCol <> S.gap S.S1) $ do
     divS (S.flex <> S.itemsCenter <> S.gap S.S2) $ do
       dyn_ $ ffor (zipDyn identityDyn canUndoDyn) $ \case
-        (Just (_, RoleGM), canUndo) -> do
+        (RoleGM, canUndo) -> do
           btnClick <-
             button
               ( (def :: ButtonConfig t)
@@ -159,13 +158,13 @@ divertControls identityDyn = do
 resolutionControls
   :: forall t m
    . (GameWidget t m)
-  => Dynamic t (Maybe (Text, ClientRole))
+  => Dynamic t ClientRole
   -> m ()
 resolutionControls identityDyn = do
   canUndoDyn <- askCanUndoPhase
   divS (S.flex <> S.itemsCenter <> S.gap S.S2) $ do
     dyn_ $ ffor (zipDyn identityDyn canUndoDyn) $ \case
-      (Just (_, RoleGM), canUndo) -> do
+      (RoleGM, canUndo) -> do
         btnClick <-
           button
             ( (def :: ButtonConfig t)
@@ -198,7 +197,7 @@ resolutionControls identityDyn = do
 cleanupControls
   :: forall t m
    . (GameWidget t m)
-  => Dynamic t (Maybe (Text, ClientRole))
+  => Dynamic t ClientRole
   -> m ()
 cleanupControls identityDyn = do
   actorsDyn <- askActors
@@ -215,7 +214,7 @@ cleanupControls identityDyn = do
   divS (S.flexCol <> S.gap S.S1) $ do
     divS (S.flex <> S.itemsCenter <> S.gap S.S2) $ do
       dyn_ $ ffor (zipDyn identityDyn canUndoDyn) $ \case
-        (Just (_, RoleGM), canUndo) -> do
+        (RoleGM, canUndo) -> do
           btnClick <-
             button
               ( (def :: ButtonConfig t)

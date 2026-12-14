@@ -219,7 +219,7 @@ tests =
                 (constDyn undefined)
                 (constDyn undefined)
                 (constDyn Map.empty)
-                (constDyn Nothing)
+                (constDyn RoleUnassigned)
                 (constDyn False)
                 (constDyn ModeAdventuring)
                 (constDyn Nothing)
@@ -232,7 +232,7 @@ tests =
                       renderExplorationBoard
                         (constDyn Nothing)
                         (constDyn Map.empty)
-                        (constDyn Nothing)
+                        (constDyn RoleUnassigned)
                         (constDyn Nothing)
                   )
                   never
@@ -250,7 +250,7 @@ tests =
                 (constDyn undefined)
                 (constDyn undefined)
                 (constDyn Map.empty)
-                (constDyn (Just ("Valerius", RolePlayer sampleActorId)))
+                (constDyn (RolePlayer sampleActorId))
                 (constDyn False)
                 (constDyn ModeAdventuring)
                 (constDyn (Just sampleWorldStateLoc))
@@ -263,7 +263,7 @@ tests =
                       renderExplorationBoard
                         (constDyn (Just sampleWorldStateLoc))
                         (constDyn actorsMap)
-                        (constDyn (Just ("Valerius", RolePlayer sampleActorId)))
+                        (constDyn (RolePlayer sampleActorId))
                         (constDyn (Just sampleActorId))
                   )
                   never
@@ -297,7 +297,7 @@ tests =
                 (constDyn undefined)
                 (constDyn undefined)
                 (constDyn Map.empty)
-                (constDyn Nothing)
+                (constDyn RoleUnassigned)
                 (constDyn False)
                 (constDyn ModeAdventuring)
                 (constDyn (Just sampleWorldStateTrv))
@@ -310,7 +310,7 @@ tests =
                       renderExplorationBoard
                         (constDyn (Just sampleWorldStateTrv))
                         (constDyn Map.empty)
-                        (constDyn Nothing)
+                        (constDyn RoleUnassigned)
                         (constDyn Nothing)
                   )
                   never

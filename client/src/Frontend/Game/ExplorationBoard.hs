@@ -333,7 +333,7 @@ renderExplorationBoard
    . (GameWidget t m)
   => Dynamic t (Maybe WorldState)
   -> Dynamic t (Map.Map ActorId ActorState)
-  -> Dynamic t (Maybe (Text, ClientRole))
+  -> Dynamic t ClientRole
   -> Dynamic t (Maybe ActorId)
   -> m ()
 renderExplorationBoard worldStateDyn actorsMapDyn identityDyn selectedActorIdDyn =
@@ -361,16 +361,16 @@ renderExplorationBoardWithWorld
    . (GameWidget t m)
   => Dynamic t WorldState
   -> Dynamic t (Map.Map ActorId ActorState)
-  -> Dynamic t (Maybe (Text, ClientRole))
+  -> Dynamic t ClientRole
   -> Dynamic t (Maybe ActorId)
   -> m ()
 renderExplorationBoardWithWorld wsDyn actorsMapDyn identityDyn selectedActorIdDyn = do
   -- Resolve effective acting PC
   let effectiveActorIdDyn =
         zipDynWith
-          ( \mIdent userSel ->
-              case mIdent of
-                Just (_, RolePlayer claimedId) -> Just claimedId
+          ( \role userSel ->
+              case role of
+                RolePlayer claimedId -> Just claimedId
                 _ -> userSel
           )
           identityDyn

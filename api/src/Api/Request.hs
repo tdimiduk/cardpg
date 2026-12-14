@@ -5,7 +5,6 @@ import Data.Constraint.Extras.TH (deriveArgDict)
 import Data.GADT.Compare.TH (deriveGCompare, deriveGEq)
 import Data.GADT.Show.TH (deriveGShow)
 import Data.Text (Text)
-import Data.UUID.Types (UUID)
 
 import Core.Card.Exploration (ClockDeckId)
 import Core.Primitives (ActorId, CardInstanceId, CardLocation, ChallengeId)
@@ -17,7 +16,6 @@ import Data.Aeson (Value)
 import Api.Types (ClientRole, CrisisTransitionOptions, PlayMode, StateUpdate)
 
 data ApiRequest a where
-  Join :: Text -> ApiRequest (Either Text UUID)
   SetRole :: ClientRole -> ApiRequest (Either Text ())
   SendChat :: Maybe ActorId -> Text -> ApiRequest () -- We'll get the message we sent as a push
   -- Game Actions (Mirrors Command enum)

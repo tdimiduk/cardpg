@@ -34,7 +34,6 @@ import Reflex.Dom.Core
 import Reflex.Host.Class (MonadReflexCreateTrigger)
 import Unsafe.Coerce (unsafeCoerce)
 
-import Api.Reflex (ClientInfo)
 import Api.Request (ApiRequest)
 import Api.Types (ClientRole, LogEntry, Phase, PlayMode)
 import Core.Primitives (ActorId)
@@ -47,8 +46,8 @@ data SessionState t = SessionState
   , logs :: Dynamic t [LogEntry]
   , phase :: Dynamic t Phase
   , mapMode :: Dynamic t MapMode
-  , activeClients :: Dynamic t (Map.Map UUID ClientInfo)
-  , identity :: Dynamic t (Maybe (Text, ClientRole))
+  , activeClients :: Dynamic t (Map.Map UUID ClientRole)
+  , identity :: Dynamic t ClientRole
   , canUndoPhase :: Dynamic t Bool
   , playMode :: Dynamic t PlayMode
   , worldState :: Dynamic t (Maybe WorldState)
@@ -61,8 +60,8 @@ class (Monad m) => MonadGame t m | m -> t where
   askLogs :: m (Dynamic t [LogEntry])
   askPhase :: m (Dynamic t Phase)
   askMapMode :: m (Dynamic t MapMode)
-  askActiveClients :: m (Dynamic t (Map.Map UUID ClientInfo))
-  askIdentity :: m (Dynamic t (Maybe (Text, ClientRole)))
+  askActiveClients :: m (Dynamic t (Map.Map UUID ClientRole))
+  askIdentity :: m (Dynamic t ClientRole)
   askCanUndoPhase :: m (Dynamic t Bool)
   askPlayMode :: m (Dynamic t PlayMode)
   askWorldState :: m (Dynamic t (Maybe WorldState))

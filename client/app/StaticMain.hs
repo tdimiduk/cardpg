@@ -42,7 +42,14 @@ import System.FilePath (takeBaseName, takeDirectory, takeExtension, (</>))
 import System.Process (callProcess)
 
 import Api.Reflex ()
-import Api.Types (LogEntry (..), LogId (..), LogPayload (..), LogSender (..), Phase (..))
+import Api.Types
+  ( ClientRole (..)
+  , LogEntry (..)
+  , LogId (..)
+  , LogPayload (..)
+  , LogSender (..)
+  , Phase (..)
+  )
 import Control.Applicative ((<|>))
 import Core.Card
   ( ActorDefinition (..)
@@ -446,14 +453,14 @@ mockGameWidget mStaging initialActorId gameState phaseSetting = do
           (constDyn phaseSetting)
           (constDyn MapModeGrid)
           (constDyn Map.empty)
-          (constDyn Nothing)
+          (constDyn RoleGM)
           (constDyn False)
           (constDyn gameState.playMode)
           (constDyn gameState.worldState)
           (constDyn gameState.useVigilance)
   rec (_, _) <-
         runRequesterT
-          (runGameT sessionState (uiWidget mStaging initialActorId (constDyn Nothing)))
+          (runGameT sessionState (uiWidget mStaging initialActorId (constDyn RoleGM)))
           never
   return ()
 

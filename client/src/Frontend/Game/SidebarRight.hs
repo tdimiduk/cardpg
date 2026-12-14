@@ -76,7 +76,7 @@ chatArea =
 sidebarRightWidget
   :: (GameWidget t m)
   => Dynamic t (Maybe ActorId)
-  -> Dynamic t (Maybe (T.Text, ClientRole))
+  -> Dynamic t ClientRole
   -> m (Event t DefenseTarget)
 sidebarRightWidget selectedActorId identityDyn = do
   logsDyn <- askLogs

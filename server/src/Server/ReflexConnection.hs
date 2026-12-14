@@ -11,21 +11,17 @@ import Control.Monad.State (runState)
 import Data.Aeson (Result (..), decode, encode, fromJSON)
 import Data.Generics.Labels ()
 import Data.Map qualified as Map
-import Data.Maybe (fromMaybe)
 import Data.Text (Text)
 import Data.Text qualified as T
-import Data.Text.Encoding qualified as T
 import Data.Text.IO qualified as T
 import Data.UUID (UUID)
-import Data.UUID qualified as UUID
 import Data.UUID.V4 qualified as UUID
 import Network.WebSockets
-  ( ConnectionException
+  ( Connection
+  , ConnectionException
   , ServerApp
   , acceptRequest
-  , pendingRequest
   , receiveData
-  , requestPath
   , sendTextData
   , withPingThread
   )
@@ -41,18 +37,13 @@ import Server.DB (deleteLatestSnapshot, saveCustomCard, saveGame, saveGameEvents
 import Server.Dispatch (processCommand)
 import Server.Types
   ( Client (..)
-  , ConnectedSocket (..)
   , GameState (..)
   , ServerState (..)
-  , addClient
   , appendHistoryEntry
-  , clientExists
-  , removeClient
   )
 
 import Api.Reflex
-  ( ClientInfo (..)
-  , ErrorMessage (..)
+  ( ErrorMessage (..)
   , ErrorType (..)
   , GameView (..)
   , ServerPush (..)
@@ -79,74 +70,32 @@ import Core.State
 application :: MVar ServerState -> ServerApp
 application state pending = do
   conn <- acceptRequest pending
+  clientId <- UUID.nextRandom
+  let client = Client clientId RoleUnassigned (Just conn)
 
-  -- Parse query string for clientId (Same as original)
-  let path = requestPath (pendingRequest pending)
-  let queryText = T.decodeUtf8 path
-  let maybeQuery = if T.isInfixOf "?" queryText then Just (T.tail $ snd $ T.breakOn "?" queryText) else Nothing
-
-  (finalClientId, newName) <- case maybeQuery of
-    Nothing -> do
-      uuid <- UUID.nextRandom
-      return (uuid, "Anonymous")
-    Just q -> do
-      let params = map (T.breakOn "=") $ T.splitOn "&" q
-      let getParam k =
-            case lookup k params of
-              Just val | not (T.null val) -> Just (T.drop 1 val)
-              _ -> Nothing
-      let maybeName = getParam "name"
-      let maybeCidStr = getParam "clientId"
-      case maybeCidStr of
-        Just uuidStr -> do
-          case UUID.fromText uuidStr of
-            Just cid -> do
-              exists <- readMVar state >>= \s -> return $ clientExists cid s
-              let defaultName = if exists then "Reconnect" else "Anonymous"
-              return (cid, fromMaybe defaultName maybeName)
-            Nothing -> do
-              u <- UUID.nextRandom
-              return (u, fromMaybe "Anonymous" maybeName)
-        Nothing -> do
-          u <- UUID.nextRandom
-          return (u, fromMaybe "Anonymous" maybeName)
-
-  socketId <- UUID.nextRandom
-  let connectedSocket = ConnectedSocket socketId conn
-
-  (client, isNew) <- modifyMVar state $ \s -> do
-    let (c, isNew) = case Map.lookup finalClientId s.clients of
-          Just existing ->
-            (existing{conns = existing.conns ++ [connectedSocket]}, False)
-          Nothing ->
-            (Client finalClientId newName RoleUnassigned [connectedSocket], True)
-    let s' = addClient c s
-    return (s', (c, isNew))
+  modifyMVar_ state $ \s ->
+    pure s{clients = Map.insert clientId client s.clients}
 
   -- Send Welcome
-  (msgs, _) <-
+  welcomeMsg <-
     readMVar state >>= \s -> do
       let view = makeGameViewFor client.role s
-      let ph = s.gameState.phase
-      return ([PushWelcome finalClientId view s.gameState.history ph], s.clients)
+      pure $ PushWelcome clientId view s.gameState.history s.gameState.phase
+  sendTextData conn (encode $ WsMsgPush welcomeMsg)
 
-  forM_ msgs $ \msg -> sendTextData conn (encode $ WsMsgPush msg)
-
-  if isNew
-    then T.putStrLn $ "Client Joined: " <> client.name
-    else T.putStrLn $ "Client reconnected: " <> client.name
+  T.putStrLn $ "Client connected: " <> T.pack (show clientId)
 
   -- Broadcast update to others because activeClients changed
   readMVar state >>= \s -> broadcastGameUpdate s Nothing
 
   withPingThread conn 30 (return ()) $ do
-    flip finally (disconnect finalClientId socketId state) $ do
-      talk client connectedSocket state
+    flip finally (disconnect clientId state) $ do
+      talk client conn state
 
-disconnect :: UUID -> UUID -> MVar ServerState -> IO ()
-disconnect clientId socketId state = do
-  modifyMVar_ state $ \s -> do
-    return $ removeClient clientId socketId s
+disconnect :: UUID -> MVar ServerState -> IO ()
+disconnect clientId state = do
+  modifyMVar_ state $ \s ->
+    pure s{clients = Map.delete clientId s.clients}
   T.putStrLn $ "Client disconnected: " <> T.pack (show clientId)
 
   -- Broadcast updated client list
@@ -158,8 +107,8 @@ broadcastGameUpdate s mPhase = do
   forM_ (Map.elems s.clients) $ \client -> do
     let view = makeGameViewFor client.role s
         msgBytes = encode (WsMsgPush (PushUpdate view mPhase))
-    forM_ client.conns $ \socket -> do
-      result <- try (sendTextData socket.conn msgBytes) :: IO (Either ConnectionException ())
+    forM_ client.conn $ \conn -> do
+      result <- try (sendTextData conn msgBytes) :: IO (Either ConnectionException ())
       case result of
         Left err -> T.putStrLn $ "Send failed: " <> T.pack (show err)
         Right _ -> return ()
@@ -169,15 +118,15 @@ broadcastReflex msg clients = do
   let msgBytes = encode (WsMsgPush msg)
   T.putStrLn $ "Broadcasting: " <> T.pack (take 100 $ BSL.unpack msgBytes)
   forM_ (Map.elems clients) $ \client ->
-    forM_ client.conns $ \socket -> do
-      result <- try (sendTextData socket.conn msgBytes) :: IO (Either ConnectionException ())
+    forM_ client.conn $ \conn -> do
+      result <- try (sendTextData conn msgBytes) :: IO (Either ConnectionException ())
       case result of
         Left err -> T.putStrLn $ "Send failed: " <> T.pack (show err)
         Right _ -> return ()
 
-talk :: Client -> ConnectedSocket -> MVar ServerState -> IO ()
-talk client socket state = forever $ do
-  msgBytes <- receiveData socket.conn
+talk :: Client -> Connection -> MVar ServerState -> IO ()
+talk client conn state = forever $ do
+  msgBytes <- receiveData conn
   case decode msgBytes of
     Just taggedReq@(TaggedRequest _ _) -> do
       res <-
@@ -187,20 +136,20 @@ talk client socket state = forever $ do
         Left ex -> do
           T.putStrLn $ "CRITICAL ERROR in handleGameCommand: " <> T.pack (show ex)
           sendTextData
-            socket.conn
+            conn
             (encode $ WsMsgPush $ PushError (ErrorMessage (T.pack (show ex)) ErrorSystem))
-        Right (Right resp) -> sendTextData socket.conn (encode $ WsMsgResponse resp)
+        Right (Right resp) -> sendTextData conn (encode $ WsMsgResponse resp)
         Right (Left err) ->
           sendTextData
-            socket.conn
+            conn
             (encode $ WsMsgPush $ PushError (ErrorMessage (T.pack err) ErrorSystem))
     Nothing ->
       sendTextData
-        socket.conn
+        conn
         (encode $ WsMsgPush $ PushError (ErrorMessage "Invalid message" ErrorValidation))
 
-getClientInfoMap :: Map.Map UUID Client -> Map.Map UUID ClientInfo
-getClientInfoMap = Map.map (\c -> ClientInfo{name = c.name, role = c.role})
+getClientRoleMap :: Map.Map UUID Client -> Map.Map UUID ClientRole
+getClientRoleMap = Map.map (.role)
 
 -- | Redact secret planned actions and targets for actors the viewer does not own during Planning,
 -- and redact simultaneous Divert choices for non-owners during Divert.
@@ -227,30 +176,18 @@ makeGameViewFor role s =
    in GameView
         { actors = redactedActors
         , mapMode = s.gameState.mapMode
-        , activeClients = getClientInfoMap s.clients
+        , activeClients = getClientRoleMap s.clients
         , canUndoPhase = not (null s.checkpoints)
         , playMode = s.gameState.playMode
         , worldState = s.gameState.worldState
         , useVigilance = s.gameState.useVigilance
         }
 
-handleJoin :: Client -> Text -> MVar ServerState -> IO (Either Text UUID)
-handleJoin client name state = do
-  modifyMVar_ state $ \s -> do
-    pure (s & #clients . at client.id . _Just . #name .~ name)
-  T.putStrLn $ "Client renamed: " <> name
-
-  -- Broadcast updated client list
-  s <- readMVar state
-  broadcastGameUpdate s Nothing
-
-  pure (Right client.id)
-
 handleSetRole :: Client -> ClientRole -> MVar ServerState -> IO (Either Text ())
 handleSetRole client role state = do
   modifyMVar_ state $ \s -> do
     pure (s & #clients . at client.id . _Just . #role .~ role)
-  T.putStrLn $ "Client " <> client.name <> " set role to: " <> T.pack (show role)
+  T.putStrLn $ "Client " <> T.pack (show client.id) <> " set role to: " <> T.pack (show role)
 
   -- Broadcast updated client list (and per-role redacted game view)
   s <- readMVar state
@@ -264,12 +201,10 @@ checkPermission role cmd =
     RoleGM -> True
     RoleUnassigned ->
       case cmd of
-        Req.Join _ -> True
         Req.SetRole _ -> True
         _ -> False
     RolePlayer actorId ->
       case cmd of
-        Req.Join _ -> True
         Req.SetRole _ -> True
         Req.SendChat maybeAid _ -> maybeAid == Just actorId
         Req.DrawCards aid -> aid == actorId
@@ -319,9 +254,9 @@ handleGameCommand client state cmd = do
 
   if not (checkPermission clientRole cmd)
     then do
-      T.putStrLn $ "Permission denied for client " <> client.name <> " attempting GADT command."
+      T.putStrLn $
+        "Permission denied for client " <> T.pack (show client.id) <> " attempting GADT command."
       case cmd of
-        Req.Join _ -> pure (Left "Permission denied")
         Req.SetRole _ -> pure (Left "Permission denied")
         Req.SendChat _ _ -> pure ()
         Req.DrawCards _ -> pure (Left "Permission denied")
@@ -363,12 +298,14 @@ handleGameCommand client state cmd = do
         Req.DrawClockManual{} -> pure (Left "Permission denied")
         Req.TransitionMode{} -> pure (Left "Permission denied")
     else case cmd of
-      Req.Join name -> handleJoin client name state
       Req.SetRole role -> handleSetRole client role state
       Req.SaveCustomCard cardVal file -> do
         s <- readMVar state
         let backend = s.dbPool
-            author = client.name
+            author = case clientRole of
+              RoleGM -> "GM"
+              RolePlayer aid -> maybe "Player" (.name) (Map.lookup aid s.gameState.actors)
+              RoleUnassigned -> "Anonymous"
         case fromJSON cardVal of
           Success card -> saveCustomCard backend card file author
           Error err -> return $ Left $ T.pack err

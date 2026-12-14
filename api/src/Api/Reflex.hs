@@ -11,19 +11,10 @@ import Api.Types (ClientRole, LogEntry, Phase, PlayMode)
 import Core.Primitives (ActorId)
 import Core.State (ActorState, MapMode, WorldState)
 
-data ClientInfo = ClientInfo
-  { name :: Text
-  , role :: ClientRole
-  }
-  deriving (Show, Eq, Generic)
-
-instance FromJSON ClientInfo
-instance ToJSON ClientInfo
-
 data GameView = GameView
   { actors :: Map ActorId ActorState
   , mapMode :: Maybe MapMode
-  , activeClients :: Map UUID ClientInfo
+  , activeClients :: Map UUID ClientRole
   , canUndoPhase :: Bool
   , playMode :: PlayMode
   , worldState :: Maybe WorldState

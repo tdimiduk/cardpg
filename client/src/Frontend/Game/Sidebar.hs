@@ -96,7 +96,7 @@ sidebarWidget
   :: (GameWidget t m, Adjustable t m, Prerender t m)
   => Dynamic t (Maybe ActorId)
   -> Dynamic t ViewMode
-  -> Dynamic t (Maybe (Text, ClientRole))
+  -> Dynamic t ClientRole
   -> m
        ( Event t (Maybe ActorId)
        , Event t ActorId
@@ -108,9 +108,9 @@ sidebarWidget
 sidebarWidget selectedActorId currentViewMode identityDyn = do
   let effectiveSelectedActorIdDyn =
         zipDynWith
-          ( \mIdent userSel ->
-              case mIdent of
-                Just (_, RolePlayer claimedActorId) -> Just claimedActorId
+          ( \role userSel ->
+              case role of
+                RolePlayer claimedActorId -> Just claimedActorId
                 _ -> userSel
           )
           identityDyn
@@ -130,9 +130,7 @@ sidebarWidget selectedActorId currentViewMode identityDyn = do
         )
         $ text "CardPG"
 
-      let isGMDyn = ffor identityDyn $ \case
-            Just (_, RoleGM) -> True
-            _ -> False
+      let isGMDyn = (== RoleGM) <$> identityDyn
 
       changeEvt <- dyn $ ffor isGMDyn $ \case
         True -> do
@@ -157,27 +155,22 @@ sidebarWidget selectedActorId currentViewMode identityDyn = do
 
       switchHold never changeEvt
 
-    -- Profile Info Subheader
+    -- Role Info Subheader
     divS (S.px S.S6 <> S.py S.S3 <> S.bg S.Gray 11 <> S.borderB <> S.border S.Gray 10 <> S.flexCol) $ do
-      dyn_ $ ffor identityDyn $ \case
-        Nothing -> blank
-        Just (name, role) -> do
-          divS S.flexCol $ do
-            elS "span" (S.textXs <> S.text S.Gray 3 <> S.fontBold) $ text name
-            dyn_ $ ffor actorsMapDyn $ \actors ->
-              case role of
-                RoleGM ->
-                  elS "span" (S.fontSize 10 <> S.text S.Yellow 5 <> S.uppercase <> S.trackingWider <> S.fontBold) $
-                    text "Game Master"
-                RoleUnassigned ->
-                  elS "span" (S.fontSize 10 <> S.text S.Gray 5 <> S.uppercase <> S.trackingWider <> S.fontBold) $
-                    text "Unassigned"
-                RolePlayer actorId ->
-                  let actorName = case Map.lookup actorId actors of
-                        Just act -> act.name
-                        Nothing -> "Claimed Character"
-                   in elS "span" (S.fontSize 10 <> S.text S.Green 5 <> S.uppercase <> S.trackingWider <> S.fontBold) $
-                        text ("Player (" <> actorName <> ")")
+      dyn_ $ ffor2 identityDyn actorsMapDyn $ \role actors ->
+        case role of
+          RoleGM ->
+            elS "span" (S.fontSize 10 <> S.text S.Yellow 5 <> S.uppercase <> S.trackingWider <> S.fontBold) $
+              text "Game Master"
+          RoleUnassigned ->
+            elS "span" (S.fontSize 10 <> S.text S.Gray 5 <> S.uppercase <> S.trackingWider <> S.fontBold) $
+              text "Unassigned"
+          RolePlayer actorId ->
+            let actorName = case Map.lookup actorId actors of
+                  Just act -> act.name
+                  Nothing -> "Character"
+             in elS "span" (S.fontSize 10 <> S.text S.Green 5 <> S.uppercase <> S.trackingWider <> S.fontBold) $
+                  text actorName
 
     -- Links row
     rulesRowClick <- divS
@@ -311,7 +304,7 @@ sidebarWidget selectedActorId currentViewMode identityDyn = do
               , size = SizeSmall
               , fullWidth = True
               }
-            $ text "Switch Profile"
+            $ text "Switch Role"
 
         pure (refClick, profClick)
 

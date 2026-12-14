@@ -150,7 +150,7 @@ tests =
                     (constDyn undefined)
                     (constDyn undefined)
                     (constDyn Map.empty)
-                    (constDyn (Just ("GameMaster", RoleGM)))
+                    (constDyn RoleGM)
                     (constDyn False)
                     (constDyn ModeAdventuring)
                     (constDyn (Just sampleWorldState))
@@ -162,7 +162,7 @@ tests =
                       ( runGameT sessionState $
                           renderBar
                             (constDyn sampleWorldState)
-                            (constDyn (Just ("GameMaster", RoleGM)))
+                            (constDyn RoleGM)
                             (constDyn ModeAdventuring)
                             (constDyn True) -- GM controls drawer open
                       )
