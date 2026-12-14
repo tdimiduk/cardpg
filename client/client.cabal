@@ -97,6 +97,7 @@ library
     Frontend.Game.DefenseWidget
     Frontend.Game.ExplorationBoard
     Frontend.Game.Hand
+    Frontend.Game.MainContent
     Frontend.Game.MapBoard
     Frontend.Game.PhaseDisplay
     Frontend.Game.PlannedAction
@@ -114,6 +115,7 @@ library
     Frontend.Role
     Frontend.Rules.Data
     Frontend.Rules.Viewer
+    Frontend.Session
     Frontend.Style
     Frontend.Style.Common
     Frontend.Style.DSL

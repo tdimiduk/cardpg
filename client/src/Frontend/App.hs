@@ -7,16 +7,21 @@
 
 module Frontend.App (appWidget, headWidget, uiWidget) where
 
-import Control.Monad.Fix (MonadFix)
-import Control.Monad.IO.Class (liftIO)
-import Data.Aeson (eitherDecode, encode)
-import Data.ByteString.Lazy qualified as BL
-import Data.Functor (void)
-import Data.Map qualified as Map
-import Data.Maybe (fromMaybe, isJust)
 import Data.Text (Text)
-import Data.Text.Encoding (decodeUtf8)
-import Frontend.Editor (editorWidget)
+import Reflex.Dom.Core hiding (button)
+import Reflex.Dom.GadtApi.WebSocket (tagRequests)
+
+import Api.Request qualified as Req
+import Api.Types (ClientRole (..))
+import Core.Primitives (ActorId)
+import Core.State (MapMode (..))
+
+import Frontend.Game.Class
+import Frontend.Game.DefenseModal (defenseModalWidget)
+import Frontend.Game.MainContent (mainContentWidget)
+import Frontend.Game.Planning (StagingState)
+import Frontend.Game.Sidebar (ViewMode (..), sidebarWidget)
+import Frontend.Game.SidebarRight (sidebarRightWidget)
 import Frontend.Role
   ( InitialSession (..)
   , autoClaimByName
@@ -25,46 +30,14 @@ import Frontend.Role
   , setupOverlayWidget
   , syncRoleToServer
   )
-import Frontend.Style.DSL qualified as S
-import Reflex.Dom.Core hiding (button)
-import Reflex.Dom.GadtApi.WebSocket (TaggedResponse, tagRequests)
-
-import Api.Reflex (GameView (..), ServerPush (..), WsMessage (..))
-import Api.Request qualified as Req
-import Api.Types (ClientRole (..), Phase (..), PlayMode (..))
-import Core.Primitives (ActorId (..), CardInstanceId, Identified (..))
-import Core.Rules.Action (ActionDef)
-import Core.State
-  ( ActorState (..)
-  , CoreCardState (..)
-  , MapMode (..)
-  , identifiedLookup
-  )
-
-import Frontend.Game.ChronometerBar (chronometerBarWidget)
-import Frontend.Game.Class
-import Frontend.Game.Defense (DefenseTarget)
-import Frontend.Game.DefenseModal (defenseModalWidget)
-import Frontend.Game.DefenseStaging (DefenseStagingState)
-import Frontend.Game.ExplorationBoard (explorationBoardWidget)
-import Frontend.Game.Hand (handWidget)
-import Frontend.Game.MapBoard (mapBoardWidget)
-import Frontend.Game.VigilanceTableau (vigilanceTableauWidget)
-
-import Frontend.Game.Planning (StagingState)
-import Frontend.Game.Sidebar (ViewMode (..), sidebarWidget)
-import Frontend.Game.SidebarRight (sidebarRightWidget)
 import Frontend.Rules.Viewer (rulesViewerModalWithTab)
-
+import Frontend.Session (connectWebSocket, makeSessionState)
 import Frontend.Style.Common (Style, componentS, divS)
+import Frontend.Style.DSL qualified as S
 
 -- | Root layout for the app (full-screen row)
 appRoot :: Style
 appRoot = S.flexRow <> S.hScreen <> S.bgTransparent <> S.text1 <> S.overflowHidden
-
--- | Main content area (right of sidebar)
-mainContent :: Style
-mainContent = S.flexCol <> S.flex1 <> S.relative <> S.bgTransparent <> S.css "min-w-0" "min-width" "0"
 
 appWidget :: (MonadWidget t m, Prerender t m) => Text -> m ()
 appWidget wsBaseUrl = do
@@ -75,8 +48,7 @@ appWidget wsBaseUrl = do
   _ <- widgetHold (divS (S.p S.S4 <> S.textCenter <> S.text S.Gray 5) (text "Loading...")) $ ffor readyEvt $ \initSess -> do
     rec roleDyn <- holdDyn initSess.initialRole roleUpdateEvt
 
-        let reqsEncoded = fmap (map (decodeUtf8 . BL.toStrict . encode)) taggedReqs
-        (wsOpenEvt, pushEvt, taggedResps) <- connectWebSocket wsBaseUrl reqsEncoded
+        (wsOpenEvt, pushEvt, taggedResps) <- connectWebSocket wsBaseUrl taggedReqs
 
         sessionState <- makeSessionState pushEvt roleDyn
 
@@ -106,87 +78,13 @@ appMainWidget openEvt mPendingAsName roleDyn = do
   syncRoleToServer openEvt roleDyn
 
   let widgetSelector = ffor roleDyn $ \case
-        RoleUnassigned ->
-          setupOverlayWidget actorsMapDyn activeClientsDyn
-        role -> do
-          let initialActor = case role of
-                RolePlayer actorId -> Just actorId
-                _ -> Nothing
-          uiWidget Nothing initialActor roleDyn
+        RoleUnassigned -> setupOverlayWidget actorsMapDyn activeClientsDyn
+        RoleGM -> uiWidget Nothing Nothing roleDyn
+        RolePlayer actorId -> uiWidget Nothing (Just actorId) roleDyn
 
   roleEvtEvt <- dyn widgetSelector
   uiRoleEvt <- switchHold never roleEvtEvt
   pure $ leftmost [autoClaimByNameEvt, uiRoleEvt]
-
--- | Establishes the WebSocket connection and decodes messages into Push/Response events.
-connectWebSocket
-  :: (MonadWidget t m)
-  => Text
-  -> Event t [Text]
-  -> m (Event t (), Event t ServerPush, Event t TaggedResponse)
-connectWebSocket wsUrl sendEvt = do
-  let wsConfig = def{_webSocketConfig_send = sendEvt}
-  ws <- webSocket wsUrl wsConfig
-  let rawMsg = _webSocket_recv ws
-      decodeResult = eitherDecode . BL.fromStrict <$> rawMsg
-      wsMsg = fmapMaybe (either (const Nothing) Just) decodeResult
-      decodeErrors = fmapMaybe (either Just (const Nothing)) decodeResult
-      pushEvt = fmapMaybe (\case WsMsgPush p -> Just p; _ -> Nothing) wsMsg
-      taggedResps = fmapMaybe (\case WsMsgResponse r -> Just r; _ -> Nothing) wsMsg
-
-  performEvent_ $ ffor decodeErrors $ \err ->
-    liftIO $ putStrLn $ "WS Decode Error: " <> err
-
-  pure (_webSocket_open ws, pushEvt, taggedResps)
-
--- | Constructs the session state by folding incoming server push events.
-makeSessionState
-  :: (Reflex t, MonadHold t m, MonadFix m)
-  => Event t ServerPush
-  -> Dynamic t ClientRole
-  -> m (SessionState t)
-makeSessionState pushEvt identityDyn = do
-  let gameEvt =
-        fmapMaybe
-          (\case PushWelcome{game = g} -> Just g; PushUpdate{game = g} -> Just g; _ -> Nothing)
-          pushEvt
-  actorsMapDyn <- holdDyn Map.empty (fmap (.actors) gameEvt)
-  canUndoPhaseDyn <- holdDyn False (fmap (.canUndoPhase) gameEvt)
-  logsDyn <-
-    foldDyn
-      ($)
-      []
-      ( leftmost
-          [ const <$> fmapMaybe (\case PushWelcome{history = h} -> Just h; _ -> Nothing) pushEvt
-          , const <$> fmapMaybe (\case PushResetLogs{history = h} -> Just h; _ -> Nothing) pushEvt
-          , flip (++) <$> fmapMaybe (\case PushNewLogs l -> Just l; _ -> Nothing) pushEvt
-          ]
-      )
-  phaseDyn <-
-    holdDyn
-      Planning
-      ( leftmost
-          [ fmapMaybe (\case PushWelcome{phase = p} -> Just p; _ -> Nothing) pushEvt
-          , fmapMaybe (\case PushUpdate{newPhase = Just p} -> Just p; _ -> Nothing) pushEvt
-          ]
-      )
-  mapModeDyn <- holdDyn MapModeGrid (fmap (fromMaybe MapModeGrid . (.mapMode)) gameEvt)
-  activeClientsDyn <- holdDyn Map.empty (fmap (.activeClients) gameEvt)
-  playModeDyn <- holdDyn ModeCrisis (fmap (.playMode) gameEvt)
-  worldStateDyn <- holdDyn Nothing (fmap (.worldState) gameEvt)
-  useVigilanceDyn <- holdDyn False (fmap (.useVigilance) gameEvt)
-  pure $
-    SessionState
-      actorsMapDyn
-      logsDyn
-      phaseDyn
-      mapModeDyn
-      activeClientsDyn
-      identityDyn
-      canUndoPhaseDyn
-      playModeDyn
-      worldStateDyn
-      useVigilanceDyn
 
 data ViewModeChange
   = UserChange ViewMode
@@ -197,7 +95,8 @@ applyChange (UserChange vm) _ = vm
 applyChange (ServerMapModeChange mm) currentMode =
   case currentMode of
     ViewCardEditor -> ViewCardEditor
-    _ -> mapModeToViewMode mm
+    ViewGridMap -> mapModeToViewMode mm
+    ViewRanksMode -> mapModeToViewMode mm
 
 mapModeToViewMode :: MapMode -> ViewMode
 mapModeToViewMode MapModeGrid = ViewGridMap
@@ -229,12 +128,23 @@ uiWidget mStaging initialActorId identityDyn = componentS "app-container" (S.fle
               ( \case
                   UserChange ViewGridMap -> Just (Req.SetMapMode MapModeGrid)
                   UserChange ViewRanksMode -> Just (Req.SetMapMode MapModeRank)
-                  _ -> Nothing
+                  UserChange ViewCardEditor -> Nothing
+                  ServerMapModeChange _ -> Nothing
               )
               changeEvt
       _ <- requestGame mapModeRequestEvt
       (viewModeUserEvt, switchProfileEvt) <- divS appRoot $ do
         rec selectedActorId <- holdDyn initialActorId (leftmost [sidebarActiveChange, mapActiveChange])
+            let effectiveSelectedActorIdDyn =
+                  zipDynWith
+                    ( \role userSel ->
+                        case role of
+                          RolePlayer claimedActorId -> Just claimedActorId
+                          RoleGM -> userSel
+                          RoleUnassigned -> userSel
+                    )
+                    identityDyn
+                    selectedActorId
             ( sidebarActiveChange
               , resumeDefenseEvt
               , viewModeUserEvt'
@@ -246,23 +156,13 @@ uiWidget mStaging initialActorId identityDyn = componentS "app-container" (S.fle
             (mapActiveChange, defenseHandClickEvt) <-
               mainContentWidget
                 mStaging
-                selectedActorId
+                effectiveSelectedActorIdDyn
                 currentViewModeDyn
-                identityDyn
                 defenseTargetDyn
                 defenseStagingDyn
                 tableActionEvt
 
-            -- Right Sidebar — now returns Event t DefenseTarget from challenge clicks
-            let effectiveSelectedActorIdDyn =
-                  zipDynWith
-                    ( \role userSel ->
-                        case role of
-                          RolePlayer claimedActorId -> Just claimedActorId
-                          _ -> userSel
-                    )
-                    identityDyn
-                    selectedActorId
+            -- Right Sidebar — returns Event t DefenseTarget from challenge clicks
             openDefenseEvt <- sidebarRightWidget effectiveSelectedActorIdDyn identityDyn
 
             -- Render defense modal overlay and handle defense actions (returns live defenseTargetDyn & defenseStagingDyn)
@@ -279,158 +179,6 @@ uiWidget mStaging initialActorId identityDyn = componentS "app-container" (S.fle
 
         return (viewModeUserEvt', switchProfileEvt')
   pure (RoleUnassigned <$ switchProfileEvt)
-
--- | Interactive map board and hand widget feedback loop.
-mapWidget
-  :: (GameWidgetIO t m)
-  => Maybe StagingState
-  -> Dynamic t (Maybe ActorId)
-  -> Dynamic t (Maybe DefenseTarget)
-  -> Dynamic t DefenseStagingState
-  -> Event t (CardInstanceId, Text, Int, ActionDef)
-  -> m (Event t (Maybe ActorId), Event t CardInstanceId)
-mapWidget mStaging selectedActorId defenseTargetDyn defenseStagingDyn tableActionEvt = do
-  rec (mapChange, rankMoveClickEvt, mapTargetClickEvt) <-
-        mapBoardWidget selectedActorId stagingStateDyn rankMoveStagingDyn
-
-      actorsMapDyn <- askActors
-      pb <- getPostBuild
-      let welcomeArrivalEvt = void (ffilter (not . Map.null) (updated actorsMapDyn))
-          triggerEvt =
-            attach (current actorsMapDyn) $
-              leftmost
-                [ updated selectedActorId
-                , current selectedActorId <@ welcomeArrivalEvt
-                , current selectedActorId <@ pb
-                ]
-      handWidgetResDyn <-
-        widgetHold (return (constDyn Nothing, constDyn Nothing, never)) $
-          ffor triggerEvt $ \(actorsMap, mId) ->
-            case mId >>= \aid -> identifiedLookup aid actorsMap of
-              Nothing -> return (constDyn Nothing, constDyn Nothing, never)
-              Just (Identified i c) -> do
-                let actorDyn = ffor actorsMapDyn $ \actors ->
-                      fromMaybe (Identified i c) (identifiedLookup i actors)
-                handWidget
-                  mStaging
-                  rankMoveClickEvt
-                  tableActionEvt
-                  mapTargetClickEvt
-                  defenseTargetDyn
-                  defenseStagingDyn
-                  actorDyn
-
-      stagingStateDyn <- holdUniqDyn ((\(s, _, _) -> s) =<< handWidgetResDyn)
-      rankMoveStagingDyn <- holdUniqDyn ((\(_, r, _) -> r) =<< handWidgetResDyn)
-      let defenseHandClickEvt = switch (current ((\(_, _, e) -> e) <$> handWidgetResDyn))
-
-  return (mapChange, defenseHandClickEvt)
-
--- | Exploration content wrapper hosting the exploration board, vigilance tableau,
--- and (when facing a challenge with cards in hand) the bottom hand strip.
-explorationWidget
-  :: (GameWidgetIO t m)
-  => Dynamic t (Maybe ActorId)
-  -> Dynamic t (Maybe DefenseTarget)
-  -> Dynamic t DefenseStagingState
-  -> m (Event t (Maybe ActorId), Event t CardInstanceId)
-explorationWidget selectedActorId defenseTargetDyn defenseStagingDyn = do
-  explorationBoardWidget selectedActorId
-
-  actorsMapDyn <- askActors
-  useVigilanceDyn <- askUseVigilance
-  pb <- getPostBuild
-  let welcomeArrivalEvt = void (ffilter (not . Map.null) (updated actorsMapDyn))
-      triggerEvt =
-        attach (current actorsMapDyn) $
-          leftmost
-            [ updated selectedActorId
-            , current selectedActorId <@ welcomeArrivalEvt
-            , current selectedActorId <@ pb
-            ]
-  defClickEvtsDyn <- widgetHold (return never) $ ffor triggerEvt $ \(actorsMap, mId) ->
-    case mId >>= \aid -> identifiedLookup aid actorsMap of
-      Nothing -> return never
-      Just (Identified i c) -> do
-        let actorDyn = ffor actorsMapDyn $ \actors ->
-              fromMaybe (Identified i c) (identifiedLookup i actors)
-        uniqVigDyn <- holdUniqDyn useVigilanceDyn
-        initVig <- sample (current uniqVigDyn)
-        let renderVig True = vigilanceTableauWidget actorDyn
-            renderVig False = pure ()
-        _ <- widgetHold (renderVig initVig) (renderVig <$> updated uniqVigDyn)
-        let showHandDyn =
-              ffor2 defenseTargetDyn actorDyn $ \mTarget (Identified _ as) ->
-                isJust mTarget && not (null as.coreState.hand)
-        uniqShowHandDyn <- holdUniqDyn showHandDyn
-        initShow <- sample (current uniqShowHandDyn)
-        let renderHandIf True = do
-              (_, _, defClick) <- handWidget Nothing never never never defenseTargetDyn defenseStagingDyn actorDyn
-              pure defClick
-            renderHandIf False = pure never
-        handDefClickDyn <- widgetHold (renderHandIf initShow) (renderHandIf <$> updated uniqShowHandDyn)
-        pure (switch (current handDefClickDyn))
-
-  return (never, switch (current defClickEvtsDyn))
-
-data ActivePlayView = ViewEditor | ViewCrisis | ViewExploration
-  deriving stock (Eq, Show)
-
--- | Main content wrapper hosting card editor, crisis map, or exploration board.
-mainContentWidget
-  :: (GameWidgetIO t m)
-  => Maybe StagingState
-  -> Dynamic t (Maybe ActorId)
-  -> Dynamic t ViewMode
-  -> Dynamic t ClientRole
-  -> Dynamic t (Maybe DefenseTarget)
-  -> Dynamic t DefenseStagingState
-  -> Event t (CardInstanceId, Text, Int, ActionDef)
-  -> m (Event t (Maybe ActorId), Event t CardInstanceId)
-mainContentWidget mStaging selectedActorId currentViewModeDyn identityDyn defenseTargetDyn defenseStagingDyn tableActionEvt =
-  componentS "main-content" mainContent $ do
-    chronometerBarWidget
-    let effectiveSelectedActorIdDyn =
-          zipDynWith
-            ( \role userSel ->
-                case role of
-                  RolePlayer claimedActorId -> Just claimedActorId
-                  _ -> userSel
-            )
-            identityDyn
-            selectedActorId
-
-    playModeDyn <- askPlayMode
-    let activePlayViewDyn = ffor2 currentViewModeDyn playModeDyn $ \vm pm ->
-          case vm of
-            ViewCardEditor -> ViewEditor
-            _ -> case pm of
-              ModeCrisis -> ViewCrisis
-              ModeAdventuring -> ViewExploration
-
-    let crisisWidgetBranch =
-          mapWidget mStaging effectiveSelectedActorIdDyn defenseTargetDyn defenseStagingDyn tableActionEvt
-        explorationWidgetBranch =
-          explorationWidget effectiveSelectedActorIdDyn defenseTargetDyn defenseStagingDyn
-        editorWidgetBranch = do
-          editorWidget
-          return (never, never)
-
-    let renderActiveView = \case
-          ViewEditor -> editorWidgetBranch
-          ViewCrisis -> crisisWidgetBranch
-          ViewExploration -> explorationWidgetBranch
-
-    uniqActivePlayViewDyn <- holdUniqDyn activePlayViewDyn
-    initialView <- sample (current uniqActivePlayViewDyn)
-    widgetHoldDyn <-
-      widgetHold
-        (renderActiveView initialView)
-        (fmap renderActiveView (updated uniqActivePlayViewDyn))
-    return
-      ( switch (current (fst <$> widgetHoldDyn))
-      , switch (current (snd <$> widgetHoldDyn))
-      )
 
 headWidget :: (DomBuilder t m) => m ()
 headWidget = do
