@@ -41,28 +41,20 @@ appRoot = S.flexRow <> S.hScreen <> S.bgTransparent <> S.text1 <> S.overflowHidd
 
 appWidget :: (MonadWidget t m, Prerender t m) => Text -> m ()
 appWidget wsBaseUrl = do
-  initSessDyn <- initialSessionData
-  pb <- getPostBuild
+  initSess <- initialSessionData
+  rec roleDyn <- holdDyn initSess.initialRole roleUpdateEvt
+      (wsOpenEvt, pushEvt, taggedResps) <- connectWebSocket wsBaseUrl taggedReqs
+      sessionState <- makeSessionState pushEvt roleDyn
+      (roleUpdateEvt, requests) <-
+        runRequesterT
+          ( runGameT
+              sessionState
+              (appMainWidget wsOpenEvt initSess.pendingAsName roleDyn)
+          )
+          responses
+      (taggedReqs, responses) <- tagRequests requests taggedResps
 
-  let readyEvt = fmapMaybe id $ leftmost [current initSessDyn <@ pb, updated initSessDyn]
-  _ <- widgetHold (divS (S.p S.S4 <> S.textCenter <> S.text S.Gray 5) (text "Loading...")) $ ffor readyEvt $ \initSess -> do
-    rec roleDyn <- holdDyn initSess.initialRole roleUpdateEvt
-
-        (wsOpenEvt, pushEvt, taggedResps) <- connectWebSocket wsBaseUrl taggedReqs
-
-        sessionState <- makeSessionState pushEvt roleDyn
-
-        (roleUpdateEvt, requests) <-
-          runRequesterT
-            ( runGameT
-                sessionState
-                (appMainWidget wsOpenEvt initSess.pendingAsName roleDyn)
-            )
-            responses
-        (taggedReqs, responses) <- tagRequests requests taggedResps
-
-    persistRole roleDyn
-  pure ()
+  persistRole roleDyn
 
 appMainWidget
   :: (GameWidgetIO t m)

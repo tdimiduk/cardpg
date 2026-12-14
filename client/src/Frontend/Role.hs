@@ -22,7 +22,7 @@ import Data.Text (Text)
 import Data.Text qualified as T
 import Data.UUID.Types (UUID)
 import Data.UUID.Types qualified as UUID
-import Language.Javascript.JSaddle (liftJSM)
+import Language.Javascript.JSaddle (MonadJSM, liftJSM)
 import Reflex.Dom.Core hiding (button)
 
 import Api.Request qualified as Req
@@ -63,18 +63,17 @@ data InitialSession = InitialSession
   , pendingAsName :: Maybe Text
   }
 
-initialSessionData :: (Applicative m, Prerender t m) => m (Dynamic t (Maybe InitialSession))
-initialSessionData = prerender (pure Nothing) $ liftJSM $ do
+initialSessionData :: (MonadJSM m) => m InitialSession
+initialSessionData = liftJSM $ do
   mAs <- getUrlQueryParam "as"
   mStored <- sessionStorageGet "cardpg_role"
-  let sess = case mAs of
-        Just asVal
-          | T.toLower (T.strip asVal) == "gm" -> InitialSession RoleGM Nothing
-          | Just uuid <- UUID.fromText (T.strip asVal) -> InitialSession (RolePlayer (ActorId uuid)) Nothing
-          | otherwise -> InitialSession RoleUnassigned (Just (T.strip asVal))
-        Nothing ->
-          InitialSession (maybe RoleUnassigned parseRole mStored) Nothing
-  pure (Just sess)
+  pure $ case mAs of
+    Just asVal
+      | T.toLower (T.strip asVal) == "gm" -> InitialSession RoleGM Nothing
+      | Just uuid <- UUID.fromText (T.strip asVal) -> InitialSession (RolePlayer (ActorId uuid)) Nothing
+      | otherwise -> InitialSession RoleUnassigned (Just (T.strip asVal))
+    Nothing ->
+      InitialSession (maybe RoleUnassigned parseRole mStored) Nothing
 
 -- | Persists role changes to @sessionStorage@ (or clears the key when unassigned).
 persistRole :: (MonadWidget t m) => Dynamic t ClientRole -> m ()
