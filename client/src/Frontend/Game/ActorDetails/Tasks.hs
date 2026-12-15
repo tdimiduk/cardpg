@@ -82,7 +82,7 @@ tasksWidget actorId actorState = do
                   <> S.rounded
                   <> S.border1
                   <> S.border S.Gray 9
-                  <> S.css "bg-stone-med" "background-color" "var(--color-stone-med)"
+                  <> S.bgStoneMed
               )
               $ do
                 -- Header: Task name + zone badge + Initiate button

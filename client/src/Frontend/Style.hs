@@ -126,7 +126,7 @@ artScreen =
   grow
     <> hFull
     <> S.roundedS (S.Mm 2)
-    <> S.css "bg-mystic-art" "background" "radial-gradient(circle, #252220 0%, #12100f 100%)"
+    <> S.bgMysticArt
     <> S.border1
     <> S.border S.Gray 9
 
@@ -145,7 +145,7 @@ nameBase =
     <> S.mb S.S1
 
 nameScreen :: Style
-nameScreen = S.css "text-gold-bright" "color" "var(--color-gold-bright)"
+nameScreen = S.textGoldBright
 
 namePrint :: Style
 namePrint = textBlack
@@ -185,7 +185,7 @@ textboxBase =
 
 textboxScreen :: Style
 textboxScreen =
-  S.css "bg-obsidian-textbox" "background-color" "rgba(18, 16, 15, 0.85)"
+  S.bgStoneDark85
     <> S.border1
     <> S.border S.Gray 9
     <> S.roundedS (S.Mm 2)

@@ -4,6 +4,7 @@
 -- alongside CardPG game-specific layout constants.
 module Frontend.Style.DSL
   ( module Reflex.AtomicCss.DSL
+  , module Frontend.Style.Colors
 
     -- * Game Sizing & Layout
   , wCard
@@ -16,13 +17,13 @@ module Frontend.Style.DSL
   , scale105
   , aspectCard
   , altarStagingPanel
-  , ringDiscard
 
     -- * Tooltip & Popover Tokens
   , groupHoverBlock
   , bottomFull
   ) where
 
+import Frontend.Style.Colors
 import Reflex.AtomicCss.DSL
 
 wCard :: Style
@@ -67,9 +68,6 @@ altarStagingPanel =
     <> backdropBlurMd
     <> roundedXl
     <> p S4
-
-ringDiscard :: Style
-ringDiscard = css "ring-discard" "box-shadow" "0 0 0 3px #ef4444"
 
 groupHoverBlock :: Style
 groupHoverBlock =

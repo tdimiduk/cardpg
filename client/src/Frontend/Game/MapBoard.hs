@@ -53,8 +53,8 @@ mapBoardContainer =
     <> S.flex1
     <> S.minW0
     <> S.minH0
-    <> S.css "bg-board-outer" "background-color" "#0f172a" -- Slate-900
-    <> S.css "overflow-auto" "overflow" "auto"
+    <> S.bgObsidian
+    <> S.overflowAuto
     <> S.css "cursor-crosshair" "cursor" "crosshair"
     <> S.selectNone
 
@@ -64,7 +64,7 @@ gridContainer =
   S.relative
     <> S.minW (S.Px 2000)
     <> S.minH (S.Px 2000)
-    <> S.css "bg-board-grid" "background-color" "#1e293b" -- Slate-800
+    <> S.bgStoneDark
     <> S.css "bg-size-40" "background-size" "40px 40px"
     <> S.css
       "bg-img-grid"
@@ -80,7 +80,7 @@ activeRingStyle =
     <> S.left (S.Px (-4))
     <> S.right (S.Px (-4))
     <> S.roundedFull
-    <> S.css "border-ring-active" "border" "2px dashed #facc15" -- Yellow-400
+    <> S.borderRingActive
     <> S.pointerEventsNone
     <> S.z 0
     <> S.css "animate-spin-slow" "animation" "spin 8s linear infinite"
@@ -94,7 +94,7 @@ defeatedRingStyle =
     <> S.left (S.Px (-4))
     <> S.right (S.Px (-4))
     <> S.roundedFull
-    <> S.css "border-ring-defeated" "border" "2px dashed #7f1d1d" -- Red-900
+    <> S.borderRingDefeated
     <> S.pointerEventsNone
     <> S.z 0
 
@@ -190,19 +190,19 @@ renderTokenCircle actorDyn configDyn = do
             isSelected = config.isSelected && not config.isGhost
          in if isDefeated
               then
-                S.css "bg-token-defeated" "background-color" "#0f172a"
-                  <> S.css "border-token-defeated" "border-color" "#475569"
+                S.bgStoneDark
+                  <> S.borderStoneBorder
               else
                 if isSelected
                   then
-                    S.css "bg-token-active" "background-color" "#1e293b"
-                      <> S.css "border-token-active" "border-color" "#facc15"
-                      <> S.css "shadow-token-active" "box-shadow" "0 0 15px rgba(250,204,21,0.5)"
+                    S.bgStoneMed
+                      <> S.borderGoldBright
+                      <> S.shadowGoldActive
                       <> S.scale105
                   else
-                    S.css "bg-token-default" "background-color" "#1e293b"
-                      <> S.css "border-token-default" "border-color" "rgba(255,255,255,0.2)"
-                      <> S.hover (S.css "border-token-hover" "border-color" "rgba(255,255,255,0.5)")
+                    S.bgStoneMed
+                      <> S.borderWhiteSubtle
+                      <> S.hoverBorderWhiteMuted
 
       circleStyleDyn = ffor bgClsDyn $ \bgCls ->
         S.wFull
@@ -247,7 +247,7 @@ renderTokenCircle actorDyn configDyn = do
                 <> S.flex
                 <> S.itemsCenter
                 <> S.justifyCenter
-                <> S.css "bg-black-overlay" "background-color" "rgba(0,0,0,0.5)"
+                <> S.bgOverlayDim
                 <> S.css "backdrop-blur-4px" "backdrop-filter" "blur(4px)"
             )
             $ divS
@@ -278,7 +278,9 @@ renderTokenCircle actorDyn configDyn = do
             <> S.textWhite
             <> S.roundedFull
             <> S.p (S.Px 2)
-            <> S.css "border-checkmark" "border" "1px solid #0f172a"
+            <> S.border1
+            <> S.css "border-solid" "border-style" "solid"
+            <> S.borderStoneDark
             <> S.w (S.Px 18)
             <> S.h (S.Px 18)
             <> S.css "animate-bounce-slow" "animation" "bounce 1s infinite"
@@ -295,10 +297,12 @@ renderTokenCircle actorDyn configDyn = do
             <> S.flex
             <> S.itemsCenter
             <> S.justifyCenter
-            <> S.css "bg-token-badge" "background-color" "#1e293b"
-            <> S.css "border-token-badge" "border" "1px solid #475569"
+            <> S.bgStoneMed
+            <> S.border1
+            <> S.css "border-solid" "border-style" "solid"
+            <> S.borderStoneBorder
             <> S.roundedS (S.Px 4)
-            <> S.css "shadow-token-badge" "box-shadow" "0 1px 2px rgba(0,0,0,0.5)"
+            <> S.shadowSm
             <> S.py S.S1
             <> S.px S.S2
             <> S.minW (S.Px 20)
@@ -337,7 +341,7 @@ renderStaticSvg actorsMapDyn = do
                   startY = actor.spatial.posY * 40 + 20
                   endX = targetX * 40 + 20
                   endY = targetY * 40 + 20
-                  color = "#e2e8f0"
+                  color = "var(--color-silver-bright)"
               svgEl "g" Map.empty $ do
                 svgEl
                   "line"
@@ -506,7 +510,7 @@ rankArenaContainer =
   S.flexCol
     <> S.hFull
     <> S.wFull
-    <> S.css "bg-slate-900" "background-color" "#0f172a"
+    <> S.bgStoneDark
     <> S.p S.S4
     <> S.gap S.S4
 
@@ -518,8 +522,10 @@ laneRowStyle =
     <> S.gap S.S4
     <> S.p S.S4
     <> S.rounded
-    <> S.css "bg-slate-800-40" "background-color" "rgba(30, 41, 59, 0.4)"
-    <> S.css "border-slate-800" "border" "1px solid #1e293b"
+    <> S.bgStoneMed40
+    <> S.border1
+    <> S.css "border-solid" "border-style" "solid"
+    <> S.borderStoneLight
     <> S.css "min-h-100px" "min-height" "100px"
     <> S.relative
 
@@ -528,7 +534,7 @@ dividerStyle :: Style
 dividerStyle =
   S.wFull
     <> S.css "h-2px" "height" "2px"
-    <> S.css "bg-slate-700-50" "background-color" "rgba(51, 65, 85, 0.5)"
+    <> S.bgStoneLight50
     <> S.mt S.S2
     <> S.mb S.S2
 

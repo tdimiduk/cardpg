@@ -108,8 +108,13 @@ module Reflex.AtomicCss.DSL
   , Color (..)
   , bg
   , bgAlpha
+  , bgVar
+  , bgVarAlpha
   , borderAlpha
+  , borderVar
+  , borderVarAlpha
   , text
+  , textVar
   , border
   , ring
   , bgWhite
@@ -576,6 +581,20 @@ bgAlpha c n a =
         "background-color"
         ("color-mix(in srgb, " <> var <> " " <> tshow a <> "%, transparent)")
 
+bgVar :: Text -> Style
+bgVar name =
+  css
+    ("bg-" <> name)
+    "background-color"
+    ("var(--color-" <> name <> ")")
+
+bgVarAlpha :: Text -> Int -> Style
+bgVarAlpha name a =
+  css
+    ("bg-" <> name <> "/" <> tshow a)
+    "background-color"
+    ("color-mix(in srgb, var(--color-" <> name <> ") " <> tshow a <> "%, transparent)")
+
 borderAlpha :: Color -> Int -> Int -> Style
 borderAlpha c n a =
   let var = case c of
@@ -587,12 +606,33 @@ borderAlpha c n a =
         "border-color"
         ("color-mix(in srgb, " <> var <> " " <> tshow a <> "%, transparent)")
 
+borderVar :: Text -> Style
+borderVar name =
+  css
+    ("border-" <> name)
+    "border-color"
+    ("var(--color-" <> name <> ")")
+
+borderVarAlpha :: Text -> Int -> Style
+borderVarAlpha name a =
+  css
+    ("border-" <> name <> "/" <> tshow a)
+    "border-color"
+    ("color-mix(in srgb, var(--color-" <> name <> ") " <> tshow a <> "%, transparent)")
+
 text :: Color -> Int -> Style
 text c n =
   css
     ("text-" <> colorName c <> "-" <> tshow n)
     "color"
     ("var(--" <> colorName c <> "-" <> tshow n <> ")")
+
+textVar :: Text -> Style
+textVar name =
+  css
+    ("text-" <> name)
+    "color"
+    ("var(--color-" <> name <> ")")
 
 border :: Color -> Int -> Style
 border c n =

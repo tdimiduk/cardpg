@@ -117,6 +117,7 @@ library
     Frontend.Rules.Viewer
     Frontend.Session
     Frontend.Style
+    Frontend.Style.Colors
     Frontend.Style.Common
     Frontend.Style.DSL
     Frontend.Style.Layout

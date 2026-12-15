@@ -28,11 +28,19 @@ tests =
     , testProperty "opacity (float) parsing in isolation" prop_opacity
     , testProperty "bg (color + tone) parsing in isolation" prop_bg
     , testProperty "bgAlpha (color + tone + alpha) parsing in isolation" prop_bgAlpha
+    , testProperty "bgVar (css var name) parsing in isolation" prop_bgVar
+    , testProperty "bgVarAlpha (css var name + alpha) parsing in isolation" prop_bgVarAlpha
+    , testProperty "textVar (css var name) parsing in isolation" prop_textVar
+    , testProperty "borderVar (css var name) parsing in isolation" prop_borderVar
+    , testProperty "borderVarAlpha (css var name + alpha) parsing in isolation" prop_borderVarAlpha
     , testProperty "css (name + prop + val) parsing in isolation" prop_css
     , testProperty "css' (name + decls) parsing in isolation" prop_cssPrime
     , testProperty "media (query + substyle) parsing in isolation" prop_media
     , testProperty "mixed content scanning (integration)" prop_mixedContent
     , testProperty "structural styling expression composition" prop_styleExprComposition
+    , testProperty
+        "composition with unknown style helpers preserves surrounding styles"
+        prop_composeWithUnknownHelper
     ]
 
 --------------------------------------------------------------------------------
@@ -272,6 +280,48 @@ genSafeString = do
   s <- listOf1 (elements (['a' .. 'z'] ++ ['A' .. 'Z'] ++ ['0' .. '9'] ++ ['-']))
   return $ T.pack s
 
+prop_varParamHelper :: Text -> (Text -> S.Style) -> Property
+prop_varParamHelper name applyFn = forAll genSafeString $ \v ->
+  forAll (genCall v) $ \callExpr ->
+    let parsed = scanContent callExpr
+        expected = getProps (applyFn v)
+     in counterexample
+          ("Expr: " <> T.unpack callExpr <> "\nExpected: " <> show expected <> "\nParsed: " <> show parsed)
+          $ parsed === expected
+  where
+    genCall v = do
+      fnPrefix <- elements ["", "S."]
+      wrapNoise (fnPrefix <> name <> " \"" <> v <> "\"")
+
+prop_varAlphaParamHelper :: Text -> (Text -> Int -> S.Style) -> Property
+prop_varAlphaParamHelper name applyFn = forAll genSafeString $ \v ->
+  forAll (choose (0, 100)) $ \alpha ->
+    forAll (genCall v alpha) $ \callExpr ->
+      let parsed = scanContent callExpr
+          expected = getProps (applyFn v alpha)
+       in counterexample
+            ("Expr: " <> T.unpack callExpr <> "\nExpected: " <> show expected <> "\nParsed: " <> show parsed)
+            $ parsed === expected
+  where
+    genCall v alpha = do
+      fnPrefix <- elements ["", "S."]
+      wrapNoise (fnPrefix <> name <> " \"" <> v <> "\" " <> T.pack (show alpha))
+
+prop_bgVar :: Property
+prop_bgVar = prop_varParamHelper "bgVar" S.bgVar
+
+prop_bgVarAlpha :: Property
+prop_bgVarAlpha = prop_varAlphaParamHelper "bgVarAlpha" S.bgVarAlpha
+
+prop_textVar :: Property
+prop_textVar = prop_varParamHelper "textVar" S.textVar
+
+prop_borderVar :: Property
+prop_borderVar = prop_varParamHelper "borderVar" S.borderVar
+
+prop_borderVarAlpha :: Property
+prop_borderVarAlpha = prop_varAlphaParamHelper "borderVarAlpha" S.borderVarAlpha
+
 prop_css :: Property
 prop_css = forAll genSafeString $ \n ->
   forAll genSafeString $ \p ->
@@ -386,6 +436,18 @@ prop_styleExprComposition = forAll genStyleExpr $ \(expr, expected) ->
    in counterexample
         ("Expr: " <> T.unpack expr <> "\nExpected: " <> show expected <> "\nParsed: " <> show parsed)
         $ parsed === expected
+
+prop_composeWithUnknownHelper :: Property
+prop_composeWithUnknownHelper =
+  forAll genStyleExpr $ \(beforeExpr, beforeProps) ->
+    forAll genStyleExpr $ \(afterExpr, afterProps) ->
+      forAll (elements ["S.borderStoneBorder", "S.bgObsidian", "customHelperStyle"]) $ \helper ->
+        let expr = "(" <> beforeExpr <> " <> " <> helper <> " <> " <> afterExpr <> ") $ do"
+            parsed = scanContent expr
+            expected = beforeProps ++ afterProps
+         in counterexample
+              ("Expr: " <> T.unpack expr <> "\nExpected: " <> show expected <> "\nParsed: " <> show parsed)
+              $ parsed === expected
 
 genStyleExpr :: Gen (Text, [Prop])
 genStyleExpr = genStyleExprWithDepth 2

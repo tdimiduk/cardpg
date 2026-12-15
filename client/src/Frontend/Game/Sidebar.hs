@@ -44,7 +44,7 @@ activeActorHeader =
   S.p S.S4
     <> S.borderB
     <> S.border S.Gray 10
-    <> S.css "bg-stone-med" "background-color" "var(--color-stone-med)"
+    <> S.bgStoneMed
     <> S.flex
     <> S.itemsCenter
 
@@ -74,7 +74,7 @@ data ViewMode
 -- | Styled view mode dropdown menu
 viewModeDropdownStyle :: Style
 viewModeDropdownStyle =
-  S.css "bg-stone-dark" "background-color" "var(--color-stone-dark)"
+  S.bgStoneDark
     <> S.border1
     <> S.border S.Gray 10
     <> S.rounded

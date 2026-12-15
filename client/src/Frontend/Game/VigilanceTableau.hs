@@ -62,7 +62,7 @@ tableauWrapper =
 tableauPanel :: Style
 tableauPanel =
   S.cls "obsidian-panel"
-    <> S.css "bg-obsidian-textbox" "background-color" "rgba(18, 16, 15, 0.92)"
+    <> S.bgStoneDark92
     <> S.border1
     <> S.border S.Gray 9
     <> S.roundedXl
@@ -86,7 +86,7 @@ cardBackStyle :: Style
 cardBackStyle =
   S.w (S.Rem 4.5)
     <> S.h (S.Rem 6.5)
-    <> S.css "bg-stone-dark" "background-color" "var(--color-stone-dark)"
+    <> S.bgStoneDark
     <> S.border1
     <> S.borderAlpha S.Amber 6 60
     <> S.rounded
@@ -108,7 +108,7 @@ emptySlotStyle =
     <> S.justifyCenter
     <> S.gap S.S1
     <> S.p S.S2
-    <> S.css "bg-obsidian-textbox" "background-color" "rgba(18, 16, 15, 0.5)"
+    <> S.bgStoneDark50
 
 readiedSlotEmpty :: Style
 readiedSlotEmpty =
@@ -132,13 +132,13 @@ modalBackdrop =
     <> S.flex
     <> S.itemsCenter
     <> S.justifyCenter
-    <> S.css "bg-overlay" "background-color" "rgba(0, 0, 0, 0.75)"
+    <> S.bgOverlay
     <> S.backdropBlurMd
 
 modalContainer :: Style
 modalContainer =
   S.cls "obsidian-panel"
-    <> S.css "bg-obsidian-textbox" "background-color" "rgba(18, 16, 15, 0.98)"
+    <> S.bgStoneDark98
     <> S.border1
     <> S.border S.Gray 9
     <> S.roundedXl
@@ -310,7 +310,7 @@ renderDeckPickerModal isOpenDyn actorIdDyn deckDyn = do
                     <> S.flex
                     <> S.justifyBetween
                     <> S.itemsCenter
-                    <> S.css "bg-stone-dark" "background-color" "var(--color-stone-dark)"
+                    <> S.bgStoneDark
                 )
                 $ do
                   divS (S.flexCol <> S.gap S.S1) $ do

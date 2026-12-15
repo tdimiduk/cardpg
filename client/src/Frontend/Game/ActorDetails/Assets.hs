@@ -89,7 +89,7 @@ equippedWidget
 equippedWidget actorState = do
   let equippedDyn = fmap getEquippedItems actorState
       goldFrameStyle =
-        S.css "bg-stone-med" "background-color" "var(--color-stone-med)"
+        S.bgStoneMed
           <> S.border1
           <> S.border S.Yellow 5
           <> S.shadowSm

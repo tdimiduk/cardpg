@@ -126,7 +126,7 @@ widgetPanel =
 -- | Header bar of the defense widget.
 headerBar :: Style
 headerBar =
-  S.css "bg-stone-dark" "background-color" "var(--color-stone-dark)"
+  S.bgStoneDark
     <> S.pl (S.Rem 1.5)
     <> S.pr (S.Rem 1.5)
     <> S.pt (S.Rem 1.0)
@@ -141,7 +141,7 @@ headerBar =
 -- | Challenge context banner.
 challengeBanner :: Style
 challengeBanner =
-  S.css "bg-obsidian-textbox" "background-color" "rgba(18, 16, 15, 0.85)"
+  S.bgStoneDark85
     <> S.p S.S3
     <> S.borderB
     <> S.border S.Gray 10
@@ -160,7 +160,7 @@ attackAccentBase =
 statsPanel :: Style
 statsPanel =
   S.p S.S3
-    <> S.css "bg-stone-dark" "background-color" "var(--color-stone-dark)"
+    <> S.bgStoneDark
     <> S.borderB
     <> S.border S.Gray 10
     <> S.flexCol
@@ -169,7 +169,7 @@ statsPanel =
 -- | Inner stats breakdown box.
 statsBreakdown :: Style
 statsBreakdown =
-  S.css "bg-obsidian-textbox" "background-color" "rgba(18, 16, 15, 0.85)"
+  S.bgStoneDark85
     <> S.p S.S2
     <> S.rounded
     <> S.border1
@@ -181,7 +181,7 @@ statsBreakdown =
 fromHandPanel :: Style
 fromHandPanel =
   S.p S.S3
-    <> S.css "bg-obsidian-textbox" "background-color" "rgba(18, 16, 15, 0.85)"
+    <> S.bgStoneDark85
     <> S.borderB
     <> S.border S.Gray 10
     <> S.flexCol
@@ -193,7 +193,7 @@ fromHandPanel =
 cardsArea :: Style
 cardsArea =
   S.p S.S3
-    <> S.css "bg-stone-med" "background-color" "var(--color-stone-light)"
+    <> S.bgStoneLight
     <> S.borderB
     <> S.border S.Gray 10
     <> S.overflowYAuto
@@ -202,7 +202,7 @@ cardsArea =
 -- | Action bar at the bottom.
 actionBar :: Style
 actionBar =
-  S.css "bg-stone-dark" "background-color" "var(--color-stone-dark)"
+  S.bgStoneDark
     <> S.p S.S3
     <> S.flexCol
     <> S.gap S.S2
@@ -220,7 +220,7 @@ statLabel =
 -- | Consequence severity override mini-button.
 severityMiniBtn :: Style
 severityMiniBtn =
-  S.css "bg-stone-dark" "background-color" "var(--color-stone-dark)"
+  S.bgStoneDark
     <> S.hover (S.bg S.Red 9)
     <> S.textWhite
     <> S.fontSize 8
@@ -331,7 +331,7 @@ multiThreatTabsSection currentTargetDyn threatsDyn actorDyn = do
                   <> S.p S.S2
                   <> S.borderB
                   <> S.border S.Gray 10
-                  <> S.css "bg-stone-dark" "background-color" "var(--color-stone-dark)"
+                  <> S.bgStoneDark
               )
             <> testId "defense-threat-tabs"
         )
@@ -433,7 +433,7 @@ challengeBannerContent targetDyn = do
           divS
             ( S.css "w-12" "width" "3rem"
                 <> S.css "h-16" "height" "4rem"
-                <> S.css "bg-stone-dark" "background-color" "var(--color-stone-dark)"
+                <> S.bgStoneDark
                 <> S.flex
                 <> S.itemsCenter
                 <> S.justifyCenter
@@ -497,7 +497,7 @@ challengeBannerContent targetDyn = do
                   <> S.gap S.S1
                   <> S.textXs
                   <> S.text S.Gray 5
-                  <> S.css "bg-stone-dark" "background-color" "var(--color-stone-dark)"
+                  <> S.bgStoneDark
                   <> S.px S.S2
                   <> S.py S.S0_5
                   <> S.rounded
@@ -797,7 +797,7 @@ renderStagedChip
 renderStagedChip tid textStyle borderStyle (Identified cid card) mStatVal = do
   let chipStyle =
         S.textXs
-          <> S.css "bg-stone-dark" "background-color" "var(--color-stone-dark)"
+          <> S.bgStoneDark
           <> textStyle
           <> S.px S.S2
           <> S.py S.S0_5
@@ -919,7 +919,7 @@ renderDefenseCardChip textStyle borderStyle (Identified _ card) =
   elS
     "span"
     ( S.textXs
-        <> S.css "bg-stone-dark" "background-color" "var(--color-stone-dark)"
+        <> S.bgStoneDark
         <> textStyle
         <> S.px S.S2
         <> S.py S.S0_5
@@ -1100,7 +1100,7 @@ defenseFooter
   -> m (Event t DefenseAction)
 defenseFooter targetDyn playModeDyn = do
   divS
-    ( S.css "bg-stone-dark" "background-color" "var(--color-stone-dark)"
+    ( S.bgStoneDark
         <> S.pl (S.Rem 1.5)
         <> S.pr (S.Rem 1.5)
         <> S.pt (S.Rem 0.5)

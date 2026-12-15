@@ -5,16 +5,23 @@
   --color-stone-dark: #12100f; /* Dark granite slab */
   --color-stone-med: #1a1716; /* Medium igneous rock */
   --color-stone-light: #26211f; /* Highlight stone */
+  --color-stone-border: #44403c; /* Warm stone border for tokens/badges */
 
   --color-gold-bright: #f59e0b; /* Lustrous amber/gold */
   --color-gold-muted: #d97706; /* Antique weathered gold (brightened from #b45309 for readability) */
   --color-gold-glow: rgba(245, 158, 11, 0.15);
+  --color-gold-glow-strong: rgba(245, 158, 11, 0.5);
 
   --color-silver-bright: #cbd5e1; /* Platinum accent */
   --color-silver-muted: #94a3b8; /* Weathered pewter (brightened from #64748b for contrast) */
 
   --color-crimson: #991b1b; /* Cursed red / consequence */
+  --color-crimson-dark: #7f1d1d; /* Deep crimson border / defeated ring */
+  --color-crimson-bright: #ef4444; /* Bright alert red / discard ring */
+  --color-crimson-light: #fca5a5; /* Soft crimson text on dark surfaces */
   --color-crimson-glow: rgba(153, 27, 27, 0.25);
+
+  --color-emerald: #10b981; /* Positive / open / success text */
 
   --color-mana-blue: #2563eb; /* Royal sapphire blue */
   --color-mana-glow: rgba(37, 99, 235, 0.25);
@@ -195,13 +202,13 @@ body::-webkit-scrollbar-thumb:hover {
     box-shadow:
       0 0 10px var(--color-crimson-glow),
       inset 0 0 5px rgba(153, 27, 27, 0.2);
-    border-color: #7f1d1d;
+    border-color: var(--color-crimson-dark);
   }
   50% {
     box-shadow:
       0 0 20px rgba(153, 27, 27, 0.45),
       inset 0 0 12px rgba(153, 27, 27, 0.5);
-    border-color: #ef4444;
+    border-color: var(--color-crimson-bright);
   }
 }
 
@@ -281,7 +288,7 @@ body::-webkit-scrollbar-thumb:hover {
 
 .btn-fantasy-destructive {
   background: linear-gradient(135deg, #450a0a 0%, var(--color-crimson) 100%) !important;
-  color: #fca5a5 !important;
+  color: var(--color-crimson-light) !important;
   border: 1px solid var(--color-crimson) !important;
   box-shadow:
     0 2px 4px rgba(0, 0, 0, 0.4),
@@ -293,7 +300,7 @@ body::-webkit-scrollbar-thumb:hover {
 }
 
 .btn-fantasy-destructive:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--color-crimson) 0%, #ef4444 100%) !important;
+  background: linear-gradient(135deg, var(--color-crimson) 0%, var(--color-crimson-bright) 100%) !important;
   box-shadow:
     0 0 10px var(--color-crimson-glow),
     inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;

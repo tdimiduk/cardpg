@@ -57,7 +57,7 @@ renderLabel (Just t) = do
         <> "font-family" =: "'Almendra', Georgia, serif"
         <> "font-weight" =: "700" -- bold weight for Almendra numbers
         <> "fill" =: "#ffffff" -- high-contrast white fill for all shapes
-        <> "stroke" =: "#090706" -- deep dark outline
+        <> "stroke" =: "var(--color-obsidian)" -- deep dark outline
         <> "stroke-width" =: "10" -- thick readable border
         <> "stroke-linejoin" =: "round"
         <> "paint-order" =: "stroke fill"
@@ -236,7 +236,7 @@ renderHexagon extraStyle mLabel =
       svgEl
         "polygon"
         ( "points" =: "50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5"
-            <> "fill" =: "#141110"
+            <> "fill" =: "var(--color-stone-dark)"
             <> "stroke" =: "var(--color-gold-bright)"
             <> "stroke-width" =: "4.5"
         )
@@ -244,7 +244,7 @@ renderHexagon extraStyle mLabel =
       svgEl
         "polygon"
         ( "points" =: "50,10 88,29 50,50 12,29"
-            <> "fill" =: "#292524"
+            <> "fill" =: "var(--color-stone-light)"
             <> "opacity" =: "0.45"
         )
         blank

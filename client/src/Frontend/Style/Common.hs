@@ -16,7 +16,13 @@ module Frontend.Style.Common
   , textEmerald
   ) where
 
-import Frontend.Style.DSL (textGoldBright, textGoldMuted)
+import Frontend.Style.Colors
+  ( bgCrimsonDim
+  , textCrimsonLight
+  , textEmerald
+  , textGoldBright
+  , textGoldMuted
+  )
 import Frontend.Style.DSL qualified as S
 import Reflex.AtomicCss.Common
 
@@ -44,12 +50,3 @@ iconInline =
     <> S.css "w-auto" "width" "auto"
     <> S.css "align-middle" "vertical-align" "middle"
     <> S.css "icon-inline-nudge" "margin-bottom" "0.1em"
-
-textCrimsonLight :: Style
-textCrimsonLight = S.css "text-crimson-light" "color" "#fca5a5"
-
-bgCrimsonDim :: Style
-bgCrimsonDim = S.css "bg-crimson-dim" "background-color" "rgba(153, 27, 27, 0.4)"
-
-textEmerald :: Style
-textEmerald = S.css "text-emerald" "color" "#10b981"

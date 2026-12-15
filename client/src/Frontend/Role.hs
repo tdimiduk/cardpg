@@ -123,7 +123,7 @@ setupOverlayWidget actorsMapDyn activeClientsDyn = componentS
       <> S.justifyCenter
       <> S.hScreen
       <> S.wFull
-      <> S.css "bg-slate-950" "background-color" "#020617"
+      <> S.bgObsidian
   )
   $ do
     divS
@@ -131,12 +131,11 @@ setupOverlayWidget actorsMapDyn activeClientsDyn = componentS
           <> S.p S.S8
           <> S.roundedS (S.Px 8)
           <> S.border1
-          <> S.border S.Yellow 10
+          <> S.borderGoldMuted
           <> S.w (S.Px 450)
           <> S.flexCol
           <> S.gap S.S6
-          <> S.css "backdrop-blur-md" "backdrop-filter" "blur(12px)"
-          <> S.css "bg-opacity-80" "background-color" "rgba(15, 23, 42, 0.8)"
+          <> S.backdropBlurMd
       )
       $ do
         elS "h1" (S.text2Xl <> S.fontBold <> S.textCenter <> S.cls "fantasy-font" <> textGoldBright) $
@@ -186,17 +185,19 @@ roleCard titleDyn descDyn tabHrefDyn = do
           <> S.border1
           <> S.flexCol
           <> S.gap S.S1
-          <> S.css "bg-slate-900" "background-color" "#0f172a"
-          <> S.border S.Gray 10
-          <> S.hover (S.css "bg-slate-800" "background-color" "#1e293b" <> S.border S.Yellow 5)
+          <> S.bgStoneDark
+          <> S.borderStoneLight
+          <> S.hoverBgStoneLight
+          <> S.hover S.borderGoldBright
           <> S.cursorPointer
       newTabStyle =
         S.px S.S3
           <> S.rounded
           <> S.border1
-          <> S.border S.Gray 10
-          <> S.css "bg-slate-900" "background-color" "#0f172a"
-          <> S.hover (S.css "bg-slate-800" "background-color" "#1e293b" <> S.border S.Yellow 5 <> textGoldBright)
+          <> S.borderStoneLight
+          <> S.bgStoneDark
+          <> S.hoverBgStoneLight
+          <> S.hover (S.borderGoldBright <> textGoldBright)
           <> S.text S.Gray 4
           <> S.textXs
           <> S.flex

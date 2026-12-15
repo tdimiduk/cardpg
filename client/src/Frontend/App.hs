@@ -72,17 +72,18 @@ appMainWidget mPendingAsName session = do
 
   autoClaimByNameEvt <- autoClaimByName mPendingAsName actorsMapDyn
 
-  let widgetSelector = ffor session.role $ \case
-        Nothing -> fmap Just <$> setupOverlayWidget actorsMapDyn session.activeClients
-        Just role ->
-          let initialActor = case role of
-                RoleGM -> Nothing
-                RolePlayer actorId -> Just actorId
-           in fmap (const Nothing) <$> uiWidget Nothing initialActor role
-
-  roleEvtEvt <- dyn widgetSelector
+  roleEvtEvt <- dyn (renderRoleView <$> session.role)
   uiRoleEvt <- switchHold never roleEvtEvt
   pure $ leftmost [Just <$> autoClaimByNameEvt, uiRoleEvt]
+  where
+    renderRoleView Nothing = do
+      actorsMapDyn <- askActors
+      fmap Just <$> setupOverlayWidget actorsMapDyn session.activeClients
+    renderRoleView (Just role) =
+      let initialActor = case role of
+            RoleGM -> Nothing
+            RolePlayer actorId -> Just actorId
+       in fmap (const Nothing) <$> uiWidget Nothing initialActor role
 
 data ViewModeChange
   = UserChange ViewMode

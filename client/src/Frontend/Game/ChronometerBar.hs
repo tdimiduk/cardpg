@@ -210,7 +210,7 @@ modalOverlayStyle =
     <> S.itemsCenter
     <> S.justifyCenter
     <> S.p S.S4
-    <> S.css "bg-black-60" "background-color" "rgba(0, 0, 0, 0.75)"
+    <> S.bgOverlay
     <> S.css "backdrop-blur-sm" "backdrop-filter" "blur(4px)"
 
 modalPanelStyle :: Style

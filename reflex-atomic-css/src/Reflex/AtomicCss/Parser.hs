@@ -291,8 +291,13 @@ knownParams =
   , ParamFn "css'" parseNameAndDecls (\(n, ds) -> getProps (S.css' n ds))
   , param2 S.bg parseColorAndTone
   , ParamFn "bgAlpha" parseColorToneAlpha (\(c, n, a) -> getProps (S.bgAlpha c n a))
+  , ParamFn "bgVar" parseStringLiteral (getProps . S.bgVar)
+  , ParamFn "bgVarAlpha" parseStringAndInt (\(name, a) -> getProps (S.bgVarAlpha name a))
   , param2 S.text parseColorAndTone
+  , ParamFn "textVar" parseStringLiteral (getProps . S.textVar)
   , param2 S.border parseColorAndTone
+  , ParamFn "borderVar" parseStringLiteral (getProps . S.borderVar)
+  , ParamFn "borderVarAlpha" parseStringAndInt (\(name, a) -> getProps (S.borderVarAlpha name a))
   , param2 S.ring parseColorAndTone
   , ParamFn "media" parseMedia snd
   , ParamFn "cls" parseStringLiteral (getProps . S.cls)
@@ -321,13 +326,15 @@ parseIdentifier = do
 
 parseStyleExpr :: Parser [Prop]
 parseStyleExpr = do
-  terms <- sepBy1 parseStyleDotChain (try (space *> char '$' *> space))
-  return $ concat terms
+  first <- parseStyleDotChain
+  rest <- many (try (space *> char '$' *> space *> parseStyleDotChain))
+  return $ concat (first : rest)
 
 parseStyleDotChain :: Parser [Prop]
 parseStyleDotChain = do
-  terms <- sepBy1 parseStyleTerm (try (space *> string "<>" *> space))
-  return $ concat terms
+  first <- parseStyleTerm
+  rest <- many (try (space *> string "<>" *> space *> parseStyleTerm))
+  return $ concat (first : rest)
 
 parseDecls :: Parser [(Text, Text)]
 parseDecls = do
@@ -497,6 +504,13 @@ escapedChar = do
     '\\' -> '\\'
     '"' -> '"'
     _ -> c
+
+parseStringAndInt :: Parser (Text, Int)
+parseStringAndInt = do
+  s <- parseStringLiteral
+  space1
+  n <- parseNumber
+  return (s, n)
 
 parseThreeStrings :: Parser (Text, Text, Text)
 parseThreeStrings = do

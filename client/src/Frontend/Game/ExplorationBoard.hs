@@ -94,7 +94,7 @@ boardOuterStyle =
     <> S.p S.S6
     <> S.flexCol
     <> S.itemsCenter
-    <> S.css "bg-board-outer" "background-color" "#0f172a"
+    <> S.bgObsidian
     <> S.selectNone
 
 panelStyle :: Style

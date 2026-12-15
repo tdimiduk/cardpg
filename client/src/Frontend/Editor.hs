@@ -55,7 +55,7 @@ data CardCategory
 inputStyle :: Style
 inputStyle =
   S.wFull
-    <> S.css "bg-stone-med" "background-color" "var(--color-stone-med)"
+    <> S.bgStoneMed
     <> S.border1
     <> S.border S.Gray 10
     <> S.rounded
@@ -146,7 +146,7 @@ editorWidget = componentS
           ( S.textLg
               <> S.fontBold
               <> S.cls "fantasy-font"
-              <> S.css "text-gold-bright" "color" "var(--color-gold-bright)"
+              <> S.textGoldBright
           )
           $ text "Card Authoring Tool"
 

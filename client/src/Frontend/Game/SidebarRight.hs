@@ -46,7 +46,7 @@ sidebarRightContainer =
 sidebarHeader :: Style
 sidebarHeader =
   S.p S.S4
-    <> S.css "bg-stone-dark" "background-color" "var(--color-stone-dark)"
+    <> S.bgStoneDark
     <> S.borderB
     <> S.border S.Gray 10
     <> S.shrink0
@@ -64,7 +64,7 @@ logArea =
 chatArea :: Style
 chatArea =
   S.p S.S3
-    <> S.css "bg-stone-dark" "background-color" "var(--color-stone-dark)"
+    <> S.bgStoneDark
     <> S.borderT
     <> S.border S.Gray 10
     <> S.shrink0
@@ -475,7 +475,7 @@ chatInputRequesting selectedActorId = do
   where
     classList =
       S.flex1
-        <> S.css "bg-stone-med" "background-color" "var(--color-stone-med)"
+        <> S.bgStoneMed
         <> S.border1
         <> S.border S.Gray 10
         <> S.rounded
