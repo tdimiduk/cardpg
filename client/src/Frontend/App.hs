@@ -7,6 +7,8 @@
 
 module Frontend.App (appWidget, headWidget, uiWidget) where
 
+import Control.Monad.IO.Class (liftIO)
+import Data.Map qualified as Map
 import Data.Text (Text)
 import Reflex.Dom.Core hiding (button)
 import Reflex.Dom.GadtApi.WebSocket (tagRequests)
@@ -31,7 +33,7 @@ import Frontend.Role
   , syncRoleToServer
   )
 import Frontend.Rules.Viewer (rulesViewerModalWithTab)
-import Frontend.Session (SessionState (..), connectWebSocket, makeGameState)
+import Frontend.Session (ServerStreams (..), SessionState (..), connectWebSocket, makeGameState)
 import Frontend.Style.Common (Style, componentS, divS)
 import Frontend.Style.DSL qualified as S
 
@@ -43,8 +45,9 @@ appWidget :: (MonadWidget t m, Prerender t m) => Text -> m ()
 appWidget wsBaseUrl = do
   initSess <- initialSessionData
   rec roleDyn <- holdDyn initSess.initialRole roleUpdateEvt
-      (wsOpenEvt, pushEvt, taggedResps) <- connectWebSocket wsBaseUrl taggedReqs
-      (gameState, activeClientsDyn) <- makeGameState pushEvt
+      (wsOpenEvt, streams, taggedResps) <- connectWebSocket wsBaseUrl taggedReqs
+      gameState <- makeGameState streams.gameUpdates streams.logUpdates
+      activeClientsDyn <- holdDyn Map.empty streams.presenceUpdates
       let sessionState = SessionState{role = roleDyn, activeClients = activeClientsDyn}
       (roleUpdateEvt, requests) <-
         runRequesterT
@@ -55,6 +58,8 @@ appWidget wsBaseUrl = do
           responses
       (taggedReqs, responses) <- tagRequests requests taggedResps
 
+  performEvent_ $ ffor streams.serverErrors $ \err ->
+    liftIO $ putStrLn $ "Server Error: " <> show err
   persistRole roleDyn
 
 appMainWidget

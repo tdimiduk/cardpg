@@ -46,8 +46,9 @@ import Api.Reflex
   ( ErrorMessage (..)
   , ErrorType (..)
   , GameView (..)
+  , LogUpdate (..)
+  , ServerMessage (..)
   , ServerPush (..)
-  , WsMessage (..)
   )
 import Api.Request qualified as Req
 import Api.Types
@@ -76,17 +77,15 @@ application state pending = do
   modifyMVar_ state $ \s ->
     pure s{clients = Map.insert clientId client s.clients}
 
-  -- Send Welcome
-  welcomeMsg <-
-    readMVar state >>= \s -> do
-      let view = makeGameViewFor client.role s
-      pure $ PushWelcome clientId view s.gameState.history s.gameState.phase
-  sendTextData conn (encode $ WsMsgPush welcomeMsg)
+  -- Send initial game snapshot and log history to the new client
+  sInit <- readMVar state
+  pushToConn conn (PushGame (makeGameViewFor client.role sInit))
+  pushToConn conn (PushLogs (LogsReset sInit.gameState.history))
 
   T.putStrLn $ "Client connected: " <> T.pack (show clientId)
 
-  -- Broadcast update to others because activeClients changed
-  readMVar state >>= \s -> broadcastGameUpdate s Nothing
+  -- Broadcast presence to all clients (including the newly connected client)
+  broadcastPresence sInit
 
   withPingThread conn 30 (return ()) $ do
     flip finally (disconnect clientId state) $ do
@@ -98,24 +97,30 @@ disconnect clientId state = do
     pure s{clients = Map.delete clientId s.clients}
   T.putStrLn $ "Client disconnected: " <> T.pack (show clientId)
 
-  -- Broadcast updated client list
+  -- Broadcast updated client presence
   s <- readMVar state
-  broadcastGameUpdate s Nothing
+  broadcastPresence s
 
-broadcastGameUpdate :: ServerState -> Maybe Phase -> IO ()
-broadcastGameUpdate s mPhase = do
+pushToConn :: Connection -> ServerPush -> IO ()
+pushToConn conn msg = do
+  result <- try (sendTextData conn (encode (ServerMsgPush msg))) :: IO (Either ConnectionException ())
+  case result of
+    Left err -> T.putStrLn $ "Send failed: " <> T.pack (show err)
+    Right _ -> return ()
+
+broadcastGameUpdate :: ServerState -> IO ()
+broadcastGameUpdate s =
   forM_ (Map.elems s.clients) $ \client -> do
     let view = makeGameViewFor client.role s
-        msgBytes = encode (WsMsgPush (PushUpdate view mPhase))
-    forM_ client.conn $ \conn -> do
-      result <- try (sendTextData conn msgBytes) :: IO (Either ConnectionException ())
-      case result of
-        Left err -> T.putStrLn $ "Send failed: " <> T.pack (show err)
-        Right _ -> return ()
+    forM_ client.conn $ \conn -> pushToConn conn (PushGame view)
 
-broadcastReflex :: ServerPush -> Map.Map UUID Client -> IO ()
-broadcastReflex msg clients = do
-  let msgBytes = encode (WsMsgPush msg)
+broadcastPresence :: ServerState -> IO ()
+broadcastPresence s =
+  broadcastPush (PushPresence (getClientRoleMap s.clients)) s.clients
+
+broadcastPush :: ServerPush -> Map.Map UUID Client -> IO ()
+broadcastPush msg clients = do
+  let msgBytes = encode (ServerMsgPush msg)
   T.putStrLn $ "Broadcasting: " <> T.pack (take 100 $ BSL.unpack msgBytes)
   forM_ (Map.elems clients) $ \client ->
     forM_ client.conn $ \conn -> do
@@ -137,16 +142,16 @@ talk client conn state = forever $ do
           T.putStrLn $ "CRITICAL ERROR in handleGameCommand: " <> T.pack (show ex)
           sendTextData
             conn
-            (encode $ WsMsgPush $ PushError (ErrorMessage (T.pack (show ex)) ErrorSystem))
-        Right (Right resp) -> sendTextData conn (encode $ WsMsgResponse resp)
+            (encode $ ServerMsgPush $ PushError (ErrorMessage (T.pack (show ex)) ErrorSystem))
+        Right (Right resp) -> sendTextData conn (encode $ ServerMsgResponse resp)
         Right (Left err) ->
           sendTextData
             conn
-            (encode $ WsMsgPush $ PushError (ErrorMessage (T.pack err) ErrorSystem))
+            (encode $ ServerMsgPush $ PushError (ErrorMessage (T.pack err) ErrorSystem))
     Nothing ->
       sendTextData
         conn
-        (encode $ WsMsgPush $ PushError (ErrorMessage "Invalid message" ErrorValidation))
+        (encode $ ServerMsgPush $ PushError (ErrorMessage "Invalid message" ErrorValidation))
 
 getClientRoleMap :: Map.Map UUID Client -> Map.Map UUID ClientRole
 getClientRoleMap = Map.mapMaybe (.role)
@@ -175,8 +180,8 @@ makeGameViewFor role s =
         Map.mapWithKey (redactActorFor s.gameState.phase role) s.gameState.actors
    in GameView
         { actors = redactedActors
+        , phase = s.gameState.phase
         , mapMode = s.gameState.mapMode
-        , activeClients = getClientRoleMap s.clients
         , canUndoPhase = not (null s.checkpoints)
         , playMode = s.gameState.playMode
         , worldState = s.gameState.worldState
@@ -189,9 +194,10 @@ handleSetRole client role state = do
     pure (s & #clients . at client.id . _Just . #role .~ role)
   T.putStrLn $ "Client " <> T.pack (show client.id) <> " set role to: " <> T.pack (show role)
 
-  -- Broadcast updated client list (and per-role redacted game view)
+  -- Send newly redacted game view to this client, and broadcast presence to all clients
   s <- readMVar state
-  broadcastGameUpdate s Nothing
+  forM_ client.conn $ \conn -> pushToConn conn (PushGame (makeGameViewFor role s))
+  broadcastPresence s
 
   pure (Right ())
 
@@ -341,8 +347,8 @@ handleGameCommand client state cmd = do
           Nothing -> pure ()
           Just (restoredGame :: GameState) -> do
             s <- readMVar state
-            broadcastReflex (PushResetLogs restoredGame.history) s.clients
-            broadcastGameUpdate s (Just restoredGame.phase)
+            broadcastPush (PushLogs (LogsReset restoredGame.history)) s.clients
+            broadcastGameUpdate s
 
         pure ret
       _ -> do
@@ -373,11 +379,11 @@ handleGameCommand client state cmd = do
           return (s', (ret, newLogs))
 
         -- Broadcast per-client redacted updates
-        readMVar state >>= \s -> broadcastGameUpdate s (Just s.gameState.phase)
+        readMVar state >>= broadcastGameUpdate
 
         -- Broadcast new logs
         T.putStrLn $ "Processing " <> T.pack (show (length newLog)) <> " new logs."
         unless (null newLog) $ do
-          readMVar state >>= \s -> broadcastReflex (PushNewLogs newLog) s.clients
+          readMVar state >>= \s -> broadcastPush (PushLogs (LogsAppend newLog)) s.clients
 
         pure ret

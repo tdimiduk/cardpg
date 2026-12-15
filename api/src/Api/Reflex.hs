@@ -13,8 +13,8 @@ import Core.State (ActorState, MapMode, WorldState)
 
 data GameView = GameView
   { actors :: Map ActorId ActorState
+  , phase :: Phase
   , mapMode :: Maybe MapMode
-  , activeClients :: Map UUID ClientRole
   , canUndoPhase :: Bool
   , playMode :: PlayMode
   , worldState :: Maybe WorldState
@@ -25,19 +25,18 @@ data GameView = GameView
 instance FromJSON GameView
 instance ToJSON GameView
 
+data LogUpdate
+  = LogsReset [LogEntry]
+  | LogsAppend [LogEntry]
+  deriving (Show, Eq, Generic)
+
+instance FromJSON LogUpdate
+instance ToJSON LogUpdate
+
 data ServerPush
-  = PushWelcome
-      { clientId :: UUID
-      , game :: GameView
-      , history :: [LogEntry]
-      , phase :: Phase
-      }
-  | PushUpdate
-      { game :: GameView
-      , newPhase :: Maybe Phase
-      }
-  | PushNewLogs {logs :: [LogEntry]}
-  | PushResetLogs {history :: [LogEntry]}
+  = PushGame GameView
+  | PushLogs LogUpdate
+  | PushPresence (Map UUID ClientRole)
   | PushError ErrorMessage
   deriving (Show, Eq, Generic)
 
@@ -59,19 +58,19 @@ instance ToJSON ErrorMessage
 instance FromJSON ServerPush
 instance ToJSON ServerPush
 
-data WsMessage
-  = WsMsgPush ServerPush
-  | WsMsgResponse TaggedResponse
+data ServerMessage
+  = ServerMsgPush ServerPush
+  | ServerMsgResponse TaggedResponse
   deriving (Generic)
 
-instance FromJSON WsMessage
-instance ToJSON WsMessage
+instance FromJSON ServerMessage
+instance ToJSON ServerMessage
 
-instance Show WsMessage where
-  show (WsMsgPush p) = "WsMsgPush " <> show p
-  show (WsMsgResponse _) = "WsMsgResponse <tagged>"
+instance Show ServerMessage where
+  show (ServerMsgPush p) = "ServerMsgPush " <> show p
+  show (ServerMsgResponse _) = "ServerMsgResponse <tagged>"
 
-instance Eq WsMessage where
-  (WsMsgPush a) == (WsMsgPush b) = a == b
-  (WsMsgResponse _) == (WsMsgResponse _) = False
+instance Eq ServerMessage where
+  (ServerMsgPush a) == (ServerMsgPush b) = a == b
+  (ServerMsgResponse _) == (ServerMsgResponse _) = False
   _ == _ = False
