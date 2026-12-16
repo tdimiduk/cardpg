@@ -49,7 +49,7 @@ mainContentWidget
   -> Maybe StagingState
   -> Event t (CardInstanceId, Text, Int, ActionDef)
   -> m (Event t (Maybe ActorId), Event t CardInstanceId)
-mainContentWidget role selectedActorId viewModeDyn defenseState mStaging tableActionEvt =
+mainContentWidget role selectedActorId viewModeDyn defenseState initialStaging tableActionEvt =
   componentS "main-content" mainContent $ do
     chronometerBarWidget role
 
@@ -65,7 +65,7 @@ mainContentWidget role selectedActorId viewModeDyn defenseState mStaging tableAc
             editorWidget
             return (never, never)
           ViewCrisis ->
-            mapWidget selectedActorId defenseState mStaging tableActionEvt
+            mapWidget selectedActorId defenseState initialStaging tableActionEvt
           ViewExploration ->
             explorationWidget role selectedActorId defenseState
 
@@ -119,7 +119,7 @@ mapWidget
   -> Maybe StagingState
   -> Event t (CardInstanceId, Text, Int, ActionDef)
   -> m (Event t (Maybe ActorId), Event t CardInstanceId)
-mapWidget selectedActorId defenseState mStaging tableActionEvt = do
+mapWidget selectedActorId defenseState initialStaging tableActionEvt = do
   rec (mapChange, rankMoveClickEvt, mapTargetClickEvt) <-
         mapBoardWidget selectedActorId stagingStateDyn rankMoveStagingDyn
 
@@ -128,7 +128,7 @@ mapWidget selectedActorId defenseState mStaging tableActionEvt = do
           selectedActorId
           (return (constDyn Nothing, constDyn Nothing, never))
           ( handWidget
-              mStaging
+              initialStaging
               rankMoveClickEvt
               tableActionEvt
               mapTargetClickEvt

@@ -123,7 +123,7 @@ deriving newtype instance (PrimMonad m) => PrimMonad (GameT t m)
 --
 -- GOTCHAS & FUTURE WARNINGS:
 -- * If `GameT` is ever changed from a newtype to a data type (e.g. adding caching, logs, or other runtime fields
---   directly inside GameT instead of SessionState), `unsafeCoerce` will immediately become representationally
+--   directly inside GameT instead of GameState), `unsafeCoerce` will immediately become representationally
 --   unsafe and crash at runtime. Keep `GameT` a newtype!
 -- * If the underlying associated type families (`RawDocument` or `DomBuilderSpace`) are customized to map
 --   to structurally different types under different environments, this cast may break.

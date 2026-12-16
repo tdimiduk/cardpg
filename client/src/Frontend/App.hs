@@ -9,7 +9,6 @@ module Frontend.App (appWidget, headWidget, uiWidget) where
 import Control.Monad.IO.Class (liftIO)
 import Data.Map qualified as Map
 import Data.Text (Text)
-import Data.UUID.Types (UUID)
 import Reflex.Dom.Core hiding (button)
 import Reflex.Dom.GadtApi.WebSocket (tagRequests)
 
@@ -23,9 +22,9 @@ import Frontend.Game.Planning (StagingState)
 import Frontend.Game.Sidebar (SidebarOut (..), sidebarWidget)
 import Frontend.Game.SidebarRight (sidebarRightWidget)
 import Frontend.Game.ViewMode (viewModeController)
-import Frontend.Role (manageRole, setupOverlayWidget)
+import Frontend.Role (withRole)
 import Frontend.Rules.Viewer (rulesViewerModalWithTab)
-import Frontend.Session (ServerStreams (..), SessionState (..), connectWebSocket, makeGameState)
+import Frontend.Session (ServerStreams (..), connectWebSocket, makeGameState)
 import Frontend.Style.Common (Style, componentS, divS)
 import Frontend.Style.DSL qualified as S
 
@@ -40,39 +39,19 @@ appWidget wsBaseUrl = do
       activeClientsDyn <- holdDyn Map.empty streams.presenceUpdates
       ((), requests) <-
         runRequesterT
-          (runGameT gameState $ sessionWidget wsOpenEvt activeClientsDyn)
+          (runGameT gameState $ withRole wsOpenEvt activeClientsDyn appMainWidget)
           responses
       (taggedReqs, responses) <- tagRequests requests taggedResps
 
   performEvent_ $ ffor streams.serverErrors $ \err ->
     liftIO $ putStrLn $ "Server Error: " <> show err
 
-sessionWidget
-  :: (MonadWidget t m, GameWidgetIO t m)
-  => Event t ()
-  -> Dynamic t (Map.Map UUID ClientRole)
-  -> m ()
-sessionWidget wsOpenEvt activeClientsDyn = do
-  rec roleDyn <- manageRole wsOpenEvt uiRoleEvt
-      uiRoleEvt <- appMainWidget SessionState{role = roleDyn, activeClients = activeClientsDyn}
-  pure ()
-
-appMainWidget
-  :: (GameWidgetIO t m)
-  => SessionState t
-  -> m (Event t (Maybe ClientRole))
-appMainWidget session = do
-  roleEvtEvt <- dyn (renderRoleView <$> session.role)
-  switchHold never roleEvtEvt
+appMainWidget :: (GameWidgetIO t m) => ClientRole -> m (Event t ())
+appMainWidget role = uiWidget Nothing initialActor role
   where
-    renderRoleView Nothing = do
-      actorsMapDyn <- askActors
-      fmap Just <$> setupOverlayWidget actorsMapDyn session.activeClients
-    renderRoleView (Just role) =
-      let initialActor = case role of
-            RoleGM -> Nothing
-            RolePlayer actorId -> Just actorId
-       in fmap (const Nothing) <$> uiWidget Nothing initialActor role
+    initialActor = case role of
+      RoleGM -> Nothing
+      RolePlayer actorId -> Just actorId
 
 uiWidget
   :: (GameWidgetIO t m)
@@ -84,7 +63,7 @@ uiWidget
   -- ^ Claimed client role
   -> m (Event t ())
   -- ^ Fires when the user requests to switch roles (release current role)
-uiWidget mStaging initialActorId role = componentS "app-container" (S.flexCol <> S.hScreen <> S.overflowHidden) $ do
+uiWidget initialStaging initialActorId role = componentS "app-container" (S.flexCol <> S.hScreen <> S.overflowHidden) $ do
   rec currentViewModeDyn <- viewModeController sidebarOut.viewModeChange
       selectedActorId <- holdDyn initialActorId (leftmost [sidebarOut.actorChange, mapActiveChange])
       let effectiveSelectedActorIdDyn = effectiveActorId role selectedActorId
@@ -97,7 +76,7 @@ uiWidget mStaging initialActorId role = componentS "app-container" (S.flexCol <>
               effectiveSelectedActorIdDyn
               currentViewModeDyn
               defenseState
-              mStaging
+              initialStaging
               sidebarOut'.tableAction
           openDefenseEvt <- sidebarRightWidget effectiveSelectedActorIdDyn role
           defenseState' <-

@@ -2,11 +2,11 @@
 {-# LANGUAGE MonoLocalBinds #-}
 {-# LANGUAGE OverloadedRecordDot #-}
 {-# LANGUAGE OverloadedStrings #-}
+{-# LANGUAGE RecursiveDo #-}
 {-# LANGUAGE ScopedTypeVariables #-}
 
 module Frontend.Role
-  ( manageRole
-  , setupOverlayWidget
+  ( withRole
   ) where
 
 import Control.Monad.Fix (MonadFix)
@@ -50,6 +50,28 @@ serializeRole :: ClientRole -> Text
 serializeRole = \case
   RoleGM -> "GM"
   RolePlayer (ActorId uuid) -> "player:" <> UUID.toText uuid
+
+-- | Ensures a 'ClientRole' is claimed for this tab before rendering the inner widget.
+-- Resolves initial role from @?as=@ URL param or @sessionStorage@, shows the role picker
+-- overlay when unassigned, syncs role changes to the server, persists to @sessionStorage@,
+-- and returns to the picker when the inner widget fires its switch-role event.
+withRole
+  :: (MonadWidget t m, MonadGame t m)
+  => Event t ()
+  -> Dynamic t (Map.Map UUID ClientRole)
+  -> (ClientRole -> m (Event t ()))
+  -> m ()
+withRole wsOpenEvt activeClientsDyn renderForRole = do
+  rec roleDyn <- manageRole wsOpenEvt uiRoleEvt
+      roleEvtEvt <- dyn (renderRoleView <$> roleDyn)
+      uiRoleEvt <- switchHold never roleEvtEvt
+  pure ()
+  where
+    renderRoleView Nothing = do
+      actorsMapDyn <- askActors
+      fmap Just <$> setupOverlayWidget actorsMapDyn activeClientsDyn
+    renderRoleView (Just role) =
+      fmap (const Nothing) <$> renderForRole role
 
 -- | Manages the tab's claimed 'ClientRole' lifecycle: resolves initial role from @?as=@ URL param
 -- or @sessionStorage@ (with name-based auto-claim once actors load), applies UI role transitions,

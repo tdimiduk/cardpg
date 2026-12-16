@@ -3,8 +3,7 @@
 {-# LANGUAGE OverloadedRecordDot #-}
 
 module Frontend.Session
-  ( SessionState (..)
-  , ServerStreams (..)
+  ( ServerStreams (..)
   , connectWebSocket
   , makeGameState
   ) where
@@ -25,12 +24,6 @@ import Api.Reflex (ErrorMessage, GameView (..), LogUpdate (..), ServerMessage (.
 import Api.Types (ClientRole, LogEntry, Phase (..), PlayMode (..))
 import Core.State (MapMode (..))
 import Frontend.Game.Class (GameState (..))
-
--- | Client-tab session and presence state, separate from server-authoritative 'GameState'.
-data SessionState t = SessionState
-  { role :: Dynamic t (Maybe ClientRole)
-  , activeClients :: Dynamic t (Map.Map UUID ClientRole)
-  }
 
 -- | Logical server-push event streams demultiplexed from the single WebSocket connection.
 data ServerStreams t = ServerStreams

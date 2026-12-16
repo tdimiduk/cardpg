@@ -116,7 +116,7 @@ mkPlanBuilderLogic
   -> Event t (Maybe ActorId) -- Select Secret Target Click
   -> Event t () -- Clear/Cancel Click
   -> m (Dynamic t (Maybe StagingState), Dynamic t PlanValidation)
-mkPlanBuilderLogic mInitialStaging actorState actionClick tableActionClick resourceClick targetClick clearClick = do
+mkPlanBuilderLogic initialStaging actorState actionClick tableActionClick resourceClick targetClick clearClick = do
   let updateEvent =
         leftmost
           [ fmap SelectAction actionClick
@@ -126,7 +126,7 @@ mkPlanBuilderLogic mInitialStaging actorState actionClick tableActionClick resou
           , fmap (const Clear) clearClick
           ]
 
-  currentStaging <- foldDyn applyUpdate mInitialStaging updateEvent
+  currentStaging <- foldDyn applyUpdate initialStaging updateEvent
 
   let validation = zipDynWith validateStaging actorState currentStaging
 

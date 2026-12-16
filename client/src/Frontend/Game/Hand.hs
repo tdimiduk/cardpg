@@ -4,7 +4,7 @@
 {-# LANGUAGE RecursiveDo #-}
 {-# LANGUAGE ScopedTypeVariables #-}
 
-module Frontend.Game.Hand where
+module Frontend.Game.Hand (handWidget) where
 
 import Control.Monad (void)
 import Control.Monad.Fix (MonadFix)
