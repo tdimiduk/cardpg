@@ -9,6 +9,7 @@ module Frontend.App (appWidget, headWidget, uiWidget) where
 import Control.Monad.IO.Class (liftIO)
 import Data.Map qualified as Map
 import Data.Text (Text)
+import Data.UUID.Types (UUID)
 import Reflex.Dom.Core hiding (button)
 import Reflex.Dom.GadtApi.WebSocket (tagRequests)
 
@@ -22,14 +23,7 @@ import Frontend.Game.Planning (StagingState)
 import Frontend.Game.Sidebar (SidebarOut (..), sidebarWidget)
 import Frontend.Game.SidebarRight (sidebarRightWidget)
 import Frontend.Game.ViewMode (viewModeController)
-import Frontend.Role
-  ( InitialSession (..)
-  , autoClaimByName
-  , initialSessionData
-  , persistRole
-  , setupOverlayWidget
-  , syncRoleToServer
-  )
+import Frontend.Role (manageRole, setupOverlayWidget)
 import Frontend.Rules.Viewer (rulesViewerModalWithTab)
 import Frontend.Session (ServerStreams (..), SessionState (..), connectWebSocket, makeGameState)
 import Frontend.Style.Common (Style, componentS, divS)
@@ -41,37 +35,35 @@ appRoot = S.flexRow <> S.hScreen <> S.bgTransparent <> S.text1 <> S.overflowHidd
 
 appWidget :: (MonadWidget t m, Prerender t m) => Text -> m ()
 appWidget wsBaseUrl = do
-  initSess <- initialSessionData
-  rec roleDyn <- holdDyn initSess.initialRole roleUpdateEvt
-      (wsOpenEvt, streams, taggedResps) <- connectWebSocket wsBaseUrl taggedReqs
+  rec (wsOpenEvt, streams, taggedResps) <- connectWebSocket wsBaseUrl taggedReqs
       gameState <- makeGameState streams.gameUpdates streams.logUpdates
       activeClientsDyn <- holdDyn Map.empty streams.presenceUpdates
-      let sessionState = SessionState{role = roleDyn, activeClients = activeClientsDyn}
-      (roleUpdateEvt, requests) <-
+      ((), requests) <-
         runRequesterT
-          ( runGameT gameState $ do
-              syncRoleToServer wsOpenEvt sessionState.role
-              appMainWidget initSess.pendingAsName sessionState
-          )
+          (runGameT gameState $ sessionWidget wsOpenEvt activeClientsDyn)
           responses
       (taggedReqs, responses) <- tagRequests requests taggedResps
 
   performEvent_ $ ffor streams.serverErrors $ \err ->
     liftIO $ putStrLn $ "Server Error: " <> show err
-  persistRole roleDyn
+
+sessionWidget
+  :: (MonadWidget t m, GameWidgetIO t m)
+  => Event t ()
+  -> Dynamic t (Map.Map UUID ClientRole)
+  -> m ()
+sessionWidget wsOpenEvt activeClientsDyn = do
+  rec roleDyn <- manageRole wsOpenEvt uiRoleEvt
+      uiRoleEvt <- appMainWidget SessionState{role = roleDyn, activeClients = activeClientsDyn}
+  pure ()
 
 appMainWidget
   :: (GameWidgetIO t m)
-  => Maybe Text
-  -> SessionState t
+  => SessionState t
   -> m (Event t (Maybe ClientRole))
-appMainWidget mPendingAsName session = do
-  actorsMapDyn <- askActors
-  autoClaimByNameEvt <- autoClaimByName mPendingAsName actorsMapDyn
-
+appMainWidget session = do
   roleEvtEvt <- dyn (renderRoleView <$> session.role)
-  uiRoleEvt <- switchHold never roleEvtEvt
-  pure $ leftmost [Just <$> autoClaimByNameEvt, uiRoleEvt]
+  switchHold never roleEvtEvt
   where
     renderRoleView Nothing = do
       actorsMapDyn <- askActors

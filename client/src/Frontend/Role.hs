@@ -5,13 +5,7 @@
 {-# LANGUAGE ScopedTypeVariables #-}
 
 module Frontend.Role
-  ( InitialSession (..)
-  , parseRole
-  , serializeRole
-  , initialSessionData
-  , persistRole
-  , autoClaimByName
-  , syncRoleToServer
+  ( manageRole
   , setupOverlayWidget
   ) where
 
@@ -30,7 +24,7 @@ import Api.Request qualified as Req
 import Api.Types (ClientRole (..))
 import Core.Primitives (ActorId (..))
 import Core.State (ActorState (..))
-import Frontend.Game.Class (MonadGame, requestGame)
+import Frontend.Game.Class (MonadGame, askActors, requestGame)
 import Frontend.LocalStorage
   ( getUrlQueryParam
   , sessionStorageGet
@@ -57,24 +51,38 @@ serializeRole = \case
   RoleGM -> "GM"
   RolePlayer (ActorId uuid) -> "player:" <> UUID.toText uuid
 
--- | Initial tab session resolved on startup from @?as=@ URL param or @sessionStorage@.
-data InitialSession = InitialSession
-  { initialRole :: Maybe ClientRole
-  , pendingAsName :: Maybe Text
-  }
+-- | Manages the tab's claimed 'ClientRole' lifecycle: resolves initial role from @?as=@ URL param
+-- or @sessionStorage@ (with name-based auto-claim once actors load), applies UI role transitions,
+-- syncs role changes to the server, and persists changes to @sessionStorage@.
+manageRole
+  :: (MonadWidget t m, MonadGame t m)
+  => Event t ()
+  -> Event t (Maybe ClientRole)
+  -> m (Dynamic t (Maybe ClientRole))
+manageRole wsOpenEvt uiRoleEvt = do
+  (initRole, autoClaimEvt) <- initialRoleSource
+  roleDyn <- holdDyn initRole (leftmost [Just <$> autoClaimEvt, uiRoleEvt])
+  syncRoleToServer wsOpenEvt roleDyn
+  persistRole roleDyn
+  pure roleDyn
 
-initialSessionData :: (MonadJSM m) => m InitialSession
-initialSessionData = liftJSM $ do
-  mAs <- getUrlQueryParam "as"
-  mStored <- sessionStorageGet "cardpg_role"
-  pure $ case mAs of
+initialRoleSource
+  :: (MonadJSM m, Reflex t, MonadHold t m, MonadGame t m)
+  => m (Maybe ClientRole, Event t ClientRole)
+initialRoleSource = do
+  mAs <- liftJSM $ getUrlQueryParam "as"
+  mStored <- liftJSM $ sessionStorageGet "cardpg_role"
+  case mAs of
     Just asVal
-      | T.toLower (T.strip asVal) == "gm" -> InitialSession (Just RoleGM) Nothing
+      | T.toLower (T.strip asVal) == "gm" -> pure (Just RoleGM, never)
       | Just uuid <- UUID.fromText (T.strip asVal) ->
-          InitialSession (Just (RolePlayer (ActorId uuid))) Nothing
-      | otherwise -> InitialSession Nothing (Just (T.strip asVal))
+          pure (Just (RolePlayer (ActorId uuid)), never)
+      | otherwise -> do
+          actorsMapDyn <- askActors
+          autoClaimEvt <- autoClaimByName (T.strip asVal) actorsMapDyn
+          pure (Nothing, autoClaimEvt)
     Nothing ->
-      InitialSession (mStored >>= parseRole) Nothing
+      pure (mStored >>= parseRole, never)
 
 -- | Persists role changes to @sessionStorage@ (or clears the key when unassigned).
 persistRole :: (MonadWidget t m) => Dynamic t (Maybe ClientRole) -> m ()
@@ -84,23 +92,21 @@ persistRole roleDyn =
       Nothing -> sessionStorageRemove "cardpg_role"
       Just role -> sessionStorageSet "cardpg_role" (serializeRole role)
 
--- | If @?as=<actorName>@ was provided in the URL, auto-claim the matching actor once actors load.
+-- | Auto-claim the actor matching @targetName@ once actors load.
 autoClaimByName
   :: (Reflex t, MonadHold t m)
-  => Maybe Text
+  => Text
   -> Dynamic t (Map.Map ActorId ActorState)
   -> m (Event t ClientRole)
-autoClaimByName mPendingAsName actorsMapDyn = do
+autoClaimByName targetName actorsMapDyn = do
   firstActorsEvt <- headE (ffilter (not . Map.null) (updated actorsMapDyn))
-  pure $ case mPendingAsName of
-    Nothing -> never
-    Just targetName ->
-      let needle = T.toLower targetName
-       in fmapMaybe
-            ( \actors ->
-                RolePlayer . fst <$> find (\(_, a) -> T.toLower a.name == needle) (Map.toList actors)
-            )
-            firstActorsEvt
+  let needle = T.toLower targetName
+  pure $
+    fmapMaybe
+      ( \actors ->
+          RolePlayer . fst <$> find (\(_, a) -> T.toLower a.name == needle) (Map.toList actors)
+      )
+      firstActorsEvt
 
 -- | Sync role to server on WebSocket connect (if already assigned) and on every role change
 -- (including 'Nothing' when switching roles so the server releases the previous claim).
