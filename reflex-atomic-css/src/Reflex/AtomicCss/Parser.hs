@@ -6,12 +6,17 @@ module Reflex.AtomicCss.Parser
   ( Parser
   , StyleEnv
   , ParamFn (..)
+  , LocatedClash (..)
   , knownParams
   , staticStyles
   , collectStyleBindings
+  , collectUniqueStyleBindings
   , scanContent
   , scanContentWithEnv
   , scanContents
+  , scanClashesInFiles
+  , scanClashesWithEnv
+  , formatLocatedClash
   , parseAny
   , parseParam
   , parseSize
@@ -36,7 +41,8 @@ import Data.Char (isAlphaNum, toUpper)
 import Data.Function (on)
 import Data.List qualified as List
 import Data.Map.Strict qualified as Map
-import Data.Maybe (catMaybes)
+import Data.Maybe (catMaybes, fromMaybe)
+import Data.Set qualified as Set
 import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Void (Void)
@@ -44,7 +50,14 @@ import Text.Megaparsec
 import Text.Megaparsec.Char
 import Text.Megaparsec.Char.Lexer qualified as L
 
-import Reflex.AtomicCss.Core (Prop (..), Style (..), getProps)
+import Reflex.AtomicCss.Core
+  ( ModifierContext (..)
+  , Prop (..)
+  , Style (..)
+  , StyleClash (..)
+  , detectClashes
+  , getProps
+  )
 import Reflex.AtomicCss.DSL qualified as S
 
 type Parser = Parsec Void Text
@@ -425,28 +438,35 @@ parseStyleDotChainWith fullEnv mEnv = do
   return $ concat (first : rest)
 
 -- | Parse a single 0-argument Haskell style binding of the form @name = <styleExpr>@.
-parseBinding :: StyleEnv -> Parser (Text, [Prop])
-parseBinding env = do
+-- Returns @(isTopLevel, name, props)@ where @isTopLevel@ is @True@ when the
+-- binding starts at column 1 (module scope).
+parseBindingLocated :: StyleEnv -> Parser (Bool, Text, [Prop])
+parseBindingLocated env = do
+  pos <- getSourcePos
   name <- parseLowerIdentifier
   hspace
   _ <- char '='
   notFollowedBy (oneOf ("=:<>|!#$%&*+./?@^~-" :: String))
   space
   props <- parseStyleExprWith env (Just env)
-  pure (name, props)
+  pure (sourceColumn pos == mkPos 1, name, props)
 
 isIdentChar :: Char -> Bool
 isIdentChar c = isAlphaNum c || c == '_' || c == '\''
 
 scanBindingsOnce :: StyleEnv -> Text -> [(Text, [Prop])]
 scanBindingsOnce env content =
+  map (\(_, name, props) -> (name, props)) (scanBindingsLocatedOnce env content)
+
+scanBindingsLocatedOnce :: StyleEnv -> Text -> [(Bool, Text, [Prop])]
+scanBindingsLocatedOnce env content =
   case parse (many step) "" content of
     Left err -> error $ "Binding scan error: " ++ errorBundlePretty err
     Right items -> catMaybes items
   where
     step =
       choice
-        [ Just <$> try (parseBinding env)
+        [ Just <$> try (parseBindingLocated env)
         , Nothing <$ takeWhile1P Nothing isIdentChar
         , Nothing <$ anySingle
         ]
@@ -478,6 +498,210 @@ collectStyleBindings contents = go (0 :: Int) Map.empty
            in if signature nextEnv == signature env
                 then nextEnv
                 else go (n + 1) nextEnv
+
+-- | Like 'collectStyleBindings', but only collects top-level (column 1)
+-- bindings whose names appear uniquely across the scanned files. Indented
+-- @let@/@where@ bindings never leak across modules, and duplicate names are
+-- excluded so unrelated definitions are never merged during clash detection.
+collectUniqueStyleBindings :: [Text] -> StyleEnv
+collectUniqueStyleBindings contents = go (0 :: Int) Set.empty Map.empty
+  where
+    maxPasses = 8
+    signature = Map.map (map (.propClassName))
+    go n ambiguous env
+      | n >= maxPasses = env
+      | otherwise =
+          let found =
+                [ (name, props)
+                | content <- contents
+                , (True, name, props) <- scanBindingsLocatedOnce env content
+                ]
+              counts =
+                List.foldl'
+                  (\acc (name, _) -> Map.insertWith (+) name (1 :: Int) acc)
+                  Map.empty
+                  found
+              newlyAmbiguous = Map.keysSet (Map.filter (> 1) counts)
+              nextAmbiguous = Set.union ambiguous newlyAmbiguous
+              uniqueFound = filter (\(name, _) -> not (Set.member name nextAmbiguous)) found
+              nextEnv =
+                Map.withoutKeys
+                  (mergeBindings (Map.withoutKeys env nextAmbiguous) uniqueFound)
+                  nextAmbiguous
+           in if nextAmbiguous == ambiguous && signature nextEnv == signature env
+                then nextEnv
+                else go (n + 1) nextAmbiguous nextEnv
+
+-- | Overlay unique local (indented) bindings from a single file onto a
+-- top-level 'StyleEnv' so same-file @where@/@let@ bindings resolve locally
+-- without leaking to other files.
+overlayFileLocalBindings :: StyleEnv -> Text -> StyleEnv
+overlayFileLocalBindings topEnv content =
+  let locals =
+        [ (name, props)
+        | (False, name, props) <- scanBindingsLocatedOnce topEnv content
+        ]
+      counts =
+        List.foldl'
+          (\acc (name, _) -> Map.insertWith (+) name (1 :: Int) acc)
+          Map.empty
+          locals
+      uniqueLocals =
+        filter (\(name, _) -> Map.findWithDefault 0 name counts == 1 && not (Map.member name topEnv)) locals
+   in mergeBindings topEnv uniqueLocals
+
+-- | A style clash located at a specific file and 1-based line number.
+data LocatedClash = LocatedClash
+  { clashFile :: !FilePath
+  , clashLine :: !Int
+  , clashDetail :: !StyleClash
+  }
+  deriving (Show, Eq)
+
+-- | Parse a single style term, tagging whether it was resolved from a bound
+-- identifier in 'StyleEnv' (@True@) or parsed directly (@False@).
+parseClashTermWith :: StyleEnv -> Parser (Bool, [Prop])
+parseClashTermWith env =
+  choice
+    [ do
+        _ <- char '('
+        space
+        terms <- parseClashChainWith env
+        space
+        _ <- char ')'
+        pure (False, concatMap snd terms)
+    , do
+        optionalQualifier
+        ident <- parseIdentifier
+        if
+          | ident == "hover" -> do
+              space1
+              (_, props) <- parseClashTermWith env
+              pure (False, map S.hoverProp props)
+          | ident == "active" -> do
+              space1
+              (_, props) <- parseClashTermWith env
+              pure (False, map S.activeProp props)
+          | ident == "lastChild" -> do
+              space1
+              (_, props) <- parseClashTermWith env
+              pure (False, map S.lastChildProp props)
+          | ident == "pseudo" -> do
+              space1
+              pseudoClass <- parseStringLiteral
+              space1
+              (_, props) <- parseClashTermWith env
+              pure (False, map (S.pseudoProp pseudoClass) props)
+          | ident == "media" -> do
+              space1
+              q <- parseStringLiteral
+              space1
+              (_, props) <- parseClashTermWith env
+              pure (False, map (S.mediaProp q) props)
+          | ident == "customSelector" -> do
+              space1
+              name <- parseStringLiteral
+              space1
+              selector <- parseStringLiteral
+              space1
+              props <- getProps . S.customSelector name selector <$> parseDecls
+              pure (False, props)
+          | otherwise -> case Map.lookup ident staticStylesMap of
+              Just props -> pure (False, props)
+              Nothing -> case Map.lookup ident knownParamsMap of
+                Just (ParamFn _ parser applyFn) -> do
+                  space1
+                  props <- applyFn <$> parser
+                  pure (False, props)
+                Nothing -> case Map.lookup ident env of
+                  Just props -> pure (True, props)
+                  Nothing -> fail $ "Unknown identifier: " ++ T.unpack ident
+    ]
+
+parseClashChainWith :: StyleEnv -> Parser [(Bool, [Prop])]
+parseClashChainWith env = do
+  first <- parseClashTermWith env
+  rest <- many (try (space *> string "<>" *> space *> parseClashTermWith env))
+  pure (first : rest)
+
+-- | Scan a single file for static style clashes using a precomputed unique
+-- binding environment.
+--
+-- Single bare bound identifiers (e.g., export lists or type signatures) are
+-- skipped, and clashes already internal to a single bound identifier are not
+-- re-reported at its call sites.
+scanClashesWithEnv :: StyleEnv -> FilePath -> Text -> [LocatedClash]
+scanClashesWithEnv env filePath content =
+  maybe [] concat (parseMaybe (many step) content)
+  where
+    step =
+      try
+        ( do
+            pos <- getSourcePos
+            terms <- parseClashChainWith env
+            pure $ case terms of
+              [(True, _)] -> []
+              _ ->
+                let allClashes = detectClashes (concatMap snd terms)
+                    internalBound =
+                      Set.fromList
+                        [ (c.clashContext, c.clashFirstClass, c.clashSecondClass)
+                        | (True, ps) <- terms
+                        , c <- detectClashes ps
+                        ]
+                    newClashes =
+                      filter
+                        (\c -> not (Set.member (c.clashContext, c.clashFirstClass, c.clashSecondClass) internalBound))
+                        allClashes
+                    lineNo = unPos (sourceLine pos)
+                 in map (LocatedClash filePath lineNo) newClashes
+        )
+        <|> (anySingle >> pure [])
+
+-- | Scan multiple Haskell source files for static CSS property clashes.
+scanClashesInFiles :: [(FilePath, Text)] -> [LocatedClash]
+scanClashesInFiles files =
+  let topEnv = collectUniqueStyleBindings (map snd files)
+   in concatMap
+        (\(fp, content) -> scanClashesWithEnv (overlayFileLocalBindings topEnv content) fp content)
+        files
+
+-- | Format a 'LocatedClash' as a human-readable warning line.
+formatLocatedClash :: LocatedClash -> Text
+formatLocatedClash lc =
+  let c = lc.clashDetail
+      (p1, v1) = c.clashFirstDecl
+      (p2, v2) = c.clashSecondDecl
+      ctxSuffix = formatContext c.clashContext
+   in T.pack lc.clashFile
+        <> ":"
+        <> T.pack (show lc.clashLine)
+        <> ": style clash on `"
+        <> c.clashProperty
+        <> "`"
+        <> ctxSuffix
+        <> ": "
+        <> c.clashFirstClass
+        <> " ("
+        <> p1
+        <> ": "
+        <> v1
+        <> ") vs "
+        <> c.clashSecondClass
+        <> " ("
+        <> p2
+        <> ": "
+        <> v2
+        <> ")"
+  where
+    formatContext ctx =
+      let parts =
+            maybe [] (\q -> ["@media " <> q]) ctx.ctxMediaQuery
+              ++ map (":" <>) ctx.ctxPseudos
+              ++ maybe [] (\s -> ["selector " <> s]) ctx.ctxCustomSelector
+       in if null parts
+            then ""
+            else " [" <> T.intercalate ", " parts <> "]"
 
 scanContent :: Text -> [Prop]
 scanContent content = scanContents [content]

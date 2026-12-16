@@ -2,23 +2,25 @@
 
 module Main where
 
-import Control.Monad (forM)
+import Control.Monad (forM, forM_, unless, when)
 import Data.Function (on)
 import Data.List qualified as List
 import Data.Text (Text)
 import Data.Text.IO qualified as T
 import Options.Applicative qualified as OA
 import System.Directory (doesDirectoryExist, listDirectory)
+import System.Exit (exitFailure)
 import System.FilePath (takeExtension, (</>))
-import System.IO (IOMode (ReadMode), hSetEncoding, utf8, withFile)
+import System.IO (IOMode (ReadMode), hPutStrLn, hSetEncoding, stderr, utf8, withFile)
 
 import Reflex.AtomicCss.Core (Prop (..), renderAll)
-import Reflex.AtomicCss.Parser (scanContents, staticStyles)
+import Reflex.AtomicCss.Parser (formatLocatedClash, scanClashesInFiles, scanContents, staticStyles)
 
 -- | CLI Options
 data Options = Options
   { scanDirs :: [FilePath]
   , outCss :: FilePath
+  , strict :: Bool
   }
 
 optionsParser :: OA.Parser Options
@@ -37,6 +39,10 @@ optionsParser =
           <> OA.help "Output CSS file path"
           <> OA.value "client/static/atomic.css"
           <> OA.showDefault
+      )
+    <*> OA.switch
+      ( OA.long "strict"
+          <> OA.help "Exit with a non-zero status if any style clashes are detected"
       )
 
 header :: Text
@@ -62,6 +68,7 @@ main = do
 
   allContents <- forM files readUtf8File
   let scanned = scanContents allContents
+      clashes = scanClashesInFiles (zip files allContents)
 
   let baseStaticProps = concatMap snd staticStyles
       allProps = scanned ++ baseStaticProps
@@ -69,6 +76,13 @@ main = do
 
   T.writeFile opts.outCss (header <> renderAll unique)
   putStrLn $ "Done. Wrote " <> opts.outCss <> " with " <> show (length unique) <> " rules."
+
+  unless (null clashes) $ do
+    hPutStrLn stderr $
+      "WARNING: Detected " <> show (length clashes) <> " static style clash(es):"
+    forM_ clashes $ \c ->
+      T.hPutStrLn stderr ("  " <> formatLocatedClash c)
+    when opts.strict exitFailure
   where
     optsInfo =
       OA.info

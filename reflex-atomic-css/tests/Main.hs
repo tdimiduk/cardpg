@@ -5,7 +5,7 @@ module Main where
 
 import Data.Text (Text)
 import Data.Text qualified as T
-import Reflex.AtomicCss.Core (Prop, getProps)
+import Reflex.AtomicCss.Core (Prop, StyleClash (..), detectStyleClashes, getProps)
 import Reflex.AtomicCss.DSL qualified as S
 import Reflex.AtomicCss.Parser
 import Test.QuickCheck
@@ -50,6 +50,15 @@ tests =
     , testProperty
         "hover resolves mixed built-in and bound styles in parens"
         prop_hoverResolvesMixedExpr
+    , testProperty
+        "detectStyleClashes catches direct and shorthand clashes"
+        prop_detectStyleClashesBasic
+    , testProperty
+        "detectStyleClashes ignores same-value overlaps and distinct contexts"
+        prop_detectStyleClashesContexts
+    , testProperty
+        "scanClashesInFiles resolves unique bindings without merging ambiguous locals"
+        prop_scanClashesUniqueVsAmbiguous
     ]
 
 --------------------------------------------------------------------------------
@@ -544,3 +553,84 @@ genStyleExprWithDepth depth
               then "(" <> expr <> ")"
               else expr
       return (prefix <> modifier <> " " <> expr', map modifierFn props)
+
+--------------------------------------------------------------------------------
+-- Clash Detection Tests
+--------------------------------------------------------------------------------
+
+prop_detectStyleClashesBasic :: Property
+prop_detectStyleClashesBasic =
+  once $
+    conjoin
+      [ counterexample "direct bg clash" $
+          length (detectStyleClashes (S.bg S.Gray 10 <> S.bg S.Red 5)) === 1
+      , counterexample "shorthand padding clash deduplicated to 1" $
+          length (detectStyleClashes (S.px S.S3 <> S.p S.S2)) === 1
+      , counterexample "flex shorthand vs flex-grow clash" $
+          length (detectStyleClashes (S.flex1 <> S.grow)) === 1
+      , counterexample "same pseudo context clash" $
+          length (detectStyleClashes (S.hover (S.bg S.Gray 8) <> S.hover (S.bg S.Red 5))) === 1
+      ]
+
+prop_detectStyleClashesContexts :: Property
+prop_detectStyleClashesContexts =
+  once $
+    conjoin
+      [ counterexample "same-value overlap (flex <> flexCol) is not a clash" $
+          detectStyleClashes (S.flex <> S.flexCol) === []
+      , counterexample "repeated identical class is not a clash" $
+          detectStyleClashes (S.border1 <> S.border1) === []
+      , counterexample "base vs hover does not clash" $
+          detectStyleClashes (S.bg S.Gray 10 <> S.hover (S.bg S.Gray 8)) === []
+      , counterexample "base vs focus pseudo does not clash" $
+          detectStyleClashes (S.border S.Gray 10 <> S.pseudo "focus" (S.border S.Yellow 5)) === []
+      , counterexample "base vs media query does not clash" $
+          detectStyleClashes (S.textBlack <> S.media "print" S.textWhite) === []
+      , counterexample "base vs customSelector does not clash" $
+          detectStyleClashes (S.mt S.S2 <> S.spaceY2) === []
+      ]
+
+prop_scanClashesUniqueVsAmbiguous :: Property
+prop_scanClashesUniqueVsAmbiguous =
+  once $
+    let styleFile =
+          ( "Style.hs"
+          , T.unlines
+              [ "module Style (cardBase, cardScreen, textboxBase) where"
+              , "cardBase = S.wFull <> S.flexCol"
+              , "cardScreen = S.w (S.Vh 16) <> S.p S.S2"
+              , "textboxBase = S.flex1 <> S.grow"
+              ]
+          )
+        cardFile =
+          ( "Card.hs"
+          , T.unlines
+              [ "a = Style.cardBase <> Style.cardScreen"
+              , "b = Style.textboxBase <> S.p S.S2"
+              ]
+          )
+        localFile1 =
+          ( "Local1.hs"
+          , T.unlines
+              [ "extraStyle = S.text S.Gray 4 <> S.p S.S1"
+              , "widget = divS rowStyle"
+              , "  where"
+              , "    rowStyle = S.flexRow <> S.gap S.S2"
+              ]
+          )
+        localFile2 =
+          ( "Local2.hs"
+          , T.unlines
+              [ "extraStyle = S.text S.Red 5 <> S.p S.S2"
+              , "otherWidget rowStyle = divS (S.flexCol <> S.gap S.S1 <> rowStyle)"
+              ]
+          )
+        clashes = scanClashesInFiles [styleFile, cardFile, localFile1, localFile2]
+        summary =
+          map
+            (\lc -> (lc.clashFile, lc.clashLine, lc.clashDetail.clashFirstClass, lc.clashDetail.clashSecondClass))
+            clashes
+     in summary
+          === [ ("Style.hs", 4, "flex-1", "grow")
+              , ("Card.hs", 1, "w-full", "w-vh-16")
+              ]
