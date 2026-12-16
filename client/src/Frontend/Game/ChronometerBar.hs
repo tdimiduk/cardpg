@@ -669,8 +669,7 @@ clockEventRevealModal card = componentS "clock-event-modal" modalOverlayStyle $ 
               divS
                 ( S.p S.S3
                     <> S.rounded
-                    <> S.borderL
-                    <> S.css "border-l-4" "border-left-width" "4px"
+                    <> S.borderL4
                     <> S.border S.Yellow 6
                     <> S.bg S.Gray 12
                     <> S.italic

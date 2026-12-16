@@ -97,19 +97,21 @@ boardOuterStyle =
     <> S.bgObsidian
     <> S.selectNone
 
-panelStyle :: Style
-panelStyle =
+panelBaseStyle :: Style
+panelBaseStyle =
   S.cls "obsidian-panel"
     <> S.wFull
     <> S.css "max-w-4xl" "max-width" "960px"
     <> S.flexCol
     <> S.gap S.S6
-    <> S.p S.S6
     <> S.roundedLg
     <> S.border1
     <> S.border S.Gray 9
     <> S.bg S.Gray 12
     <> S.shadowLg
+
+panelStyle :: Style
+panelStyle = panelBaseStyle <> S.p S.S6
 
 headerStyle :: Style
 headerStyle =
@@ -138,16 +140,18 @@ metaBadgeStyle =
     <> S.trackingWider
     <> S.border1
 
-tagBadgeStyle :: Style
-tagBadgeStyle =
+tagBadgeBaseStyle :: Style
+tagBadgeBaseStyle =
   S.px S.S2
     <> S.py S.S1
     <> S.rounded
     <> S.textXs
     <> S.bg S.Gray 11
     <> S.border1
-    <> S.border S.Gray 9
     <> textGoldMuted
+
+tagBadgeStyle :: Style
+tagBadgeStyle = tagBadgeBaseStyle <> S.border S.Gray 9
 
 activeEffectBannerStyle :: Style
 activeEffectBannerStyle =
@@ -345,7 +349,7 @@ renderExplorationBoard worldStateDyn actorsMapDyn role selectedActorIdDyn =
     pure ()
   where
     renderBranch Nothing =
-      divS (panelStyle <> S.itemsCenter <> S.justifyCenter <> S.py S.S12) $ do
+      divS (panelBaseStyle <> S.px S.S6 <> S.py S.S12 <> S.itemsCenter <> S.justifyCenter) $ do
         elAttr
           "div"
           ("data-testid" =: "exploration-empty" <> "class" =: classNames (S.textSm <> S.text S.Gray 5))
@@ -940,7 +944,7 @@ renderTravelHeader trv dir _wsDyn = divS (headerStyle <> S.wFull) $ do
               forM_ (NE.toList terrTags) $ \t ->
                 elAttr
                   "span"
-                  ("data-testid" =: ("tag-" <> t) <> "class" =: classNames (tagBadgeStyle <> S.border S.Blue 8))
+                  ("data-testid" =: ("tag-" <> t) <> "class" =: classNames (tagBadgeBaseStyle <> S.border S.Blue 8))
                   $ text ("🌲 " <> t)
 
 renderTravelPaces

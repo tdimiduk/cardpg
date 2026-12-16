@@ -60,7 +60,7 @@ inputStyle =
     <> S.border S.Gray 10
     <> S.rounded
     <> S.px S.S3
-    <> S.p S.S2
+    <> S.py S.S2
     <> S.textSm
     <> S.textWhite
     <> S.css "focus:outline-none" "outline" "none"
@@ -128,16 +128,15 @@ editorWidget
   => m ()
 editorWidget = componentS
   "card-editor"
-  (S.flexRow <> S.hFull <> S.gap S.S4 <> S.p S.S4 <> S.cls "cursed-lava-stone")
+  (S.flexRow <> S.hFull <> S.gap S.S4 <> S.p S.S2 <> S.cls "cursed-lava-stone")
   $ do
     -- Left Form Panel
     (saveTriggerEvt, cardDyn) <- colWith
       ( S.w (S.Rem 28)
           <> S.gap S.S3
           <> S.overflowYAuto
-          <> S.pr S.S2
           <> S.cls "obsidian-panel"
-          <> S.p S.S4
+          <> S.p S.S2
           <> S.rounded
       )
       $ do
@@ -214,7 +213,7 @@ editorWidget = componentS
           <> S.justifyCenter
           <> S.bgAlpha S.Black 12 50
           <> S.rounded
-          <> S.p S.S4
+          <> S.p S.S2
       )
       $ do
         elS "h2" (S.textSm <> S.fontBold <> S.text S.Gray 5 <> S.uppercase <> S.mb S.S4 <> S.trackingWider) $

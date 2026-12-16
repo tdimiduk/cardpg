@@ -64,8 +64,7 @@ import Frontend.Style.Layout
 -- | Base classes for the card container.
 cardBase :: Style
 cardBase =
-  S.wFull
-    <> flexCol
+  flexCol
     <> relative
     <> overflowHidden
     <> standardCardAspectRatio
@@ -178,7 +177,6 @@ textboxBase =
     <> S.textXs
     <> S.border1
     <> S.p S.S1
-    <> S.grow
 
 -- Note: The child selectors like "[&_p]:mt-0" cannot be expressed as simple atoms.
 -- They require custom CSS rules which we'll handle separately or inline.

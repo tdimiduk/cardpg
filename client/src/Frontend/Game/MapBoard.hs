@@ -230,7 +230,7 @@ renderTokenCircle actorDyn configDyn = do
       divS
         ( S.w (S.Percent 50)
             <> S.h (S.Percent 50)
-            <> S.css "m-auto" "margin" "auto"
+            <> S.mxAuto
             <> S.mt (S.Percent 25)
             <> S.textWhite
             <> S.opacity 0.8

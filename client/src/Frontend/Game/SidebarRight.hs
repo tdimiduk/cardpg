@@ -480,7 +480,7 @@ chatInputRequesting selectedActorId = do
         <> S.border S.Gray 10
         <> S.rounded
         <> S.px S.S3
-        <> S.p S.S2
+        <> S.py S.S2
         <> S.textXs
         <> S.textWhite
         <> S.css "focus:outline-none" "outline" "none"
