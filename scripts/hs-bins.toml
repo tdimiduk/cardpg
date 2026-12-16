@@ -78,3 +78,10 @@ exe = "cardpg-static"
 watch_groups = ["reflex-atomic-css", "api", "core", "server"]
 watch_paths = ["client/src", "client/app", "client/client.cabal"]
 cwd = "root"
+
+[bins.server]
+package = "server"
+exe = "server"
+watch_groups = ["server", "api", "core"]
+watch_paths = ["server/app"]
+cwd = "root"

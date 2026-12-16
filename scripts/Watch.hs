@@ -14,16 +14,19 @@ import System.Directory
 import System.Environment (getArgs, lookupEnv, setEnv)
 import System.Exit (ExitCode (..))
 import System.FilePath (isAbsolute, (</>))
+import System.IO (hGetContents')
 import System.IO.Error (catchIOError)
 import System.Process
   ( ProcessHandle
+  , StdStream (CreatePipe)
   , createProcess
   , getProcessExitCode
   , proc
   , rawSystem
-  , readProcess
+  , std_out
   , terminateProcess
   , waitForProcess
+  , withCreateProcess
   )
 
 pollIntervalMicros :: Int
@@ -88,30 +91,14 @@ watchCompiledServer :: [FilePath] -> IO ()
 watchCompiledServer watched = monitorPaths watched >>= loop
   where
     loop lastTime = do
-      putStrLn "Building server..."
-      buildOutcome <- runAction "Server build" (rawSystem "cabal" ["build", "exe:server"])
-      case buildOutcome of
-        Right () -> runServer lastTime
-        Left errMsg ->
-          waitAfterError watched errMsg "Waiting for file changes to rebuild..." lastTime >>= loop
-
-    runServer lastTime = do
-      mBinPath <- lookupCabalBin "exe:server"
-      case mBinPath of
-        Nothing -> do
-          putStrLn "Could not find precompiled server binary, falling back to cabal run..."
-          runFallbackServer lastTime
-        Just serverBinPath -> do
+      binOutcome <- resolveServerBin
+      case binOutcome of
+        Right serverBinPath -> do
           putStrLn $ "Running server binary at: " ++ serverBinPath
           (_, _, _, ph) <- createProcess (proc serverBinPath [])
           monitorCompiledServer watched ph lastTime >>= loop
-
-    runFallbackServer lastTime = do
-      outcome <- runAction "cabal run" (rawSystem "cabal" ["run", "exe:server"])
-      case outcome of
-        Right () -> return ()
         Left errMsg ->
-          waitAfterError watched errMsg "Waiting for file changes to retry..." lastTime >>= loop
+          waitAfterError watched errMsg "Waiting for file changes to rebuild..." lastTime >>= loop
 
 monitorCompiledServer :: [FilePath] -> ProcessHandle -> Maybe UTCTime -> IO (Maybe UTCTime)
 monitorCompiledServer watched ph lastTime = do
@@ -184,15 +171,26 @@ printBanner msgLines = do
   where
     separator = replicate 73 '='
 
-lookupCabalBin :: String -> IO (Maybe FilePath)
-lookupCabalBin target =
-  catchIOError
-    (parseOutput <$> readProcess "cabal" ["list-bin", target] "")
-    (\_ -> return Nothing)
+resolveServerBin :: IO (Either String FilePath)
+resolveServerBin = do
+  result <- E.try runHsRun :: IO (Either E.IOException (ExitCode, String))
+  case result of
+    Right (ExitSuccess, out) ->
+      case lines out of
+        (p : _) | not (null p) -> return (Right p)
+        _ -> return (Left "ERROR: hs-run --print-path server returned an empty path")
+    Right (ExitFailure code, _)
+      | isSignalExit code -> E.throwIO (ExitFailure code)
+      | otherwise ->
+          return (Left $ "ERROR: Server build failed with exit code " ++ show code)
+    Left err ->
+      return (Left $ "ERROR: Failed to run hs-run: " ++ show err)
   where
-    parseOutput out = case lines out of
-      (p : _) | not (null p) -> Just p
-      _ -> Nothing
+    runHsRun =
+      withCreateProcess (proc "hs-run" ["--print-path", "server"]){std_out = CreatePipe} $ \_ mOut _ ph -> do
+        out <- maybe (return "") hGetContents' mOut
+        exitCode <- waitForProcess ph
+        return (exitCode, out)
 
 ensureAbsolutePathEnv :: FilePath -> String -> FilePath -> IO ()
 ensureAbsolutePathEnv root varName defaultRelPath = do
