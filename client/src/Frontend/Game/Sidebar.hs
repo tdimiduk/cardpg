@@ -6,7 +6,7 @@ module Frontend.Game.Sidebar where
 import Api.Types (ClientRole (..))
 import Core.Primitives (ActorId (..), CardInstanceId)
 import Core.Rules.Action (ActionDef)
-import Core.State (ActorState (..), MapMode (..))
+import Core.State (ActorState (..))
 import Data.Map qualified as Map
 import Data.Text (Text)
 import Data.Text qualified as T
@@ -18,6 +18,10 @@ import Frontend.Style.DSL qualified as S
 import Data.Maybe (fromMaybe)
 import Frontend.Game.ActorDetails (actorDetailsWidget)
 import Frontend.Game.Class
+import Frontend.Game.ViewMode
+  ( ViewMode (..)
+  , mapModeToViewMode
+  )
 
 import Frontend.Icons (iconClose)
 import Frontend.Rules.Data (RulesTab (..))
@@ -65,12 +69,6 @@ avatar =
 actorListContainer' :: Style
 actorListContainer' = S.flex1 <> S.overflowYAuto <> S.p S.S4 <> S.flexCol <> S.gap S.S2
 
-data ViewMode
-  = ViewGridMap
-  | ViewRanksMode
-  | ViewCardEditor
-  deriving (Eq, Ord, Show, Read, Enum, Bounded)
-
 -- | Styled view mode dropdown menu
 viewModeDropdownStyle :: Style
 viewModeDropdownStyle =
@@ -88,27 +86,23 @@ viewModeDropdownStyle =
     <> S.css "focus:outline-none" "outline" "none"
     <> S.pseudo "focus" (S.border S.Yellow 7)
 
-mapModeToViewMode :: MapMode -> ViewMode
-mapModeToViewMode MapModeGrid = ViewGridMap
-mapModeToViewMode MapModeRank = ViewRanksMode
+-- | Events emitted by 'sidebarWidget'.
+data SidebarOut t = SidebarOut
+  { actorChange :: Event t (Maybe ActorId)
+  , resumeDefense :: Event t ActorId
+  , viewModeChange :: Event t ViewMode
+  , openRulesTab :: Event t RulesTab
+  , tableAction :: Event t (CardInstanceId, Text, Int, ActionDef)
+  , switchRole :: Event t ()
+  }
 
 sidebarWidget
   :: (GameWidget t m, Adjustable t m, Prerender t m)
-  => Dynamic t (Maybe ActorId)
+  => ClientRole
+  -> Dynamic t (Maybe ActorId)
   -> Dynamic t ViewMode
-  -> ClientRole
-  -> m
-       ( Event t (Maybe ActorId)
-       , Event t ActorId
-       , Event t ViewMode
-       , Event t RulesTab
-       , Event t (CardInstanceId, Text, Int, ActionDef)
-       , Event t ()
-       )
-sidebarWidget selectedActorId currentViewMode role = do
-  let effectiveSelectedActorIdDyn = case role of
-        RolePlayer claimedActorId -> constDyn (Just claimedActorId)
-        RoleGM -> selectedActorId
+  -> m (SidebarOut t)
+sidebarWidget role effectiveSelectedActorIdDyn currentViewMode = do
   actorsMapDyn <- askActors
   mapModeDyn <- askMapMode
   initialViewMode <- sample (current currentViewMode)
@@ -303,4 +297,11 @@ sidebarWidget selectedActorId currentViewMode role = do
         openRulesTabEvt = leftmost [rulesRowClick, TabCoreRules <$ rulesRefClick]
 
     return
-      (selectionChange, resumeDefense, ddChange, openRulesTabEvt, tableActionEvt, switchProfileClick)
+      SidebarOut
+        { actorChange = selectionChange
+        , resumeDefense = resumeDefense
+        , viewModeChange = ddChange
+        , openRulesTab = openRulesTabEvt
+        , tableAction = tableActionEvt
+        , switchRole = switchProfileClick
+        }

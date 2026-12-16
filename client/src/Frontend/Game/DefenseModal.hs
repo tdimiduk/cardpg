@@ -4,7 +4,8 @@
 {-# LANGUAGE RecursiveDo #-}
 
 module Frontend.Game.DefenseModal
-  ( defenseModalWidget
+  ( DefenseState (..)
+  , defenseModalWidget
   ) where
 
 import Control.Monad.IO.Class (MonadIO)
@@ -32,17 +33,24 @@ import Frontend.Game.DefenseWidget (defenseWidget)
 import Frontend.Game.SidebarRight (getActiveDefenseTarget, getIncomingDefenseTargets)
 import Frontend.Util (widgetHoldE)
 
+-- | Reactive defense modal state shared with the hand strip.
+data DefenseState t = DefenseState
+  { target :: Dynamic t (Maybe DefenseTarget)
+  -- ^ Active defense target (Nothing when modal is closed)
+  , staging :: Dynamic t DefenseStagingState
+  -- ^ Shared "From Hand" defense staging state
+  }
+
 -- | Handles the defense modal overlay, shared "From Hand" staging state,
 -- and maps defense actions to API requests.
 defenseModalWidget
   :: (GameWidget t m, Adjustable t m, MonadIO m)
-  => Maybe ActorId
-  -> Dynamic t (Maybe ActorId)
+  => Dynamic t (Maybe ActorId)
   -> Event t ActorId
   -> Event t DefenseTarget
   -> Event t CardInstanceId
-  -> m (Dynamic t (Maybe DefenseTarget), Dynamic t DefenseStagingState)
-defenseModalWidget initialActorId selectedActorId resumeDefenseEvt openDefenseEvt defenseHandClickEvt = do
+  -> m (DefenseState t)
+defenseModalWidget selectedActorId resumeDefenseEvt openDefenseEvt defenseHandClickEvt = do
   actorsMapDyn <- askActors
   logsDyn <- askLogs
   let currentActorDyn = ffor2 selectedActorId actorsMapDyn $ \mAid actors ->
@@ -51,7 +59,7 @@ defenseModalWidget initialActorId selectedActorId resumeDefenseEvt openDefenseEv
   rec let closePanelEvt = ffilter shouldClosePanel defenseWidgetEvt
 
       pb <- getPostBuild
-      let actorSelectedOrBuildEvt = leftmost [updated selectedActorId, initialActorId <$ pb]
+      let actorSelectedOrBuildEvt = leftmost [updated selectedActorId, tag (current selectedActorId) pb]
           autoOpenEvt =
             attachWith
               (\(actorsMap, history) mActorId -> getActiveDefenseTarget mActorId actorsMap history)
@@ -120,7 +128,11 @@ defenseModalWidget initialActorId selectedActorId resumeDefenseEvt openDefenseEv
             | Just actorState <- Map.lookup actorId actorsMap ->
                 renderDefense target actorId actorState
           _ -> return never
-  pure (defenseTargetDyn, defenseStagingDyn)
+  pure
+    DefenseState
+      { target = defenseTargetDyn
+      , staging = defenseStagingDyn
+      }
 
 buildStagingUpdates
   :: (Reflex t)

@@ -22,13 +22,12 @@ import Core.State (ActorState (..), CoreCardState (..), identifiedLookup)
 import Frontend.Editor (editorWidget)
 import Frontend.Game.ChronometerBar (chronometerBarWidget)
 import Frontend.Game.Class (GameWidgetIO, askActors, askPlayMode, askUseVigilance)
-import Frontend.Game.Defense (DefenseTarget)
-import Frontend.Game.DefenseStaging (DefenseStagingState)
+import Frontend.Game.DefenseModal (DefenseState (..))
 import Frontend.Game.ExplorationBoard (explorationBoardWidget)
 import Frontend.Game.Hand (handWidget)
 import Frontend.Game.MapBoard (mapBoardWidget)
 import Frontend.Game.Planning (StagingState)
-import Frontend.Game.Sidebar (ViewMode (..))
+import Frontend.Game.ViewMode (ViewMode (..))
 import Frontend.Game.VigilanceTableau (vigilanceTableauWidget)
 import Frontend.Style.Common (Style, componentS)
 import Frontend.Style.DSL qualified as S
@@ -43,20 +42,19 @@ data ActivePlayView = ViewEditor | ViewCrisis | ViewExploration
 -- | Main content wrapper hosting card editor, crisis map, or exploration board.
 mainContentWidget
   :: (GameWidgetIO t m)
-  => Maybe StagingState
+  => ClientRole
   -> Dynamic t (Maybe ActorId)
   -> Dynamic t ViewMode
-  -> Dynamic t (Maybe DefenseTarget)
-  -> Dynamic t DefenseStagingState
+  -> DefenseState t
+  -> Maybe StagingState
   -> Event t (CardInstanceId, Text, Int, ActionDef)
-  -> ClientRole
   -> m (Event t (Maybe ActorId), Event t CardInstanceId)
-mainContentWidget mStaging effectiveSelectedActorIdDyn currentViewModeDyn defenseTargetDyn defenseStagingDyn tableActionEvt role =
+mainContentWidget role selectedActorId viewModeDyn defenseState mStaging tableActionEvt =
   componentS "main-content" mainContent $ do
     chronometerBarWidget role
 
     playModeDyn <- askPlayMode
-    let activePlayViewDyn = ffor2 currentViewModeDyn playModeDyn $ \vm pm ->
+    let activePlayViewDyn = ffor2 viewModeDyn playModeDyn $ \vm pm ->
           case vm of
             ViewCardEditor -> ViewEditor
             ViewGridMap -> playModeToView pm
@@ -67,9 +65,9 @@ mainContentWidget mStaging effectiveSelectedActorIdDyn currentViewModeDyn defens
             editorWidget
             return (never, never)
           ViewCrisis ->
-            mapWidget mStaging effectiveSelectedActorIdDyn defenseTargetDyn defenseStagingDyn tableActionEvt
+            mapWidget selectedActorId defenseState mStaging tableActionEvt
           ViewExploration ->
-            explorationWidget effectiveSelectedActorIdDyn defenseTargetDyn defenseStagingDyn role
+            explorationWidget role selectedActorId defenseState
 
     uniqActivePlayViewDyn <- holdUniqDyn activePlayViewDyn
     initialView <- sample (current uniqActivePlayViewDyn)
@@ -116,13 +114,12 @@ withSelectedActor selectedActorId emptyWidget renderActor = do
 -- | Interactive map board and hand widget feedback loop.
 mapWidget
   :: (GameWidgetIO t m)
-  => Maybe StagingState
-  -> Dynamic t (Maybe ActorId)
-  -> Dynamic t (Maybe DefenseTarget)
-  -> Dynamic t DefenseStagingState
+  => Dynamic t (Maybe ActorId)
+  -> DefenseState t
+  -> Maybe StagingState
   -> Event t (CardInstanceId, Text, Int, ActionDef)
   -> m (Event t (Maybe ActorId), Event t CardInstanceId)
-mapWidget mStaging selectedActorId defenseTargetDyn defenseStagingDyn tableActionEvt = do
+mapWidget selectedActorId defenseState mStaging tableActionEvt = do
   rec (mapChange, rankMoveClickEvt, mapTargetClickEvt) <-
         mapBoardWidget selectedActorId stagingStateDyn rankMoveStagingDyn
 
@@ -135,8 +132,7 @@ mapWidget mStaging selectedActorId defenseTargetDyn defenseStagingDyn tableActio
               rankMoveClickEvt
               tableActionEvt
               mapTargetClickEvt
-              defenseTargetDyn
-              defenseStagingDyn
+              defenseState
           )
 
       stagingStateDyn <- holdUniqDyn ((\(s, _, _) -> s) =<< handWidgetResDyn)
@@ -149,12 +145,11 @@ mapWidget mStaging selectedActorId defenseTargetDyn defenseStagingDyn tableActio
 -- and (when facing a challenge with cards in hand) the bottom hand strip.
 explorationWidget
   :: (GameWidgetIO t m)
-  => Dynamic t (Maybe ActorId)
-  -> Dynamic t (Maybe DefenseTarget)
-  -> Dynamic t DefenseStagingState
-  -> ClientRole
+  => ClientRole
+  -> Dynamic t (Maybe ActorId)
+  -> DefenseState t
   -> m (Event t (Maybe ActorId), Event t CardInstanceId)
-explorationWidget selectedActorId defenseTargetDyn defenseStagingDyn role = do
+explorationWidget role selectedActorId defenseState = do
   explorationBoardWidget selectedActorId role
   useVigilanceDyn <- askUseVigilance
 
@@ -165,12 +160,12 @@ explorationWidget selectedActorId defenseTargetDyn defenseStagingDyn role = do
         renderVig False = pure ()
     _ <- widgetHold (renderVig initVig) (renderVig <$> updated uniqVigDyn)
     let showHandDyn =
-          ffor2 defenseTargetDyn actorDyn $ \mTarget (Identified _ as) ->
+          ffor2 defenseState.target actorDyn $ \mTarget (Identified _ as) ->
             isJust mTarget && not (null as.coreState.hand)
     uniqShowHandDyn <- holdUniqDyn showHandDyn
     initShow <- sample (current uniqShowHandDyn)
     let renderHandIf True = do
-          (_, _, defClick) <- handWidget Nothing never never never defenseTargetDyn defenseStagingDyn actorDyn
+          (_, _, defClick) <- handWidget Nothing never never never defenseState actorDyn
           pure defClick
         renderHandIf False = pure never
     handDefClickDyn <- widgetHold (renderHandIf initShow) (renderHandIf <$> updated uniqShowHandDyn)

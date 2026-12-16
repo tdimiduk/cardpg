@@ -36,7 +36,7 @@ import Core.State
 import Core.Util (tshow)
 import Frontend.Card (CardDisplayMode (..), CardSettings (..), renderCoreCardWith)
 import Frontend.Game.Class
-import Frontend.Game.Defense (DefenseTarget (..))
+import Frontend.Game.DefenseModal (DefenseState (..))
 import Frontend.Game.DefenseStaging
   ( DefenseStagingState (..)
   , allStagedDefenseIds
@@ -85,17 +85,16 @@ handWidget
   -- ^ Start table card action staging
   -> Event t ActorId
   -- ^ Secret target click from MapBoard
-  -> Dynamic t (Maybe DefenseTarget)
-  -- ^ Active defense target (routes hand clicks to defense staging when open and 0 flips)
-  -> Dynamic t DefenseStagingState
-  -- ^ Shared defense staging state (owned by defenseModalWidget)
+  -> DefenseState t
+  -- ^ Shared defense modal state (owned by defenseModalWidget)
   -> Dynamic t (Identified ActorId ActorState)
   -> m (Dynamic t (Maybe StagingState), Dynamic t (Maybe RankMoveStaging), Event t CardInstanceId)
-handWidget mInitialStaging rankMoveClickEvt tableActionClickEvt mapTargetClickEvt defenseTargetDyn defenseStagingDyn actorDyn = do
+handWidget mInitialStaging rankMoveClickEvt tableActionClickEvt mapTargetClickEvt defenseState actorDyn = do
   let safeActor = (.content) <$> actorDyn
       actorId = (.id) <$> actorDyn
       handDyn = (.coreState.hand) <$> safeActor
-      defenseModeDyn = zipDynWith isDefenseStagingActive defenseTargetDyn safeActor
+      defenseModeDyn = zipDynWith isDefenseStagingActive defenseState.target safeActor
+      defenseStagingDyn = defenseState.staging
 
   phaseDyn <- askPhase
   keyMapDyn <- buildStableKeyMap (.id) handDyn

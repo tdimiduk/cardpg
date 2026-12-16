@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE MonoLocalBinds #-}
 {-# LANGUAGE OverloadedRecordDot #-}
 {-# LANGUAGE OverloadedStrings #-}
@@ -13,17 +12,16 @@ import Data.Text (Text)
 import Reflex.Dom.Core hiding (button)
 import Reflex.Dom.GadtApi.WebSocket (tagRequests)
 
-import Api.Request qualified as Req
 import Api.Types (ClientRole (..))
 import Core.Primitives (ActorId)
-import Core.State (MapMode (..))
 
 import Frontend.Game.Class
 import Frontend.Game.DefenseModal (defenseModalWidget)
 import Frontend.Game.MainContent (mainContentWidget)
 import Frontend.Game.Planning (StagingState)
-import Frontend.Game.Sidebar (ViewMode (..), sidebarWidget)
+import Frontend.Game.Sidebar (SidebarOut (..), sidebarWidget)
 import Frontend.Game.SidebarRight (sidebarRightWidget)
+import Frontend.Game.ViewMode (viewModeController)
 import Frontend.Role
   ( InitialSession (..)
   , autoClaimByName
@@ -69,7 +67,6 @@ appMainWidget
   -> m (Event t (Maybe ClientRole))
 appMainWidget mPendingAsName session = do
   actorsMapDyn <- askActors
-
   autoClaimByNameEvt <- autoClaimByName mPendingAsName actorsMapDyn
 
   roleEvtEvt <- dyn (renderRoleView <$> session.role)
@@ -85,22 +82,6 @@ appMainWidget mPendingAsName session = do
             RolePlayer actorId -> Just actorId
        in fmap (const Nothing) <$> uiWidget Nothing initialActor role
 
-data ViewModeChange
-  = UserChange ViewMode
-  | ServerMapModeChange MapMode
-
-applyChange :: ViewModeChange -> ViewMode -> ViewMode
-applyChange (UserChange vm) _ = vm
-applyChange (ServerMapModeChange mm) currentMode =
-  case currentMode of
-    ViewCardEditor -> ViewCardEditor
-    ViewGridMap -> mapModeToViewMode mm
-    ViewRanksMode -> mapModeToViewMode mm
-
-mapModeToViewMode :: MapMode -> ViewMode
-mapModeToViewMode MapModeGrid = ViewGridMap
-mapModeToViewMode MapModeRank = ViewRanksMode
-
 uiWidget
   :: (GameWidgetIO t m)
   => Maybe StagingState
@@ -112,67 +93,36 @@ uiWidget
   -> m (Event t ())
   -- ^ Fires when the user requests to switch roles (release current role)
 uiWidget mStaging initialActorId role = componentS "app-container" (S.flexCol <> S.hScreen <> S.overflowHidden) $ do
-  mapModeDyn <- askMapMode
-  rec -- View mode state handling
-      let changeEvt =
-            leftmost
-              [ UserChange <$> viewModeUserEvt
-              , ServerMapModeChange <$> updated mapModeDyn
-              ]
-      initialMapMode <- sample (current mapModeDyn)
-      currentViewModeDyn <- foldDyn applyChange (mapModeToViewMode initialMapMode) changeEvt
+  rec currentViewModeDyn <- viewModeController sidebarOut.viewModeChange
+      selectedActorId <- holdDyn initialActorId (leftmost [sidebarOut.actorChange, mapActiveChange])
+      let effectiveSelectedActorIdDyn = effectiveActorId role selectedActorId
+      (sidebarOut, mapActiveChange, defenseState) <-
+        divS appRoot $ do
+          sidebarOut' <- sidebarWidget role effectiveSelectedActorIdDyn currentViewModeDyn
+          (mapActiveChange', defenseHandClickEvt) <-
+            mainContentWidget
+              role
+              effectiveSelectedActorIdDyn
+              currentViewModeDyn
+              defenseState
+              mStaging
+              sidebarOut'.tableAction
+          openDefenseEvt <- sidebarRightWidget effectiveSelectedActorIdDyn role
+          defenseState' <-
+            defenseModalWidget
+              effectiveSelectedActorIdDyn
+              sidebarOut'.resumeDefense
+              openDefenseEvt
+              defenseHandClickEvt
+          rulesViewerModalWithTab (Just <$> sidebarOut'.openRulesTab)
+          pure (sidebarOut', mapActiveChange', defenseState')
+  pure sidebarOut.switchRole
 
-      -- Trigger server map mode update if user selected Grid Map or Ranks Mode
-      let mapModeRequestEvt =
-            fmapMaybe
-              ( \case
-                  UserChange ViewGridMap -> Just (Req.SetMapMode MapModeGrid)
-                  UserChange ViewRanksMode -> Just (Req.SetMapMode MapModeRank)
-                  UserChange ViewCardEditor -> Nothing
-                  ServerMapModeChange _ -> Nothing
-              )
-              changeEvt
-      _ <- requestGame mapModeRequestEvt
-      (viewModeUserEvt, switchProfileEvt) <- divS appRoot $ do
-        rec selectedActorId <- holdDyn initialActorId (leftmost [sidebarActiveChange, mapActiveChange])
-            let effectiveSelectedActorIdDyn = case role of
-                  RolePlayer claimedActorId -> constDyn (Just claimedActorId)
-                  RoleGM -> selectedActorId
-            ( sidebarActiveChange
-              , resumeDefenseEvt
-              , viewModeUserEvt'
-              , openRulesTabEvt
-              , tableActionEvt
-              , switchProfileEvt'
-              ) <-
-              sidebarWidget selectedActorId currentViewModeDyn role
-            (mapActiveChange, defenseHandClickEvt) <-
-              mainContentWidget
-                mStaging
-                effectiveSelectedActorIdDyn
-                currentViewModeDyn
-                defenseTargetDyn
-                defenseStagingDyn
-                tableActionEvt
-                role
-
-            -- Right Sidebar — returns Event t DefenseTarget from challenge clicks
-            openDefenseEvt <- sidebarRightWidget effectiveSelectedActorIdDyn role
-
-            -- Render defense modal overlay and handle defense actions (returns live defenseTargetDyn & defenseStagingDyn)
-            (defenseTargetDyn, defenseStagingDyn) <-
-              defenseModalWidget
-                initialActorId
-                effectiveSelectedActorIdDyn
-                resumeDefenseEvt
-                openDefenseEvt
-                defenseHandClickEvt
-
-            -- Render in-app rules viewer modal overlay
-            rulesViewerModalWithTab (Just <$> openRulesTabEvt)
-
-        return (viewModeUserEvt', switchProfileEvt')
-  pure switchProfileEvt
+-- | Clamp the active actor to the claimed actor for players; GMs can freely select any actor.
+effectiveActorId
+  :: (Reflex t) => ClientRole -> Dynamic t (Maybe ActorId) -> Dynamic t (Maybe ActorId)
+effectiveActorId (RolePlayer claimedActorId) _ = constDyn (Just claimedActorId)
+effectiveActorId RoleGM selectedActorIdDyn = selectedActorIdDyn
 
 headWidget :: (DomBuilder t m) => m ()
 headWidget = do

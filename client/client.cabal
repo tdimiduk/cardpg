@@ -105,6 +105,7 @@ library
     Frontend.Game.Sidebar
     Frontend.Game.SidebarRight
     Frontend.Game.Staging
+    Frontend.Game.ViewMode
     Frontend.Game.VigilanceTableau
     Frontend.Icons
     Frontend.LocalStorage
