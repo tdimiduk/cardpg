@@ -41,6 +41,15 @@ tests =
     , testProperty
         "composition with unknown style helpers preserves surrounding styles"
         prop_composeWithUnknownHelper
+    , testProperty
+        "hover resolves custom style bindings across files"
+        prop_hoverResolvesCrossFileBinding
+    , testProperty
+        "hover resolves transitive composite bindings"
+        prop_hoverResolvesTransitiveBinding
+    , testProperty
+        "hover resolves mixed built-in and bound styles in parens"
+        prop_hoverResolvesMixedExpr
     ]
 
 --------------------------------------------------------------------------------
@@ -448,6 +457,50 @@ prop_composeWithUnknownHelper =
          in counterexample
               ("Expr: " <> T.unpack expr <> "\nExpected: " <> show expected <> "\nParsed: " <> show parsed)
               $ parsed === expected
+
+prop_hoverResolvesCrossFileBinding :: Property
+prop_hoverResolvesCrossFileBinding =
+  forAll genSafeString $ \varName ->
+    forAll (elements ["", "S.", "Colors."]) $ \qual ->
+      let defsFile =
+            T.unlines
+              [ "bgCustom :: Style"
+              , "bgCustom = bgVar \"" <> varName <> "\""
+              ]
+          usageFile = "myWidget = divS (" <> qual <> "hover " <> qual <> "bgCustom) $ pure ()"
+          parsed = scanContents [defsFile, usageFile]
+          expectedHover = map S.hoverProp (getProps (S.bgVar varName))
+       in counterexample
+            ("Parsed: " <> show parsed <> "\nExpected hover: " <> show expectedHover)
+            $ all (`elem` parsed) expectedHover
+
+prop_hoverResolvesTransitiveBinding :: Property
+prop_hoverResolvesTransitiveBinding =
+  forAll genColor $ \c ->
+    forAll (choose (0, 12)) $ \tone ->
+      let fileA = "baseTone = S.bg S." <> T.pack (show c) <> " " <> T.pack (show tone)
+          fileB = "compositeTone = baseTone <> S.border1"
+          fileC = "widget = S.hover compositeTone"
+          parsed = scanContents [fileC, fileB, fileA]
+          expectedHover = map S.hoverProp (getProps (S.bg c tone <> S.border1))
+       in counterexample
+            ("Parsed: " <> show parsed <> "\nExpected hover: " <> show expectedHover)
+            $ all (`elem` parsed) expectedHover
+
+prop_hoverResolvesMixedExpr :: Property
+prop_hoverResolvesMixedExpr =
+  once $
+    let dslFile =
+          "translateYNeg4 = css \"-translate-y-4\" \"transform\" \"translateY(calc(var(--size-4) * -1))\""
+        styleFile = "stagedResourceCard = S.hover (S.z 30 <> S.translateYNeg4)"
+        parsed = scanContents [dslFile, styleFile]
+        expected =
+          map S.hoverProp $
+            getProps
+              (S.z 30 <> S.css "-translate-y-4" "transform" "translateY(calc(var(--size-4) * -1))")
+     in counterexample
+          ("Parsed: " <> show parsed <> "\nExpected: " <> show expected)
+          $ all (`elem` parsed) expected
 
 genStyleExpr :: Gen (Text, [Prop])
 genStyleExpr = genStyleExprWithDepth 2

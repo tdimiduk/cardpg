@@ -12,7 +12,6 @@ module Frontend.Style.Colors
   , bgStoneDark
   , bgStoneMed
   , bgStoneLight
-  , hoverBgStoneLight
   , bgStoneDark50
   , bgStoneDark85
   , bgStoneDark92
@@ -31,7 +30,7 @@ module Frontend.Style.Colors
   , borderGoldBright
   , borderGoldMuted
   , borderWhiteSubtle
-  , hoverBorderWhiteMuted
+  , borderWhiteMuted
   , borderRingActive
   , borderRingDefeated
 
@@ -61,7 +60,6 @@ import Reflex.AtomicCss.DSL
   , borderStoneMed
   , borderVar
   , css
-  , hover
   , textGoldBright
   , textGoldMuted
   , textVar
@@ -76,9 +74,6 @@ bgObsidian = bgVar "obsidian"
 
 bgStoneLight :: Style
 bgStoneLight = bgVar "stone-light"
-
-hoverBgStoneLight :: Style
-hoverBgStoneLight = hover (bgVar "stone-light")
 
 bgStoneDark50 :: Style
 bgStoneDark50 = bgVarAlpha "stone-dark" 50
@@ -135,8 +130,8 @@ borderStoneBorder = borderVar "stone-border"
 borderWhiteSubtle :: Style
 borderWhiteSubtle = borderAlpha White 0 20
 
-hoverBorderWhiteMuted :: Style
-hoverBorderWhiteMuted = hover (borderAlpha White 0 50)
+borderWhiteMuted :: Style
+borderWhiteMuted = borderAlpha White 0 50
 
 borderRingActive :: Style
 borderRingActive = css "border-ring-active" "border" "2px dashed var(--color-gold-bright)"

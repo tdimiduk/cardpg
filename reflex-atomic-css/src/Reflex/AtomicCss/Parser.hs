@@ -4,10 +4,14 @@
 
 module Reflex.AtomicCss.Parser
   ( Parser
+  , StyleEnv
   , ParamFn (..)
   , knownParams
   , staticStyles
+  , collectStyleBindings
   , scanContent
+  , scanContentWithEnv
+  , scanContents
   , parseAny
   , parseParam
   , parseSize
@@ -28,7 +32,11 @@ module Reflex.AtomicCss.Parser
   ) where
 
 import Control.Monad (void)
-import Data.Char (toUpper)
+import Data.Char (isAlphaNum, toUpper)
+import Data.Function (on)
+import Data.List qualified as List
+import Data.Map.Strict qualified as Map
+import Data.Maybe (catMaybes)
 import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Void (Void)
@@ -36,11 +44,13 @@ import Text.Megaparsec
 import Text.Megaparsec.Char
 import Text.Megaparsec.Char.Lexer qualified as L
 
-import Data.Map.Strict qualified as Map
 import Reflex.AtomicCss.Core (Prop (..), Style (..), getProps)
 import Reflex.AtomicCss.DSL qualified as S
 
 type Parser = Parsec Void Text
+
+-- | Map from Haskell style binding names to their resolved atomic 'Prop's.
+type StyleEnv = Map.Map Text [Prop]
 
 -- | Convert a CSS class name back to its Haskell DSL identifier name.
 classNameToHaskell :: Text -> Text
@@ -318,23 +328,26 @@ knownParamsMap = Map.fromList [(fn.fnName, fn) | fn <- knownParams]
 optionalSPrefix :: Parser ()
 optionalSPrefix = void (optional (string "S."))
 
+-- | Optional Haskell module qualifier such as @S.@, @Style.@, or @Frontend.Style.@.
+optionalQualifier :: Parser ()
+optionalQualifier =
+  void . many . try $ do
+    _ <- upperChar
+    _ <- many (alphaNumChar <|> char '_')
+    _ <- char '.'
+    pure ()
+
 parseIdentifier :: Parser Text
 parseIdentifier = do
   first <- letterChar <|> char '_'
   rest <- many (alphaNumChar <|> char '_' <|> char '\'')
   return $ T.pack (first : rest)
 
-parseStyleExpr :: Parser [Prop]
-parseStyleExpr = do
-  first <- parseStyleDotChain
-  rest <- many (try (space *> char '$' *> space *> parseStyleDotChain))
-  return $ concat (first : rest)
-
-parseStyleDotChain :: Parser [Prop]
-parseStyleDotChain = do
-  first <- parseStyleTerm
-  rest <- many (try (space *> string "<>" *> space *> parseStyleTerm))
-  return $ concat (first : rest)
+parseLowerIdentifier :: Parser Text
+parseLowerIdentifier = do
+  first <- lowerChar <|> char '_'
+  rest <- many (alphaNumChar <|> char '_' <|> char '\'')
+  return $ T.pack (first : rest)
 
 parseDecls :: Parser [(Text, Text)]
 parseDecls = do
@@ -345,33 +358,42 @@ parseDecls = do
   _ <- char ']'
   return ds
 
-parseStyleTerm :: Parser [Prop]
-parseStyleTerm = do
+-- | Parse a single style term.
+--
+-- @mEnv@ controls whether bound identifiers from 'StyleEnv' are resolved directly:
+--
+-- * @Just env@ (used inside modifiers like @hover@/@active@/@media@ and on the RHS
+--   of style bindings) resolves identifiers against @env@ as a fallback.
+-- * @Nothing@ (used at top-level scanning) only matches built-in static/param styles
+--   and modifiers, passing @Just env@ down when entering a modifier so bare variable
+--   references in normal Haskell code do not emit duplicate props.
+parseStyleTermWith :: StyleEnv -> Maybe StyleEnv -> Parser [Prop]
+parseStyleTermWith fullEnv mEnv = do
   choice
-    [ char '(' *> space *> parseStyleExpr <* space <* char ')'
+    [ char '(' *> space *> parseStyleExprWith fullEnv mEnv <* space <* char ')'
     , do
-        optionalSPrefix
+        optionalQualifier
         ident <- parseIdentifier
         if
           | ident == "hover" -> do
               space1
-              map S.hoverProp <$> parseStyleTerm
+              map S.hoverProp <$> parseStyleTermWith fullEnv (Just fullEnv)
           | ident == "active" -> do
               space1
-              map S.activeProp <$> parseStyleTerm
+              map S.activeProp <$> parseStyleTermWith fullEnv (Just fullEnv)
           | ident == "lastChild" -> do
               space1
-              map S.lastChildProp <$> parseStyleTerm
+              map S.lastChildProp <$> parseStyleTermWith fullEnv (Just fullEnv)
           | ident == "pseudo" -> do
               space1
               pseudoClass <- parseStringLiteral
               space1
-              map (S.pseudoProp pseudoClass) <$> parseStyleTerm
+              map (S.pseudoProp pseudoClass) <$> parseStyleTermWith fullEnv (Just fullEnv)
           | ident == "media" -> do
               space1
               q <- parseStringLiteral
               space1
-              map (S.mediaProp q) <$> parseStyleTerm
+              map (S.mediaProp q) <$> parseStyleTermWith fullEnv (Just fullEnv)
           | ident == "customSelector" -> do
               space1
               name <- parseStringLiteral
@@ -385,16 +407,96 @@ parseStyleTerm = do
                 Just (ParamFn _ parser applyFn) -> do
                   space1
                   applyFn <$> parser
-                Nothing -> fail $ "Unknown identifier: " ++ T.unpack ident
+                Nothing -> case mEnv >>= Map.lookup ident of
+                  Just props -> return props
+                  Nothing -> fail $ "Unknown identifier: " ++ T.unpack ident
     ]
 
+parseStyleExprWith :: StyleEnv -> Maybe StyleEnv -> Parser [Prop]
+parseStyleExprWith fullEnv mEnv = do
+  first <- parseStyleDotChainWith fullEnv mEnv
+  rest <- many (try (space *> char '$' *> space *> parseStyleDotChainWith fullEnv mEnv))
+  return $ concat (first : rest)
+
+parseStyleDotChainWith :: StyleEnv -> Maybe StyleEnv -> Parser [Prop]
+parseStyleDotChainWith fullEnv mEnv = do
+  first <- parseStyleTermWith fullEnv mEnv
+  rest <- many (try (space *> string "<>" *> space *> parseStyleTermWith fullEnv mEnv))
+  return $ concat (first : rest)
+
+-- | Parse a single 0-argument Haskell style binding of the form @name = <styleExpr>@.
+parseBinding :: StyleEnv -> Parser (Text, [Prop])
+parseBinding env = do
+  name <- parseLowerIdentifier
+  hspace
+  _ <- char '='
+  notFollowedBy (oneOf ("=:<>|!#$%&*+./?@^~-" :: String))
+  space
+  props <- parseStyleExprWith env (Just env)
+  pure (name, props)
+
+isIdentChar :: Char -> Bool
+isIdentChar c = isAlphaNum c || c == '_' || c == '\''
+
+scanBindingsOnce :: StyleEnv -> Text -> [(Text, [Prop])]
+scanBindingsOnce env content =
+  case parse (many step) "" content of
+    Left err -> error $ "Binding scan error: " ++ errorBundlePretty err
+    Right items -> catMaybes items
+  where
+    step =
+      choice
+        [ Just <$> try (parseBinding env)
+        , Nothing <$ takeWhile1P Nothing isIdentChar
+        , Nothing <$ anySingle
+        ]
+
+nubProps :: [Prop] -> [Prop]
+nubProps = List.nubBy ((==) `on` (.propClassName))
+
+mergeBindings :: StyleEnv -> [(Text, [Prop])] -> StyleEnv
+mergeBindings =
+  List.foldl'
+    ( \acc (name, props) ->
+        if null props
+          then acc
+          else Map.insertWith (\new old -> nubProps (old ++ new)) name (nubProps props) acc
+    )
+
+-- | Collect 0-argument Haskell style bindings across multiple source files,
+-- resolving transitive references between bindings to a fixpoint.
+collectStyleBindings :: [Text] -> StyleEnv
+collectStyleBindings contents = go (0 :: Int) Map.empty
+  where
+    maxPasses = 8
+    signature = Map.map (map (.propClassName))
+    go n env
+      | n >= maxPasses = env
+      | otherwise =
+          let found = concatMap (scanBindingsOnce env) contents
+              nextEnv = mergeBindings env found
+           in if signature nextEnv == signature env
+                then nextEnv
+                else go (n + 1) nextEnv
+
 scanContent :: Text -> [Prop]
-scanContent content = case parse (many parseAny) "" content of
+scanContent content = scanContents [content]
+
+scanContents :: [Text] -> [Prop]
+scanContents contents =
+  let env = collectStyleBindings contents
+   in concatMap (scanContentWithEnv env) contents
+
+scanContentWithEnv :: StyleEnv -> Text -> [Prop]
+scanContentWithEnv env content = case parse (many (parseAnyWithEnv env)) "" content of
   Left err -> error $ "Parse error: " ++ errorBundlePretty err
   Right parsedChunks -> concat parsedChunks
 
 parseAny :: Parser [Prop]
-parseAny = try parseStyleExpr <|> (anySingle >> return [])
+parseAny = parseAnyWithEnv Map.empty
+
+parseAnyWithEnv :: StyleEnv -> Parser [Prop]
+parseAnyWithEnv env = try (parseStyleExprWith env Nothing) <|> (anySingle >> return [])
 
 parseParam :: Parser [Prop]
 parseParam = do

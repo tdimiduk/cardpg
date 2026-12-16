@@ -37,7 +37,7 @@ import Frontend.LocalStorage
   , sessionStorageRemove
   , sessionStorageSet
   )
-import Frontend.Style.Common (classNames, componentS, divS, elS, textGoldBright)
+import Frontend.Style.Common (Style, classNames, componentS, divS, elS, textGoldBright)
 import Frontend.Style.DSL qualified as S
 
 -- | Parses a serialized 'ClientRole' stored in @sessionStorage@.
@@ -116,59 +116,82 @@ setupOverlayWidget
   => Dynamic t (Map.Map ActorId ActorState)
   -> Dynamic t (Map.Map UUID ClientRole)
   -> m (Event t ClientRole)
-setupOverlayWidget actorsMapDyn activeClientsDyn = componentS
-  "setup-overlay"
-  ( S.flexCol
-      <> S.itemsCenter
-      <> S.justifyCenter
-      <> S.hScreen
-      <> S.wFull
-      <> S.bgObsidian
-  )
-  $ do
-    divS
-      ( S.cls "obsidian-panel"
-          <> S.p S.S8
-          <> S.roundedS (S.Px 8)
-          <> S.border1
-          <> S.borderGoldMuted
-          <> S.w (S.Px 450)
-          <> S.flexCol
-          <> S.gap S.S6
-          <> S.backdropBlurMd
-      )
-      $ do
-        elS "h1" (S.text2Xl <> S.fontBold <> S.textCenter <> S.cls "fantasy-font" <> textGoldBright) $
-          text "CardPG - Enter Scenario"
+setupOverlayWidget actorsMapDyn activeClientsDyn =
+  componentS "setup-overlay" overlayStyle $
+    divS panelStyle $ do
+      elS "h1" titleStyle $
+        text "CardPG - Enter Scenario"
 
-        divS (S.flexCol <> S.gap S.S2) $ do
-          elS
-            "label"
-            (S.textXs <> S.fontBold <> S.text S.Gray 4 <> S.uppercase <> S.trackingWider)
-            $ text "Choose Your Role"
+      divS (S.flexCol <> S.gap S.S2) $ do
+        elS "label" sectionLabelStyle $
+          text "Choose Your Role"
 
-          gmClick <-
-            roleCard
-              (constDyn "Game Master")
-              (constDyn "Control monsters, advance rounds, and edit scenario.")
-              (constDyn "?as=gm")
+        gmClick <-
+          roleCard
+            (constDyn "Game Master")
+            (constDyn "Control monsters, advance rounds, and edit scenario.")
+            (constDyn "?as=gm")
 
-          elS "div" (S.textXs <> S.text S.Gray 5 <> S.mt S.S2 <> S.cls "fantasy-font") $
-            text "Characters"
+        elS "div" subsectionLabelStyle $
+          text "Characters"
 
-          let pcsDyn = fmap (Map.filter (\as -> as.actorType == "PC")) actorsMapDyn
-          pcClicks <- listWithKey pcsDyn $ \aid actorDyn -> do
-            let isActiveDyn = elem (RolePlayer aid) . Map.elems <$> activeClientsDyn
-                subtitleDyn = ffor isActiveDyn $ \case
-                  True -> "Active in another tab · Click to play"
-                  False -> "Click to play"
-            nameDyn <- holdUniqDyn $ fmap (.name) actorDyn
-            let tabHrefDyn = ("?as=" <>) <$> nameDyn
-            click <- roleCard nameDyn subtitleDyn tabHrefDyn
-            return (RolePlayer aid <$ click)
+        let pcsDyn = fmap (Map.filter (\as -> as.actorType == "PC")) actorsMapDyn
+        pcClicks <- listWithKey pcsDyn $ \aid actorDyn -> do
+          let isActiveDyn = elem (RolePlayer aid) . Map.elems <$> activeClientsDyn
+              subtitleDyn = ffor isActiveDyn $ \case
+                True -> "Active in another tab · Click to play"
+                False -> "Click to play"
+          nameDyn <- holdUniqDyn $ fmap (.name) actorDyn
+          let tabHrefDyn = ("?as=" <>) <$> nameDyn
+          click <- roleCard nameDyn subtitleDyn tabHrefDyn
+          return (RolePlayer aid <$ click)
 
-          let pcClickEvt = switchDyn (leftmost . Map.elems <$> pcClicks)
-          return $ leftmost [RoleGM <$ gmClick, pcClickEvt]
+        let pcClickEvt = switchDyn (leftmost . Map.elems <$> pcClicks)
+        return $ leftmost [RoleGM <$ gmClick, pcClickEvt]
+  where
+    overlayStyle :: Style
+    overlayStyle =
+      S.flexCol
+        <> S.itemsCenter
+        <> S.justifyCenter
+        <> S.hScreen
+        <> S.wFull
+        <> S.bgObsidian
+
+    panelStyle :: Style
+    panelStyle =
+      S.cls "obsidian-panel"
+        <> S.p S.S8
+        <> S.roundedS (S.Px 8)
+        <> S.border1
+        <> S.borderGoldMuted
+        <> S.w (S.Px 450)
+        <> S.flexCol
+        <> S.gap S.S6
+        <> S.backdropBlurMd
+
+    titleStyle :: Style
+    titleStyle =
+      S.text2Xl
+        <> S.fontBold
+        <> S.textCenter
+        <> S.cls "fantasy-font"
+        <> textGoldBright
+
+    sectionLabelStyle :: Style
+    sectionLabelStyle =
+      S.textXs
+        <> S.fontBold
+        <> S.text S.Gray 4
+        <> S.uppercase
+        <> S.trackingWider
+
+    subsectionLabelStyle :: Style
+    subsectionLabelStyle =
+      S.textXs
+        <> S.text S.Gray 5
+        <> S.mt S.S2
+        <> S.cls "fantasy-font"
 
 roleCard
   :: (DomBuilder t m, PostBuild t m)
@@ -176,35 +199,7 @@ roleCard
   -> Dynamic t Text
   -> Dynamic t Text
   -> m (Event t ())
-roleCard titleDyn descDyn tabHrefDyn = do
-  let rowStyle = S.flexRow <> S.itemsStretch <> S.gap S.S2 <> S.wFull
-      cardStyle =
-        S.flex1
-          <> S.p S.S3
-          <> S.rounded
-          <> S.border1
-          <> S.flexCol
-          <> S.gap S.S1
-          <> S.bgStoneDark
-          <> S.borderStoneLight
-          <> S.hoverBgStoneLight
-          <> S.hover S.borderGoldBright
-          <> S.cursorPointer
-      newTabStyle =
-        S.px S.S3
-          <> S.rounded
-          <> S.border1
-          <> S.borderStoneLight
-          <> S.bgStoneDark
-          <> S.hoverBgStoneLight
-          <> S.hover (S.borderGoldBright <> textGoldBright)
-          <> S.text S.Gray 4
-          <> S.textXs
-          <> S.flex
-          <> S.itemsCenter
-          <> S.justifyCenter
-          <> S.css "no-underline" "text-decoration" "none"
-
+roleCard titleDyn descDyn tabHrefDyn =
   divS rowStyle $ do
     (cardEl, _) <- elAttr' "div" ("class" =: classNames cardStyle) $ do
       elS "div" (S.fontBold <> S.textSm <> S.textWhite) $ dynText titleDyn
@@ -222,3 +217,35 @@ roleCard titleDyn descDyn tabHrefDyn = do
       $ text "↗"
 
     pure (domEvent Click cardEl)
+  where
+    stoneButtonSurface :: Style
+    stoneButtonSurface =
+      S.rounded
+        <> S.border1
+        <> S.bgStoneDark
+        <> S.borderStoneLight
+        <> S.hover (S.bgStoneLight <> S.borderGoldBright)
+
+    rowStyle :: Style
+    rowStyle = S.flexRow <> S.itemsStretch <> S.gap S.S2 <> S.wFull
+
+    cardStyle :: Style
+    cardStyle =
+      stoneButtonSurface
+        <> S.flex1
+        <> S.p S.S3
+        <> S.flexCol
+        <> S.gap S.S1
+        <> S.cursorPointer
+
+    newTabStyle :: Style
+    newTabStyle =
+      stoneButtonSurface
+        <> S.px S.S3
+        <> S.hover textGoldBright
+        <> S.text S.Gray 4
+        <> S.textXs
+        <> S.flex
+        <> S.itemsCenter
+        <> S.justifyCenter
+        <> S.css "no-underline" "text-decoration" "none"

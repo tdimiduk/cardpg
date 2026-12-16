@@ -13,7 +13,7 @@ import System.FilePath (takeExtension, (</>))
 import System.IO (IOMode (ReadMode), hSetEncoding, utf8, withFile)
 
 import Reflex.AtomicCss.Core (Prop (..), renderAll)
-import Reflex.AtomicCss.Parser (scanContent, staticStyles)
+import Reflex.AtomicCss.Parser (scanContents, staticStyles)
 
 -- | CLI Options
 data Options = Options
@@ -61,7 +61,7 @@ main = do
   putStrLn $ "Scanning " <> show (length files) <> " Haskell files..."
 
   allContents <- forM files readUtf8File
-  let scanned = concatMap scanContent allContents
+  let scanned = scanContents allContents
 
   let baseStaticProps = concatMap snd staticStyles
       allProps = scanned ++ baseStaticProps

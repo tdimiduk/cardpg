@@ -202,7 +202,7 @@ renderTokenCircle actorDyn configDyn = do
                   else
                     S.bgStoneMed
                       <> S.borderWhiteSubtle
-                      <> S.hoverBorderWhiteMuted
+                      <> S.hover S.borderWhiteMuted
 
       circleStyleDyn = ffor bgClsDyn $ \bgCls ->
         S.wFull
